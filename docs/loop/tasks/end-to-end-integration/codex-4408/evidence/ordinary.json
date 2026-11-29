@@ -1,0 +1,6165 @@
+{
+  "schema": "uor-r4.4408-crossed-facts-grade/1",
+  "cap": 32,
+  "projection_sha256": "c1ad4142dbb68301d455610579f529b88ffab78379acc4ee7faff7ced104ce00",
+  "truth_sha256": "a3e9deef6084bae32686429d88b69ef8018287b5507ec060e5c1713492485c7b",
+  "arms": [
+    {
+      "arm": "frozen",
+      "receipt": {
+        "capture_sha256": "8082385cc66f5a8524369c3147fb63ff2df82f23d9d61a3f16b61c57d19ccbaa",
+        "checkpoint_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+        "manifest_sha256": "d9175714201056c99a02498ce2045bd0b14823396b89a2c69c8f29ecbf5539fc"
+      },
+      "by_cohort": {
+        "guard": {
+          "emission_changed_from_frozen": 0,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "unchanged_first_wrong": 32
+          },
+          "first_wrong_zero_based": {
+            "0": 28,
+            "1": 2,
+            "2": 2
+          },
+          "natural_eos": 6,
+          "total": 32
+        },
+        "held_fresh": {
+          "emission_changed_from_frozen": 0,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "unchanged_first_wrong": 16
+          },
+          "first_wrong_zero_based": {
+            "0": 9,
+            "1": 7
+          },
+          "natural_eos": 1,
+          "total": 16
+        },
+        "held_known": {
+          "emission_changed_from_frozen": 0,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "unchanged_first_wrong": 16
+          },
+          "first_wrong_zero_based": {
+            "0": 8,
+            "1": 8
+          },
+          "natural_eos": 0,
+          "total": 16
+        },
+        "train_wording": {
+          "emission_changed_from_frozen": 0,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "unchanged_first_wrong": 24
+          },
+          "first_wrong_zero_based": {
+            "0": 16,
+            "1": 8
+          },
+          "natural_eos": 0,
+          "total": 24
+        }
+      },
+      "paired": {
+        "held_fresh": {
+          "pairs": 8,
+          "exact_both": 0,
+          "discriminating_both": 0,
+          "original_exact": 0,
+          "swapped_exact": 0,
+          "changed_emission": 7
+        },
+        "held_known": {
+          "pairs": 8,
+          "exact_both": 0,
+          "discriminating_both": 0,
+          "original_exact": 0,
+          "swapped_exact": 0,
+          "changed_emission": 7
+        },
+        "train_wording": {
+          "pairs": 12,
+          "exact_both": 0,
+          "discriminating_both": 0,
+          "original_exact": 0,
+          "swapped_exact": 0,
+          "changed_emission": 10
+        }
+      },
+      "both_requested_slots": {
+        "held_fresh": {
+          "groups": 4,
+          "four_exact": 0,
+          "four_discriminating": 0
+        },
+        "held_known": {
+          "groups": 4,
+          "four_exact": 0,
+          "four_discriminating": 0
+        },
+        "train_wording": {
+          "groups": 6,
+          "four_exact": 0,
+          "four_discriminating": 0
+        }
+      },
+      "fact_pairs": [
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 0,
+          "ids": [
+            0,
+            12
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 0,
+          "ids": [
+            1,
+            13
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 3,
+          "ids": [
+            2,
+            14
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 3,
+          "ids": [
+            3,
+            15
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 340
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 0,
+          "ids": [
+            4,
+            16
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 0,
+          "ids": [
+            5,
+            17
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "training1",
+          "first_discriminating_index": 3,
+          "ids": [
+            6,
+            18
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 3,
+          "ids": [
+            7,
+            19
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 66
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "training2",
+          "first_discriminating_index": 0,
+          "ids": [
+            8,
+            20
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training2",
+          "first_discriminating_index": 0,
+          "ids": [
+            9,
+            21
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training2",
+          "first_discriminating_index": 3,
+          "ids": [
+            10,
+            22
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training2",
+          "first_discriminating_index": 3,
+          "ids": [
+            11,
+            23
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            24,
+            32
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            25,
+            33
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            26,
+            34
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            27,
+            35
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 66
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 66
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            28,
+            36
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            29,
+            37
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            30,
+            38
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 62
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 62
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            31,
+            39
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            40,
+            48
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "fresh_rank_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            41,
+            49
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "fresh_rank_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            42,
+            50
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 5
+          },
+          "slot": "fresh_date_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 5
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            43,
+            51
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "slot": "fresh_date_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            44,
+            52
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 287
+          },
+          "slot": "fresh_rank_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 287
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            45,
+            53
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 287
+          },
+          "slot": "fresh_rank_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 287
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            46,
+            54
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 62
+          },
+          "slot": "fresh_date_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            47,
+            55
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 5
+          },
+          "slot": "fresh_date_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 62
+          },
+          "cohort": "held_fresh"
+        }
+      ],
+      "first_errors": [
+        {
+          "id": 0,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 1,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 2,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 50,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 3,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 53,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 4,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 5,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 6,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 37,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 7,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 66
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 66,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 8,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 9,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 10,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 37,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 11,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 275,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 12,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 13,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 14,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 292,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 15,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 340
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 324,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 16,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 17,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 18,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 37,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 19,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 37,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 20,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 21,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 22,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 37,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 23,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 805,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 24,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 25,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 26,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 37,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 27,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 66
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 66,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 28,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 29,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 30,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 62
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 201,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 31,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 37,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 32,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 33,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 34,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 53,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 35,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 66
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 66,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 36,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 37,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 38,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 62
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 201,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 39,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 37,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 40,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 41,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 42,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 5
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 143,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 43,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 53,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 44,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 287,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 45,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 287,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 46,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 62
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 201,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 47,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 5
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 292,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 48,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 49,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 50,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 5
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 143,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 51,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 12
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 53,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 52,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 287,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 53,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 287,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 54,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 275,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 55,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 62
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 201,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        }
+      ]
+    },
+    {
+      "arm": "single",
+      "receipt": {
+        "capture_sha256": "6f11f88b139c42a46afa95e6c5e52bbc2017b29303db18e308691d96cae748bf",
+        "checkpoint_sha256": "05aa647ed3050d0784a0d03d65011db1a27f396b6ca645fd92a1b9db512c7400",
+        "manifest_sha256": "a55d27a21ab7355ac638c1e4afee0ad66159a06e66b0f7fd7e2650ef95ec0829"
+      },
+      "by_cohort": {
+        "guard": {
+          "emission_changed_from_frozen": 32,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "earlier": 1,
+            "later": 1,
+            "same_index_changed_id": 19,
+            "unchanged_first_wrong": 11
+          },
+          "first_wrong_zero_based": {
+            "0": 28,
+            "1": 1,
+            "2": 3
+          },
+          "natural_eos": 17,
+          "total": 32
+        },
+        "held_fresh": {
+          "emission_changed_from_frozen": 16,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "earlier": 5,
+            "later": 2,
+            "same_index_changed_id": 7,
+            "unchanged_first_wrong": 2
+          },
+          "first_wrong_zero_based": {
+            "0": 14,
+            "2": 1,
+            "3": 1
+          },
+          "natural_eos": 4,
+          "total": 16
+        },
+        "held_known": {
+          "emission_changed_from_frozen": 16,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "earlier": 7,
+            "later": 1,
+            "same_index_changed_id": 5,
+            "unchanged_first_wrong": 3
+          },
+          "first_wrong_zero_based": {
+            "0": 15,
+            "2": 1
+          },
+          "natural_eos": 4,
+          "total": 16
+        },
+        "train_wording": {
+          "emission_changed_from_frozen": 24,
+          "exact_through_eos": 12,
+          "first_wrong_movement": {
+            "earlier": 1,
+            "later": 3,
+            "repaired_to_exact": 12,
+            "same_index_changed_id": 7,
+            "unchanged_first_wrong": 1
+          },
+          "first_wrong_zero_based": {
+            "0": 9,
+            "2": 1,
+            "3": 2
+          },
+          "natural_eos": 20,
+          "total": 24
+        }
+      },
+      "paired": {
+        "held_fresh": {
+          "pairs": 8,
+          "exact_both": 0,
+          "discriminating_both": 0,
+          "original_exact": 0,
+          "swapped_exact": 0,
+          "changed_emission": 8
+        },
+        "held_known": {
+          "pairs": 8,
+          "exact_both": 0,
+          "discriminating_both": 0,
+          "original_exact": 0,
+          "swapped_exact": 0,
+          "changed_emission": 7
+        },
+        "train_wording": {
+          "pairs": 12,
+          "exact_both": 1,
+          "discriminating_both": 1,
+          "original_exact": 11,
+          "swapped_exact": 1,
+          "changed_emission": 12
+        }
+      },
+      "both_requested_slots": {
+        "held_fresh": {
+          "groups": 4,
+          "four_exact": 0,
+          "four_discriminating": 0
+        },
+        "held_known": {
+          "groups": 4,
+          "four_exact": 0,
+          "four_discriminating": 0
+        },
+        "train_wording": {
+          "groups": 6,
+          "four_exact": 0,
+          "four_discriminating": 0
+        }
+      },
+      "fact_pairs": [
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 0,
+          "ids": [
+            0,
+            12
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1155
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 0,
+          "ids": [
+            1,
+            13
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 534
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 3,
+          "ids": [
+            2,
+            14
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 3,
+          "ids": [
+            3,
+            15
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 25
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": true,
+          "both_exact_through_eos": true,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 0,
+          "ids": [
+            4,
+            16
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "city_rank",
+          "swapped_exact": true,
+          "swapped_first_wrong": null,
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 0,
+          "ids": [
+            5,
+            17
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 3,
+          "ids": [
+            6,
+            18
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 3,
+          "ids": [
+            7,
+            19
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 25
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training2",
+          "first_discriminating_index": 0,
+          "ids": [
+            8,
+            20
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 363
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training2",
+          "first_discriminating_index": 0,
+          "ids": [
+            9,
+            21
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 2727
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training2",
+          "first_discriminating_index": 3,
+          "ids": [
+            10,
+            22
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 16
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training2",
+          "first_discriminating_index": 3,
+          "ids": [
+            11,
+            23
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            24,
+            32
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1155
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            25,
+            33
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 3184
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            26,
+            34
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 534
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 534
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            27,
+            35
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 318
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 24
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            28,
+            36
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1042
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            29,
+            37
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            30,
+            38
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            31,
+            39
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1042
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1042
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            40,
+            48
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "fresh_rank_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            41,
+            49
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1155
+          },
+          "slot": "fresh_rank_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            42,
+            50
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "slot": "fresh_date_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            43,
+            51
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "slot": "fresh_date_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            44,
+            52
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184
+          },
+          "slot": "fresh_rank_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            45,
+            53
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 3184
+          },
+          "slot": "fresh_rank_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            46,
+            54
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 27
+          },
+          "slot": "fresh_date_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            47,
+            55
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "slot": "fresh_date_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 1
+          },
+          "cohort": "held_fresh"
+        }
+      ],
+      "first_errors": [
+        {
+          "id": 0,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 1,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 459,
+            "index": 0,
+            "observed": 459,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 2,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 3,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 25,
+            "index": 3,
+            "observed": 25,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 4,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 5,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 459,
+            "index": 0,
+            "observed": 459,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 6,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 7,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 25,
+            "index": 3,
+            "observed": 25,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 8,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 363
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 363,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 9,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 459,
+            "index": 0,
+            "observed": 459,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 10,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 11,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 25,
+            "index": 3,
+            "observed": 25,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 12,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1155,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 13,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 534
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 534,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 14,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 287
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 372,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 15,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 25
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 25,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 16,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 459,
+            "index": 0,
+            "observed": 459,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 17,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 18,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 1180,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 19,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 25
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 25,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 20,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 21,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 2727
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 2727,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 22,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 16
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 287,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 23,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": null,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 24,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 25,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 3184,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 26,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 534
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 85,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 27,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 318
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 261,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 28,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1042
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1042,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 29,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 30,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 10,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 31,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1042
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 2176,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 32,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1155,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 33,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 34,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 534
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 2176,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 35,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 24
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 1,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 36,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 37,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 38,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 2176,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 39,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1042
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 2422,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 40,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 41,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1155,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 42,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 421,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 43,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 1511,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 44,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 45,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 3184,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 46,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 27
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 47,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 290,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 48,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 49,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 50,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 834,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 51,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 950,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 52,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 53,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 54,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": null,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 55,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 1
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 1,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        }
+      ]
+    },
+    {
+      "arm": "crossed",
+      "receipt": {
+        "capture_sha256": "89ed4ca9dba3099ad98c4620233bf775db0209047728919aa6af66523d1dd3a8",
+        "checkpoint_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+        "manifest_sha256": "6b6241c0ca45d42f3990ce9be133c04d07a2f8fd4dd37e0c29a6e96ffdbbf6f2"
+      },
+      "by_cohort": {
+        "guard": {
+          "emission_changed_from_frozen": 32,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "earlier": 1,
+            "later": 1,
+            "same_index_changed_id": 20,
+            "unchanged_first_wrong": 10
+          },
+          "first_wrong_zero_based": {
+            "0": 28,
+            "1": 1,
+            "2": 3
+          },
+          "natural_eos": 14,
+          "total": 32
+        },
+        "held_fresh": {
+          "emission_changed_from_frozen": 16,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "earlier": 3,
+            "later": 4,
+            "same_index_changed_id": 6,
+            "unchanged_first_wrong": 3
+          },
+          "first_wrong_zero_based": {
+            "0": 11,
+            "1": 1,
+            "2": 1,
+            "3": 2,
+            "5": 1
+          },
+          "natural_eos": 10,
+          "total": 16
+        },
+        "held_known": {
+          "emission_changed_from_frozen": 16,
+          "exact_through_eos": 0,
+          "first_wrong_movement": {
+            "earlier": 5,
+            "later": 3,
+            "same_index_changed_id": 4,
+            "unchanged_first_wrong": 4
+          },
+          "first_wrong_zero_based": {
+            "0": 13,
+            "2": 1,
+            "3": 2
+          },
+          "natural_eos": 8,
+          "total": 16
+        },
+        "train_wording": {
+          "emission_changed_from_frozen": 24,
+          "exact_through_eos": 9,
+          "first_wrong_movement": {
+            "earlier": 3,
+            "later": 4,
+            "repaired_to_exact": 9,
+            "same_index_changed_id": 8
+          },
+          "first_wrong_zero_based": {
+            "0": 11,
+            "3": 4
+          },
+          "natural_eos": 23,
+          "total": 24
+        }
+      },
+      "paired": {
+        "held_fresh": {
+          "pairs": 8,
+          "exact_both": 0,
+          "discriminating_both": 0,
+          "original_exact": 0,
+          "swapped_exact": 0,
+          "changed_emission": 6
+        },
+        "held_known": {
+          "pairs": 8,
+          "exact_both": 0,
+          "discriminating_both": 0,
+          "original_exact": 0,
+          "swapped_exact": 0,
+          "changed_emission": 6
+        },
+        "train_wording": {
+          "pairs": 12,
+          "exact_both": 1,
+          "discriminating_both": 1,
+          "original_exact": 3,
+          "swapped_exact": 6,
+          "changed_emission": 6
+        }
+      },
+      "both_requested_slots": {
+        "held_fresh": {
+          "groups": 4,
+          "four_exact": 0,
+          "four_discriminating": 0
+        },
+        "held_known": {
+          "groups": 4,
+          "four_exact": 0,
+          "four_discriminating": 0
+        },
+        "train_wording": {
+          "groups": 6,
+          "four_exact": 0,
+          "four_discriminating": 0
+        }
+      },
+      "fact_pairs": [
+        {
+          "both_discriminating_prefixes": true,
+          "both_exact_through_eos": true,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 0,
+          "ids": [
+            0,
+            12
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "city_rank",
+          "swapped_exact": true,
+          "swapped_first_wrong": null,
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 0,
+          "ids": [
+            1,
+            13
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 534
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "canonical",
+          "first_discriminating_index": 3,
+          "ids": [
+            2,
+            14
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 25
+          },
+          "slot": "founding_year",
+          "swapped_exact": true,
+          "swapped_first_wrong": null,
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "canonical",
+          "first_discriminating_index": 3,
+          "ids": [
+            3,
+            15
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 310
+          },
+          "slot": "degree_year",
+          "swapped_exact": true,
+          "swapped_first_wrong": null,
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "training1",
+          "first_discriminating_index": 0,
+          "ids": [
+            4,
+            16
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 0,
+          "ids": [
+            5,
+            17
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 459
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training1",
+          "first_discriminating_index": 3,
+          "ids": [
+            6,
+            18
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 459
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "training1",
+          "first_discriminating_index": 3,
+          "ids": [
+            7,
+            19
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 25,
+            "index": 3,
+            "observed": 27
+          },
+          "slot": "degree_year",
+          "swapped_exact": true,
+          "swapped_first_wrong": null,
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "training2",
+          "first_discriminating_index": 0,
+          "ids": [
+            8,
+            20
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 459
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "training2",
+          "first_discriminating_index": 0,
+          "ids": [
+            9,
+            21
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "slot": "education_rank",
+          "swapped_exact": true,
+          "swapped_first_wrong": null,
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "training2",
+          "first_discriminating_index": 3,
+          "ids": [
+            10,
+            22
+          ],
+          "original_exact": true,
+          "original_first_wrong": null,
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 25,
+            "index": 3,
+            "observed": 27
+          },
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "training2",
+          "first_discriminating_index": 3,
+          "ids": [
+            11,
+            23
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 25,
+            "index": 3,
+            "observed": 27
+          },
+          "slot": "degree_year",
+          "swapped_exact": true,
+          "swapped_first_wrong": null,
+          "cohort": "train_wording"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            24,
+            32
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1155
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            25,
+            33
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 3184
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            26,
+            34
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 534
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 534
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            27,
+            35
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 25,
+            "index": 3,
+            "observed": 1
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 1
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            28,
+            36
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "city_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            29,
+            37
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "education_rank",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            30,
+            38
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "slot": "founding_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            31,
+            39
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1042
+          },
+          "slot": "degree_year",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 18
+          },
+          "cohort": "held_known"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            40,
+            48
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "slot": "fresh_rank_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": false,
+          "family": "held1",
+          "first_discriminating_index": 0,
+          "ids": [
+            41,
+            49
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 534
+          },
+          "slot": "fresh_rank_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 534
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            42,
+            50
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "slot": "fresh_date_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held1",
+          "first_discriminating_index": 3,
+          "ids": [
+            43,
+            51
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "slot": "fresh_date_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1,
+            "index": 5,
+            "observed": 24
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            44,
+            52
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 459
+          },
+          "slot": "fresh_rank_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 0,
+          "ids": [
+            45,
+            53
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 1,
+            "index": 3,
+            "observed": 1030
+          },
+          "slot": "fresh_rank_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 459
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            46,
+            54
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 27
+          },
+          "slot": "fresh_date_0",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "cohort": "held_fresh"
+        },
+        {
+          "both_discriminating_prefixes": false,
+          "both_exact_through_eos": false,
+          "changed_emission": true,
+          "family": "held2",
+          "first_discriminating_index": 3,
+          "ids": [
+            47,
+            55
+          ],
+          "original_exact": false,
+          "original_first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 5
+          },
+          "slot": "fresh_date_1",
+          "swapped_exact": false,
+          "swapped_first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 1
+          },
+          "cohort": "held_fresh"
+        }
+      ],
+      "first_errors": [
+        {
+          "id": 0,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 1,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 2,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 25
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 25,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 3,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "canonical",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 310
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 84,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 4,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 5,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 6,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 459
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 271,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 7,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 25,
+            "index": 3,
+            "observed": 27
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 27,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 8,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 459
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 459,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 9,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 10,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 11,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 25,
+            "index": 3,
+            "observed": 27
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 27,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 12,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 459,
+            "index": 0,
+            "observed": 459,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 13,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 534
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 534,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 14,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 25,
+            "index": 3,
+            "observed": 25,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 15,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "canonical",
+          "facts": "swapped",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 16,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 17,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 459
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 459,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 18,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": null,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 19,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training1",
+          "facts": "swapped",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 20,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 21,
+          "cohort": "train_wording",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1180,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 22,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 25,
+            "index": 3,
+            "observed": 27
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 27,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 23,
+          "cohort": "train_wording",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "training2",
+          "facts": "swapped",
+          "first_wrong": null,
+          "exact": true,
+          "movement": "repaired_to_exact",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 24,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 1155,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 25,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 3184,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 26,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 534
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 2176,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 27,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 25,
+            "index": 3,
+            "observed": 1
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 1,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 28,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 29,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 30,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 10,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 31,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1042
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 290,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 32,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 1155,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 33,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 3184,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 34,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 534
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 2176,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 35,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 1
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": null,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 36,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "city_rank",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 37,
+          "cohort": "held_known",
+          "passage": "rank",
+          "slot": "education_rank",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 38,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "founding_year",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 2176,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 39,
+          "cohort": "held_known",
+          "passage": "date",
+          "slot": "degree_year",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 18
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 18,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 40,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 223,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 41,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 534
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 534,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 42,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 834,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 43,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held1",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 3184
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 2176,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 44,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 459
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 459,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": true
+        },
+        {
+          "id": 45,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 1,
+            "index": 3,
+            "observed": 1030
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 459,
+            "index": 0,
+            "observed": 459,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 46,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 26,
+            "index": 2,
+            "observed": 27
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 47,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held2",
+          "facts": "original",
+          "first_wrong": {
+            "expected": 19,
+            "index": 1,
+            "observed": 5
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 5,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 48,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "unchanged_first_wrong",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 49,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 534
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 534,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 50,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1155
+          },
+          "exact": false,
+          "movement": "earlier",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": 834,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 51,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held1",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1,
+            "index": 5,
+            "observed": 24
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": true,
+            "expected": 27,
+            "index": 3,
+            "observed": 27,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 52,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_0",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 459,
+            "index": 0,
+            "observed": 223
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 459,
+            "index": 0,
+            "observed": 223,
+            "opposite": 1180
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 53,
+          "cohort": "held_fresh",
+          "passage": "fresh_rank",
+          "slot": "fresh_rank_1",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 1180,
+            "index": 0,
+            "observed": 459
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 1180,
+            "index": 0,
+            "observed": 459,
+            "opposite": 459
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 54,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_0",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 223,
+            "index": 0,
+            "observed": 1180
+          },
+          "exact": false,
+          "movement": "same_index_changed_id",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 25,
+            "index": 3,
+            "observed": null,
+            "opposite": 27
+          },
+          "follows_opposite_exactly": false
+        },
+        {
+          "id": 55,
+          "cohort": "held_fresh",
+          "passage": "fresh_date",
+          "slot": "fresh_date_1",
+          "family": "held2",
+          "facts": "swapped",
+          "first_wrong": {
+            "expected": 27,
+            "index": 3,
+            "observed": 1
+          },
+          "exact": false,
+          "movement": "later",
+          "distinguishing": {
+            "correct_through_index": false,
+            "expected": 27,
+            "index": 3,
+            "observed": 1,
+            "opposite": 25
+          },
+          "follows_opposite_exactly": false
+        }
+      ]
+    }
+  ]
+}

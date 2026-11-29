@@ -100,17 +100,16 @@ fn census(rows: &[Value]) -> Value {
     )
 }
 
-fn paired(rows: &[Value]) -> Vec<Value> {
+fn paired(rows: &[Value], families: &[&str], expected_pairs: usize) -> Vec<Value> {
     let mut pairs = Vec::new();
     for row in rows.iter().filter(|row| {
-        row["facts"] == "original"
-            && matches!(
-                row["family"].as_str(),
-                Some("canonical" | "held1" | "held2")
-            )
+        row["facts"] == "original" && families.contains(&row["family"].as_str().unwrap())
     }) {
         let mut partners = rows.iter().filter(|p| {
-            p["facts"] == "swapped" && row["slot"] == p["slot"] && row["family"] == p["family"]
+            p["facts"] == "swapped"
+                && row["passage"] == p["passage"]
+                && row["slot"] == p["slot"]
+                && row["family"] == p["family"]
         });
         let partner = partners.next().expect("missing counterfactual");
         assert!(partners.next().is_none(), "duplicated counterfactual");
@@ -129,22 +128,49 @@ fn paired(rows: &[Value]) -> Vec<Value> {
             "swapped_first_wrong":partner["measure"]["first_wrong"]
         }));
     }
-    assert_eq!(pairs.len(), 12);
+    assert_eq!(pairs.len(), expected_pairs);
     pairs
 }
 
+pub struct Protocol<'a> {
+    pub truth_schema: &'a str,
+    pub grade_schema: &'a str,
+    pub arms: [&'a str; 3],
+    pub families: &'a [&'a str],
+    pub rows: usize,
+    pub pairs: usize,
+}
+
 pub fn run(packet: &Path, cap: usize, folders: [&Path; 3], output: &Path) {
+    let protocol = Protocol {
+        truth_schema: "uor-r4.4407-wording-fact-truth/1",
+        grade_schema: "uor-r4.4407-wording-fact-grade/1",
+        arms: ["frozen", "repeated", "diverse"],
+        families: &["canonical", "held1", "held2"],
+        rows: 64,
+        pairs: 12,
+    };
+    evaluate(&protocol, packet, cap, folders, output);
+}
+
+pub fn evaluate(
+    protocol: &Protocol<'_>,
+    packet: &Path,
+    cap: usize,
+    folders: [&Path; 3],
+    output: &Path,
+) {
     let projection_bytes = fs::read(packet.join("projection.json")).unwrap();
     let projection = serde_json::from_slice(&projection_bytes).unwrap();
     let truth_path = packet.join("truth.json");
     let truth = read(&truth_path);
     assert_eq!(truth["projection_sha256"], sha(&projection_bytes));
-    assert_eq!(truth["schema"], "uor-r4.4407-wording-fact-truth/1");
+    assert_eq!(truth["schema"], protocol.truth_schema);
     let refs = truth["rows"].as_array().unwrap();
-    assert_eq!(refs.len(), 64);
+    assert_eq!(refs.len(), protocol.rows);
     let captures = folders.map(|dir| ordinary::capture(dir, refs, &projection, cap));
     let mut arms = Vec::new();
-    for (arm, (receipt, capture)) in ["frozen", "repeated", "diverse"].into_iter().zip(&captures) {
+    for (arm, (receipt, capture)) in protocol.arms.into_iter().zip(&captures) {
         let mut rows = Vec::new();
         for (i, (reference, observed)) in refs.iter().zip(capture).enumerate() {
             let target = ids(&reference["target"]);
@@ -169,12 +195,12 @@ pub fn run(packet: &Path, cap: usize, folders: [&Path; 3], output: &Path) {
         }
         arms.push(
             json!({"arm":arm,"receipt":receipt,"by_cohort":census(&rows),
-            "fact_pairs":paired(&rows),"rows":rows}),
+            "fact_pairs":paired(&rows, protocol.families, protocol.pairs),"rows":rows}),
         );
     }
     write(
         output,
-        &json!({"schema":"uor-r4.4407-wording-fact-grade/1",
+        &json!({"schema":protocol.grade_schema,
         "projection_sha256":truth["projection_sha256"],"truth_sha256":sha(&fs::read(truth_path).unwrap()),
         "cap":cap,"arms":arms}),
     );

@@ -1,9 +1,9 @@
 def require($x; $message): if $x then . else error($message) end;
 def states: [.carry_i32le_sha256,.shift_hist_i32le_sha256];
 def cell($id): ($perm[0].vocab_perm[$id] / 64 | floor);
-$teacher[0] as $t | $grade[0].arms[]|select(.arm==$arm)|
+($ARGS.named.position_count // 144) as $count | $teacher[0] as $t | $grade[0].arms[]|select(.arm==$arm)|
 require(.receipt.checkpoint_sha256==$t.checkpoint_sha256 and $t.all_gpu_feature_words_state_and_winners_match
-  and $t.prefixes==144 and ($t.teacher|length)==144 and ($joins|length)==144
+  and $t.prefixes==$count and ($t.teacher|length)==$count and ($joins|length)==$count
   and ($perm[0].vocab_perm|sort)==[range(4096)];"incomplete or unverified input") |
 .rows as $rows | [$joins[] as $j |
   $rows[$j.id] as $r | $t.teacher[$j.request] as $score |
