@@ -15,17 +15,17 @@ done_class: host
 ## Why it matters
 
 W2 classified the seed-1 Q4 read code as H_mixed, the third row of its registered sheet's decision table (`docs/harness/prep/m1-read-code-capacity-2026-10-17.md` §4.7). The sheet's next step for that row is "Code-utilization/capacity diagnostic; do not change the learning law yet". The M1 bar needs the exported model to beat the T2 successor table (6,300 of 14,287 on DEV). The trained model's prediction is a function of its 16-bit read code alone. So where the code loses target information decides the next M1 spend:
-- in admission: the candidate is the full-vector address key, `m1-address-key-full-vector` (#2834). Its item says the 5-value address key leaves "which cells open" largely to "arbitrary numbering", and the open cells are the writer's admitted cells;
+- in admission: the candidate is the full-vector address key, `m1-address-key-full-vector` (#54). Its item says the 5-value address key leaves "which cells open" largely to "arbitrary numbering", and the open cells are the writer's admitted cells;
 - in the code itself: a change to what the read encodes;
 - in too little TRAIN data: the full-TRAIN capture that W2 skipped.
 
-The Stage T item (`m1-bvg-k-stage-t-training`, #2836) is "only warranted if W2 blames the learning law (H_law)". This diagnostic supplies the evidence for that call; the call itself is a separate decision review.
+The Stage T item (`m1-bvg-k-stage-t-training`, #56) is "only warranted if W2 blames the learning law (H_law)". This diagnostic supplies the evidence for that call; the call itself is a separate decision review.
 
 ## What is missing
 
 **Outcome: complete.** The stored-capture diagnostic reproduced every W2 number exactly and answered all three registered questions: QA A1a, QB B2 and QC C1. Code-count admission scored 9,064 against the writer's 1,920 and the fixed frequent-cell list's 5,935; the sets are not load-matched, so this is not a load-controlled model result. The data-scaling projection was 3,552, below the H_law line, so the full-TRAIN G1 capture was declined. The code × query table scored 7,262 against the bigram's 6,300, showing information beyond the last token. These are host diagnostics on one checkpoint and DEV's 14,287 rows, not model scores ([record](../../labs/m1-w2-code-utilization/README.md)).
 
-The original pre-run text below described four unmeasured questions. They are now measured. The notebook-row write remains tracked separately as #3189; the sealed lab record and claude-95 REPORT hold the result.
+The original pre-run text below described four unmeasured questions. They are now measured. The notebook-row write remains tracked separately as UOR-Foundation/uor-r4#3189; the sealed lab record and claude-95 REPORT hold the result.
 
 ## Done when
 
@@ -35,7 +35,7 @@ The original pre-run text below described four unmeasured questions. They are no
 - The full-TRAIN GPU capture is either registered under its own pre-run review or declined, as the sheet's data-scaling question decides.
 - An instrument fault is recorded instead if any recomputed W2 number differs from the sealed record.
 
-**Observed outcome:** all three bands are recorded in the sealed record; G1 was declined and no precedence-0 fault occurred. The notebook-row tooling gap is #3189, not a reason to rerun the diagnostic.
+**Observed outcome:** all three bands are recorded in the sealed record; G1 was declined and no precedence-0 fault occurred. The notebook-row tooling gap is UOR-Foundation/uor-r4#3189, not a reason to rerun the diagnostic.
 
 ## How to start
 

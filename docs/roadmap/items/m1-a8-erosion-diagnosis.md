@@ -17,7 +17,7 @@ Tells the controller design whether the loss comes from the update moves, the re
 
 ## What is missing
 
-Claude owns a host-only diagnosis of why Relation reach fell from 1,351 to 551 at Q1, using retained checkpoints and move logs. It recomputes no admission and so far establishes no causal admission-loss conclusion (see the latest attribution correction on #2029). No paired DEV verdict, KEEP or fresh success exists; fresh remains sealed.
+Claude owns a host-only diagnosis of why Relation reach fell from 1,351 to 551 at Q1, using retained checkpoints and move logs. It recomputes no admission and so far establishes no causal admission-loss conclusion (see the latest attribution correction on #25). No paired DEV verdict, KEEP or fresh success exists; fresh remains sealed.
 
 The sources give these facts:
 
@@ -33,7 +33,7 @@ A diagnosis note from the retained checkpoints and move logs that states which c
 
 ## How to start
 
-1. Claude owns this diagnosis, so say on #2029 that you want to join before starting. Read `docs/labs/a8-dose-2026-10-19/README.md`, `docs/labs/address-cells-preflight-2026-10-19/README.md` and the latest attribution correction (`gh api repos/UOR-Foundation/uor-r4/issues/comments/6261186285 --jq .body`).
+1. Claude owns this diagnosis, so say on #25 that you want to join before starting. Read `docs/labs/a8-dose-2026-10-19/README.md`, `docs/labs/address-cells-preflight-2026-10-19/README.md` and the latest attribution correction (`gh api repos/UOR-Foundation/uor-r4/issues/comments/6261186285 --jq .body`).
 2. Find the retained data. The Q1 counters (attempted, candidate-cost-sensitive, accepted) are in `docs/labs/a8-dose-2026-10-19/evidence/relation-q1-summary.json` and `frozen-zero-q1-summary.json`. The 64-batch checkpoints and move logs are in the pod archive on the HF store (`vast-archive/vast-56670997/`, 442 payload files); see `docs/reference/storage.md` for how to fetch only what you need.
 3. Post a design note first, as the first deliverable. It must list each question the host data can answer, and for each claim say supported or not supported given that no admission is recomputed. It must separate three suspects: the update moves, the read, and the instrument. State the checkpoint-0 control the census must reproduce: the byte-equal checkpoint-0 tables and the G-Init pass (table equals the pin word for word).
 4. Write the census as a host tool in Rust, not Python, read-only on the retained files. Test it first on checkpoint 0 against the recorded placement facts. Then run it per 64-batch checkpoint for both arms and join it with the move-log counters. A run that moves or edits retained files is wrong.

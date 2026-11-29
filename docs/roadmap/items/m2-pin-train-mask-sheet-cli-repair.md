@@ -17,7 +17,7 @@ A FIT sheet is the authorization basis for later GPU work. A flag-only repair is
 
 ## What is missing
 
-Post-merge audit of #3300 found that the discrete sheet's Stage T and trunk commands omit required arguments and run trunk Step 0 before its checkpoint exists. The final M2 grounded-reply evaluation has no command, and the loop only repeats the earlier M1 Stage T/trunk recipe rather than demonstrating the M2 student runner. These are instrument defects, not model evidence.
+Post-merge audit of UOR-Foundation/uor-r4#3300 found that the discrete sheet's Stage T and trunk commands omit required arguments and run trunk Step 0 before its checkpoint exists. The final M2 grounded-reply evaluation has no command, and the loop only repeats the earlier M1 Stage T/trunk recipe rather than demonstrating the M2 student runner. These are instrument defects, not model evidence.
 
 ## Done when
 

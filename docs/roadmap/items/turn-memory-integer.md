@@ -11,7 +11,7 @@ notebook: docs/research/notebook/m4-serving.md
 scope: [crates/uor-r4-integer/src/wasm_serve.rs, crates/uor-r4-integer/src/wasm_bindgen_exports.rs, crates/uor-r4-integer/src/stack/memory.rs, crates/uor-r4-integer/src/fbs_snapshot.rs, crates/uor-r4-float-train/src/bin/fbs-snapshot.rs, crates/uor-r4-integer/src/stack/synthetic.rs, crates/uor-r4-integer/src/stack/mod.rs, crates/uor-r4-integer/src/stack/session.rs, crates/uor-r4-integer/src/stack/format.rs, crates/uor-r4-integer/src/stack/tests.rs, crates/uor-r4-integer/src/bin/fbs-export.rs, crates/uor-r4-integer/src/bin/fbs-toks.rs, crates/uor-r4-float-train/src/fbs_export.rs, crates/uor-r4-float-train/src/flock_read_memory.rs, crates/uor-r4-float-train/src/in_space_long.rs, crates/uor-r4-float-train/src/bin/train-in-space.rs, docs/harness/prep/turn-memory-integer*, docs/loop/tasks/turn-memory-integer/**, docs/research/notebook/m4-serving.md, docs/roadmap/items/turn-memory-integer.md]
 ---
 
-**November 17, 2026 · retired from the schedule under D68.** The integer session serves both FBS turn tables and accepts an explicit reply boundary. Real-checkpoint output, the registered controls and throughput comparison are still missing. P3/P4 under #4063 test native written state and replay. Reopen the original comparison when an accepted serving route needs this two-table FBS format and a bound real checkpoint. [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md) · [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [Session and boundary implementation](https://github.com/UOR-Foundation/uor-r4/pull/3446) · [Served-readout diagnostic](https://github.com/UOR-Foundation/uor-r4/pull/3616)
+**November 17, 2026 · retired from the schedule under D68.** The integer session serves both FBS turn tables and accepts an explicit reply boundary. Real-checkpoint output, the registered controls and throughput comparison are still missing. P3/P4 under #174 test native written state and replay. Reopen the original comparison when an accepted serving route needs this two-table FBS format and a bound real checkpoint. [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md) · [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [Session and boundary implementation](https://github.com/UOR-Foundation/uor-r4/pull/3446) · [Served-readout diagnostic](https://github.com/UOR-Foundation/uor-r4/pull/3616)
 
 ### Historical registration and evidence
 
@@ -23,7 +23,7 @@ The owner, 28 Oct 2026, in claude's chat: "determinism is still probably the goa
 
 [claude-161](../../loop/tasks/route-plus-memory/claude-161/REPORT.md)'s turn memory doubled reply openings, to `598.7 / 598.3` of 1,226, at no measured training cost. Its key and table are already exact integer ids. Only the move `n + w ⊙ (c − n)` is float, and the integer runtime has no memory.
 
-**Both tables, since claude-194** (amended by claude-196's decision, logged on #3392):
+**Both tables, since claude-194** (amended by claude-196's decision, logged on #89):
 - [claude-194](../../loop/tasks/turn-memory-reply/claude-194/REPORT.md) trained the memory's reply table, with cell A at both seeds: DEV `T̄` 11,526 / 11,415, against the opening table alone at 8,906 / 10,471.
 - It also showed that the trained trunk depends on the memory. With the memory taken out, it falls to 4,101 / 3,807 hits, below the empty-table control's 10,079 / 11,171.
 - So the served model needs both tables. Serving the opening table alone would serve a model that does not work.
@@ -120,4 +120,4 @@ step. See [deepseek-3](../../loop/tasks/turn-memory-integer/deepseek-3/REPORT.md
 
 - The owner's words, 28 Oct 2026, in claude's chat (quoted above).
 - [claude-161](../../loop/tasks/route-plus-memory/claude-161/REPORT.md) and the [pipeline map](../../model/pipeline-map.md).
-- [claude-194](../../loop/tasks/turn-memory-reply/claude-194/REPORT.md), and [claude-196](../../loop/tasks/turn-memory-integer/claude-196/ORDER.md)'s decision to serve both tables (#3392).
+- [claude-194](../../loop/tasks/turn-memory-reply/claude-194/REPORT.md), and [claude-196](../../loop/tasks/turn-memory-integer/claude-196/ORDER.md)'s decision to serve both tables (#89).

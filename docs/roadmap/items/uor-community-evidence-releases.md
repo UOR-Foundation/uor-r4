@@ -41,7 +41,7 @@ Nothing for this item. Both actual public releases target protected `main` merge
 
 ## Sources
 
-- Issue #3475 and `projects/uor-cuda-inverted-file/OUTREACH.md`
-- Issue #3486 and `docs/telemetry/model-artifact-convention.md`
+- Issue #118 and `projects/uor-cuda-inverted-file/OUTREACH.md`
+- Issue #122 and `docs/telemetry/model-artifact-convention.md`
 - `docs/loop/tasks/uor-cuda-inverted-file/kimi-3/REPORT.md`
 - `docs/labs/uor-telemetry/collector-results.json`

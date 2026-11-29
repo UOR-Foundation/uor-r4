@@ -22,7 +22,7 @@ On the M1, a served token is 3.73 ms (265 tok/s). The six layers are 98.6% of it
 
 - **The layer split.** Each block holds three route gathers (`stack_fbs_gather`) and either the recurrence core or the gated product and requantization. Which part dominates is not measured.
 - **Vector kernels for the FBS step.** `stack_step_fbs` is scalar.
-  - `stack/simd.rs` holds the WASM-SIMD forms of the dense-map step's inner loop (`stack_gemv_pairs` in `kernels.rs`; Arm T, #1172).
+  - `stack/simd.rs` holds the WASM-SIMD forms of the dense-map step's inner loop (`stack_gemv_pairs` in `kernels.rs`; Arm T, UOR-Foundation/uor-r4#1172).
   - The older frozen engine's NEON and AVX2 kernels are in `crates/uor-r4-simd` (the map, stage 11, through `docs/products/desktop-client.md`).
   - Neither runs in the FBS step.
 - **What the audit allows.** `scripts/audit_zero_matmul_serving.py --stack` refuses every multiply-class instruction, NEON forms included (`mul`, `mla`, `sdot`, `smull`…), and every float instruction, `fmov` transfers among them. Integer lane adds, absolute differences, loads and stores are not on its list, nor are `umov` and `smov`.

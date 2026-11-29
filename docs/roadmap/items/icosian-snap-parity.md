@@ -53,6 +53,6 @@ Parity against `docs/evidence/s1-4-snap-parity-2026-09-29.json` (the sealed reco
 
 ## Cost
 
-The parity run needs the S4-arm artifact and the chat-v0 held-out set, which I do not have. The kernel and the native audit are in PR #2654.
+The parity run needs the S4-arm artifact and the chat-v0 held-out set, which I do not have. The kernel and the native audit are in PR UOR-Foundation/uor-r4#2654.
 
 </details>

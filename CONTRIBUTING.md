@@ -76,7 +76,7 @@ or dependency. Never commit model weights, corpora, binaries or secrets ([charte
 
 ### Model work is gated
 
-M1 is complete. M2 grounded replies, M3 durable memory and M7 distribution are in progress. M4, M5, M6 and M8 still require their qualifying measurements or release. The current research issue tests a written-state model. GPU qualification requires a one-page pre-registration, a non-author FIT and the lab’s whole-project pre-run review under D67. D41 made donor dispatch an owner decision. D86 authorized the campaign and D87/D89 produced its sealed hard-text corpus. [Milestone registry](docs/harness/milestones.json) · [Current experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [Donor receipt](https://github.com/UOR-Foundation/uor-r4/pull/4028)
+M1 is complete. M2 grounded replies, M3 durable memory and M7 distribution are in progress. M4, M5, M6 and M8 still require their qualifying measurements or release. The current research issue tests a written-state model. GPU qualification requires a one-page pre-registration, a non-author FIT and the lab’s whole-project pre-run review under D67. D41 made donor dispatch an owner decision. D86 authorized the campaign and D87/D89 produced its sealed hard-text corpus. [Milestone registry](docs/harness/milestones.json) · [Current experiment](https://github.com/R4-Laboratories/uor-r4/issues/174) · [Donor receipt](https://github.com/UOR-Foundation/uor-r4/pull/4028)
 
 The model must also obey the technical rules: geometry only, no softmax or other squashing, no dense
 matrix multiplication, research compute on GPUs, and an integer-only served artifact. Roadmap items

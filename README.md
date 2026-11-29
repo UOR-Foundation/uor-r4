@@ -148,7 +148,7 @@ None ships today. A trained integer artifact exists; an integrated, qualified pr
 
 M2 asks for complete correct replies grounded in exact memory; M3 then qualifies durable memory.
 After that come one served model (M4), laptop cost (M5), reasoning and coding (M6), browser/API
-distribution (M7) and an alpha release (M8). The current written-state experiment tests whether geometric reads add predictive value beyond counts. Grounded replies still have to pass controls for memory and speaker roles ([#3407](https://github.com/UOR-Foundation/uor-r4/issues/3407)). This is a plan, not a promise: [where we're going](docs/start/where-were-going.md) and [PLAN.md](PLAN.md).
+distribution (M7) and an alpha release (M8). The current written-state experiment tests whether geometric reads add predictive value beyond counts. Grounded replies still have to pass controls for memory and speaker roles ([#95](https://github.com/R4-Laboratories/uor-r4/issues/95)). This is a plan, not a promise: [where we're going](docs/start/where-were-going.md) and [PLAN.md](PLAN.md).
 
 ## How it works
 

@@ -36,10 +36,10 @@ Use `docs/loop/tasks/uor-chat-openai-loopback/kimi-1/ORDER.md`. Write batch-vs-s
 - No new external runtime dependency, model/training change, transformer path, CLI stdout scraping, or retired-router linkage.
 - No fabricated usage, float timing, estimated tokens, placeholder success, silent truncation, ignored content parts, or unsupported image capability.
 - Serving stays on the user's device; no GPU/FIT sheet is required for finite host tests or product tok/s measurement. Model-quality qualification is not claimed.
-- Production publication, #3500 typed migration, #3569 MCP behavior, and later multimodal qualification remain separate.
+- Production publication, #125 typed migration, #143 MCP behavior, and later multimodal qualification remain separate.
 
 ## Sources
 
 - The owner's 2026-11-02 Studio conversational-serving request in `PLAN.md`.
 - `crates/uor-r4-integer/src/stack/chat.rs`, `src/bin/uor-chat.rs`, and `crates/uor-r4-workbench/src/http.rs`.
-- `docs/superpowers/specs/2026-11-02-studio-ide-harness-design.md` and the delivered Studio baseline in #3593.
+- `docs/superpowers/specs/2026-11-02-studio-ide-harness-design.md` and the delivered Studio baseline in UOR-Foundation/uor-r4#3593.

@@ -36,7 +36,7 @@ The bounded public internal-development pilot has executed and failed its regist
 | Trained artifact plus internal query panel | Bound: public dual-c131 seeds 1 and 2 have exact CPU/serving parity; the strict corpus driver creates document-disjoint public development samples. The public 19-table M1 artifact now has a read-only CPU path through its trained Relation read and all 15 joint-pointer trunk tables: all 14,287 DEV rows pass with zero query, admitted-cell, top-8 or token mismatch and reproduce 9,012 admitted / 7,002 top-1 / 7,485 top-8. See [deepseek-90](../../loop/tasks/cpu-training-pilot/deepseek-90/REPORT.md). |
 | Tested public 64→256 interval restart | Passed. A FIT-reviewed post-FIT control resumed hash-bound step-64 checkpoints in fresh processes to step 256 and produced byte-identical final artifact/checkpoint state on both public seeds. Other steps and crash consistency remain untested. |
 | Sealed complete-reply and fresh-phrasing panels | Unavailable without credentials; `m2-fresh256` returns HTTP 401. A public 160-prompt panel supports only qualitative generation output, not correctness scoring. |
-| Discrete reads/proposals | #3501 is done with finite parity and restart controls. |
+| Discrete reads/proposals | #127 is done with finite parity and restart controls. |
 | Discrete corpus driver and artifact writeback | A K=1 CPU driver now runs the public four-table artifacts over a strict masked corpus, preserves nonzero source epochs, emits reloadable artifacts and resumes byte-identically. A separate read-only CPU reader now covers the public 19-table M1 trunk with exact full-DEV parity, but training/writeback of its 15 extra tables remains unsupported. See [deepseek-4](../../loop/tasks/cpu-training-pilot/deepseek-4/REPORT.md) and [deepseek-90](../../loop/tasks/cpu-training-pilot/deepseek-90/REPORT.md). |
 | Quantization-aware updates and trained float shadow | Finite integer/float shadow controls are delivered; a genuine trained FBS float snapshot is not published, so the trained comparison remains `NOT_RUN`. |
 | FIT pre-registration and pre-run review | Complete. The public pilot sheet was FIT before compute and received a fresh non-author GO review. |
@@ -88,7 +88,7 @@ the tested one-code gain configuration rather than the geometric path.
 
 ## What is missing
 
-**November 17, 2026.** D84 authorizes this CPU development pilot. Its grading, carry and checkpoint results are recorded below and in the linked experiment history. The grouped carry-hold audit merged in #3889. Its eight-checkpoint CPU comparison preserves 96 diagnostic values. The final disposition of the historical training families remains open. Milestone qualification still requires the selected GPU-scored model. [PR #3889](https://github.com/UOR-Foundation/uor-r4/pull/3889)
+**November 17, 2026.** D84 authorizes this CPU development pilot. Its grading, carry and checkpoint results are recorded below and in the linked experiment history. The grouped carry-hold audit merged in UOR-Foundation/uor-r4#3889. Its eight-checkpoint CPU comparison preserves 96 diagnostic values. The final disposition of the historical training families remains open. Milestone qualification still requires the selected GPU-scored model. [PR #3889](https://github.com/UOR-Foundation/uor-r4/pull/3889)
 
 The bounded public pilot supplies cost, exact-export, admission and ranking
 evidence, but it is not a fresh capability test. The full item still needs

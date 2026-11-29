@@ -31,7 +31,7 @@ The accepted M1 model is prediction-only. Executable work uses labelled `ReplayM
 - The test-only API requires both opt-ins and is absent from the default build; page load makes zero external requests and new agent secrets never enter `localStorage`. The existing provider-key store remains unchanged and is not copied into IndexedDB.
 - Independent task and exact-head reviews, required GitHub checks, protected merges and fresh-main verification complete. Local acceptance evidence and a handoff identify actual executed checks and every `NOT_RUN`/`UNVERIFIED` row.
 
-The older `studio-ide-harness` acceptance (#3569) remains open and unchanged, including its same-Rust-runtime, hosted-service and broader requirements; this item does not satisfy them. Hosted services/integrations, real R4 generation, useful-model evaluation, production publication and full Cursor parity are `NOT_RUN`, not implied by fixture or exact-arithmetic checks.
+The older `studio-ide-harness` acceptance (#143) remains open and unchanged, including its same-Rust-runtime, hosted-service and broader requirements; this item does not satisfy them. Hosted services/integrations, real R4 generation, useful-model evaluation, production publication and full Cursor parity are `NOT_RUN`, not implied by fixture or exact-arithmetic checks.
 
 ## Cancel if
 
@@ -41,11 +41,11 @@ The approved browser-owned runtime can be supplied by an existing current implem
 
 Read the approved [design](../../superpowers/specs/2026-11-09-cursor-hosted-studio-upgrade-design.md), [23-task plan](../../superpowers/plans/2026-11-09-cursor-hosted-studio-upgrade.md), and the [parent registration record](../../loop/tasks/studio-ide-harness/kimi-19/ORDER.md). After official issue sync, read the active `docs/loop/tasks/studio-cursor-hosted/` ORDER created at the merged item base; do not recreate a self-item registration ORDER. Execute serially from the contract and protected baseline through shell/composer, browser runtime/persistence, optional companion transport, review/editor and final local acceptance. Run the real loopback streaming experiment before choosing NDJSON or polling. Do not start either gated appendix.
 
-Registration found no other open PR touching Studio source, Tauri or product-document paths. Later #3569 work and this item's active ORDERs must be disjoint on overlapping paths; the loop's scope/claim checks enforce that coordination without changing #3569's status or acceptance.
+Registration found no other open PR touching Studio source, Tauri or product-document paths. Later #143 work and this item's active ORDERs must be disjoint on overlapping paths; the loop's scope/claim checks enforce that coordination without changing #143's status or acceptance.
 
 ## Rules that apply
 
-- Do not edit `crates/uor-r4-api/**`, model/engine/worker/tokenizer implementations, `services/**`, `.github/**`, rendered STATE/HANDOFF, #3569, the owner's checkout, or another lab's work.
+- Do not edit `crates/uor-r4-api/**`, model/engine/worker/tokenizer implementations, `services/**`, `.github/**`, rendered STATE/HANDOFF, #143, the owner's checkout, or another lab's work.
 - Keep `LifecycleStore` for legacy shell/session/model state and `AgentStore` as the sole task/run/event/cursor owner. The host never owns the task loop or task store.
 - No new default runtime dependency, Electron, Monaco, node-pty, EventSource, second listener, public endpoint or real credential. Do not give the page a host MAC key.
 - Preserve all unique evidence and local work. No production publish, destructive cleanup, paid compute or capability claim beyond executed host/browser checks.
@@ -53,5 +53,5 @@ Registration found no other open PR touching Studio source, Tauri or product-doc
 ## Sources
 
 - Owner direction: "I approve of this plan, please implement it end to end autonomously" (Kimi chat, 2026-11-09).
-- The revised Cursor-hosted design and implementation plan; merged research/design PR #3912.
-- Existing `studio-ide-harness` (#3569), neutral Studio/PTY delivery and protected typed-shell regression suites.
+- The revised Cursor-hosted design and implementation plan; merged research/design PR UOR-Foundation/uor-r4#3912.
+- Existing `studio-ide-harness` (#143), neutral Studio/PTY delivery and protected typed-shell regression suites.

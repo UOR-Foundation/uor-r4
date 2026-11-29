@@ -13,7 +13,7 @@ scope: [crates/uor-r4-integer/**, crates/uor-r4-object-store/**, docs/mechanisms
 
 ## Why it matters
 
-M3 is the claim that a conversation can be stored and come back exactly, with answers staying grounded in what was said (issue #2031). The memory pieces exist but have only been tested on fixtures, so no result yet says that a trained model uses its memory. This item turns them into one measured verdict on the selected native model, and `m4-export-uorlut01-cli` depends on it. Background: [exact memory](../../mechanisms/exact-memory.md).
+M3 is the claim that a conversation can be stored and come back exactly, with answers staying grounded in what was said (issue #27). The memory pieces exist but have only been tested on fixtures, so no result yet says that a trained model uses its memory. This item turns them into one measured verdict on the selected native model, and `m4-export-uorlut01-cli` depends on it. Background: [exact memory](../../mechanisms/exact-memory.md).
 
 ## What is missing
 

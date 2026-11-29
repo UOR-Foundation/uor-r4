@@ -50,7 +50,7 @@ the native `uor_r4_image` content part. Its positioned signed Q12 R4 vectors
 enter the ordinary prompt and context preflight; the representation can
 therefore consume context or produce a truthful 413, but it is not a trained
 visual reader. Ordinary `image_url` and image generation/edit families remain
-501. At that stage the Studio Canvas and issue #3619 remained open.
+501. At that stage the Studio Canvas and issue #153 remained open.
 
 ## Delivered child: Studio Canvas input
 
@@ -106,7 +106,7 @@ semantics.
   learned captioner, external vision model, semantic label or
   visual-understanding claim.
 - Preserve the native artifact, existing text/WASM/custom-provider paths,
-  loopback admission/token rules, exact request bounds and #3500/#3569
+  loopback admission/token rules, exact request bounds and #125/#3569
   acceptance tracks.
 - No production publish, paid provider, committed image corpus/binary fixture,
   persisted image blob, silent truncation or unsupported image success.
@@ -122,6 +122,6 @@ failure or the no-visual-understanding boundary.
 - The owner's conversational Studio request in `PLAN.md` and the approved
   Task 4 image-decomposition plan.
 - [Studio conversational composer](../../loop/tasks/studio-conversational-composer/kimi-1/REPORT.md)
-  and native service #3606 / #3595.
+  and native service UOR-Foundation/uor-r4#3606 / #149.
 - `crates/uor-r4-integer/src/openai.rs`, `loopback.rs`,
   `web/studio/assets/js/composer_input.js` and `studio_api.js`.

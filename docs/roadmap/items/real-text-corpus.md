@@ -13,7 +13,7 @@ scope: [crates/uor-r4-training/Cargo.toml, crates/uor-r4-training/src/lib.rs, cr
 
 ## Why it matters
 
-Every corpus and panel so far is the templated M-world. claude-202's census found 75–78% of DEV's and Fresh V2's replies verbatim in TRAIN, so a scale probe on it measures how fast a model memorizes templates, not how it scales on language. The decided order (#2028 6634218223) puts a real-text corpus before P5, so that P5's slope is read on real text, with the templated data kept as one contrast cell.
+Every corpus and panel so far is the templated M-world. claude-202's census found 75–78% of DEV's and Fresh V2's replies verbatim in TRAIN, so a scale probe on it measures how fast a model memorizes templates, not how it scales on language. The decided order (#24 6634218223) puts a real-text corpus before P5, so that P5's slope is read on real text, with the templated data kept as one contrast cell.
 
 ## What is missing
 
@@ -78,6 +78,6 @@ Unpack OASST2 with `gunzip -k` into the unit's `local/<lab>/`. Fetch one Wikiped
 
 ## Sources
 
-- Casey's download approval, 5 Nov, in claude's chat (quoted above), logged on #2028 (6650617655).
-- The decided order, #2028 6634218223 (the real-text corpus before P5, human-written only).
-- claude-202's census (`one-model-end-to-end`, #3407) for the verbatim share of the templated panels.
+- Casey's download approval, 5 Nov, in claude's chat (quoted above), logged on #24 (6650617655).
+- The decided order, #24 6634218223 (the real-text corpus before P5, human-written only).
+- claude-202's census (`one-model-end-to-end`, #95) for the verbatim share of the templated panels.
