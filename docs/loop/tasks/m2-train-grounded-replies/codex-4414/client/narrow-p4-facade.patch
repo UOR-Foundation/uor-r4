@@ -1,0 +1,98 @@
+--- a/crates/uor-r4-integer/Cargo.toml
++++ b/crates/uor-r4-integer/Cargo.toml
+@@ -25,6 +25,7 @@
+ # Opt-in ordinary chat through the prepared UORBFY04 transition.
+ butterfly-v4-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+ p4-only-client = ["chat-client", "dep:uor-r4-count-runtime"]
++p4-ordinary-only = ["p4-only-client"]
+ # Read-only replay for the frozen post-period experiment.
+ postperiod-diagnostic = []
+ # Cold replay of the two frozen source-choice releases.
+--- a/crates/uor-r4-integer/src/native_geometry.rs
++++ b/crates/uor-r4-integer/src/native_geometry.rs
+@@ -14,6 +14,12 @@
+ #[cfg(all(feature = "p4-only-client", feature = "serving-wasm"))]
+ compile_error!("the P4-only client excludes the historical serving-wasm executor graph");
+ 
++#[cfg(all(
++    feature = "p4-ordinary-only",
++    any(feature = "butterfly-v3-client", feature = "butterfly-v4-client")
++))]
++compile_error!("the P4-only client excludes the Butterfly executor graphs");
++
+ // #1172: the preserved D11 integer/stack serving runtime compiles as this
+ // crate's modules only when the `serving-wasm` feature is explicitly selected
+ // (the #1172 WASM target). The native qualification graph never selects that
+@@ -50,39 +56,39 @@
+ pub mod paired_role;
+ pub mod ordered_role;
+ pub mod relation_retrieval;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod fbs_address;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod fbs_pair_rows;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod fbs_snapshot;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod place_asks;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod pair_experts;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod geometric_potential;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod geometric_span;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod geometric_value;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod h4_classifier;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod h4_tables;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod lawful_likelihood;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod m6_ablation;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod m6_exact_arithmetic;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod math;
+ 
+ #[cfg(not(feature = "serving-wasm"))]
+ #[path = "config_metadata.rs"]
+ pub mod config;
+-#[cfg(not(feature = "serving-wasm"))]
++#[cfg(not(any(feature = "serving-wasm", feature = "p4-ordinary-only")))]
+ pub mod report_output;
+ #[cfg(not(feature = "serving-wasm"))]
+ pub use config::ReadGeometry;
+--- a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
++++ b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+@@ -22,6 +22,7 @@
+ };
+ use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
+ 
++#[cfg(not(feature = "p4-ordinary-only"))]
+ #[path = "uor_chat/exact_suffix.rs"]
+ mod exact_suffix;
+ 
+@@ -268,6 +269,7 @@
+ }
+ 
+ pub(super) fn main() {
++    #[cfg(not(feature = "p4-ordinary-only"))]
+     if exact_suffix::try_main() {
+         return;
+     }
