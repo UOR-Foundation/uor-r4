@@ -51,20 +51,49 @@ fn cuda_position_stack_arrays_are_byte_packed() {
 #[test]
 fn snapshot_loader_delegates_position_step_bounds_to_cuda_validate() {
     let source = include_str!("../src/device.rs");
-    let body = source
-        .split("pub fn from_snapshot")
+    let wrapper = source
+        .split("pub fn from_snapshot(")
         .nth(1)
         .expect("from_snapshot exists")
+        .split("pub fn from_snapshot_for_qualification(")
+        .next()
+        .expect("the qualification loader follows from_snapshot");
+    assert!(
+        wrapper.contains("Self::from_snapshot_with_provenance(snapshot, ordinal, true)"),
+        "from_snapshot must load through from_snapshot_with_provenance with provenance required"
+    );
+    let body = source
+        .split("fn from_snapshot_with_provenance(")
+        .nth(1)
+        .expect("from_snapshot_with_provenance exists")
         .split("fn gpu_spec")
         .next()
-        .expect("gpu_spec follows from_snapshot");
+        .expect("gpu_spec follows from_snapshot_with_provenance");
+    // The Pick read admits only position words 1 and 3, so it must see its
+    // position at construction; every other read is built with None.
     assert!(
-        body.contains("snapshot.normalization_mode,\n            None,\n            snapshot.seed,"),
-        "from_snapshot must construct base Device with None so discrete_validate checks position_steps on CUDA"
+        body.contains("ReadSpec::Pick => snapshot.position.clone(),\n            _ => None,"),
+        "from_snapshot must construct base Device with None for every read but Pick so discrete_validate checks position_steps on CUDA"
     );
     assert!(
-        body.contains("model.position_steps = model.stream.clone_htod(&position_words)"),
-        "from_snapshot must upload snapshot position words to model.position_steps before discrete_validate"
+        body.contains(
+            "snapshot.normalization_mode,\n            construction_position,\n            snapshot.seed,"
+        ),
+        "from_snapshot must build the base Device with that construction position"
+    );
+    let upload = body
+        .find("model.position_steps = model.stream.clone_htod(&position_words)")
+        .expect("from_snapshot must upload snapshot position words to model.position_steps");
+    let validate = body
+        .find("launch_builder(&model.kernels.validate)")
+        .expect("from_snapshot must run discrete_validate");
+    let validate_args = body[validate..]
+        .split("launch.launch(")
+        .next()
+        .expect("discrete_validate launch arguments");
+    assert!(
+        upload < validate && validate_args.contains(".arg(&model.position_steps)"),
+        "from_snapshot must upload position_steps before discrete_validate and pass them to it"
     );
     assert!(
         source.contains("mod position_device_tests"),

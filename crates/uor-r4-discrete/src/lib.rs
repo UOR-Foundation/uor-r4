@@ -483,6 +483,51 @@ mod tests {
                 ),
                 1,
             ),
+            // Two reads that share the method name and cannot update a model.
+            // The S4 source gate rescores a serving pick's scratch scores,
+            // and the Q31 first-pick read is the host reference for its CUDA
+            // read. Both take `&self` and hold no model, proposal or corpus
+            // admission.
+            (
+                (
+                    "kn_ceiling/runtime/p4_serving.rs".into(),
+                    ["gate", ".", "apply", "("].concat(),
+                ),
+                1,
+            ),
+            (
+                (
+                    "kn_ceiling/runtime/s4_source.rs".into(),
+                    [
+                        "let trace = gate",
+                        ".",
+                        "apply",
+                        "(mode, 1, role_scores, source_pos, &history, &mut scores);",
+                    ]
+                    .concat(),
+                ),
+                1,
+            ),
+            (
+                (
+                    "native_vector_device.rs".into(),
+                    [
+                        "Ok(read",
+                        ".",
+                        "apply",
+                        "(stream, ids, table, batch, time)?)",
+                    ]
+                    .concat(),
+                ),
+                1,
+            ),
+            (
+                (
+                    "native_vector_device.rs".into(),
+                    ["restored", ".", "apply", "(&stream, &ids, &table, 1, 4)?"].concat(),
+                ),
+                1,
+            ),
         ]);
         assert_eq!(
             observed, expected,
