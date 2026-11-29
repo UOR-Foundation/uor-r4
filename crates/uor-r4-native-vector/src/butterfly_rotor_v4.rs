@@ -35,6 +35,45 @@ use crate::{Error, Result};
 /// Lossless binary artifact magic header for V4.
 pub const UORBFY04_MAGIC: &[u8; 8] = b"UORBFY04";
 pub const UORBFY04_VERSION: u32 = 1;
+
+/// Carry band code `0`: no bands. It writes the header byte every earlier artifact has.
+pub const CARRY_BAND_NONE: u8 = 0;
+/// Carry band code `1`: carry quaternion `q` has band `s = q mod 8` and writes at most
+/// `2^-s` of its state per token.
+pub const CARRY_BAND_OCTAVE: u8 = 1;
+/// Gate bias a banded model starts from: `z = 1.0`, so `g = 1/2` before the band shift and
+/// class `s` starts at write rate `2^-(s+1)`, the ladder `GATE_BIAS_INIT_Q15` gives.
+pub const CARRY_BAND_GATE_BIAS_Q15: i16 = Q15_MAX_I16;
+
+/// Band shifts for carry classes `q mod 8`, four bits each, class `0` in the low nibble.
+/// `None` for a code this build does not know.
+pub const fn carry_band_nibbles(code: u8) -> Option<u32> {
+    match code {
+        CARRY_BAND_NONE => Some(0),
+        CARRY_BAND_OCTAVE => Some(0x7654_3210),
+        _ => None,
+    }
+}
+
+/// Band shift of carry quaternion `q` under packed `nibbles`.
+#[inline]
+pub const fn carry_band_shift(nibbles: u32, q: usize) -> u32 {
+    (nibbles >> ((q & 7) * 4)) & 0xF
+}
+
+/// The carry write gate and its slope after the band: `(g >> s, dg/dz >> s)`.
+/// Both are non-negative, so the shift is a plain floor.
+#[inline]
+pub fn carry_gate_q15(z_g: i32, band_shift: u32) -> (i32, i32) {
+    let (g, dg_dz) = stereographic_gate_q15(z_g);
+    (g >> band_shift, dg_dz >> band_shift)
+}
+
+/// Forward half of [`carry_gate_q15`], bit-identical to its first value.
+#[inline]
+pub fn carry_gate_forward_q15(z_g: i32, band_shift: u32) -> i32 {
+    stereographic_gate_forward_q15(z_g) >> band_shift
+}
 /// Number of causal taps in the `O(D)` depthwise shift-mix (`t, t-1, ..., t-7`).
 pub const SHIFT_MIX_TAPS_V4: usize = 8;
 /// Maximum supported parallel `ReGLU` butterfly FFN branches per layer.
@@ -385,6 +424,8 @@ pub struct ButterflyV4Layer {
 pub struct ButterflyV4Model {
     pub cfg: ButterflyV4Config,
     pub step: u64,
+    /// Carry band code (`CARRY_BAND_*`), one header byte of the artifact.
+    pub carry_band_code: u8,
     /// Bijection `token_id -> slot ∈ 0..4096`.
     pub vocab_perm: Vec<u16>,
     /// Inverse bijection `slot -> token_id`.
@@ -902,6 +943,7 @@ impl ButterflyV4Model {
         Ok(Self {
             cfg,
             step: 0,
+            carry_band_code: CARRY_BAND_NONE,
             vocab_perm,
             vocab_inv,
             embeddings,
@@ -912,6 +954,27 @@ impl ButterflyV4Model {
             head_proj_fine,
             layers,
         })
+    }
+
+    /// Packed band shifts of this model, or an error for a code this build does not know.
+    pub fn carry_band_nibbles(&self) -> Result<u32> {
+        carry_band_nibbles(self.carry_band_code)
+            .ok_or_else(|| invalid(format!("unknown carry band code {}", self.carry_band_code)))
+    }
+
+    /// Give a freshly initialised model carry band `code`. A banded model restarts every gate
+    /// bias at `CARRY_BAND_GATE_BIAS_Q15`; call this before training, never on trained weights.
+    pub fn init_carry_bands(&mut self, code: u8) -> Result<()> {
+        if carry_band_nibbles(code).is_none() {
+            return Err(invalid(format!("unknown carry band code {code}")));
+        }
+        self.carry_band_code = code;
+        if code != CARRY_BAND_NONE {
+            for layer in &mut self.layers {
+                layer.gate_bias_q15.fill(CARRY_BAND_GATE_BIAS_Q15);
+            }
+        }
+        Ok(())
     }
 
     pub fn set_vocab_perm(&mut self, perm: Vec<u16>) -> Result<()> {
@@ -979,6 +1042,7 @@ impl ButterflyV4Model {
             return Err(invalid("session layer count mismatch"));
         }
         let n_quats = dim / 4;
+        let band = self.carry_band_nibbles()?;
         let inp_slot = usize::from(self.vocab_perm[usize::from(token)]);
         let emb_row = &self.embeddings[inp_slot * dim..(inp_slot + 1) * dim];
         let mut x: Vec<i32> = emb_row.iter().map(|&v| i32::from(v)).collect();
@@ -1025,7 +1089,7 @@ impl ButterflyV4Model {
                 let kq = unit_quat_wide_q15(key_y[b + 1], key_y[b + 2], key_y[b + 3]);
                 let qq = unit_quat_wide_q15(qry_y[b + 1], qry_y[b + 2], qry_y[b + 3]);
                 let z_g = clamp_act(rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
-                let (g, _) = stereographic_gate_q15(z_g);
+                let (g, _) = carry_gate_q15(z_g, carry_band_shift(band, q));
                 let keep = i64::from(Q15_ONE - g);
                 let g64 = i64::from(g);
 
@@ -1244,6 +1308,7 @@ impl ButterflyV4Model {
         }
         let seq_len = tokens.len() - 1;
         let n_quats = dim / 4;
+        let band = self.carry_band_nibbles()?;
         let total_head_shift = Self::head_dot_shift(dim);
         let half_head = 1i64 << (total_head_shift - 1);
         let eos_shift = sft_eos_shift.min(4);
@@ -1522,7 +1587,7 @@ impl ButterflyV4Model {
                     let qq = unit_quat_wide_q15(lc.qry_y[b + 1], lc.qry_y[b + 2], lc.qry_y[b + 3]);
                     let z_g =
                         clamp_act(lc.rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
-                    let (g, dg_dz) = stereographic_gate_q15(z_g);
+                    let (g, dg_dz) = carry_gate_q15(z_g, carry_band_shift(band, q));
                     let keep = i64::from(Q15_ONE - g);
                     let g64 = i64::from(g);
 
@@ -2136,7 +2201,8 @@ impl ButterflyV4Model {
         out.extend_from_slice(&(self.cfg.pkm_sub_keys as u32).to_le_bytes());
         let (lc, lp) = self.cfg.loss_kind.code();
         out.push(lc);
-        out.extend_from_slice(&[0u8; 3]);
+        out.push(self.carry_band_code);
+        out.extend_from_slice(&[0u8; 2]);
         out.extend_from_slice(&lp.to_le_bytes());
         out.extend_from_slice(&self.step.to_le_bytes());
         out.extend_from_slice(&self.cfg.seed.to_le_bytes());
@@ -2269,7 +2335,11 @@ impl ButterflyV4Model {
             .get(cur..cur + 4)
             .ok_or_else(|| invalid("truncated loss header"))?;
         let loss_code = loss_hdr[0];
-        if loss_hdr[1..4] != [0, 0, 0] {
+        let carry_band_code = loss_hdr[1];
+        if carry_band_nibbles(carry_band_code).is_none() {
+            return Err(invalid(format!("unknown carry band code {carry_band_code}")));
+        }
+        if loss_hdr[2..4] != [0, 0] {
             return Err(invalid("nonzero reserved padding bytes in UORBFY04 header"));
         }
         cur += 4;
@@ -2404,6 +2474,7 @@ impl ButterflyV4Model {
         Ok(Self {
             cfg,
             step,
+            carry_band_code,
             vocab_perm,
             vocab_inv,
             embeddings,
@@ -2826,6 +2897,8 @@ impl ButterflyV4FastSession {
 
 pub struct ButterflyV4Prepared {
     pub cfg: ButterflyV4Config,
+    /// Packed carry band shifts of the source model.
+    carry_band: u32,
     head_shift: u32,
     vocab_perm: Vec<u16>,
     vocab_inv: Vec<u16>,
@@ -2984,6 +3057,7 @@ impl ButterflyV4Prepared {
             .collect();
         Ok(Self {
             cfg: m.cfg,
+            carry_band: m.carry_band_nibbles()?,
             head_shift: ButterflyV4Model::head_dot_shift(m.cfg.dim),
             vocab_perm: m.vocab_perm.clone(),
             vocab_inv: m.vocab_inv.clone(),
@@ -3084,7 +3158,7 @@ impl ButterflyV4Prepared {
                 let qq = unit_quat_wide_fast_v4(s.qry_y[b + 1], s.qry_y[b + 2], s.qry_y[b + 3]);
                 let z_g =
                     clamp_act(s.rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
-                let g = stereographic_gate_forward_q15(z_g);
+                let g = carry_gate_forward_q15(z_g, carry_band_shift(self.carry_band, q));
                 let keep = i64::from(Q15_ONE - g);
                 let g64 = i64::from(g);
 
@@ -3754,5 +3828,237 @@ mod tests {
             let (y_ref, _) = rmsnorm_forward_fast_q15(&x, &gains);
             assert_eq!(y, y_ref, "dim={dim} spike={spike} gain={gain}");
         }
+    }
+
+    #[test]
+    fn v4_carry_band_table_ladder_and_gate_slope() {
+        assert_eq!(carry_band_nibbles(CARRY_BAND_NONE), Some(0));
+        assert_eq!(carry_band_nibbles(2), None);
+        let octave = carry_band_nibbles(CARRY_BAND_OCTAVE).unwrap();
+        for q in 0..64usize {
+            assert_eq!(carry_band_shift(0, q), 0);
+            assert_eq!(carry_band_shift(octave, q), (q % 8) as u32);
+        }
+        // A banded model starts class `s` on the unbanded ladder (1/2, 1/4, ..., 1/256)
+        // and can never write more than `2^-s`.
+        for s in 0..8u32 {
+            let banded = carry_gate_q15(i32::from(CARRY_BAND_GATE_BIAS_Q15), s).0;
+            let ladder = stereographic_gate_q15(i32::from(GATE_BIAS_INIT_Q15[s as usize])).0;
+            assert!((banded - ladder).abs() <= 2, "class {s}: banded {banded}, ladder {ladder}");
+            assert!(carry_gate_q15(TANGENT_CLAMP_V3, s).0 <= Q15_ONE >> s);
+        }
+        // The slope handed to the backward pass is the slope of the banded gate itself:
+        // a central difference of `g >> s` against `dg >> s`, on the classes Q15 resolves.
+        let delta = 1024i32;
+        for s in 0..5u32 {
+            for z in (4096..6 * Q15_ONE).step_by(3001) {
+                let (g, dg) = carry_gate_q15(z, s);
+                assert_eq!(g, carry_gate_forward_q15(z, s));
+                let fd = i64::from(carry_gate_q15(z + delta, s).0 - carry_gate_q15(z - delta, s).0);
+                let want = (i64::from(dg) * i64::from(2 * delta)) >> Q15_SHIFT;
+                assert!((fd - want).abs() <= 3 + want / 16, "s={s} z={z}: fd {fd}, slope {want}");
+            }
+        }
+    }
+
+    #[test]
+    fn v4_carry_bands_cap_writes_roundtrip_and_match_prepared() {
+        // Same weights with the band switched on by hand, so only the band differs.
+        let mut base = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        for l in &mut base.layers {
+            l.gate_bias_q15.fill(CARRY_BAND_GATE_BIAS_Q15);
+        }
+        let mut banded = base.clone();
+        banded.carry_band_code = CARRY_BAND_OCTAVE;
+        let mut s0 = base.new_session();
+        let mut s1 = banded.new_session();
+        base.step(5, &mut s0).unwrap();
+        banded.step(5, &mut s1).unwrap();
+        // First token, first layer: the carry starts at zero, so a component is
+        // `round(g * bound)` and the banded one is at most the unbanded one shifted by `s`.
+        let mut informative = 0usize;
+        for q in 0..base.cfg.dim / 4 {
+            let s = (q % 8) as u32;
+            for c in 0..4 {
+                let h0 = s0.carry[0][q * 4 + c];
+                let h1 = s1.carry[0][q * 4 + c];
+                if s == 0 {
+                    assert_eq!(h0, h1, "class 0 must be untouched (q={q} c={c})");
+                } else {
+                    assert!(h1.abs() <= (h0.abs() >> s) + 1, "q={q} c={c}: {h1} against {h0} >> {s}");
+                    if h0.abs() >= 4 << s {
+                        informative += 1;
+                    }
+                }
+            }
+        }
+        assert!(informative >= 8, "only {informative} components were large enough to show the cap");
+
+        // `init_carry_bands`: code and biases set, lossless round trip, one header byte moved.
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let unbanded_bytes = m.to_bytes();
+        m.init_carry_bands(CARRY_BAND_OCTAVE).unwrap();
+        assert!(m
+            .layers
+            .iter()
+            .all(|l| l.gate_bias_q15.iter().all(|&b| b == CARRY_BAND_GATE_BIAS_Q15)));
+        let bytes = m.to_bytes();
+        assert_eq!(ButterflyV4Model::from_bytes(&bytes).unwrap(), m);
+        let band_at = UORBFY04_MAGIC.len() + 4 + 6 * 4 + 1;
+        assert_eq!(bytes[band_at], CARRY_BAND_OCTAVE);
+        assert_eq!(unbanded_bytes[band_at], CARRY_BAND_NONE);
+        assert_eq!(bytes[..band_at], unbanded_bytes[..band_at]);
+        assert_eq!(bytes[band_at + 1..band_at + 3], [0, 0]);
+
+        // An unknown code is refused everywhere it could be used.
+        assert!(m.clone().init_carry_bands(2).is_err());
+        let mut unknown = m.clone();
+        unknown.carry_band_code = 9;
+        assert!(unknown.step(5, &mut unknown.new_session()).is_err());
+        assert!(ButterflyV4Prepared::from_model(&unknown).is_err());
+        assert!(ButterflyV4Model::from_bytes(&unknown.to_bytes()).is_err());
+
+        // Prepared fast path against the reference step on the banded model, 0 diffs.
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut s_ref = m.new_session();
+        let mut s_fast = prep.new_session();
+        for &tok in &[5u16, 17, 42, 99, 13, 2, 128, 77, 1, 64, 3, 255] {
+            let out = m.step(tok, &mut s_ref).unwrap();
+            assert_eq!(prep.step_greedy(tok, &mut s_fast).unwrap(), out.greedy_token);
+            assert_eq!(s_fast.carry, s_ref.carry);
+            assert_eq!(s_fast.shift_hist, s_ref.shift_hist);
+        }
+    }
+
+    /// Loss and gate-bias gradient of a tiny model whose gate biases all sit at `bias`.
+    fn gate_probe(band_code: u8, bias: i16, tokens: &[u16; 13]) -> (ButterflyV4Model, ButterflyV4Grad) {
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        m.init_carry_bands(band_code).unwrap();
+        // Keep `bias ± eps` inside `i16` and the gate on its sloped part.
+        for l in &mut m.layers {
+            l.gate_bias_q15.fill(bias);
+        }
+        let mut grad = ButterflyV4Grad::zeros(m.cfg);
+        gate_probe_loss(&m, tokens, &mut grad);
+        (m, grad)
+    }
+
+    fn gate_probe_loss(m: &ButterflyV4Model, tokens: &[u16; 13], grad: &mut ButterflyV4Grad) -> i128 {
+        let mask = [0u8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+        let mut s = m.new_session();
+        let (loss, _) = m
+            .accumulate_sequence_grad_with_state(tokens, &mask, &mut s.carry, &mut s.shift_hist, false, 2, grad)
+            .unwrap();
+        i128::from(loss)
+    }
+
+    const GATE_PROBE_SEQS: [[u16; 13]; 3] = [
+        [5, 12, 33, 7, 19, 44, 88, 3, 21, 14, 1, 9, 17],
+        [9, 200, 31, 77, 150, 4, 61, 18, 222, 90, 45, 8, 130],
+        [100, 101, 7, 53, 53, 19, 240, 66, 12, 99, 3, 177, 28],
+    ];
+
+    /// The backward pass is an approximate gradient: single gate biases can disagree in sign
+    /// with a finite difference, more often in the slow classes. What training needs is that
+    /// the whole gate-bias gradient is a descent direction, with and without bands.
+    #[test]
+    fn v4_gate_bias_gradient_is_a_descent_direction_with_and_without_bands() {
+        let step = 256i16;
+        for band_code in [CARRY_BAND_NONE, CARRY_BAND_OCTAVE] {
+            for bias in [12_000i16, 20_000, 28_000] {
+                for (si, tokens) in GATE_PROBE_SEQS.iter().enumerate() {
+                    let (m, grad) = gate_probe(band_code, bias, tokens);
+                    let mut down = m.clone();
+                    let mut up = m.clone();
+                    for l in 0..m.cfg.layers {
+                        for q in 0..m.cfg.dim / 4 {
+                            let sign = grad.g_layers[l].g_gate_bias[q].signum() as i16;
+                            down.layers[l].gate_bias_q15[q] -= sign * step;
+                            up.layers[l].gate_bias_q15[q] += sign * step;
+                        }
+                    }
+                    let mut scratch = ButterflyV4Grad::zeros(m.cfg);
+                    let base = gate_probe_loss(&m, tokens, &mut scratch);
+                    let l_down = gate_probe_loss(&down, tokens, &mut scratch);
+                    let l_up = gate_probe_loss(&up, tokens, &mut scratch);
+                    assert!(
+                        l_down < base && base < l_up,
+                        "band {band_code} bias {bias} seq {si}: down {l_down}, base {base}, up {l_up}"
+                    );
+                }
+            }
+        }
+    }
+
+    /// The slow classes carry the band's slope `dg >> s` in their gradient. Without that shift
+    /// the gradient of class `s` would be `2^s` too large against the same finite difference.
+    #[test]
+    fn v4_banded_gate_gradient_keeps_its_scale_on_slow_classes() {
+        let tokens = &GATE_PROBE_SEQS[0];
+        let (m, grad) = gate_probe(CARRY_BAND_OCTAVE, 20_000, tokens);
+        let eps = 2048i16;
+        let mut checked = 0usize;
+        for l in 0..m.cfg.layers {
+            for q in (0..m.cfg.dim / 4).filter(|q| q % 8 >= 4) {
+                let ag = i128::from(grad.g_layers[l].g_gate_bias[q]);
+                let mut plus = m.clone();
+                let mut minus = m.clone();
+                plus.layers[l].gate_bias_q15[q] += eps;
+                minus.layers[l].gate_bias_q15[q] -= eps;
+                let mut scratch = ButterflyV4Grad::zeros(m.cfg);
+                let fd = gate_probe_loss(&plus, tokens, &mut scratch) - gate_probe_loss(&minus, tokens, &mut scratch);
+                if ag.abs() <= 200 || fd.abs() < 100 {
+                    continue;
+                }
+                checked += 1;
+                // Unbanded channels of this model give `fd / gradient` between 0.04 and 0.7.
+                assert!(
+                    (fd > 0) == (ag > 0) && fd.abs() * 50 >= ag.abs() && fd.abs() <= ag.abs() * 2,
+                    "L{l} q={q}: finite difference {fd} against gradient {ag}"
+                );
+            }
+        }
+        assert!(checked >= 6, "only {checked} slow gate biases gave a usable difference");
+    }
+
+    fn fnv1a64(bytes: &[u8]) -> u64 {
+        let mut h = 0xcbf2_9ce4_8422_2325u64;
+        for &b in bytes {
+            h ^= u64::from(b);
+            h = h.wrapping_mul(0x0000_0100_0000_01b3);
+        }
+        h
+    }
+
+    /// Fingerprints taken on `main` at `90f0cf7d5`, before carry bands existed: the artifact
+    /// bytes of a fresh unbanded model and the carry after twelve reference steps.
+    const UNBANDED_BYTES_FNV1A64: u64 = 0x94cb_149a_953a_aaed;
+    const UNBANDED_CARRY_FNV1A64: u64 = 0xd353_0cbf_e325_6de9;
+
+    fn unbanded_fingerprints() -> (u64, u64) {
+        let m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let bytes_fp = fnv1a64(&m.to_bytes());
+        let mut s = m.new_session();
+        for &tok in &[5u16, 17, 42, 99, 13, 2, 128, 77, 1, 64, 3, 255] {
+            m.step(tok, &mut s).unwrap();
+        }
+        let mut carry_bytes = Vec::new();
+        for layer in &s.carry {
+            for &v in layer {
+                carry_bytes.extend_from_slice(&v.to_le_bytes());
+            }
+        }
+        assert!(carry_bytes.iter().any(|&b| b != 0), "the fingerprinted carry is all zero");
+        (bytes_fp, fnv1a64(&carry_bytes))
+    }
+
+    #[test]
+    fn v4_band_code_zero_keeps_artifact_bytes_and_carry_of_main() {
+        let (bytes_fp, carry_fp) = unbanded_fingerprints();
+        assert_eq!(
+            (bytes_fp, carry_fp),
+            (UNBANDED_BYTES_FNV1A64, UNBANDED_CARRY_FNV1A64),
+            "unbanded fingerprints moved: bytes {bytes_fp:#018x}, carry {carry_fp:#018x}"
+        );
     }
 }
