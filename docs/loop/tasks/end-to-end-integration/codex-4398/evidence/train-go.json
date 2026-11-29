@@ -1,0 +1,13 @@
+{
+  "schema": "uor-r4.4398-go/1",
+  "mode": "train",
+  "unit": 4398,
+  "lab": "codex",
+  "fit_sha256": "c472bd90ccb72e0a02ae2d0314f14cfd9b22890679e86b97550e650ad18b658d",
+  "executable_sha256": "002eb747831ae67ed945231570a5a286e3339ee069e8698370e9e43a5cbf5543",
+  "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5",
+  "gpu_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "compute_cap": "8.9",
+  "finite_sha256": "7991ec59743c281025330bb91f0da61834a1460e575647fce70178b9e478bbd7",
+  "plan_sha256": "4f3370c965395b4d314584ac0461350e6a8d391866f6b85fc5a2e22fa88045fd"
+}
