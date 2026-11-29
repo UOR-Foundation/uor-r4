@@ -2426,29 +2426,113 @@ struct PreparedButterflyV4 {
     dim: usize,
     stages: usize,
     shears: Vec<i16>,
-    betas: Vec<i32>,
+    /// Precomputed `givens_beta_q15(alpha)` stored in `i16` (`2x` lower L1/L2 traffic;
+    /// `givens_beta_q15` is clamped to `[-32767, +32767]` for every input).
+    betas: Vec<i16>,
+    /// Precomputed exact per-stage `max_i |x[i]|` threshold below which none of the 3
+    /// lifting shears (`alpha * b`, `beta * a1`, `alpha * b1`) can ever exceed `ACT_CLAMP`.
+    safe_max_abs: u32,
+}
+
+#[inline(always)]
+fn round_shift_q15_i32_clamp(prod: i64) -> i32 {
+    // For any product whose shifted magnitude fits in `i32`, narrowing to `i32` before
+    // clamping is bit-identical to `round_shift_q15` and vectorizes to NEON `rshrn + smin/smax`.
+    (((prod + Q15_HALF) >> Q15_SHIFT) as i32).clamp(-ACT_CLAMP, ACT_CLAMP)
+}
+
+#[inline(always)]
+fn round_shift_q12_i32_clamp(prod: i64) -> i32 {
+    // Callers pass `x * g` with `|g| <= 32768 (2^15)` and `x` either clamped (`|x| <= 2^22`) or the
+    // output of one butterfly over a clamped vector. A butterfly stage adds two clamped shear terms
+    // to an element, so after `S <= 16` stages (`len <= 65536`) `|x| <= (1 + 2S) * 2^22 <= 33 * 2^22`
+    // and `|prod >> 12| <= 33 * 2^25 < i32::MAX`: narrowing before the clamp is exact.
+    (((prod + (1i64 << (Q12_SHIFT - 1))) >> Q12_SHIFT) as i32).clamp(-ACT_CLAMP, ACT_CLAMP)
+}
+
+#[inline(always)]
+fn reglu_forward_fast_q15(u: i32, g: i32) -> i32 {
+    // Branchless exact equivalent of `reglu_forward_q15` for EVERY `i32` pair:
+    // when `u <= 0`, `u_pos = 0` gives `(0 + Q15_HALF) >> 15 == 0`; otherwise the product is
+    // clamped in `i64` before narrowing. `u` and `g` are butterfly outputs and are NOT bounded by
+    // `ACT_CLAMP` (a stage adds clamped shear terms to an unclamped element), so `u * g` can pass
+    // `2^46` and a narrow-then-clamp form would wrap the sign.
+    let u_pos = u.max(0);
+    ((i64::from(u_pos) * i64::from(g) + Q15_HALF) >> Q15_SHIFT)
+        .clamp(-i64::from(ACT_CLAMP), i64::from(ACT_CLAMP)) as i32
 }
 
 impl PreparedButterflyV4 {
     fn from_lifting(b: &LiftingButterfly) -> Self {
-        let betas = b.shears.iter().map(|&a| givens_beta_q15(i32::from(a))).collect();
+        let mut max_alpha = 1u64;
+        let mut max_beta = 1u64;
+        let betas: Vec<i16> = b
+            .shears
+            .iter()
+            .map(|&a| {
+                let aa = u64::from(a.unsigned_abs());
+                if aa > max_alpha {
+                    max_alpha = aa;
+                }
+                let bv = givens_beta_q15(i32::from(a)) as i16;
+                let ba = u64::from(bv.unsigned_abs());
+                if ba > max_beta {
+                    max_beta = ba;
+                }
+                bv
+            })
+            .collect();
+        // Exact sufficient per-stage `M = max_i |x[i]|` guarantee:
+        //  1) `(max_alpha * M + Q15_HALF) >> 15 < ACT_CLAMP`
+        //  2) `|a1| <= M + ((max_alpha * M + Q15_HALF) >> 15)`, `(max_beta * |a1| + Q15_HALF) >> 15 < ACT_CLAMP`
+        //  3) `|b1| <= sqrt(2) * M + 4` (exact SO(2) Givens bound), `(max_alpha * |b1| + Q15_HALF) >> 15 < ACT_CLAMP`
+        let lim = (ACT_CLAMP as u64) - 8;
+        let m1 = (lim << Q15_SHIFT) / max_alpha;
+        let a1_factor_q15 = (Q15_ONE as u64) + max_alpha;
+        let beta_a1_num = (max_beta * a1_factor_q15 + (Q15_ONE as u64 - 1)) >> Q15_SHIFT;
+        let m2 = (lim << Q15_SHIFT) / beta_a1_num.max(1);
+        // `sqrt(2) * 32768 < 46342`
+        let b1_factor_q15 = (max_alpha * 46_342 + (Q15_ONE as u64 - 1)) >> Q15_SHIFT;
+        let m3 = (lim << Q15_SHIFT) / b1_factor_q15.max(1);
+        let safe_max_abs = m1.min(m2).min(m3).min(92_600) as u32;
         Self {
             dim: b.dim,
             stages: b.stages,
             shears: b.shears.clone(),
             betas,
+            safe_max_abs,
         }
     }
 
-    #[inline(always)]
+    #[inline(never)]
     fn forward_inplace(&self, x: &mut [i32]) {
-        const SAFE_NORM2: u64 = ((ACT_CLAMP as u64) >> 1) * ((ACT_CLAMP as u64) >> 1);
         let mut norm2 = 0u64;
+        let mut max_abs = 0u32;
         for &v in x.iter() {
+            let ua = v.unsigned_abs();
+            if ua > max_abs {
+                max_abs = ua;
+            }
             let a = i64::from(v);
-            norm2 = norm2.saturating_add((a * a) as u64);
+            norm2 = norm2.wrapping_add((a * a) as u64);
         }
-        if norm2 <= SAFE_NORM2 {
+        self.forward_inplace_with_norm(x, norm2, max_abs);
+    }
+
+    #[inline(never)]
+    fn forward_inplace_with_norm(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
+        // Exact orthogonal norm bound: each lifting stage is an SO(2) Givens rotation
+        // (`||[a2,b1]||_2 == ||[a,b]||_2` up to `<= 2` LSB/stage). For `S <= 12` stages and
+        // `||x||_2 <= ACT_CLAMP / 2 = 2,097,152`, every intermediate stays bounded by about
+        // `sqrt(2) * 1.0012 * 2,097,152 + 75`, which is below `2,969,500` and more than 1.2M
+        // below `ACT_CLAMP (4,194,304)`, so nothing clamps — run the pure unclamped NEON loop
+        // directly. A model has `dim <= 1024`, so `S <= 10`. The guard below also admits
+        // `x.len() <= 65536` (`S <= 16`); the drift terms `1.0012` and `+75` are not re-derived
+        // for those extra stages, which would have to add 41% to reach the clamp.
+        // When `max_abs <= ACT_CLAMP (2^22)` and `x.len() <= 65536 (2^16)`,
+        // `sum(v^2) <= 2^60 < u64::MAX`, so `wrapping_add` is exact and NEON-vectorizable.
+        const SAFE_NORM2: u64 = ((ACT_CLAMP as u64) >> 1) * ((ACT_CLAMP as u64) >> 1);
+        if x.len() <= 65_536 && max_abs <= (ACT_CLAMP as u32) && norm2 <= SAFE_NORM2 {
             self.forward_inplace_noclamp(x);
         } else {
             self.forward_inplace_clamped(x);
@@ -2461,9 +2545,11 @@ impl PreparedButterflyV4 {
         let shears = &self.shears;
         let betas = &self.betas;
         if self.stages > 0 {
+            let a_s = &shears[..half_dim];
+            let b_s = &betas[..half_dim];
             for (p, chunk) in x.chunks_exact_mut(2).enumerate() {
-                let alpha = i64::from(shears[p]);
-                let beta = i64::from(betas[p]);
+                let alpha = i64::from(a_s[p]);
+                let beta = i64::from(b_s[p]);
                 let a = chunk[0];
                 let b = chunk[1];
                 let a1 = a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
@@ -2474,11 +2560,16 @@ impl PreparedButterflyV4 {
             }
         }
         if self.stages > 1 {
-            let mut p = half_dim;
-            for chunk in x.chunks_exact_mut(4) {
+            let a_s = &shears[half_dim..2 * half_dim];
+            let b_s = &betas[half_dim..2 * half_dim];
+            for ((chunk, ac), bc) in x
+                .chunks_exact_mut(4)
+                .zip(a_s.chunks_exact(2))
+                .zip(b_s.chunks_exact(2))
+            {
                 for off in 0..2 {
-                    let alpha = i64::from(shears[p + off]);
-                    let beta = i64::from(betas[p + off]);
+                    let alpha = i64::from(ac[off]);
+                    let beta = i64::from(bc[off]);
                     let a = chunk[off];
                     let b = chunk[off + 2];
                     let a1 =
@@ -2490,27 +2581,35 @@ impl PreparedButterflyV4 {
                     chunk[off] = a2;
                     chunk[off + 2] = b1;
                 }
-                p += 2;
             }
         }
         if self.stages > 2 {
-            let mut p = 2 * half_dim;
-            for chunk in x.chunks_exact_mut(8) {
+            let a_s = &shears[2 * half_dim..3 * half_dim];
+            let b_s = &betas[2 * half_dim..3 * half_dim];
+            for ((chunk, ac), bc) in x
+                .chunks_exact_mut(8)
+                .zip(a_s.chunks_exact(4))
+                .zip(b_s.chunks_exact(4))
+            {
+                let mut a1 = [0i32; 4];
+                let mut b1 = [0i32; 4];
                 for off in 0..4 {
-                    let alpha = i64::from(shears[p + off]);
-                    let beta = i64::from(betas[p + off]);
-                    let a = chunk[off];
-                    let b = chunk[off + 4];
-                    let a1 =
-                        a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
-                    let b1 =
-                        b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
-                    let a2 =
-                        a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
-                    chunk[off] = a2;
-                    chunk[off + 4] = b1;
+                    a1[off] = chunk[off].wrapping_add(
+                        ((i64::from(ac[off]) * i64::from(chunk[off + 4]) + Q15_HALF) >> Q15_SHIFT)
+                            as i32,
+                    );
                 }
-                p += 4;
+                for off in 0..4 {
+                    b1[off] = chunk[off + 4].wrapping_add(
+                        ((i64::from(bc[off]) * i64::from(a1[off]) + Q15_HALF) >> Q15_SHIFT) as i32,
+                    );
+                }
+                for off in 0..4 {
+                    chunk[off] = a1[off].wrapping_add(
+                        ((i64::from(ac[off]) * i64::from(b1[off]) + Q15_HALF) >> Q15_SHIFT) as i32,
+                    );
+                    chunk[off + 4] = b1[off];
+                }
             }
         }
         for s in 3..self.stages {
@@ -2546,27 +2645,58 @@ impl PreparedButterflyV4 {
         let half_dim = self.dim >> 1;
         let shears = &self.shears;
         let betas = &self.betas;
+        let safe = self.safe_max_abs;
         for s in 0..self.stages {
+            let mut max_abs = 0u32;
+            for &v in x.iter() {
+                let ua = v.unsigned_abs();
+                if ua > max_abs {
+                    max_abs = ua;
+                }
+            }
             let stride = 1usize << s;
             let block = stride << 1;
             let stage_base = s * half_dim;
             let mut pair_idx = 0usize;
-            for chunk in x.chunks_exact_mut(block) {
-                let (lo, hi) = chunk.split_at_mut(stride);
-                let a_slice = &shears[stage_base + pair_idx..stage_base + pair_idx + stride];
-                let b_slice = &betas[stage_base + pair_idx..stage_base + pair_idx + stride];
-                for off in 0..stride {
-                    let alpha = i64::from(a_slice[off]);
-                    let beta = i64::from(b_slice[off]);
-                    let a = lo[off];
-                    let b = hi[off];
-                    let a1 = a.wrapping_add(round_shift_q15(alpha * i64::from(b)));
-                    let b1 = b.wrapping_add(round_shift_q15(beta * i64::from(a1)));
-                    let a2 = a1.wrapping_add(round_shift_q15(alpha * i64::from(b1)));
-                    lo[off] = a2;
-                    hi[off] = b1;
+            if max_abs <= safe {
+                for chunk in x.chunks_exact_mut(block) {
+                    let (lo, hi) = chunk.split_at_mut(stride);
+                    let a_slice = &shears[stage_base + pair_idx..stage_base + pair_idx + stride];
+                    let b_slice = &betas[stage_base + pair_idx..stage_base + pair_idx + stride];
+                    for off in 0..stride {
+                        let alpha = i64::from(a_slice[off]);
+                        let beta = i64::from(b_slice[off]);
+                        let a = lo[off];
+                        let b = hi[off];
+                        let a1 =
+                            a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+                        let b1 = b
+                            .wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                        let a2 = a1
+                            .wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                        lo[off] = a2;
+                        hi[off] = b1;
+                    }
+                    pair_idx += stride;
                 }
-                pair_idx += stride;
+            } else {
+                for chunk in x.chunks_exact_mut(block) {
+                    let (lo, hi) = chunk.split_at_mut(stride);
+                    let a_slice = &shears[stage_base + pair_idx..stage_base + pair_idx + stride];
+                    let b_slice = &betas[stage_base + pair_idx..stage_base + pair_idx + stride];
+                    for off in 0..stride {
+                        let alpha = i64::from(a_slice[off]);
+                        let beta = i64::from(b_slice[off]);
+                        let a = lo[off];
+                        let b = hi[off];
+                        let a1 = a.wrapping_add(round_shift_q15_i32_clamp(alpha * i64::from(b)));
+                        let b1 = b.wrapping_add(round_shift_q15_i32_clamp(beta * i64::from(a1)));
+                        let a2 = a1.wrapping_add(round_shift_q15_i32_clamp(alpha * i64::from(b1)));
+                        lo[off] = a2;
+                        hi[off] = b1;
+                    }
+                    pair_idx += stride;
+                }
             }
         }
     }
@@ -2587,10 +2717,15 @@ impl PreparedDiagOutV4 {
 
     #[inline(always)]
     fn forward_into(&self, shared: &[i32], out: &mut [i32]) {
+        let mut norm2 = 0u64;
         for ((dst, &sv), &gv) in out.iter_mut().zip(shared).zip(&self.diag_q12) {
-            *dst = round_shift_q12(i64::from(sv) * i64::from(gv));
+            let v = round_shift_q12_i32_clamp(i64::from(sv) * i64::from(gv));
+            *dst = v;
+            let a = i64::from(v);
+            norm2 = norm2.wrapping_add((a * a) as u64);
         }
-        self.b_out.forward_inplace(out);
+        // `round_shift_q12_i32_clamp` guarantees `|v| <= ACT_CLAMP` for every element.
+        self.b_out.forward_inplace_with_norm(out, norm2, ACT_CLAMP as u32);
     }
 }
 
@@ -2614,7 +2749,7 @@ impl PreparedLinearV4 {
         out.copy_from_slice(input);
         self.b_in.forward_inplace(out);
         for (val, &g) in out.iter_mut().zip(&self.diag_q12) {
-            *val = round_shift_q12(i64::from(*val) * i64::from(g));
+            *val = round_shift_q12_i32_clamp(i64::from(*val) * i64::from(g));
         }
         self.b_out.forward_inplace(out);
     }
@@ -2649,6 +2784,7 @@ pub struct ButterflyV4FastSession {
     pub shift_hist: Vec<Vec<i32>>,
     pub tokens_seen: u64,
     fwht_work: Vec<i64>,
+    shift_acc: Vec<i64>,
     x: Vec<i32>,
     n1: Vec<i32>,
     n1_mix: Vec<i32>,
@@ -2708,18 +2844,35 @@ pub struct ButterflyV4Prepared {
 fn rmsnorm_fast_into_v4(x: &[i32], gain_q12: &[i16], y: &mut [i32]) {
     let stages = x.len().max(1).trailing_zeros();
     let mut sum_sq = 0u128;
+    let mut max_abs = 0u32;
     for &v in x {
+        let ua = v.unsigned_abs();
+        if ua > max_abs {
+            max_abs = ua;
+        }
         let a = i64::from(v);
         sum_sq += (a * a) as u128;
     }
     let mean_sq = (sum_sq >> stages).max(1);
     let rms = (mean_sq.isqrt() as u64).max(1);
-    let inv_rms_q40 = i128::from((1u64 << 40) / rms);
-    let half_37 = 1i128 << 36;
-    for ((&xi, &gi), dst) in x.iter().zip(gain_q12).zip(y.iter_mut()) {
-        let prod = i128::from(xi) * i128::from(gi) * inv_rms_q40;
-        *dst = ((prod + half_37) >> 37)
-            .clamp(i128::from(-ACT_CLAMP), i128::from(ACT_CLAMP)) as i32;
+    let inv_rms_u64 = (1u64 << 40) / rms;
+    // Exact overflow-free `i64` fast path: since `|gain_q12| <= 32768 = 2^15`,
+    // `max_abs * inv_rms_u64 < 2^47` guarantees `|x_i * g_i * inv_rms| + 2^36 < 2^62 + 2^36 < i64::MAX`.
+    if u64::from(max_abs).saturating_mul(inv_rms_u64) < (1u64 << 47) {
+        let inv_rms_i64 = inv_rms_u64 as i64;
+        let half_37 = 1i64 << 36;
+        for ((&xi, &gi), dst) in x.iter().zip(gain_q12).zip(y.iter_mut()) {
+            let prod = i64::from(xi) * i64::from(gi) * inv_rms_i64;
+            *dst = (((prod + half_37) >> 37) as i32).clamp(-ACT_CLAMP, ACT_CLAMP);
+        }
+    } else {
+        let inv_rms_q40 = i128::from(inv_rms_u64);
+        let half_37 = 1i128 << 36;
+        for ((&xi, &gi), dst) in x.iter().zip(gain_q12).zip(y.iter_mut()) {
+            let prod = i128::from(xi) * i128::from(gi) * inv_rms_q40;
+            *dst = ((prod + half_37) >> 37)
+                .clamp(i128::from(-ACT_CLAMP), i128::from(ACT_CLAMP)) as i32;
+        }
     }
 }
 
@@ -2741,15 +2894,52 @@ fn unit_quat_wide_fast_v4(vx: i32, vy: i32, vz: i32) -> [i32; 4] {
 }
 
 #[inline(always)]
+fn quat_mul_unit_fast_v4(u: [i32; 4], x: [i32; 4]) -> [i32; 4] {
+    // Exact for unit quaternion `|u_i| <= Q15_ONE (32768)` and `|x_i| < 2^29`: each 4-term sum has
+    // magnitude `< 4 * 2^15 * 2^29 = 2^46`, so `>> 15 < 2^31` fits `i32` before the clamp.
+    // `carry` and `hn` are clamped to `2^22`; `val_y` is an unclamped butterfly output bounded by
+    // `(1 + 2S) * 2^22 <= 33 * 2^22 < 2^28` for `S <= 16` stages.
+    let (u0, u1, u2, u3) = (i64::from(u[0]), i64::from(u[1]), i64::from(u[2]), i64::from(u[3]));
+    let (x0, x1, x2, x3) = (i64::from(x[0]), i64::from(x[1]), i64::from(x[2]), i64::from(x[3]));
+    [
+        round_shift_q15_i32_clamp(u0 * x0 - u1 * x1 - u2 * x2 - u3 * x3),
+        round_shift_q15_i32_clamp(u0 * x1 + u1 * x0 + u2 * x3 - u3 * x2),
+        round_shift_q15_i32_clamp(u0 * x2 - u1 * x3 + u2 * x0 + u3 * x1),
+        round_shift_q15_i32_clamp(u0 * x3 + u1 * x2 - u2 * x1 + u3 * x0),
+    ]
+}
+
+#[inline(always)]
 fn head_dot_q15_unrolled_v4(h: &[i32], row: &[i16], total_shift: u32) -> i32 {
-    let mut a0 = 0i64;
-    let mut a1 = 0i64;
-    for (hc, wc) in h.chunks_exact(2).zip(row.chunks_exact(2)) {
-        a0 += i64::from(hc[0]) * i64::from(wc[0]);
-        a1 += i64::from(hc[1]) * i64::from(wc[1]);
+    let mut acc = 0i64;
+    for (&hv, &wv) in h.iter().zip(row) {
+        acc += i64::from(hv) * i64::from(wv);
     }
     let half = 1i64 << (total_shift - 1);
-    clamp_act(((a0 + a1 + half) >> total_shift) as i32)
+    clamp_act(((acc + half) >> total_shift) as i32)
+}
+
+#[inline(always)]
+fn head_dot_4_rows_q15_v4(h: &[i32], rows4: &[i16], dim: usize, total_shift: u32) -> [i32; 4] {
+    let r0 = &rows4[0..dim];
+    let r1 = &rows4[dim..2 * dim];
+    let r2 = &rows4[2 * dim..3 * dim];
+    let r3 = &rows4[3 * dim..4 * dim];
+    let (mut s0, mut s1, mut s2, mut s3) = (0i64, 0i64, 0i64, 0i64);
+    for ((((&hv, &w0), &w1), &w2), &w3) in h.iter().zip(r0).zip(r1).zip(r2).zip(r3) {
+        let h64 = i64::from(hv);
+        s0 += h64 * i64::from(w0);
+        s1 += h64 * i64::from(w1);
+        s2 += h64 * i64::from(w2);
+        s3 += h64 * i64::from(w3);
+    }
+    let half = 1i64 << (total_shift - 1);
+    [
+        clamp_act(((s0 + half) >> total_shift) as i32),
+        clamp_act(((s1 + half) >> total_shift) as i32),
+        clamp_act(((s2 + half) >> total_shift) as i32),
+        clamp_act(((s3 + half) >> total_shift) as i32),
+    ]
 }
 
 impl ButterflyV4Prepared {
@@ -2816,6 +3006,7 @@ impl ButterflyV4Prepared {
             shift_hist: vec![vec![0i32; (SHIFT_MIX_TAPS_V4 - 1) * d]; self.layers.len()],
             tokens_seen: 0,
             fwht_work: vec![0i64; d],
+            shift_acc: vec![0i64; d],
             x: vec![0i32; d],
             n1: vec![0i32; d],
             n1_mix: vec![0i32; d],
@@ -2843,7 +3034,11 @@ impl ButterflyV4Prepared {
             return Err(invalid("token id out of vocab"));
         }
         let dim = self.cfg.dim;
-        if s.carry.len() != self.layers.len() || s.x.len() != dim || s.fwht_work.len() != dim {
+        if s.carry.len() != self.layers.len()
+            || s.x.len() != dim
+            || s.fwht_work.len() != dim
+            || s.shift_acc.len() != dim
+        {
             return Err(invalid("ButterflyV4FastSession shape mismatch"));
         }
         let n_quats = dim >> 2;
@@ -2858,12 +3053,18 @@ impl ButterflyV4Prepared {
             rmsnorm_fast_into_v4(&s.x, &layer.norm1_q12, &mut s.n1);
             let hist = &mut s.shift_hist[l_idx];
             let sm = &layer.shift_mix_q15;
-            for d in 0..dim {
-                let mut acc = i64::from(sm[d]) * i64::from(s.n1[d]);
-                for tap in 1..SHIFT_MIX_TAPS_V4 {
-                    acc += i64::from(sm[tap * dim + d]) * i64::from(hist[(tap - 1) * dim + d]);
+            for ((acc, &w), &xv) in s.shift_acc.iter_mut().zip(&sm[..dim]).zip(&s.n1) {
+                *acc = i64::from(w) * i64::from(xv);
+            }
+            for tap in 1..SHIFT_MIX_TAPS_V4 {
+                let w_tap = &sm[tap * dim..(tap + 1) * dim];
+                let h_tap = &hist[(tap - 1) * dim..tap * dim];
+                for ((acc, &w), &hv) in s.shift_acc.iter_mut().zip(w_tap).zip(h_tap) {
+                    *acc += i64::from(w) * i64::from(hv);
                 }
-                s.n1_mix[d] = round_shift_q15(acc);
+            }
+            for (dst, &acc) in s.n1_mix.iter_mut().zip(&s.shift_acc) {
+                *dst = round_shift_q15_i32_clamp(acc);
             }
             hist.copy_within(0..(SHIFT_MIX_TAPS_V4 - 2) * dim, dim);
             hist[0..dim].copy_from_slice(&s.n1);
@@ -2889,16 +3090,16 @@ impl ButterflyV4Prepared {
 
                 let hp = [carry[b], carry[b + 1], carry[b + 2], carry[b + 3]];
                 let xv = [s.val_y[b], s.val_y[b + 1], s.val_y[b + 2], s.val_y[b + 3]];
-                let rot = quat_mul_q15(u, hp);
-                let bound = quat_mul_q15(kq, xv);
+                let rot = quat_mul_unit_fast_v4(u, hp);
+                let bound = quat_mul_unit_fast_v4(kq, xv);
                 let hn = [
-                    round_shift_q15(keep * i64::from(rot[0]) + g64 * i64::from(bound[0])),
-                    round_shift_q15(keep * i64::from(rot[1]) + g64 * i64::from(bound[1])),
-                    round_shift_q15(keep * i64::from(rot[2]) + g64 * i64::from(bound[2])),
-                    round_shift_q15(keep * i64::from(rot[3]) + g64 * i64::from(bound[3])),
+                    round_shift_q15_i32_clamp(keep * i64::from(rot[0]) + g64 * i64::from(bound[0])),
+                    round_shift_q15_i32_clamp(keep * i64::from(rot[1]) + g64 * i64::from(bound[1])),
+                    round_shift_q15_i32_clamp(keep * i64::from(rot[2]) + g64 * i64::from(bound[2])),
+                    round_shift_q15_i32_clamp(keep * i64::from(rot[3]) + g64 * i64::from(bound[3])),
                 ];
                 carry[b..b + 4].copy_from_slice(&hn);
-                let unb = quat_mul_q15(quat_conj_q15(qq), hn);
+                let unb = quat_mul_unit_fast_v4(quat_conj_q15(qq), hn);
                 for (c, &u_v) in unb.iter().enumerate() {
                     s.x[b + c] = clamp_act(s.x[b + c] + u_v);
                 }
@@ -2912,7 +3113,7 @@ impl ButterflyV4Prepared {
                 layer.ffn_up[br].forward_into(&s.shared, &mut s.ffn_u);
                 layer.ffn_gate[br].forward_into(&s.shared, &mut s.ffn_g);
                 for (u_v, &g_v) in s.ffn_u.iter_mut().zip(&s.ffn_g) {
-                    *u_v = reglu_forward_q15(*u_v, g_v);
+                    *u_v = reglu_forward_fast_q15(*u_v, g_v);
                 }
                 layer.ffn_out[br].forward_into(&s.ffn_u, &mut s.ffn_out_tmp);
                 for (dst, &src) in s.ffn_sum.iter_mut().zip(&s.ffn_out_tmp) {
@@ -2929,13 +3130,17 @@ impl ButterflyV4Prepared {
                 let k_base = mh * sk * kd;
                 let mut top_a = [(i32::MIN, 0usize); 2];
                 let mut top_b = [(i32::MIN, 0usize); 2];
+                let na = &s.n2[h_off..h_off + kd];
+                let nb = &s.n2[h_off + kd..h_off + 2 * kd];
                 for k in 0..sk {
                     let o = k_base + k * kd;
+                    let ka_s = &layer.pkm_key_a[o..o + kd];
+                    let kb_s = &layer.pkm_key_b[o..o + kd];
                     let mut sa = 0i64;
                     let mut sb = 0i64;
-                    for j in 0..kd {
-                        sa += i64::from(s.n2[h_off + j]) * i64::from(layer.pkm_key_a[o + j]);
-                        sb += i64::from(s.n2[h_off + kd + j]) * i64::from(layer.pkm_key_b[o + j]);
+                    for (((&av, &bv), &ka), &kb) in na.iter().zip(nb).zip(ka_s).zip(kb_s) {
+                        sa += i64::from(av) * i64::from(ka);
+                        sb += i64::from(bv) * i64::from(kb);
                     }
                     let sa_q = round_shift_q15(sa);
                     let sb_q = round_shift_q15(sb);
@@ -2966,12 +3171,14 @@ impl ButterflyV4Prepared {
                 }
                 let denom = sum_pos.max(1);
                 let v_base = mh * sk * sk * hd;
+                let dst_slice = &mut s.pkm_out[h_off..h_off + hd];
                 for idx in 0..PKM_TOP_K {
-                    let w = i64::from(((pos_scores[idx] * i64::from(Q15_ONE)) / denom) as i32);
+                    let w = ((pos_scores[idx] * i64::from(Q15_ONE)) / denom) as i32;
                     let row = &layer.pkm_values[v_base + slots[idx] * hd..v_base + (slots[idx] + 1) * hd];
-                    for (j, &rv) in row.iter().enumerate() {
-                        s.pkm_out[h_off + j] =
-                            clamp_act(s.pkm_out[h_off + j] + round_shift_q15(w * i64::from(rv)));
+                    // `0 <= w <= Q15_ONE (32768)` and `|rv| <= 32768`, so `|w * rv + 16384| <= 2^30 + 16384 < i32::MAX`.
+                    for (dst, &rv) in dst_slice.iter_mut().zip(row) {
+                        let delta = (w * i32::from(rv) + (Q15_HALF as i32)) >> Q15_SHIFT;
+                        *dst = clamp_act(*dst + delta);
                     }
                 }
             }
@@ -2992,37 +3199,85 @@ impl ButterflyV4Prepared {
 
         let mut best_c: Option<usize> = None;
         let mut best_c_score = i32::MIN;
-        for (c, &adm) in self.coarse_admissible.iter().enumerate() {
-            if !adm {
-                continue;
-            }
-            let sc = head_dot_q15_unrolled_v4(
-                &s.h_coarse,
-                &self.coarse_centroids[c * dim..(c + 1) * dim],
-                self.head_shift,
-            );
-            if best_c.is_none() || sc > best_c_score {
-                best_c_score = sc;
-                best_c = Some(c);
+        for cg in 0..(HIER_COARSE / 4) {
+            let c0 = cg * 4;
+            if self.coarse_admissible[c0]
+                && self.coarse_admissible[c0 + 1]
+                && self.coarse_admissible[c0 + 2]
+                && self.coarse_admissible[c0 + 3]
+            {
+                let sc4 = head_dot_4_rows_q15_v4(
+                    &s.h_coarse,
+                    &self.coarse_centroids[c0 * dim..(c0 + 4) * dim],
+                    dim,
+                    self.head_shift,
+                );
+                for (off, &sc) in sc4.iter().enumerate() {
+                    if best_c.is_none() || sc > best_c_score {
+                        best_c_score = sc;
+                        best_c = Some(c0 + off);
+                    }
+                }
+            } else {
+                for off in 0..4 {
+                    let c = c0 + off;
+                    if !self.coarse_admissible[c] {
+                        continue;
+                    }
+                    let sc = head_dot_q15_unrolled_v4(
+                        &s.h_coarse,
+                        &self.coarse_centroids[c * dim..(c + 1) * dim],
+                        self.head_shift,
+                    );
+                    if best_c.is_none() || sc > best_c_score {
+                        best_c_score = sc;
+                        best_c = Some(c);
+                    }
+                }
             }
         }
         let best_c = best_c.ok_or_else(|| invalid("no admissible coarse cell in vocab"))?;
         let mut best_f: Option<usize> = None;
         let mut best_f_score = i32::MIN;
-        for f in 0..HIER_FINE {
-            let slot = best_c * HIER_FINE + f;
-            let tok_id = usize::from(self.vocab_inv[slot]);
-            if !self.token_admissible[tok_id] {
-                continue;
-            }
-            let sc = head_dot_q15_unrolled_v4(
-                &s.h_fine,
-                &self.readout_emb[slot * dim..(slot + 1) * dim],
-                self.head_shift,
-            );
-            if best_f.is_none() || sc > best_f_score {
-                best_f_score = sc;
-                best_f = Some(f);
+        let cell_base = best_c * HIER_FINE;
+        for fg in 0..(HIER_FINE / 4) {
+            let f0 = fg * 4;
+            let s0 = cell_base + f0;
+            if self.token_admissible[usize::from(self.vocab_inv[s0])]
+                && self.token_admissible[usize::from(self.vocab_inv[s0 + 1])]
+                && self.token_admissible[usize::from(self.vocab_inv[s0 + 2])]
+                && self.token_admissible[usize::from(self.vocab_inv[s0 + 3])]
+            {
+                let sc4 = head_dot_4_rows_q15_v4(
+                    &s.h_fine,
+                    &self.readout_emb[s0 * dim..(s0 + 4) * dim],
+                    dim,
+                    self.head_shift,
+                );
+                for (off, &sc) in sc4.iter().enumerate() {
+                    if best_f.is_none() || sc > best_f_score {
+                        best_f_score = sc;
+                        best_f = Some(f0 + off);
+                    }
+                }
+            } else {
+                for off in 0..4 {
+                    let f = f0 + off;
+                    let slot = cell_base + f;
+                    let tok_id = usize::from(self.vocab_inv[slot]);
+                    if !self.token_admissible[tok_id] {
+                        continue;
+                    }
+                    let sc = head_dot_q15_unrolled_v4(
+                        &s.h_fine,
+                        &self.readout_emb[slot * dim..(slot + 1) * dim],
+                        self.head_shift,
+                    );
+                    if best_f.is_none() || sc > best_f_score {
+                        best_f_score = sc;
+                        best_f = Some(f);
+                    }
+                }
             }
         }
         let best_f = best_f.ok_or_else(|| invalid("no admissible fine token in coarse cell"))?;
@@ -3049,23 +3304,30 @@ impl ButterflyV4Prepared {
         let tgt_f = tgt_slot % HIER_FINE;
 
         let mut c_scores = [0i32; HIER_COARSE];
-        for (c, cs) in c_scores.iter_mut().enumerate() {
-            *cs = head_dot_q15_unrolled_v4(
+        for cg in 0..(HIER_COARSE / 4) {
+            let c0 = cg * 4;
+            let sc4 = head_dot_4_rows_q15_v4(
                 hidden_coarse_q15,
-                &self.coarse_centroids[c * dim..(c + 1) * dim],
+                &self.coarse_centroids[c0 * dim..(c0 + 4) * dim],
+                dim,
                 self.head_shift,
             );
+            c_scores[c0..c0 + 4].copy_from_slice(&sc4);
         }
         let p_c = scores_64_to_q24_probs(&c_scores, self.cfg.loss_kind);
 
         let mut f_scores = [0i32; HIER_FINE];
-        for (f, fs) in f_scores.iter_mut().enumerate() {
-            let slot = tgt_c * HIER_FINE + f;
-            *fs = head_dot_q15_unrolled_v4(
+        let cell_base = tgt_c * HIER_FINE;
+        for fg in 0..(HIER_FINE / 4) {
+            let f0 = fg * 4;
+            let s0 = cell_base + f0;
+            let sc4 = head_dot_4_rows_q15_v4(
                 hidden_fine_q15,
-                &self.readout_emb[slot * dim..(slot + 1) * dim],
+                &self.readout_emb[s0 * dim..(s0 + 4) * dim],
+                dim,
                 self.head_shift,
             );
+            f_scores[f0..f0 + 4].copy_from_slice(&sc4);
         }
         let p_f = scores_64_to_q24_probs(&f_scores, self.cfg.loss_kind);
         Ok((u64::from(p_c[tgt_c]) * u64::from(p_f[tgt_f])).max(1))
@@ -3379,5 +3641,118 @@ mod tests {
             }
         }
         assert_eq!(correct, 24, "expected 24/24 opposite-role binding, got {correct}");
+    }
+
+    #[test]
+    fn v4_prepared_matches_step_on_extreme_shears_high_norm_and_low_rms() {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 4242,
+        };
+        let mut m = ButterflyV4Model::new(cfg).unwrap();
+        // Exercise extreme Q15 shears (`±32767`), extreme high-norm activations, and tiny low-RMS
+        // (`rms < 2048`) vectors against `step()` bit-for-bit. At `dim = 64` the RMSNorm `i128`
+        // fallback is unreachable (`max_abs / rms <= sqrt(dim) = 8 < 128`); that branch is pinned by
+        // `v4_rmsnorm_fast_i128_fallback_matches_reference` below.
+        for l in &mut m.layers {
+            for (i, w) in l.attn_b_in.shears.iter_mut().enumerate() {
+                *w = if i % 2 == 0 { Q15_MAX_I16 } else { -Q15_MAX_I16 };
+            }
+            for (i, w) in l.ffn_b_in.shears.iter_mut().enumerate() {
+                *w = if i % 3 == 0 { Q15_MAX_I16 } else { -Q15_MAX_I16 };
+            }
+            l.norm1_q12.fill(16_384);
+            l.norm2_q12.fill(16_384);
+        }
+        // Token 1 = near-zero embedding (`rms < 2048` fallback); Token 2 = saturated embedding.
+        for d in 0..cfg.dim {
+            m.embeddings[cfg.dim + d] = if d == 0 { 8 } else { 0 };
+            m.embeddings[2 * cfg.dim + d] = if d % 2 == 0 { Q15_MAX_I16 } else { -Q15_MAX_I16 };
+        }
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut s_ref = m.new_session();
+        let mut s_fast = prep.new_session();
+        for &tok in &[1u16, 2, 1, 7, 2, 15, 1, 2, 33, 63, 127, 255] {
+            let o_ref = m.step(tok, &mut s_ref).unwrap();
+            let g_fast = prep.step_greedy(tok, &mut s_fast).unwrap();
+            assert_eq!(g_fast, o_ref.greedy_token);
+            assert_eq!(s_fast.last_hidden_coarse_q15(), o_ref.hidden_coarse_q15.as_slice());
+            assert_eq!(s_fast.last_hidden_fine_q15(), o_ref.hidden_fine_q15.as_slice());
+            let m_ref = m.target_q48_mass(&o_ref.hidden_coarse_q15, &o_ref.hidden_fine_q15, g_fast).unwrap();
+            let m_fast = prep.target_q48_mass(s_fast.last_hidden_coarse_q15(), s_fast.last_hidden_fine_q15(), g_fast).unwrap();
+            assert_eq!(m_fast, m_ref);
+        }
+    }
+
+    #[test]
+    fn v4_reglu_fast_matches_reference_beyond_act_clamp() {
+        // `ffn_up` / `ffn_gate` are butterfly outputs, so they can exceed `ACT_CLAMP`. From
+        // `|u * g| >= 2^46` a narrow-then-clamp form wraps the sign (`u = g = 2^23` gave
+        // `-ACT_CLAMP` where the reference gives `+ACT_CLAMP`).
+        let edge = [
+            i32::MIN,
+            -(1 << 27),
+            -(1 << 23),
+            -ACT_CLAMP,
+            -32_768,
+            -1,
+            0,
+            1,
+            32_767,
+            ACT_CLAMP,
+            1 << 23,
+            (1 << 23) + 1,
+            33 * ACT_CLAMP,
+            1 << 30,
+            i32::MAX,
+        ];
+        for &u in &edge {
+            for &g in &edge {
+                assert_eq!(
+                    reglu_forward_fast_q15(u, g),
+                    reglu_forward_q15(u, g),
+                    "u={u} g={g}"
+                );
+            }
+        }
+        assert_eq!(reglu_forward_fast_q15(1 << 23, 1 << 23), ACT_CLAMP);
+        assert_eq!(reglu_forward_fast_q15(1 << 23, -(1 << 23)), -ACT_CLAMP);
+    }
+
+    #[test]
+    fn v4_rmsnorm_fast_i128_fallback_matches_reference() {
+        // The `i64` path is taken while `max_abs * inv_rms < 2^47`, that is `max_abs / rms < 128`.
+        // One spike in an otherwise zero vector has `max_abs / rms = sqrt(dim)`, so the `i128`
+        // fallback is reached from `dim = 16384`. At `dim = 65536` with a spike of `2^22 - 1` the
+        // floored `rms` makes `|x * g * inv_rms|` pass `2^63`, which an `i64` product cannot hold.
+        for &(dim, spike, gain) in &[
+            (16_384usize, ACT_CLAMP, 32_767i16),
+            (16_384, ACT_CLAMP - 1, -32_768),
+            (65_536, ACT_CLAMP - 1, 32_767),
+            (65_536, -(ACT_CLAMP - 1), 32_767),
+            (65_536, ACT_CLAMP, -32_768),
+        ] {
+            let mut x = vec![0i32; dim];
+            x[dim / 3] = spike;
+            x[dim - 1] = 5;
+            let gains = vec![gain; dim];
+            let max_abs = u64::from(spike.unsigned_abs());
+            let sum_sq: u128 = x.iter().map(|&v| (i128::from(v) * i128::from(v)) as u128).sum();
+            let rms = ((sum_sq >> dim.trailing_zeros()).max(1).isqrt() as u64).max(1);
+            assert!(
+                max_abs * ((1u64 << 40) / rms) >= (1u64 << 47),
+                "dim={dim} spike={spike} must take the i128 fallback"
+            );
+            let mut y = vec![0i32; dim];
+            rmsnorm_fast_into_v4(&x, &gains, &mut y);
+            let (y_ref, _) = rmsnorm_forward_fast_q15(&x, &gains);
+            assert_eq!(y, y_ref, "dim={dim} spike={spike} gain={gain}");
+        }
     }
 }
