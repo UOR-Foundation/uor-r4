@@ -1,5 +1,6 @@
 //! Opt-in authenticated source occurrence for the V3 diagnostic.
 
+use super::prefix_hash;
 use super::{verify_hash, Result, BOS, EOS};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -81,14 +82,6 @@ impl Action {
     pub(super) fn authorized_successor(&self) -> Option<usize> {
         self.authorized_successor
     }
-}
-
-pub(super) fn prefix_hash(ids: &[u16]) -> String {
-    let mut hash = Sha256::new();
-    for id in ids {
-        hash.update(id.to_le_bytes());
-    }
-    hex::encode(hash.finalize())
 }
 
 pub(super) fn state_hash(session: &ButterflyV3Session) -> String {

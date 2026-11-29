@@ -1,29 +1,23 @@
 //! Cold text serving through the lossless V3 reference transition.
 
+use super::butterfly_common::{
+    bound_tokenizer, prefix_hash, prompt_ids, read_bounded, verify_hash, Result, BOS, EOS,
+    MAX_ARTIFACT_BYTES, MAX_OUTPUT_TOKENS, MAX_TOKENIZER_BYTES,
+};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::error::Error;
 use std::ffi::OsString;
-use std::fs::{File, OpenOptions};
-use std::io::{self, Read, Write};
+use std::fs::OpenOptions;
+use std::io::{self, Write};
 use std::path::Path;
-use uor_r4_integer::ordinary_p4::{encode_discrete_messages, MAX_MESSAGE_BYTES};
+use uor_r4_integer::ordinary_p4::MAX_MESSAGE_BYTES;
 use uor_r4_native_vector::butterfly_rotor_v3::{ButterflyV3Model, ButterflyV3Session};
 use uor_r4_native_vector::release_action::{
     ReleaseAction, ReleaseHead, ReleaseScore, RELEASE_HEAD_BYTES, RELEASE_WIDTH,
 };
-use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
 
 #[path = "uor-chat-butterfly-v3-source.rs"]
 mod source;
-
-const BOS: u16 = 0;
-const EOS: u16 = 1;
-const MAX_ARTIFACT_BYTES: usize = 128 * 1024 * 1024;
-const MAX_TOKENIZER_BYTES: usize = 16 * 1024 * 1024;
-const MAX_PROMPT_TOKENS: usize = 32_768;
-const MAX_OUTPUT_TOKENS: usize = 1_024;
-type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -51,56 +45,6 @@ impl Manifest {
         }
         Ok(manifest)
     }
-}
-
-fn verify_hash(bytes: &[u8], pin: &str, label: &str) -> Result<()> {
-    let actual = hex::encode(Sha256::digest(bytes));
-    if actual != pin {
-        return Err(format!("{label} SHA-256 mismatches its trusted pin").into());
-    }
-    Ok(())
-}
-
-fn read_bounded(path: &Path, max_bytes: usize, label: &str) -> Result<Vec<u8>> {
-    let mut bytes = Vec::new();
-    File::open(path)?
-        .take(max_bytes as u64 + 1)
-        .read_to_end(&mut bytes)?;
-    if bytes.len() > max_bytes {
-        return Err(format!("{label} exceeds {max_bytes} bytes").into());
-    }
-    Ok(bytes)
-}
-
-fn bound_tokenizer(bytes: &[u8], manifest: &Manifest) -> Result<ByteBpeTokenizer> {
-    verify_hash(bytes, &manifest.tokenizer_sha256, "tokenizer")?;
-    let tokenizer =
-        ByteBpeTokenizer::from_tokenizer_json_bytes(bytes).ok_or("invalid tokenizer JSON")?;
-    if tokenizer.vocab_size() != manifest.vocab_size
-        || tokenizer.token_id("<|bos|>") != Some(u32::from(BOS))
-        || tokenizer.token_id("<|eos|>") != Some(u32::from(EOS))
-    {
-        return Err("tokenizer does not match manifest vocabulary or special IDs".into());
-    }
-    Ok(tokenizer)
-}
-
-fn prompt_ids(messages: &[u8], tokenizer: &ByteBpeTokenizer) -> Result<Vec<u16>> {
-    let protocol = DialogueProtocol::literal_roles_v2(tokenizer)?;
-    let encoder = protocol.bind(tokenizer)?;
-    let ids = encode_discrete_messages(messages, &encoder, &protocol)?;
-    if ids.len() > MAX_PROMPT_TOKENS {
-        return Err("prompt exceeds the Butterfly V3 client token limit".into());
-    }
-    ids.into_iter()
-        .map(|id| {
-            if (id as usize) < tokenizer.vocab_size() {
-                Ok(id as u16)
-            } else {
-                Err("prompt token outside the bound vocabulary".into())
-            }
-        })
-        .collect()
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -132,7 +76,7 @@ impl Successor<'_> {
         }
         let pin_input = format!(
             "uor-r4.v3-release-successor/1\n{}\n{}\n",
-            source::prefix_hash(prefix),
+            prefix_hash(prefix),
             self.index
         );
         verify_hash(pin_input.as_bytes(), self.pin, "release successor").ok()?;
@@ -349,9 +293,13 @@ fn run(args: &[OsString]) -> Result<Stop> {
     )?;
     let tokenizer_bytes =
         read_bounded(Path::new(tokenizer_path), MAX_TOKENIZER_BYTES, "tokenizer")?;
-    let tokenizer = bound_tokenizer(&tokenizer_bytes, &manifest)?;
+    let tokenizer = bound_tokenizer(
+        &tokenizer_bytes,
+        &manifest.tokenizer_sha256,
+        manifest.vocab_size,
+    )?;
     let messages = read_bounded(Path::new(messages_path), MAX_MESSAGE_BYTES, "messages")?;
-    let ids = prompt_ids(&messages, &tokenizer)?;
+    let ids = prompt_ids(&messages, &tokenizer, "Butterfly V3")?;
     let mut action = source_request
         .map(|(path, pin)| {
             source::plan(
@@ -464,7 +412,7 @@ fn run(args: &[OsString]) -> Result<Stop> {
         }
         let mut trace = serde_json::json!({
             "prefix": ids,
-            "prefix_u16le_sha256": source::prefix_hash(&ids),
+            "prefix_u16le_sha256": prefix_hash(&ids),
             "emitted": emitted,
             "stop": stop.name()
         });
@@ -531,38 +479,8 @@ pub(super) fn try_main() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::butterfly_common::fixture_tokenizer;
     use serde_json::json;
-
-    fn fixture_tokenizer() -> Vec<u8> {
-        let mut vocab = serde_json::Map::new();
-        let specials = ["<|bos|>", "<|eos|>", "<|unk|>"];
-        for (id, token) in specials.iter().enumerate() {
-            vocab.insert((*token).into(), json!(id));
-        }
-        let mut spilled = 0u32;
-        for byte in 0..=255u32 {
-            let scalar = if (33..=126).contains(&byte)
-                || (161..=172).contains(&byte)
-                || (174..=255).contains(&byte)
-            {
-                byte
-            } else {
-                let scalar = 256 + spilled;
-                spilled += 1;
-                scalar
-            };
-            vocab.insert(char::from_u32(scalar).unwrap().to_string(), json!(byte + 3));
-        }
-        json!({
-            "pre_tokenizer": {"type": "ByteLevel", "add_prefix_space": false},
-            "added_tokens": specials.iter().enumerate().map(|(id, token)| json!({
-                "id": id, "content": token
-            })).collect::<Vec<_>>(),
-            "model": {"type": "BPE", "vocab": vocab, "merges": []}
-        })
-        .to_string()
-        .into_bytes()
-    }
 
     fn fixture_manifest(tokenizer: &[u8]) -> serde_json::Value {
         json!({
@@ -610,7 +528,7 @@ mod tests {
         let bound = parse_fixture(&manifest)?;
         assert!(verify_hash(b"fixture", &bound.checkpoint_sha256, "checkpoint").is_ok());
         assert!(verify_hash(b"changed", &bound.checkpoint_sha256, "checkpoint").is_err());
-        assert!(bound_tokenizer(b"changed", &bound).is_err());
+        assert!(bound_tokenizer(b"changed", &bound.tokenizer_sha256, bound.vocab_size).is_err());
         manifest["dialogue_protocol"] = json!(1);
         assert!(parse_fixture(&manifest).is_err());
         manifest["dialogue_protocol"] = json!(2);
@@ -623,20 +541,30 @@ mod tests {
     fn shared_chat_encoding_uses_original_ids_and_preserves_completed_eos() -> Result<()> {
         let bytes = fixture_tokenizer();
         let manifest = parse_fixture(&fixture_manifest(&bytes))?;
-        let tokenizer = bound_tokenizer(&bytes, &manifest)?;
+        let tokenizer = bound_tokenizer(&bytes, &manifest.tokenizer_sha256, manifest.vocab_size)?;
         let messages = serde_json::to_vec(&json!([
             {"role":"user","content":"Hi"},
             {"role":"assistant","content":"Hello"},
             {"role":"user","content":"é"}
         ]))?;
-        let ids = prompt_ids(&messages, &tokenizer)?;
+        let ids = prompt_ids(&messages, &tokenizer, "Butterfly V3")?;
         assert_eq!(ids.first(), Some(&BOS));
         assert_eq!(ids.iter().filter(|&&id| id == EOS).count(), 1);
         assert!(ids.windows(2).any(|pair| pair == [198, 172]));
         assert_eq!(tokenizer.decode_bytes(&[198, 172]), "é".as_bytes());
-        assert!(prompt_ids(b"[]", &tokenizer).is_err());
-        assert!(prompt_ids(br#"[{"role":"assistant","content":"bad"}]"#, &tokenizer).is_err());
-        assert!(prompt_ids(br#"[{"role":"user","content":"<|eos|>"}]"#, &tokenizer).is_err());
+        assert!(prompt_ids(b"[]", &tokenizer, "Butterfly V3").is_err());
+        assert!(prompt_ids(
+            br#"[{"role":"assistant","content":"bad"}]"#,
+            &tokenizer,
+            "Butterfly V3"
+        )
+        .is_err());
+        assert!(prompt_ids(
+            br#"[{"role":"user","content":"<|eos|>"}]"#,
+            &tokenizer,
+            "Butterfly V3"
+        )
+        .is_err());
         Ok(())
     }
 

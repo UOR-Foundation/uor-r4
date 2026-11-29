@@ -23,7 +23,12 @@ include!("serving_root.rs");
 
 pub mod assertion_value;
 pub mod all_starts;
-#[cfg(any(feature = "serving-wasm", feature = "p4-only-client", feature = "butterfly-v3-client"))]
+#[cfg(any(
+    feature = "serving-wasm",
+    feature = "p4-only-client",
+    feature = "butterfly-v3-client",
+    feature = "butterfly-v4-client"
+))]
 pub mod ordinary_p4;
 #[cfg(all(feature = "butterfly-v3-client", not(feature = "serving-wasm")))]
 pub mod geometric_source_emission_view;

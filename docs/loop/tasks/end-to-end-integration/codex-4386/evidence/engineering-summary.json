@@ -1,0 +1,80 @@
+{
+  "lab": "codex",
+  "scope": "four engineering executions on two authored histories",
+  "cases": [
+    {
+      "case": "history.cap1",
+      "prefix_ids": 39,
+      "emitted": [
+        223
+      ],
+      "stop": "cap",
+      "reply": " ",
+      "boundaries": 2,
+      "state_equal": true,
+      "ids_equal": true,
+      "ordinary_time": "elapsed_s=0.18\npeak_host_kib=64532\n",
+      "replay_time": "elapsed_s=0.64\npeak_host_kib=294956\n"
+    },
+    {
+      "case": "history.cap8",
+      "prefix_ids": 39,
+      "emitted": [
+        223,
+        62,
+        61,
+        201,
+        62,
+        2405,
+        266,
+        93
+      ],
+      "stop": "cap",
+      "reply": " \\[\n\\boxed{",
+      "boundaries": 9,
+      "state_equal": true,
+      "ids_equal": true,
+      "ordinary_time": "elapsed_s=0.19\npeak_host_kib=64528\n",
+      "replay_time": "elapsed_s=1.27\npeak_host_kib=294916\n"
+    },
+    {
+      "case": "single.cap1",
+      "prefix_ids": 16,
+      "emitted": [
+        223
+      ],
+      "stop": "cap",
+      "reply": " ",
+      "boundaries": 2,
+      "state_equal": true,
+      "ids_equal": true,
+      "ordinary_time": "elapsed_s=0.15\npeak_host_kib=64540\n",
+      "replay_time": "elapsed_s=0.58\npeak_host_kib=294936\n"
+    },
+    {
+      "case": "single.cap8",
+      "prefix_ids": 16,
+      "emitted": [
+        223,
+        62,
+        61,
+        201,
+        62,
+        2405,
+        266,
+        93
+      ],
+      "stop": "cap",
+      "reply": " \\[\n\\boxed{",
+      "boundaries": 9,
+      "state_equal": true,
+      "ids_equal": true,
+      "ordinary_time": "elapsed_s=0.16\npeak_host_kib=64560\n",
+      "replay_time": "elapsed_s=0.86\npeak_host_kib=294920\n"
+    }
+  ],
+  "state_boundaries_compared": 22,
+  "natural_eos": 0,
+  "wick_copy": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4386-ordinary-v4.KiotOPsY/retained-rental.r9TpK4c5",
+  "model_quality_panel": "not run"
+}
