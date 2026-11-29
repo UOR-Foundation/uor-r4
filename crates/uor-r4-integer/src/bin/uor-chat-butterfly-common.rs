@@ -5,7 +5,7 @@ use std::error::Error;
 use std::fs::File;
 use std::io::Read;
 use std::path::Path;
-use uor_r4_integer::ordinary_p4::encode_discrete_messages;
+use uor_r4_integer::ordinary_p4::encode_discrete_messages_with_source;
 use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
 
 pub(super) type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -57,13 +57,22 @@ pub(super) fn prompt_ids(
     tokenizer: &ByteBpeTokenizer,
     client: &str,
 ) -> Result<Vec<u16>> {
+    prompt_with_source(messages, tokenizer, client).map(|(prefix, _)| prefix)
+}
+
+pub(super) fn prompt_with_source(
+    messages: &[u8],
+    tokenizer: &ByteBpeTokenizer,
+    client: &str,
+) -> Result<(Vec<u16>, Option<std::ops::Range<usize>>)> {
     let protocol = DialogueProtocol::literal_roles_v2(tokenizer)?;
     let encoder = protocol.bind(tokenizer)?;
-    let ids = encode_discrete_messages(messages, &encoder, &protocol)?;
+    let (ids, source) = encode_discrete_messages_with_source(messages, &encoder, &protocol)?;
     if ids.len() > MAX_PROMPT_TOKENS {
         return Err(format!("prompt exceeds the {client} client token limit").into());
     }
-    ids.into_iter()
+    let ids = ids
+        .into_iter()
         .map(|id| {
             if (id as usize) < tokenizer.vocab_size() {
                 Ok(id as u16)
@@ -71,7 +80,8 @@ pub(super) fn prompt_ids(
                 Err("prompt token outside the bound vocabulary".into())
             }
         })
-        .collect()
+        .collect::<Result<Vec<_>>>()?;
+    Ok((ids, source))
 }
 
 pub(super) fn prefix_hash(ids: &[u16]) -> String {

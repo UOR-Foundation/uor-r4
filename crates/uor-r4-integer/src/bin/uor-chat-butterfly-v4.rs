@@ -1,19 +1,105 @@
 //! Ordinary role history through the prepared lossless UORBFY04 transition.
 
 use super::butterfly_common::{
-    bound_tokenizer, prefix_hash, prompt_ids, read_bounded, verify_hash, Result, BOS, EOS,
-    MAX_ARTIFACT_BYTES, MAX_OUTPUT_TOKENS, MAX_TOKENIZER_BYTES,
+    bound_tokenizer, prefix_hash, prompt_ids, prompt_with_source, read_bounded, verify_hash,
+    Result, BOS, EOS, MAX_ARTIFACT_BYTES, MAX_OUTPUT_TOKENS, MAX_TOKENIZER_BYTES,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::ffi::{OsStr, OsString};
 use std::fs::OpenOptions;
 use std::io::{self, Write};
+use std::ops::Range;
 use std::path::Path;
 use uor_r4_integer::ordinary_p4::MAX_MESSAGE_BYTES;
 use uor_r4_native_vector::butterfly_rotor_v4::{
     ButterflyV4FastSession, ButterflyV4Model, ButterflyV4Prepared,
 };
+use uor_r4_tokenizer::ByteBpeTokenizer;
+
+#[derive(Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct SourceAddress {
+    messages_sha256: String,
+    prefix_u16le_sha256: String,
+    token_index: usize,
+    token_id: u16,
+    byte_start: usize,
+    byte_end: usize,
+}
+
+/// Replay V2 newline normalization and retain a raw byte boundary for each
+/// normalized byte boundary, including boundaries inside a UTF-8 scalar.
+fn normalized_user_bytes(raw: &str) -> Result<(String, Vec<usize>)> {
+    let raw = raw.as_bytes();
+    let mut normalized = Vec::with_capacity(raw.len());
+    let mut original_boundaries = Vec::with_capacity(raw.len() + 1);
+    original_boundaries.push(0);
+    let mut next = 0;
+    while let Some(&byte) = raw.get(next) {
+        next += 1;
+        if byte == b'\r' {
+            if raw.get(next) == Some(&b'\n') {
+                next += 1;
+            }
+            normalized.push(b'\n');
+        } else {
+            normalized.push(byte);
+        }
+        original_boundaries.push(next);
+    }
+    Ok((String::from_utf8(normalized)?, original_boundaries))
+}
+
+impl SourceAddress {
+    fn authenticate(
+        &self,
+        messages: &[u8],
+        prefix: &[u16],
+        user_range: Range<usize>,
+        tokenizer: &ByteBpeTokenizer,
+    ) -> Result<u16> {
+        verify_hash(messages, &self.messages_sha256, "copy source messages")?;
+        if prefix_hash(prefix) != self.prefix_u16le_sha256
+            || !user_range.contains(&self.token_index)
+            || prefix[self.token_index] != self.token_id
+            || self.token_id <= EOS
+        {
+            return Err("copy source is outside the bound current user token stream".into());
+        }
+        #[derive(Deserialize)]
+        struct Turn {
+            content: String,
+        }
+        let turns: Vec<Turn> = serde_json::from_slice(messages)?;
+        let current = turns.last().ok_or("missing current user content")?;
+        let user_tokens = prefix[user_range.clone()]
+            .iter()
+            .copied()
+            .map(u32::from)
+            .collect::<Vec<_>>();
+        let decoded = tokenizer.decode_bytes(&user_tokens);
+        let (normalized, original_boundaries) = normalized_user_bytes(&current.content)?;
+        let trimmed = normalized.trim();
+        let trim_start = normalized.len() - normalized.trim_start().len();
+        if decoded.strip_prefix(b" ") != Some(trimmed.as_bytes()) {
+            return Err("current user message bytes differ from the encoded source".into());
+        }
+        let local_index = self.token_index - user_range.start;
+        let framed_start = tokenizer.decode_bytes(&user_tokens[..local_index]).len();
+        let token_bytes = tokenizer.decode_bytes(&[u32::from(self.token_id)]);
+        let start = framed_start.saturating_sub(1);
+        let end = (framed_start + token_bytes.len()).saturating_sub(1);
+        if start >= end
+            || end > trimmed.len()
+            || original_boundaries[trim_start + start] != self.byte_start
+            || original_boundaries[trim_start + end] != self.byte_end
+        {
+            return Err("copy source byte range disagrees with the original encoded token".into());
+        }
+        Ok(self.token_id)
+    }
+}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -126,8 +212,9 @@ fn reply(
     model: &ButterflyV4Prepared,
     prefix: &[u16],
     cap: usize,
+    copy: Option<u16>,
     mut observe: impl FnMut(&ButterflyV4FastSession),
-) -> Result<(Vec<u32>, Stop)> {
+) -> Result<(Vec<u32>, Stop, u16)> {
     let (&last, head) = prefix.split_last().ok_or("empty encoded prompt")?;
     let mut session = model.new_session();
     for &id in head {
@@ -135,11 +222,12 @@ fn reply(
     }
     let next = model.step_greedy(last, &mut session)?;
     observe(&session);
-    decode_greedy(next, cap, |id| {
+    let (content, stop) = decode_greedy(copy.unwrap_or(next), cap, |id| {
         let next = model.step_greedy(id, &mut session)?;
         observe(&session);
         Ok(next)
-    })
+    })?;
+    Ok((content, stop, next))
 }
 
 fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
@@ -151,11 +239,17 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
                 .into(),
         );
     };
-    let trace_path = match options {
-        [] => None,
-        [flag, path] if flag == "--trace" => Some(path),
-        _ => return Err("unexpected Butterfly V4 option (see --help)".into()),
-    };
+    let mut trace_path = None;
+    let mut copy_path = None;
+    for option in options.chunks(2) {
+        match option {
+            [flag, path] if flag == "--trace" && trace_path.is_none() => trace_path = Some(path),
+            [flag, path] if flag == "--copy-source" && copy_path.is_none() => {
+                copy_path = Some(path)
+            }
+            _ => return Err("unexpected Butterfly V4 option (see --help)".into()),
+        }
+    }
     let cap: usize = cap.to_str().ok_or("invalid token cap")?.parse()?;
     if !(1..=MAX_OUTPUT_TOKENS).contains(&cap) {
         return Err("MAX_TOKENS must be in 1..=1024".into());
@@ -171,14 +265,39 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
         manifest.vocab_size,
     )?;
     let messages = read_bounded(Path::new(messages_path), MAX_MESSAGE_BYTES, "messages")?;
-    let prefix = prompt_ids(&messages, &tokenizer, "Butterfly V4")?;
+    let (prefix, source_range) = if copy_path.is_some() {
+        prompt_with_source(&messages, &tokenizer, "Butterfly V4")?
+    } else {
+        (prompt_ids(&messages, &tokenizer, "Butterfly V4")?, None)
+    };
+    let source = copy_path
+        .map(|path| -> Result<Option<SourceAddress>> {
+            Ok(serde_json::from_slice(&read_bounded(
+                Path::new(path),
+                4096,
+                "copy source",
+            )?)?)
+        })
+        .transpose()?
+        .flatten();
+    let copy = source
+        .as_ref()
+        .map(|address| {
+            address.authenticate(
+                &messages,
+                &prefix,
+                source_range.ok_or("missing current user token range")?,
+                &tokenizer,
+            )
+        })
+        .transpose()?;
     let model = manifest.prepare(&read_bounded(
         Path::new(checkpoint_path),
         MAX_ARTIFACT_BYTES,
         "checkpoint",
     )?)?;
     let mut states = trace_path.map(|_| Vec::with_capacity(cap + 1));
-    let (content, stop) = reply(&model, &prefix, cap, |state| {
+    let (content, stop, vocabulary_proposal) = reply(&model, &prefix, cap, copy, |state| {
         if let Some(states) = states.as_mut() {
             states.push(StateBoundary::capture(state));
         }
@@ -189,7 +308,7 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
             .copied()
             .chain(stop.id().map(u32::from))
             .collect::<Vec<_>>();
-        let trace = serde_json::json!({
+        let mut trace = serde_json::json!({
             "prefix": prefix,
             "prefix_u16le_sha256": prefix_hash(&prefix),
             "emitted": emitted,
@@ -203,6 +322,10 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
             "tokenizer_sha256": manifest.tokenizer_sha256,
             "state_boundaries": states,
         });
+        if copy_path.is_some() {
+            trace["vocabulary_proposal"] = vocabulary_proposal.into();
+            trace["copy_source"] = serde_json::to_value(source)?;
+        }
         let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
         serde_json::to_writer(&mut file, &trace)?;
         writeln!(file)?;
@@ -212,7 +335,7 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
 }
 
 pub(super) fn usage() {
-    eprintln!("Usage: uor-chat --butterfly-v4 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH]");
+    eprintln!("Usage: uor-chat --butterfly-v4 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH] [--copy-source ADDRESS_JSON]");
 }
 
 pub(super) fn try_main() -> bool {
@@ -297,10 +420,10 @@ mod tests {
             exact
         );
         assert!(prompt_ids(b"[]", &tokenizer, "Butterfly V4").is_err());
-        assert!(reply(&prepared, &[], 1, |_| {}).is_err());
+        assert!(reply(&prepared, &[], 1, None, |_| {}).is_err());
 
         let mut boundaries = Vec::new();
-        let (content, stop) = reply(&prepared, &prefix, 3, |state| {
+        let (content, stop, _) = reply(&prepared, &prefix, 3, None, |state| {
             boundaries.push((
                 state.tokens_seen,
                 state.carry.clone(),
@@ -324,6 +447,102 @@ mod tests {
             if index < content.len() {
                 assert_eq!(reference.step(ANSWER, &mut state)?.greedy_token, ANSWER);
             }
+        }
+        // Source B comes from the latest user turn, and differs from the
+        // frozen vocabulary winner A. No second proposal is supplied.
+        let input = br#"[
+            {"role":"user","content":"Old B"},
+            {"role":"assistant","content":"At home."},
+            {"role":"user","content":"New B  "}
+        ]"#;
+        let (prefix, range) = prompt_with_source(input, &tokenizer, "Butterfly V4")?;
+        let range = range.ok_or("missing test source range")?;
+        let copy_id = u16::from(b'B') + 3;
+        let mut address = SourceAddress {
+            messages_sha256: hex::encode(Sha256::digest(input)),
+            prefix_u16le_sha256: prefix_hash(&prefix),
+            token_index: range.end - 1,
+            token_id: copy_id,
+            byte_start: 4,
+            byte_end: 5,
+        };
+        let copy = address.authenticate(input, &prefix, range.clone(), &tokenizer)?;
+        let mut replay = reference.new_session();
+        for &id in &prefix {
+            reference.step(id, &mut replay)?;
+        }
+        let mut copied_states = Vec::new();
+        let (content, stop, proposal) = reply(&prepared, &prefix, 2, Some(copy), |state| {
+            copied_states.push((state.carry.clone(), state.shift_hist.clone()));
+        })?;
+        assert_eq!(content, [u32::from(copy_id), u32::from(ANSWER)]);
+        assert_eq!(proposal, ANSWER);
+        assert_eq!(stop, Stop::Cap);
+        assert_eq!(copied_states.len(), 3);
+        for (index, (carry, shift)) in copied_states.iter().enumerate() {
+            assert_eq!(carry, &replay.carry);
+            assert_eq!(shift, &replay.shift_hist);
+            if let Some(id) = content.get(index) {
+                assert_eq!(
+                    reference.step(*id as u16, &mut replay)?.greedy_token,
+                    ANSWER
+                );
+            }
+        }
+        address.byte_end = 6;
+        assert!(address
+            .authenticate(input, &prefix, range.clone(), &tokenizer)
+            .is_err());
+        address.byte_end = 5;
+        address.token_index = prefix
+            .iter()
+            .position(|&id| id == copy_id)
+            .ok_or("missing old B")?;
+        assert!(address
+            .authenticate(input, &prefix, range, &tokenizer)
+            .is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn source_coordinates_use_raw_bytes_across_v2_trim_and_newline_normalization() -> Result<()> {
+        let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(&fixture_tokenizer())
+            .ok_or("invalid fixture tokenizer")?;
+        let input = serde_json::to_vec(&json!([{
+            "role": "user", "content": " \u{2003}é\r\nX\rY\u{2003} "
+        }]))?;
+        let (prefix, range) = prompt_with_source(&input, &tokenizer, "Butterfly V4")?;
+        let range = range.ok_or("missing test source range")?;
+        let address = |piece: usize, byte_start, byte_end| SourceAddress {
+            messages_sha256: hex::encode(Sha256::digest(&input)),
+            prefix_u16le_sha256: prefix_hash(&prefix),
+            token_index: range.start + piece,
+            token_id: prefix[range.start + piece],
+            byte_start,
+            byte_end,
+        };
+        for (piece, start, end, byte) in [
+            (1, 4, 5, 0xc3),
+            (2, 5, 6, 0xa9),
+            (3, 6, 8, b'\n'),
+            (4, 8, 9, b'X'),
+            (5, 9, 10, b'\n'),
+            (6, 10, 11, b'Y'),
+        ] {
+            assert_eq!(
+                address(piece, start, end).authenticate(
+                    &input,
+                    &prefix,
+                    range.clone(),
+                    &tokenizer
+                )?,
+                u16::from(byte) + 3
+            );
+        }
+        for (piece, start, end) in [(0, 4, 4), (1, 0, 1), (2, 4, 6), (3, 6, 7), (3, 7, 8)] {
+            assert!(address(piece, start, end)
+                .authenticate(&input, &prefix, range.clone(), &tokenizer)
+                .is_err());
         }
         Ok(())
     }

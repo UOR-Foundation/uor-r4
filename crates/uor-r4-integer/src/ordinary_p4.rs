@@ -22,6 +22,15 @@ pub fn encode_discrete_messages(
     encoder: &DialogueEncoder<'_>,
     protocol: &DialogueProtocol,
 ) -> Result<Vec<u32>> {
+    encode_discrete_messages_with_source(bytes, encoder, protocol).map(|(tokens, _)| tokens)
+}
+
+/// Return the original token stream and the last user message's content span.
+pub fn encode_discrete_messages_with_source(
+    bytes: &[u8],
+    encoder: &DialogueEncoder<'_>,
+    protocol: &DialogueProtocol,
+) -> Result<(Vec<u32>, Option<std::ops::Range<usize>>)> {
     if bytes.len() > MAX_MESSAGE_BYTES {
         return Err(IntegerError::Invalid("--messages exceeds 1 MiB".into()));
     }
@@ -46,7 +55,7 @@ pub fn encode_discrete_messages(
             content: &message.content,
         })
         .collect();
-    let encoded = encoder.encode_assistant_prefix(&roles);
+    let (encoded, user_range) = encoder.encode_assistant_prefix_with_user_range(&roles);
     if encoded.emitted_turns != roles.len()
         || encoded.special_token_occurrences != 0
         || encoded
@@ -60,7 +69,7 @@ pub fn encode_discrete_messages(
             "--messages contains an unencodable role or an embedded special token".into(),
         ));
     }
-    Ok(encoded.tokens)
+    Ok((encoded.tokens, user_range))
 }
 
 pub fn load_discrete_tokenizer(
