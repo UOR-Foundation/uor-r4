@@ -1,0 +1,8 @@
+shards=1920
+shard_cell_bytes=71706963095
+shard_peak_device_bytes=2228224
+shard_gpu_seconds=651.58
+shard_peak_host_kib=99420
+shard_audit_seconds=267.20
+shard_audit_peak_host_kib=3128
+global_cell_bytes=60072266299

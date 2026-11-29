@@ -12,6 +12,7 @@
 #include <limits>
 #include <memory>
 #include <queue>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -233,16 +234,38 @@ struct Better {
     }
 };
 
+using TierCounts = std::array<size_t, orders.size()>;
+// Frozen by the context-only census in codex-4387/evidence/context-support.json.
+constexpr size_t exact_4387_budget = 20395534;
+constexpr TierCounts default_4387_rows{1, 4068, 182102, 141635, 98055, 60700, 43956, 34451, 36595};
+constexpr TierCounts exact_4387_rows{1, 4068, 182102, 141634, 98056, 60700, 43956, 34451, 36595};
+constexpr TierCounts observed_4387{1, 4068, 364205, 283271, 196111, 121402, 87912, 68904, 36949};
+
 class Pack {
     const size_t budget;
+    const bool exact;
+    TierCounts observed{};
     std::array<std::priority_queue<Cell, std::vector<Cell>, Better>, orders.size()> tiers;
 
+    static void header(std::ostream& out, const TierCounts& counts) {
+        char bytes[header_bytes];
+        std::copy_n("UORESC01", 8, bytes);
+        char* pos = bytes + 8;
+        for (size_t n : counts) encode(pos, uint64_t(n));
+        out.write(bytes, sizeof(bytes));
+    }
+
 public:
-    explicit Pack(size_t bytes) : budget(bytes) {}
+    explicit Pack(size_t bytes, bool exact = false) : budget(bytes), exact(exact) {
+        if (exact && budget != exact_4387_budget) {
+            throw std::runtime_error("exact-4387 requires the frozen table budget");
+        }
+    }
 
     void offer(const Cell& cell) {
         size_t tier = std::find(orders.begin(), orders.end(), cell.key.order) - orders.begin();
         size_t cap = tier == 0 ? 1 : (budget - header_bytes) / (10 + 2 * cell.key.order);
+        if (exact) ++observed[tier];
         auto& rows = tiers[tier];
         if (!cap) return;
         if (rows.size() == cap) {
@@ -252,8 +275,8 @@ public:
         rows.push(cell);
     }
 
-    void write(std::ostream& out, Metrics& metrics) {
-        std::array<size_t, orders.size()> kept{};
+    void write(std::ostream& out, Metrics& metrics, std::ostream* exact_out = nullptr) {
+        TierCounts kept{};
         kept[0] = tiers[0].size();
         size_t remaining = budget - header_bytes;
         if (remaining < kept[0] * 10) {
@@ -273,24 +296,66 @@ public:
             remaining -= added * width;
         }
 
-        char header[header_bytes];
-        std::copy_n("UORESC01", 8, header);
-        char* pos = header + 8;
-        for (size_t n : kept) encode(pos, uint64_t(n));
-        out.write(header, sizeof(header));
+        if (exact != (exact_out != nullptr)) {
+            throw std::runtime_error("inconsistent exact-4387 output");
+        }
+        if (exact) {
+            size_t exact_bytes = header_bytes;
+            for (size_t i = 0; i < tiers.size(); ++i) {
+                // The last seven inventory counts are censored lower bounds.
+                if ((i < 2 ? observed[i] != observed_4387[i] : observed[i] < observed_4387[i]) ||
+                    tiers[i].size() < exact_4387_rows[i]) {
+                    throw std::runtime_error("winner supply disagrees with the 4387 context census");
+                }
+                exact_bytes += exact_4387_rows[i] * (10 + 2 * orders[i]);
+            }
+            if (kept != default_4387_rows || exact_bytes != budget) {
+                throw std::runtime_error("retention disagrees with the frozen 4387 rows or budget");
+            }
+            header(*exact_out, exact_4387_rows);
+        }
+        header(out, kept);
 
         for (size_t i = 0; i < tiers.size(); ++i) {
             auto& tier = tiers[i];
-            while (tier.size() > kept[i]) tier.pop();
+            size_t exact_kept = exact ? exact_4387_rows[i] : kept[i];
+            size_t shared = std::min(kept[i], exact_kept);
+            size_t largest = std::max(kept[i], exact_kept);
+            while (tier.size() > largest) tier.pop();
+            // Worst rows come out first. Record the rank boundary before sorting by key.
+            std::vector<Cell> boundary;
+            while (tier.size() > shared) {
+                boundary.push_back(tier.top());
+                tier.pop();
+            }
             std::vector<Cell> rows;
-            rows.reserve(kept[i]);
+            rows.reserve(shared);
             while (!tier.empty()) {
                 rows.push_back(tier.top());
                 tier.pop();
             }
             std::sort(rows.begin(), rows.end());
-            for (const Cell& row : rows) write_cell(out, row, false);
-            metrics.retained += rows.size();
+            if (largest != shared) {
+                std::sort(boundary.begin(), boundary.end());
+                std::ostream& larger = kept[i] > exact_kept ? out : *exact_out;
+                auto main = rows.begin();
+                auto extra = boundary.begin();
+                while (main != rows.end() || extra != boundary.end()) {
+                    if (extra == boundary.end() || (main != rows.end() && *main < *extra)) {
+                        write_cell(larger, *main++, false);
+                    } else {
+                        write_cell(larger, *extra++, false);
+                    }
+                }
+                std::ostream& smaller = kept[i] < exact_kept ? out : *exact_out;
+                for (const Cell& row : rows) write_cell(smaller, row, false);
+            } else {
+                for (const Cell& row : rows) {
+                    write_cell(out, row, false);
+                    if (exact_out) write_cell(*exact_out, row, false);
+                }
+            }
+            metrics.retained += kept[i];
         }
         metrics.artifact_bytes = budget - remaining;
     }
@@ -441,14 +506,21 @@ std::ofstream open_output(const fs::path& path) {
 }
 
 void run(size_t budget, const fs::path& output, const fs::path& list,
-         const fs::path& global_output) {
+         const fs::path& global_output, const fs::path& exact_output) {
     auto start = Clock::now();
+    Pack pack(budget, !exact_output.empty());
     auto paths = read_paths(list);
     size_t shard_count = paths.size();
     if (fs::exists(output) || (!global_output.empty() &&
         (fs::exists(global_output) || fs::absolute(global_output).lexically_normal() ==
             fs::absolute(output).lexically_normal()))) {
         throw std::runtime_error("merge output already exists or aliases global output");
+    }
+    if (!exact_output.empty() &&
+        (fs::exists(exact_output) || fs::absolute(exact_output).lexically_normal() ==
+            fs::absolute(output).lexically_normal() || fs::absolute(exact_output).lexically_normal() ==
+            fs::absolute(global_output).lexically_normal())) {
+        throw std::runtime_error("exact output already exists or aliases another output");
     }
     Scratch scratch(output);
     cudaDeviceProp properties{};
@@ -458,7 +530,6 @@ void run(size_t budget, const fs::path& output, const fs::path& list,
     check(cudaMemGetInfo(&start_free, &total_memory));
     Metrics metrics;
     Gpu gpu(metrics);
-    Pack pack(budget);
     bool originals = true;
     unsigned level = 0;
     while (paths.size() > fan_in) {
@@ -485,12 +556,17 @@ void run(size_t budget, const fs::path& output, const fs::path& list,
     if (!global_output.empty()) global_stream.close();
     fs::path artifact = scratch.file("artifact.bin");
     auto out = open_output(artifact);
-    pack.write(out, metrics);
+    fs::path staged_exact = scratch.file("exact.bin");
+    std::ofstream exact_stream;
+    if (!exact_output.empty()) exact_stream = open_output(staged_exact);
+    pack.write(out, metrics, exact_output.empty() ? nullptr : &exact_stream);
+    if (!exact_output.empty()) exact_stream.close();
     out.close();
 
     check(cudaMemGetInfo(&free_after, &total_memory));
     // A hard link publishes the completed artifact without replacing a concurrent output.
     if (!global_output.empty()) fs::create_hard_link(staged_global, global_output);
+    if (!exact_output.empty()) fs::create_hard_link(staged_exact, exact_output);
     fs::create_hard_link(artifact, output);
     uint64_t wall_us = std::chrono::duration_cast<std::chrono::microseconds>(
         Clock::now() - start).count();
@@ -514,10 +590,61 @@ void run(size_t budget, const fs::path& output, const fs::path& list,
               << " wall_us=" << wall_us << " device_transfer_and_compute_us=" << device_us << '\n';
 }
 
+// Exercise the production serializer at its frozen counts without initializing CUDA.
+void finite_pack(const fs::path& dir) {
+    if (!fs::create_directory(dir)) throw std::runtime_error("finite pack directory must be new");
+    Pack legacy(exact_4387_budget);
+    Pack dual(exact_4387_budget, true);
+    Pack short_supply(exact_4387_budget, true);
+    auto global = open_output(dir / "global.cells");
+    for (size_t tier = 0; tier < orders.size(); ++tier) {
+        for (size_t index = 0; index < observed_4387[tier]; ++index) {
+            Cell cell;
+            cell.key.order = orders[tier];
+            if (tier != 0) cell.key.ids[0] = tier == 1 ? index : index / 1024;
+            if (tier >= 2) cell.key.ids[1] = index % 1024;
+            cell.id = 100;
+            cell.count = 1 + index % 7;
+            write_cell(global, cell, true);
+            // The higher successor ID ties on support and must lose.
+            Cell tied = cell;
+            ++tied.id;
+            write_cell(global, tied, true);
+            legacy.offer(cell);
+            dual.offer(cell);
+            if (tier != 1) short_supply.offer(cell);
+        }
+    }
+    global.close();
+    Metrics metrics;
+    bool rejected = false;
+    try {
+        std::ostringstream out, exact;
+        short_supply.write(out, metrics, &exact);
+    } catch (const std::runtime_error& error) {
+        rejected = std::string(error.what()) == "winner supply disagrees with the 4387 context census";
+    }
+    if (!rejected) throw std::runtime_error("finite pack accepted deficient winner supply");
+    auto legacy_out = open_output(dir / "legacy.bin");
+    legacy.write(legacy_out, metrics);
+    legacy_out.close();
+    auto default_out = open_output(dir / "default.bin");
+    auto exact_out = open_output(dir / "exact.bin");
+    dual.write(default_out, metrics, &exact_out);
+    default_out.close();
+    exact_out.close();
+}
+
 int main(int argc, char** argv) {
     try {
-        if (argc != 4 && argc != 5) {
-            throw std::runtime_error("usage: merge MAX_TABLE_BYTES OUTPUT.bin SHARDS.list [GLOBAL.cells]");
+        if (argc == 3 && std::string(argv[1]) == "--finite-pack") {
+            finite_pack(argv[2]);
+            return 0;
+        }
+        bool exact = argc == 7 && std::string(argv[5]) == "--exact-4387" && argv[6][0] != '\0' &&
+                     argv[4][0] != '\0';
+        if (argc != 4 && argc != 5 && !exact) {
+            throw std::runtime_error("usage: merge MAX_TABLE_BYTES OUTPUT.bin SHARDS.list [GLOBAL.cells [--exact-4387 EXACT.bin]]");
         }
         size_t budget = 0;
         std::string text(argv[1]);
@@ -526,7 +653,7 @@ int main(int argc, char** argv) {
             budget < header_bytes) {
             throw std::runtime_error("invalid table budget");
         }
-        run(budget, argv[2], argv[3], argc == 5 ? argv[4] : "");
+        run(budget, argv[2], argv[3], argc >= 5 ? argv[4] : "", exact ? argv[6] : "");
         return 0;
     } catch (const std::exception& e) {
         std::cerr << "merge: " << e.what() << '\n';
