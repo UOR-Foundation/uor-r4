@@ -87,10 +87,9 @@ fn snapshot_loader_delegates_position_step_bounds_to_cuda_validate() {
     let validate = body
         .find("launch_builder(&model.kernels.validate)")
         .expect("from_snapshot must run discrete_validate");
-    let validate_args = body[validate..]
-        .split("launch.launch(")
-        .next()
-        .expect("discrete_validate launch arguments");
+    let (validate_args, _) = body[validate..]
+        .split_once("launch.launch(")
+        .expect("discrete_validate must be launched as launch.launch(..)");
     assert!(
         upload < validate && validate_args.contains(".arg(&model.position_steps)"),
         "from_snapshot must upload position_steps before discrete_validate and pass them to it"
