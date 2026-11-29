@@ -2537,6 +2537,12 @@ dependencies = [
 [[package]]
 name = "uor-r4-native-vector"
 version = "0.1.0"
+dependencies = [
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+]
 
 [[package]]
 name = "uor-r4-object-store"

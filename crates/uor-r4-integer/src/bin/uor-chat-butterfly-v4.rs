@@ -11,9 +11,12 @@ use std::fs::OpenOptions;
 use std::io::{self, Write};
 use std::ops::Range;
 use std::path::Path;
-use uor_r4_integer::ordinary_p4::MAX_MESSAGE_BYTES;
+use uor_r4_integer::ordinary_p4::{split_user_source_question, MAX_MESSAGE_BYTES};
 use uor_r4_native_vector::butterfly_rotor_v4::{
     ButterflyV4FastSession, ButterflyV4Model, ButterflyV4Prepared,
+};
+use uor_r4_native_vector::source_reader::{
+    SourceCursor, SourceReader, ARTIFACT_LEN as READER_BYTES,
 };
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
@@ -167,10 +170,12 @@ impl Stop {
 fn decode_greedy(
     mut next: u16,
     cap: usize,
+    mut choose: impl FnMut(usize, u16) -> Result<u16>,
     mut step: impl FnMut(u16) -> Result<u16>,
 ) -> Result<(Vec<u32>, Stop)> {
     let mut content = Vec::with_capacity(cap);
-    for _ in 0..cap {
+    for index in 0..cap {
+        next = choose(index, next)?;
         match next {
             EOS => return Ok((content, Stop::Eos)),
             BOS => return Ok((content, Stop::InvalidBos)),
@@ -181,6 +186,126 @@ fn decode_greedy(
         next = step(next)?;
     }
     Ok((content, Stop::Cap))
+}
+
+#[derive(Serialize)]
+struct SourceEvent {
+    action: &'static str,
+    address: Option<usize>,
+    cursor: Option<usize>,
+    original_id: Option<u16>,
+    writer_id: u16,
+    emitted_id: u16,
+}
+
+impl SourceEvent {
+    fn stock(action: &'static str, writer_id: u16) -> Self {
+        Self {
+            action,
+            address: None,
+            cursor: None,
+            original_id: None,
+            writer_id,
+            emitted_id: writer_id,
+        }
+    }
+}
+
+struct LearnedSource {
+    layout: &'static str,
+    source_range: Option<Range<usize>>,
+    question_range: Option<Range<usize>>,
+    source: Vec<u32>,
+    cursor: Option<SourceCursor>,
+    terminal_eos: bool,
+}
+
+fn bound_reader(bytes: &[u8], pin: &str, tokenizer_sha256: &str) -> Result<SourceReader> {
+    verify_hash(bytes, pin, "learned source reader")?;
+    let reader = SourceReader::from_bytes(bytes)?;
+    if hex::encode(reader.tokenizer_sha256()) != tokenizer_sha256 {
+        return Err("learned source reader tokenizer differs from the V4 manifest".into());
+    }
+    Ok(reader)
+}
+
+impl LearnedSource {
+    fn new(
+        reader: &SourceReader,
+        prefix: &[u16],
+        user: Range<usize>,
+        tokenizer: &ByteBpeTokenizer,
+        terminal_eos: bool,
+    ) -> Self {
+        let ids: Vec<u32> = prefix[user.clone()]
+            .iter()
+            .copied()
+            .map(u32::from)
+            .collect();
+        let mut state = Self {
+            layout: "split",
+            source_range: None,
+            question_range: None,
+            source: Vec::new(),
+            cursor: None,
+            terminal_eos,
+        };
+        let layout = match split_user_source_question(&ids, tokenizer) {
+            Ok(layout) => layout,
+            Err(reason) => {
+                state.layout = reason.name();
+                return state;
+            }
+        };
+        state.source_range = Some(user.start + layout.source.start..user.start + layout.source.end);
+        state.question_range =
+            Some(user.start + layout.question.start..user.start + layout.question.end);
+        state.source = ids[layout.source].to_vec();
+        state.cursor = reader.select(&state.source, &ids[layout.question]);
+        state
+    }
+
+    fn choose(&mut self, index: usize, writer_id: u16, prefix: &[u16]) -> Result<SourceEvent> {
+        let Some(cursor) = self.cursor.as_mut() else {
+            return Ok(SourceEvent::stock(
+                if index == 0 { "abstain" } else { "stock" },
+                writer_id,
+            ));
+        };
+        if let Some((relative, original)) = cursor.next(&self.source) {
+            let range = self
+                .source_range
+                .clone()
+                .ok_or("selected source lacks original range")?;
+            let address = range
+                .start
+                .checked_add(relative)
+                .filter(|index| range.contains(index))
+                .ok_or("learned source escaped original range")?;
+            let original_id = u16::try_from(original)?;
+            if original_id <= EOS || prefix.get(address) != Some(&original_id) {
+                return Err(
+                    "learned source disagrees with original token at selected address".into(),
+                );
+            }
+            return Ok(SourceEvent {
+                action: if index == 0 { "enter" } else { "continue" },
+                address: Some(address),
+                cursor: Some(cursor.position()),
+                original_id: Some(original_id),
+                writer_id,
+                emitted_id: original_id,
+            });
+        }
+        let mut event = SourceEvent::stock("release", writer_id);
+        event.cursor = Some(cursor.position());
+        self.cursor = None;
+        if self.terminal_eos {
+            event.action = "release_eos";
+            event.emitted_id = EOS;
+        }
+        Ok(event)
+    }
 }
 
 #[derive(Debug, PartialEq, Eq, Serialize)]
@@ -212,7 +337,7 @@ fn reply(
     model: &ButterflyV4Prepared,
     prefix: &[u16],
     cap: usize,
-    copy: Option<u16>,
+    choose: impl FnMut(usize, u16) -> Result<u16>,
     mut observe: impl FnMut(&ButterflyV4FastSession),
 ) -> Result<(Vec<u32>, Stop, u16)> {
     let (&last, head) = prefix.split_last().ok_or("empty encoded prompt")?;
@@ -222,7 +347,7 @@ fn reply(
     }
     let next = model.step_greedy(last, &mut session)?;
     observe(&session);
-    let (content, stop) = decode_greedy(copy.unwrap_or(next), cap, |id| {
+    let (content, stop) = decode_greedy(next, cap, choose, |id| {
         let next = model.step_greedy(id, &mut session)?;
         observe(&session);
         Ok(next)
@@ -241,14 +366,33 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
     };
     let mut trace_path = None;
     let mut copy_path = None;
-    for option in options.chunks(2) {
-        match option {
-            [flag, path] if flag == "--trace" && trace_path.is_none() => trace_path = Some(path),
-            [flag, path] if flag == "--copy-source" && copy_path.is_none() => {
-                copy_path = Some(path)
+    let mut learned_pin = None;
+    let mut learned_eos = false;
+    let mut options = options.iter();
+    while let Some(flag) = options.next() {
+        match flag.to_str() {
+            Some("--trace") if trace_path.is_none() => {
+                trace_path = Some(options.next().ok_or("--trace requires a path")?);
             }
+            Some("--copy-source") if copy_path.is_none() => {
+                copy_path = Some(options.next().ok_or("--copy-source requires a path")?);
+            }
+            Some("--learned-source") if learned_pin.is_none() => {
+                let path = options.next().ok_or("--learned-source requires a path")?;
+                let pin = options
+                    .next()
+                    .and_then(|value| value.to_str())
+                    .ok_or("--learned-source requires a SHA-256 pin")?;
+                learned_pin = Some((path, pin));
+            }
+            Some("--learned-source-eos") if !learned_eos => learned_eos = true,
             _ => return Err("unexpected Butterfly V4 option (see --help)".into()),
         }
+    }
+    if (copy_path.is_some() && learned_pin.is_some()) || (learned_eos && learned_pin.is_none()) {
+        return Err(
+            "learned source EOS requires a reader, and learned source excludes copy source".into(),
+        );
     }
     let cap: usize = cap.to_str().ok_or("invalid token cap")?.parse()?;
     if !(1..=MAX_OUTPUT_TOKENS).contains(&cap) {
@@ -265,7 +409,7 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
         manifest.vocab_size,
     )?;
     let messages = read_bounded(Path::new(messages_path), MAX_MESSAGE_BYTES, "messages")?;
-    let (prefix, source_range) = if copy_path.is_some() {
+    let (prefix, source_range) = if copy_path.is_some() || learned_pin.is_some() {
         prompt_with_source(&messages, &tokenizer, "Butterfly V4")?
     } else {
         (prompt_ids(&messages, &tokenizer, "Butterfly V4")?, None)
@@ -286,9 +430,23 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
             address.authenticate(
                 &messages,
                 &prefix,
-                source_range.ok_or("missing current user token range")?,
+                source_range
+                    .clone()
+                    .ok_or("missing current user token range")?,
                 &tokenizer,
             )
+        })
+        .transpose()?;
+    let learned = learned_pin
+        .map(|(path, pin)| -> Result<_> {
+            let bytes = read_bounded(Path::new(path), READER_BYTES, "learned source reader")?;
+            let reader = bound_reader(&bytes, pin, &manifest.tokenizer_sha256)?;
+            let user = source_range.ok_or("missing current user token range")?;
+            Ok((
+                LearnedSource::new(&reader, &prefix, user, &tokenizer, learned_eos),
+                hex::encode(reader.training_sha256()),
+                pin,
+            ))
         })
         .transpose()?;
     let model = manifest.prepare(&read_bounded(
@@ -297,11 +455,35 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
         "checkpoint",
     )?)?;
     let mut states = trace_path.map(|_| Vec::with_capacity(cap + 1));
-    let (content, stop, vocabulary_proposal) = reply(&model, &prefix, cap, copy, |state| {
-        if let Some(states) = states.as_mut() {
-            states.push(StateBoundary::capture(state));
-        }
-    })?;
+    let mut learned = learned;
+    let mut events = trace_path
+        .filter(|_| learned.is_some())
+        .map(|_| Vec::with_capacity(cap));
+    let (content, stop, vocabulary_proposal) = reply(
+        &model,
+        &prefix,
+        cap,
+        |index, writer_id| {
+            if let Some((state, _, _)) = learned.as_mut() {
+                let event = state.choose(index, writer_id, &prefix)?;
+                let emitted_id = event.emitted_id;
+                if let Some(events) = events.as_mut() {
+                    events.push(event);
+                }
+                return Ok(emitted_id);
+            }
+            Ok(if index == 0 {
+                copy.unwrap_or(writer_id)
+            } else {
+                writer_id
+            })
+        },
+        |state| {
+            if let Some(states) = states.as_mut() {
+                states.push(StateBoundary::capture(state));
+            }
+        },
+    )?;
     if let Some((path, states)) = trace_path.zip(states) {
         let emitted = content
             .iter()
@@ -326,6 +508,16 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
             trace["vocabulary_proposal"] = vocabulary_proposal.into();
             trace["copy_source"] = serde_json::to_value(source)?;
         }
+        if let Some((source, training_sha256, artifact_sha256)) = learned {
+            trace["learned_source"] = serde_json::json!({
+                "artifact_sha256": artifact_sha256,
+                "training_sha256": training_sha256,
+                "layout": source.layout,
+                "source_range": source.source_range.map(|range| [range.start, range.end]),
+                "question_range": source.question_range.map(|range| [range.start, range.end]),
+                "events": events,
+            });
+        }
         let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
         serde_json::to_writer(&mut file, &trace)?;
         writeln!(file)?;
@@ -335,7 +527,7 @@ fn run(args: &[OsString], mut output: impl Write) -> Result<Stop> {
 }
 
 pub(super) fn usage() {
-    eprintln!("Usage: uor-chat --butterfly-v4 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH] [--copy-source ADDRESS_JSON]");
+    eprintln!("Usage: uor-chat --butterfly-v4 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH] [--copy-source ADDRESS_JSON | --learned-source ARTIFACT SHA256 [--learned-source-eos]]");
 }
 
 pub(super) fn try_main() -> bool {
@@ -369,6 +561,133 @@ mod tests {
     use crate::butterfly_common::fixture_tokenizer;
     use serde_json::json;
     use uor_r4_native_vector::{butterfly_rotor::LossKind, butterfly_rotor_v4::ButterflyV4Config};
+
+    #[test]
+    fn learned_reader_joins_original_ids_to_successive_decode_steps() -> Result<()> {
+        use uor_r4_native_vector::source_reader::{ARTIFACT_MAGIC, PROTOTYPE_WORDS};
+
+        let tokenizer_bytes = fixture_tokenizer();
+        let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(&tokenizer_bytes).unwrap();
+        let tokenizer_sha = Sha256::digest(tokenizer_bytes);
+        let mut bytes = [0; READER_BYTES];
+        bytes[..8].copy_from_slice(ARTIFACT_MAGIC);
+        bytes[8..40].copy_from_slice(&tokenizer_sha);
+        // Uniform positive entry with positive length preference admits the
+        // entire short source, including its original framed leading space.
+        bytes[72..76].copy_from_slice(&1i32.to_le_bytes());
+        bytes[72 + PROTOTYPE_WORDS * 4..76 + PROTOTYPE_WORDS * 4]
+            .copy_from_slice(&16i32.to_le_bytes());
+        let pin = hex::encode(Sha256::digest(bytes));
+        assert!(bound_reader(&bytes, &pin, "wrong tokenizer").is_err());
+        assert!(bound_reader(&bytes, "wrong hash", &hex::encode(tokenizer_sha)).is_err());
+        let error = run(
+            &[
+                "manifest",
+                "manifest-pin",
+                "checkpoint",
+                "tokenizer",
+                "messages",
+                "8",
+                "--learned-source",
+                "reader",
+            ]
+            .map(OsString::from),
+            io::sink(),
+        )
+        .unwrap_err();
+        assert_eq!(error.to_string(), "--learned-source requires a SHA-256 pin");
+        let reader = bound_reader(&bytes, &pin, &hex::encode(tokenizer_sha))?;
+        let mut stale = bytes;
+        stale[72] ^= 2;
+        assert!(bound_reader(&stale, &pin, &hex::encode(tokenizer_sha)).is_err());
+        let mut malformed = bytes;
+        malformed[0] ^= 1;
+        let malformed_pin = hex::encode(Sha256::digest(malformed));
+        assert!(bound_reader(&malformed, &malformed_pin, &hex::encode(tokenizer_sha)).is_err());
+        let input = br#"[{"role":"user","content":"B. What?"}]"#;
+        let (prefix, user) = prompt_with_source(input, &tokenizer, "Butterfly V4")?;
+        let user = user.unwrap();
+        let mut state = LearnedSource::new(&reader, &prefix, user.clone(), &tokenizer, true);
+        assert_eq!(state.source_range, Some(user.start..user.start + 3));
+        assert_eq!(state.question_range, Some(user.start + 3..user.end));
+        let mut accepted = Vec::new();
+        let mut actions = Vec::new();
+        let (content, stop) = decode_greedy(
+            9,
+            8,
+            |index, writer| {
+                let event = state.choose(index, writer, &prefix)?;
+                assert_eq!(event.writer_id, 9 + index as u16);
+                assert_eq!(event.address, (index < 3).then_some(user.start + index));
+                assert_eq!(event.cursor, Some((index + 1).min(3)));
+                actions.push(event.action);
+                Ok(event.emitted_id)
+            },
+            |original| {
+                accepted.push(original);
+                Ok(9 + accepted.len() as u16)
+            },
+        )?;
+        assert_eq!(actions, ["enter", "continue", "continue", "release_eos"]);
+        assert_eq!(
+            content,
+            accepted.into_iter().map(u32::from).collect::<Vec<_>>()
+        );
+        assert_eq!(tokenizer.decode_bytes(&content), b" B.");
+        assert_eq!(stop, Stop::Eos);
+
+        let reference = ButterflyV4Model::new(ButterflyV4Config {
+            vocab: 259,
+            dim: 16,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 2,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 4 },
+            seed: 17,
+        })?;
+        let prepared = ButterflyV4Prepared::from_model(&reference)?;
+        let mut state = LearnedSource::new(&reader, &prefix, user.clone(), &tokenizer, true);
+        let mut replay = prepared.new_session();
+        let mut expected = BOS;
+        for &id in &prefix {
+            expected = prepared.step_greedy(id, &mut replay)?;
+        }
+        let (emitted, stop, _) = reply(
+            &prepared,
+            &prefix,
+            8,
+            |index, writer| {
+                assert_eq!(writer, expected);
+                let id = state.choose(index, writer, &prefix)?.emitted_id;
+                if id != EOS {
+                    expected = prepared.step_greedy(id, &mut replay)?;
+                }
+                Ok(id)
+            },
+            |_| {},
+        )?;
+        assert_eq!(emitted, content);
+        assert_eq!(stop, Stop::Eos);
+        assert_eq!(replay.tokens_seen, (prefix.len() + emitted.len()) as u64);
+
+        let mut state = LearnedSource::new(&reader, &prefix, user.clone(), &tokenizer, false);
+        for index in 0..3 {
+            state.choose(index, 9, &prefix)?;
+        }
+        let release = state.choose(3, 8, &prefix)?;
+        assert_eq!(release.action, "release");
+        assert_eq!(release.emitted_id, 8);
+        assert_eq!(state.choose(4, 7, &prefix)?.emitted_id, 7);
+
+        let mut state =
+            LearnedSource::new(&reader, &prefix, user.start + 3..user.end, &tokenizer, true);
+        assert_eq!(state.layout, "no_sentence_boundary");
+        let absent = state.choose(0, 9, &prefix)?;
+        assert_eq!(absent.action, "abstain");
+        assert_eq!(absent.emitted_id, 9);
+        Ok(())
+    }
 
     #[test]
     fn prepared_reply_matches_raw_reference_state_including_cap_feedback() -> Result<()> {
@@ -420,16 +739,22 @@ mod tests {
             exact
         );
         assert!(prompt_ids(b"[]", &tokenizer, "Butterfly V4").is_err());
-        assert!(reply(&prepared, &[], 1, None, |_| {}).is_err());
+        assert!(reply(&prepared, &[], 1, |_, id| Ok(id), |_| {}).is_err());
 
         let mut boundaries = Vec::new();
-        let (content, stop, _) = reply(&prepared, &prefix, 3, None, |state| {
-            boundaries.push((
-                state.tokens_seen,
-                state.carry.clone(),
-                state.shift_hist.clone(),
-            ));
-        })?;
+        let (content, stop, _) = reply(
+            &prepared,
+            &prefix,
+            3,
+            |_, id| Ok(id),
+            |state| {
+                boundaries.push((
+                    state.tokens_seen,
+                    state.carry.clone(),
+                    state.shift_hist.clone(),
+                ));
+            },
+        )?;
         assert_eq!(content, vec![u32::from(ANSWER); 3]);
         assert_eq!(tokenizer.decode_bytes(&content), b"AAA");
         assert_eq!(stop, Stop::Cap);
@@ -472,9 +797,15 @@ mod tests {
             reference.step(id, &mut replay)?;
         }
         let mut copied_states = Vec::new();
-        let (content, stop, proposal) = reply(&prepared, &prefix, 2, Some(copy), |state| {
-            copied_states.push((state.carry.clone(), state.shift_hist.clone()));
-        })?;
+        let (content, stop, proposal) = reply(
+            &prepared,
+            &prefix,
+            2,
+            |index, writer| Ok(if index == 0 { copy } else { writer }),
+            |state| {
+                copied_states.push((state.carry.clone(), state.shift_hist.clone()));
+            },
+        )?;
         assert_eq!(content, [u32::from(copy_id), u32::from(ANSWER)]);
         assert_eq!(proposal, ANSWER);
         assert_eq!(stop, Stop::Cap);
@@ -550,25 +881,35 @@ mod tests {
     #[test]
     fn terminal_proposals_are_never_fed_or_decoded() -> Result<()> {
         assert_eq!(
-            decode_greedy(EOS, 8, |_| unreachable!())?,
+            decode_greedy(EOS, 8, |_, id| Ok(id), |_| unreachable!())?,
             (vec![], Stop::Eos)
         );
         assert_eq!(
-            decode_greedy(BOS, 8, |_| unreachable!())?,
+            decode_greedy(BOS, 8, |_, id| Ok(id), |_| unreachable!())?,
             (vec![], Stop::InvalidBos)
         );
         let mut inputs = Vec::new();
-        let (content, stop) = decode_greedy(7, 2, |id| {
-            inputs.push(id);
-            Ok(if id == 7 { 8 } else { EOS })
-        })?;
+        let (content, stop) = decode_greedy(
+            7,
+            2,
+            |_, id| Ok(id),
+            |id| {
+                inputs.push(id);
+                Ok(if id == 7 { 8 } else { EOS })
+            },
+        )?;
         assert_eq!(inputs, [7, 8]);
         assert_eq!(content, [7, 8]);
         assert_eq!(stop, Stop::Cap);
-        let (content, stop) = decode_greedy(7, 2, |id| {
-            assert_eq!(id, 7);
-            Ok(EOS)
-        })?;
+        let (content, stop) = decode_greedy(
+            7,
+            2,
+            |_, id| Ok(id),
+            |id| {
+                assert_eq!(id, 7);
+                Ok(EOS)
+            },
+        )?;
         assert_eq!(content, [7]);
         assert_eq!(stop.id(), Some(EOS));
         Ok(())
