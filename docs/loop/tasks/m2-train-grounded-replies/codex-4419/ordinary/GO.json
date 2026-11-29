@@ -1,0 +1,16 @@
+{
+  "schema": "uor-r4.4419-ordinary-writer-go/1",
+  "decision": "GO",
+  "unit": "codex-4419",
+  "endpoint": "wick",
+  "author": "codex",
+  "issued_by": "codex-main",
+  "scope": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-ordinary-scope.vYQCXizk/scope.json",
+    "sha256": "d8457e54838e57b1403ee33f30d1c3a0867b107d392238e7ebb9cccf61032edf"
+  },
+  "fit": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-ordinary-scope.vYQCXizk/FIT.json",
+    "sha256": "587c6869c7542f0d121af2c49ef1b35e013e6d268670236a54e70cb24d579d69"
+  }
+}
