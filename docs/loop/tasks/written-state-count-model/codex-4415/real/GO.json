@@ -1,0 +1,47 @@
+{
+  "schema": "uor-r4.4415-frequency-train-go/1",
+  "scope": "two-prior-opened-4414-train-articles-only",
+  "decision": "GO",
+  "author": "codex-transfer_fit4411",
+  "issued_by": "codex-main",
+  "order_sha256": "05d46a8a54e26bec78ea33292662e99d2a847a17ddb910731e53109ca16d070a",
+  "sheet_sha256": "7b15352d98160b5a13ddab9412522f636523f4de0d1cfb531385317ef9671a3c",
+  "frequency_cubin_sha256": "10f502a209a978f9154d514ddcc56aa944501e26dcb46981b5c64666445f55a5",
+  "finite_members_sha256": "a8f3cd3f8841a83e4d16297a0cc45aae95ca9b7b608c901a71c9b7e766d0da2e",
+  "baseline_members_sha256": "ff00c9261e823182d67dd445f81739b4f7963de1ef834e667e18e9af44a53f3b",
+  "aot_members_sha256": "e0e03db36bae6cdbb8308e671fcd545aeaa119b0a5b12cce9da678937f5da0d7",
+  "members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-train-v2.NKEzFO6f/members.sha256",
+    "sha256": "ee18db80aea994ddf810a353e1c588eb44d5f8543609b3ce4604d02e023f5184"
+  },
+  "client": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-client.NpAPOrGn/remapped-target/release/uor-chat",
+    "sha256": "41c229b098e1e81089e23a0384bef69555f80f9261e4e22393bb33954878be5e"
+  },
+  "collector": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-train-v2.NKEzFO6f/target/release/uor-p4-frequency-train",
+    "sha256": "5b87549f4b1d7346d72dd6f90bfd9bb6c317bfc31631aa0527225daf9c85ffd0"
+  },
+  "artifact": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+    "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-lexical-transfer/portable/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "blind": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-ordinary.AAONqtrM/packet-v1/blind/blind.jsonl",
+    "sha256": "0ec8584fe02d24c859c917123689d4c9d4b2d3669dd3ed14dc09224e47131d9c"
+  },
+  "targets": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-ordinary.AAONqtrM/packet-v1/fit/fit.jsonl",
+    "sha256": "dd8b3295894912ac66e4fb0073457e6cdab4ba33f1416f1e14128624908f8299"
+  },
+  "gpu_uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41",
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-train-run-7aJzoAff",
+  "grader": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-ordinary-v2.4YDyRMoK/target/release/p4-4415-frequency-ordinary",
+    "sha256": "e056156265b4b5cb372aaf4b6d36da65e6062fd8894b61b78940c4d51b69404f"
+  }
+}
