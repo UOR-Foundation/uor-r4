@@ -1,0 +1,1 @@
+[codex] GO for frozen collection only. Six fixed projections, reviewed fixture and capture programs; release pin cb45ff9f263dcecb5caaadffc43269a7c8d9c5d972d79de6d975780b06b5d258. Idle Wick RTX 4090 required.
