@@ -1,0 +1,4 @@
+source: git archive of 806d50dc620b12e2a6c1b071a462cdfe3d719bee
+4dd3c2f6df951e4606a9277583dd4e50211df117af0e4e72aa02df3dfde83e4c  docs/loop/tasks/end-to-end-integration/claude-448/full/dispatch.sh
+150744ec8822da6d746d4b4da0d5fe21a160de678310296021e1ea74b9f3a9b5  docs/loop/tasks/end-to-end-integration/claude-448/full/SHEET.md
+c3955e1139478640fb0c26b6d9157c64b64e12ba2b2ab62f533b390037d5f411  docs/loop/tasks/end-to-end-integration/claude-448/butterfly-v4/src/main.rs
