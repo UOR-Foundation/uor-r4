@@ -1,0 +1,249 @@
+{
+  "all": {
+    "exact_candidate": 7296,
+    "mentions": 7296,
+    "no_candidate_at_start": 0,
+    "positive_sources": 512,
+    "positive_stock_delimiter_completion_from_gold_start": 512,
+    "positive_token_lengths": {
+      "2": 256,
+      "3": 256
+    },
+    "positive_within_7": 512,
+    "positive_within_8": 512,
+    "positive_within_9": 512,
+    "same_start_longer_candidate": 0,
+    "same_start_shorter_candidate": 0
+  },
+  "all_exact_candidates_rows": 3648,
+  "blind_sha256": "d4ba4771faa2ae269b669b2700fd4aed59f1e262fcb1871e0115660fe7d6cea4",
+  "by_role_and_truth": {
+    "ambiguous": {
+      "direct": {
+        "exact_candidate": 128,
+        "mentions": 128,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      }
+    },
+    "excluded": {
+      "denied": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "direct": {
+        "exact_candidate": 3840,
+        "mentions": 3840,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "missing": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "unendorsed_quote": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      }
+    },
+    "incidental": {
+      "denied": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "direct": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "missing": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "unendorsed_quote": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      }
+    },
+    "requested": {
+      "conflict": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "corrective": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 256,
+        "positive_stock_delimiter_completion_from_gold_start": 256,
+        "positive_token_lengths": {
+          "2": 128,
+          "3": 128
+        },
+        "positive_within_7": 256,
+        "positive_within_8": 256,
+        "positive_within_9": 256,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "denied": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "direct": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 256,
+        "positive_stock_delimiter_completion_from_gold_start": 256,
+        "positive_token_lengths": {
+          "2": 128,
+          "3": 128
+        },
+        "positive_within_7": 256,
+        "positive_within_8": 256,
+        "positive_within_9": 256,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "missing": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      },
+      "unendorsed_quote": {
+        "exact_candidate": 256,
+        "mentions": 256,
+        "no_candidate_at_start": 0,
+        "positive_sources": 0,
+        "positive_stock_delimiter_completion_from_gold_start": 0,
+        "positive_token_lengths": {},
+        "positive_within_7": 0,
+        "positive_within_8": 0,
+        "positive_within_9": 0,
+        "same_start_longer_candidate": 0,
+        "same_start_shorter_candidate": 0
+      }
+    }
+  },
+  "candidate_operator": "RolePrompt::candidates on the full original protocol-2 user range",
+  "comparison_token_limits": [
+    7,
+    8,
+    9
+  ],
+  "d24_seed1_paired_d11_source_sha256": "b78c4ddc9dfca0b0c0f7f6fcab84ad6c09bdcb3c9c404a817dda7fa2548b3c33",
+  "d24_seed1_sites_export_sha256": "f011a0e7823f8f62634597fa0a5ce9947c0e6400080a4bb53a24847a7241634d",
+  "detached_grade_sha256": "4836856c2323ae5a699dad8cf559b1b7971391084af889a97d62d9a0629f15c8",
+  "eligible_source_policy": "detached TRAIN grade, direct value of requested entity",
+  "longest_original_prefix_ids": 110,
+  "panel_receipt_sha256": "6dd163da0e6416a1fc82502eccc6e1c2137a860ece31a546371a65e6f84f388b",
+  "rows": 3648,
+  "schema": "uor-r4.4392-d24-static-admission/1",
+  "site_provenance": "D24 original checksum-pinned panel export, exact ordered_role_sites packed roots and word classes",
+  "split": "train",
+  "stock_copy_token_limit": 8,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

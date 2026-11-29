@@ -1,0 +1,3 @@
+wrong-endpoint	refused	wrong original token endpoints
+relabeled-quote	refused	assertion text disagrees with provenance
+wrong-group	refused	group identity
