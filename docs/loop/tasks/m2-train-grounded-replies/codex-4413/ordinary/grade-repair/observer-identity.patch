@@ -1,0 +1,101 @@
+--- a/src/linear.rs
++++ b/src/linear.rs
+@@ -25,6 +25,22 @@
+     Ok(bytes)
+ }
+ 
++fn observer_identity(value: &Value, trusted_bytes: &[u8], digest: &str) -> bool {
++    if !is_sha(digest) || sha(trusted_bytes) != digest {
++        return false;
++    }
++    match value {
++        Value::String(recorded) => recorded == digest,
++        Value::Array(recorded) => {
++            recorded.len() == trusted_bytes.len()
++                && recorded.iter().zip(trusted_bytes).all(|(word, &byte)| {
++                    word.as_u64() == Some(u64::from(byte))
++                })
++        }
++        _ => false,
++    }
++}
++
+ struct Sealed<'a> {
+     dir: &'a Path,
+     items: BTreeMap<String, String>,
+@@ -154,6 +170,7 @@
+     let custody = Sealed::load(path, run_sha)?;
+     let build = Sealed::load(Path::new(stage), stage_sha)?;
+     build.get("run-after-release.sh")?;
++    let observer_bytes = build.get("sequential.sm89.cubin")?;
+     let pins = build.get("native-pins.json")?;
+     let go_bytes = exact(Path::new(go), gs)?;
+     let fit_bytes = exact(Path::new(fit), fs)?;
+@@ -272,7 +289,7 @@
+                 && replay["ordinary_capture_sha256"] == capture_sha
+                 && replay["go_sha256"] == *gs
+                 && replay["stock_sha256"] == STOCK
+-                && replay["observer_sha256"] == OBSERVER
++                && observer_identity(&replay["observer_sha256"], &observer_bytes, OBSERVER)
+                 && replay["ordinary_boundary_and_trace_match"] == true
+                 && rr.len() == N
+                 && stock["rows"] == N
+@@ -355,6 +372,58 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++
++    #[test]
++    fn observer_identity_requires_the_pinned_bytes_or_digest() {
++        let bytes = [0, 127, 128, 255];
++        let pin = sha(&bytes);
++        let other_bytes = [0, 128, 127, 255];
++        assert!(observer_identity(&json!(pin), &bytes, &pin));
++        assert!(observer_identity(&json!(bytes), &bytes, &pin));
++        for rejected in [
++            json!(other_bytes),
++            json!([0, 127, 129, 255]),
++            json!([0, 127, 128]),
++            json!([0, 127, 128, 255, 0]),
++            json!([0, 127, 128, 256]),
++            json!([0, 127, 128, -1]),
++            json!([0, 127, 128, 255.0]),
++            json!([0, 127, 128, "255"]),
++            json!(sha(&other_bytes)),
++            Value::Null,
++            json!({"bytes": bytes}),
++        ] {
++            assert!(!observer_identity(&rejected, &bytes, &pin));
++        }
++        assert!(!observer_identity(&json!(pin), &other_bytes, &pin));
++        assert!(!observer_identity(&json!(other_bytes), &other_bytes, &pin));
++        assert!(!observer_identity(&json!(bytes), &bytes, &sha(&other_bytes)));
++    }
++
++    #[test]
++    #[ignore = "requires sealed Wick replay metadata"]
++    fn sealed_physical_replay_carries_exact_observer_bytes() -> Result<()> {
++        let build = Sealed::load(Path::new(READOUT_STAGE), READOUT_MEMBERS)?;
++        let observer = build.get("sequential.sm89.cubin")?;
++        let path = Path::new(WICK).join("codex-4413-ordinary-run-6pvoXlfO");
++        let custody = Sealed::load(
++            &path,
++            "13c781a390f8e4d64fe8f254f039fa09d6f5e32c6adafcb6f560f66a9641bbb0",
++        )?;
++        let summary: Value = read(&custody.get("replay.json")?)?;
++        for (i, arm) in ARMS.iter().enumerate() {
++            let replay: Value = read(&custody.get(&format!("{arm}/replay.json"))?)?;
++            assert_eq!(summary["arms"][i], replay, "{arm}: detached replay");
++            assert!(replay["observer_sha256"].is_array());
++            assert!(observer_identity(
++                &replay["observer_sha256"],
++                &observer,
++                OBSERVER
++            ), "{arm}: observer differs from sealed cubin");
++        }
++        Ok(())
++    }
++
+     #[test]
+     fn decisions_keep_inert_counts_and_reject_null_mismatch() {
+         assert_eq!(
