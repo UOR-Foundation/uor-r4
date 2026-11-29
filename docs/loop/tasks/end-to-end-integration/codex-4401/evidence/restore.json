@@ -1,0 +1,15 @@
+{
+  "wick": {
+    "archive": "/mnt/plexpool/uor-r4-corpus/runs/codex-4401-finality.wEwkT8oD/custody.nWGGd1k3/run.tar.zst",
+    "sha256": "b4037d18ded4ac01b8a6bd6b7d65425a8afb25a3ae5e2376a5e61b9dc47040a9",
+    "bytes": 86306444,
+    "extract_verified": true
+  },
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "revision": "d643f65d7e570dace29aafd34f49713b76c54125",
+    "key": "results/codex/20261129-native-finality-4401/summary-6c3a3dc9cd3fd9951d046bdcddd70c43c6168e4204f958e75fa950a7066c7c1b.json",
+    "sha256": "6c3a3dc9cd3fd9951d046bdcddd70c43c6168e4204f958e75fa950a7066c7c1b",
+    "private_readback_verified": true
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "exchanged-dev-supplied": {
+    "rows": 64,
+    "openings": 64,
+    "exact": 32,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 32,
+      "1": 32
+    }
+  },
+  "exchanged-dev-unassisted": {
+    "rows": 64,
+    "openings": 37,
+    "exact": 18,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 18,
+      "0": 27,
+      "1": 19
+    }
+  },
+  "exchanged-fit-supplied": {
+    "rows": 64,
+    "openings": 64,
+    "exact": 32,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 32,
+      "1": 32
+    }
+  },
+  "exchanged-fit-unassisted": {
+    "rows": 64,
+    "openings": 31,
+    "exact": 15,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 15,
+      "0": 33,
+      "1": 16
+    }
+  },
+  "exchanged-guard-unassisted": {
+    "rows": 32,
+    "openings": 0,
+    "exact": 0,
+    "both_exact": 0,
+    "first_wrong": {
+      "0": 32
+    }
+  },
+  "frozen-dev-supplied": {
+    "rows": 64,
+    "openings": 64,
+    "exact": 16,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 16,
+      "1": 48
+    }
+  },
+  "frozen-dev-unassisted": {
+    "rows": 64,
+    "openings": 0,
+    "exact": 0,
+    "both_exact": 0,
+    "first_wrong": {
+      "0": 64
+    }
+  },
+  "frozen-fit-supplied": {
+    "rows": 64,
+    "openings": 64,
+    "exact": 16,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 16,
+      "1": 48
+    }
+  },
+  "frozen-fit-unassisted": {
+    "rows": 64,
+    "openings": 0,
+    "exact": 0,
+    "both_exact": 0,
+    "first_wrong": {
+      "0": 64
+    }
+  },
+  "frozen-guard-unassisted": {
+    "rows": 32,
+    "openings": 2,
+    "exact": 0,
+    "both_exact": 0,
+    "first_wrong": {
+      "0": 30,
+      "1": 2
+    }
+  },
+  "true-dev-supplied": {
+    "rows": 64,
+    "openings": 64,
+    "exact": 32,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 32,
+      "1": 32
+    }
+  },
+  "true-dev-unassisted": {
+    "rows": 64,
+    "openings": 35,
+    "exact": 17,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 17,
+      "0": 29,
+      "1": 18
+    }
+  },
+  "true-fit-supplied": {
+    "rows": 64,
+    "openings": 64,
+    "exact": 32,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 32,
+      "1": 32
+    }
+  },
+  "true-fit-unassisted": {
+    "rows": 64,
+    "openings": 37,
+    "exact": 18,
+    "both_exact": 0,
+    "first_wrong": {
+      "-1": 18,
+      "0": 27,
+      "1": 19
+    }
+  },
+  "true-guard-unassisted": {
+    "rows": 32,
+    "openings": 1,
+    "exact": 0,
+    "both_exact": 0,
+    "first_wrong": {
+      "0": 31,
+      "1": 1
+    }
+  }
+}
