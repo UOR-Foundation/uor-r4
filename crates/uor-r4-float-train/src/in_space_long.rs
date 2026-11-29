@@ -2009,6 +2009,9 @@ fn best_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tensor>
         }
         return Ok(crate::top8_positions::positions(scores, allowed, k)?);
     }
+    if rival_chunked() {
+        return chunked_positions(scores, allowed, k);
+    }
     let absent = Tensor::full(ABSENT, scores.shape(), scores.device())?;
     let mut left = allowed.where_cond(&scores.detach(), &absent)?;
     let columns = Tensor::arange(0u32, scores.dim(1)? as u32, scores.device())?
@@ -2019,6 +2022,40 @@ fn best_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tensor>
         let at = left.argmax_keepdim(1)?;
         left = columns.broadcast_eq(&at)?.where_cond(&absent, &left)?;
         picks.push(at);
+    }
+    Ok(Tensor::cat(&picks, 1)?)
+}
+
+/// The same selection the argmax loop makes, from `ceil(k/8)` calls of the fused 8-selector
+/// instead of three kernels per rival.
+///
+/// Each call returns the best 8 still eligible; masking them to `ABSENT` and calling again walks
+/// the order in blocks of 8. The kernel's order is score descending with ties to the lower token
+/// id, and concatenating those blocks preserves exactly that order, so the first `k` are the rows
+/// the loop would take.
+fn chunked_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tensor> {
+    let rows = scores.dim(0)?;
+    let vocab = scores.dim(1)?;
+    if k == 0 || k > vocab {
+        return Err(invalid(format!(
+            "{k} rival rows from a vocabulary of {vocab}"
+        )));
+    }
+    let device = scores.device();
+    let absent = Tensor::full(ABSENT, scores.shape(), device)?;
+    // The caller's eligibility only; ineligible entries are already out of the running.
+    let mut left = allowed.where_cond(&scores.detach(), &absent)?;
+    let eligible = allowed.to_dtype(DType::U8)?;
+    let fill = Tensor::full(ABSENT, (rows, crate::top8_positions::MAX_RIVALS), device)?;
+    let mut picks = Vec::with_capacity(k.div_ceil(crate::top8_positions::MAX_RIVALS));
+    let mut taken = 0;
+    while taken < k {
+        let want = (k - taken).min(crate::top8_positions::MAX_RIVALS);
+        let block = crate::top8_positions::positions(&left, &eligible, want)?;
+        let got = block.dim(1)?;
+        left.scatter_set(&block, &fill.narrow(1, 0, got)?, 1)?;
+        picks.push(block);
+        taken += got;
     }
     Ok(Tensor::cat(&picks, 1)?)
 }
@@ -2145,6 +2182,15 @@ pub fn set_rival_dense(on: bool) {
 
 fn rival_dense() -> bool {
     RIVAL_DENSE.with(std::cell::Cell::get)
+}
+
+/// Chunked selection: `ceil(k/8)` calls of the fused 8-selector, each masking what it took.
+pub fn set_rival_chunked(on: bool) {
+    RIVAL_CHUNKED.with(|cell| cell.set(on));
+}
+
+fn rival_chunked() -> bool {
+    RIVAL_CHUNKED.with(std::cell::Cell::get)
 }
 
 fn head_margin() -> f64 {
@@ -2295,6 +2341,9 @@ thread_local! {
     static HEAD_MARGIN: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
     /// Score the wide hinge on the dense score row instead of selecting the top-k rivals.
     static RIVAL_DENSE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// Find the k rival rows in blocks of the fused selector's 8, instead of k rounds of
+    /// argmax-plus-mask: `ceil(k/8)` launches instead of `3k`.
+    static RIVAL_CHUNKED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
     /// Use [`crate::top8_positions`] in place of repeated whole-table `argmax` rounds
     /// (`train-in-space --fast-rivals 1`).
     static FAST_RIVALS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
@@ -3220,6 +3269,10 @@ thread_local! {
     /// over rows, so this is where a deficit actually lives.
     static RANK_BANDS: std::cell::RefCell<[(u64, f64); 6]> =
         const { std::cell::RefCell::new([(0, 0.0); 6]) };
+    /// Where the head fails and by how much: for rows the target is not rank 1, the winner's lead
+    /// over the target as a share of the row's score span, in buckets, with the row count at [5].
+    static LEAD_BUCKETS: std::cell::RefCell<[u64; 6]> =
+        const { std::cell::RefCell::new([0; 6]) };
     /// (rows, hits): the dense argmin is among the reader's candidates.
     static SERVED_RECALL: std::cell::Cell<(usize, usize)> = const { std::cell::Cell::new((0, 0)) };
 }
@@ -3234,6 +3287,7 @@ fn nearest_reading(
 ) -> Result<(NearestReading, WriterReading)> {
     RANK_BITS.set((0.0, 0));
     RANK_BANDS.with(|bands| *bands.borrow_mut() = [(0, 0.0); 6]);
+    LEAD_BUCKETS.with(|cell| *cell.borrow_mut() = [0; 6]);
     SERVED_RECALL.set((0, 0));
     let (mut all_queries, mut opening_queries) = (Vec::new(), Vec::new());
     let picks = row_picks(
@@ -3275,6 +3329,23 @@ fn nearest_reading(
                 })
                 .collect();
             println!("[ranks] rows {total}: {}", row.join("  "));
+        }
+    });
+    LEAD_BUCKETS.with(|cell| {
+        let b = cell.borrow();
+        if b[5] > 0 {
+            let total = b[5] as f64;
+            let share = |n: u64| n as f64 / total * 100.0;
+            println!(
+                "[heads] target not rank 1 in {} rows; winner's lead as a share of the row's span: \
+                 <0.1% {:.1}%  <1% {:.1}%  <5% {:.1}%  <20% {:.1}%  >=20% {:.1}%",
+                b[5],
+                share(b[0]),
+                share(b[1]),
+                share(b[2]),
+                share(b[3]),
+                share(b[4])
+            );
         }
     });
     let (bits_sum, bits_rows) = RANK_BITS.get();
@@ -3493,6 +3564,35 @@ fn row_picks(
                 });
                 rows += above.len();
                 RANK_BITS.set((sum, rows));
+                // A lead near zero means the ordering is nearly indifferent on that row, so a
+                // sharper metric could flip it; a large lead means the answer's vector is simply
+                // far from the query and no reordering of the same vectors recovers it.
+                let best = scores.max_keepdim(1)?.squeeze(1)?;
+                let span = best
+                    .sub(&scores.min_keepdim(1)?.squeeze(1)?)?
+                    .clamp(1e-12f32, f32::MAX)?;
+                let lead = best.sub(&target_score)?.div(&span)?.to_vec1::<f32>()?;
+                LEAD_BUCKETS.with(|cell| {
+                    let mut b = cell.borrow_mut();
+                    for (count, l) in above.iter().zip(lead.iter()) {
+                        if *count == 0.0 {
+                            continue;
+                        }
+                        b[5] += 1;
+                        let slot = if *l < 0.001 {
+                            0
+                        } else if *l < 0.01 {
+                            1
+                        } else if *l < 0.05 {
+                            2
+                        } else if *l < 0.2 {
+                            3
+                        } else {
+                            4
+                        };
+                        b[slot] += 1;
+                    }
+                });
                 above
             };
             // The count baseline's rows, written only when the instrument asks (`UOR4_DUMP_ROWS`):

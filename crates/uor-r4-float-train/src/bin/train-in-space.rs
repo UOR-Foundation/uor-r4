@@ -899,6 +899,9 @@ fn main() -> Result<()> {
             "--carry-windows" => config.carry_windows = number(&value)?,
             "--fast-rivals" => config.fast_rivals = switch(&value)?,
             "--rivals" => uor_r4_float_train::in_space_long::set_rivals(number(&value)? as usize),
+            "--rivals-chunked" => {
+                uor_r4_float_train::in_space_long::set_rival_chunked(switch(&value)?)
+            }
             "--rivals-dense" => {
                 uor_r4_float_train::in_space_long::set_rival_dense(switch(&value)?)
             }
