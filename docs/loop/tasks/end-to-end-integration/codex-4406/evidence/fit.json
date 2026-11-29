@@ -1,0 +1,113 @@
+{
+  "planted": {
+    "passed": true,
+    "planted_original_ids_recovered": [
+      {
+        "fitted": 844,
+        "frozen": 3959,
+        "id": 0,
+        "target": 844
+      },
+      {
+        "fitted": 2505,
+        "frozen": 397,
+        "id": 1,
+        "target": 2505
+      }
+    ]
+  },
+  "aligned": {
+    "fit": {
+      "all_online_rivals_ranks_and_ties_match_score_oracle": true,
+      "backend": "NVIDIA GeForce RTX 4090",
+      "capture_sha256": "bfd4fed41a6bfbd19e12dbf33d00062408819772778674cf1f62266b85bf2976",
+      "coarse_changed_words": 12225,
+      "coarse_collisions": {
+        "competing_label_pairs": 197,
+        "exact_conflicts": 0,
+        "minimum_l1_words": 10524892,
+        "minimum_linf_words": 49069
+      },
+      "cubin_sha256": "de4aca827f0372568c0d66f25b7e316e402324c3c278b10559aa7024b217167a",
+      "dimension": 1024,
+      "fine_changed_words": 46321,
+      "fine_collisions": {
+        "competing_label_pairs": 25,
+        "exact_conflicts": 0,
+        "minimum_l1_words": 31931334,
+        "minimum_linf_words": 185847
+      },
+      "fitter_revision": "wire-audit-v2",
+      "frozen_bytes_verified": true,
+      "initial_and_final_gpu_raw_dots_match_pinned_host_arithmetic": true,
+      "initial_stock_winners_match_capture": true,
+      "input_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+      "labels_sha256": "0d8a0ad144966891fb33f872da62ad1414bf007150c686b57b4bb3d64c508bea",
+      "margin_q15": 8,
+      "output_sha256": "2f4c64d8840e72d86a19cc60f70c94fc4c1b104226af508d37beaa1d50f99237",
+      "positions": 22,
+      "sweeps": 256
+    },
+    "weights": {
+      "bytes": 21734468,
+      "checkpoint_sha256": "2f4c64d8840e72d86a19cc60f70c94fc4c1b104226af508d37beaa1d50f99237",
+      "coarse_changes": {
+        "rows": 12,
+        "words": 12225
+      },
+      "fine_changes": {
+        "rows": 48,
+        "words": 46321
+      },
+      "only_readout_words_changed": true,
+      "parent_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad"
+    }
+  },
+  "swapped": {
+    "fit": {
+      "all_online_rivals_ranks_and_ties_match_score_oracle": true,
+      "backend": "NVIDIA GeForce RTX 4090",
+      "capture_sha256": "bfd4fed41a6bfbd19e12dbf33d00062408819772778674cf1f62266b85bf2976",
+      "coarse_changed_words": 13104,
+      "coarse_collisions": {
+        "competing_label_pairs": 197,
+        "exact_conflicts": 0,
+        "minimum_l1_words": 10524892,
+        "minimum_linf_words": 49069
+      },
+      "cubin_sha256": "de4aca827f0372568c0d66f25b7e316e402324c3c278b10559aa7024b217167a",
+      "dimension": 1024,
+      "fine_changed_words": 49371,
+      "fine_collisions": {
+        "competing_label_pairs": 25,
+        "exact_conflicts": 0,
+        "minimum_l1_words": 33946739,
+        "minimum_linf_words": 185699
+      },
+      "fitter_revision": "wire-audit-v2",
+      "frozen_bytes_verified": true,
+      "initial_and_final_gpu_raw_dots_match_pinned_host_arithmetic": true,
+      "initial_stock_winners_match_capture": true,
+      "input_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+      "labels_sha256": "25b850d22f676659cd53d9b283836c103d593beb256ab1c7608b21c6bb4f4b9a",
+      "margin_q15": 8,
+      "output_sha256": "1cc64bd61523d26d14ce794b7a7dc98cefa62c553dc232361e433518f1d72b8f",
+      "positions": 22,
+      "sweeps": 256
+    },
+    "weights": {
+      "bytes": 21734468,
+      "checkpoint_sha256": "1cc64bd61523d26d14ce794b7a7dc98cefa62c553dc232361e433518f1d72b8f",
+      "coarse_changes": {
+        "rows": 13,
+        "words": 13104
+      },
+      "fine_changes": {
+        "rows": 52,
+        "words": 49371
+      },
+      "only_readout_words_changed": true,
+      "parent_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad"
+    }
+  }
+}
