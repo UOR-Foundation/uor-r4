@@ -1,0 +1,22 @@
+{
+  "exchanged_changed_supervision": 236,
+  "fit_original_source_rows": 188,
+  "fit_rows": 236,
+  "fit_schedule": [
+    {
+      "cases_sha256": "18b668957ec5691214f5a2ca72baa89a737ee297faebcd24be4afee406a51fc7",
+      "events_per_arm": 1888,
+      "seed": 441600
+    },
+    {
+      "cases_sha256": "b5ce5a694bb8942d6598698a8dbfe0fe1bb66592ab18c78ee8a56e340c2aff7c",
+      "events_per_arm": 1888,
+      "seed": 441601
+    }
+  ],
+  "historical_control_rows": 4,
+  "internal_rows": 58,
+  "model_loaded": false,
+  "packet_sha256": "2fc58feab3d192816626eebb83131c715e7c699e8d0b4ecc4721631cee7befd0",
+  "physical_gpu": false
+}

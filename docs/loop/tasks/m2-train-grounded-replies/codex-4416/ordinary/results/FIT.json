@@ -1,0 +1,52 @@
+{
+  "schema": "uor-r4.4416-ordinary-fit/1",
+  "reviewer": "codex-fit4416",
+  "disposition": "PASS",
+  "scope": {
+    "script": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-ordinary-observer.nsuJTrnW/capture.sh",
+      "sha256": "ea04ee3907879082578a8340a52debf70fb7bdd73d28775648a1db460e0acf0a"
+    },
+    "client": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-source-operator.5XKluO5W/release-target/release/uor-chat",
+      "sha256": "8105af512e6471436411c1d13af05a9c2f73cbe420b5d01e96cbbaac6d1593ef"
+    },
+    "artifact": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+      "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+    },
+    "tokenizer": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-lexical-transfer/portable/inputs/tokenizer.json",
+      "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+    },
+    "blind": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-ordinary-packet.aGuvvpLR/blind.jsonl",
+      "sha256": "bca7430143999ed72f8a31318acdd99afce70f667dcd687d0f200bd846811dc1"
+    },
+    "heads": {
+      "zero": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-entry-train-run-9QZKjAN3/zero.uorps",
+        "sha256": "2e7abcdf5b6c78929057c0fb7cfa9232c0ae208b122ab52eb1ca77625ee97894"
+      },
+      "aligned-441600": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-entry-train-run-9QZKjAN3/aligned-441600.uorps",
+        "sha256": "cc880f5b1a871cb53641621c8c41f4b60c1816f6ae8b744a64901039bd41c32f"
+      },
+      "exchanged-441600": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-entry-train-run-9QZKjAN3/exchanged-441600.uorps",
+        "sha256": "cd1fc2ce2e88b146013788965c75d2b09da9bbc9ca9567291d15e228ef6f23a1"
+      },
+      "aligned-441601": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-entry-train-run-9QZKjAN3/aligned-441601.uorps",
+        "sha256": "ea2f3b7cceb81e03b0b36da27f7b4e2f40bf7169049c0c718485335a08a89ac7"
+      },
+      "exchanged-441601": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-entry-train-run-9QZKjAN3/exchanged-441601.uorps",
+        "sha256": "c574b7ad6760a138a2abf08d438c18e22a5a4c60505ab8113c1aad9667c66889"
+      }
+    },
+    "cap": 32,
+    "concurrency": 2,
+    "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-cold-QpUbC3XK"
+  }
+}

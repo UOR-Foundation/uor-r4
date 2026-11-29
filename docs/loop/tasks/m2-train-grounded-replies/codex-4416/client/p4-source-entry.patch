@@ -1,0 +1,1031 @@
+diff --git a/crates/uor-r4-integer/Cargo.toml b/crates/uor-r4-integer/Cargo.toml
+index 55a2cfc..e97c18a 100644
+--- a/crates/uor-r4-integer/Cargo.toml
++++ b/crates/uor-r4-integer/Cargo.toml
+@@ -27,6 +27,7 @@ butterfly-v4-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+ p4-only-client = ["chat-client", "dep:uor-r4-count-runtime"]
+ p4-ordinary-only = ["p4-only-client"]
+ p4-frequency-client = ["p4-ordinary-only", "dep:uor-r4-frequency-control"]
++p4-source-entry-client = ["p4-frequency-client"]
+ # Read-only replay for the frozen post-period experiment.
+ postperiod-diagnostic = []
+ # Cold replay of the two frozen source-choice releases.
+diff --git a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+index f0f7ad7..96d2373 100644
+--- a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
++++ b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+@@ -28,6 +28,10 @@ mod frequency;
+ #[cfg(feature = "p4-frequency-client")]
+ use frequency::{FrequencyMode, LoadedFrequency};
+ 
++#[cfg(feature = "p4-source-entry-client")]
++#[path = "uor_chat/p4_source_entry.rs"]
++mod source_entry;
++
+ #[cfg(not(feature = "p4-ordinary-only"))]
+ #[path = "uor_chat/exact_suffix.rs"]
+ mod exact_suffix;
+@@ -38,6 +42,10 @@ const USAGE: &str = "Usage: uor-chat --discrete P4 (--prompt-ids CSV | --tokeniz
+ const FREQUENCY_USAGE: &str =
+     "Frequency (protocol 2 --messages only): --p4-frequency FILE --p4-frequency-mode additive-q32|count-first";
+ 
++#[cfg(feature = "p4-source-entry-client")]
++const SOURCE_ENTRY_USAGE: &str =
++    "Source entry (protocol 2 --messages only): --p4-source-entry FILE";
++
+ enum Input {
+     Messages(PathBuf),
+     Say(String),
+@@ -51,6 +59,8 @@ struct Args {
+     lexical: Option<PathBuf>,
+     #[cfg(feature = "p4-frequency-client")]
+     frequency: Option<(PathBuf, FrequencyMode)>,
++    #[cfg(feature = "p4-source-entry-client")]
++    source_entry: Option<PathBuf>,
+     protocol: u8,
+     cap: usize,
+     trace: bool,
+@@ -74,12 +84,16 @@ fn parse() -> Result<Option<Args>> {
+     let (mut artifact, mut input, mut tokenizer, mut lexical) = (None, None, None, None);
+     #[cfg(feature = "p4-frequency-client")]
+     let (mut count_file, mut count_mode) = (None, None);
++    #[cfg(feature = "p4-source-entry-client")]
++    let mut source_entry = None;
+     let (mut cap, mut protocol, mut trace, mut read) = (128, 2, false, true);
+     while let Some(flag) = parts.next() {
+         if flag == "--help" || flag == "-h" {
+             println!("{USAGE}");
+             #[cfg(feature = "p4-frequency-client")]
+             println!("{FREQUENCY_USAGE}");
++            #[cfg(feature = "p4-source-entry-client")]
++            println!("{SOURCE_ENTRY_USAGE}");
+             return Ok(None);
+         }
+         if flag == "--version" || flag == "-V" {
+@@ -109,6 +123,12 @@ fn parse() -> Result<Option<Args>> {
+                     return Err(invalid("duplicate --p4-frequency-mode"));
+                 }
+             }
++            #[cfg(feature = "p4-source-entry-client")]
++            "--p4-source-entry" => {
++                if source_entry.replace(PathBuf::from(value)).is_some() {
++                    return Err(invalid("duplicate --p4-source-entry"));
++                }
++            }
+             "--messages" => input_once(&mut input, Input::Messages(value.into()))?,
+             "--say" => input_once(&mut input, Input::Say(value))?,
+             "--prompt-ids" => {
+@@ -161,6 +181,17 @@ fn parse() -> Result<Option<Args>> {
+         }
+         _ => return Err(invalid("P4 frequency requires both artifact and read mode")),
+     };
++    #[cfg(feature = "p4-source-entry-client")]
++    if source_entry.is_some()
++        && (!matches!(input, Input::Messages(_))
++            || !read
++            || lexical.is_some()
++            || frequency.is_some())
++    {
++        return Err(invalid(
++            "P4 source entry requires --messages and enabled P4 reads, and is exclusive with lexical and frequency attachments",
++        ));
++    }
+     Ok(Some(Args {
+         artifact,
+         input,
+@@ -168,6 +199,8 @@ fn parse() -> Result<Option<Args>> {
+         lexical,
+         #[cfg(feature = "p4-frequency-client")]
+         frequency,
++        #[cfg(feature = "p4-source-entry-client")]
++        source_entry,
+         protocol,
+         cap,
+         trace,
+@@ -196,6 +229,8 @@ fn run(args: Args) -> Result<()> {
+         .ok_or_else(|| invalid("missing P4 deployment identity"))?;
+     let model = deployment.model;
+     let mut text = None;
++    #[cfg(feature = "p4-source-entry-client")]
++    let mut user_range = None;
+     let prompt = match args.input {
+         Input::Ids(ids) => ids,
+         input => {
+@@ -215,6 +250,18 @@ fn run(args: Args) -> Result<()> {
+                     File::open(path)?
+                         .take((MAX_MESSAGE_BYTES + 1) as u64)
+                         .read_to_end(&mut bytes)?;
++                    #[cfg(feature = "p4-source-entry-client")]
++                    if args.source_entry.is_some() {
++                        let (tokens, user) =
++                            uor_r4_integer::ordinary_p4::encode_discrete_messages_with_source(
++                                &bytes, &encoder, &protocol,
++                            )?;
++                        user_range = user;
++                        tokens
++                    } else {
++                        encode_discrete_messages(&bytes, &encoder, &protocol)?
++                    }
++                    #[cfg(not(feature = "p4-source-entry-client"))]
+                     encode_discrete_messages(&bytes, &encoder, &protocol)?
+                 }
+                 Input::Say(content) => {
+@@ -258,6 +305,30 @@ fn run(args: Args) -> Result<()> {
+         .transpose()?;
+     let mut session = P4Session::new();
+     let ids: Vec<u16> = prompt.iter().map(|&id| id as u16).collect();
++    #[cfg(feature = "p4-source-entry-client")]
++    let source_opening = args
++        .source_entry
++        .as_ref()
++        .map(|path| {
++            let state = engine
++                .inner
++                .state_sha256()
++                .ok_or_else(|| invalid("P4 state has no identity"))?;
++            let (_, _, tokenizer_sha256) = text
++                .as_ref()
++                .ok_or_else(|| invalid("missing P4 source-entry tokenizer identity"))?;
++            let user =
++                user_range.ok_or_else(|| invalid("missing P4 source-entry current user range"))?;
++            source_entry::SourceOpening::prepare(
++                File::open(path)?,
++                &state,
++                tokenizer_sha256,
++                &ids,
++                user,
++                &engine.inner.codes,
++            )
++        })
++        .transpose()?;
+     session
+         .sync_prompt(&ids)
+         .map_err(|err| IntegerError::Invalid(err.to_string()))?;
+@@ -284,6 +355,13 @@ fn run(args: Args) -> Result<()> {
+             )?,
+             None => (id, observation),
+         };
++        #[cfg(feature = "p4-source-entry-client")]
++        let (id, observation) = match &source_opening {
++            Some(opening) if generated.is_empty() => {
++                opening.commit(session.last_scores_q48(), id, observation)?
++            }
++            _ => (id, observation),
++        };
+         generated.push(u32::from(id));
+         if let Some(observation) = observation {
+             trace.push(observation);
+@@ -325,6 +403,13 @@ fn run(args: Args) -> Result<()> {
+         record["p4_frequency_mode"] = head.mode.label().into();
+         record["p4_frequency_bytes"] = uor_r4_frequency_control::BOUND_BYTES.into();
+     }
++    #[cfg(feature = "p4-source-entry-client")]
++    if let Some(opening) = source_opening {
++        record["decoding"] =
++            "greedy P4 with native sparse source entry at the response opening".into();
++        record["p4_source_entry_sha256"] = opening.digest.into();
++        record["p4_source_entry_bytes"] = uor_r4_integer::p4_source_entry::BOUND_BYTES.into();
++    }
+     if let Some((tokenizer, protocol, digest)) = text {
+         let visible = generated.strip_suffix(&[protocol.eos_id]);
+         record["schema"] = "uor-r4.uor-chat-discrete-text/1".into();
+diff --git a/crates/uor-r4-integer/src/bin/uor_chat/p4_source_entry.rs b/crates/uor-r4-integer/src/bin/uor_chat/p4_source_entry.rs
+new file mode 100644
+index 0000000..f73b51f
+--- /dev/null
++++ b/crates/uor-r4-integer/src/bin/uor_chat/p4_source_entry.rs
+@@ -0,0 +1,172 @@
++use serde_json::{json, Value};
++use sha2::{Digest, Sha256};
++use std::{io::Read, ops::Range};
++use uor_r4_integer::{
++    p4_source_entry::{Decision, Deck, Election, Head, OriginalAddress, BOUND_BYTES},
++    IntegerError, Result,
++};
++
++fn invalid(message: impl Into<String>) -> IntegerError {
++    IntegerError::Invalid(message.into())
++}
++
++pub(super) struct SourceOpening {
++    pub(super) digest: String,
++    election: Election,
++    selected: Option<OriginalAddress>,
++    no_source_score: i32,
++    candidates: usize,
++}
++
++impl SourceOpening {
++    pub(super) fn prepare(
++        reader: impl Read,
++        state_sha256: &[u8; 32],
++        tokenizer_sha256: &str,
++        prompt: &[u16],
++        user: Range<usize>,
++        codes: &[[u16; 4]],
++    ) -> Result<Self> {
++        let mut bytes = Vec::with_capacity(BOUND_BYTES + 1);
++        reader
++            .take((BOUND_BYTES + 1) as u64)
++            .read_to_end(&mut bytes)?;
++        let mut tokenizer_id = [0; 32];
++        hex::decode_to_slice(tokenizer_sha256, &mut tokenizer_id)
++            .map_err(|_| invalid("invalid P4 source-entry tokenizer identity"))?;
++        let head = Head::decode_bound(&bytes, state_sha256, &tokenizer_id)
++            .map_err(|err| invalid(err.to_string()))?;
++        let deck = Deck::new(prompt, user, codes).map_err(|err| invalid(err.to_string()))?;
++        let election = head
++            .choose(deck.slots())
++            .map_err(|err| invalid(err.to_string()))?;
++        let (no_source, sources) = deck
++            .slots()
++            .split_last()
++            .ok_or_else(|| invalid("empty P4 source-entry deck"))?;
++        let no_source_score = head
++            .score(no_source)
++            .map_err(|err| invalid(err.to_string()))?;
++        let selected = if election.decision == Decision::Source {
++            Some(
++                *deck
++                    .addresses()
++                    .get(usize::from(election.best_index))
++                    .ok_or_else(|| {
++                        invalid("P4 source-entry winner is outside the original user span")
++                    })?,
++            )
++        } else {
++            None
++        };
++        Ok(Self {
++            digest: hex::encode(Sha256::digest(&bytes)),
++            election,
++            selected,
++            no_source_score,
++            candidates: sources.len() + 1,
++        })
++    }
++
++    pub(super) fn commit(
++        &self,
++        prior: &[u64],
++        id: u16,
++        mut trace: Option<Value>,
++    ) -> Result<(u16, Option<Value>)> {
++        let committed = self.selected.map_or(id, |address| address.token_id);
++        if let Some(step) = trace.as_mut() {
++            if step["token"].as_u64() != Some(u64::from(id)) {
++                return Err(invalid("P4 source-entry trace disagrees with prior winner"));
++            }
++            let selected = self.selected.map(|address| {
++                json!({
++                    "position": address.position,
++                    "token_id": address.token_id,
++                    "same_id_ordinal": address.same_id_ordinal,
++                })
++            });
++            step["source_entry"] = json!({
++                "decision": self.election.decision.label(),
++                "best_score": self.election.best_score,
++                "best_index": self.election.best_index,
++                "top_ties": self.election.top_ties,
++                "no_source_score": self.no_source_score,
++                "candidate_count": self.candidates,
++                "selected_original_address": selected,
++            });
++            if self.selected.is_some() {
++                let selected_mass = prior
++                    .get(usize::from(committed))
++                    .ok_or_else(|| invalid("P4 source-entry selected ID is outside the prior"))?;
++                step["prior_winner"] = json!({
++                    "token": id,
++                    "mass_q48": step["mass_q48"],
++                    "top_ties": step["top_ties"],
++                });
++                step["token"] = committed.into();
++                step["mass_q48"] = (*selected_mass).into();
++                step["top_ties"] = 1.into();
++            }
++        }
++        Ok((committed, trace))
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn attached_source_commits_original_id_and_fallback_preserves_prior() {
++        let codes = [[0; 4]; 4096];
++        let deck = Deck::new(&[0, 43, 28], 1..2, &codes).unwrap();
++        let state = [12; 32];
++        let tokenizer = [21; 32];
++        let mut prior = [0; 44];
++        prior[9] = 25;
++        prior[43] = 5;
++        let record = json!({"token":9, "mass_q48":25, "top_ties":2});
++        for (decision, supervised_index) in [
++            (Decision::Prior, None),
++            (Decision::NoSource, Some(1)),
++            (Decision::Source, Some(0)),
++        ] {
++            let mut head = Head::zero();
++            if let Some(index) = supervised_index {
++                head.learn(deck.slots(), index).unwrap();
++            }
++            let bytes = head.encode_bound(&state, &tokenizer);
++            let opening = SourceOpening::prepare(
++                bytes.as_slice(),
++                &state,
++                &hex::encode(tokenizer),
++                &[0, 43, 28],
++                1..2,
++                &codes,
++            )
++            .unwrap();
++            let (emitted, trace) = opening.commit(&prior, 9, Some(record.clone())).unwrap();
++            let trace = trace.unwrap();
++            assert_eq!(trace["source_entry"]["decision"], decision.label());
++            assert_eq!(trace["source_entry"]["candidate_count"], 2);
++            if decision == Decision::Source {
++                assert_eq!(emitted, 43);
++                assert_eq!(
++                    trace["source_entry"]["selected_original_address"]["position"],
++                    1
++                );
++                assert_eq!(trace["prior_winner"], record);
++                assert_eq!(trace["token"], 43);
++                assert_eq!(trace["mass_q48"], 5);
++                assert_eq!(trace["top_ties"], 1);
++            } else {
++                assert_eq!(emitted, 9);
++                assert_eq!(trace["token"], 9);
++                assert_eq!(trace["mass_q48"], 25);
++                assert_eq!(trace["top_ties"], 2);
++                assert!(trace.get("prior_winner").is_none());
++            }
++        }
++    }
++}
+diff --git a/crates/uor-r4-integer/src/native_geometry.rs b/crates/uor-r4-integer/src/native_geometry.rs
+index 02061b3..08eb2cb 100644
+--- a/crates/uor-r4-integer/src/native_geometry.rs
++++ b/crates/uor-r4-integer/src/native_geometry.rs
+@@ -36,6 +36,8 @@ pub mod all_starts;
+     feature = "butterfly-v4-client"
+ ))]
+ pub mod ordinary_p4;
++#[cfg(feature = "p4-source-entry-client")]
++pub mod p4_source_entry;
+ #[cfg(all(feature = "butterfly-v3-client", not(feature = "serving-wasm")))]
+ pub mod geometric_source_emission_view;
+ 
+diff --git a/crates/uor-r4-integer/src/p4_source_entry.rs b/crates/uor-r4-integer/src/p4_source_entry.rs
+new file mode 100644
+index 0000000..48145cc
+--- /dev/null
++++ b/crates/uor-r4-integer/src/p4_source_entry.rs
+@@ -0,0 +1,643 @@
++#![forbid(unsafe_code)]
++
++//! Native P4 source-entry election over original current-user occurrences.
++//! Geometry supplies sparse addresses. The learned state holds signed integer
++//! words read and updated at those addresses.
++
++use sha2::{Digest, Sha256};
++use std::{fmt, ops::Range};
++use uor_r4_count_runtime::p4_serving::{P4_MAX_CONTEXT, P4_VOCAB};
++
++pub const BANKS: usize = 8;
++pub const SLOTS: usize = 4096;
++pub const WEIGHT_WORDS: usize = BANKS * SLOTS;
++pub const INACTIVE: u16 = u16::MAX;
++pub const MAGIC: &[u8; 8] = b"UORPS001";
++const HEADER_BYTES: usize = MAGIC.len() + 64;
++const PAYLOAD_END: usize = HEADER_BYTES + WEIGHT_WORDS * 2;
++pub const BOUND_BYTES: usize = PAYLOAD_END + 32;
++
++pub type Slots = [u16; BANKS];
++type Code = [u16; 4];
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum Error {
++    UserRange,
++    CodebookLength,
++    UserId(u16),
++    CandidateCount,
++    InvalidSlot(u16),
++    GoldIndex,
++    BoundLength,
++    Magic,
++    StateBinding,
++    TokenizerBinding,
++    Checksum,
++}
++
++impl fmt::Display for Error {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "P4 source entry: {self:?}")
++    }
++}
++
++impl std::error::Error for Error {}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct OriginalAddress {
++    pub position: u16,
++    pub token_id: u16,
++    pub same_id_ordinal: u16,
++}
++
++/// Slots are ordered by causal position. The trailing row is always NoSource.
++pub struct Deck {
++    addresses: Vec<OriginalAddress>,
++    slots: Vec<Slots>,
++}
++
++impl Deck {
++    pub fn new(prompt: &[u16], user: Range<usize>, codes: &[Code]) -> Result<Self, Error> {
++        if user.is_empty() || user.end > prompt.len() || prompt.len() > P4_MAX_CONTEXT {
++            return Err(Error::UserRange);
++        }
++        if codes.len() != P4_VOCAB {
++            return Err(Error::CodebookLength);
++        }
++        let tokens = &prompt[user.clone()];
++        let mut addresses = Vec::with_capacity(tokens.len());
++        let mut occurrence_count = [0u16; P4_VOCAB];
++        let mut last = [None; P4_VOCAB];
++        for (index, &token_id) in tokens.iter().enumerate() {
++            let id = usize::from(token_id);
++            if !(2..P4_VOCAB).contains(&id) {
++                return Err(Error::UserId(token_id));
++            }
++            addresses.push(OriginalAddress {
++                position: (user.start + index) as u16,
++                token_id,
++                same_id_ordinal: occurrence_count[id],
++            });
++            occurrence_count[id] += 1;
++            last[id] = Some(index);
++        }
++
++        let token_codes: Vec<_> = tokens.iter().map(|&id| codes[usize::from(id)]).collect();
++        let query = query_cells(&token_codes);
++        let mut strongest = [0; 2];
++        let mut slots = Vec::with_capacity(tokens.len() + 1);
++        for index in 0..tokens.len() {
++            let (left, right) = local_evidence(tokens, &last, index);
++            strongest[0] = strongest[0].max(left.strength);
++            strongest[1] = strongest[1].max(right.strength);
++            let site = token_codes[index];
++            let retreat = tokens.len() - index - 1;
++            let later = band(retreat);
++            let earlier = band(index);
++            let left_shell = local_shell(&token_codes, index, index.checked_sub(1));
++            let right_shell = local_shell(&token_codes, index, index.checked_add(1));
++            let after_local = (index + 9).max(tokens.len().saturating_sub(24));
++            let nearest = token_codes
++                .get(after_local..)
++                .unwrap_or_default()
++                .iter()
++                .map(|&other| distance(site, other) / 4)
++                .min()
++                .unwrap_or(16);
++
++            // The banks use different projections of the same geometry. Each
++            // reads a single learned word regardless of the vocabulary size.
++            slots.push([
++                cell([later, earlier, query[1], left_shell]),
++                cell([left.strength, left.offset, left.count, query[1]]),
++                cell([right.strength, right.offset, right.count, query[1]]),
++                cell([left.strength, right.strength, later, query[2]]),
++                cell([nearest, left_shell, right_shell, query[0]]),
++                cell([left_shell, right_shell, orientation(site), query[2]]),
++                cell([left.count, right.count, query[2], query[3]]),
++                cell([left.offset, right.offset, later, query[3]]),
++            ]);
++        }
++        let length = band(tokens.len());
++        let [left, right] = strongest;
++        // NoSource has a disjoint half-bank and sees observed query evidence.
++        slots.push([
++            no_source_cell([query[0], query[1], length, 0]),
++            no_source_cell([query[1], query[2], left, 0]),
++            no_source_cell([query[1], query[2], right, 0]),
++            no_source_cell([query[2], left, right, length]),
++            no_source_cell([query[0], left, right, 0]),
++            no_source_cell([query[0], query[1], query[2], query[3]]),
++            no_source_cell([query[3], left, right, length]),
++            no_source_cell([query[2], query[3], length, 0]),
++        ]);
++        Ok(Self { addresses, slots })
++    }
++
++    pub fn addresses(&self) -> &[OriginalAddress] {
++        &self.addresses
++    }
++
++    pub fn slots(&self) -> &[Slots] {
++        &self.slots
++    }
++}
++
++fn distance(left: Code, right: Code) -> u32 {
++    left.into_iter()
++        .zip(right)
++        .map(|(a, b)| (a ^ b).count_ones())
++        .sum()
++}
++
++fn orientation(code: Code) -> u32 {
++    code.into_iter().enumerate().fold(0, |bits, (axis, word)| {
++        bits | ((word.count_ones() & 1) << axis)
++    })
++}
++
++fn query_cells(codes: &[Code]) -> [u32; 4] {
++    // Overlapping geometric views of the causal user turn. The widest view
++    // includes every token. No part of the turn is removed from candidate supply.
++    [8, 24, 64, codes.len()].map(|horizon| {
++        let causal = &codes[codes.len().saturating_sub(horizon)..];
++        let mut balance = [0i32; 4];
++        for (age, code) in causal.iter().rev().enumerate() {
++            let orientation =
++                orientation(code.map(|word| word.rotate_left((age & 15) as u32) & 0x1111));
++            for (axis, count) in balance.iter_mut().enumerate() {
++                *count += if orientation & (1 << axis) == 0 {
++                    -1
++                } else {
++                    1
++                };
++            }
++        }
++        balance
++            .into_iter()
++            .enumerate()
++            .fold(0, |bits, (axis, count)| {
++                bits | (u32::from(count > 0) << axis)
++            })
++    })
++}
++
++fn local_shell(codes: &[Code], index: usize, neighbor: Option<usize>) -> u32 {
++    neighbor
++        .and_then(|position| codes.get(position))
++        .map_or(16, |&code| distance(codes[index], code) / 4)
++}
++
++fn band(distance: usize) -> u32 {
++    (distance + 1).ilog2()
++}
++
++fn cell(values: [u32; 4]) -> u16 {
++    let [a, b, c, d] = values;
++    // Fixed integer mixing of geometric coordinates into a sparse page.
++    let mixed = a.wrapping_mul(0x9e37_79b9)
++        ^ b.wrapping_mul(0x85eb_ca6b)
++        ^ c.wrapping_mul(0xc2b2_ae35)
++        ^ d.wrapping_mul(0x27d4_eb2f);
++    ((mixed ^ (mixed >> 11) ^ (mixed >> 22)) as u16) & 2047
++}
++
++fn no_source_cell(values: [u32; 4]) -> u16 {
++    2048 + cell(values)
++}
++
++#[derive(Clone, Copy, Default)]
++struct Evidence {
++    strength: u32,
++    offset: u32,
++    count: u32,
++}
++
++fn local_evidence(
++    tokens: &[u16],
++    last: &[Option<usize>; P4_VOCAB],
++    index: usize,
++) -> (Evidence, Evidence) {
++    let mut sides = [Evidence::default(); 2];
++    for (side, evidence) in sides.iter_mut().enumerate() {
++        for (band_index, offset) in [1, 2, 3, 5, 8].into_iter().enumerate() {
++            let local = if side == 0 {
++                index.checked_sub(offset)
++            } else {
++                index.checked_add(offset)
++            };
++            let Some(&id) = local.and_then(|position| tokens.get(position)) else {
++                continue;
++            };
++            let Some(retrieved) = last[usize::from(id)].filter(|&position| position > index + 8)
++            else {
++                continue;
++            };
++            let strength = 12 - band(tokens.len() - retrieved - 1);
++            evidence.count += 1;
++            if strength > evidence.strength {
++                evidence.strength = strength;
++                evidence.offset = (band_index + 1) as u32;
++            }
++        }
++    }
++    (sides[0], sides[1])
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++#[repr(u8)]
++pub enum Decision {
++    Prior = 0,
++    Source = 1,
++    NoSource = 2,
++}
++
++impl Decision {
++    pub const fn label(self) -> &'static str {
++        match self {
++            Self::Prior => "prior",
++            Self::Source => "source",
++            Self::NoSource => "no_source",
++        }
++    }
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct Election {
++    pub best_score: i32,
++    pub top_ties: u16,
++    pub best_index: u16,
++    pub decision: Decision,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct Update {
++    pub gold_score: i32,
++    pub rival_score: i32,
++    pub rival_index: u16,
++    pub applied: bool,
++}
++
++#[derive(Debug, Eq, PartialEq)]
++pub struct Head(Box<[i16; WEIGHT_WORDS]>);
++
++impl Head {
++    pub fn zero() -> Self {
++        Self(Box::new([0; WEIGHT_WORDS]))
++    }
++
++    pub fn from_words(words: Box<[i16; WEIGHT_WORDS]>) -> Self {
++        Self(words)
++    }
++
++    pub fn words(&self) -> &[i16; WEIGHT_WORDS] {
++        &self.0
++    }
++
++    pub fn score(&self, slots: &Slots) -> Result<i32, Error> {
++        let mut score = 0;
++        for (bank, &slot) in slots.iter().enumerate() {
++            if let Some(index) = weight_index(bank, slot)? {
++                score += i32::from(self.0[index]);
++            }
++        }
++        Ok(score)
++    }
++
++    pub fn choose(&self, rows: &[Slots]) -> Result<Election, Error> {
++        if rows.is_empty() || rows.len() > P4_MAX_CONTEXT + 1 {
++            return Err(Error::CandidateCount);
++        }
++        let mut best_score = i32::MIN;
++        let mut best_index = 0;
++        let mut top_ties = 0;
++        for (index, row) in rows.iter().enumerate() {
++            let score = self.score(row)?;
++            if score > best_score {
++                best_score = score;
++                best_index = index;
++                top_ties = 0;
++            }
++            top_ties += u16::from(score == best_score);
++        }
++        let decision = if best_score <= 0 || top_ties != 1 {
++            Decision::Prior
++        } else if best_index + 1 == rows.len() {
++            Decision::NoSource
++        } else {
++            Decision::Source
++        };
++        Ok(Election {
++            best_score,
++            top_ties,
++            best_index: best_index as u16,
++            decision,
++        })
++    }
++
++    /// One sequential unit-margin update against the highest-scoring rival or
++    /// the fixed zero floor that protects the ordinary prior.
++    /// This is the only operation that consumes detached target supervision.
++    pub fn learn(&mut self, rows: &[Slots], gold: usize) -> Result<Update, Error> {
++        if !(2..=P4_MAX_CONTEXT + 1).contains(&rows.len()) {
++            return Err(Error::CandidateCount);
++        }
++        let gold = (gold < rows.len())
++            .then_some(gold)
++            .ok_or(Error::GoldIndex)?;
++        let gold_score = self.score(&rows[gold])?;
++        let mut rival_score = i32::MIN;
++        let mut rival_index = 0;
++        for (index, row) in rows.iter().enumerate() {
++            if gold != index {
++                let score = self.score(row)?;
++                if score > rival_score {
++                    rival_index = index;
++                    rival_score = score;
++                }
++            }
++        }
++        let applied = gold_score <= rival_score.max(0);
++        let floor_only = gold_score > rival_score;
++        if applied {
++            for bank in 0..BANKS {
++                let positive = rows[gold][bank];
++                let negative = if floor_only {
++                    INACTIVE
++                } else {
++                    rows[rival_index][bank]
++                };
++                if positive == negative {
++                    continue;
++                }
++                if let Some(index) = weight_index(bank, positive)? {
++                    self.0[index] = self.0[index].saturating_add(1);
++                }
++                if let Some(index) = weight_index(bank, negative)? {
++                    self.0[index] = self.0[index].saturating_sub(1);
++                }
++            }
++        }
++        Ok(Update {
++            gold_score,
++            rival_score,
++            rival_index: rival_index as u16,
++            applied,
++        })
++    }
++
++    pub fn encode_bound(&self, state: &[u8; 32], tokenizer: &[u8; 32]) -> Vec<u8> {
++        let mut bytes = Vec::with_capacity(BOUND_BYTES);
++        bytes.extend(MAGIC);
++        bytes.extend(state);
++        bytes.extend(tokenizer);
++        for word in self.words() {
++            bytes.extend(word.to_le_bytes());
++        }
++        let checksum = Sha256::digest(&bytes);
++        bytes.extend(checksum);
++        bytes
++    }
++
++    pub fn decode_bound(
++        bytes: &[u8],
++        state: &[u8; 32],
++        tokenizer: &[u8; 32],
++    ) -> Result<Self, Error> {
++        if bytes.len() != BOUND_BYTES {
++            return Err(Error::BoundLength);
++        }
++        if &bytes[..8] != MAGIC {
++            return Err(Error::Magic);
++        }
++        if &bytes[8..40] != state {
++            return Err(Error::StateBinding);
++        }
++        if &bytes[40..HEADER_BYTES] != tokenizer {
++            return Err(Error::TokenizerBinding);
++        }
++        if Sha256::digest(&bytes[..PAYLOAD_END])[..] != bytes[PAYLOAD_END..] {
++            return Err(Error::Checksum);
++        }
++        let mut head = Self::zero();
++        for (word, pair) in head
++            .0
++            .iter_mut()
++            .zip(bytes[HEADER_BYTES..PAYLOAD_END].chunks_exact(2))
++        {
++            *word = i16::from_le_bytes([pair[0], pair[1]]);
++        }
++        Ok(head)
++    }
++}
++
++fn weight_index(bank: usize, slot: u16) -> Result<Option<usize>, Error> {
++    if slot == INACTIVE {
++        Ok(None)
++    } else if usize::from(slot) < SLOTS {
++        Ok(Some(bank * SLOTS + usize::from(slot)))
++    } else {
++        Err(Error::InvalidSlot(slot))
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn codebook() -> Vec<Code> {
++        (0..P4_VOCAB as u16)
++            .map(|word| [109, 2491, 5237, 8191].map(|scale| word.wrapping_mul(scale)))
++            .collect()
++    }
++
++    #[test]
++    fn causal_deck_preserves_repeats_formatting_and_question_tail() {
++        let codes = codebook();
++        let left = [
++            0, 99, 42, 70, 51, 42, 25, 85, 90, 91, 92, 93, 94, 95, 96, 70, 21, 100,
++        ];
++        let mut right = left;
++        right[15] = 51;
++        assert!(matches!(
++            Deck::new(&left, 0..17, &codes),
++            Err(Error::UserId(0))
++        ));
++        assert!(matches!(
++            Deck::new(&left, 2..19, &codes),
++            Err(Error::UserRange)
++        ));
++        let a = Deck::new(&left, 2..17, &codes).unwrap();
++        let b = Deck::new(&right, 2..17, &codes).unwrap();
++        assert_eq!(a.addresses().len(), 15);
++        assert_eq!(a.slots().len(), 16);
++        assert_eq!(
++            a.addresses()[3],
++            OriginalAddress {
++                position: 5,
++                token_id: 42,
++                same_id_ordinal: 1,
++            }
++        );
++        assert_eq!(a.addresses()[13].same_id_ordinal, 1);
++        assert_eq!(a.addresses()[14].position, 16);
++        assert_eq!(a.addresses()[..13], b.addresses()[..13]);
++        assert_ne!(a.addresses()[13], b.addresses()[13]);
++        assert_ne!(a.slots()[0][2], b.slots()[0][2]);
++        assert!(a.slots()[..15].iter().flatten().all(|&slot| slot < 2048));
++        assert!(a.slots()[15].iter().all(|&slot| slot >= 2048));
++    }
++
++    #[test]
++    fn changing_the_tail_can_reverse_original_occurrences_of_one_token() {
++        let mut a_prompt: Vec<_> = std::iter::once(0).chain(100..146).collect();
++        a_prompt[7] = 300;
++        a_prompt[23] = 300;
++        a_prompt[43] = a_prompt[6];
++        let mut b_prompt = a_prompt.clone();
++        b_prompt[43] = b_prompt[22];
++        let codes = codebook();
++        let a = Deck::new(&a_prompt, 1..47, &codes).unwrap();
++        let b = Deck::new(&b_prompt, 1..47, &codes).unwrap();
++        let mut words = Box::new([0; WEIGHT_WORDS]);
++        words[SLOTS + usize::from(a.slots()[6][1])] = 1;
++        words[SLOTS + usize::from(b.slots()[22][1])] = 1;
++        let head = Head::from_words(words);
++        for (deck, expected_position, ordinal) in [(a, 7, 0), (b, 23, 1)] {
++            let election = head.choose(deck.slots()).unwrap();
++            assert_eq!(election.decision, Decision::Source);
++            assert_eq!(
++                deck.addresses()[usize::from(election.best_index)],
++                OriginalAddress {
++                    position: expected_position,
++                    token_id: 300,
++                    same_id_ordinal: ordinal
++                },
++            );
++        }
++    }
++
++    #[test]
++    fn signed_pairwise_updates_learn_source_and_explicit_abstention() {
++        let rows = [[1; BANKS], [2; BANKS], [3; BANKS]];
++        let mut head = Head::zero();
++        assert_eq!(
++            head.choose(&rows).unwrap(),
++            Election {
++                best_score: 0,
++                best_index: 0,
++                top_ties: 3,
++                decision: Decision::Prior,
++            }
++        );
++        let update = head.learn(&rows, 1).unwrap();
++        assert_eq!(
++            update,
++            Update {
++                gold_score: 0,
++                rival_score: 0,
++                rival_index: 0,
++                applied: true,
++            }
++        );
++        assert_eq!(head.score(&rows[0]).unwrap(), -8);
++        assert_eq!(head.choose(&rows).unwrap().decision, Decision::Source);
++        assert!(!head.learn(&rows, 1).unwrap().applied);
++        assert_eq!(head.learn(&rows, 2).unwrap().rival_index, 1);
++        assert_eq!(head.choose(&rows).unwrap().decision, Decision::NoSource);
++
++        let mut weights = Box::new([0; WEIGHT_WORDS]);
++        weights[1] = 1;
++        weights[2] = 1;
++        let tied = Head::from_words(weights).choose(&rows).unwrap();
++        assert_eq!(
++            (tied.best_score, tied.top_ties, tied.decision),
++            (1, 2, Decision::Prior)
++        );
++    }
++
++    #[test]
++    fn sole_nonpositive_winner_updates_against_the_fixed_zero_floor() {
++        let mut words = Box::new([0; WEIGHT_WORDS]);
++        words[1] = -1;
++        let mut head = Head::from_words(words);
++        let rows = [[0; BANKS], [1, 0, 0, 0, 0, 0, 0, 0]];
++        assert_eq!(head.choose(&rows).unwrap().decision, Decision::Prior);
++        assert_eq!(
++            head.learn(&rows, 0).unwrap(),
++            Update {
++                gold_score: 0,
++                rival_score: -1,
++                rival_index: 1,
++                applied: true,
++            }
++        );
++        assert_eq!(head.words()[1], -1);
++        assert_eq!(head.words()[SLOTS], 1);
++        assert_eq!(head.score(&rows[0]).unwrap(), 8);
++        assert_eq!(head.choose(&rows).unwrap().decision, Decision::Source);
++    }
++
++    #[test]
++    fn invalid_rows_cannot_partially_update_and_shared_slots_cancel() {
++        let mut words = Box::new([0; WEIGHT_WORDS]);
++        words[0] = i16::MIN;
++        words[1] = i16::MIN;
++        words[2] = i16::MAX;
++        let mut head = Head::from_words(words);
++        assert_eq!(
++            head.learn(
++                &[
++                    [0, INACTIVE, INACTIVE, INACTIVE, INACTIVE, INACTIVE, INACTIVE, INACTIVE],
++                    [4096; BANKS],
++                ],
++                0
++            ),
++            Err(Error::InvalidSlot(4096)),
++        );
++        let update = head
++            .learn(&[[1, 0, 0, 0, 0, 0, 0, 0], [2, 0, 0, 0, 0, 0, 0, 0]], 0)
++            .unwrap();
++        assert!(update.applied);
++        assert_eq!(head.words()[0], i16::MIN);
++        assert_eq!(head.words()[1], i16::MIN + 1);
++        assert_eq!(head.words()[2], i16::MAX - 1);
++        assert_eq!(head.words()[SLOTS], 0);
++        let mut inactive = [INACTIVE; BANKS];
++        inactive[0] = 2;
++        assert_eq!(head.score(&inactive).unwrap(), i32::from(i16::MAX) - 1);
++    }
++
++    #[test]
++    fn artifact_preserves_signed_words_binding_and_content() {
++        let state = [12; 32];
++        let tokenizer = [21; 32];
++        let mut head = Head::zero();
++        head.learn(&[[0; BANKS], [2048; BANKS]], 1).unwrap();
++        let mut bytes = head.encode_bound(&state, &tokenizer);
++        assert_eq!(bytes.len(), BOUND_BYTES);
++        assert_eq!(
++            &bytes[HEADER_BYTES..HEADER_BYTES + 2],
++            &(-1i16).to_le_bytes()
++        );
++        assert_eq!(Head::decode_bound(&bytes, &state, &tokenizer), Ok(head));
++        assert_eq!(
++            Head::decode_bound(&bytes, &[10; 32], &tokenizer),
++            Err(Error::StateBinding)
++        );
++        assert_eq!(
++            Head::decode_bound(&bytes, &state, &[10; 32]),
++            Err(Error::TokenizerBinding)
++        );
++        bytes[HEADER_BYTES] ^= 0x80;
++        assert_eq!(
++            Head::decode_bound(&bytes, &state, &tokenizer),
++            Err(Error::Checksum)
++        );
++        bytes.pop();
++        assert_eq!(
++            Head::decode_bound(&bytes, &state, &tokenizer),
++            Err(Error::BoundLength)
++        );
++    }
++}
