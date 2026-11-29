@@ -1,0 +1,5 @@
+# uor-pod job by=codex/4418-writer-sm89 pod=vast-63229579 gpu=0 queued 2026-11-29T22:37:41Z
+# cmd: env -u LD_PRELOAD -u LD_LIBRARY_PATH '/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device-v5.SKJd8z7v/uor-source-writer-device' released-writer-fit '/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release-v5.tz7tCC01/fit-go.json' '0bfbf06120768452ab682a925ffde61ef52c5b3567a5fd380d4a8bdef22c8bbd' '/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release-v5.tz7tCC01/fit-fit.json' '569c0748bc60d5a28b4511bed500851e59baa6ce109ca0c786a0d5bbe561a3df'
+# start 2026-11-29T22:37:41Z (holding /root/gpu0.lock)
+Error: Error("unknown field `eos`, expected one of `schema`, `disposition`, `stage_members`, `gpu_uuid_hex`, `lexical_cubin_sha256`, `source_cubin_sha256`", line: 3, column: 7)
+# exit=1 end=2026-11-29T22:37:42Z

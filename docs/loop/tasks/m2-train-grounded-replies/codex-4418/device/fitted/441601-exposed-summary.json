@@ -1,0 +1,27 @@
+{
+  "all": {
+    "steps": 670,
+    "winner_correct": 280,
+    "prior_correct": 346,
+    "target_rank_improved": 9,
+    "target_rank_worsened": 385,
+    "same_slot_stronger_rival": 0
+  },
+  "opening": {
+    "steps": 36,
+    "winner_correct": 0,
+    "prior_correct": 0,
+    "target_rank_improved": 0,
+    "target_rank_worsened": 35,
+    "same_slot_stronger_rival": 0
+  },
+  "eos": {
+    "steps": 36,
+    "winner_correct": 0,
+    "prior_correct": 0,
+    "target_rank_improved": 1,
+    "target_rank_worsened": 35,
+    "same_slot_stronger_rival": 0
+  },
+  "whole_teacher_forced_turns": 0
+}
