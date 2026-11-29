@@ -1,0 +1,108 @@
+{
+  "cohort": "TRAIN",
+  "kind": "in_sample_exact_label_consistency_bound",
+  "groups": 24,
+  "first_contrasting_gold_boundaries": {
+    "question_events": 96,
+    "edit_events": 48,
+    "both_axes": 2,
+    "distinct_events": 142,
+    "marked_eos": 0,
+    "per_group_marked": {
+      "4": 1,
+      "6": 23
+    }
+  },
+  "bounds": [
+    {
+      "retained_identity": "article_passage_question",
+      "teacher_forced_tokens": {
+        "distinct_keys": 654,
+        "conflicting_keys": 0,
+        "events_under_conflicting_keys": 0,
+        "maximum_correct": 654,
+        "events": 654
+      },
+      "free_running_exact_replies": {
+        "distinct_keys": 96,
+        "conflicting_keys": 0,
+        "events_under_conflicting_keys": 0,
+        "maximum_correct": 96,
+        "events": 96
+      },
+      "minimum_wrong_token_events": 0
+    },
+    {
+      "retained_identity": "article_passage",
+      "teacher_forced_tokens": {
+        "distinct_keys": 580,
+        "conflicting_keys": 48,
+        "events_under_conflicting_keys": 96,
+        "maximum_correct": 606,
+        "events": 654
+      },
+      "free_running_exact_replies": {
+        "distinct_keys": 48,
+        "conflicting_keys": 48,
+        "events_under_conflicting_keys": 96,
+        "maximum_correct": 48,
+        "events": 96
+      },
+      "minimum_wrong_token_events": 48
+    },
+    {
+      "retained_identity": "article_question",
+      "teacher_forced_tokens": {
+        "distinct_keys": 351,
+        "conflicting_keys": 24,
+        "events_under_conflicting_keys": 48,
+        "maximum_correct": 630,
+        "events": 654
+      },
+      "free_running_exact_replies": {
+        "distinct_keys": 48,
+        "conflicting_keys": 24,
+        "events_under_conflicting_keys": 48,
+        "maximum_correct": 72,
+        "events": 96
+      },
+      "minimum_wrong_token_events": 24
+    },
+    {
+      "retained_identity": "article",
+      "teacher_forced_tokens": {
+        "distinct_keys": 314,
+        "conflicting_keys": 47,
+        "events_under_conflicting_keys": 142,
+        "maximum_correct": 583,
+        "events": 654
+      },
+      "free_running_exact_replies": {
+        "distinct_keys": 24,
+        "conflicting_keys": 24,
+        "events_under_conflicting_keys": 96,
+        "maximum_correct": 48,
+        "events": 96
+      },
+      "minimum_wrong_token_events": 71
+    },
+    {
+      "retained_identity": "no_prompt_information",
+      "teacher_forced_tokens": {
+        "distinct_keys": 202,
+        "conflicting_keys": 22,
+        "events_under_conflicting_keys": 312,
+        "maximum_correct": 508,
+        "events": 654
+      },
+      "free_running_exact_replies": {
+        "distinct_keys": 1,
+        "conflicting_keys": 1,
+        "events_under_conflicting_keys": 96,
+        "maximum_correct": 2,
+        "events": 96
+      },
+      "minimum_wrong_token_events": 146
+    }
+  ]
+}

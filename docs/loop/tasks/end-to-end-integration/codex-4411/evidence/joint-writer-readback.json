@@ -1,0 +1,23 @@
+{
+  "offset4_distinct_article_exact": [
+    {
+      "target": 18,
+      "failed_election": 23,
+      "exact_other_article_witnesses": 1,
+      "exact_witness_matches_own_reference_through_offset4": 0,
+      "exact_witness_elects_own_offset4_target": 0
+    },
+    {
+      "target": 19,
+      "failed_election": 23,
+      "exact_other_article_witnesses": 1,
+      "exact_witness_matches_own_reference_through_offset4": 0,
+      "exact_witness_elects_own_offset4_target": 0
+    }
+  ],
+  "opening_failed_ids": 16,
+  "opening_failed_ids_in_any_ordinary_winner": 0,
+  "overall_joint_opening_ids": [
+    223
+  ]
+}

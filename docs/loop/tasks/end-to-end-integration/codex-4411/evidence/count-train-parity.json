@@ -1,0 +1,26 @@
+{
+  "arms": [
+    {
+      "all_equal": true,
+      "arm": "frozen",
+      "device_receipt_sha256": "e7ed44efc35fe4b9e345c7130d7950e9f988b326ee2fbddb8dce64a6d77e6bd9",
+      "rows": 96
+    },
+    {
+      "all_equal": true,
+      "arm": "aligned",
+      "device_receipt_sha256": "e35d7cb5e94a6570daed4766ece27b5689cb0443c5c02b50bc78f68a615cf65f",
+      "rows": 96
+    },
+    {
+      "all_equal": true,
+      "arm": "exchanged",
+      "device_receipt_sha256": "e52941ffcfba9539df556c7b0dc11b3afcaa83d95644e55405d047120e68a0eb",
+      "rows": 96
+    }
+  ],
+  "compared": 288,
+  "ordinary_receipt_sha256": "04d2cc16cf89d893434d0cea164cdecd7c8528b3352ed65499875052ed27792d",
+  "projection_sha256": "3755e47496c5eb59d092c19b4e2cba9950772adef53626673ccdc36a2f74e6d5",
+  "schema": "uor-r4.4411-count-cuda-parity/1"
+}

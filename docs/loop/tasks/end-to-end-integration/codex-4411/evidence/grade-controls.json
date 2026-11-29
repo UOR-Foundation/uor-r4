@@ -1,0 +1,30 @@
+{
+  "bad_boundary_rejected": true,
+  "bad_fact_edit_rejected": true,
+  "duplicate_rejected": true,
+  "exact_four": {
+    "cap": 0,
+    "fixed_original": 0,
+    "perfect": 2,
+    "question_exchanged": 0,
+    "wrong_eos": 0
+  },
+  "exact_paired_threshold": [
+    {
+      "p": "1/16",
+      "passes": false,
+      "positive": 4
+    },
+    {
+      "p": "1/32",
+      "passes": true,
+      "positive": 5
+    }
+  ],
+  "fake_eos_rejected": true,
+  "first_wrong": true,
+  "schema": "uor-r4.4411-panel-controls/1",
+  "synthetic_grade_cannot_open_transfer": true,
+  "train_transfer_overlap_rejected": true,
+  "wrong_join_rejected": true
+}

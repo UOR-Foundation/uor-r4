@@ -1,0 +1,26 @@
+{
+  "schema": "uor-r4.4411-train-restore/1",
+  "cohort": "train",
+  "go_sha256": "81b457d0a0473b5f404fb9e017a41dc83637e41f8c805b24af7642bb817297ba",
+  "fit_sha256": "b7d9ddb45a8f2b28075bec7fb6b9f06854a0992a9fc5a93b1ca352328a7b253c",
+  "parent_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "run_manifest_sha256": "2539bb7da134754df8a67d7b88d92ba3ba02ab927fb279fbc8451fbb042e454d",
+  "grade_sha256": "4309bdfd8e5910441b43e6735bcf7d7b972640391b7a6e5a76cfa0e4904dc01e",
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4411-recurrent.zh5StPOb/custody-train-v2/4411-train-private.tar.zst",
+    "sha256": "918dbd821ce3ad6e0c0db95a24c5b0c0356812bb90572169ed9a9477bb575d66",
+    "bytes": 134838533,
+    "manifest": "codex-4411-recurrent.zh5StPOb/custody-train-v2/members.sha256",
+    "manifest_sha256": "d1c9c95ac54fdc4c973de489dff86b5cba629237bad09885b80849a66d2aa8ee",
+    "members_excluding_manifest": 1118,
+    "fresh_extraction": "/mnt/plexpool/uor-r4-corpus/runs/codex-4411-recurrent.zh5StPOb/custody-train-v2/extract.9yrl4SSS",
+    "verified_at_utc": "2026-11-29T16:26:29Z",
+    "verified_every_member": true,
+    "verified_release_and_build_manifests": true
+  },
+  "restored_checkpoint_allowlists": true,
+  "train_packet_rebuild_byte_identical": true,
+  "ordinary_regrade_byte_identical": true,
+  "restored_physical_receipt_links": true,
+  "replayed_gpu": false
+}
