@@ -155,3 +155,149 @@ extern "C" __global__ void ternary_grad_weight(
 #undef TD_TERM_B
     gw[(long long)m * k + kk] = (a0 + a1 + a2 + a3) * alpha[m] / (float)k;
 }
+
+// ---- tiled adjoints -------------------------------------------------------------------------
+// The scalar kernels above do one MAC per loop iteration because a continuous gradient cannot be
+// packed into sign planes. These compute the same values as a small blocked GEMM instead: a 64x64
+// output tile per block, a 4x4 register block per thread, operands staged in shared memory, so each
+// shared load feeds 4 FMAs instead of 1 and the multiply-adds pipeline.
+
+#define TD_TB 64
+#define TD_TK 64
+#define TD_TM 32
+#define TD_TX 16
+#define TD_TY 16
+
+// gx[b][k] = 1/k * sum_m g[b][m] alpha[m] wq[m][k]
+extern "C" __global__ void ternary_grad_input_tiled(
+    const u32* __restrict__ wp, const u32* __restrict__ wn, const float* __restrict__ alpha,
+    const float* __restrict__ g, int m_out, float* __restrict__ gx, int words, int k, int batch
+) {
+    __shared__ float sW[TD_TM][TD_TK];
+    __shared__ float sG[TD_TB][TD_TM];
+    const int tx = threadIdx.x, ty = threadIdx.y;
+    const int b0 = blockIdx.y * TD_TB, k0 = blockIdx.x * TD_TK;
+    float acc[4][4];
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) acc[i][j] = 0.f;
+
+    for (int m0 = 0; m0 < m_out; m0 += TD_TM) {
+        for (int idx = ty * TD_TX + tx; idx < TD_TM * TD_TK; idx += TD_TX * TD_TY) {
+            const int mm = idx / TD_TK, kk = idx % TD_TK;
+            const int m = m0 + mm, kx = k0 + kk;
+            float v = 0.f;
+            if (m < m_out && kx < k) {
+                const int wd = kx >> 5, bit = kx & 31;
+                const u32 a = __ldg(&wp[(long long)m * words + wd]);
+                const u32 b2 = __ldg(&wn[(long long)m * words + wd]);
+                if (a & (1u << bit)) v = alpha[m];
+                else if (b2 & (1u << bit)) v = -alpha[m];
+            }
+            sW[mm][kk] = v;
+        }
+        for (int idx = ty * TD_TX + tx; idx < TD_TB * TD_TM; idx += TD_TX * TD_TY) {
+            const int bb = idx / TD_TM, mm = idx % TD_TM;
+            const int b = b0 + bb, m = m0 + mm;
+            sG[bb][mm] = (b < batch && m < m_out) ? g[(long long)b * m_out + m] : 0.f;
+        }
+        __syncthreads();
+        for (int mm = 0; mm < TD_TM; ++mm) {
+            float av[4], bv[4];
+            for (int i = 0; i < 4; ++i) av[i] = sG[ty * 4 + i][mm];
+            for (int j = 0; j < 4; ++j) bv[j] = sW[mm][tx * 4 + j];
+            for (int i = 0; i < 4; ++i)
+                for (int j = 0; j < 4; ++j) acc[i][j] += av[i] * bv[j];
+        }
+        __syncthreads();
+    }
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) {
+            const int b = b0 + ty * 4 + i, kx = k0 + tx * 4 + j;
+            if (b < batch && kx < k) gx[(long long)b * k + kx] = acc[i][j] / (float)k;
+        }
+}
+
+// gw[m][k] = alpha[m]/k * sum_b g[b][m] beta[b] xq[b][k]
+extern "C" __global__ void ternary_grad_weight_tiled(
+    const u32* __restrict__ xp, const u32* __restrict__ xn,
+    const float* __restrict__ alpha, const float* __restrict__ beta,
+    const float* __restrict__ g, int batch, int k, float* __restrict__ gw, int words, int m_out
+) {
+    __shared__ float sX[TD_TM][TD_TK];
+    __shared__ float sG[TD_TB][TD_TM];
+    const int tx = threadIdx.x, ty = threadIdx.y;
+    const int m0 = blockIdx.y * TD_TB, k0 = blockIdx.x * TD_TK;
+    float acc[4][4];
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) acc[i][j] = 0.f;
+
+    for (int b0 = 0; b0 < batch; b0 += TD_TM) {
+        for (int idx = ty * TD_TX + tx; idx < TD_TM * TD_TK; idx += TD_TX * TD_TY) {
+            const int bb = idx / TD_TK, kk = idx % TD_TK;
+            const int b = b0 + bb, kx = k0 + kk;
+            float v = 0.f;
+            if (b < batch && kx < k) {
+                const int wd = kx >> 5, bit = kx & 31;
+                const u32 a = __ldg(&xp[(long long)b * words + wd]);
+                const u32 b2 = __ldg(&xn[(long long)b * words + wd]);
+                if (a & (1u << bit)) v = beta[b];
+                else if (b2 & (1u << bit)) v = -beta[b];
+            }
+            sX[bb][kk] = v;
+        }
+        for (int idx = ty * TD_TX + tx; idx < TD_TB * TD_TM; idx += TD_TX * TD_TY) {
+            const int mm = idx / TD_TM, bb = idx % TD_TM;
+            const int m = m0 + mm, b = b0 + bb;
+            sG[mm][bb] = (m < m_out && b < batch) ? g[(long long)b * m_out + m] : 0.f;
+        }
+        __syncthreads();
+        for (int bb = 0; bb < TD_TM; ++bb) {
+            float av[4], bv[4];
+            for (int i = 0; i < 4; ++i) av[i] = sG[ty * 4 + i][bb];
+            for (int j = 0; j < 4; ++j) bv[j] = sX[bb][tx * 4 + j];
+            for (int i = 0; i < 4; ++i)
+                for (int j = 0; j < 4; ++j) acc[i][j] += av[i] * bv[j];
+        }
+        __syncthreads();
+    }
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) {
+            const int m = m0 + ty * 4 + i, kx = k0 + tx * 4 + j;
+            if (m < m_out && kx < k) gw[(long long)m * k + kx] = acc[i][j] * alpha[m] / (float)k;
+        }
+}
+
+// ---- popcount readout -----------------------------------------------------------------------
+// The full-vocabulary selection score, -mean_i |q[i] - v[i]|, computed on ternary planes. L1 over
+// ternary values is a count of plane intersections, not a multiply-add:
+//
+//   |q - v| = 2  where the signs oppose      (qp & vn) | (qn & vp)
+//             1  where exactly one is zero   (q_zero & v_nonzero) | (v_zero & q_nonzero)
+//             0  otherwise
+//
+// so 32 lanes cost two popcounts per case instead of 32 subtractions and an |.|. Same metric as the
+// elementwise path, on the same ternary representation the served readout uses.
+
+extern "C" __global__ void ternary_l1_scores(
+    const u32* __restrict__ qp, const u32* __restrict__ qn, const float* __restrict__ beta,
+    const u32* __restrict__ tp, const u32* __restrict__ tn, const float* __restrict__ alpha,
+    float* __restrict__ out, int vocab, int words, int width
+) {
+    const int tok = blockIdx.y;
+    const int v = blockIdx.x * blockDim.x + threadIdx.x;
+    if (v >= vocab) return;
+    const u32* qpi = qp + (long long)tok * words;
+    const u32* qni = qn + (long long)tok * words;
+    const u32* tpi = tp + (long long)v * words;
+    const u32* tni = tn + (long long)v * words;
+    int l1 = 0;
+    for (int w = 0; w < words; ++w) {
+        const u32 a = __ldg(qpi + w), b = __ldg(qni + w);
+        const u32 c = __ldg(tpi + w), d = __ldg(tni + w);
+        const u32 oppose = (a & d) | (b & c);
+        const u32 q_zero = ~(a | b), t_zero = ~(c | d);
+        const u32 one_zero = (q_zero & (c | d)) | (t_zero & (a | b));
+        l1 += 2 * __popc(oppose) + __popc(one_zero);
+    }
+    out[(long long)tok * vocab + v] = -alpha[v] * beta[tok] * (float)l1 / (float)width;
+}

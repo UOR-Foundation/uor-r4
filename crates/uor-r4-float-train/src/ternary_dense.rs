@@ -32,6 +32,19 @@ pub(crate) fn dense_mlp() -> usize {
     DENSE_MLP.with(std::cell::Cell::get)
 }
 
+thread_local! {
+    /// Use the popcount readout for the full-vocabulary selection scores.
+    static READOUT_POPCOUNT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+pub fn set_readout_popcount(on: bool) {
+    READOUT_POPCOUNT.with(|c| c.set(on));
+}
+
+pub(crate) fn readout_popcount() -> bool {
+    READOUT_POPCOUNT.with(std::cell::Cell::get)
+}
+
 /// `y = ternary(W) . ternary(x)`, with per-row and per-token scales.
 pub(crate) fn dense(w: &Tensor, x: &Tensor) -> CResult<Tensor> {
     w.apply_op2(x, TernaryDense)
@@ -138,6 +151,41 @@ impl CustomOp3 for TernaryGradX {
         cuda::grad_input(w, w_layout, x, x_layout, g, g_layout)
     }
 }
+
+/// The full-vocabulary L1 selection scores, -mean|q - v|, on ternary planes.
+pub(crate) fn l1_scores(query: &Tensor, table: &Tensor) -> CResult<Tensor> {
+    query.apply_op2_no_bwd(table, &L1Scores)
+}
+
+struct L1Scores;
+
+impl CustomOp2 for L1Scores {
+    fn name(&self) -> &'static str {
+        "ternary-l1-scores"
+    }
+
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> CResult<(CpuStorage, Shape)> {
+        candle_core::bail!("D24/D29: the ternary readout is a CUDA training kernel")
+    }
+
+    #[cfg(feature = "cuda")]
+    fn cuda_fwd(
+        &self,
+        q: &candle_core::CudaStorage,
+        q_layout: &Layout,
+        t: &candle_core::CudaStorage,
+        t_layout: &Layout,
+    ) -> CResult<(candle_core::CudaStorage, Shape)> {
+        cuda::scores(q, q_layout, t, t_layout)
+    }
+}
+
 
 #[cfg(feature = "cuda")]
 mod cuda {
@@ -280,6 +328,50 @@ mod cuda {
         ))
     }
 
+    pub(super) fn scores(
+        q: &CudaStorage,
+        q_layout: &Layout,
+        t: &CudaStorage,
+        t_layout: &Layout,
+    ) -> CResult<(CudaStorage, Shape)> {
+        let [b, k] = q_layout.shape().dims() else {
+            candle_core::bail!("the ternary readout needs a (tokens, width) query");
+        };
+        let [m, tk] = t_layout.shape().dims() else {
+            candle_core::bail!("the ternary readout needs a (vocabulary, width) table");
+        };
+        if k != tk {
+            candle_core::bail!("the ternary readout's query and table widths differ");
+        }
+        let device = &t.device;
+        let packed = pack(device, f32_view(t, t_layout)?, f32_view(q, q_layout)?, *m, *k, *b)?;
+        let out = uninit::<f32>(device, b * m)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "ternary_l1_scores",
+            (m.div_ceil(THREADS), *b, 1),
+            (THREADS, 1, 1),
+            &[
+                Arg::u(&packed.xp),
+                Arg::u(&packed.xn),
+                Arg::f(&packed.beta),
+                Arg::u(&packed.wp),
+                Arg::u(&packed.wn),
+                Arg::f(&packed.alpha),
+                Arg::f(&out),
+                Arg::U32(*m as u32),
+                Arg::U32(packed.words as u32),
+                Arg::U32(*k as u32),
+            ],
+        )?;
+        Ok((
+            CudaStorage::wrap_cuda_slice(out, device.clone()),
+            Shape::from_dims(&[*b, *m]),
+        ))
+    }
+
     pub(super) fn grad_input(
         w: &CudaStorage,
         w_layout: &Layout,
@@ -299,9 +391,9 @@ mod cuda {
             device,
             TERNARY_DENSE_MODULE,
             PTX,
-            "ternary_grad_input",
-            (k.div_ceil(THREADS), b, 1),
-            (THREADS, 1, 1),
+            "ternary_grad_input_tiled",
+            (k.div_ceil(64), b.div_ceil(64), 1),
+            (16, 16, 1),
             &[
                 Arg::u(&packed.wp),
                 Arg::u(&packed.wn),
@@ -311,6 +403,7 @@ mod cuda {
                 Arg::f(&out),
                 Arg::U32(packed.words as u32),
                 Arg::U32(packed.k as u32),
+                Arg::U32(packed.b as u32),
             ],
         )?;
         Ok((
@@ -338,9 +431,9 @@ mod cuda {
             device,
             TERNARY_DENSE_MODULE,
             PTX,
-            "ternary_grad_weight",
-            (k.div_ceil(THREADS), m, 1),
-            (THREADS, 1, 1),
+            "ternary_grad_weight_tiled",
+            (k.div_ceil(64), m.div_ceil(64), 1),
+            (16, 16, 1),
             &[
                 Arg::u(&packed.xp),
                 Arg::u(&packed.xn),
