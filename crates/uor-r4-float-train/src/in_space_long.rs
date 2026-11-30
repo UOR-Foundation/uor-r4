@@ -2053,7 +2053,7 @@ fn chunked_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tens
         let want = (k - taken).min(crate::top8_positions::MAX_RIVALS);
         let block = crate::top8_positions::positions(&left, &eligible, want)?;
         let got = block.dim(1)?;
-        left.scatter_set(&block, &fill.narrow(1, 0, got)?, 1)?;
+        left.scatter_set(&block, &fill.narrow(1, 0, got)?.contiguous()?, 1)?;
         picks.push(block);
         taken += got;
     }
@@ -2315,12 +2315,14 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
         table
             .index_select(&rival_rows.flatten_all()?, 0)?
             .reshape((rows, rivals(), width))?;
+    stage_clock::mark("loss.gather");
     let rival = query
         .unsqueeze(1)?
         .broadcast_sub(&rival_vectors)?
         .abs()?
         .mean(2)?
         .neg()?;
+    stage_clock::mark("loss.rival_distance");
     let target_score = query
         .sub(&table.index_select(&target_ids.flatten_all()?, 0)?)?
         .abs()?
@@ -2329,13 +2331,16 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
     // One mean hinge (historical), or head + weighted tail when `--tail-weight` is set. The head is
     // the nearest rival alone: the term that keeps the exact answer sharp while the tail orders the
     // deep ranks.
+    stage_clock::mark("loss.target");
     let tail = rival_hinge(&rival, &target_score, cell)?;
+    stage_clock::mark("loss.tail_hinge");
     let w = tail_weight();
     let loss = if w > 0.0 && !cell {
         // tail + w * head: the wide mean is the main term and the nearest rival is the addition.
         // (The first version had this inverted, `head + w*tail`, which kept the hardest pair at full
         // weight and made every weight worse than either end.)
         let head = rival_hinge_at(&rival, &target_score, true, head_margin())?;
+        stage_clock::mark("loss.head_hinge");
         tail.add(&head.affine(w, 0.0)?)?
     } else {
         tail
