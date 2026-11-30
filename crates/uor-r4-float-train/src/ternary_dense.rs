@@ -16,6 +16,22 @@ struct TernaryDense;
 struct TernaryGradW;
 struct TernaryGradX;
 
+thread_local! {
+    /// 0 = the sheet mixer only; N > 0 = a dense ternary MLP of hidden width N in each layer,
+    /// replacing the sheet mixer. A thread-local rather than a config field so no constructor,
+    /// checkpoint or export path changes shape.
+    static DENSE_MLP: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+pub fn set_dense_mlp(hidden: usize) {
+    DENSE_MLP.with(|c| c.set(hidden));
+}
+
+/// The dense ternary MLP width, or 0 when the sheet mixer is in use.
+pub(crate) fn dense_mlp() -> usize {
+    DENSE_MLP.with(std::cell::Cell::get)
+}
+
 /// `y = ternary(W) . ternary(x)`, with per-row and per-token scales.
 pub(crate) fn dense(w: &Tensor, x: &Tensor) -> CResult<Tensor> {
     w.apply_op2(x, TernaryDense)

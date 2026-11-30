@@ -1157,6 +1157,12 @@ impl StackConfig {
                 shapes.insert(n(&format!("mlp.{part}.weight")), vec![m, d]);
             }
             shapes.insert(n("mlp.down.weight"), vec![d, m]);
+            // The dense ternary MLP, when enabled, replaces the sheet mixer for this layer.
+            let dense = crate::ternary_dense::dense_mlp();
+            if dense > 0 {
+                shapes.insert(n("mlp.t_up.weight"), vec![dense, d]);
+                shapes.insert(n("mlp.t_down.weight"), vec![d, dense]);
+            }
             let kind = self.pattern.as_bytes()[layer] as char;
             if self.arch == StackArch::Transformer
                 || (self.arch == StackArch::Hybrid && kind != 'r')
@@ -1251,7 +1257,7 @@ fn initial_variable_values(
                 (rng.normal() * std) as f32
             })
             .collect(),
-        "rec.out.weight" | "mlp.down.weight" => (0..count)
+        "rec.out.weight" | "mlp.down.weight" | "mlp.t_down.weight" => (0..count)
             .map(|_| (rng.normal() * residual_std) as f32)
             .collect(),
         _ => (0..count)
@@ -1992,6 +1998,19 @@ impl StackModel {
         Ok(x.reshape((batch * time, self.config.width))?)
     }
     fn mlp(&self, p: &Params<'_>, layer: usize, x: &Tensor) -> Result<Tensor> {
+        let dense = crate::ternary_dense::dense_mlp();
+        if dense > 0 {
+            // Dense ternary block: norm -> up (d x dense) -> relu -> down (dense x d) -> residual.
+            let u = self.norm(p, x, &layer_name(layer, "mlp_norm.weight"))?;
+            let dims = u.dims().to_vec();
+            let width = *dims.last().ok_or_else(|| invalid("dense mlp needs a width"))?;
+            let tokens = u.elem_count() / width;
+            let flat = u.reshape((tokens, width))?;
+            let up = crate::ternary_dense::dense(p.layer(layer, "mlp.t_up.weight")?, &flat)?;
+            let up = up.relu()?;
+            let down = crate::ternary_dense::dense(p.layer(layer, "mlp.t_down.weight")?, &up)?;
+            return Ok(down.reshape(dims)?);
+        }
         let u = self.norm(p, x, &layer_name(layer, "mlp_norm.weight"))?;
         let gate = self.linear(&u, p.layer(layer, "mlp.gate.weight")?)?;
         let up = self.linear(&u, p.layer(layer, "mlp.up.weight")?)?;

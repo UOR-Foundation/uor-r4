@@ -38,7 +38,7 @@ pub mod spiralcore_fbs_sheet;
 pub mod top8_positions;
 mod l1_distances;
 mod rival_rows;
-mod ternary_dense;
+pub mod ternary_dense;
 pub mod turn_census;
 pub mod vector_reads;
 
