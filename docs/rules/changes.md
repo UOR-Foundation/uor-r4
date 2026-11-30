@@ -14,6 +14,18 @@ flowchart LR
 
 An entry gives the date, what changed, which charter clauses it touches, and who decided. The owner's own words are recorded verbatim when they are the reason. Old text is never edited or deleted: it moves unchanged to the `archive/` folder, and the live decision index keeps one line saying where each decision went (see the [decision map](decision-map.md)).
 
+## 30 November 2026: bounded integer dot products in routing, in-context reads and output heads; a freeze until Gate 0 (D94)
+
+Owner Casey Allard, in the chat of the [claude] top session, received at about `2026-11-30T04:10Z`. Charter clause changed: §3.3. [D94](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it (`claude-456`).
+
+- **What changed in §3.3, in the owner's words:** "Bounded integer dot products are permitted in routing, dynamic in-context associative/KV reads, and hierarchical output heads (including `block_head_dots_64`, `block_pkm_head_route`, and dynamic in-context KV reads)."
+- **What the owner kept, in the owner's words:** §3.2 "No softmax, log-softmax, softplus, sigmoid, tanh, GELU, or normalized exponentials anywhere (use exact integer `sparsemax`, `entmax15`, or top-k routing)"; §3.6 "Integer-only, zero-float deterministic serving on consumer laptops"; §3.7 / D85 "One persistent native integer train/serve state with 0-diff GPU↔CPU↔M1 replay".
+- **The freeze, in the owner's words:** "Close the D11/P4 512-byte additive writer line (`codex-4414`–`4420`). Do NOT run the proposed joint recurrence + 512-byte writer fit." "Freeze further Studio/packaging work on the standalone `m2-question-reader.d11` template lookup (`claude-450`/`452`); keep it as a historical release artifact only." "Hold all multi-hundred-million-token full-corpus runs (`claude-448` style) and all rented GPU pods until Gate 0 below passes."
+- **The number.** The directive named it D92. D92 and D93 were already on `main`. Asked, the owner answered "Record as D94 (Recommended)".
+- **The live pod.** Asked whether the hold stops `claude-454`'s run on `vast-63260412`, which started before the directive, the owner answered "Let it finish (Recommended)".
+- **What the owner asked of the audits, in the owner's words:** that they reflect the amendment "while still strictly rejecting float, softmax/exp, and MMA instructions". No audit needed a change (`claude-456` ORDER, "Audits"). MMA is rejected by `scripts/check_native_cuda_vendor.rs` and the harness ratchet and PR check; `scripts/check_no_matmul.py` only reports tensor-core sites.
+- **The lab's reading, not the owner's words:** "MMA" includes every tensor-core instruction (`wmma`, `mma_sync`, `wgmma`, `tcgen05`); nothing merged is reverted or deleted (§4.7).
+
 ## 30 November 2026: the reader line is dropped for every lab (D93)
 
 Owner Casey Allard, at `2026-11-30T03:41:08Z`, in the chat of the session that ran `claude-451`. No charter clause changes. [D93](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it (`claude-455`).
