@@ -104,16 +104,27 @@ extern "C" __global__ void ternary_grad_input(
     const int kk = blockIdx.x * blockDim.x + threadIdx.x;
     if (kk >= k) return;
     const int wd = kk / 32, bit = kk % 32;
-    float acc = 0.f;
-    for (int m = 0; m < m_out; ++m) {
-        const float gv = g[(long long)row * m_out + m];
-        if (gv == 0.f) continue;
-        const u32 a = __ldg(&wp[(long long)m * words + wd]);
-        const u32 b = __ldg(&wn[(long long)m * words + wd]);
-        if (a & (1u << bit)) acc += gv * alpha[m];
-        else if (b & (1u << bit)) acc -= gv * alpha[m];
+    // Four independent accumulator chains: the loop is latency-bound, and one chain stalls on every
+    // multiply-add. Each step reads g[row][m] and two weight words that every lane in the warp needs,
+    // so the loads are broadcast and the arithmetic is what was stalling.
+    float a0 = 0.f, a1 = 0.f, a2 = 0.f, a3 = 0.f;
+    int m = 0;
+#define TD_TERM(mm, acc)                                                       \
+    {                                                                          \
+        const float gv = g[(long long)row * m_out + (mm)];                      \
+        if (gv != 0.f) {                                                       \
+            const u32 w0 = __ldg(&wp[(long long)(mm) * words + wd]);            \
+            const u32 w1 = __ldg(&wn[(long long)(mm) * words + wd]);            \
+            if (w0 & (1u << bit)) acc += gv * alpha[(mm)];                      \
+            else if (w1 & (1u << bit)) acc -= gv * alpha[(mm)];                 \
+        }                                                                      \
     }
-    gx[(long long)row * k + kk] = acc / (float)k;
+    for (; m + 3 < m_out; m += 4) {
+        TD_TERM(m, a0); TD_TERM(m + 1, a1); TD_TERM(m + 2, a2); TD_TERM(m + 3, a3);
+    }
+    for (; m < m_out; ++m) TD_TERM(m, a0);
+#undef TD_TERM
+    gx[(long long)row * k + kk] = (a0 + a1 + a2 + a3) / (float)k;
 }
 
 // dL/dw[m][k] = alpha[m] / k * sum_b g[b][m] beta[b] xq[b][k]
@@ -126,12 +137,21 @@ extern "C" __global__ void ternary_grad_weight(
     const int kk = blockIdx.x * blockDim.x + threadIdx.x;
     if (kk >= k) return;
     const int wd = kk / 32, bit = kk % 32;
-    float acc = 0.f;
-    for (int b = 0; b < batch; ++b) {
-        const float gv = g[(long long)b * m_out + m] * beta[b];
-        if (gv == 0.f) continue;
-        if (xp[(long long)b * words + wd] & (1u << bit)) acc += gv;
-        else if (xn[(long long)b * words + wd] & (1u << bit)) acc -= gv;
+    // Same four-chain treatment as grad_input, over the batch axis.
+    float a0 = 0.f, a1 = 0.f, a2 = 0.f, a3 = 0.f;
+    int b = 0;
+#define TD_TERM_B(bb, acc)                                                     \
+    {                                                                          \
+        const float gv = g[(long long)(bb) * m_out + m] * beta[(bb)];           \
+        if (gv != 0.f) {                                                       \
+            if (xp[(long long)(bb) * words + wd] & (1u << bit)) acc += gv;      \
+            else if (xn[(long long)(bb) * words + wd] & (1u << bit)) acc -= gv; \
+        }                                                                      \
     }
-    gw[(long long)m * k + kk] = acc * alpha[m] / (float)k;
+    for (; b + 3 < batch; b += 4) {
+        TD_TERM_B(b, a0); TD_TERM_B(b + 1, a1); TD_TERM_B(b + 2, a2); TD_TERM_B(b + 3, a3);
+    }
+    for (; b < batch; ++b) TD_TERM_B(b, a0);
+#undef TD_TERM_B
+    gw[(long long)m * k + kk] = (a0 + a1 + a2 + a3) * alpha[m] / (float)k;
 }
