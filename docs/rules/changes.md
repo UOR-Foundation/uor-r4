@@ -14,6 +14,14 @@ flowchart LR
 
 An entry gives the date, what changed, which charter clauses it touches, and who decided. The owner's own words are recorded verbatim when they are the reason. Old text is never edited or deleted: it moves unchanged to the `archive/` folder, and the live decision index keeps one line saying where each decision went (see the [decision map](decision-map.md)).
 
+## 30 November 2026: the reader line is dropped for every lab (D93)
+
+Owner Casey Allard, at `2026-11-30T03:41:08Z`, in the chat of the session that ran `claude-451`. No charter clause changes. [D93](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it (`claude-455`).
+
+- **What the lab asked, verbatim:** `Does "Drop the reader line" also stop other labs' reader work?` D92 had left that open, and Codex's span reader (`codex-4422`, PR 239) had merged while D92 was being written.
+- **The owner's answer, verbatim, the first of the two the lab offered:** "Yes, all labs".
+- **The lab's reading, not the owner's words:** reader work is a reader that stands apart from the model that speaks, built by any lab, which covers claude's `conjunction` question reader and Codex's span reader; a read built inside a model, such as the look-back read of `claude-454` (PR 241, whose ORDER records its own owner approval), is not named; nothing merged is reverted or deleted (§4.7); and M2's headline, its base artifact and reader A's public listing are unchanged.
+
 ## 30 November 2026: the reader line is dropped (D92)
 
 Owner Casey Allard, at `2026-11-30T03:03:39Z`, in the chat of the session that ran `claude-451`. No charter clause changes. [D92](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it (`claude-453`).
