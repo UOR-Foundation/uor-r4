@@ -32,6 +32,8 @@ pub mod all_starts;
 pub mod ordinary_p4;
 #[cfg(all(feature = "butterfly-v3-client", not(feature = "serving-wasm")))]
 pub mod geometric_source_emission_view;
+#[cfg(any(feature = "butterfly-v4-client", feature = "butterfly-v4-serving"))]
+pub mod butterfly_v4_chat;
 
 #[cfg(not(feature = "serving-wasm"))]
 pub mod count_mixer;

@@ -41,7 +41,7 @@ function ensureWasmAndSyntheticStack() {
         mkdirSync(dirname(wasmFile), { recursive: true });
         execFileSync(
             wasmPackBin,
-            ['build', resolve(repoRoot, 'crates/uor-r4-integer'), '--target', 'web', '--no-opt', '--out-dir', dirname(wasmFile), '--', '--features', 'reader-serving'],
+            ['build', resolve(repoRoot, 'crates/uor-r4-integer'), '--target', 'web', '--no-opt', '--out-dir', dirname(wasmFile), '--', '--features', 'reader-serving,butterfly-v4-serving'],
             { env: { ...process.env, CARGO_TARGET_DIR: targetDir, RUSTFLAGS: '-C target-feature=-simd128' }, stdio: 'inherit' },
         );
     }

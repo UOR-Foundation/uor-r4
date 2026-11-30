@@ -396,3 +396,80 @@ pub fn wasm_discrete_reply(handle: u32, ids: &[u32], limit: u32) -> Result<Strin
         serde_json::to_string(&out).map_err(|e| e.to_string())
     })
 }
+
+// ---------------------------------------------------------------------------
+// The plain `UORBFY04` chat reply (claude-460, feature `butterfly-v4-serving`).
+// One bound model per handle; `wasm_bfy4_release` frees it (the Studio swaps models).
+// ---------------------------------------------------------------------------
+
+#[cfg(feature = "butterfly-v4-serving")]
+thread_local! {
+    static BFY4_SLOTS: RefCell<Vec<Option<Box<crate::butterfly_v4_chat::ChatModel>>>> =
+        const { RefCell::new(Vec::new()) };
+}
+
+/// Bind a `UORBFY04` checkpoint and its tokenizer, each to its SHA-256 pin.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_load(
+    checkpoint: &[u8],
+    checkpoint_sha256: &str,
+    tokenizer: &[u8],
+    tokenizer_sha256: &str,
+) -> Result<u32, String> {
+    let model = crate::butterfly_v4_chat::ChatModel::load(
+        checkpoint,
+        checkpoint_sha256,
+        tokenizer,
+        tokenizer_sha256,
+    )?;
+    BFY4_SLOTS.with(|slots| {
+        let mut slots = slots.borrow_mut();
+        slots.push(Some(Box::new(model)));
+        Ok((slots.len() - 1) as u32)
+    })
+}
+
+/// Free a bound model.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_release(handle: u32) -> Result<(), String> {
+    BFY4_SLOTS.with(|slots| {
+        let mut slots = slots.borrow_mut();
+        match slots.get_mut(handle as usize) {
+            Some(slot @ Some(_)) => {
+                *slot = None;
+                Ok(())
+            }
+            _ => Err(format!("no Butterfly V4 model at handle {handle}")),
+        }
+    })
+}
+
+/// Reply to a JSON array of alternating user/assistant turns ending in a user turn, greedy, at
+/// most `cap` content tokens. Returns JSON: the prompt ids, the content ids, the stop name and
+/// the reply bytes as the command line writes them.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_reply(handle: u32, messages: &[u8], cap: u32) -> Result<String, String> {
+    BFY4_SLOTS.with(|slots| {
+        let slots = slots.borrow();
+        let chat = slots
+            .get(handle as usize)
+            .and_then(|slot| slot.as_deref())
+            .ok_or_else(|| format!("no Butterfly V4 model at handle {handle}"))?;
+        let prefix = chat.encode(messages)?;
+        let reply = chat.reply(&prefix, cap as usize)?;
+        let out = serde_json::json!({
+            "schema": "uor-r4.wasm-butterfly-v4-reply/1",
+            "prompt_ids": prefix,
+            "ids": reply.ids,
+            "stop": reply.stop.name(),
+            "bytes": chat.decode(&reply.ids),
+            "cap": cap,
+            "checkpoint_sha256": chat.checkpoint_sha256(),
+            "tokenizer_sha256": chat.tokenizer_sha256(),
+        });
+        serde_json::to_string(&out).map_err(|e| e.to_string())
+    })
+}

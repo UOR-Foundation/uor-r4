@@ -24,6 +24,9 @@ chat-client = []
 butterfly-v3-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
 # Opt-in ordinary chat through the prepared UORBFY04 transition.
 butterfly-v4-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+# The same plain UORBFY04 reply in the Studio WASM engine (claude-460): the library module
+# `butterfly_v4_chat` and its two exports, loadButterflyV4 and replyButterflyV4.
+butterfly-v4-serving = ["serving-wasm", "uor-r4-native-vector/butterfly-research"]
 p4-only-client = ["chat-client", "dep:uor-r4-count-runtime"]
 # Read-only replay for the frozen post-period experiment.
 postperiod-diagnostic = []

@@ -6,6 +6,13 @@
     "lab": "claude",
     "note": ""
   },
+  "claude/460-studio-butterfly-v4": {
+    "branch": "claude/460-studio-butterfly-v4",
+    "claimed_at": "2026-11-30T10:23:32-05:00",
+    "head": "fb91b94d4",
+    "lab": "claude",
+    "note": ""
+  },
   "codex/active-s2-onset-contrast": {
     "branch": "codex/active-s2-onset-contrast",
     "claimed_at": "2026-11-19T17:17:22-05:00",
