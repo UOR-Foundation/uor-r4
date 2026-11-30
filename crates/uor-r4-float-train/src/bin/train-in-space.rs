@@ -652,6 +652,7 @@ fn main() -> Result<()> {
     let (mut opening_read, mut opening_anchor) = (None, None);
     let (mut prompt_register, mut register_picks, mut register_select) = (None, None, None);
     let mut config = LongConfig {
+        dense_mlp: 0,
         objective: PointObjective::Sheet,
         steps: 32_768,
         batch: 16,
@@ -906,7 +907,9 @@ fn main() -> Result<()> {
                 uor_r4_float_train::ternary_dense::set_readout_popcount(switch(&value)?)
             }
             "--dense-mlp" => {
-                uor_r4_float_train::ternary_dense::set_dense_mlp(number(&value)? as usize)
+                let hidden = number(&value)? as usize;
+                config.dense_mlp = hidden;
+                uor_r4_float_train::ternary_dense::set_dense_mlp(hidden)
             }
             "--rival-gather" => {
                 uor_r4_float_train::in_space_long::set_rival_gather(switch(&value)?)

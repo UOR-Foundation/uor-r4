@@ -97,6 +97,11 @@ pub struct LongConfig {
     pub batch: usize,
     pub eval_every: usize,
     pub seed: u64,
+    /// Dense ternary core width per layer (`--dense-mlp`); 0 keeps the sheet mixer. Recorded so a
+    /// checkpoint describes the core it trained and the export can read it, instead of it living
+    /// only in a thread-local the saved config never mentions.
+    #[serde(default)]
+    pub dense_mlp: usize,
     pub lr: f64,
     /// The learning rate falls from `lr` at step 0 to `lr_end` at the last step: linearly, or on a
     /// cosine when `lr_cosine` is set.

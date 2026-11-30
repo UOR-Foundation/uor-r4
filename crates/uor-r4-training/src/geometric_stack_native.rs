@@ -1305,6 +1305,13 @@ impl StackModel {
             ));
         }
         let tensors = candle_core::safetensors::load(directory.join("model.safetensors"), device)?;
+        // The dense ternary core is in the run config but not in this table; take its shapes from the
+        // checkpoint, and only for names inside that block.
+        for (name, tensor) in &tensors {
+            if (name.contains("mlp.t_up") || name.contains("mlp.t_down")) && !shapes.contains_key(name) {
+                shapes.insert(name.clone(), tensor.dims().to_vec());
+            }
+        }
         if tensors.len() != shapes.len() {
             return Err(invalid("saved stack tensors differ from configuration"));
         }

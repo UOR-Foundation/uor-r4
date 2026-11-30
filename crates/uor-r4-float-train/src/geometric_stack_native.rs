@@ -1000,6 +1000,10 @@ pub struct StackConfig {
     pub width: usize,
     pub heads: usize,
     pub mlp_hidden: usize,
+    /// Hidden width of the dense ternary block in each layer, 0 for the sheet mixer. In the config
+    /// rather than a thread-local so a checkpoint describes its own core and the export can read it.
+    #[serde(default)]
+    pub dense_mlp: usize,
     pub context: usize,
     pub pattern: String,
     pub read: ReadScore,
@@ -1051,6 +1055,7 @@ impl StackConfig {
             width: 288,
             heads: 6,
             mlp_hidden: 768,
+            dense_mlp: 0,
             context: 256,
             pattern: "aaaaaa".into(),
             read: ReadScore::Dot,
@@ -2504,13 +2509,20 @@ impl StackModel {
                 "artifact must bind native SpiralCore/FBS projection",
             ));
         }
-        let (shapes, plans) = spiralcore_fbs_shapes(config.shapes())?;
+        let (mut shapes, plans) = spiralcore_fbs_shapes(config.shapes())?;
         if saved.get("spiralcore_fbs_projection") != Some(&spiralcore_fbs_binding(&plans)) {
             return Err(invalid(
                 "native projection compiler/operator/FBS identity is missing or stale",
             ));
         }
         let tensors = candle_core::safetensors::load(directory.join("model.safetensors"), device)?;
+        // The dense ternary core is in the run config but not in this table; take its shapes from the
+        // checkpoint, and only for names inside that block.
+        for (name, tensor) in &tensors {
+            if (name.contains("mlp.t_up") || name.contains("mlp.t_down")) && !shapes.contains_key(name) {
+                shapes.insert(name.clone(), tensor.dims().to_vec());
+            }
+        }
         if tensors.len() != shapes.len() {
             return Err(invalid("saved stack tensors differ from configuration"));
         }

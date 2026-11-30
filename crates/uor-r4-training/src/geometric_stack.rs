@@ -12719,6 +12719,14 @@ impl StackModel {
             // Restored, not re-initialised, by set_read_route below.
             shapes.extend(starling_shapes(&config, route));
         }
+        // A dense ternary core (the popcount MLP) is described by the run config but has no entry in
+        // this table, which predates it. Take its shapes from the checkpoint itself, and only for
+        // names in that block: any other unknown tensor still fails the count below.
+        for (name, tensor) in &tensors {
+            if (name.contains("mlp.t_up") || name.contains("mlp.t_down")) && !shapes.contains_key(name) {
+                shapes.insert(name.clone(), tensor.dims().to_vec());
+            }
+        }
         if tensors.len() != shapes.len() {
             return Err(invalid("saved stack tensors differ from the configuration"));
         }
