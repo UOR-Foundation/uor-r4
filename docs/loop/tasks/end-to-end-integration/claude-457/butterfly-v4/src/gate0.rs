@@ -13,9 +13,9 @@ use uor_r4_native_vector::butterfly_rotor_v4::{ButterflyV4Model, ButterflyV4Prep
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
-const BOS_ID: u16 = 0;
+pub(crate) const BOS_ID: u16 = 0;
 /// Seed salt of the read's projections (the same salt the parity cases use).
-const KV_SEED_SALT: u64 = 0x4B56;
+pub(crate) const KV_SEED_SALT: u64 = 0x4B56;
 
 #[derive(serde::Deserialize)]
 struct Passage {
@@ -74,18 +74,18 @@ fn load_convs(path: &Path, swap: bool) -> Res<Vec<Conv>> {
     Ok(out)
 }
 
-fn load_tokenizer(path: &Path) -> Res<ByteBpeTokenizer> {
+pub(crate) fn load_tokenizer(path: &Path) -> Res<ByteBpeTokenizer> {
     let tok_bytes = read_and_pin(path, Some(PIN_TOKENIZER_SHA256), "tokenizer.json")?;
     ByteBpeTokenizer::from_tokenizer_json_bytes(&tok_bytes)
         .ok_or_else(|| "failed to load tokenizer.json".to_owned())
 }
 
-fn msgs<'a>(turns: &'a [(&'static str, &'a str)]) -> Vec<Message<'a>> {
+pub(crate) fn msgs<'a>(turns: &'a [(&'static str, &'a str)]) -> Vec<Message<'a>> {
     turns.iter().map(|&(role, content)| Message { role, content }).collect()
 }
 
 /// The full training document of one conversation and its response mask (reply content + EOS).
-fn encode_training(tok: &ByteBpeTokenizer, c: &Conv) -> Res<(Vec<u16>, Vec<u8>)> {
+pub(crate) fn encode_training(tok: &ByteBpeTokenizer, c: &Conv) -> Res<(Vec<u16>, Vec<u8>)> {
     let proto = DialogueProtocol::literal_roles_v2(tok).map_err(|e| format!("{e}"))?;
     let enc = proto.bind(tok).map_err(|e| format!("{e}"))?;
     let turns = [
@@ -102,7 +102,7 @@ fn encode_training(tok: &ByteBpeTokenizer, c: &Conv) -> Res<(Vec<u16>, Vec<u8>)>
 }
 
 /// The client's prefix for the next reply, and the token range of the last user message.
-fn encode_prompt(tok: &ByteBpeTokenizer, turns: &[(&'static str, &str)]) -> Res<(Vec<u16>, std::ops::Range<usize>)> {
+pub(crate) fn encode_prompt(tok: &ByteBpeTokenizer, turns: &[(&'static str, &str)]) -> Res<(Vec<u16>, std::ops::Range<usize>)> {
     let proto = DialogueProtocol::literal_roles_v2(tok).map_err(|e| format!("{e}"))?;
     let enc = proto.bind(tok).map_err(|e| format!("{e}"))?;
     let (d, range) = enc.encode_assistant_prefix_with_user_range(&msgs(turns));
@@ -110,7 +110,7 @@ fn encode_prompt(tok: &ByteBpeTokenizer, turns: &[(&'static str, &str)]) -> Res<
 }
 
 /// Prompt positions whose token bytes overlap `words` inside the last user message.
-fn fact_positions(tok: &ByteBpeTokenizer, prompt: &[u16], user: &std::ops::Range<usize>, content: &str, words: &str) -> Res<Vec<usize>> {
+pub(crate) fn fact_positions(tok: &ByteBpeTokenizer, prompt: &[u16], user: &std::ops::Range<usize>, content: &str, words: &str) -> Res<Vec<usize>> {
     // The encoder writes the content as " {content}": byte 0 of the user range is that space.
     let ids: Vec<u32> = prompt[user.clone()].iter().map(|&t| u32::from(t)).collect();
     if tok.decode_bytes(&ids) != format!(" {content}").into_bytes() {
@@ -132,7 +132,7 @@ fn fact_positions(tok: &ByteBpeTokenizer, prompt: &[u16], user: &std::ops::Range
 
 /// Fail-closed before training and scoring: the training document must extend the client's own
 /// prefixes token for token, and its loss mask must cover exactly each reply's tokens and EOS.
-fn check_train_matches_client(tok: &ByteBpeTokenizer, c: &Conv, doc: &[u16], mask: &[u8]) -> Res<()> {
+pub(crate) fn check_train_matches_client(tok: &ByteBpeTokenizer, c: &Conv, doc: &[u16], mask: &[u8]) -> Res<()> {
     let bad = |what: &str| Err(format!("{} {}: {what}", c.id, c.version));
     let (p1, _) = encode_prompt(tok, &[("user", c.user1.as_str())])?;
     let (p3, _) = encode_prompt(
@@ -167,21 +167,21 @@ fn check_train_matches_client(tok: &ByteBpeTokenizer, c: &Conv, doc: &[u16], mas
 
 /// One self-fed reply, greedy, the client's stop rules: EOS ends it, BOS is invalid, `cap` tokens.
 /// Records the read at every step that chose a token: `(position, value pos, weight)` triples.
-struct Reply {
-    prompt: Vec<u16>,
-    emitted: Vec<u16>,
-    stop: &'static str,
-    text: String,
+pub(crate) struct Reply {
+    pub prompt: Vec<u16>,
+    pub emitted: Vec<u16>,
+    pub stop: &'static str,
+    pub text: String,
     /// Per prompt/generated position: the CPU's greedy choice (the token predicted next).
-    greedy: Vec<u16>,
+    pub greedy: Vec<u16>,
     /// Per position: the read's picked entry positions and weights (empty without the read).
-    reads: Vec<Vec<(usize, i32)>>,
-    steps: usize,
+    pub reads: Vec<Vec<(usize, i32)>>,
+    pub steps: usize,
     /// Wall time of the emission loop only (decode, not prompt prefill).
-    decode_ns: u128,
+    pub decode_ns: u128,
 }
 
-fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prompt: Vec<u16>, cap: usize) -> Res<Reply> {
+pub(crate) fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prompt: Vec<u16>, cap: usize) -> Res<Reply> {
     let mut s = prepared.new_session();
     let mut greedy = Vec::new();
     let mut reads = Vec::new();
@@ -221,7 +221,7 @@ fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prompt: Vec<u16
     Ok(Reply { prompt, emitted, stop, text, greedy, reads, steps, decode_ns })
 }
 
-fn reads_json(r: &Reply, tok: &ByteBpeTokenizer, fact_pos: &[usize]) -> Value {
+pub(crate) fn reads_json(r: &Reply, tok: &ByteBpeTokenizer, fact_pos: &[usize]) -> Value {
     // Reads at the steps that chose the reply's tokens: the last prompt step and each emitted one.
     let seq: Vec<u16> = r.prompt.iter().chain(&r.emitted).copied().collect();
     let first = r.prompt.len() - 1;
@@ -337,7 +337,7 @@ pub fn cmd_gate0_replay(args: &[String]) -> Res<()> {
 }
 
 #[cfg(feature = "cuda")]
-fn gpu_replay(model: &ButterflyV4Model, seqs: &[Reply]) -> Res<Value> {
+pub(crate) fn gpu_replay(model: &ButterflyV4Model, seqs: &[Reply]) -> Res<Value> {
     use uor_r4_native_vector::butterfly_kvread::KV_TOP_K;
     // Each sequence ends with the CPU's last greedy choice (the stop decision: EOS, BOS or the
     // proposal after the cap), so the GPU checks every choice the CPU made, the stop included.
@@ -383,7 +383,7 @@ fn gpu_replay(model: &ButterflyV4Model, seqs: &[Reply]) -> Res<Value> {
 }
 
 #[cfg(not(feature = "cuda"))]
-fn gpu_replay(_model: &ButterflyV4Model, _seqs: &[Reply]) -> Res<Value> {
+pub(crate) fn gpu_replay(_model: &ButterflyV4Model, _seqs: &[Reply]) -> Res<Value> {
     Err("rebuild with --features cuda for --gpu".to_owned())
 }
 

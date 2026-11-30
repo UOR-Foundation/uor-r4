@@ -14,6 +14,7 @@ mod cuda_backend;
 #[path = "../../../../../../../crates/uor-r4-integer/src/lawful_likelihood.rs"]
 mod lawful_likelihood;
 mod gate0;
+mod gate0b;
 
 #[allow(dead_code, unused_imports)]
 use cuda_backend::FlatV4AdamWBuffers;
@@ -2512,6 +2513,11 @@ fn main() -> Res<()> {
     match args[1].as_str() {
         "bench-cpu" => cmd_bench_cpu(&args[2..]),
         "gate0-replay" => gate0::cmd_gate0_replay(&args[2..]),
+        "gate0b-data" => gate0b::cmd_gate0b_data(&args[2..]),
+        "gate0b-replay" => gate0b::cmd_gate0b_replay(&args[2..]),
+        "gate0b-ablate" => gate0b::cmd_gate0b_ablate(&args[2..]),
+        #[cfg(feature = "cuda")]
+        "gate0b-train" => gate0b::cmd_gate0b_train(&args[2..]),
         #[cfg(feature = "cuda")]
         "gate0-train" => gate0::cmd_gate0_train(&args[2..]),
         #[cfg(feature = "cuda")]
@@ -2519,7 +2525,7 @@ fn main() -> Res<()> {
         #[cfg(feature = "cuda")]
         "train-int" => cmd_train_int(&args[2..]),
         #[cfg(not(feature = "cuda"))]
-        "finite" | "train-int" | "gate0-train" => {
+        "finite" | "train-int" | "gate0-train" | "gate0b-train" => {
             Err("rebuild with --features cuda to run GPU commands".to_owned())
         }
         other => Err(format!("unknown subcommand `{other}`")),

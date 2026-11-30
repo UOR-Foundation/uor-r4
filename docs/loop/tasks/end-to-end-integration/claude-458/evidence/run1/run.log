@@ -1,0 +1,118 @@
+=== train kv 2026-11-30T07:40:29Z
+[gate0b-train] arm=kv base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10898944 docs=1024 batch=32 stride=127 supervised=21888 steps=2000 lr_q8=8192 o_gain_init=256
+  [gate0b-train kv 1/2000] loss_q15=517671 lr_q8=2048 s=1
+  [gate0b-train kv 50/2000] loss_q15=65932 lr_q8=2004 s=102
+  [gate0b-train kv 100/2000] loss_q15=33334 lr_q8=1959 s=204
+  [gate0b-train kv 150/2000] loss_q15=25684 lr_q8=1914 s=306
+  [gate0b-train kv 200/2000] loss_q15=17488 lr_q8=1869 s=409
+  [gate0b-train kv 250/2000] loss_q15=16642 lr_q8=1824 s=511
+  [gate0b-train kv 300/2000] loss_q15=13130 lr_q8=1780 s=613
+  [gate0b-train kv 350/2000] loss_q15=13013 lr_q8=1735 s=716
+  [gate0b-train kv 400/2000] loss_q15=11496 lr_q8=1690 s=819
+  [gate0b-train kv 450/2000] loss_q15=10350 lr_q8=1645 s=921
+  [gate0b-train kv 500/2000] loss_q15=10731 lr_q8=1600 s=1024
+  [gate0b-train kv 550/2000] loss_q15=10636 lr_q8=1556 s=1126
+  [gate0b-train kv 600/2000] loss_q15=9634 lr_q8=1511 s=1229
+  [gate0b-train kv 650/2000] loss_q15=8782 lr_q8=1466 s=1331
+  [gate0b-train kv 700/2000] loss_q15=9386 lr_q8=1421 s=1433
+  [gate0b-train kv 750/2000] loss_q15=8779 lr_q8=1376 s=1535
+  [gate0b-train kv 800/2000] loss_q15=9231 lr_q8=1332 s=1637
+  [gate0b-train kv 850/2000] loss_q15=7939 lr_q8=1287 s=1740
+  [gate0b-train kv 900/2000] loss_q15=7293 lr_q8=1242 s=1842
+  [gate0b-train kv 950/2000] loss_q15=7017 lr_q8=1197 s=1944
+  [gate0b-train kv 1000/2000] loss_q15=6912 lr_q8=1152 s=2047
+  [gate0b-train kv 1050/2000] loss_q15=6400 lr_q8=1108 s=2148
+  [gate0b-train kv 1100/2000] loss_q15=6772 lr_q8=1063 s=2251
+  [gate0b-train kv 1150/2000] loss_q15=6245 lr_q8=1018 s=2353
+  [gate0b-train kv 1200/2000] loss_q15=5934 lr_q8=973 s=2455
+  [gate0b-train kv 1250/2000] loss_q15=5705 lr_q8=928 s=2556
+  [gate0b-train kv 1300/2000] loss_q15=5245 lr_q8=884 s=2658
+  [gate0b-train kv 1350/2000] loss_q15=5160 lr_q8=839 s=2760
+  [gate0b-train kv 1400/2000] loss_q15=4829 lr_q8=794 s=2863
+  [gate0b-train kv 1450/2000] loss_q15=5041 lr_q8=749 s=2965
+  [gate0b-train kv 1500/2000] loss_q15=4443 lr_q8=704 s=3067
+  [gate0b-train kv 1550/2000] loss_q15=4294 lr_q8=660 s=3171
+  [gate0b-train kv 1600/2000] loss_q15=4383 lr_q8=615 s=3273
+  [gate0b-train kv 1650/2000] loss_q15=3813 lr_q8=570 s=3374
+  [gate0b-train kv 1700/2000] loss_q15=3615 lr_q8=525 s=3473
+  [gate0b-train kv 1750/2000] loss_q15=3665 lr_q8=480 s=3587
+  [gate0b-train kv 1800/2000] loss_q15=3555 lr_q8=436 s=3699
+  [gate0b-train kv 1850/2000] loss_q15=3408 lr_q8=391 s=3813
+  [gate0b-train kv 1900/2000] loss_q15=3108 lr_q8=346 s=3925
+  [gate0b-train kv 1950/2000] loss_q15=3147 lr_q8=301 s=4038
+  [gate0b-train kv 2000/2000] loss_q15=3089 lr_q8=256 s=4151
+[gate0b-train] saved kv.uorbfy04 sha256=5142fa9c258c3126834e29982bbde2a665fa1a3758176c6176bccb91350feb46 seconds=4151
+=== train nokv 2026-11-30T08:49:40Z
+[gate0b-train] arm=nokv base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10863104 docs=1024 batch=32 stride=127 supervised=21888 steps=2000 lr_q8=8192 o_gain_init=0
+  [gate0b-train nokv 1/2000] loss_q15=517676 lr_q8=2048 s=2
+  [gate0b-train nokv 50/2000] loss_q15=65075 lr_q8=2004 s=108
+  [gate0b-train nokv 100/2000] loss_q15=31921 lr_q8=1959 s=217
+  [gate0b-train nokv 150/2000] loss_q15=24628 lr_q8=1914 s=326
+  [gate0b-train nokv 200/2000] loss_q15=17300 lr_q8=1869 s=434
+  [gate0b-train nokv 250/2000] loss_q15=16245 lr_q8=1824 s=542
+  [gate0b-train nokv 300/2000] loss_q15=12666 lr_q8=1780 s=643
+  [gate0b-train nokv 350/2000] loss_q15=12564 lr_q8=1735 s=745
+  [gate0b-train nokv 400/2000] loss_q15=12195 lr_q8=1690 s=845
+  [gate0b-train nokv 450/2000] loss_q15=10131 lr_q8=1645 s=944
+  [gate0b-train nokv 500/2000] loss_q15=10326 lr_q8=1600 s=1044
+  [gate0b-train nokv 550/2000] loss_q15=10437 lr_q8=1556 s=1143
+  [gate0b-train nokv 600/2000] loss_q15=9672 lr_q8=1511 s=1242
+  [gate0b-train nokv 650/2000] loss_q15=9278 lr_q8=1466 s=1341
+  [gate0b-train nokv 700/2000] loss_q15=8848 lr_q8=1421 s=1440
+  [gate0b-train nokv 750/2000] loss_q15=8636 lr_q8=1376 s=1538
+  [gate0b-train nokv 800/2000] loss_q15=9333 lr_q8=1332 s=1637
+  [gate0b-train nokv 850/2000] loss_q15=7437 lr_q8=1287 s=1717
+  [gate0b-train nokv 900/2000] loss_q15=7297 lr_q8=1242 s=1788
+  [gate0b-train nokv 950/2000] loss_q15=6945 lr_q8=1197 s=1858
+  [gate0b-train nokv 1000/2000] loss_q15=6803 lr_q8=1152 s=1929
+  [gate0b-train nokv 1050/2000] loss_q15=6455 lr_q8=1108 s=1999
+  [gate0b-train nokv 1100/2000] loss_q15=6865 lr_q8=1063 s=2070
+  [gate0b-train nokv 1150/2000] loss_q15=6142 lr_q8=1018 s=2140
+  [gate0b-train nokv 1200/2000] loss_q15=5968 lr_q8=973 s=2211
+  [gate0b-train nokv 1250/2000] loss_q15=5421 lr_q8=928 s=2281
+  [gate0b-train nokv 1300/2000] loss_q15=5328 lr_q8=884 s=2352
+  [gate0b-train nokv 1350/2000] loss_q15=5224 lr_q8=839 s=2423
+  [gate0b-train nokv 1400/2000] loss_q15=4786 lr_q8=794 s=2493
+  [gate0b-train nokv 1450/2000] loss_q15=4904 lr_q8=749 s=2564
+  [gate0b-train nokv 1500/2000] loss_q15=4646 lr_q8=704 s=2634
+  [gate0b-train nokv 1550/2000] loss_q15=4238 lr_q8=660 s=2705
+  [gate0b-train nokv 1600/2000] loss_q15=4201 lr_q8=615 s=2775
+  [gate0b-train nokv 1650/2000] loss_q15=3758 lr_q8=570 s=2846
+  [gate0b-train nokv 1700/2000] loss_q15=3646 lr_q8=525 s=2916
+  [gate0b-train nokv 1750/2000] loss_q15=3537 lr_q8=480 s=2987
+  [gate0b-train nokv 1800/2000] loss_q15=3466 lr_q8=436 s=3057
+  [gate0b-train nokv 1850/2000] loss_q15=3231 lr_q8=391 s=3128
+  [gate0b-train nokv 1900/2000] loss_q15=3126 lr_q8=346 s=3198
+  [gate0b-train nokv 1950/2000] loss_q15=3019 lr_q8=301 s=3269
+  [gate0b-train nokv 2000/2000] loss_q15=3007 lr_q8=256 s=3339
+[gate0b-train] saved nokv.uorbfy04 sha256=04d24c311ab036ee92ce3be1b585b453b755a73ad774644a0c512953ea79c44a seconds=3339
+[gate0b-ablate] from=5142fa9c258c3126834e29982bbde2a665fa1a3758176c6176bccb91350feb46 to=ed000860880509dfed44de895461ef1f16b9a3bce63ed0f5183b344c610ad775 o_gain nonzero before=1024 bytes changed=1749
+=== score kv 2026-11-30T09:45:20Z
+[gate0-replay gpu] positions=10948 token_diffs=0 read_diffs=0
+[gate0b-replay] ckpt=5142fa9c258c3126834e29982bbde2a665fa1a3758176c6176bccb91350feb46 split=B fact=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 digest=e06fbf17210edc0465f3ecc9551b45c3f9ca2115b6076f153901d5cb4b82be21 decode_tok/s=744.0
+[score kv] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=5142fa9c258c3126834e29982bbde2a665fa1a3758176c6176bccb91350feb46
+[kv] client == replay (text and stop, all turns); gpu diffs 0
+=== score nokv 2026-11-30T09:45:57Z
+[gate0-replay gpu] positions=10948 token_diffs=0 read_diffs=0
+[gate0b-replay] ckpt=04d24c311ab036ee92ce3be1b585b453b755a73ad774644a0c512953ea79c44a split=B fact=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 digest=09f8093271ca53b5b01ceb437d3eeb172028473f8c8cf784fd849cc4d8e34475 decode_tok/s=852.3
+[score nokv] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=04d24c311ab036ee92ce3be1b585b453b755a73ad774644a0c512953ea79c44a
+[nokv] client == replay (text and stop, all turns); gpu diffs 0
+=== score kv-ablated 2026-11-30T09:46:31Z
+[gate0-replay gpu] positions=10948 token_diffs=0 read_diffs=0
+[gate0b-replay] ckpt=ed000860880509dfed44de895461ef1f16b9a3bce63ed0f5183b344c610ad775 split=B fact=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 digest=f9f56c671a1fcfda5e464f4f63a62dcadae3944858b625b8cea04150f28c1321 decode_tok/s=758.3
+[score kv-ablated] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=ed000860880509dfed44de895461ef1f16b9a3bce63ed0f5183b344c610ad775
+[kv-ablated] client == replay (text and stop, all turns); gpu diffs 0
+{
+  "kv_fact": 0,
+  "kv_pairs": 0,
+  "nokv_fact": 0,
+  "kv_ablated_fact": 0,
+  "rule_kv_facts": false,
+  "rule_kv_pairs": false,
+  "rule_nokv_below": false,
+  "rule_ablated_at_nokv": true,
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending",
+  "wick_verdict": "FAIL"
+}
+GATE0B_RUN_DONE 2026-11-30T09:47:08Z
