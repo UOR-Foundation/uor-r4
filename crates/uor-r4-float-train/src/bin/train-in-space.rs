@@ -899,6 +899,12 @@ fn main() -> Result<()> {
             "--carry-windows" => config.carry_windows = number(&value)?,
             "--fast-rivals" => config.fast_rivals = switch(&value)?,
             "--rivals" => uor_r4_float_train::in_space_long::set_rivals(number(&value)? as usize),
+            "--rival-gather" => {
+                uor_r4_float_train::in_space_long::set_rival_gather(switch(&value)?)
+            }
+            "--rival-probe" => {
+                uor_r4_float_train::in_space_long::set_rival_probe(number(&value)? as u8)
+            }
             "--distances-fused" => {
                 uor_r4_float_train::in_space_long::set_distances_fused(switch(&value)?)
             }

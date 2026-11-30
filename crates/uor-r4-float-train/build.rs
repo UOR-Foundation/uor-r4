@@ -31,7 +31,7 @@ struct Module {
 
 const CUDA: &str = "CARGO_FEATURE_CUDA";
 
-const MODULES: [Module; 6] = [
+const MODULES: [Module; 7] = [
     Module {
         sources: &["src/cuda_stack.cu", "src/spiralcore_fbs.cu"],
         ptx: "cuda_stack_f32.ptx",
@@ -74,6 +74,12 @@ const MODULES: [Module; 6] = [
     Module {
         sources: &["src/l1_distances.cu"],
         ptx: "l1_distances_f32.ptx",
+        options: &PRECISE,
+        feature: CUDA,
+    },
+    Module {
+        sources: &["src/rival_rows.cu"],
+        ptx: "rival_rows_f32.ptx",
         options: &PRECISE,
         feature: CUDA,
     },

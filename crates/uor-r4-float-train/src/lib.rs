@@ -37,6 +37,7 @@ pub mod spiralcore_fbs_arms;
 pub mod spiralcore_fbs_sheet;
 pub mod top8_positions;
 mod l1_distances;
+mod rival_rows;
 pub mod turn_census;
 pub mod vector_reads;
 

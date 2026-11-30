@@ -43,6 +43,8 @@ pub(crate) const FUSED_QUANTIZE_MODULE: &str = "uor_r4_fused_quantize";
 pub(crate) const TOP8_POSITIONS_MODULE: &str = "uor_r4_top8_positions";
 /// The Candle custom-module name `l1_distances.rs` loads the fused selection distances under.
 pub(crate) const L1_DISTANCES_MODULE: &str = "uor_r4_l1_distances";
+/// The Candle custom-module name `rival_rows.rs` loads the gathered-row kernels under.
+pub(crate) const RIVAL_ROWS_MODULE: &str = "uor_r4_rival_rows";
 
 /// The kernels of the PTX loaded under the Candle module name `module`: the
 /// list `build.rs` scanned from the sources that PTX compiles. `None` for a
@@ -55,6 +57,7 @@ pub fn module_kernels(module: &str) -> Option<&'static [&'static str]> {
         FUSED_QUANTIZE_MODULE => Some(kernel_lists::FUSED_QUANTIZE_F32),
         TOP8_POSITIONS_MODULE => Some(kernel_lists::TOP8_POSITIONS_F32),
         L1_DISTANCES_MODULE => Some(kernel_lists::L1_DISTANCES_F32),
+        RIVAL_ROWS_MODULE => Some(kernel_lists::RIVAL_ROWS_F32),
         _ => None,
     }
 }

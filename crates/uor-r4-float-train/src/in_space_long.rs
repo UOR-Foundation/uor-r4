@@ -2198,6 +2198,22 @@ fn rival_chunked() -> bool {
     RIVAL_CHUNKED.with(std::cell::Cell::get)
 }
 
+pub fn set_rival_probe(mode: u8) {
+    RIVAL_PROBE.with(|cell| cell.set(mode));
+}
+
+fn rival_probe() -> u8 {
+    RIVAL_PROBE.with(std::cell::Cell::get)
+}
+
+pub fn set_rival_gather(on: bool) {
+    RIVAL_GATHER.with(|cell| cell.set(on));
+}
+
+fn rival_gather() -> bool {
+    RIVAL_GATHER.with(std::cell::Cell::get)
+}
+
 /// Fused negative-mean-L1 distances for selection.
 pub fn set_distances_fused(on: bool) {
     DISTANCES_FUSED.with(|cell| cell.set(on));
@@ -2311,17 +2327,25 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
         stage_clock::mark("objective.table_search");
         (rival_rows, target_ids)
     };
-    let rival_vectors =
-        table
-            .index_select(&rival_rows.flatten_all()?, 0)?
-            .reshape((rows, rivals(), width))?;
+    let flat_rivals = rival_rows.flatten_all()?;
+    let rival_vectors = if rival_gather() {
+        crate::rival_rows::gather(&table, &flat_rivals)?
+    } else {
+        table.index_select(&flat_rivals, 0)?
+    }
+    .reshape((rows, rivals(), width))?;
     stage_clock::mark("loss.gather");
-    let rival = query
-        .unsqueeze(1)?
-        .broadcast_sub(&rival_vectors)?
-        .abs()?
-        .mean(2)?
-        .neg()?;
+    let rival = match rival_probe() {
+        1 => rival_vectors.mean(2)?,
+        3 => rival_vectors.narrow(2, 0, 1)?.squeeze(2)?,
+        2 => query.unsqueeze(1)?.broadcast_add(&rival_vectors)?.mean(2)?.neg()?,
+        _ => query
+            .unsqueeze(1)?
+            .broadcast_sub(&rival_vectors)?
+            .abs()?
+            .mean(2)?
+            .neg()?,
+    };
     stage_clock::mark("loss.rival_distance");
     let target_score = query
         .sub(&table.index_select(&target_ids.flatten_all()?, 0)?)?
@@ -2363,6 +2387,11 @@ thread_local! {
     /// Find the k rival rows in blocks of the fused selector's 8, instead of k rounds of
     /// argmax-plus-mask: `ceil(k/8)` launches instead of `3k`.
     static RIVAL_CHUNKED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// Timing probe only: 1 drops the distance chain (keeps the gather), 2 keeps the broadcast
+    /// shape but not `abs`. The values are meaningless; it exists to attribute backward cost.
+    static RIVAL_PROBE: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    /// Gather rival rows with the hand-written kernel instead of `index_select`.
+    static RIVAL_GATHER: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
     /// One fused kernel for the selection scores instead of three unfused elementwise passes.
     static DISTANCES_FUSED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
     /// Use [`crate::top8_positions`] in place of repeated whole-table `argmax` rounds
