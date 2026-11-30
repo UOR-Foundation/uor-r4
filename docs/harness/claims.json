@@ -1,4 +1,11 @@
 {
+  "claude/450-studio-answering-model": {
+    "branch": "claude/450-studio-answering-model",
+    "claimed_at": "2026-11-29T16:13:47-05:00",
+    "head": "91d34eff8",
+    "lab": "claude",
+    "note": ""
+  },
   "codex/active-s2-onset-contrast": {
     "branch": "codex/active-s2-onset-contrast",
     "claimed_at": "2026-11-19T17:17:22-05:00",

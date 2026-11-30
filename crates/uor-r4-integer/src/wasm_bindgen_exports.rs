@@ -118,6 +118,14 @@ pub fn discrete_info(handle: u32) -> Result<String, JsError> {
     crate::wasm_serve::wasm_discrete_info(handle).map_err(|e| JsError::new(&e))
 }
 
+/// Answer a prompt with the question reader the loaded artifact carries;
+/// returns JSON with at most `limit` reply token ids.
+#[cfg(feature = "reader-serving")]
+#[wasm_bindgen(js_name = replyDiscrete)]
+pub fn reply_discrete(handle: u32, ids: &[u32], limit: u32) -> Result<String, JsError> {
+    crate::wasm_serve::wasm_discrete_reply(handle, ids, limit).map_err(|e| JsError::new(&e))
+}
+
 /// Answer a strict decimal expression without invoking a model or its token accounting.
 #[wasm_bindgen(js_name = exactArithmetic)]
 pub fn exact_arithmetic(prompt: &str) -> Result<String, JsError> {

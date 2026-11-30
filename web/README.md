@@ -6,10 +6,10 @@ The WASM bundle, the demo stack, the tokenizer, the page-load/worker/parity chec
 
 ## Build the WASM bundle and verify the Studio worker locally
 
-Build the `crates/uor-r4-integer` (`serving-wasm`) WebAssembly bundle into the gitignored `web/studio/pkg/` directory, generate the deterministic synthetic stack fixture (`synthetic-stack.lut`), and run the automated Studio worker verification and D11 instruction audit:
+Build the `crates/uor-r4-integer` WebAssembly bundle (feature `reader-serving`, which includes `serving-wasm` and adds the question reader's reply) into the gitignored `web/studio/pkg/` directory, generate the deterministic synthetic stack fixture (`synthetic-stack.lut`), and run the automated Studio worker verification and D11 instruction audit:
 
 ```sh
-RUSTFLAGS="-C target-feature=-simd128" wasm-pack build crates/uor-r4-integer --target web --no-opt --out-dir ../../web/studio/pkg -- --features serving-wasm
+RUSTFLAGS="-C target-feature=-simd128" wasm-pack build crates/uor-r4-integer --target web --no-opt --out-dir ../../web/studio/pkg -- --features reader-serving
 ~/.cargo/bin/cargo run -p uor-r4-integer --features serving-wasm --bin mk-synthetic-stack -- 5 web/studio/pkg/synthetic-stack.lut
 node web/studio/verify_studio_worker.mjs
 node web/studio/verify_studio_page.mjs   # static page-load references; --strict-router also covers the demo page
@@ -22,3 +22,19 @@ Then serve `web/studio/` with any static file server and open it in a browser:
 ```sh
 ruby -run -ehttpd web/studio -p 8000   # then open http://localhost:8000/
 ```
+
+## Check the question reader against the command line
+
+The answering artifact (schema `uor-r4.lut-discrete-question-reader/1`) is not in the repository and has no public address yet. These checks need local copies of the artifact, its parent, the tokenizer bound to the parent and a panel of `{prompt, reference}` rows:
+
+```sh
+node web/studio/verify_reader_browser.mjs page --artifact A.d11 --panel panel.json --tokenizer tokenizer-seed-1.json --out browser-page.json
+node web/studio/verify_reader_parity.mjs --artifact A.d11 --panel panel.json --parent seed1.d11 --cli path/to/question-reader-d11 --tokenizer tokenizer-seed-1.json --browser-report browser-page.json
+node web/studio/verify_reader_browser.mjs studio --dist web/studio/dist --artifact A.d11 --panel panel.json --tokenizer tokenizer-seed-1.json --rows 8
+```
+
+The first runs the parity page in headless Chrome and writes its report. The second compares the reply ids of the command line, the engine under Node, the Studio worker under Node and that Chrome report, and fails on any differing id; it also fails when the Chrome report was made with another engine, glue or worker file than the ones it ran itself. The third drives the built Studio's Home Chat in headless Chrome.
+
+Both Chrome runs fail on an HTTP or WebSocket request from the page's browser context to anywhere but its own origin, by two counts. The page runs in a browser context of its own, whose proxy for every address, loopback included, is the script's file server: it serves its own origin, writes any other request down and forwards nothing. The DevTools request log covers the pages, their frames, their dedicated workers and the Studio's service worker; a target that refuses the log fails the run, and the log does not reach a shared worker. Three probes must show up as required before a zero is believed: a request to an address that is not loopback and one to another loopback port, each in both counts, and a shared worker's request to that port, at the proxy. Neither count sees UDP, and a window opened by the page was not tried. What Chrome asks for on its own account goes to a second listener and is counted apart; three Chrome features that would otherwise use the page's context are turned off by flag, and the script's comments name them.
+
+The Studio lists `uor-r4:m2-question-reader` only when a same-origin or loopback folder serves `m2-question-reader.d11` and `tokenizer-seed-1.json`: open it with `?readerMirror=<folder>/`. None of these checks runs in CI.

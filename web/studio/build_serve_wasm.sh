@@ -5,7 +5,7 @@
 #   web/studio/build_serve_wasm.sh [--no-verify] [SEED]
 #
 # Writes into the gitignored web/studio/pkg/:
-#   uor_r4_integer.js + uor_r4_integer_bg.wasm   crates/uor-r4-integer (serving-wasm)
+#   uor_r4_integer.js + uor_r4_integer_bg.wasm   crates/uor-r4-integer (reader-serving)
 #   synthetic-stack.lut                          seed <SEED> mk-synthetic-stack demo artifact
 #   tokenizer.json                               stack-bound byte-bpe tokenizer artifact
 #
@@ -36,10 +36,10 @@ done
 
 mkdir -p "$pkg_dir"
 
-echo "== wasm bundle (crates/uor-r4-integer, --features serving-wasm) =="
+echo "== wasm bundle (crates/uor-r4-integer, --features reader-serving) =="
 cd "$repo_root/crates/uor-r4-integer"
 RUSTFLAGS='-C target-feature=-simd128' "$wasm_pack_bin" build --target web --no-opt \
-    --out-dir "$pkg_dir" -- --features serving-wasm
+    --out-dir "$pkg_dir" -- --features reader-serving
 
 echo "== synthetic stack fixture (seed $seed) =="
 cd "$repo_root"

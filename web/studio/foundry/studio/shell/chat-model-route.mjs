@@ -5,7 +5,13 @@ export const UOR_R4_PROVIDER = 'uor-r4';
 export const CUSTOM_API_PROVIDER = 'custom-api';
 export const UOR_R4_DEFAULT_MODEL = 'uor-r4:qwen3-0.6b';
 export const LOCAL_MODEL = 'foundry:reader';
+// The native UOR-R4 question reader (the M2 reader carried in the M1 seed-1 artifact). It is
+// served by the uor-r4-integer engine, not the V13 runtime of the Qwen3 entries.
+export const UOR_R4_READER_MODEL = 'uor-r4:m2-question-reader';
+export const isUorR4ReaderModel = (raw) => normalizeUorR4ModelName(raw) === UOR_R4_READER_MODEL;
 export const ALLOWED_UOR_R4_MODELS = new Set([
+  'm2-question-reader',
+  UOR_R4_READER_MODEL,
   'qwen3-0.6b',
   'uor-r4:qwen3-0.6b',
   'qwen3-1.7b',
@@ -21,6 +27,9 @@ export function normalizeUorR4ModelName(raw) {
   }
   if (short === 'qwen3-1.7b') {
     return 'uor-r4:qwen3-1.7b';
+  }
+  if (short === 'm2-question-reader') {
+    return UOR_R4_READER_MODEL;
   }
   return null;
 }
