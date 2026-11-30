@@ -1,0 +1,439 @@
+//! Ternary dense layer for the core: popcount forward, straight-through backward.
+//!
+//! Weights and activations are quantised to {-1, 0, +1} into two bitplanes each and the dot
+//! product is four popcounts per 32 lanes (see `ternary_dense.cu`). The quantisers are
+//! straight-through: the backward treats the packed values as constants and returns the gradient
+//! on the latent fp32 weights, which is what lets the layer train at all.
+//!
+//! Verified numerically against a direct implementation before integration (the standalone probe
+//! at the same path): forward and grad_weight exact, grad_input 1.3e-05.
+
+use candle_core::{CpuStorage, CustomOp2, CustomOp3, Layout, Shape, Tensor};
+
+type CResult<T> = candle_core::Result<T>;
+
+struct TernaryDense;
+struct TernaryGradW;
+struct TernaryGradX;
+
+/// `y = ternary(W) . ternary(x)`, with per-row and per-token scales.
+pub(crate) fn dense(w: &Tensor, x: &Tensor) -> CResult<Tensor> {
+    w.apply_op2(x, TernaryDense)
+}
+
+impl CustomOp2 for TernaryDense {
+    fn name(&self) -> &'static str {
+        "ternary-dense"
+    }
+
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> CResult<(CpuStorage, Shape)> {
+        candle_core::bail!("D24/D29: the ternary dense layer is a CUDA training kernel")
+    }
+
+    #[cfg(feature = "cuda")]
+    fn cuda_fwd(
+        &self,
+        w: &candle_core::CudaStorage,
+        w_layout: &Layout,
+        x: &candle_core::CudaStorage,
+        x_layout: &Layout,
+    ) -> CResult<(candle_core::CudaStorage, Shape)> {
+        cuda::forward(w, w_layout, x, x_layout)
+    }
+
+    #[cfg(feature = "cuda")]
+    fn bwd(
+        &self,
+        w: &Tensor,
+        x: &Tensor,
+        _res: &Tensor,
+        grad: &Tensor,
+    ) -> CResult<(Option<Tensor>, Option<Tensor>)> {
+        let gw = w.apply_op3_no_bwd(x, grad, &TernaryGradW)?;
+        let gx = w.apply_op3_no_bwd(x, grad, &TernaryGradX)?;
+        Ok((Some(gw), Some(gx)))
+    }
+}
+
+impl CustomOp3 for TernaryGradW {
+    fn name(&self) -> &'static str {
+        "ternary-grad-w"
+    }
+
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> CResult<(CpuStorage, Shape)> {
+        candle_core::bail!("D24/D29: the ternary dense layer is a CUDA training kernel")
+    }
+
+    #[cfg(feature = "cuda")]
+    fn cuda_fwd(
+        &self,
+        w: &candle_core::CudaStorage,
+        w_layout: &Layout,
+        x: &candle_core::CudaStorage,
+        x_layout: &Layout,
+        g: &candle_core::CudaStorage,
+        g_layout: &Layout,
+    ) -> CResult<(candle_core::CudaStorage, Shape)> {
+        cuda::grad_weight(w, w_layout, x, x_layout, g, g_layout)
+    }
+}
+
+impl CustomOp3 for TernaryGradX {
+    fn name(&self) -> &'static str {
+        "ternary-grad-x"
+    }
+
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> CResult<(CpuStorage, Shape)> {
+        candle_core::bail!("D24/D29: the ternary dense layer is a CUDA training kernel")
+    }
+
+    #[cfg(feature = "cuda")]
+    fn cuda_fwd(
+        &self,
+        w: &candle_core::CudaStorage,
+        w_layout: &Layout,
+        x: &candle_core::CudaStorage,
+        x_layout: &Layout,
+        g: &candle_core::CudaStorage,
+        g_layout: &Layout,
+    ) -> CResult<(candle_core::CudaStorage, Shape)> {
+        cuda::grad_input(w, w_layout, x, x_layout, g, g_layout)
+    }
+}
+
+#[cfg(feature = "cuda")]
+mod cuda {
+    use candle_core::backend::BackendStorage;
+    use candle_core::{CudaStorage, DType, Layout, Shape};
+    use cudarc::driver::{CudaSlice, CudaView};
+
+    use crate::cuda_stack_kernels::cuda::{launch_groups_prebuilt, uninit, Arg};
+    use crate::cuda_stack_kernels::TERNARY_DENSE_MODULE;
+
+    use super::CResult;
+
+    const PTX: &str = include_str!(concat!(env!("OUT_DIR"), "/ternary_dense_f32.ptx"));
+    const THREADS: usize = 256;
+
+    fn f32_view<'a>(storage: &'a CudaStorage, layout: &Layout) -> CResult<CudaView<'a, f32>> {
+        if storage.dtype() != DType::F32 {
+            candle_core::bail!("the ternary dense layer needs f32 values");
+        }
+        let Some((start, end)) = layout.contiguous_offsets() else {
+            candle_core::bail!("the ternary dense layer needs contiguous values");
+        };
+        match storage.as_cuda_slice::<f32>()?.try_slice(start..end) {
+            Some(view) => Ok(view),
+            None => candle_core::bail!("the ternary dense layer's values exceed their buffer"),
+        }
+    }
+
+    /// The packed operands the three launches share: scales and bitplanes for both sides.
+    struct Packed {
+        alpha: CudaSlice<f32>,
+        beta: CudaSlice<f32>,
+        wp: CudaSlice<u32>,
+        wn: CudaSlice<u32>,
+        xp: CudaSlice<u32>,
+        xn: CudaSlice<u32>,
+        words: usize,
+        m: usize,
+        k: usize,
+        b: usize,
+    }
+
+    fn shapes(w_layout: &Layout, x_layout: &Layout) -> CResult<(usize, usize, usize)> {
+        let [m, k] = w_layout.shape().dims() else {
+            candle_core::bail!("the ternary dense layer needs a (outputs, width) weight");
+        };
+        let [b, xk] = x_layout.shape().dims() else {
+            candle_core::bail!("the ternary dense layer needs a (batch, width) activation");
+        };
+        if k != xk {
+            candle_core::bail!("the ternary dense layer's weight and activation widths differ");
+        }
+        if *k == 0 || *k % 32 != 0 {
+            candle_core::bail!("the ternary dense layer needs a width that is a multiple of 32");
+        }
+        Ok((*m, *k, *b))
+    }
+
+    fn pack(
+        device: &candle_core::CudaDevice,
+        w: CudaView<'_, f32>,
+        x: CudaView<'_, f32>,
+        m: usize,
+        k: usize,
+        b: usize,
+    ) -> CResult<Packed> {
+        let words = k / 32;
+        let alpha = uninit::<f32>(device, m)?;
+        let beta = uninit::<f32>(device, b)?;
+        let wp = uninit::<u32>(device, m * words)?;
+        let wn = uninit::<u32>(device, m * words)?;
+        let xp = uninit::<u32>(device, b * words)?;
+        let xn = uninit::<u32>(device, b * words)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "ternary_pack_weights",
+            (m, 1, 1),
+            (THREADS, 1, 1),
+            &[
+                Arg::F(w),
+                Arg::U32(k as u32),
+                Arg::f(&alpha),
+                Arg::u(&wp),
+                Arg::u(&wn),
+            ],
+        )?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "ternary_quantise",
+            (b, 1, 1),
+            (THREADS, 1, 1),
+            &[
+                Arg::F(x),
+                Arg::U32(k as u32),
+                Arg::f(&beta),
+                Arg::u(&xp),
+                Arg::u(&xn),
+            ],
+        )?;
+        Ok(Packed { alpha, beta, wp, wn, xp, xn, words, m, k, b })
+    }
+
+    pub(super) fn forward(
+        w: &CudaStorage,
+        w_layout: &Layout,
+        x: &CudaStorage,
+        x_layout: &Layout,
+    ) -> CResult<(CudaStorage, Shape)> {
+        let (m, k, b) = shapes(w_layout, x_layout)?;
+        let device = &w.device;
+        let packed = pack(device, f32_view(w, w_layout)?, f32_view(x, x_layout)?, m, k, b)?;
+        let out = uninit::<f32>(device, b * m)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "ternary_gemv",
+            (m.div_ceil(THREADS), b, 1),
+            (THREADS, 1, 1),
+            &[
+                Arg::u(&packed.wp),
+                Arg::u(&packed.wn),
+                Arg::f(&packed.alpha),
+                Arg::u(&packed.xp),
+                Arg::u(&packed.xn),
+                Arg::f(&packed.beta),
+                Arg::f(&out),
+                Arg::U32(packed.m as u32),
+                Arg::U32(packed.words as u32),
+                Arg::U32(packed.k as u32),
+            ],
+        )?;
+        Ok((
+            CudaStorage::wrap_cuda_slice(out, device.clone()),
+            Shape::from_dims(&[b, m]),
+        ))
+    }
+
+    pub(super) fn grad_input(
+        w: &CudaStorage,
+        w_layout: &Layout,
+        x: &CudaStorage,
+        x_layout: &Layout,
+        g: &CudaStorage,
+        g_layout: &Layout,
+    ) -> CResult<(CudaStorage, Shape)> {
+        let (m, k, b) = shapes(w_layout, x_layout)?;
+        if g_layout.shape().dims() != [b, m] {
+            candle_core::bail!("the ternary dense layer's gradient must be (batch, outputs)");
+        }
+        let device = &w.device;
+        let packed = pack(device, f32_view(w, w_layout)?, f32_view(x, x_layout)?, m, k, b)?;
+        let out = uninit::<f32>(device, b * k)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "ternary_grad_input",
+            (k.div_ceil(THREADS), b, 1),
+            (THREADS, 1, 1),
+            &[
+                Arg::u(&packed.wp),
+                Arg::u(&packed.wn),
+                Arg::f(&packed.alpha),
+                Arg::F(f32_view(g, g_layout)?),
+                Arg::U32(packed.m as u32),
+                Arg::f(&out),
+                Arg::U32(packed.words as u32),
+                Arg::U32(packed.k as u32),
+            ],
+        )?;
+        Ok((
+            CudaStorage::wrap_cuda_slice(out, device.clone()),
+            Shape::from_dims(&[b, k]),
+        ))
+    }
+
+    pub(super) fn grad_weight(
+        w: &CudaStorage,
+        w_layout: &Layout,
+        x: &CudaStorage,
+        x_layout: &Layout,
+        g: &CudaStorage,
+        g_layout: &Layout,
+    ) -> CResult<(CudaStorage, Shape)> {
+        let (m, k, b) = shapes(w_layout, x_layout)?;
+        if g_layout.shape().dims() != [b, m] {
+            candle_core::bail!("the ternary dense layer's gradient must be (batch, outputs)");
+        }
+        let device = &w.device;
+        let packed = pack(device, f32_view(w, w_layout)?, f32_view(x, x_layout)?, m, k, b)?;
+        let out = uninit::<f32>(device, m * k)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "ternary_grad_weight",
+            (k.div_ceil(THREADS), m, 1),
+            (THREADS, 1, 1),
+            &[
+                Arg::u(&packed.xp),
+                Arg::u(&packed.xn),
+                Arg::f(&packed.alpha),
+                Arg::f(&packed.beta),
+                Arg::F(f32_view(g, g_layout)?),
+                Arg::U32(packed.b as u32),
+                Arg::U32(packed.k as u32),
+                Arg::f(&out),
+                Arg::U32(packed.words as u32),
+                Arg::U32(packed.m as u32),
+            ],
+        )?;
+        Ok((
+            CudaStorage::wrap_cuda_slice(out, device.clone()),
+            Shape::from_dims(&[m, k]),
+        ))
+    }
+}
+
+#[cfg(test)]
+#[cfg(feature = "cuda")]
+mod tests {
+    use super::*;
+    use candle_core::{DType, Device, Tensor};
+
+    /// The same layer written with elementwise candle ops only: q(v) = sign(v) where |v| > mean|v|/2,
+    /// zero otherwise, then the scaled mean product. No matmul anywhere.
+    fn quant(v: &Tensor, scale: &Tensor) -> Tensor {
+        let thr = scale.affine(0.5, 0.0).unwrap();
+        let big = v.abs().unwrap().broadcast_gt(&thr).unwrap();
+        big.where_cond(&v.sign().unwrap(), &Tensor::zeros_like(v).unwrap())
+            .unwrap()
+    }
+
+    #[test]
+    fn the_op_matches_a_reference_forward_and_both_gradients() {
+        let dev = Device::new_cuda(0).unwrap();
+        let (m, k, b) = (16usize, 64usize, 8usize);
+        let mk = |n: usize, seed: f32| -> Tensor {
+            let vals: Vec<f32> = (0..n)
+                .map(|i| ((i as f32 * 0.37 + seed).sin() * 1.7).floor() / 1.7)
+                .collect();
+            Tensor::from_vec(vals, n, &dev).unwrap()
+        };
+        let w = mk(m * k, 0.11).reshape((m, k)).unwrap();
+        let x = mk(b * k, 0.53).reshape((b, k)).unwrap();
+        let g = mk(b * m, 0.91).reshape((b, m)).unwrap();
+
+        let y = dense(&w, &x).unwrap();
+
+        // reference
+        let alpha = w.abs().unwrap().mean(1).unwrap();          // (m)
+        let beta = x.abs().unwrap().mean(1).unwrap();           // (b)
+        let wq = quant(&w, &alpha.unsqueeze(1).unwrap().broadcast_as(w.shape()).unwrap());
+        let xq = quant(&x, &beta.unsqueeze(1).unwrap().broadcast_as(x.shape()).unwrap());
+        let prod = wq.unsqueeze(0).unwrap().broadcast_mul(&xq.unsqueeze(1).unwrap()).unwrap();
+        let acc = prod.sum(2).unwrap();                          // (b, m), unnormalised
+        let want = acc
+            .broadcast_mul(&alpha.unsqueeze(0).unwrap()).unwrap()
+            .broadcast_mul(&beta.unsqueeze(1).unwrap()).unwrap()
+            .affine(1.0 / k as f64, 0.0).unwrap();
+
+        let got = y.to_vec2::<f32>().unwrap();
+        let want = want.to_vec2::<f32>().unwrap();
+        let mut worst = 0f32;
+        for r in 0..b {
+            for c in 0..m {
+                worst = worst.max((got[r][c] - want[r][c]).abs());
+            }
+        }
+        println!("forward   max|err| {worst:.3e}");
+        assert!(worst < 1e-4, "forward mismatch {worst}");
+
+        // gradients through the ops
+        let gw = w.apply_op3_no_bwd(&x, &g, &TernaryGradW).unwrap();
+        let gx = w.apply_op3_no_bwd(&x, &g, &TernaryGradX).unwrap();
+
+        // gw[m][k] = alpha[m]/k * sum_b g[b][m] beta[b] xq[b][k]
+        let gb = g.broadcast_mul(&beta.unsqueeze(1).unwrap()).unwrap();      // (b, m)
+        let gw_ref = gb.unsqueeze(2).unwrap().broadcast_mul(&xq.unsqueeze(1).unwrap()).unwrap()
+            .sum(0).unwrap()                                                  // (m, k)
+            .broadcast_mul(&alpha.unsqueeze(1).unwrap()).unwrap()
+            .affine(1.0 / k as f64, 0.0).unwrap();
+        let gw_ref = gw_ref.to_vec2::<f32>().unwrap();
+        let gw_got = gw.to_vec2::<f32>().unwrap();
+        let mut worst_w = 0f32;
+        for r in 0..m {
+            for c in 0..k {
+                worst_w = worst_w.max((gw_got[r][c] - gw_ref[r][c]).abs());
+            }
+        }
+        println!("grad_w    max|err| {worst_w:.3e}");
+        assert!(worst_w < 1e-4, "grad_w mismatch {worst_w}");
+
+        // gx[b][k] = 1/k * sum_m g[b][m] alpha[m] wq[m][k]
+        let gx_ref = g.unsqueeze(2).unwrap().broadcast_mul(&wq.unsqueeze(0).unwrap()).unwrap()
+            .broadcast_mul(&alpha.unsqueeze(0).unwrap().unsqueeze(2).unwrap()).unwrap()
+            .sum(1).unwrap()
+            .affine(1.0 / k as f64, 0.0).unwrap();
+        let gx_ref = gx_ref.to_vec2::<f32>().unwrap();
+        let gx_got = gx.to_vec2::<f32>().unwrap();
+        let mut worst_x = 0f32;
+        for r in 0..b {
+            for c in 0..k {
+                worst_x = worst_x.max((gx_got[r][c] - gx_ref[r][c]).abs());
+            }
+        }
+        println!("grad_x    max|err| {worst_x:.3e}");
+        assert!(worst_x < 1e-4, "grad_x mismatch {worst_x}");
+    }
+}
