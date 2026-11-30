@@ -56,7 +56,7 @@ fn parse_source(spec: &str) -> Result<Source> {
 /// The donor bank keeps the prompts in `messages` and the donor's own replies in `turns`, one
 /// `{answer, reasoning}` per prompt, so a row is written as user 0, assistant 0, user 1,
 /// assistant 1, …. A row whose replies arrive as plain `assistant` messages is read as is.
-fn messages(line: &str) -> Result<Vec<(String, String)>> {
+fn messages(line: &str, keep_reasoning: bool) -> Result<Vec<(String, String)>> {
     let value: serde_json::Value =
         serde_json::from_str(line).map_err(|e| format!("a row is not JSON: {e}"))?;
     let list = value
@@ -80,12 +80,17 @@ fn messages(line: &str) -> Result<Vec<(String, String)>> {
                 .get("reasoning")
                 .and_then(|v| v.as_str())
                 .unwrap_or_default();
-            // The donor's answer is the reply; its reasoning is kept only when there is no answer,
-            // so the first corpus is plain chat and a row is not lost to an empty answer.
-            let reply = if answer.trim().is_empty() {
-                reasoning.trim().to_owned()
-            } else {
-                answer.trim().to_owned()
+            // The donor turn is reasoning then answer, which is what a reasoning model is trained
+            // to emit. Dropping the reasoning (the first corpus did, `reasoning=answer`) keeps only
+            // the answer and throws away 2.8x its length -- the most expensive part of the
+            // extraction. `reasoning=keep` (the default) keeps both, blank-line separated.
+            let answer = answer.trim();
+            let reasoning = reasoning.trim();
+            let reply = match (keep_reasoning, reasoning.is_empty(), answer.is_empty()) {
+                (_, true, _) => answer.to_owned(),
+                (true, false, false) => format!("{reasoning}\n\n{answer}"),
+                (true, false, true) | (false, false, true) => reasoning.to_owned(),
+                (false, false, false) => answer.to_owned(),
             };
             if prompt.trim().is_empty() || reply.is_empty() {
                 break;
@@ -182,6 +187,9 @@ fn run(args: &[String]) -> Result<()> {
     let protocol_version = u8::try_from(number("protocol", 2)?).map_err(|_| "protocol= too big")?;
     let version = u8::try_from(number("version", 2)?).map_err(|_| "version= too big")?;
     let max_tokens = usize::try_from(number("max_tokens", 8192)?).map_err(|_| "max_tokens")?;
+    // `reasoning=keep` (default) writes donor reasoning before its answer; `reasoning=answer`
+    // restores the first corpus's answer-only rows.
+    let keep_reasoning = value("reasoning").map_or(true, |v| v != "answer");
     let vocab_size = usize::try_from(number("vocab_size", 32768)?).map_err(|_| "vocab_size")?;
     let sources: Vec<Source> = args
         .iter()
@@ -259,7 +267,7 @@ fn run(args: &[String]) -> Result<()> {
                     continue;
                 }
                 counts.rows_total += 1;
-                batch.push(messages(&line)?);
+                batch.push(messages(&line, keep_reasoning)?);
                 if batch.len() == BATCH_ROWS {
                     flush(&mut batch, &mut counts, &mut writer, &mut mask)?;
                 }
