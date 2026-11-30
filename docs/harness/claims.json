@@ -1,8 +1,8 @@
 {
-  "claude/450-studio-answering-model": {
-    "branch": "claude/450-studio-answering-model",
-    "claimed_at": "2026-11-29T16:13:47-05:00",
-    "head": "91d34eff8",
+  "claude/452-release-question-reader": {
+    "branch": "claude/452-release-question-reader",
+    "claimed_at": "2026-11-29T19:17:49-05:00",
+    "head": "b78ef180f",
     "lab": "claude",
     "note": ""
   },

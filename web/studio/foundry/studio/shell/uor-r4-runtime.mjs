@@ -1,8 +1,8 @@
 // Real in-browser UOR-R4 runtime bridge:
 // - Built-in models: `uor-r4:qwen3-0.6b` (default) & `uor-r4:qwen3-1.7b` (`UORR4V13` pure-integer via `./uor-v13-worker.mjs`)
 // - Native model: `uor-r4:m2-question-reader`, the M2 question reader carried in the M1 seed-1
-//   artifact, answered by the uor-r4-integer engine through `./uor/js/uor_model_worker.js`. It is
-//   listed only where a source for its artifact resolves (see `readerSource`).
+//   artifact, answered by the uor-r4-integer engine through `./uor/js/uor_model_worker.js`. Its
+//   two files are read from their public address or from a local mirror (see `readerSource`).
 // - Zero M1 dummy/seed models and zero weight-file upload controls.
 
 const OPFS_V13_DIR = 'uor-r4-v13-packs';
@@ -64,9 +64,13 @@ const BUNDLED_FALLBACK_CATALOG = Object.freeze({
 // was trained on conversations of two told turns and one asked turn, and was scored on those
 // (`m2-reply512`): outside that shape its replies are not measured.
 //
-// `artifact_url` and `tokenizer_url` stay null until the artifact has a public address;
-// publishing it is a model release the owner decides. Until then a same-origin or loopback
-// mirror serves the two files (`readerSource`).
+// The two files are public in the Hugging Face repository `caseyallard/uor-r4-m2-question-reader`,
+// released on the owner's word on 30 November 2026 (unit `claude-452`). Both addresses name one
+// commit of that repository, never a branch, so a later commit there cannot change the bytes
+// fetched; the load checks each file's SHA-256 as well. A same-origin or loopback mirror, where
+// one is set, is read in place of them (`readerSource`).
+const READER_PUBLIC_BASE =
+  'https://huggingface.co/caseyallard/uor-r4-m2-question-reader/resolve/ebe9540694a3297fb8a21de410d5b31925b21f05/';
 const NATIVE_READER_MODEL = Object.freeze({
   id: 'm2-question-reader',
   kind: 'question-reader',
@@ -74,8 +78,8 @@ const NATIVE_READER_MODEL = Object.freeze({
   label: 'UOR-R4 M2 question reader (native)',
   format: 'UORLUT01',
   artifact_schema: 'uor-r4.lut-discrete-question-reader/1',
-  artifact_url: null,
-  tokenizer_url: null,
+  artifact_url: `${READER_PUBLIC_BASE}m2-question-reader.d11`,
+  tokenizer_url: `${READER_PUBLIC_BASE}tokenizer-seed-1.json`,
   artifact_file: 'm2-question-reader.d11',
   tokenizer_file: 'tokenizer-seed-1.json',
   artifact_sha256: '604fcd03da9aa400a28756037e11fc5dce7bc95400ccac5c68a733c8d1a7e4dd',
@@ -629,7 +633,7 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
   const fullModelId = toFullModelId(entry.id);
   const source = readerSource(entry);
   if (!source) {
-    throw new Error(`${fullModelId} has no source: its artifact has no public address yet and no local mirror is set`);
+    throw new Error(`${fullModelId} has no source: the entry names no public address and no local mirror is set`);
   }
   const { isLocalSource, offOriginUrls } = await assertOffOriginHydrationAllowed({
     urls: [source.artifactUrl, source.tokenizerUrl],

@@ -1,5 +1,6 @@
-// The native question reader as a Studio model: its route name, when the runtime lists it, what
-// the runtime refuses, and how one reply is passed between the chat loop and the reader's worker.
+// The native question reader as a Studio model: its route name, where the runtime reads it from,
+// what the runtime refuses, and how one reply is passed between the chat loop and the reader's
+// worker.
 //
 // The worker here is a stand-in that speaks the real worker's messages; the engine itself is
 // checked by `web/studio/verify_reader_parity.mjs` and `web/studio/reader_parity.html`. The
@@ -25,6 +26,9 @@ const PARENT_SHA = '04652a3de8e966a23539b04fbd77c7d9872d9f13a541fcb224d48e766e2c
 const TOKENIZER_SHA = 'a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377';
 const ARTIFACT_BYTES = 122111038;
 const MIRROR = 'http://127.0.0.1:9/reader/';
+// The reader's public address: one Hugging Face repository, named by a full commit hash.
+const PUBLIC_ORIGIN = 'https://huggingface.co';
+const PUBLIC_FILE = /^https:\/\/huggingface\.co\/caseyallard\/uor-r4-m2-question-reader\/resolve\/([0-9a-f]{40})\/([a-z0-9.-]+)$/;
 const TOKENIZER_TEXT = JSON.stringify({ schema: 'uor-r4.studio-tokenizer/1', mode: 'byte-bpe' });
 
 const hexBytes = (hex) => Uint8Array.from(hex.match(/../g), (pair) => Number.parseInt(pair, 16));
@@ -201,48 +205,103 @@ test('the route accepts the reader by both names and still refuses the removed M
   assert.throws(() => chatModelRoute({ provider: 'uor-r4', name: 'm1-discrete-trunk-seed-1' }, null), { code: 'invalidChatModelSelection' });
 });
 
-test('the catalog lists the reader only where a same-origin or loopback mirror serves it', async () => {
-  const ids = async () => (await uorR4.getCatalog({ refresh: true })).models.map((m) => m.apiName);
-  await withBrowser({ mirror: null }, async () => {
-    assert.ok(!(await ids()).includes(READER), 'listed with no source');
-  });
-  await withBrowser({ mirror: 'https://models.example.com/reader/' }, async () => {
-    assert.ok(!(await ids()).includes(READER), 'listed from a mirror on another origin');
-  });
-  await withBrowser({ mirror: MIRROR }, async () => {
+test('the catalog lists the reader with both public addresses pinned to one repository revision', async () => {
+  await withBrowser({ mirror: null }, async ({ fetched }) => {
     const catalog = await uorR4.getCatalog({ refresh: true });
     const entry = catalog.models.find((m) => m.apiName === READER);
-    assert.ok(entry, 'not listed with a loopback mirror');
+    assert.ok(entry, 'not listed although its artifact has a public address');
     assert.equal(entry.kind, 'question-reader');
+    // Not the default: nothing of the reader is fetched until it is asked for.
+    assert.equal(entry.primary, false);
     assert.equal(entry.artifact_sha256, ARTIFACT_SHA);
     assert.equal(entry.reader_sha256, READER_SHA);
     assert.equal(entry.parent_sha256, PARENT_SHA);
+    assert.equal(entry.tokenizer_sha256, TOKENIZER_SHA);
     assert.equal(entry.size_bytes, ARTIFACT_BYTES);
-    assert.equal(entry.artifact_url, null, 'the artifact has no released public address');
+    // A branch name in place of the revision would let a later commit change the bytes fetched.
+    const artifact = PUBLIC_FILE.exec(entry.artifact_url);
+    const tokenizer = PUBLIC_FILE.exec(entry.tokenizer_url);
+    assert.equal(artifact?.[2], 'm2-question-reader.d11', String(entry.artifact_url));
+    assert.equal(tokenizer?.[2], 'tokenizer-seed-1.json', String(entry.tokenizer_url));
+    assert.equal(artifact[1], tokenizer[1], 'the two addresses name different revisions');
     assert.equal(entry.loaded, false);
+    assert.ok(!fetched.some((url) => url.startsWith(PUBLIC_ORIGIN)), 'listing the reader fetched from its public address');
     // The two Qwen3 entries are still there and still first.
     assert.deepEqual(catalog.models.slice(0, 2).map((m) => m.apiName), ['uor-r4:qwen3-0.6b', 'uor-r4:qwen3-1.7b']);
   });
-  // A page on a public origin: a mirror on the page's own origin is listed, by name or by a path
+});
+
+test('a mirror on this origin or on loopback is read in place of the public address, and a mirror elsewhere is never read', async () => {
+  const loadedFrom = async () => {
+    await uorR4.ensureModelLoaded(READER);
+    return uorR4.getStatus().hydrationProvenance;
+  };
+  await withBrowser({ mirror: MIRROR }, async ({ fetched }) => {
+    const from = await loadedFrom();
+    assert.equal(from.mirrorBaseUrl, MIRROR);
+    assert.equal(from.sameOriginOrLoopback, true);
+    assert.ok(!fetched.some((url) => url.startsWith(PUBLIC_ORIGIN)), 'the public address was read although a loopback mirror is set');
+  });
+  await withBrowser({ mirror: 'https://models.example.com/reader/' }, async ({ fetched }) => {
+    const from = await loadedFrom();
+    assert.equal(from.mirrorBaseUrl, null);
+    assert.equal(from.sourceOrigin, PUBLIC_ORIGIN);
+    assert.ok(!fetched.some((url) => url.includes('models.example.com')), 'a mirror on another origin was read');
+  });
+  // A page on a public origin: a mirror on the page's own origin is read, by name or by a path
   // relative to the page, and a mirror on any other public origin is not.
   const page = { origin: 'https://studio.example', href: 'https://studio.example/studio/index.html', search: '' };
   await withBrowser({ mirror: 'https://studio.example/reader/', location: page }, async () => {
-    assert.ok((await ids()).includes(READER), 'not listed from a mirror on the page\'s own origin');
+    assert.equal((await loadedFrom()).mirrorBaseUrl, 'https://studio.example/reader/');
   });
   await withBrowser({ mirror: 'reader-files/', location: page }, async () => {
-    assert.ok((await ids()).includes(READER), 'not listed from a mirror named relative to the page');
+    assert.equal((await loadedFrom()).mirrorBaseUrl, 'https://studio.example/studio/reader-files/');
   });
-  await withBrowser({ mirror: 'https://other.example/reader/', location: page }, async () => {
-    assert.ok(!(await ids()).includes(READER), 'listed from a public origin that is not the page\'s');
+  await withBrowser({ mirror: 'https://other.example/reader/', location: page }, async ({ fetched }) => {
+    const from = await loadedFrom();
+    assert.equal(from.mirrorBaseUrl, null);
+    assert.equal(from.sourceOrigin, PUBLIC_ORIGIN);
+    assert.ok(!fetched.some((url) => url.includes('other.example')), 'a mirror on a public origin that is not the page\'s was read');
   });
 });
 
-test('asked for with no source, the reader refuses by name and no other model is loaded', async () => {
+test('asked for without consent, the public download is refused by name before a byte is fetched', async () => {
   await withBrowser({ mirror: null }, async ({ fetched }) => {
-    await assert.rejects(() => uorR4.ensureModelLoaded(READER), /m2-question-reader has no source/);
+    // Where this run has a consent store, an earlier load must not have left consent in it.
+    uorR4.setOffOriginConsent(PUBLIC_ORIGIN, false);
+    await assert.rejects(
+      () => uorR4.ensureModelLoaded(READER, { allowOffOriginHydration: false }),
+      (err) => {
+        assert.equal(err.code, 'ConsentRequiredForWeightDownload');
+        assert.equal(err.origin, PUBLIC_ORIGIN);
+        assert.equal(err.sizeBytes, ARTIFACT_BYTES);
+        assert.equal(PUBLIC_FILE.exec(err.manifestUrl)?.[2], 'm2-question-reader.d11');
+        return true;
+      },
+    );
     assert.equal(uorR4.getStatus().loadedModelId, null);
+    assert.equal(uorR4.getHydrationState().phase, 'error');
     assert.equal(StandInWorker.posted.length, 0);
+    assert.ok(!fetched.some((url) => url.startsWith(PUBLIC_ORIGIN)), 'a file was fetched before consent');
     assert.ok(!fetched.some((url) => url.includes('qwen')), 'a Qwen3 file was fetched in its place');
+  });
+});
+
+test('with no mirror the reader loads from its public address: the tokenizer, then the artifact, and nothing else from there', async () => {
+  await withBrowser({ mirror: null }, async ({ fetched }) => {
+    const loaded = await uorR4.ensureModelLoaded(READER);
+    assert.equal(loaded.modelId, READER);
+    assert.equal(loaded.sha256, ARTIFACT_SHA);
+    const entry = (await uorR4.getCatalog()).models.find((m) => m.apiName === READER);
+    assert.deepEqual(fetched.filter((url) => url.startsWith(PUBLIC_ORIGIN)), [entry.tokenizer_url, entry.artifact_url]);
+    const from = uorR4.getStatus().hydrationProvenance;
+    assert.equal(from.manifestUrl, entry.artifact_url);
+    assert.equal(from.mirrorBaseUrl, null);
+    assert.equal(from.sourceOrigin, PUBLIC_ORIGIN);
+    assert.equal(from.sameOriginOrLoopback, false);
+    assert.equal(from.containerSha256, ARTIFACT_SHA);
+    assert.equal(from.sha256Verified, true);
+    assert.equal(entry.loaded, true);
   });
 });
 
