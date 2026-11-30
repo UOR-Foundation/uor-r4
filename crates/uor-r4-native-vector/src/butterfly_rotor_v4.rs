@@ -18,6 +18,10 @@
 
 #![forbid(unsafe_code)]
 
+use crate::butterfly_lookback::{
+    lookback_row, lookback_rows_for_stream, lookback_table_rows, ConversationLookback,
+    LOOKBACK_NO_ROW,
+};
 use crate::butterfly_rotor::{
     clamp_act, fwht_inplace_q15, fwht_inplace_q15_with_scratch, givens_beta_q15, isqrt_u64,
     loss_and_grad_64, quat_conj_q15, quat_mul_q15, round_shift_q12, round_shift_q15,
@@ -37,6 +41,12 @@ use crate::{Error, Result};
 
 /// Lossless binary artifact magic header for V4.
 pub const UORBFY04_MAGIC: &[u8; 8] = b"UORBFY04";
+/// Header bit marking an artifact that carries the in-context read's block (claude-457).
+pub const UORBFY04_KV_FLAG: u8 = 1;
+/// Header bit marking an artifact that carries the conversation look-back table after its
+/// layers (claude-454). The header byte is zero in every artifact written before either
+/// block existed. See `ButterflyV4Model::from_bytes` for the one earlier encoding it reads.
+pub const UORBFY04_LOOKBACK_FLAG: u8 = 2;
 pub const UORBFY04_VERSION: u32 = 1;
 
 /// Carry band code `0`: no bands. It writes the header byte every earlier artifact has.
@@ -445,6 +455,11 @@ pub struct ButterflyV4Model {
     /// Residual fine readout projection: `h_fine = h_norm + head_proj_fine(h_norm)`.
     pub head_proj_fine: ButterflyLinear,
     pub layers: Vec<ButterflyV4Layer>,
+    /// Conversation look-back table: `[LOOKBACK_BUCKETS * vocab * dim]` Q15 rows
+    /// (`row * dim + d`), one added to the input embedding of each token the look-back read
+    /// has a suggestion for. Empty for a model without the read; such a model computes, trains
+    /// and serializes exactly as before this field existed.
+    pub lookback_emb: Vec<i16>,
     /// The optional in-context associative read (claude-457, D94), applied to the trunk
     /// output before the final norm. `None` keeps the model and its artifact bytes as before.
     pub kv: Option<KvRead>,
@@ -456,6 +471,8 @@ pub struct ButterflyV4Session {
     /// Per-layer causal shift history: `[(SHIFT_MIX_TAPS_V4 - 1) * dim]` = `7 * dim`.
     pub shift_hist: Vec<Vec<i32>>,
     pub tokens_seen: u64,
+    /// The conversation so far, for a model with the look-back read.
+    pub lookback: ConversationLookback,
     /// The read's per-sequence memory (empty when the model has no read).
     pub kv_mem: KvMemory,
 }
@@ -469,6 +486,7 @@ impl ButterflyV4Session {
             h.fill(0);
         }
         self.tokens_seen = 0;
+        self.lookback.reset();
         self.kv_mem.clear();
     }
 }
@@ -550,6 +568,8 @@ pub struct ButterflyV4Grad {
     pub g_head_proj_coarse: ButterflyLinearGrad,
     pub g_head_proj_fine: ButterflyLinearGrad,
     pub g_layers: Vec<ButterflyV4LayerGrad>,
+    /// Gradient of `ButterflyV4Model::lookback_emb`; empty without the look-back read.
+    pub g_lookback_emb: Vec<i64>,
     /// Gradients of the read; `Some` exactly when the model has a read (see [`Self::with_kv`]).
     pub g_kv: Option<KvReadGrad>,
 }
@@ -604,6 +624,7 @@ impl ButterflyV4Grad {
                 b_out: vec![0; bf_len],
             },
             g_layers,
+            g_lookback_emb: Vec::new(),
             g_kv: None,
         }
     }
@@ -614,9 +635,11 @@ impl ButterflyV4Grad {
         self
     }
 
-    /// Gradients shaped for `model`, the read's included when it has one.
+    /// Gradients shaped for `model`: the look-back table's when it has one, and the
+    /// in-context read's when it has one.
     pub fn zeros_for(model: &ButterflyV4Model) -> Self {
-        let g = Self::zeros(model.cfg);
+        let mut g = Self::zeros(model.cfg);
+        g.g_lookback_emb = vec![0; model.lookback_emb.len()];
         match &model.kv {
             Some(kv) => g.with_kv(kv),
             None => g,
@@ -624,6 +647,7 @@ impl ButterflyV4Grad {
     }
 
     pub fn zero_out(&mut self) {
+        self.g_lookback_emb.fill(0);
         if let Some(g) = &mut self.g_kv {
             g.zero_out();
         }
@@ -746,6 +770,9 @@ pub struct ButterflyV4AdamState {
     pub head_proj_coarse: ButterflyLinearAdamStateV4,
     pub head_proj_fine: ButterflyLinearAdamStateV4,
     pub m_layers: Vec<ButterflyV4LayerAdamState>,
+    /// First and second moments of `ButterflyV4Model::lookback_emb`; empty without the read.
+    pub m_lookback_emb: Vec<i32>,
+    pub v_lookback_emb: Vec<u64>,
     /// Moments of the read; `Some` exactly when the model has a read.
     pub kv: Option<KvAdamStateV4>,
 }
@@ -830,13 +857,18 @@ impl ButterflyV4AdamState {
             head_proj_coarse: ButterflyLinearAdamStateV4::zeros(d),
             head_proj_fine: ButterflyLinearAdamStateV4::zeros(d),
             m_layers,
+            m_lookback_emb: Vec::new(),
+            v_lookback_emb: Vec::new(),
             kv: None,
         }
     }
 
-    /// Moments shaped for `model`, the read's included when it has one.
+    /// Moments shaped for `model`: the look-back table's when it has one, and the in-context
+    /// read's when it has one.
     pub fn zeros_for(model: &ButterflyV4Model) -> Self {
         let mut a = Self::zeros(model.cfg);
+        a.m_lookback_emb = vec![0; model.lookback_emb.len()];
+        a.v_lookback_emb = vec![0; model.lookback_emb.len()];
         if model.kv.is_some() {
             a.kv = Some(KvAdamStateV4::zeros(model.cfg.dim));
         }
@@ -1022,6 +1054,7 @@ impl ButterflyV4Model {
             head_proj_coarse,
             head_proj_fine,
             layers,
+            lookback_emb: Vec::new(),
             kv: None,
         })
     }
@@ -1056,6 +1089,47 @@ impl ButterflyV4Model {
         Ok(())
     }
 
+    /// Whether this model has the conversation look-back read.
+    pub fn has_lookback(&self) -> bool {
+        !self.lookback_emb.is_empty()
+    }
+
+    /// Give this model the conversation look-back read with an all-zero table, so its outputs
+    /// are unchanged until the table is trained. Calling it again leaves the table as it is.
+    pub fn enable_lookback(&mut self) -> Result<()> {
+        let rows = lookback_table_rows(self.cfg.vocab);
+        if rows >= usize::from(LOOKBACK_NO_ROW) {
+            return Err(invalid("vocab too large for a 16-bit look-back row"));
+        }
+        if self.lookback_emb.is_empty() {
+            self.lookback_emb = vec![0; rows * self.cfg.dim];
+        }
+        Ok(())
+    }
+
+    /// Look-back table row for `token` observed next in `session`'s conversation, or
+    /// `LOOKBACK_NO_ROW` for a model without the read.
+    fn observe_lookback_row(&self, token: u16, lookback: &mut ConversationLookback) -> u16 {
+        if self.has_lookback() {
+            lookback_row(lookback.observe(token), self.cfg.vocab)
+        } else {
+            LOOKBACK_NO_ROW
+        }
+    }
+
+    /// The table row for `lb_row`, or `None` when there is nothing to add.
+    fn lookback_row_slice(&self, lb_row: u16) -> Result<Option<&[i16]>> {
+        if lb_row == LOOKBACK_NO_ROW {
+            return Ok(None);
+        }
+        let dim = self.cfg.dim;
+        let start = usize::from(lb_row) * dim;
+        self.lookback_emb
+            .get(start..start + dim)
+            .map(Some)
+            .ok_or_else(|| invalid("look-back row outside the model's table"))
+    }
+
     pub fn set_vocab_perm(&mut self, perm: Vec<u16>) -> Result<()> {
         if perm.len() != HIER_VOCAB {
             return Err(invalid("vocab_perm must have length 4096"));
@@ -1083,6 +1157,7 @@ impl ButterflyV4Model {
                 self.cfg.layers
             ],
             tokens_seen: 0,
+            lookback: ConversationLookback::new(),
             kv_mem: KvMemory::default(),
         }
     }
@@ -1111,6 +1186,7 @@ impl ButterflyV4Model {
     fn forward_token_internal(
         &self,
         token: u16,
+        lb_row: u16,
         carry: &mut [Vec<i32>],
         shift_hist: &mut [Vec<i32>],
         kv_mem: &mut KvMemory,
@@ -1127,6 +1203,11 @@ impl ButterflyV4Model {
         let inp_slot = usize::from(self.vocab_perm[usize::from(token)]);
         let emb_row = &self.embeddings[inp_slot * dim..(inp_slot + 1) * dim];
         let mut x: Vec<i32> = emb_row.iter().map(|&v| i32::from(v)).collect();
+        if let Some(lb) = self.lookback_row_slice(lb_row)? {
+            for (xv, &v) in x.iter_mut().zip(lb) {
+                *xv += i32::from(v);
+            }
+        }
         fwht_inplace_q15(&mut x)?;
 
         let mut layer_caches = Vec::with_capacity(self.cfg.layers);
@@ -1280,8 +1361,13 @@ impl ButterflyV4Model {
     }
 
     pub fn step(&self, token: u16, session: &mut ButterflyV4Session) -> Result<ButterflyV4StepOutput> {
+        if usize::from(token) >= self.cfg.vocab {
+            return Err(invalid("token id out of vocab"));
+        }
+        let lb_row = self.observe_lookback_row(token, &mut session.lookback);
         let cache = self.forward_token_internal(
             token,
+            lb_row,
             &mut session.carry,
             &mut session.shift_hist,
             &mut session.kv_mem,
@@ -1384,8 +1470,51 @@ impl ButterflyV4Model {
         sft_eos_shift: u32,
         grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64)> {
+        self.accumulate_sequence_grad_with_state_lookback(
+            tokens,
+            mask,
+            &[],
+            carry,
+            shift_hist,
+            reset_on_bos,
+            sft_eos_shift,
+            grad,
+        )
+    }
+
+    /// `accumulate_sequence_grad_with_state` with the look-back table row of every input
+    /// position (`lookback_rows[t]` belongs to `tokens[t]`; `lookback_rows_for_stream` over the
+    /// whole stream gives them, so a chunk in the middle of a conversation still reads what
+    /// came before it). An empty slice is only for a model without the read; a model with the
+    /// read refuses it, because it would train with the table off and serve with it on.
+    #[allow(clippy::too_many_arguments)]
+    pub fn accumulate_sequence_grad_with_state_lookback(
+        &self,
+        tokens: &[u16],
+        mask: &[u8],
+        lookback_rows: &[u16],
+        carry: &mut [Vec<i32>],
+        shift_hist: &mut [Vec<i32>],
+        reset_on_bos: bool,
+        sft_eos_shift: u32,
+        grad: &mut ButterflyV4Grad,
+    ) -> Result<(u64, u64)> {
         if tokens.len() < 2 || tokens.len() != mask.len() {
             return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
+        }
+        if self.has_lookback() && lookback_rows.is_empty() {
+            return Err(invalid("a model with the look-back read needs its rows"));
+        }
+        if !lookback_rows.is_empty() {
+            if !self.has_lookback() {
+                return Err(invalid("look-back rows given to a model without the read"));
+            }
+            if lookback_rows.len() + 1 < tokens.len() {
+                return Err(invalid("look-back rows shorter than the input positions"));
+            }
+            if grad.g_lookback_emb.len() != self.lookback_emb.len() {
+                return Err(invalid("ButterflyV4Grad has no look-back table gradient"));
+            }
         }
         let dim = self.cfg.dim;
         if grad.g_layers.len() != self.cfg.layers
@@ -1425,7 +1554,9 @@ impl ButterflyV4Model {
                 kv_mem.reset_keep();
                 reset_flags[t] = true;
             }
-            let cache = self.forward_token_internal(tokens[t], carry, shift_hist, &mut kv_mem)?;
+            let lb_row = lookback_rows.get(t).copied().unwrap_or(LOOKBACK_NO_ROW);
+            let cache =
+                self.forward_token_internal(tokens[t], lb_row, carry, shift_hist, &mut kv_mem)?;
             let tgt = tokens[t + 1];
             if usize::from(tgt) >= self.cfg.vocab {
                 return Err(invalid("target token out of vocab"));
@@ -1870,11 +2001,21 @@ impl ButterflyV4Model {
             for (d, &dx_v) in dx.iter().enumerate().take(dim) {
                 grad.g_embeddings[base + d] += i64::from(dx_v);
             }
+            // The row was added to the same input, so it takes the same gradient.
+            let lb_row = lookback_rows.get(t).copied().unwrap_or(LOOKBACK_NO_ROW);
+            if lb_row != LOOKBACK_NO_ROW {
+                let lb_base = usize::from(lb_row) * dim;
+                for (d, &dx_v) in dx.iter().enumerate().take(dim) {
+                    grad.g_lookback_emb[lb_base + d] += i64::from(dx_v);
+                }
+            }
         }
 
         Ok((total_loss, sup_count))
     }
 
+    /// One whole sequence from a fresh state. A model with the look-back read reads within
+    /// the sequence itself.
     pub fn accumulate_sequence_grad(
         &self,
         tokens: &[u16],
@@ -1882,9 +2023,15 @@ impl ButterflyV4Model {
         grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64)> {
         let mut sess = self.new_session();
-        self.accumulate_sequence_grad_with_state(
+        let rows = if self.has_lookback() {
+            lookback_rows_for_stream(tokens, self.cfg.vocab)
+        } else {
+            Vec::new()
+        };
+        self.accumulate_sequence_grad_with_state_lookback(
             tokens,
             mask,
+            &rows,
             &mut sess.carry,
             &mut sess.shift_hist,
             false,
@@ -2240,6 +2387,30 @@ impl ButterflyV4Model {
                 &mut cursor,
             );
         }
+        // The look-back table follows the layers, at the stream position it had before the
+        // in-context read existed. A model without the table uses no position here.
+        if self.has_lookback() {
+            assert_eq!(
+                (grad.g_lookback_emb.len(), adam.m_lookback_emb.len(), adam.v_lookback_emb.len()),
+                (self.lookback_emb.len(), self.lookback_emb.len(), self.lookback_emb.len()),
+                "gradient and optimizer state must be shaped for a look-back model (zeros_for)"
+            );
+            adamw_update_slice_v4(
+                &mut self.lookback_emb,
+                &grad.g_lookback_emb,
+                &mut adam.m_lookback_emb,
+                &mut adam.v_lookback_emb,
+                lr_q8,
+                q15_lim,
+                false,
+                sparse_skip,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+        }
 
         // The read's slices come last, so nothing before them moves.
         if let (Some(kv), Some(gkv), Some(akv)) = (self.kv.as_mut(), grad.g_kv.as_ref(), adam.kv.as_mut()) {
@@ -2310,6 +2481,7 @@ impl ButterflyV4Model {
                     + dob_len(&l.ffn_out[br]);
             }
         }
+        n += self.lookback_emb.len();
         if let Some(kv) = &self.kv {
             n += kv.param_count();
         }
@@ -2342,9 +2514,17 @@ impl ButterflyV4Model {
         let (lc, lp) = self.cfg.loss_kind.code();
         out.push(lc);
         out.push(self.carry_band_code);
-        // Reserved byte 0 flags the read's block (claude-457); a model without one writes the
-        // same two zero bytes as before.
-        out.push(u8::from(self.kv.is_some()));
+        // Reserved byte 0 is a bit set of the blocks that follow the layers: bit 0 the
+        // in-context read's block (claude-457), bit 1 the conversation look-back table
+        // (claude-454). A model with neither writes the same two zero bytes as before.
+        let mut blocks = 0u8;
+        if self.kv.is_some() {
+            blocks |= UORBFY04_KV_FLAG;
+        }
+        if self.has_lookback() {
+            blocks |= UORBFY04_LOOKBACK_FLAG;
+        }
+        out.push(blocks);
         out.push(0u8);
         out.extend_from_slice(&lp.to_le_bytes());
         out.extend_from_slice(&self.step.to_le_bytes());
@@ -2397,6 +2577,8 @@ impl ButterflyV4Model {
             push_i16(&mut out, &l.pkm.key_b);
             push_i16(&mut out, &l.pkm.values);
         }
+        // The look-back table first, then the read's block: each alone keeps the place it had.
+        push_i16(&mut out, &self.lookback_emb);
         if let Some(kv) = &self.kv {
             push_i16(&mut out, &kv.norm_q12);
             push_lin(&mut out, &kv.wq);
@@ -2489,10 +2671,13 @@ impl ButterflyV4Model {
         if carry_band_nibbles(carry_band_code).is_none() {
             return Err(invalid(format!("unknown carry band code {carry_band_code}")));
         }
-        if loss_hdr[2] > 1 || loss_hdr[3] != 0 {
-            return Err(invalid("nonzero reserved padding bytes in UORBFY04 header"));
+        let block_flags = loss_hdr[2];
+        if block_flags > (UORBFY04_KV_FLAG | UORBFY04_LOOKBACK_FLAG) {
+            return Err(invalid(format!("unknown UORBFY04 block flags {block_flags}")));
         }
-        let has_kv = loss_hdr[2] == 1;
+        if loss_hdr[3] != 0 {
+            return Err(invalid("nonzero reserved padding byte in UORBFY04 header"));
+        }
         cur += 4;
         let loss_param = read_i32(&mut cur)?;
         let loss_kind = LossKind::from_code(loss_code, loss_param)?;
@@ -2618,6 +2803,27 @@ impl ButterflyV4Model {
                 },
             });
         }
+        // Two encodings of the look-back table are read. The current one sets bit 1. A file the
+        // claude-454 trainer wrote before this code met the in-context read on `main` has the
+        // value that is now bit 0, alone, and holds the table where the read's block would be.
+        // The two blocks never have the same length (`6 * vocab * dim` bytes against
+        // `dim * (10 + 6 * log2 dim)`), so the bytes left tell such a file apart.
+        let lookback_rows = lookback_table_rows(vocab);
+        let lookback_bytes = lookback_rows * dim * 2;
+        let kv_bytes = (2 * dim + 3 * (2 * shear_len + dim)) * 2;
+        let rest = body.len().saturating_sub(cur);
+        let early_lookback =
+            block_flags == UORBFY04_KV_FLAG && rest == lookback_bytes && rest != kv_bytes;
+        let has_lookback = block_flags & UORBFY04_LOOKBACK_FLAG != 0 || early_lookback;
+        let has_kv = block_flags & UORBFY04_KV_FLAG != 0 && !early_lookback;
+        let lookback_emb = if has_lookback {
+            if lookback_rows >= usize::from(LOOKBACK_NO_ROW) {
+                return Err(invalid("vocab too large for a 16-bit look-back row"));
+            }
+            read_i16_vec(&mut cur, lookback_rows * dim)?
+        } else {
+            Vec::new()
+        };
         let kv = if has_kv {
             if dim < crate::butterfly_kvread::KV_KEY_DIM {
                 return Err(invalid("UORBFY04 KV block needs dim >= 64"));
@@ -2654,6 +2860,7 @@ impl ButterflyV4Model {
             head_proj_coarse,
             head_proj_fine,
             layers,
+            lookback_emb,
             kv,
         })
     }
@@ -3025,6 +3232,8 @@ pub struct ButterflyV4FastSession {
     pub carry: Vec<Vec<i32>>,
     pub shift_hist: Vec<Vec<i32>>,
     pub tokens_seen: u64,
+    /// The conversation so far, for a model with the look-back read.
+    pub lookback: ConversationLookback,
     fwht_work: Vec<i64>,
     shift_acc: Vec<i64>,
     x: Vec<i32>,
@@ -3059,6 +3268,7 @@ impl ButterflyV4FastSession {
             h.fill(0);
         }
         self.tokens_seen = 0;
+        self.lookback.reset();
         self.kv_mem.clear();
         self.kv_last = None;
     }
@@ -3082,6 +3292,8 @@ pub struct ButterflyV4Prepared {
     coarse_admissible: [bool; HIER_COARSE],
     token_admissible: Vec<bool>,
     embeddings: Vec<i16>,
+    /// Copy of the source model look-back table; empty without the read.
+    lookback_emb: Vec<i16>,
     readout_emb: Vec<i16>,
     coarse_centroids: Vec<i16>,
     final_norm_q12: Vec<i16>,
@@ -3242,6 +3454,7 @@ impl ButterflyV4Prepared {
             coarse_admissible,
             token_admissible,
             embeddings: m.embeddings.clone(),
+            lookback_emb: m.lookback_emb.clone(),
             readout_emb: m.readout_emb.clone(),
             coarse_centroids: m.coarse_centroids.clone(),
             final_norm_q12: m.final_norm_q12.clone(),
@@ -3258,6 +3471,7 @@ impl ButterflyV4Prepared {
             carry: vec![vec![0i32; d]; self.layers.len()],
             shift_hist: vec![vec![0i32; (SHIFT_MIX_TAPS_V4 - 1) * d]; self.layers.len()],
             tokens_seen: 0,
+            lookback: ConversationLookback::new(),
             fwht_work: vec![0i64; d],
             shift_acc: vec![0i64; d],
             x: vec![0i32; d],
@@ -3301,6 +3515,19 @@ impl ButterflyV4Prepared {
         let emb = &self.embeddings[slot * dim..(slot + 1) * dim];
         for (dst, &v) in s.x.iter_mut().zip(emb) {
             *dst = i32::from(v);
+        }
+        if !self.lookback_emb.is_empty() {
+            let row = lookback_row(s.lookback.observe(token), self.cfg.vocab);
+            if row != LOOKBACK_NO_ROW {
+                let start = usize::from(row) * dim;
+                let lb = self
+                    .lookback_emb
+                    .get(start..start + dim)
+                    .ok_or_else(|| invalid("look-back row outside the model table"))?;
+                for (dst, &v) in s.x.iter_mut().zip(lb) {
+                    *dst += i32::from(v);
+                }
+            }
         }
         fwht_inplace_q15_with_scratch(&mut s.x, &mut s.fwht_work)?;
 
@@ -4246,6 +4473,337 @@ mod tests {
             "unbanded fingerprints moved: bytes {bytes_fp:#018x}, carry {carry_fp:#018x}"
         );
     }
+
+    /// A look-back model whose table rows are small, non-zero and reproducible.
+    fn lookback_model() -> ButterflyV4Model {
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        m.enable_lookback().unwrap();
+        let mut state = 0x1234_5678_9abc_def0u64;
+        for v in &mut m.lookback_emb {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            *v = ((state >> 33) % 6000) as i16 - 3000;
+        }
+        m
+    }
+
+    #[test]
+    fn v4_lookback_zero_table_changes_no_output_and_roundtrips() {
+        let plain = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let mut with = plain.clone();
+        assert!(!with.has_lookback());
+        with.enable_lookback().unwrap();
+        assert!(with.has_lookback());
+        assert_eq!(with.lookback_emb.len(), 3 * 256 * 32);
+        assert_eq!(with.param_count(), plain.param_count() + 3 * 256 * 32);
+
+        let (mut s_plain, mut s_with) = (plain.new_session(), with.new_session());
+        for &tok in &[0u16, 10, 20, 30, 40, 10, 20, 30, 41, 10, 20] {
+            let a = plain.step(tok, &mut s_plain).unwrap();
+            let b = with.step(tok, &mut s_with).unwrap();
+            assert_eq!(a.greedy_token, b.greedy_token);
+            assert_eq!(a.hidden_coarse_q15, b.hidden_coarse_q15);
+            assert_eq!(a.hidden_fine_q15, b.hidden_fine_q15);
+            assert_eq!(s_plain.carry, s_with.carry);
+        }
+
+        let plain_bytes = plain.to_bytes();
+        let with_bytes = with.to_bytes();
+        assert_eq!(with_bytes.len(), plain_bytes.len() + 2 * 3 * 256 * 32);
+        assert_eq!(ButterflyV4Model::from_bytes(&with_bytes).unwrap(), with);
+        let reloaded_plain = ButterflyV4Model::from_bytes(&plain_bytes).unwrap();
+        assert!(!reloaded_plain.has_lookback());
+        assert_eq!(reloaded_plain, plain);
+    }
+
+    /// `bytes` with header byte 38 set to `flags` and the checksum that covers it rewritten.
+    fn with_block_flags(bytes: &[u8], flags: u8) -> Vec<u8> {
+        let mut out = bytes.to_vec();
+        out[38] = flags;
+        let n = out.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&out[..n]);
+        out[n..].copy_from_slice(&sum.to_le_bytes());
+        out
+    }
+
+    #[test]
+    fn v4_lookback_codec_sets_its_own_bit_and_reads_the_earlier_encoding() {
+        assert_eq!(UORBFY04_LOOKBACK_FLAG & UORBFY04_KV_FLAG, 0, "two blocks need two bits");
+        let m = lookback_model();
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_LOOKBACK_FLAG);
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+
+        // The encoding the claude-454 trainer wrote before it met the in-context read: the
+        // same payload under the value that read's block now has.
+        let early = with_block_flags(&bytes, UORBFY04_KV_FLAG);
+        let from_early = ButterflyV4Model::from_bytes(&early).unwrap();
+        assert_eq!(from_early, m);
+        assert!(from_early.kv.is_none());
+        assert_eq!(from_early.to_bytes(), bytes, "a re-save writes the current encoding");
+
+        // An unknown bit is refused, and so is the look-back bit on a file with no table.
+        assert!(ButterflyV4Model::from_bytes(&with_block_flags(&bytes, 4)).is_err());
+        let mut plain = m.clone();
+        plain.lookback_emb = Vec::new();
+        let lie = with_block_flags(&plain.to_bytes(), UORBFY04_LOOKBACK_FLAG);
+        assert!(ButterflyV4Model::from_bytes(&lie).is_err());
+    }
+
+    #[test]
+    fn v4_lookback_table_and_in_context_read_work_in_one_model() {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261130,
+        };
+        let plain = ButterflyV4Model::new(cfg).unwrap();
+        let mut m = plain.clone();
+        m.enable_lookback().unwrap();
+        for (i, v) in m.lookback_emb.iter_mut().enumerate() {
+            *v = ((i * 37) % 5001) as i16 - 2500;
+        }
+        m.enable_kv_read(77).unwrap();
+        for (d, g) in m.kv.as_mut().unwrap().o_gain_q12.iter_mut().enumerate() {
+            *g = 2000 + (d as i16) * 8;
+        }
+        let kv_params = m.kv.as_ref().unwrap().param_count();
+        assert_eq!(m.param_count(), plain.param_count() + m.lookback_emb.len() + kv_params);
+
+        // One file holds both blocks, the table first, and reloads to the same model.
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_KV_FLAG | UORBFY04_LOOKBACK_FLAG);
+        assert_eq!(
+            bytes.len(),
+            plain.to_bytes().len() + 2 * (m.lookback_emb.len() + kv_params)
+        );
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+
+        // The reference step and the prepared engine agree with both reads live.
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        let tokens: [u16; 22] = [
+            5, 12, 33, 7, 19, 44, 12, 33, 9, 21, 5, 12, 33, 7, 88, 3, 19, 44, 12, 33, 7, 1,
+        ];
+        for &t in &tokens {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+            assert_eq!(o.hidden_coarse_q15, f.last_hidden_coarse_q15());
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15());
+        }
+        assert_eq!(s.kv_mem, f.kv_mem);
+
+        // Gradient and optimizer state are shaped for both.
+        let grad = ButterflyV4Grad::zeros_for(&m);
+        assert_eq!(grad.g_lookback_emb.len(), m.lookback_emb.len());
+        assert!(grad.g_kv.is_some());
+        let adam = ButterflyV4AdamState::zeros_for(&m);
+        assert_eq!(adam.m_lookback_emb.len(), m.lookback_emb.len());
+        assert_eq!(adam.v_lookback_emb.len(), m.lookback_emb.len());
+        assert!(adam.kv.is_some());
+    }
+
+    #[test]
+    fn v4_lookback_prepared_matches_step_and_differs_only_after_a_read() {
+        let m = lookback_model();
+        let mut without = m.clone();
+        without.lookback_emb.clear();
+        let seq = [0u16, 10, 20, 30, 40, 10, 20, 31, 12, 10, 20, 30, 0, 10, 20];
+        let rows = lookback_rows_for_stream(&seq, m.cfg.vocab);
+        let first_read = rows.iter().position(|&r| r != LOOKBACK_NO_ROW).unwrap();
+        assert_eq!(first_read, 6);
+
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s_ref, mut s_fast, mut s_without) =
+            (m.new_session(), prep.new_session(), without.new_session());
+        for (t, &tok) in seq.iter().enumerate() {
+            if tok == 0 && t > 0 {
+                s_ref.reset();
+                s_fast.reset();
+                s_without.reset();
+            }
+            let out = m.step(tok, &mut s_ref).unwrap();
+            let fast = prep.step_greedy(tok, &mut s_fast).unwrap();
+            assert_eq!(fast, out.greedy_token, "position {t}");
+            assert_eq!(s_fast.last_hidden_coarse_q15(), out.hidden_coarse_q15.as_slice());
+            assert_eq!(s_fast.last_hidden_fine_q15(), out.hidden_fine_q15.as_slice());
+            assert_eq!(s_fast.carry, s_ref.carry);
+            assert_eq!(s_fast.shift_hist, s_ref.shift_hist);
+
+            let plain = without.step(tok, &mut s_without).unwrap();
+            if t < first_read {
+                assert_eq!(plain.hidden_coarse_q15, out.hidden_coarse_q15, "position {t}");
+            } else if t == first_read {
+                assert_ne!(plain.hidden_coarse_q15, out.hidden_coarse_q15);
+            }
+        }
+        // The new conversation read nothing from the one before it.
+        assert_eq!(rows[13], LOOKBACK_NO_ROW);
+        assert_eq!(rows[14], LOOKBACK_NO_ROW);
+        assert_eq!(ButterflyV4Model::from_bytes(&m.to_bytes()).unwrap(), m);
+    }
+
+    /// The next conversation starts without the start token, so only `reset` can stop it
+    /// from reading the one before.
+    #[test]
+    fn v4_lookback_reset_forgets_the_conversation_in_both_sessions() {
+        let m = lookback_model();
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut used, mut used_fast) = (m.new_session(), prep.new_session());
+        for &tok in &[0u16, 10, 20, 30, 40, 10, 20] {
+            m.step(tok, &mut used).unwrap();
+            prep.step_greedy(tok, &mut used_fast).unwrap();
+        }
+        used.reset();
+        used_fast.reset();
+        let (mut fresh, mut fresh_fast) = (m.new_session(), prep.new_session());
+        for (t, &tok) in [10u16, 20, 30, 10].iter().enumerate() {
+            let after_reset = m.step(tok, &mut used).unwrap();
+            let never_used = m.step(tok, &mut fresh).unwrap();
+            assert_eq!(
+                after_reset.hidden_coarse_q15, never_used.hidden_coarse_q15,
+                "reference session, position {t}"
+            );
+            prep.step_greedy(tok, &mut used_fast).unwrap();
+            prep.step_greedy(tok, &mut fresh_fast).unwrap();
+            assert_eq!(
+                used_fast.last_hidden_coarse_q15(),
+                fresh_fast.last_hidden_coarse_q15(),
+                "prepared session, position {t}"
+            );
+        }
+    }
+
+    #[test]
+    fn v4_lookback_training_entry_without_rows_is_refused() {
+        let m = lookback_model();
+        let seq = [0u16, 10, 20, 30, 10, 20, 40];
+        let mask = [1u8; 7];
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut s = m.new_session();
+        let no_rows = m.accumulate_sequence_grad_with_state(
+            &seq,
+            &mask,
+            &mut s.carry,
+            &mut s.shift_hist,
+            true,
+            0,
+            &mut grad,
+        );
+        assert!(no_rows.is_err(), "the table would have trained as off");
+        assert!(m.accumulate_sequence_grad(&seq, &mask, &mut grad).is_ok());
+    }
+
+    /// Adding a table row to a token's input is the same computation as giving that position
+    /// a token of its own whose embedding is the sum. So the loss and every gradient must
+    /// agree exactly with that stand-in model, and the row's gradient must be the stand-in
+    /// token's embedding gradient.
+    #[test]
+    fn v4_lookback_gradient_equals_the_summed_embedding_stand_in() {
+        let with = lookback_model();
+        let dim = with.cfg.dim;
+        let seq = [0u16, 10, 20, 30, 40, 50, 10, 20, 60];
+        let read_at = 7usize;
+        let rows = lookback_rows_for_stream(&seq, with.cfg.vocab);
+        let row = rows[read_at];
+        assert_eq!(usize::from(row), 30, "ending `10 20` was followed by 30");
+        assert!(rows.iter().enumerate().all(|(t, &r)| t == read_at || r == LOOKBACK_NO_ROW));
+        // The position that carries the row is never a supervised target, so swapping its
+        // token for the stand-in changes no loss term.
+        let mut mask = vec![1u8; seq.len()];
+        mask[read_at] = 0;
+
+        let stand_in_tok = 99u16;
+        let mut stand_in = with.clone();
+        stand_in.lookback_emb.clear();
+        let from = usize::from(with.vocab_perm[usize::from(seq[read_at])]) * dim;
+        let to = usize::from(with.vocab_perm[usize::from(stand_in_tok)]) * dim;
+        let lb = usize::from(row) * dim;
+        for d in 0..dim {
+            let sum = i32::from(with.embeddings[from + d]) + i32::from(with.lookback_emb[lb + d]);
+            stand_in.embeddings[to + d] = i16::try_from(sum).unwrap();
+        }
+        let mut stand_in_seq = seq;
+        stand_in_seq[read_at] = stand_in_tok;
+
+        let mut g_with = ButterflyV4Grad::zeros_for(&with);
+        let (mut carry, mut hist) = {
+            let s = with.new_session();
+            (s.carry, s.shift_hist)
+        };
+        let loss_with = with
+            .accumulate_sequence_grad_with_state_lookback(
+                &seq, &mask, &rows, &mut carry, &mut hist, true, 0, &mut g_with,
+            )
+            .unwrap();
+        let mut g_stand = ButterflyV4Grad::zeros(stand_in.cfg);
+        let mut s = stand_in.new_session();
+        let loss_stand = stand_in
+            .accumulate_sequence_grad_with_state(
+                &stand_in_seq, &mask, &mut s.carry, &mut s.shift_hist, true, 0, &mut g_stand,
+            )
+            .unwrap();
+        assert_eq!(loss_with, loss_stand);
+        assert_eq!(carry, s.carry);
+
+        let row_grad = &g_with.g_lookback_emb[lb..lb + dim];
+        assert_eq!(row_grad, &g_stand.g_embeddings[to..to + dim]);
+        assert!(row_grad.iter().any(|&g| g != 0), "the read row took no gradient");
+        for (i, &g) in g_with.g_lookback_emb.iter().enumerate() {
+            assert!(g == 0 || (lb..lb + dim).contains(&i), "gradient on an unread row");
+        }
+        for d in 0..dim {
+            assert_eq!(
+                g_with.g_embeddings[from + d],
+                g_stand.g_embeddings[from + d] + g_stand.g_embeddings[to + d]
+            );
+        }
+        assert_eq!(g_with.g_readout_emb, g_stand.g_readout_emb);
+        assert_eq!(g_with.g_final_norm, g_stand.g_final_norm);
+        assert_eq!(g_with.g_layers[0].g_norm1, g_stand.g_layers[0].g_norm1);
+        assert_eq!(g_with.g_layers[1].g_pkm_values, g_stand.g_layers[1].g_pkm_values);
+
+        // The convenience entry point computes the same rows from the sequence itself.
+        let mut g_auto = ButterflyV4Grad::zeros_for(&with);
+        let loss_auto = with.accumulate_sequence_grad(&seq, &mask, &mut g_auto).unwrap();
+        assert_eq!(loss_auto, loss_with);
+        assert_eq!(g_auto.g_lookback_emb, g_with.g_lookback_emb);
+    }
+
+    #[test]
+    fn v4_lookback_adamw_moves_only_the_rows_that_were_read() {
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        m.enable_lookback().unwrap();
+        let dim = m.cfg.dim;
+        let seq = [0u16, 10, 20, 30, 40, 50, 10, 20, 60];
+        let mask = vec![1u8; seq.len()];
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut adam = ButterflyV4AdamState::zeros_for(&m);
+        m.accumulate_sequence_grad(&seq, &mask, &mut grad).unwrap();
+        m.apply_adamw_step(&grad, &mut adam, 8192, 20, 16, true, false, 7);
+        let lb = 30 * dim;
+        assert!(m.lookback_emb[lb..lb + dim].iter().any(|&v| v != 0));
+        for (i, &v) in m.lookback_emb.iter().enumerate() {
+            assert!(v == 0 || (lb..lb + dim).contains(&i), "an unread row moved");
+        }
+        // A model without the read still steps with the plain constructors.
+        let mut plain = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let mut g = ButterflyV4Grad::zeros(plain.cfg);
+        let mut a = ButterflyV4AdamState::zeros(plain.cfg);
+        plain.accumulate_sequence_grad(&seq, &mask, &mut g).unwrap();
+        plain.apply_adamw_step(&g, &mut a, 8192, 20, 16, true, false, 7);
+        assert!(!plain.has_lookback());
+    }
 }
 
 #[cfg(test)]
@@ -4351,7 +4909,8 @@ mod kv_tests {
         let pb = plain.to_bytes();
         assert_eq!(pb[38], 0);
         assert_eq!(pb.len() + 2 * m.kv.as_ref().unwrap().param_count(), bytes.len());
-        // A flag of 2 is refused even with a fixed checksum.
+        // A flag of 2 names the look-back table, which this file does not hold: refused even
+        // with a fixed checksum.
         let mut bad = bytes.clone();
         bad[38] = 2;
         let n = bad.len() - 8;

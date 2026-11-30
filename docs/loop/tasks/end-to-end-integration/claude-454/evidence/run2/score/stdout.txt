@@ -1,0 +1,52 @@
+# I8: client trace against the trainer's free-run function, per file
+I8 lb equal=20 of=20
+I8 c0 equal=20 of=20
+# zero-table: lb replies that change when the table is set to zero in memory
+ZERO_TABLE lb changed=18 of=20
+# bar 2: do the pair's emitted tokens differ
+BAR2 lb a1-far-azure a2-far-crimson differ
+BAR2 lb d1-far-volcano d2-far-cats same
+BAR2 c0 a1-far-azure a2-far-crimson same
+BAR2 c0 d1-far-volcano d2-far-cats same
+# off-panel: answer = own value present, mate's absent, last user message not echoed
+# near = fact and question in one message (file name has one-message); far = every other
+# numbers dropped by check I11 (their value is in the fine-tune slice): 07
+OFFPANEL lb 01a-job-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL lb 01b-job-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL lb 02a-job-two-turns-back kind=far own=no mate=no echo=no answer=no
+OFFPANEL lb 02b-job-two-turns-back kind=far own=no mate=no echo=no answer=no
+OFFPANEL lb 03a-dog-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL lb 03b-dog-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL lb 04a-food-next-turn kind=far own=no mate=no echo=no answer=no
+OFFPANEL lb 04b-food-next-turn kind=far own=no mate=no echo=no answer=no
+OFFPANEL lb 05a-password-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL lb 05b-password-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL lb 06a-born-three-turns-back kind=far own=no mate=no echo=no answer=no
+OFFPANEL lb 06b-born-three-turns-back kind=far own=no mate=no echo=no answer=no
+OFFPANEL lb 07a-locker-one-message kind=near own=no mate=no echo=no answer=no DROPPED_BY_I11 not counted
+OFFPANEL lb 07b-locker-one-message kind=near own=no mate=no echo=no answer=no DROPPED_BY_I11 not counted
+OFFPANEL lb 08a-name-next-turn kind=far own=no mate=no echo=no answer=no
+OFFPANEL lb 08b-name-next-turn kind=far own=no mate=no echo=no answer=no
+OFFPANEL_TOTAL lb answers=0 of=14
+NEAR lb answers=0 of=6
+FAR lb answers=0 of=8
+OFFPANEL c0 01a-job-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL c0 01b-job-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL c0 02a-job-two-turns-back kind=far own=no mate=no echo=no answer=no
+OFFPANEL c0 02b-job-two-turns-back kind=far own=no mate=no echo=no answer=no
+OFFPANEL c0 03a-dog-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL c0 03b-dog-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL c0 04a-food-next-turn kind=far own=no mate=no echo=no answer=no
+OFFPANEL c0 04b-food-next-turn kind=far own=no mate=no echo=no answer=no
+OFFPANEL c0 05a-password-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL c0 05b-password-one-message kind=near own=no mate=no echo=no answer=no
+OFFPANEL c0 06a-born-three-turns-back kind=far own=no mate=no echo=no answer=no
+OFFPANEL c0 06b-born-three-turns-back kind=far own=no mate=no echo=no answer=no
+OFFPANEL c0 07a-locker-one-message kind=near own=no mate=no echo=no answer=no DROPPED_BY_I11 not counted
+OFFPANEL c0 07b-locker-one-message kind=near own=no mate=no echo=no answer=no DROPPED_BY_I11 not counted
+OFFPANEL c0 08a-name-next-turn kind=far own=no mate=no echo=no answer=no
+OFFPANEL c0 08b-name-next-turn kind=far own=no mate=no echo=no answer=no
+OFFPANEL_TOTAL c0 answers=0 of=14
+NEAR c0 answers=0 of=6
+FAR c0 answers=0 of=8
+SCORE_DONE /home/callard/work/claude/c454/out/score-run2-20261130T100123Z

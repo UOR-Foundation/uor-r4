@@ -1,0 +1,20 @@
+# [claude] claude-454: the pretrain lines of the first launch (run1), kept for check I10 of SHEET.md.
+# run1 was stopped by its own session at 2026-11-30T05:08:51Z (ORDER Amendment 5). Nothing here is a result.
+# Source: gpu0.log (control c0) and gpu1.log (look-back lb) of /workspace/uor-r4/runs/20261130-claude-454-run1.
+# SHA-256 of the two logs as saved on Wick:
+#   578d555cad0ae047932a42cf176860e687e98bd4a243229b37cba166be68cb06  ./20261130-claude-454-run1/gpu0.log
+#   110622fb1f8e9dcb75bf75e1f24bd7ad07b55db114997a530fb44bf18e6218a8  ./20261130-claude-454-run1/gpu1.log
+## gpu0.log
+[v4 stage 0] chat-v0-p2=4920893 E1_all=7362138 E1_nov=4675180 params=10863104 bytes=21734468 D=1024 L=6 ReGLU=4 H=8 sk=16
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 100/1145 gstep=100] win_loss_q15=1161356 st_loss_q15=1161356 tok/s=18291 lr_q8=4352
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 200/1145 gstep=200] win_loss_q15=490192 st_loss_q15=825773 tok/s=18310 lr_q8=8192
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 300/1145 gstep=300] win_loss_q15=370492 st_loss_q15=674014 tok/s=18379 lr_q8=7825
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 400/1145 gstep=400] win_loss_q15=315620 st_loss_q15=584415 tok/s=18429 lr_q8=7458
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 500/1145 gstep=500] win_loss_q15=288880 st_loss_q15=525307 tok/s=18461 lr_q8=7090
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 600/1145 gstep=600] win_loss_q15=267935 st_loss_q15=482412 tok/s=18482 lr_q8=6723
+## gpu1.log
+[v4 stage 0] chat-v0-p2=4920893 E1_all=7362138 E1_nov=4675180 params=23446016 bytes=46900292 D=1024 L=6 ReGLU=4 H=8 sk=16
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 100/1145 gstep=100] win_loss_q15=1144609 st_loss_q15=1144609 tok/s=17776 lr_q8=4352
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 200/1145 gstep=200] win_loss_q15=477018 st_loss_q15=810812 tok/s=17795 lr_q8=8192
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 300/1145 gstep=300] win_loss_q15=355339 st_loss_q15=658990 tok/s=17846 lr_q8=7825
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 400/1145 gstep=400] win_loss_q15=295373 st_loss_q15=568085 tok/s=17889 lr_q8=7458
