@@ -196,6 +196,9 @@ pub struct KvCopyGate {
     pub w: Vec<i16>,
     /// The bias, Q14, as a one-element slice so the optimizer treats it like any other row.
     pub b_q14: Vec<i16>,
+    /// The advancing copy (claude-463): after a copied token the votes step to the next entry
+    /// of the passage instead of coming from the query (see [`kv_advance_cursor`]).
+    pub advance: bool,
 }
 
 impl KvCopyGate {
@@ -204,6 +207,7 @@ impl KvCopyGate {
         Self {
             w: vec![0; dim],
             b_q14: vec![KV_GATE_BIAS_INIT_Q14],
+            advance: false,
         }
     }
 }
@@ -229,13 +233,50 @@ pub fn kv_mix(s: i32, copy: i32, g: i32) -> i32 {
 /// The head slot and weight of every pick, in pick order (a zero weight adds nothing forward,
 /// but its pick still has a gradient).
 /// `vocab_perm[token]` is the token's slot; its cell is `slot / 64`, its place `slot % 64`.
+///
+/// With the advancing copy (claude-463), a step whose cursor is not empty votes with its
+/// cursor entries instead, one slot per cursor entry, and its picks get no copy gradient.
 pub fn kv_copy_slots(cache: &KvStepCache, mem: &KvMemory, vocab_perm: &[u16]) -> Vec<(usize, i32)> {
+    let slot = |e: usize| usize::from(vocab_perm[usize::from(mem.tokens[e])]);
+    if !cache.cursor.is_empty() {
+        return cache.cursor.iter().map(|&(e, w)| (slot(e), w)).collect();
+    }
     cache
         .picked
         .iter()
         .zip(&cache.p)
-        .map(|(&e, &p)| (usize::from(vocab_perm[usize::from(mem.tokens[e])]), p))
+        .map(|(&e, &p)| (slot(e), p))
         .collect()
+}
+
+/// The advancing copy's cursor at step `step`, whose input token is `tok` (claude-463).
+///
+/// Every vote `(e, w)` the last step kept moves to `(e + 1, w)` when the token just fed in
+/// is the token entry `e` voted for, and entry `e + 1` is visible, is the next step of the
+/// same passage, and is older than this step's own entry. The surviving weights are rescaled
+/// to Q15 one with floor division, so the cursor's weights sum to at most `32768` and at
+/// least `32768 - (len - 1)`. Pure integer; no gradient flows through it.
+pub fn kv_advance_cursor(mem: &KvMemory, step: usize, tok: u16) -> Vec<(usize, i32)> {
+    let mut cur: Vec<(usize, i32)> = Vec::new();
+    for &(e, w) in &mem.prev_votes {
+        let n = e + 1;
+        if w > 0
+            && mem.tokens[e] == tok
+            && n < mem.tokens.len()
+            && n >= mem.start
+            && mem.entry_step[n] == mem.entry_step[e] + 1
+            && mem.entry_step[n] < step
+        {
+            cur.push((n, w));
+        }
+    }
+    let sum: i64 = cur.iter().map(|&(_, w)| i64::from(w)).sum();
+    if sum > 0 {
+        for (_, w) in &mut cur {
+            *w = kv_floor_div(i64::from(*w) * KV_ONE_Q15, sum) as i32;
+        }
+    }
+    cur
 }
 
 /// Copy score of each coarse cell: the sum of the weights of the picks whose token is in it.
@@ -313,6 +354,9 @@ pub struct KvMemory {
     pub prev_key: Option<[i32; KV_KEY_DIM]>,
     /// Steps taken through this memory (the next step's index).
     pub steps: usize,
+    /// The last step's copy votes as `(entry, weight)`, kept only by the advancing copy
+    /// (claude-463); empty otherwise.
+    pub prev_votes: Vec<(usize, i32)>,
 }
 
 impl KvMemory {
@@ -325,6 +369,7 @@ impl KvMemory {
     pub fn reset_keep(&mut self) {
         self.start = self.keys.len();
         self.prev_key = None;
+        self.prev_votes.clear();
     }
 
     /// Number of entries visible to the next read.
@@ -355,6 +400,9 @@ pub struct KvStepCache {
     /// The copy gate after and before its clamp (`0, 0` without a pointer).
     pub g: i32,
     pub g_pre: i64,
+    /// The advancing copy's cursor `(entry, weight)` (claude-463). When it is not empty the
+    /// step's copy votes come from it instead of from the picks.
+    pub cursor: Vec<(usize, i32)>,
 }
 
 /// One step of the read. `x` holds the trunk output on entry and the residual after the read
@@ -409,6 +457,26 @@ pub fn kv_forward(
         Some(gate) => kv_copy_gate(gate, &n),
         None => (0, 0),
     };
+    // The advancing copy (claude-463): step the last votes along the passage, then keep this
+    // step's votes (the cursor if any survived, else the picks) for the next step.
+    let advance = kv.copy.as_ref().is_some_and(|gate| gate.advance);
+    let cursor = if advance {
+        kv_advance_cursor(mem, step, tok)
+    } else {
+        Vec::new()
+    };
+    if advance {
+        mem.prev_votes = if cursor.is_empty() {
+            picked
+                .iter()
+                .zip(&p)
+                .filter(|&(_, &w)| w > 0)
+                .map(|(&e, &w)| (e, w))
+                .collect()
+        } else {
+            cursor.clone()
+        };
+    }
 
     Ok(KvStepCache {
         step,
@@ -428,6 +496,7 @@ pub fn kv_forward(
         r,
         g,
         g_pre,
+        cursor,
     })
 }
 
@@ -518,7 +587,13 @@ pub fn kv_backward_step(
             for d in 0..dim {
                 acc += i64::from(dr[d]) * i64::from(u[d]);
             }
-            *dpi = round_shift_i64(acc, 15) + copy.map_or(0, |c| c.dp[i]);
+            // A cursor step votes with its cursor, so its picks get no copy gradient (claude-463).
+            let copy_dp = if cache.cursor.is_empty() {
+                copy.map_or(0, |c| c.dp[i])
+            } else {
+                0
+            };
+            *dpi = round_shift_i64(acc, 15) + copy_dp;
         }
         let mean = kv_floor_div(dp.iter().sum::<i64>(), k as i64);
         for i in 0..k {
@@ -662,5 +737,59 @@ mod tests {
         kv_residual_add(&mut x, &[2048, 0], &[3, 0]);
         // (2048*3 + 2048) >> 12 = 2.
         assert_eq!(x, [12, 0]);
+    }
+
+    // -----------------------------------------------------------------------
+    // The advancing copy (claude-463).
+    // -----------------------------------------------------------------------
+
+    /// Two passages: entries 0..4 are steps 1..4, entries 4..6 are steps 6..7 (a break).
+    fn cursor_mem(votes: Vec<(usize, i32)>) -> KvMemory {
+        KvMemory {
+            tokens: vec![10, 11, 12, 13, 20, 21],
+            entry_step: vec![1, 2, 3, 4, 6, 7],
+            prev_votes: votes,
+            steps: 9,
+            ..KvMemory::default()
+        }
+    }
+
+    #[test]
+    fn kv_advance_cursor_steps_only_on_a_matching_token() {
+        let mem = cursor_mem(vec![(0, 20000), (4, 12768)]);
+        assert_eq!(kv_advance_cursor(&mem, 9, 10), vec![(1, 32768)]);
+        assert_eq!(kv_advance_cursor(&mem, 9, 20), vec![(5, 32768)]);
+        assert!(kv_advance_cursor(&mem, 9, 99).is_empty());
+    }
+
+    #[test]
+    fn kv_advance_cursor_drops_a_passage_break_a_hidden_entry_and_this_steps_entry() {
+        // Entry 3 is step 4 and entry 4 is step 6: not the next step of the same passage.
+        assert!(kv_advance_cursor(&cursor_mem(vec![(3, 32768)]), 9, 13).is_empty());
+        // A BOS reset hid entry 2.
+        let mut hidden = cursor_mem(vec![(1, 32768)]);
+        hidden.start = 3;
+        assert!(kv_advance_cursor(&hidden, 9, 11).is_empty());
+        hidden.start = 2;
+        assert_eq!(kv_advance_cursor(&hidden, 9, 11), vec![(2, 32768)]);
+        // Entry 5 is step 7: at step 7 it is this step's own entry, at step 8 it is history.
+        let own = cursor_mem(vec![(4, 32768)]);
+        assert!(kv_advance_cursor(&own, 7, 20).is_empty());
+        assert_eq!(kv_advance_cursor(&own, 8, 20), vec![(5, 32768)]);
+        // The last entry has no successor.
+        assert!(kv_advance_cursor(&cursor_mem(vec![(5, 32768)]), 9, 21).is_empty());
+    }
+
+    #[test]
+    fn kv_advance_cursor_rescales_exactly_to_q15_one_and_skips_zero_weights() {
+        // floor(32768 / 3) = 10922 and floor(65536 / 3) = 21845; the zero weight is dropped.
+        let mem = cursor_mem(vec![(0, 1), (0, 2), (2, 0)]);
+        assert_eq!(kv_advance_cursor(&mem, 9, 10), vec![(1, 10922), (1, 21845)]);
+        let mem = cursor_mem(vec![(0, 5), (4, 7)]);
+        assert!(kv_advance_cursor(&mem, 9, 12).is_empty());
+        // `reset_keep` forgets the carried votes.
+        let mut m = cursor_mem(vec![(0, 32768)]);
+        m.reset_keep();
+        assert!(m.prev_votes.is_empty());
     }
 }

@@ -409,6 +409,11 @@ pub mod gpu {
             let d_shift_state = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
             let d_dh_carry_ws = stream.alloc_zeros::<i32>(carry_elems).map_err(|e| e.to_string())?;
             let d_dshift_ws = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
+            // The advancing copy (claude-463) has no CUDA mirror yet: refuse it, never run it
+            // as the plain pointer.
+            if model.kv.as_ref().and_then(|k| k.copy.as_ref()).is_some_and(|g| g.advance) {
+                return Err("the advancing copy (claude-463) has no CUDA mirror yet".to_string());
+            }
             // 1 = the read (claude-457); 3 = the read with its copy pointer (claude-459).
             let kv_on = match model.kv.as_ref() {
                 None => 0u32,

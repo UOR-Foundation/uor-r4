@@ -50,6 +50,9 @@ pub const UORBFY04_KV_FLAG: u8 = 1;
 pub const UORBFY04_LOOKBACK_FLAG: u8 = 2;
 /// Header block bit 2: the read carries the pointer's copy gate (claude-459). Needs bit 0.
 pub const UORBFY04_COPY_FLAG: u8 = 4;
+/// Header block bit 3: the copy pointer advances along the passage (claude-463). Needs bit 2.
+/// It adds no bytes: the flag is the whole of the change to the file.
+pub const UORBFY04_ADVANCE_FLAG: u8 = 8;
 pub const UORBFY04_VERSION: u32 = 1;
 
 /// Carry band code `0`: no bands. It writes the header byte every earlier artifact has.
@@ -1125,6 +1128,21 @@ impl ButterflyV4Model {
             return Err(invalid("model already has a copy pointer"));
         }
         kv.copy = Some(KvCopyGate::new(dim));
+        Ok(())
+    }
+
+    /// Turns on the advancing copy (claude-463): after a copied token the pointer's votes step
+    /// to the next entry of the passage instead of coming from the query. Adds no parameters.
+    pub fn enable_advancing_copy(&mut self) -> Result<()> {
+        let gate = self
+            .kv
+            .as_mut()
+            .and_then(|kv| kv.copy.as_mut())
+            .ok_or_else(|| invalid("the advancing copy needs the copy pointer"))?;
+        if gate.advance {
+            return Err(invalid("the copy pointer already advances"));
+        }
+        gate.advance = true;
         Ok(())
     }
 
@@ -2689,6 +2707,15 @@ impl ButterflyV4Model {
         if self.kv.as_ref().is_some_and(|kv| kv.copy.is_some()) {
             blocks |= UORBFY04_COPY_FLAG;
         }
+        // Bit 3: the pointer advances along the passage (claude-463).
+        if self
+            .kv
+            .as_ref()
+            .and_then(|kv| kv.copy.as_ref())
+            .is_some_and(|g| g.advance)
+        {
+            blocks |= UORBFY04_ADVANCE_FLAG;
+        }
         out.push(blocks);
         out.push(0u8);
         out.extend_from_slice(&lp.to_le_bytes());
@@ -2841,10 +2868,17 @@ impl ButterflyV4Model {
             return Err(invalid(format!("unknown carry band code {carry_band_code}")));
         }
         let block_flags = loss_hdr[2];
-        if block_flags > (UORBFY04_KV_FLAG | UORBFY04_LOOKBACK_FLAG | UORBFY04_COPY_FLAG)
+        if block_flags
+            > (UORBFY04_KV_FLAG
+                | UORBFY04_LOOKBACK_FLAG
+                | UORBFY04_COPY_FLAG
+                | UORBFY04_ADVANCE_FLAG)
             || (block_flags & UORBFY04_COPY_FLAG != 0 && block_flags & UORBFY04_KV_FLAG == 0)
+            || (block_flags & UORBFY04_ADVANCE_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
         {
-            return Err(invalid(format!("unknown UORBFY04 block flags {block_flags}")));
+            return Err(invalid(format!(
+                "unknown UORBFY04 block flags {block_flags}"
+            )));
         }
         if loss_hdr[3] != 0 {
             return Err(invalid("nonzero reserved padding byte in UORBFY04 header"));
@@ -3007,7 +3041,11 @@ impl ButterflyV4Model {
             let copy = if block_flags & UORBFY04_COPY_FLAG != 0 {
                 let w = read_i16_vec(&mut cur, dim)?;
                 let b_q14 = read_i16_vec(&mut cur, 1)?;
-                Some(KvCopyGate { w, b_q14 })
+                Some(KvCopyGate {
+                    w,
+                    b_q14,
+                    advance: block_flags & UORBFY04_ADVANCE_FLAG != 0,
+                })
             } else {
                 None
             };
@@ -5384,5 +5422,199 @@ mod kv_tests {
         check("kv.wq.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_out.shears, &gkv.wq.b_out, 3);
         check("kv.wk.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out, 3);
         check("kv.wq.b_in", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in, 3);
+    }
+
+    // -----------------------------------------------------------------------
+    // The advancing copy (claude-463).
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn advancing_copy_codec_is_one_flag_bit_and_needs_the_pointer() {
+        let plain = live_copy_model();
+        let mut m = plain.clone();
+        m.enable_advancing_copy().unwrap();
+        assert!(
+            m.enable_advancing_copy().is_err(),
+            "enabling twice is refused"
+        );
+        let bytes = m.to_bytes();
+        assert_eq!(
+            bytes[38],
+            UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG | UORBFY04_ADVANCE_FLAG
+        );
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        // The flag is the whole change: same length, same bytes but the flag and the checksum.
+        let pb = plain.to_bytes();
+        let n = bytes.len() - 8;
+        assert_eq!(pb.len(), bytes.len());
+        assert_eq!(pb[38], UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG);
+        assert_eq!(pb[..38], bytes[..38]);
+        assert_eq!(pb[39..n], bytes[39..n]);
+        // The advance bit without the copy bit is refused, even with a fixed checksum.
+        for flags in [
+            UORBFY04_KV_FLAG | UORBFY04_ADVANCE_FLAG,
+            UORBFY04_ADVANCE_FLAG,
+        ] {
+            let mut bad = bytes.clone();
+            bad[38] = flags;
+            let sum = ButterflyV4Model::fnv1a_64(&bad[..n]);
+            bad[n..].copy_from_slice(&sum.to_le_bytes());
+            assert!(
+                ButterflyV4Model::from_bytes(&bad).is_err(),
+                "flags {flags} accepted"
+            );
+        }
+        // The advancing copy needs the pointer.
+        assert!(live_kv_model().enable_advancing_copy().is_err());
+    }
+
+    /// A full gate (`g = 32768`) and a key planted on the cue's query make the first copied
+    /// token the passage's first token. With the advancing copy every later token is the next
+    /// token of the passage, reference and prepared alike; without it each step re-queries.
+    #[test]
+    fn advancing_copy_copies_a_whole_planted_span_reference_and_prepared() {
+        let mut base = live_kv_model();
+        base.enable_copy_pointer().unwrap();
+        base.kv.as_mut().unwrap().copy.as_mut().unwrap().b_q14[0] = 16384; // g = 32768
+        let passage = [40u16, 41, 42, 43, 44, 45, 46, 47];
+        let seq: Vec<u16> = [5u16]
+            .iter()
+            .chain(&passage)
+            .chain(&[9u16, 3, 77])
+            .copied()
+            .collect();
+        let (prefix, last) = seq.split_at(seq.len() - 1);
+        let run = |advance: bool| -> (Vec<u16>, Vec<usize>) {
+            let mut m = base.clone();
+            if advance {
+                m.enable_advancing_copy().unwrap();
+            }
+            let p = ButterflyV4Prepared::from_model(&m).unwrap();
+            let (mut s, mut f) = (m.new_session(), p.new_session());
+            for &t in prefix {
+                m.step(t, &mut s).unwrap();
+                p.step_greedy(t, &mut f).unwrap();
+            }
+            let mut probe = f.clone();
+            p.step_greedy(last[0], &mut probe).unwrap();
+            let q = probe.kv_last.as_ref().unwrap().q_out.clone();
+            assert_eq!(
+                s.kv_mem.tokens[0], passage[0],
+                "entry 0 holds the passage's first token"
+            );
+            let planted: [i32; crate::butterfly_kvread::KV_KEY_DIM] =
+                std::array::from_fn(|d| q[d].saturating_mul(4));
+            s.kv_mem.keys[0] = planted;
+            f.kv_mem.keys[0] = planted;
+            let (mut tok, mut outs, mut cursor_entries) = (last[0], Vec::new(), Vec::new());
+            for _ in 0..passage.len() {
+                let o = m.step(tok, &mut s).unwrap().greedy_token;
+                assert_eq!(o, p.step_greedy(tok, &mut f).unwrap(), "prepared agrees");
+                assert_eq!(s.kv_mem, f.kv_mem, "one memory, carried votes included");
+                let kvc = f.kv_last.as_ref().unwrap();
+                assert_eq!(kvc.g, 32768);
+                cursor_entries.push(kvc.cursor.first().map_or(usize::MAX, |&(e, _)| e));
+                if !advance {
+                    assert!(kvc.cursor.is_empty() && s.kv_mem.prev_votes.is_empty());
+                }
+                outs.push(o);
+                tok = o;
+            }
+            (outs, cursor_entries)
+        };
+        let (adv, cursors) = run(true);
+        let (plain, _) = run(false);
+        eprintln!("advancing: {adv:?} (cursor entries {cursors:?}); re-query: {plain:?}");
+        assert_eq!(
+            plain[0], passage[0],
+            "the planted pick is copied either way"
+        );
+        assert_eq!(adv, passage, "the advancing copy copies the whole span");
+        assert_eq!(
+            cursors[0],
+            usize::MAX,
+            "the first copy comes from the query"
+        );
+        assert_eq!(
+            cursors[1..].to_vec(),
+            (1..passage.len()).collect::<Vec<_>>()
+        );
+    }
+
+    /// The training loss, recomputed from the prepared serving session's own votes and hidden
+    /// states with the same integer loss, equals the trainer's loss exactly, with and without
+    /// the advancing copy: training and serving give the same integer loss.
+    #[test]
+    fn advancing_copy_training_loss_equals_the_served_votes_loss() {
+        let toks: Vec<u16> = TOKENS.iter().chain(&TOKENS).copied().collect();
+        let mask = vec![1u8; toks.len()];
+        let served = |m: &ButterflyV4Model| -> (u64, usize) {
+            let dim = m.cfg.dim;
+            let p = ButterflyV4Prepared::from_model(m).unwrap();
+            let mut f = p.new_session();
+            let (mut total, mut cursor_steps) = (0u64, 0usize);
+            for t in 0..toks.len() - 1 {
+                p.step_greedy(toks[t], &mut f).unwrap();
+                if f.kv_last.as_ref().is_some_and(|c| !c.cursor.is_empty()) {
+                    cursor_steps += 1;
+                }
+                let votes = p.last_copy_votes(&f);
+                let slot = usize::from(m.vocab_perm[usize::from(toks[t + 1])]);
+                let (tc, tf) = (slot / HIER_FINE, slot % HIER_FINE);
+                let mut cs = [0i32; HIER_COARSE];
+                for (c, sc) in cs.iter_mut().enumerate() {
+                    let row = &m.coarse_centroids[c * dim..(c + 1) * dim];
+                    *sc = ButterflyV4Model::head_dot_q15(f.last_hidden_coarse_q15(), row);
+                    if let Some(v) = &votes {
+                        *sc = kv_mix(*sc, v.coarse[c], v.g);
+                    }
+                }
+                let fc = votes.as_ref().map(|v| kv_copy_fine(&v.slots, tc));
+                let mut fs = [0i32; HIER_FINE];
+                for (j, sf) in fs.iter_mut().enumerate() {
+                    let s = tc * HIER_FINE + j;
+                    let row = &m.readout_emb[s * dim..(s + 1) * dim];
+                    *sf = ButterflyV4Model::head_dot_q15(f.last_hidden_fine_q15(), row);
+                    if let (Some(v), Some(fc)) = (&votes, &fc) {
+                        *sf = kv_mix(*sf, fc[j], v.g);
+                    }
+                }
+                total = total
+                    .saturating_add(loss_and_grad_64(&cs, tc, m.cfg.loss_kind).0)
+                    .saturating_add(loss_and_grad_64(&fs, tf, m.cfg.loss_kind).0);
+            }
+            (total, cursor_steps)
+        };
+        let trained = |m: &ButterflyV4Model| -> u64 {
+            let mut g = ButterflyV4Grad::zeros_for(m);
+            let mut s = m.new_session();
+            m.accumulate_sequence_grad_with_state(
+                &toks,
+                &mask,
+                &mut s.carry,
+                &mut s.shift_hist,
+                false,
+                0,
+                &mut g,
+            )
+            .unwrap()
+            .0
+        };
+        let plain = live_copy_model();
+        let mut adv = plain.clone();
+        adv.enable_advancing_copy().unwrap();
+        let (sp, cp) = served(&plain);
+        let (sa, ca) = served(&adv);
+        eprintln!(
+            "plain loss {sp}, advancing loss {sa}, cursor steps {ca} of {}",
+            toks.len() - 1
+        );
+        assert_eq!(cp, 0, "no cursor without the flag");
+        assert!(ca > 0, "the sequence exercises the cursor");
+        assert_eq!(trained(&plain), sp, "train == serve without the flag");
+        assert_eq!(trained(&adv), sa, "train == serve with the advancing copy");
+        assert_ne!(sa, sp, "the cursor changes the loss");
     }
 }
