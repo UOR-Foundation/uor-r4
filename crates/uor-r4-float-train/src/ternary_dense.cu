@@ -22,6 +22,11 @@ extern "C" __global__ void ternary_pack_weights(
     const int m = blockIdx.x;
     const int words = k / 32;
     __shared__ float red[256];
+    __shared__ int redn[256];
+
+    // Ternary Weight Networks: threshold at 0.7 * E|w|, and the scale is the mean of |w| over the
+    // weights that survive it -- not over all of them, which is what this used to do and leaves the
+    // scale too small by the fraction that quantise to zero.
     float abs_sum = 0.f;
     for (int i = threadIdx.x; i < k; i += blockDim.x) abs_sum += fabsf(w[(long long)m * k + i]);
     red[threadIdx.x] = abs_sum;
@@ -30,18 +35,37 @@ extern "C" __global__ void ternary_pack_weights(
         if (threadIdx.x < s) red[threadIdx.x] += red[threadIdx.x + s];
         __syncthreads();
     }
-    const float a = red[0] / (float)k;
-    const float thr = 0.5f * a;
-    if (threadIdx.x == 0) alpha[m] = a == 0.f ? 1.f : a;
+    const float delta = 0.7f * (red[0] / (float)k);
+    __syncthreads();
+
+    float kept = 0.f;
+    int kept_n = 0;
     for (int wd = threadIdx.x; wd < words; wd += blockDim.x) {
         u32 p = 0, n = 0;
         for (int bit = 0; bit < 32; ++bit) {
             const float v = w[(long long)m * k + wd * 32 + bit];
-            if (v > thr) p |= (1u << bit);
-            else if (v < -thr) n |= (1u << bit);
+            if (v > delta) p |= (1u << bit);
+            else if (v < -delta) n |= (1u << bit);
+            else continue;
+            kept += fabsf(v);
+            kept_n += 1;
         }
         wp[(long long)m * words + wd] = p;
         wn[(long long)m * words + wd] = n;
+    }
+
+    red[threadIdx.x] = kept;
+    redn[threadIdx.x] = kept_n;
+    __syncthreads();
+    for (int s = blockDim.x / 2; s > 0; s >>= 1) {
+        if (threadIdx.x < s) {
+            red[threadIdx.x] += red[threadIdx.x + s];
+            redn[threadIdx.x] += redn[threadIdx.x + s];
+        }
+        __syncthreads();
+    }
+    if (threadIdx.x == 0) {
+        alpha[m] = redn[0] > 0 ? red[0] / (float)redn[0] : 1.f;
     }
 }
 
@@ -300,4 +324,59 @@ extern "C" __global__ void ternary_l1_scores(
         l1 += 2 * __popc(oppose) + __popc(one_zero);
     }
     out[(long long)tok * vocab + v] = -alpha[v] * beta[tok] * (float)l1 / (float)width;
+}
+
+// ---- int8 (Z/256Z) readout, dot form ---------------------------------------------------------
+// A dot product factors through per-side scales: q.v = (sq*sv) * (q8.v8), exactly, with one scalar
+// out front. A distance does not -- |q-v| cannot be recovered from |q8-v8| when the sides are scaled
+// independently, which is why both earlier attempts failed: the ternary planes compared different
+// units, and a single shared int8 scale made the smaller side (the activation, ~1e-4 against a table
+// spanning +-1.5) quantise entirely to zero and tie every row at rank 1.
+//
+// So the integer readout is a dot: per-row max scale, signed int8, four lanes per dp4a.
+
+extern "C" __global__ void int8_rowmax(
+    const float* __restrict__ x, float* __restrict__ out, int width
+) {
+    __shared__ float red[256];
+    const int row = blockIdx.x;
+    const float* base = x + (long long)row * width;
+    float v = 0.f;
+    for (int i = threadIdx.x; i < width; i += blockDim.x) v = fmaxf(v, fabsf(base[i]));
+    red[threadIdx.x] = v;
+    __syncthreads();
+    for (int st = blockDim.x / 2; st > 0; st >>= 1) {
+        if (threadIdx.x < st) red[threadIdx.x] = fmaxf(red[threadIdx.x], red[threadIdx.x + st]);
+        __syncthreads();
+    }
+    if (threadIdx.x == 0) out[row] = fmaxf(red[0], 1e-12f);
+}
+
+extern "C" __global__ void int8_quantise_rows(
+    const float* __restrict__ x, signed char* __restrict__ out, const float* __restrict__ rowmax,
+    int width
+) {
+    const int row = blockIdx.x;
+    const float inv = 127.f / rowmax[row];
+    for (int i = threadIdx.x; i < width; i += blockDim.x) {
+        float v = x[(long long)row * width + i] * inv;
+        v = v > 127.f ? 127.f : (v < -127.f ? -127.f : v);
+        out[(long long)row * width + i] = (signed char)rintf(v);
+    }
+}
+
+// score[token][r] = sq[token] * sv[r] * (1/width) * sum_i q8[token][i] * v8[r][i]
+extern "C" __global__ void int8_dot_scores(
+    const signed char* __restrict__ q, const float* __restrict__ sq,
+    const signed char* __restrict__ v, const float* __restrict__ sv,
+    float* __restrict__ out, int vocab, int words4, int width
+) {
+    const int tok = blockIdx.y;
+    const int r = blockIdx.x * blockDim.x + threadIdx.x;
+    if (r >= vocab) return;
+    const int* qi = reinterpret_cast<const int*>(q + (long long)tok * words4 * 4);
+    const int* vi = reinterpret_cast<const int*>(v + (long long)r * words4 * 4);
+    int acc = 0;
+    for (int i = 0; i < words4; ++i) acc = __dp4a(qi[i], vi[i], acc);
+    out[(long long)tok * vocab + r] = sq[tok] * sv[r] * (float)acc / (float)width;
 }

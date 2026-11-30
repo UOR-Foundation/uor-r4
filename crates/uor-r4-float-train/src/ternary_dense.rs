@@ -41,6 +41,53 @@ pub fn set_readout_popcount(on: bool) {
     READOUT_POPCOUNT.with(|c| c.set(on));
 }
 
+thread_local! {
+    /// Use the int8 (Z/256Z) readout: 256 levels with exact L1 on a common scale.
+    static READOUT_INT8: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+pub fn set_readout_int8(on: bool) {
+    READOUT_INT8.with(|c| c.set(on));
+}
+
+pub(crate) fn readout_int8() -> bool {
+    READOUT_INT8.with(std::cell::Cell::get)
+}
+
+/// Full-vocabulary L1 selection scores on int8 codes sharing one scale.
+pub(crate) fn l1_scores_int8(query: &Tensor, table: &Tensor) -> CResult<Tensor> {
+    query.apply_op2_no_bwd(table, &L1Int8)
+}
+
+struct L1Int8;
+
+impl CustomOp2 for L1Int8 {
+    fn name(&self) -> &'static str {
+        "int8-l1-scores"
+    }
+
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> CResult<(CpuStorage, Shape)> {
+        candle_core::bail!("D24/D29: the int8 readout is a CUDA training kernel")
+    }
+
+    #[cfg(feature = "cuda")]
+    fn cuda_fwd(
+        &self,
+        q: &candle_core::CudaStorage,
+        q_layout: &Layout,
+        t: &candle_core::CudaStorage,
+        t_layout: &Layout,
+    ) -> CResult<(candle_core::CudaStorage, Shape)> {
+        cuda::int8_scores(q, q_layout, t, t_layout)
+    }
+}
+
 pub(crate) fn readout_popcount() -> bool {
     READOUT_POPCOUNT.with(std::cell::Cell::get)
 }
@@ -363,6 +410,93 @@ mod cuda {
                 Arg::f(&out),
                 Arg::U32(*m as u32),
                 Arg::U32(packed.words as u32),
+                Arg::U32(*k as u32),
+            ],
+        )?;
+        Ok((
+            CudaStorage::wrap_cuda_slice(out, device.clone()),
+            Shape::from_dims(&[*b, *m]),
+        ))
+    }
+
+    pub(super) fn int8_scores(
+        q: &CudaStorage,
+        q_layout: &Layout,
+        t: &CudaStorage,
+        t_layout: &Layout,
+    ) -> CResult<(CudaStorage, Shape)> {
+        let [b, k] = q_layout.shape().dims() else {
+            candle_core::bail!("the int8 readout needs a (tokens, width) query");
+        };
+        let [m, tk] = t_layout.shape().dims() else {
+            candle_core::bail!("the int8 readout needs a (vocabulary, width) table");
+        };
+        if k != tk || *k % 4 != 0 {
+            candle_core::bail!("the int8 readout needs matching widths divisible by 4");
+        }
+        let device = &t.device;
+        let (_b, _m) = (*b, *m);
+
+        // Per-row scales: one for each token's query, one for each table identity.
+        let q_max = uninit::<f32>(device, *b)?;
+        let t_max = uninit::<f32>(device, *m)?;
+        for (storage, layout, rows, dst) in [
+            (q, q_layout, *b, &q_max),
+            (t, t_layout, *m, &t_max),
+        ] {
+            launch_groups_prebuilt(
+                device,
+                TERNARY_DENSE_MODULE,
+                PTX,
+                "int8_rowmax",
+                (rows, 1, 1),
+                (THREADS, 1, 1),
+                &[
+                    Arg::F(f32_view(storage, layout)?),
+                    Arg::f(dst),
+                    Arg::U32(*k as u32),
+                ],
+            )?;
+        }
+
+        let q8 = uninit::<i8>(device, b * *k)?;
+        let t8 = uninit::<i8>(device, m * *k)?;
+        for (storage, layout, rows, max, dst) in [
+            (q, q_layout, *b, &q_max, &q8),
+            (t, t_layout, *m, &t_max, &t8),
+        ] {
+            launch_groups_prebuilt(
+                device,
+                TERNARY_DENSE_MODULE,
+                PTX,
+                "int8_quantise_rows",
+                (rows, 1, 1),
+                (THREADS, 1, 1),
+                &[
+                    Arg::F(f32_view(storage, layout)?),
+                    Arg::I8(dst.as_view()),
+                    Arg::f(max),
+                    Arg::U32(*k as u32),
+                ],
+            )?;
+        }
+
+        let out = uninit::<f32>(device, b * m)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "int8_dot_scores",
+            (m.div_ceil(THREADS), *b, 1),
+            (THREADS, 1, 1),
+            &[
+                Arg::I8(q8.as_view()),
+                Arg::f(&q_max),
+                Arg::I8(t8.as_view()),
+                Arg::f(&t_max),
+                Arg::f(&out),
+                Arg::U32(*m as u32),
+                Arg::U32((*k / 4) as u32),
                 Arg::U32(*k as u32),
             ],
         )?;

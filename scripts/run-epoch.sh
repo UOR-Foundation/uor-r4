@@ -24,7 +24,7 @@ setsid nohup "$C" \
   --train-sha256 "$T" --train-mask-sha256 "$M" \
   --dev $D/ft/dev --dev-tokens 8192 \
   --objective nearest --fast-rivals 0 --rivals 64 --rivals-chunked 1 \
-  --distances-fused 1 --readout-popcount 1 \
+  --distances-fused 1 --readout-int8 1 \
   --tail-weight 0.125 --head-margin 0.1 --train-as-served 1 \
   --hamming-read 0 --hamming-ask 0 --token-margin 0.02 \
   --writer-address centroids --writer-probes 8 \

@@ -899,6 +899,9 @@ fn main() -> Result<()> {
             "--carry-windows" => config.carry_windows = number(&value)?,
             "--fast-rivals" => config.fast_rivals = switch(&value)?,
             "--rivals" => uor_r4_float_train::in_space_long::set_rivals(number(&value)? as usize),
+            "--readout-int8" => {
+                uor_r4_float_train::ternary_dense::set_readout_int8(switch(&value)?)
+            }
             "--readout-popcount" => {
                 uor_r4_float_train::ternary_dense::set_readout_popcount(switch(&value)?)
             }

@@ -2063,6 +2063,9 @@ fn chunked_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tens
 /// The negative mean L1 displacement of each `query` row to every table row, without gradient,
 /// in row chunks: (rows, vocabulary).
 fn nearest_scores(query: &Tensor, table: &Tensor) -> Result<Tensor> {
+    if crate::ternary_dense::readout_int8() {
+        return Ok(crate::ternary_dense::l1_scores_int8(query, table)?);
+    }
     if crate::ternary_dense::readout_popcount() {
         // Same L1 metric, on ternary planes: 32 lanes per popcount instead of per multiplies.
         return Ok(crate::ternary_dense::l1_scores(query, table)?);

@@ -198,6 +198,8 @@ pub mod cuda {
         U8(CudaView<'a, u8>),
         /// A u32 device buffer.
         U(CudaView<'a, u32>),
+        /// A signed i8 device buffer.
+        I8(CudaView<'a, i8>),
         U32(u32),
         /// `ReadDims` by value.
         Dims([u32; 8]),
@@ -463,6 +465,9 @@ pub mod cuda {
                     builder.arg(view);
                 }
                 Arg::U8(view) => {
+                    builder.arg(view);
+                }
+                Arg::I8(view) => {
                     builder.arg(view);
                 }
                 Arg::U(view) => {
