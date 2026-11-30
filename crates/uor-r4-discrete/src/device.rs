@@ -539,6 +539,7 @@ fn source_sha256() -> [u8; 32] {
     source.update(include_bytes!("objective.rs"));
     source.update(include_bytes!("proposal_timing.rs"));
     source.update(include_bytes!("../build.rs"));
+    source.update(include_bytes!("cuda_resource_report.rs"));
     source.update(include_bytes!("decomposition_source.rs"));
     source.update(include_bytes!("decomposition.rs"));
     source.update(include_bytes!("decomposition_device.rs"));
