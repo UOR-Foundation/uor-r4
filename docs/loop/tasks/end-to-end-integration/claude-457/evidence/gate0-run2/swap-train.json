@@ -1,0 +1,151 @@
+{
+  "arm": "swap",
+  "artifact_bytes": 21806148,
+  "base_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "batch": 20,
+  "checkpoint_sha256": "afba5d9e107ec05abef821c76796545b901a7f4e38e853d69b1de159fd12f22a",
+  "curve": [
+    {
+      "loss_q15": 463912,
+      "lr_q8": 2046,
+      "step": 1
+    },
+    {
+      "loss_q15": 47574,
+      "lr_q8": 1974,
+      "step": 25
+    },
+    {
+      "loss_q15": 18000,
+      "lr_q8": 1899,
+      "step": 50
+    },
+    {
+      "loss_q15": 9298,
+      "lr_q8": 1824,
+      "step": 75
+    },
+    {
+      "loss_q15": 5796,
+      "lr_q8": 1750,
+      "step": 100
+    },
+    {
+      "loss_q15": 4003,
+      "lr_q8": 1675,
+      "step": 125
+    },
+    {
+      "loss_q15": 2802,
+      "lr_q8": 1600,
+      "step": 150
+    },
+    {
+      "loss_q15": 2187,
+      "lr_q8": 1526,
+      "step": 175
+    },
+    {
+      "loss_q15": 1734,
+      "lr_q8": 1451,
+      "step": 200
+    },
+    {
+      "loss_q15": 1632,
+      "lr_q8": 1376,
+      "step": 225
+    },
+    {
+      "loss_q15": 1223,
+      "lr_q8": 1302,
+      "step": 250
+    },
+    {
+      "loss_q15": 1056,
+      "lr_q8": 1227,
+      "step": 275
+    },
+    {
+      "loss_q15": 972,
+      "lr_q8": 1152,
+      "step": 300
+    },
+    {
+      "loss_q15": 899,
+      "lr_q8": 1078,
+      "step": 325
+    },
+    {
+      "loss_q15": 810,
+      "lr_q8": 1003,
+      "step": 350
+    },
+    {
+      "loss_q15": 740,
+      "lr_q8": 928,
+      "step": 375
+    },
+    {
+      "loss_q15": 789,
+      "lr_q8": 854,
+      "step": 400
+    },
+    {
+      "loss_q15": 656,
+      "lr_q8": 779,
+      "step": 425
+    },
+    {
+      "loss_q15": 583,
+      "lr_q8": 704,
+      "step": 450
+    },
+    {
+      "loss_q15": 553,
+      "lr_q8": 630,
+      "step": 475
+    },
+    {
+      "loss_q15": 517,
+      "lr_q8": 555,
+      "step": 500
+    },
+    {
+      "loss_q15": 497,
+      "lr_q8": 480,
+      "step": 525
+    },
+    {
+      "loss_q15": 506,
+      "lr_q8": 406,
+      "step": 550
+    },
+    {
+      "loss_q15": 454,
+      "lr_q8": 331,
+      "step": 575
+    },
+    {
+      "loss_q15": 434,
+      "lr_q8": 256,
+      "step": 600
+    }
+  ],
+  "eps": 16,
+  "lr_q8_init": 8192,
+  "o_gain": {
+    "max_abs_q12": 158,
+    "nonzero": 1021
+  },
+  "params": 10898944,
+  "seconds": 1408,
+  "seed": 20261130,
+  "sft_eos_shift": 2,
+  "steps": 600,
+  "stride": 143,
+  "supervised_tokens": 553,
+  "training_docs_sha256": "71ba6e6bbe5cd940629d8a28eea2a102eb62b3d54538408b477484f21ec8e4a9",
+  "unit": "claude-457",
+  "wd_shift": 20,
+  "what": "gate0-train"
+}
