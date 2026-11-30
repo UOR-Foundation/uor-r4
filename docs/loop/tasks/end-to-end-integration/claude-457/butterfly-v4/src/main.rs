@@ -16,6 +16,8 @@ mod lawful_likelihood;
 mod gate0;
 mod gate0b;
 mod gate0c_data;
+mod gate0d_data;
+mod fresh256;
 #[cfg(feature = "cuda")]
 mod gate0c;
 
@@ -2582,6 +2584,8 @@ fn main() -> Res<()> {
         "gate0b-replay" => gate0b::cmd_gate0b_replay(&args[2..]),
         "gate0b-ablate" => gate0b::cmd_gate0b_ablate(&args[2..]),
         "gate0c-data" => gate0c_data::cmd_gate0c_data(&args[2..]),
+        "gate0d-data" => gate0d_data::cmd_gate0d_data(&args[2..]),
+        "fresh256-replay" => fresh256::cmd_fresh256_replay(&args[2..]),
         #[cfg(feature = "cuda")]
         "gate0b-train" => gate0b::cmd_gate0b_train(&args[2..]),
         #[cfg(feature = "cuda")]

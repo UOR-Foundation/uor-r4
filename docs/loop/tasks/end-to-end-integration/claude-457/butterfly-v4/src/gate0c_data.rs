@@ -19,7 +19,7 @@ struct Templates {
 }
 
 /// Closed-class words kept out of both pools: they read as grammar, not as a fact.
-const STOPWORDS: &[&str] = &[
+pub(crate) const STOPWORDS: &[&str] = &[
     "the", "and", "for", "are", "but", "not", "you", "all", "any", "can", "had", "her", "was", "one", "our", "out",
     "has", "him", "his", "how", "its", "who", "she", "they", "them", "this", "that", "with", "from", "have", "were",
     "been", "will", "would", "could", "should", "there", "their", "what", "when", "which", "where", "your", "than",

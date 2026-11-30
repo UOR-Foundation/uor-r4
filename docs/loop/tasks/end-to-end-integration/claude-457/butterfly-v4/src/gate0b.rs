@@ -243,8 +243,12 @@ pub(crate) fn overlap_check(tok: &ByteBpeTokenizer, rows: &[Row]) -> Res<Value> 
 pub(crate) fn load_split(path: &Path, split: &str) -> Res<(Vec<Row>, Vec<Conv>, String)> {
     let bytes = fs::read(path).map_err(|e| format!("read {}: {e}", path.display()))?;
     let v: Value = serde_json::from_slice(&bytes).map_err(|e| format!("data: {e}"))?;
-    if v["overlap"]["fact_token_intersection"].as_u64() != Some(0) {
-        return Err("the data file does not record a zero Pool A/B fact-token overlap".to_owned());
+    // Gate 0b/0c files record a zero Pool A/B fact-token overlap; claude-461 held-out files
+    // (`gate0d-data`) record a zero overlap by word with the Gate 0c pools.
+    if v["overlap"]["fact_token_intersection"].as_u64() != Some(0)
+        && v["overlap"]["held_out_word_intersection"].as_u64() != Some(0)
+    {
+        return Err("the data file does not record a zero held-out overlap".to_owned());
     }
     let rows: Vec<Row> = serde_json::from_value(v["rows"].clone()).map_err(|e| format!("rows: {e}"))?;
     let rows: Vec<Row> = rows.into_iter().filter(|r| r.split == split).collect();
@@ -340,7 +344,7 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
     let (mut steps, mut dec_tokens, mut dec_ns) = (0usize, 0usize, 0u128);
     let mut results = Vec::new();
     let mut seqs: Vec<Reply> = Vec::new();
-    let (mut fact_hits, mut partner_hits, mut eos) = (0usize, 0usize, 0usize);
+    let (mut fact_hits, mut partner_hits, mut eos, mut value_copied) = (0usize, 0usize, 0usize, 0usize);
     let (mut tf_g, mut tf_mass, mut tf_hit, mut tf_n) = (0i64, 0i64, 0usize, 0i64);
     for (ci, c) in convs.iter().enumerate() {
         let (p1, u1) = encode_prompt(&tok, &[("user", c.user1.as_str())])?;
@@ -369,10 +373,15 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
         let h2 = r2.stop == "eos" && r2.text == c.partner;
         fact_hits += usize::from(h1);
         partner_hits += usize::from(h2);
+        // claude-461 diagnostic (not the grader): the fact reply contains this version's value
+        // and not the pair mate's, whatever the frame around it.
+        let copied = value_copied_in(&r1.text, &c.fact_words, &convs[ci ^ 1].fact_words);
+        value_copied += usize::from(copied);
         eos += usize::from(r1.stop == "eos") + usize::from(r2.stop == "eos");
         results.push(json!({
             "id": c.id, "version": c.version,
             "user1": c.user1, "fact_expected": c.fact, "fact_reply": r1.text, "fact_stop": r1.stop, "fact_hit": h1,
+            "value_copied": copied,
             "q2": c.q2, "partner_expected": c.partner, "partner_reply": r2.text, "partner_stop": r2.stop, "partner_hit": h2,
             "fact_positions": fp1,
             "fact_reads": reads_json(&r1, &tok, &fp1),
@@ -468,7 +477,7 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
         "checkpoint_sha256": ckpt_sha, "has_read": model.kv.is_some(), "o_gain": o_gain, "cap": cap,
         "copy_pointer": copy, "copy_gate": gates, "forced_fact_step": forced,
         "fact_mass_q15_mean_at_fact_step": mean(mass_sum, mass_n), "fact_mass_steps": mass_n,
-        "fact_hits": fact_hits, "fact_turns": n, "fact_pairs_both_exact": pairs_fact, "pairs": n / 2,
+        "fact_hits": fact_hits, "fact_turns": n, "value_copied": value_copied, "fact_pairs_both_exact": pairs_fact, "pairs": n / 2,
         "partner_hits": partner_hits, "partner_pairs_identical_exact": pairs_partner, "eos_count": eos,
         "cpu_steps": steps, "cpu_ms": secs_ms as u64,
         "decode_tokens": dec_tokens, "decode_ns": dec_ns as u64,
@@ -480,7 +489,7 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
     fs::write(&out, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
         .map_err(|e| format!("write {}: {e}", out.display()))?;
     println!(
-        "[gate0b-replay] ckpt={ckpt_sha} split={split} fact={fact_hits}/{n} pairs={pairs_fact}/{} partner={partner_hits}/{n} partner_pairs={pairs_partner}/{} eos={eos}/{} g_fact={} g_frame={} fact_mass={} digest={digest} decode_tok/s={:.1}",
+        "[gate0b-replay] ckpt={ckpt_sha} split={split} fact={fact_hits}/{n} copied={value_copied}/{n} pairs={pairs_fact}/{} partner={partner_hits}/{n} partner_pairs={pairs_partner}/{} eos={eos}/{} g_fact={} g_frame={} fact_mass={} digest={digest} decode_tok/s={:.1}",
         n / 2,
         n / 2,
         2 * n,
@@ -490,6 +499,21 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
         dec_tokens as f64 * 1e9 / dec_ns.max(1) as f64
     );
     Ok(())
+}
+
+/// claude-461 diagnostic: `reply` contains `own` and not `mate` (unless `mate` is inside `own`).
+/// `needle` occurs in `hay` as whole words: no letter or digit right before or after it.
+pub(crate) fn contains_words(hay: &str, needle: &str) -> bool {
+    !needle.is_empty()
+        && hay.match_indices(needle).any(|(i, _)| {
+            let before = hay[..i].chars().next_back().is_none_or(|c| !c.is_alphanumeric());
+            let after = hay[i + needle.len()..].chars().next().is_none_or(|c| !c.is_alphanumeric());
+            before && after
+        })
+}
+
+pub(crate) fn value_copied_in(reply: &str, own: &str, mate: &str) -> bool {
+    contains_words(reply, own) && (contains_words(own, mate) || !contains_words(reply, mate))
 }
 
 /// One teacher-forced step: the prompt, then `forced` (the expected reply before the fact step);
@@ -664,6 +688,19 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn value_copied_needs_own_value_and_not_the_mate() {
+        assert!(value_copied_in("The lane was called preloan.", "preloan", "tardily"));
+        assert!(value_copied_in("Lane preloan, not a frame.", "preloan", "tardily"));
+        assert!(!value_copied_in("The lane was called tardily.", "preloan", "tardily"));
+        assert!(!value_copied_in("The lane was called preloan tardily.", "preloan", "tardily"));
+        assert!(!value_copied_in("The lane was called pre.", "preloan", "tardily"));
+        assert!(value_copied_in("It is cold rain.", "cold rain", "cold"));
+        assert!(!value_copied_in("He scolded them.", "cold", "warm"));
+        assert!(value_copied_in("It was cold.", "cold", "colder"));
+        assert!(!value_copied_in("It was cold, then colder.", "cold", "colder"));
+    }
 
     #[test]
     fn shuffle_is_a_seeded_permutation() {
