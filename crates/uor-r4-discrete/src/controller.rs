@@ -963,6 +963,7 @@ mod tests {
             config: c.clone(),
             train: binding(c.train.clone()),
             dev: binding(c.dev.clone()),
+            parent_checkpoint_sha256: None,
         };
         let p = PilotCheckpoint {
             schema: "uor-r4.pilot-checkpoint/1".into(),

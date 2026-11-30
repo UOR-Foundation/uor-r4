@@ -90,6 +90,13 @@
     "lab": "codex",
     "note": "Fresh geometric value ranking; retain all original eligible word starts and compare independent address decisions"
   },
+  "codex/native-corpus-continuation": {
+    "branch": "codex/native-corpus-continuation",
+    "claimed_at": "2026-11-29T23:01:39-05:00",
+    "head": "4857a232c",
+    "lab": "codex",
+    "note": ""
+  },
   "codex/native-model-integration": {
     "branch": "codex/native-model-integration",
     "claimed_at": "2026-11-29T22:40:52-05:00",

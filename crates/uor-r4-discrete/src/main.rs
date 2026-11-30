@@ -207,6 +207,19 @@ fn device_command(args: &[String]) -> Result<()> {
 fn run() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        Some("corpus-preview-continuation") => {
+            let [_, config, parent, sha256, output] = args.as_slice() else {
+                return Err(invalid("corpus-preview-continuation CONFIG PARENT SHA256 NEW_CHECKPOINT"));
+            };
+            uor_r4_discrete::corpus_train::preview_continuation(
+                read_json(config)?,
+                &uor_r4_discrete::corpus::FilePin {
+                    path: parent.into(),
+                    sha256: sha256.clone(),
+                },
+                std::path::Path::new(output),
+            )
+        }
         Some("corpus-export") => {
             use std::path::Path;
             let (input, output, expected) = match &args[1..] {
@@ -232,6 +245,7 @@ pilot-unlock RUN_STATE EXPECTED_LOCK_SHA256 NEW_RECEIPT_DIR — metadata-only re
 pilot|pilot-resume|eval-pilot CONFIG ADMISSION NEW_REPORT_DIR — CUDA-only, explicit owner release required; training remains HELD by default.
 build-identity [CONFIG] — compiled/executable/config pins without a CUDA context.
 corpus-export CHECKPOINT NEW_ARTIFACT [--checkpoint-sha256 DIGEST] — package native weights and their training tokenizer pin without CUDA.
+corpus-preview-continuation CONFIG PARENT SHA256 NEW_CHECKPOINT — inspect the pinned batch-zero state without CUDA.
 completion-build-identity [CONFIG] — compiled K8 completion or K16 redirect identity without CUDA context.
 completion-check-plan PLAN — read-only plan metadata validation, no release.
 completion-owner-release PLAN NEW_RELEASE_DIR — Casey personally, separate arm/seed scope; no D33 delegation.
