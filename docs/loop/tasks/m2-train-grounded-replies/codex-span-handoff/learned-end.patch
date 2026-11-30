@@ -1,0 +1,338 @@
+--- a/crates/uor-r4-integer/Cargo.toml
++++ b/crates/uor-r4-integer/Cargo.toml
+@@ -203,3 +203,8 @@
+ name = "verify-native-release-factorial"
+ path = "src/bin/verify-native-release-factorial.rs"
+ required-features = ["release-factorial-diagnostic"]
++
++[[bin]]
++name = "pack-p4-interval-end"
++path = "src/bin/pack-p4-interval-end.rs"
++required-features = ["p4-source-writer-client"]
+--- /dev/null
++++ b/crates/uor-r4-integer/src/bin/pack-p4-interval-end.rs
+@@ -0,0 +1,18 @@
++use std::{fs::OpenOptions, io::Write, path::Path};
++use uor_r4_integer::discrete_d11::{native_interval::GeometryEndReader, IntegerDiscreteModel};
++
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++    let args: Vec<_> = std::env::args_os().skip(1).collect();
++    let [artifact, output] = args.as_slice() else {
++        return Err("usage: pack-p4-interval-end FITTED_D11 NEW_OUTPUT".into());
++    };
++    let model = IntegerDiscreteModel::load(Path::new(artifact))?;
++    let bytes = GeometryEndReader::export(&model)?;
++    let mut file = OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(output)?;
++    file.write_all(&bytes)?;
++    file.sync_all()?;
++    Ok(())
++}
+--- a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
++++ b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+@@ -52,7 +52,7 @@
+ 
+ #[cfg(feature = "p4-source-writer-client")]
+ const SOURCE_WRITER_USAGE: &str =
+-    "Source-conditioned writer (protocol 2 --messages only): --p4-source-writer FILE";
++    "Source-conditioned writer (protocol 2 --messages only): --p4-source-writer FILE [--p4-extract-interval COMPACT_END_READER]";
+ 
+ enum Input {
+     Messages(PathBuf),
+@@ -71,6 +71,8 @@
+     source_entry: Option<PathBuf>,
+     #[cfg(feature = "p4-source-writer-client")]
+     source_writer: Option<PathBuf>,
++    #[cfg(feature = "p4-source-writer-client")]
++    extract_interval: Option<PathBuf>,
+     protocol: u8,
+     cap: usize,
+     trace: bool,
+@@ -98,6 +100,8 @@
+     let mut source_entry = None;
+     #[cfg(feature = "p4-source-writer-client")]
+     let mut source_writer = None;
++    #[cfg(feature = "p4-source-writer-client")]
++    let mut extract_interval = None;
+     let (mut cap, mut protocol, mut trace, mut read) = (128, 2, false, true);
+     while let Some(flag) = parts.next() {
+         if flag == "--help" || flag == "-h" {
+@@ -141,6 +145,12 @@
+             "--p4-source-entry" => {
+                 if source_entry.replace(PathBuf::from(value)).is_some() {
+                     return Err(invalid("duplicate --p4-source-entry"));
++                }
++            }
++            #[cfg(feature = "p4-source-writer-client")]
++            "--p4-extract-interval" => {
++                if extract_interval.replace(PathBuf::from(value)).is_some() {
++                    return Err(invalid("duplicate --p4-extract-interval"));
+                 }
+             }
+             #[cfg(feature = "p4-source-writer-client")]
+@@ -224,6 +234,10 @@
+             "P4 source writer requires --messages and enabled P4 reads, and is exclusive with other attachments",
+         ));
+     }
++    #[cfg(feature = "p4-source-writer-client")]
++    if extract_interval.is_some() && source_writer.is_none() {
++        return Err(invalid("extractive interval requires a source writer"));
++    }
+     Ok(Some(Args {
+         artifact,
+         input,
+@@ -235,6 +249,8 @@
+         source_entry,
+         #[cfg(feature = "p4-source-writer-client")]
+         source_writer,
++        #[cfg(feature = "p4-source-writer-client")]
++        extract_interval,
+         protocol,
+         cap,
+         trace,
+@@ -265,6 +281,8 @@
+     let mut text = None;
+     #[cfg(feature = "p4-source-entry-client")]
+     let mut user_range = None;
++    #[cfg(feature = "p4-source-writer-client")]
++    let mut extract_opening = None;
+     let prompt = match args.input {
+         Input::Ids(ids) => ids,
+         input => {
+@@ -286,6 +304,26 @@
+                         .read_to_end(&mut bytes)?;
+                     #[cfg(feature = "p4-source-entry-client")]
+                     let record_user = args.source_entry.is_some();
++                    #[cfg(feature = "p4-source-writer-client")]
++                    if args.extract_interval.is_some() {
++                        #[derive(serde::Deserialize)]
++                        struct UserText {
++                            role: String,
++                            content: String,
++                        }
++                        let messages: Vec<UserText> = serde_json::from_slice(&bytes)?;
++                        let [message] = messages.as_slice() else {
++                            return Err(invalid("extractive mode needs a single user message"));
++                        };
++                        if message.role != "user" {
++                            return Err(invalid("extractive mode needs a user opening"));
++                        }
++                        extract_opening = Some(
++                            encoder
++                                .encode_single_user_opening(&message.content)
++                                .ok_or_else(|| invalid("cannot bind extractive opening"))?,
++                        );
++                    }
+                     #[cfg(feature = "p4-source-writer-client")]
+                     let record_user = record_user || args.source_writer.is_some();
+                     #[cfg(feature = "p4-source-entry-client")]
+@@ -393,6 +431,40 @@
+             )
+         })
+         .transpose()?;
++    #[cfg(feature = "p4-source-writer-client")]
++    let mut extractor = None;
++    #[cfg(feature = "p4-source-writer-client")]
++    let mut extract_record = None;
++    #[cfg(feature = "p4-source-writer-client")]
++    if let Some(path) = &args.extract_interval {
++        let opening = extract_opening
++            .as_ref()
++            .ok_or_else(|| invalid("missing extractive opening"))?;
++        if opening.tokens() != prompt {
++            return Err(invalid(
++                "extractive token addresses differ from ordinary client",
++            ));
++        }
++        let tokenizer = &text
++            .as_ref()
++            .ok_or_else(|| invalid("missing extractive tokenizer"))?
++            .0;
++        let intervals = uor_r4_integer::discrete_d11::native_interval::GeometryEndReader::load(
++            File::open(path)?,
++        )?;
++        let writer = source_writer
++            .as_ref()
++            .ok_or_else(|| invalid("missing source writer"))?;
++        let (span, details) = writer.resolve_end(&intervals, opening, tokenizer)?;
++        if let Some(span) = span {
++            extractor = Some(
++                uor_r4_integer::discrete_d11::native_span_release::Session::for_interval(
++                    opening, span, false, true,
++                )?,
++            );
++        }
++        extract_record = Some(details);
++    }
+     session
+         .sync_prompt(&ids)
+         .map_err(|err| IntegerError::Invalid(err.to_string()))?;
+@@ -437,6 +509,21 @@
+             )?,
+             None => (id, observation),
+         };
++        #[cfg(feature = "p4-source-writer-client")]
++        let (id, observation) = if let Some(cursor) = extractor.as_mut() {
++            let commit = cursor.step(u32::from(id))?;
++            let id = u16::try_from(commit.committed_id)
++                .map_err(|_| invalid("extractive token exceeds vocabulary"))?;
++            let observation = observation.map(|mut native| {
++                native["ordinary_writer_token"] = native["token"].clone();
++                native["token"] = id.into();
++                native["span_commit"] = json!(commit);
++                native
++            });
++            (id, observation)
++        } else {
++            (id, observation)
++        };
+         generated.push(u32::from(id));
+         if let Some(observation) = observation {
+             trace.push(observation);
+@@ -490,6 +577,10 @@
+         record["decoding"] = "greedy P4 with a native source-conditioned lexical writer".into();
+         record["p4_source_writer"] = writer.record();
+     }
++    #[cfg(feature = "p4-source-writer-client")]
++    if let Some(details) = extract_record {
++        record["p4_extract_interval"] = details;
++    }
+     if let Some((tokenizer, protocol, digest)) = text {
+         let visible = generated.strip_suffix(&[protocol.eos_id]);
+         record["schema"] = "uor-r4.uor-chat-discrete-text/1".into();
+--- a/crates/uor-r4-integer/src/bin/uor_chat/p4_source_writer.rs
++++ b/crates/uor-r4-integer/src/bin/uor_chat/p4_source_writer.rs
+@@ -67,6 +67,29 @@
+             )?;
+         }
+         Ok((choice.token, trace))
++    }
++
++    pub(super) fn resolve_end(
++        &self,
++        reader: &uor_r4_integer::discrete_d11::native_interval::GeometryEndReader,
++        opening: &uor_r4_tokenizer::dialogue::EncodedUserOpening,
++        tokenizer: &uor_r4_tokenizer::ByteBpeTokenizer,
++    ) -> Result<(
++        Option<uor_r4_integer::discrete_d11::native_interval::Span>,
++        Value,
++    )> {
++        use uor_r4_integer::discrete_d11::native_interval::GeometryEndReader;
++        let mut record = json!({"end_reader_sha256":GeometryEndReader::SHA256,"span":null});
++        let Some(address) = self.selection.route.address() else {
++            return Ok((None, record));
++        };
++        let (span, best, no_read, ties) = reader.anchored(opening, tokenizer, address.position)?;
++        record["anchor"] = address.position.into();
++        record["span"] = json!(span);
++        record["best_or_no_read"] = best.into();
++        record["no_read"] = no_read.into();
++        record["ties_at_best"] = ties.into();
++        Ok((span, record))
+     }
+ 
+     pub(super) fn record(&self) -> Value {
+--- a/crates/uor-r4-integer/src/discrete_d11/native_interval.rs
++++ b/crates/uor-r4-integer/src/discrete_d11/native_interval.rs
+@@ -1164,3 +1164,99 @@
+         }
+     }
+ }
++
++/// Compact serving view of the geometry interval checkpoint used by the P4 span handoff.
++pub struct GeometryEndReader {
++    weights: Weights,
++    roots: Vec<[u8; 4]>,
++}
++
++impl GeometryEndReader {
++    const FITTED_MODEL: &str = "64f6f76af68db485cd381f63eef1ea1ab46ee4e028a1ae60a1d947dc6b6cf38a";
++    pub const BYTES: usize = 8 + WEIGHT_BYTES + 4096 * 4;
++    pub const SHA256: &str = "476ce32a3d6bce7fee720402e857c179d64167949da460dc69c322cdf6d1acd7";
++
++    pub fn export(model: &IntegerDiscreteModel) -> Result<Vec<u8>> {
++        let fitted = state(model)?;
++        if model.artifact_sha256() != Self::FITTED_MODEL
++            || fitted.arm != Arm::Geometry
++            || model.codebook_roots.len() != 4096
++        {
++            return Err(invalid(
++                "expected the registered geometry interval checkpoint",
++            ));
++        }
++        let mut bytes = Vec::with_capacity(Self::BYTES);
++        bytes.extend_from_slice(b"UORP4IE1");
++        bytes.extend_from_slice(&fitted.weights.bytes());
++        bytes.extend_from_slice(model.codebook_roots.as_flattened());
++        Ok(bytes)
++    }
++
++    pub fn load(reader: impl Read) -> Result<Self> {
++        let mut bytes = Vec::with_capacity(Self::BYTES + 1);
++        reader
++            .take((Self::BYTES + 1) as u64)
++            .read_to_end(&mut bytes)?;
++        if bytes.len() != Self::BYTES
++            || &bytes[..8] != b"UORP4IE1"
++            || hex::encode(Sha256::digest(&bytes)) != Self::SHA256
++        {
++            return Err(invalid("compact interval checkpoint identity differs"));
++        }
++        let (words, roots) = bytes[8..].split_at(WEIGHT_BYTES);
++        let weights = Weights::parse(
++            words
++                .try_into()
++                .map_err(|_| invalid("interval word count differs"))?,
++        );
++        let roots = roots
++            .chunks_exact(4)
++            .map(|v| [v[0], v[1], v[2], v[3]])
++            .collect();
++        Ok(Self { weights, roots })
++    }
++
++    /// Score each word-aligned end using the original fitted keys and original user addresses.
++    pub fn anchored(
++        &self,
++        opening: &EncodedUserOpening,
++        tokenizer: &ByteBpeTokenizer,
++        start: u16,
++    ) -> Result<(Option<Span>, i32, i32, usize)> {
++        validate_source_tokenizer(opening, tokenizer)?;
++        if opening.tokens().len() > SOURCE_CENSUS_CONTEXT
++            || opening
++                .tokens()
++                .iter()
++                .any(|&id| id as usize >= self.roots.len())
++        {
++            return Err(invalid("opening exceeds compact interval reader bounds"));
++        }
++        let user = opening.user_range();
++        let ids = &opening.tokens()[user.clone()];
++        let bytes = source_bytes(ids, tokenizer);
++        let mut prompt = Prompt::new(ids, &bytes);
++        prompt.prepare(false);
++        let arm = Arm::Geometry;
++        let no_read = self.weights.score(&prompt.no_read_keys(arm, &self.roots));
++        let mut highest = no_read;
++        let mut best = None;
++        let mut ties = 0;
++        for span in prompt
++            .source_spans()
++            .filter(|span| user.start + span.start == usize::from(start))
++        {
++            let keys = prompt.candidate_keys(span.clone(), arm, user.start, &self.roots, None);
++            let score = self.weights.score(&keys);
++            if score > highest {
++                highest = score;
++                best = Some(prompt.absolute_span(span, user.start));
++                ties = 1;
++            } else if score == highest {
++                ties += 1;
++            }
++        }
++        Ok((best.filter(|_| ties == 1), highest, no_read, ties))
++    }
++}
