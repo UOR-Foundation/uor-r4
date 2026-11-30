@@ -1,0 +1,538 @@
+{
+  "minimum_bins": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    "unreachable"
+  ],
+  "arms": [
+    {
+      "arm": "441600-masked",
+      "prefixes": {
+        "canonical_min_edits": [
+          67,
+          15,
+          21,
+          8,
+          9,
+          21
+        ],
+        "compatible_min_edits": [
+          69,
+          17,
+          27,
+          16,
+          8,
+          4
+        ]
+      },
+      "articles": [
+        {
+          "article": 2,
+          "prefixes": {
+            "canonical_min_edits": [
+              27,
+              7,
+              10,
+              5,
+              3,
+              10
+            ],
+            "compatible_min_edits": [
+              29,
+              8,
+              14,
+              6,
+              4,
+              1
+            ]
+          },
+          "turns": [
+            {
+              "supported": false,
+              "variant": "constructed_edit",
+              "target_ids_including_eos": 18,
+              "first_two_target_ids": [
+                287,
+                1859
+              ],
+              "first_two_canonical_min_edits": [
+                0,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                0,
+                0
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 1859
+              },
+              "first_canonical_prefix_without_compatible_winner": null
+            },
+            {
+              "supported": false,
+              "variant": "original",
+              "target_ids_including_eos": 18,
+              "first_two_target_ids": [
+                287,
+                1859
+              ],
+              "first_two_canonical_min_edits": [
+                1,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                1,
+                2
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 1859
+              },
+              "first_canonical_prefix_without_compatible_winner": null
+            },
+            {
+              "supported": true,
+              "variant": "constructed_edit",
+              "target_ids_including_eos": 14,
+              "first_two_target_ids": [
+                1155,
+                303
+              ],
+              "first_two_canonical_min_edits": [
+                2,
+                0
+              ],
+              "first_two_compatible_min_edits": [
+                2,
+                0
+              ],
+              "first_canonical_barrier": {
+                "offset": 9,
+                "target": 68
+              },
+              "first_canonical_prefix_without_compatible_winner": null
+            },
+            {
+              "supported": true,
+              "variant": "original",
+              "target_ids_including_eos": 12,
+              "first_two_target_ids": [
+                287,
+                2753
+              ],
+              "first_two_canonical_min_edits": [
+                1,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                1,
+                2
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 2753
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 3,
+                "target": 435
+              }
+            }
+          ]
+        },
+        {
+          "article": 7,
+          "prefixes": {
+            "canonical_min_edits": [
+              40,
+              8,
+              11,
+              3,
+              6,
+              11
+            ],
+            "compatible_min_edits": [
+              40,
+              9,
+              13,
+              10,
+              4,
+              3
+            ]
+          },
+          "turns": [
+            {
+              "supported": false,
+              "variant": "constructed_edit",
+              "target_ids_including_eos": 19,
+              "first_two_target_ids": [
+                287,
+                1859
+              ],
+              "first_two_canonical_min_edits": [
+                2,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                2,
+                3
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 1859
+              },
+              "first_canonical_prefix_without_compatible_winner": null
+            },
+            {
+              "supported": false,
+              "variant": "original",
+              "target_ids_including_eos": 19,
+              "first_two_target_ids": [
+                287,
+                1859
+              ],
+              "first_two_canonical_min_edits": [
+                1,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                1,
+                2
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 1859
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 11,
+                "target": 439
+              }
+            },
+            {
+              "supported": true,
+              "variant": "constructed_edit",
+              "target_ids_including_eos": 17,
+              "first_two_target_ids": [
+                427,
+                748
+              ],
+              "first_two_canonical_min_edits": [
+                null,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                4,
+                3
+              ],
+              "first_canonical_barrier": {
+                "offset": 0,
+                "target": 427
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 16,
+                "target": 1
+              }
+            },
+            {
+              "supported": true,
+              "variant": "original",
+              "target_ids_including_eos": 24,
+              "first_two_target_ids": [
+                427,
+                748
+              ],
+              "first_two_canonical_min_edits": [
+                null,
+                4
+              ],
+              "first_two_compatible_min_edits": [
+                3,
+                3
+              ],
+              "first_canonical_barrier": {
+                "offset": 0,
+                "target": 427
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 23,
+                "target": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "441601-masked",
+      "prefixes": {
+        "canonical_min_edits": [
+          70,
+          13,
+          13,
+          18,
+          2,
+          25
+        ],
+        "compatible_min_edits": [
+          71,
+          19,
+          21,
+          13,
+          1,
+          16
+        ]
+      },
+      "articles": [
+        {
+          "article": 2,
+          "prefixes": {
+            "canonical_min_edits": [
+              27,
+              6,
+              5,
+              11,
+              0,
+              13
+            ],
+            "compatible_min_edits": [
+              28,
+              10,
+              11,
+              6,
+              1,
+              6
+            ]
+          },
+          "turns": [
+            {
+              "supported": false,
+              "variant": "constructed_edit",
+              "target_ids_including_eos": 18,
+              "first_two_target_ids": [
+                287,
+                1859
+              ],
+              "first_two_canonical_min_edits": [
+                0,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                0,
+                null
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 1859
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 1,
+                "target": 1859
+              }
+            },
+            {
+              "supported": false,
+              "variant": "original",
+              "target_ids_including_eos": 18,
+              "first_two_target_ids": [
+                287,
+                1859
+              ],
+              "first_two_canonical_min_edits": [
+                1,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                1,
+                null
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 1859
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 1,
+                "target": 1859
+              }
+            },
+            {
+              "supported": true,
+              "variant": "constructed_edit",
+              "target_ids_including_eos": 14,
+              "first_two_target_ids": [
+                1155,
+                303
+              ],
+              "first_two_canonical_min_edits": [
+                2,
+                0
+              ],
+              "first_two_compatible_min_edits": [
+                2,
+                0
+              ],
+              "first_canonical_barrier": {
+                "offset": 6,
+                "target": 2016
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 13,
+                "target": 1
+              }
+            },
+            {
+              "supported": true,
+              "variant": "original",
+              "target_ids_including_eos": 12,
+              "first_two_target_ids": [
+                287,
+                2753
+              ],
+              "first_two_canonical_min_edits": [
+                1,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                1,
+                null
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 2753
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 1,
+                "target": 2753
+              }
+            }
+          ]
+        },
+        {
+          "article": 7,
+          "prefixes": {
+            "canonical_min_edits": [
+              43,
+              7,
+              8,
+              7,
+              2,
+              12
+            ],
+            "compatible_min_edits": [
+              43,
+              9,
+              10,
+              7,
+              0,
+              10
+            ]
+          },
+          "turns": [
+            {
+              "supported": false,
+              "variant": "constructed_edit",
+              "target_ids_including_eos": 19,
+              "first_two_target_ids": [
+                287,
+                1859
+              ],
+              "first_two_canonical_min_edits": [
+                3,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                3,
+                null
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 1859
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 1,
+                "target": 1859
+              }
+            },
+            {
+              "supported": false,
+              "variant": "original",
+              "target_ids_including_eos": 19,
+              "first_two_target_ids": [
+                287,
+                1859
+              ],
+              "first_two_canonical_min_edits": [
+                1,
+                null
+              ],
+              "first_two_compatible_min_edits": [
+                1,
+                null
+              ],
+              "first_canonical_barrier": {
+                "offset": 1,
+                "target": 1859
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 1,
+                "target": 1859
+              }
+            },
+            {
+              "supported": true,
+              "variant": "constructed_edit",
+              "target_ids_including_eos": 17,
+              "first_two_target_ids": [
+                427,
+                748
+              ],
+              "first_two_canonical_min_edits": [
+                null,
+                4
+              ],
+              "first_two_compatible_min_edits": [
+                null,
+                2
+              ],
+              "first_canonical_barrier": {
+                "offset": 0,
+                "target": 427
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 0,
+                "target": 427
+              }
+            },
+            {
+              "supported": true,
+              "variant": "original",
+              "target_ids_including_eos": 24,
+              "first_two_target_ids": [
+                427,
+                748
+              ],
+              "first_two_canonical_min_edits": [
+                null,
+                3
+              ],
+              "first_two_compatible_min_edits": [
+                null,
+                3
+              ],
+              "first_canonical_barrier": {
+                "offset": 0,
+                "target": 427
+              },
+              "first_canonical_prefix_without_compatible_winner": {
+                "offset": 0,
+                "target": 427
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

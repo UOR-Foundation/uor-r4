@@ -1,0 +1,586 @@
+[
+  {
+    "arm": "441600-exposed",
+    "prefixes": {
+      "prefixes": 141,
+      "canonical_reachable": 137,
+      "alternate_reachable": 84,
+      "any_compatible_reachable": 137,
+      "alternate_rescues_canonical": 0,
+      "any_compatible_original_ids": 348,
+      "any_reachable_original_ids": 285
+    },
+    "opening": {
+      "prefixes": 8,
+      "canonical_reachable": 8,
+      "alternate_reachable": 8,
+      "any_compatible_reachable": 8,
+      "alternate_rescues_canonical": 0,
+      "any_compatible_original_ids": 28,
+      "any_reachable_original_ids": 22
+    },
+    "eos": {
+      "prefixes": 8,
+      "canonical_reachable": 6,
+      "alternate_reachable": 0,
+      "any_compatible_reachable": 6,
+      "alternate_rescues_canonical": 0,
+      "any_compatible_original_ids": 8,
+      "any_reachable_original_ids": 6
+    },
+    "turns": {
+      "turns": 8,
+      "exact_tape_relaxed_feasible": 4,
+      "exact_text_relaxed_upper": 8
+    },
+    "paired_articles": [
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true
+      }
+    ],
+    "article_2_edited_b": [
+      {
+        "compatible_ids": [
+          68,
+          1000
+        ],
+        "reachable_id_witnesses": [
+          [
+            68,
+            16227
+          ],
+          [
+            1000,
+            2595
+          ]
+        ],
+        "archived_winner": 1000
+      }
+    ],
+    "turns_detail": [
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": true,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": null,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "original"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 16,
+        "first_canonical_prefix_with_no_compatible_winner": 16,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 23,
+        "first_canonical_prefix_with_no_compatible_winner": 23,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "original"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": true,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": null,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "original"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": true,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": null,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": true,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": null,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "original"
+      }
+    ]
+  },
+  {
+    "arm": "441600-masked",
+    "prefixes": {
+      "prefixes": 141,
+      "canonical_reachable": 126,
+      "alternate_reachable": 68,
+      "any_compatible_reachable": 140,
+      "alternate_rescues_canonical": 14,
+      "any_compatible_original_ids": 348,
+      "any_reachable_original_ids": 244
+    },
+    "opening": {
+      "prefixes": 8,
+      "canonical_reachable": 6,
+      "alternate_reachable": 8,
+      "any_compatible_reachable": 8,
+      "alternate_rescues_canonical": 2,
+      "any_compatible_original_ids": 28,
+      "any_reachable_original_ids": 17
+    },
+    "eos": {
+      "prefixes": 8,
+      "canonical_reachable": 8,
+      "alternate_reachable": 0,
+      "any_compatible_reachable": 8,
+      "alternate_rescues_canonical": 0,
+      "any_compatible_original_ids": 8,
+      "any_reachable_original_ids": 8
+    },
+    "turns": {
+      "turns": 8,
+      "exact_tape_relaxed_feasible": 0,
+      "exact_text_relaxed_upper": 8
+    },
+    "paired_articles": [
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true
+      }
+    ],
+    "article_2_edited_b": [
+      {
+        "compatible_ids": [
+          68,
+          1000
+        ],
+        "reachable_id_witnesses": [
+          [
+            1000,
+            3421
+          ]
+        ],
+        "archived_winner": 1000
+      }
+    ],
+    "turns_detail": [
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 3,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "original"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 0,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 0,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "original"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 9,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "original"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "original"
+      }
+    ]
+  },
+  {
+    "arm": "441601-exposed",
+    "prefixes": {
+      "prefixes": 141,
+      "canonical_reachable": 124,
+      "alternate_reachable": 59,
+      "any_compatible_reachable": 135,
+      "alternate_rescues_canonical": 11,
+      "any_compatible_original_ids": 348,
+      "any_reachable_original_ids": 222
+    },
+    "opening": {
+      "prefixes": 8,
+      "canonical_reachable": 6,
+      "alternate_reachable": 6,
+      "any_compatible_reachable": 6,
+      "alternate_rescues_canonical": 0,
+      "any_compatible_original_ids": 28,
+      "any_reachable_original_ids": 15
+    },
+    "eos": {
+      "prefixes": 8,
+      "canonical_reachable": 6,
+      "alternate_reachable": 0,
+      "any_compatible_reachable": 6,
+      "alternate_rescues_canonical": 0,
+      "any_compatible_original_ids": 8,
+      "any_reachable_original_ids": 6
+    },
+    "turns": {
+      "turns": 8,
+      "exact_tape_relaxed_feasible": 0,
+      "exact_text_relaxed_upper": 6
+    },
+    "paired_articles": [
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": false
+      }
+    ],
+    "article_2_edited_b": [
+      {
+        "compatible_ids": [
+          68,
+          1000
+        ],
+        "reachable_id_witnesses": [
+          [
+            1000,
+            1089
+          ]
+        ],
+        "archived_winner": 1000
+      }
+    ],
+    "turns_detail": [
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "original"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": false,
+        "first_canonical_block": 0,
+        "first_canonical_prefix_with_no_compatible_winner": 0,
+        "first_reachable_alternate_before_or_at_block": null,
+        "supported": true,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": false,
+        "first_canonical_block": 0,
+        "first_canonical_prefix_with_no_compatible_winner": 0,
+        "first_reachable_alternate_before_or_at_block": null,
+        "supported": true,
+        "variant": "original"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 6,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "original"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": null,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "original"
+      }
+    ]
+  },
+  {
+    "arm": "441601-masked",
+    "prefixes": {
+      "prefixes": 141,
+      "canonical_reachable": 120,
+      "alternate_reachable": 55,
+      "any_compatible_reachable": 127,
+      "alternate_rescues_canonical": 7,
+      "any_compatible_original_ids": 348,
+      "any_reachable_original_ids": 196
+    },
+    "opening": {
+      "prefixes": 8,
+      "canonical_reachable": 6,
+      "alternate_reachable": 6,
+      "any_compatible_reachable": 6,
+      "alternate_rescues_canonical": 0,
+      "any_compatible_original_ids": 28,
+      "any_reachable_original_ids": 15
+    },
+    "eos": {
+      "prefixes": 8,
+      "canonical_reachable": 1,
+      "alternate_reachable": 0,
+      "any_compatible_reachable": 1,
+      "alternate_rescues_canonical": 0,
+      "any_compatible_original_ids": 8,
+      "any_reachable_original_ids": 1
+    },
+    "turns": {
+      "turns": 8,
+      "exact_tape_relaxed_feasible": 0,
+      "exact_text_relaxed_upper": 6
+    },
+    "paired_articles": [
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": false
+      }
+    ],
+    "article_2_edited_b": [
+      {
+        "compatible_ids": [
+          68,
+          1000
+        ],
+        "reachable_id_witnesses": [
+          [
+            68,
+            14957
+          ],
+          [
+            1000,
+            3421
+          ]
+        ],
+        "archived_winner": 1000
+      }
+    ],
+    "turns_detail": [
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "original"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": false,
+        "first_canonical_block": 0,
+        "first_canonical_prefix_with_no_compatible_winner": 0,
+        "first_reachable_alternate_before_or_at_block": null,
+        "supported": true,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": false,
+        "first_canonical_block": 0,
+        "first_canonical_prefix_with_no_compatible_winner": 0,
+        "first_reachable_alternate_before_or_at_block": null,
+        "supported": true,
+        "variant": "original"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 6,
+        "first_canonical_prefix_with_no_compatible_winner": 13,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": true,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "original"
+      },
+      {
+        "article": 2,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "constructed_edit"
+      },
+      {
+        "article": 7,
+        "exact_tape_relaxed_feasible": false,
+        "exact_text_relaxed_upper": true,
+        "first_canonical_block": 1,
+        "first_canonical_prefix_with_no_compatible_winner": 1,
+        "first_reachable_alternate_before_or_at_block": 0,
+        "supported": false,
+        "variant": "original"
+      }
+    ]
+  }
+]
