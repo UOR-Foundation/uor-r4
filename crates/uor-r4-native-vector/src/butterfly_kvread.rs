@@ -142,6 +142,8 @@ pub struct KvRead {
     pub wv: ButterflyLinear,
     /// Q12 output gain; `0` everywhere makes the read an exact no-op.
     pub o_gain_q12: Vec<i16>,
+    /// The pointer's copy gate (claude-459); `None` is the read without a pointer.
+    pub copy: Option<KvCopyGate>,
 }
 
 impl KvRead {
@@ -158,6 +160,7 @@ impl KvRead {
             wk: ButterflyLinear::new_seeded(dim, seed ^ 0x4B56_4B00_0000_0002, KV_INIT_SHEAR)?,
             wv: ButterflyLinear::new_seeded(dim, seed ^ 0x4B56_5600_0000_0003, KV_INIT_SHEAR)?,
             o_gain_q12: vec![0; dim],
+            copy: None,
         })
     }
 
@@ -165,7 +168,134 @@ impl KvRead {
     pub fn param_count(&self) -> usize {
         let lin =
             |l: &ButterflyLinear| l.b_in.shears.len() + l.diag_q12.len() + l.b_out.shears.len();
-        self.norm_q12.len() + lin(&self.wq) + lin(&self.wk) + lin(&self.wv) + self.o_gain_q12.len()
+        self.norm_q12.len()
+            + lin(&self.wq)
+            + lin(&self.wk)
+            + lin(&self.wv)
+            + self.o_gain_q12.len()
+            + self.copy.as_ref().map_or(0, |g| g.w.len() + g.b_q14.len())
+    }
+}
+
+// ---------------------------------------------------------------------------
+// The pointer (claude-459, Gate 0c): the read's picks vote for their own token ids in the
+// output head, mixed with the head's scores by a learned integer gate.
+// ---------------------------------------------------------------------------
+
+/// Right shift of the copy gate's dot product `sum_d w[d] * n[d]` (`n` is Q15 with unit RMS).
+pub const KV_GATE_SHIFT: u32 = 24;
+/// Initial copy-gate bias in Q14; the gate starts at `2 * 4096 = 8192` (Q15, a quarter).
+pub const KV_GATE_BIAS_INIT_Q14: i16 = 4096;
+/// Cells of the coarse head and slots of one cell (the `UORBFY04` 64 x 64 head).
+pub const KV_HEAD_CELLS: usize = 64;
+
+/// The copy gate: `g = clamp(2 * b + rs(sum_d w[d] * n[d], 24), 0, 32768)`, all integer.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct KvCopyGate {
+    /// One i16 weight per coordinate of the read's normalized trunk state `n`.
+    pub w: Vec<i16>,
+    /// The bias, Q14, as a one-element slice so the optimizer treats it like any other row.
+    pub b_q14: Vec<i16>,
+}
+
+impl KvCopyGate {
+    /// A fresh gate: `w = 0`, so `g = 8192` on every step.
+    pub fn new(dim: usize) -> Self {
+        Self {
+            w: vec![0; dim],
+            b_q14: vec![KV_GATE_BIAS_INIT_Q14],
+        }
+    }
+}
+
+/// The gate before and after its clamp: `(g, pre)`. The clamp is the only nonlinearity, and
+/// it is piecewise linear: the gradient passes where `0 <= pre <= 32768` and stops outside.
+pub fn kv_copy_gate(gate: &KvCopyGate, n: &[i32]) -> (i32, i64) {
+    let mut acc = 0i64;
+    for (&w, &v) in gate.w.iter().zip(n) {
+        acc += i64::from(w) * i64::from(v);
+    }
+    let pre = 2 * i64::from(gate.b_q14[0]) + round_shift_i64(acc, KV_GATE_SHIFT);
+    (pre.clamp(0, KV_ONE_Q15) as i32, pre)
+}
+
+/// The mixture of one head score with its copy score: `rs((32768 - g) * s + g * copy, 15)`.
+#[inline(always)]
+pub fn kv_mix(s: i32, copy: i32, g: i32) -> i32 {
+    let acc = (KV_ONE_Q15 - i64::from(g)) * i64::from(s) + i64::from(g) * i64::from(copy);
+    round_shift_i64(acc, 15).clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
+}
+
+/// The head slot and weight of every pick, in pick order (a zero weight adds nothing forward,
+/// but its pick still has a gradient).
+/// `vocab_perm[token]` is the token's slot; its cell is `slot / 64`, its place `slot % 64`.
+pub fn kv_copy_slots(cache: &KvStepCache, mem: &KvMemory, vocab_perm: &[u16]) -> Vec<(usize, i32)> {
+    cache
+        .picked
+        .iter()
+        .zip(&cache.p)
+        .map(|(&e, &p)| (usize::from(vocab_perm[usize::from(mem.tokens[e])]), p))
+        .collect()
+}
+
+/// Copy score of each coarse cell: the sum of the weights of the picks whose token is in it.
+pub fn kv_copy_coarse(slots: &[(usize, i32)]) -> [i32; KV_HEAD_CELLS] {
+    let mut c = [0i32; KV_HEAD_CELLS];
+    for &(slot, p) in slots {
+        c[slot / KV_HEAD_CELLS] += p;
+    }
+    c
+}
+
+/// Copy score of each slot of `cell`: the sum of the weights of the picks of that token.
+pub fn kv_copy_fine(slots: &[(usize, i32)], cell: usize) -> [i32; KV_HEAD_CELLS] {
+    let mut f = [0i32; KV_HEAD_CELLS];
+    for &(slot, p) in slots {
+        if slot / KV_HEAD_CELLS == cell {
+            f[slot % KV_HEAD_CELLS] += p;
+        }
+    }
+    f
+}
+
+/// The pointer's gradient of one step, built by the head's loss: `dp[i]` for each pick and
+/// `dg` for the gate.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct KvCopyGrad {
+    pub dp: Vec<i64>,
+    pub dg: i64,
+}
+
+impl KvCopyGrad {
+    /// Backward of the mixture over one level of the head. `ds` is the loss gradient at the
+    /// mixed scores `s'`; it returns the gradient at the head's own scores `s`, and adds the
+    /// level's share of `dg` and of each pick's `dp` (a pick votes through `slot_of(slot)`,
+    /// which names the entry of `copy` it feeds, or `None` when it feeds none; `slots` is
+    /// `kv_copy_slots`, one entry per pick).
+    pub fn mix_backward(
+        &mut self,
+        ds: &[i32; KV_HEAD_CELLS],
+        s: &[i32; KV_HEAD_CELLS],
+        copy: &[i32; KV_HEAD_CELLS],
+        g: i32,
+        slots: &[(usize, i32)],
+        slot_of: impl Fn(usize) -> Option<usize>,
+    ) -> [i32; KV_HEAD_CELLS] {
+        let g64 = i64::from(g);
+        let mut d_head = [0i32; KV_HEAD_CELLS];
+        let mut d_copy = [0i64; KV_HEAD_CELLS];
+        for j in 0..KV_HEAD_CELLS {
+            let d = i64::from(ds[j]);
+            d_head[j] = rs_clamp(d * (KV_ONE_Q15 - g64), 15);
+            d_copy[j] = round_shift_i64(d * g64, 15);
+            self.dg += round_shift_i64(d * (i64::from(copy[j]) - i64::from(s[j])), 15);
+        }
+        for (i, &(slot, _)) in slots.iter().enumerate() {
+            if let Some(j) = slot_of(slot) {
+                self.dp[i] += d_copy[j];
+            }
+        }
+        d_head
     }
 }
 
@@ -175,6 +305,9 @@ impl KvRead {
 pub struct KvMemory {
     pub keys: Vec<[i32; KV_KEY_DIM]>,
     pub values: Vec<Vec<i32>>,
+    /// The token of each entry: the input token of step `entry_step[e]`, whose embedding is
+    /// the entry's value (claude-459).
+    pub tokens: Vec<u16>,
     pub entry_step: Vec<usize>,
     pub start: usize,
     pub prev_key: Option<[i32; KV_KEY_DIM]>,
@@ -219,10 +352,13 @@ pub struct KvStepCache {
     pub p: Vec<i32>,
     pub support: usize,
     pub r: Vec<i32>,
+    /// The copy gate after and before its clamp (`0, 0` without a pointer).
+    pub g: i32,
+    pub g_pre: i64,
 }
 
 /// One step of the read. `x` holds the trunk output on entry and the residual after the read
-/// on return; `emb_row` is the input embedding row of the current token.
+/// on return; `emb_row` is the input embedding row of the current token `tok`.
 ///
 /// Order: project query, key and value; append the entry `(previous key, this value)`; score
 /// every visible entry; top-k; sparsemax; combine; add; remember this key for the next step.
@@ -231,6 +367,7 @@ pub fn kv_forward(
     mem: &mut KvMemory,
     x: &mut [i32],
     emb_row: &[i16],
+    tok: u16,
 ) -> Result<KvStepCache> {
     let step = mem.steps;
     mem.steps += 1;
@@ -244,6 +381,7 @@ pub fn kv_forward(
     if let Some(pk) = mem.prev_key.take() {
         mem.keys.push(pk);
         mem.values.push(u_out.clone());
+        mem.tokens.push(tok);
         mem.entry_step.push(step);
     }
 
@@ -267,6 +405,10 @@ pub fn kv_forward(
     let mut c = [0i32; KV_KEY_DIM];
     c.copy_from_slice(&c_out[..KV_KEY_DIM]);
     mem.prev_key = Some(c);
+    let (g, g_pre) = match &kv.copy {
+        Some(gate) => kv_copy_gate(gate, &n),
+        None => (0, 0),
+    };
 
     Ok(KvStepCache {
         step,
@@ -284,6 +426,8 @@ pub fn kv_forward(
         p,
         support,
         r,
+        g,
+        g_pre,
     })
 }
 
@@ -295,6 +439,9 @@ pub struct KvReadGrad {
     pub wk: ButterflyLinearGrad,
     pub wv: ButterflyLinearGrad,
     pub o_gain: Vec<i64>,
+    /// The copy gate's `w` and `b` (empty without a pointer).
+    pub copy_w: Vec<i64>,
+    pub copy_b: Vec<i64>,
 }
 
 impl KvReadGrad {
@@ -305,6 +452,8 @@ impl KvReadGrad {
             wk: kv.wk.zero_grad(),
             wv: kv.wv.zero_grad(),
             o_gain: vec![0; kv.o_gain_q12.len()],
+            copy_w: vec![0; kv.copy.as_ref().map_or(0, |g| g.w.len())],
+            copy_b: vec![0; kv.copy.as_ref().map_or(0, |g| g.b_q14.len())],
         }
     }
 
@@ -316,6 +465,8 @@ impl KvReadGrad {
             g.b_out.fill(0);
         }
         self.o_gain.fill(0);
+        self.copy_w.fill(0);
+        self.copy_b.fill(0);
     }
 }
 
@@ -346,6 +497,7 @@ pub fn kv_backward_step(
     mem: &KvMemory,
     cache: &KvStepCache,
     dx: &[i32],
+    copy: Option<&KvCopyGrad>,
     st: &mut KvBackState,
     grad: &mut KvReadGrad,
 ) -> Result<()> {
@@ -366,7 +518,7 @@ pub fn kv_backward_step(
             for d in 0..dim {
                 acc += i64::from(dr[d]) * i64::from(u[d]);
             }
-            *dpi = round_shift_i64(acc, 15);
+            *dpi = round_shift_i64(acc, 15) + copy.map_or(0, |c| c.dp[i]);
         }
         let mean = kv_floor_div(dp.iter().sum::<i64>(), k as i64);
         for i in 0..k {
@@ -389,6 +541,17 @@ pub fn kv_backward_step(
             for d in 0..dim {
                 st.du[val_step][d] += round_shift_i64(pi * i64::from(dr[d]), 15);
             }
+        }
+    }
+
+    // The copy gate: `pre = 2 b + rs(w . n, 24)`, passed through where the clamp is linear.
+    // Like the read's other parameters it stops at `n`: nothing flows into the trunk.
+    if let (Some(_), Some(c)) = (&kv.copy, copy) {
+        if (0..=KV_ONE_Q15).contains(&cache.g_pre) && c.dg != 0 {
+            for (gw, &nd) in grad.copy_w.iter_mut().zip(&cache.n) {
+                *gw += round_shift_i64(c.dg * i64::from(nd), KV_GATE_SHIFT);
+            }
+            grad.copy_b[0] += 2 * c.dg;
         }
     }
 

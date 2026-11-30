@@ -1,0 +1,49 @@
+{
+  "arm": "kv-ptr",
+  "artifact_bytes": 21808198,
+  "base_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "batch": 32,
+  "batch_order_sha256": "0baa808bc34200d772f48a3f359b74f7c74bce1109d0fca1ff32e32441640dc7",
+  "checkpoint_sha256": "52aaeb30ce6ed77bbd38813c5ba83ff447d559e8a75df8b44d9590d589789e08",
+  "copy_pointer": {
+    "b_q14": [
+      4032
+    ],
+    "dim": 1024,
+    "w_max_abs": 67,
+    "w_nonzero": 1019
+  },
+  "curve": [
+    {
+      "loss_q15": 639623,
+      "lr_q8": 1869,
+      "step": 1
+    },
+    {
+      "loss_q15": 388247,
+      "lr_q8": 256,
+      "step": 10
+    }
+  ],
+  "data_sha256": "e294e630e655c69be32b6bf094255550651f25fbbdfde3e47abee20bec7f5e5d",
+  "documents": 1652,
+  "epochs_started": 1,
+  "eps": 16,
+  "lr_q8_init": 8192,
+  "o_gain": {
+    "max_abs_q12": 266,
+    "mean_abs_q12": 256,
+    "nonzero": 1024
+  },
+  "o_gain_init_q12": 256,
+  "params": 10899969,
+  "seconds": 15,
+  "seed": 20261130,
+  "sft_eos_shift": 2,
+  "steps": 10,
+  "stride": 95,
+  "supervised_tokens": 30150,
+  "unit": "claude-459",
+  "wd_shift": 20,
+  "what": "gate0b-train"
+}

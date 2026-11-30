@@ -35,7 +35,8 @@ use crate::butterfly_rotor_v3::{
     TANGENT_CLAMP_V3,
 };
 use crate::butterfly_kvread::{
-    kv_backward_step, kv_forward, KvBackState, KvMemory, KvRead, KvReadGrad, KvStepCache,
+    kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward, kv_mix,
+    KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
 };
 use crate::{Error, Result};
 
@@ -47,6 +48,8 @@ pub const UORBFY04_KV_FLAG: u8 = 1;
 /// layers (claude-454). The header byte is zero in every artifact written before either
 /// block existed. See `ButterflyV4Model::from_bytes` for the one earlier encoding it reads.
 pub const UORBFY04_LOOKBACK_FLAG: u8 = 2;
+/// Header block bit 2: the read carries the pointer's copy gate (claude-459). Needs bit 0.
+pub const UORBFY04_COPY_FLAG: u8 = 4;
 pub const UORBFY04_VERSION: u32 = 1;
 
 /// Carry band code `0`: no bands. It writes the header byte every earlier artifact has.
@@ -787,6 +790,11 @@ pub struct KvAdamStateV4 {
     pub wv: ButterflyLinearAdamStateV4,
     pub m_o_gain: Vec<i32>,
     pub v_o_gain: Vec<u64>,
+    /// Moments of the copy gate (empty without a pointer).
+    pub m_copy_w: Vec<i32>,
+    pub v_copy_w: Vec<u64>,
+    pub m_copy_b: Vec<i32>,
+    pub v_copy_b: Vec<u64>,
 }
 
 impl KvAdamStateV4 {
@@ -799,6 +807,10 @@ impl KvAdamStateV4 {
             wv: ButterflyLinearAdamStateV4::zeros(dim),
             m_o_gain: vec![0; dim],
             v_o_gain: vec![0; dim],
+            m_copy_w: Vec::new(),
+            v_copy_w: Vec::new(),
+            m_copy_b: Vec::new(),
+            v_copy_b: Vec::new(),
         }
     }
 }
@@ -869,11 +881,44 @@ impl ButterflyV4AdamState {
         let mut a = Self::zeros(model.cfg);
         a.m_lookback_emb = vec![0; model.lookback_emb.len()];
         a.v_lookback_emb = vec![0; model.lookback_emb.len()];
-        if model.kv.is_some() {
-            a.kv = Some(KvAdamStateV4::zeros(model.cfg.dim));
+        if let Some(kv) = &model.kv {
+            let mut akv = KvAdamStateV4::zeros(model.cfg.dim);
+            if let Some(gate) = &kv.copy {
+                akv.m_copy_w = vec![0; gate.w.len()];
+                akv.v_copy_w = vec![0; gate.w.len()];
+                akv.m_copy_b = vec![0; gate.b_q14.len()];
+                akv.v_copy_b = vec![0; gate.b_q14.len()];
+            }
+            a.kv = Some(akv);
         }
         a
     }
+}
+
+/// The pointer's votes at one step (claude-459): the gate, every pick's head slot and weight,
+/// and the copy score of each coarse cell.
+#[derive(Clone, Debug)]
+pub struct CopyVotes {
+    pub g: i32,
+    pub slots: Vec<(usize, i32)>,
+    pub coarse: [i32; HIER_COARSE],
+}
+
+/// The votes of a read with a copy gate, or `None` (no read, no gate, or no step cache).
+pub fn copy_votes(
+    kv: Option<&KvRead>,
+    cache: Option<&KvStepCache>,
+    mem: &KvMemory,
+    vocab_perm: &[u16],
+) -> Option<CopyVotes> {
+    let (_, kvc) = (kv.and_then(|k| k.copy.as_ref())?, cache?);
+    let slots = kv_copy_slots(kvc, mem, vocab_perm);
+    let coarse = kv_copy_coarse(&slots);
+    Some(CopyVotes {
+        g: kvc.g,
+        slots,
+        coarse,
+    })
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -1065,6 +1110,21 @@ impl ButterflyV4Model {
             return Err(invalid("model already has a KV read"));
         }
         self.kv = Some(KvRead::new_seeded(self.cfg.dim, seed)?);
+        Ok(())
+    }
+
+    /// Adds the pointer's copy gate to the read (`w = 0`, `g = 8192` on every step). This
+    /// changes outputs at once: the head's scores mix with the picks' votes.
+    pub fn enable_copy_pointer(&mut self) -> Result<()> {
+        let dim = self.cfg.dim;
+        let kv = self
+            .kv
+            .as_mut()
+            .ok_or_else(|| invalid("the copy pointer needs the KV read"))?;
+        if kv.copy.is_some() {
+            return Err(invalid("model already has a copy pointer"));
+        }
+        kv.copy = Some(KvCopyGate::new(dim));
         Ok(())
     }
 
@@ -1332,7 +1392,7 @@ impl ButterflyV4Model {
 
         let mut x_pre_final = x;
         let kv = match &self.kv {
-            Some(kv) => Some(kv_forward(kv, kv_mem, &mut x_pre_final, emb_row)?),
+            Some(kv) => Some(kv_forward(kv, kv_mem, &mut x_pre_final, emb_row, token)?),
             None => None,
         };
         let (h_norm, rms_final) = rmsnorm_forward_fast_q15(&x_pre_final, &self.final_norm_q12);
@@ -1374,6 +1434,7 @@ impl ButterflyV4Model {
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
+        let copy = copy_votes(self.kv.as_ref(), cache.kv.as_ref(), &session.kv_mem, &self.vocab_perm);
 
         let mut coarse_scores = [0i32; HIER_COARSE];
         let mut best_c: Option<usize> = None;
@@ -1381,6 +1442,10 @@ impl ButterflyV4Model {
         for (c, cs) in coarse_scores.iter_mut().enumerate() {
             let row = &self.coarse_centroids[c * dim..(c + 1) * dim];
             let sc = Self::head_dot_q15(&cache.h_coarse, row);
+            let sc = match &copy {
+                Some(v) => kv_mix(sc, v.coarse[c], v.g),
+                None => sc,
+            };
             *cs = sc;
             let has_adm = (0..HIER_FINE).any(|f| {
                 self.is_admissible_output_token(usize::from(self.vocab_inv[c * HIER_FINE + f]))
@@ -1395,10 +1460,15 @@ impl ButterflyV4Model {
         let mut fine_scores = [0i32; HIER_FINE];
         let mut best_f: Option<usize> = None;
         let mut best_f_score = i32::MIN;
+        let fine_copy = copy.as_ref().map(|v| (v.g, kv_copy_fine(&v.slots, best_c)));
         for (f, fs) in fine_scores.iter_mut().enumerate() {
             let slot = best_c * HIER_FINE + f;
             let row = &self.readout_emb[slot * dim..(slot + 1) * dim];
             let sc = Self::head_dot_q15(&cache.h_fine, row);
+            let sc = match fine_copy {
+                Some((g, fc)) => kv_mix(sc, fc[f], g),
+                None => sc,
+            };
             *fs = sc;
             let tok_id = usize::from(self.vocab_inv[slot]);
             if self.is_admissible_output_token(tok_id) && (best_f.is_none() || sc > best_f_score) {
@@ -1426,6 +1496,18 @@ impl ButterflyV4Model {
         hidden_fine_q15: &[i32],
         target_tok: u16,
     ) -> Result<u64> {
+        self.target_q48_mass_with_votes(hidden_coarse_q15, hidden_fine_q15, target_tok, None)
+    }
+
+    /// The target mass of the scores greedy decode reads: with `votes` (claude-459) both
+    /// levels are mixed with the pointer's copy scores first.
+    pub fn target_q48_mass_with_votes(
+        &self,
+        hidden_coarse_q15: &[i32],
+        hidden_fine_q15: &[i32],
+        target_tok: u16,
+        votes: Option<&CopyVotes>,
+    ) -> Result<u64> {
         if usize::from(target_tok) >= self.cfg.vocab {
             return Err(invalid("target token out of vocab"));
         }
@@ -1441,6 +1523,11 @@ impl ButterflyV4Model {
                 &self.coarse_centroids[c * dim..(c + 1) * dim],
             );
         }
+        if let Some(v) = votes {
+            for (c, cs) in c_scores.iter_mut().enumerate() {
+                *cs = kv_mix(*cs, v.coarse[c], v.g);
+            }
+        }
         let p_c = scores_64_to_q24_probs(&c_scores, self.cfg.loss_kind);
 
         let mut f_scores = [0i32; HIER_FINE];
@@ -1450,6 +1537,12 @@ impl ButterflyV4Model {
                 hidden_fine_q15,
                 &self.readout_emb[slot * dim..(slot + 1) * dim],
             );
+        }
+        if let Some(v) = votes {
+            let fc = kv_copy_fine(&v.slots, tgt_c);
+            for (f, fs) in f_scores.iter_mut().enumerate() {
+                *fs = kv_mix(*fs, fc[f], v.g);
+            }
         }
         let p_f = scores_64_to_q24_probs(&f_scores, self.cfg.loss_kind);
         Ok((u64::from(p_c[tgt_c]) * u64::from(p_f[tgt_f])).max(1))
@@ -1544,6 +1637,13 @@ impl ButterflyV4Model {
         }
         // The read's memory spans this call only: it starts empty and a BOS hides it.
         let mut kv_mem = KvMemory::default();
+        let mut copy_grads: Vec<Option<KvCopyGrad>> = vec![None; seq_len];
+        if let (Some(kv), Some(gkv)) = (&self.kv, grad.g_kv.as_ref()) {
+            let w_len = kv.copy.as_ref().map_or(0, |g| g.w.len());
+            if gkv.copy_w.len() != w_len {
+                return Err(invalid("ButterflyV4Grad copy-gate slots do not match the model"));
+            }
+        }
 
         for t in 0..seq_len {
             if reset_on_bos && tokens[t] == 0 {
@@ -1567,12 +1667,21 @@ impl ButterflyV4Model {
                 let tgt_f = tgt_slot % HIER_FINE;
                 let is_eos_boost = eos_shift > 0 && tgt == 1;
 
+                // The pointer (claude-459): the loss sees the mixed scores `s'`.
+                let votes =
+                    copy_votes(self.kv.as_ref(), cache.kv.as_ref(), &kv_mem, &self.vocab_perm);
                 let mut c_scores = [0i32; HIER_COARSE];
                 for (c, cs) in c_scores.iter_mut().enumerate() {
                     *cs = Self::head_dot_q15(
                         &cache.h_coarse,
                         &self.coarse_centroids[c * dim..(c + 1) * dim],
                     );
+                }
+                let c_raw = c_scores;
+                if let Some(v) = &votes {
+                    for c in 0..HIER_COARSE {
+                        c_scores[c] = kv_mix(c_raw[c], v.coarse[c], v.g);
+                    }
                 }
                 let (lc, mut dc) = loss_and_grad_64(&c_scores, tgt_c, self.cfg.loss_kind);
 
@@ -1583,6 +1692,13 @@ impl ButterflyV4Model {
                         &cache.h_fine,
                         &self.readout_emb[slot * dim..(slot + 1) * dim],
                     );
+                }
+                let f_raw = f_scores;
+                let fine_copy = votes.as_ref().map(|v| kv_copy_fine(&v.slots, tgt_c));
+                if let (Some(v), Some(fc)) = (&votes, &fine_copy) {
+                    for f in 0..HIER_FINE {
+                        f_scores[f] = kv_mix(f_raw[f], fc[f], v.g);
+                    }
                 }
                 let (lf, mut df) = loss_and_grad_64(&f_scores, tgt_f, self.cfg.loss_kind);
 
@@ -1602,6 +1718,22 @@ impl ButterflyV4Model {
                     total_loss = total_loss.saturating_add(lc).saturating_add(lf);
                 }
                 sup_count += 1;
+
+                // Backward of the mixture: `dc`/`df` become the gradients at the head's own
+                // scores; the picks' `dp` and the gate's `dg` wait for the read's backward.
+                if let (Some(v), Some(fc)) = (&votes, &fine_copy) {
+                    let mut cg = KvCopyGrad {
+                        dp: vec![0; v.slots.len()],
+                        dg: 0,
+                    };
+                    dc = cg.mix_backward(&dc, &c_raw, &v.coarse, v.g, &v.slots, |slot| {
+                        Some(slot / HIER_FINE)
+                    });
+                    df = cg.mix_backward(&df, &f_raw, fc, v.g, &v.slots, |slot| {
+                        (slot / HIER_FINE == tgt_c).then_some(slot % HIER_FINE)
+                    });
+                    copy_grads[t] = Some(cg);
+                }
 
                 let mut dhc_acc = vec![0i64; dim];
                 for (c, &dc_c) in dc.iter().enumerate() {
@@ -1680,7 +1812,7 @@ impl ButterflyV4Model {
                 &mut grad.g_final_norm,
             );
             if let (Some(kv), Some(kvc), Some(gkv)) = (&self.kv, &cache.kv, grad.g_kv.as_mut()) {
-                kv_backward_step(kv, &kv_mem, kvc, &dx, &mut kv_st, gkv)?;
+                kv_backward_step(kv, &kv_mem, kvc, &dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
             }
 
             for l_idx in (0..self.cfg.layers).rev() {
@@ -2447,6 +2579,35 @@ impl ButterflyV4Model {
                 step_seed,
                 &mut cursor,
             );
+            // The copy gate comes last of all (claude-459), with no weight decay.
+            if let Some(gate) = kv.copy.as_mut() {
+                if akv.m_copy_w.len() != gate.w.len() || akv.m_copy_b.len() != gate.b_q14.len() {
+                    akv.m_copy_w = vec![0; gate.w.len()];
+                    akv.v_copy_w = vec![0; gate.w.len()];
+                    akv.m_copy_b = vec![0; gate.b_q14.len()];
+                    akv.v_copy_b = vec![0; gate.b_q14.len()];
+                }
+                for (p, g, m, v) in [
+                    (&mut gate.w, &gkv.copy_w, &mut akv.m_copy_w, &mut akv.v_copy_w),
+                    (&mut gate.b_q14, &gkv.copy_b, &mut akv.m_copy_b, &mut akv.v_copy_b),
+                ] {
+                    adamw_update_slice_v4(
+                        p,
+                        g,
+                        m,
+                        v,
+                        lr_q8,
+                        q15_lim,
+                        false,
+                        false,
+                        true,
+                        wd_shift,
+                        eps,
+                        step_seed,
+                        &mut cursor,
+                    );
+                }
+            }
         }
     }
 
@@ -2524,6 +2685,10 @@ impl ButterflyV4Model {
         if self.has_lookback() {
             blocks |= UORBFY04_LOOKBACK_FLAG;
         }
+        // Bit 2: the read carries the pointer's copy gate (claude-459).
+        if self.kv.as_ref().is_some_and(|kv| kv.copy.is_some()) {
+            blocks |= UORBFY04_COPY_FLAG;
+        }
         out.push(blocks);
         out.push(0u8);
         out.extend_from_slice(&lp.to_le_bytes());
@@ -2585,6 +2750,10 @@ impl ButterflyV4Model {
             push_lin(&mut out, &kv.wk);
             push_lin(&mut out, &kv.wv);
             push_i16(&mut out, &kv.o_gain_q12);
+            if let Some(gate) = &kv.copy {
+                push_i16(&mut out, &gate.w);
+                push_i16(&mut out, &gate.b_q14);
+            }
         }
         let checksum = Self::fnv1a_64(&out);
         out.extend_from_slice(&checksum.to_le_bytes());
@@ -2672,7 +2841,9 @@ impl ButterflyV4Model {
             return Err(invalid(format!("unknown carry band code {carry_band_code}")));
         }
         let block_flags = loss_hdr[2];
-        if block_flags > (UORBFY04_KV_FLAG | UORBFY04_LOOKBACK_FLAG) {
+        if block_flags > (UORBFY04_KV_FLAG | UORBFY04_LOOKBACK_FLAG | UORBFY04_COPY_FLAG)
+            || (block_flags & UORBFY04_COPY_FLAG != 0 && block_flags & UORBFY04_KV_FLAG == 0)
+        {
             return Err(invalid(format!("unknown UORBFY04 block flags {block_flags}")));
         }
         if loss_hdr[3] != 0 {
@@ -2833,12 +3004,20 @@ impl ButterflyV4Model {
             let wk = read_lin(&mut cur)?;
             let wv = read_lin(&mut cur)?;
             let o_gain_q12 = read_i16_vec(&mut cur, dim)?;
+            let copy = if block_flags & UORBFY04_COPY_FLAG != 0 {
+                let w = read_i16_vec(&mut cur, dim)?;
+                let b_q14 = read_i16_vec(&mut cur, 1)?;
+                Some(KvCopyGate { w, b_q14 })
+            } else {
+                None
+            };
             Some(KvRead {
                 norm_q12,
                 wq,
                 wk,
                 wv,
                 o_gain_q12,
+                copy,
             })
         } else {
             None
@@ -3672,7 +3851,7 @@ impl ButterflyV4Prepared {
 
         if let Some(kv) = &self.kv {
             // The read allocates its cache; the trunk above stays allocation-free.
-            s.kv_last = Some(kv_forward(kv, &mut s.kv_mem, &mut s.x, emb)?);
+            s.kv_last = Some(kv_forward(kv, &mut s.kv_mem, &mut s.x, emb, token)?);
         }
         rmsnorm_fast_into_v4(&s.x, &self.final_norm_q12, &mut s.h_norm);
         self.head_proj_coarse.forward_into(&s.h_norm, &mut s.h_coarse);
@@ -3682,6 +3861,11 @@ impl ButterflyV4Prepared {
             s.h_fine[d] = clamp_act(s.h_norm[d] + s.h_fine[d]);
         }
         s.tokens_seen += 1;
+        let copy = copy_votes(self.kv.as_ref(), s.kv_last.as_ref(), &s.kv_mem, &self.vocab_perm);
+        let mix_c = |c: usize, sc: i32| match &copy {
+            Some(v) => kv_mix(sc, v.coarse[c], v.g),
+            None => sc,
+        };
 
         let mut best_c: Option<usize> = None;
         let mut best_c_score = i32::MIN;
@@ -3699,6 +3883,7 @@ impl ButterflyV4Prepared {
                     self.head_shift,
                 );
                 for (off, &sc) in sc4.iter().enumerate() {
+                    let sc = mix_c(c0 + off, sc);
                     if best_c.is_none() || sc > best_c_score {
                         best_c_score = sc;
                         best_c = Some(c0 + off);
@@ -3715,6 +3900,7 @@ impl ButterflyV4Prepared {
                         &self.coarse_centroids[c * dim..(c + 1) * dim],
                         self.head_shift,
                     );
+                    let sc = mix_c(c, sc);
                     if best_c.is_none() || sc > best_c_score {
                         best_c_score = sc;
                         best_c = Some(c);
@@ -3726,6 +3912,11 @@ impl ButterflyV4Prepared {
         let mut best_f: Option<usize> = None;
         let mut best_f_score = i32::MIN;
         let cell_base = best_c * HIER_FINE;
+        let fine_copy = copy.as_ref().map(|v| (v.g, kv_copy_fine(&v.slots, best_c)));
+        let mix_f = |f: usize, sc: i32| match &fine_copy {
+            Some((g, fc)) => kv_mix(sc, fc[f], *g),
+            None => sc,
+        };
         for fg in 0..(HIER_FINE / 4) {
             let f0 = fg * 4;
             let s0 = cell_base + f0;
@@ -3741,6 +3932,7 @@ impl ButterflyV4Prepared {
                     self.head_shift,
                 );
                 for (off, &sc) in sc4.iter().enumerate() {
+                    let sc = mix_f(f0 + off, sc);
                     if best_f.is_none() || sc > best_f_score {
                         best_f_score = sc;
                         best_f = Some(f0 + off);
@@ -3759,6 +3951,7 @@ impl ButterflyV4Prepared {
                         &self.readout_emb[slot * dim..(slot + 1) * dim],
                         self.head_shift,
                     );
+                    let sc = mix_f(f, sc);
                     if best_f.is_none() || sc > best_f_score {
                         best_f_score = sc;
                         best_f = Some(f);
@@ -3770,6 +3963,12 @@ impl ButterflyV4Prepared {
         Ok(self.vocab_inv[best_c * HIER_FINE + best_f])
     }
 
+    /// The pointer's votes at the session's last step (claude-459), or `None` without a copy
+    /// gate.
+    pub fn last_copy_votes(&self, s: &ButterflyV4FastSession) -> Option<CopyVotes> {
+        copy_votes(self.kv.as_ref(), s.kv_last.as_ref(), &s.kv_mem, &self.vocab_perm)
+    }
+
     /// Exact factored target probability mass in Q48 (`64 + 64 = 128` candidates),
     /// bit-identical to `ButterflyV4Model::target_q48_mass()`.
     pub fn target_q48_mass(
@@ -3777,6 +3976,18 @@ impl ButterflyV4Prepared {
         hidden_coarse_q15: &[i32],
         hidden_fine_q15: &[i32],
         target_tok: u16,
+    ) -> Result<u64> {
+        self.target_q48_mass_with_votes(hidden_coarse_q15, hidden_fine_q15, target_tok, None)
+    }
+
+    /// The target mass of the mixed scores, bit-identical to
+    /// `ButterflyV4Model::target_q48_mass_with_votes()` (claude-459).
+    pub fn target_q48_mass_with_votes(
+        &self,
+        hidden_coarse_q15: &[i32],
+        hidden_fine_q15: &[i32],
+        target_tok: u16,
+        votes: Option<&CopyVotes>,
     ) -> Result<u64> {
         let dim = self.cfg.dim;
         if hidden_coarse_q15.len() != dim || hidden_fine_q15.len() != dim {
@@ -3800,6 +4011,11 @@ impl ButterflyV4Prepared {
             );
             c_scores[c0..c0 + 4].copy_from_slice(&sc4);
         }
+        if let Some(v) = votes {
+            for (c, cs) in c_scores.iter_mut().enumerate() {
+                *cs = kv_mix(*cs, v.coarse[c], v.g);
+            }
+        }
         let p_c = scores_64_to_q24_probs(&c_scores, self.cfg.loss_kind);
 
         let mut f_scores = [0i32; HIER_FINE];
@@ -3814,6 +4030,12 @@ impl ButterflyV4Prepared {
                 self.head_shift,
             );
             f_scores[f0..f0 + 4].copy_from_slice(&sc4);
+        }
+        if let Some(v) = votes {
+            let fc = kv_copy_fine(&v.slots, tgt_c);
+            for (f, fs) in f_scores.iter_mut().enumerate() {
+                *fs = kv_mix(*fs, fc[f], v.g);
+            }
         }
         let p_f = scores_64_to_q24_probs(&f_scores, self.cfg.loss_kind);
         Ok((u64::from(p_c[tgt_c]) * u64::from(p_f[tgt_f])).max(1))
@@ -4986,5 +5208,181 @@ mod kv_tests {
         check("kv.wk.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out);
         check("kv.wq.b_in", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in);
         check("kv.norm", 64, |x| &mut x.kv.as_mut().unwrap().norm_q12, &gkv.norm);
+    }
+
+    // -----------------------------------------------------------------------
+    // The pointer (claude-459, Gate 0c).
+    // -----------------------------------------------------------------------
+
+    fn live_copy_model() -> ButterflyV4Model {
+        let mut m = live_kv_model();
+        m.enable_copy_pointer().unwrap();
+        let gate = m.kv.as_mut().unwrap().copy.as_mut().unwrap();
+        for (d, w) in gate.w.iter_mut().enumerate() {
+            *w = if d % 2 == 0 { 900 } else { -700 + (d as i16) * 11 };
+        }
+        m
+    }
+
+    #[test]
+    fn copy_pointer_codec_is_lossless_and_needs_the_read() {
+        let m = live_copy_model();
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG);
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        // Without the gate the file is the Gate 0b file: flag 1 and `2 * (dim + 1)` bytes less.
+        let mut plain = m.clone();
+        plain.kv.as_mut().unwrap().copy = None;
+        let pb = plain.to_bytes();
+        assert_eq!(pb[38], UORBFY04_KV_FLAG);
+        assert_eq!(pb.len() + 2 * (m.cfg.dim + 1), bytes.len());
+        // The copy flag without the read's flag is refused, even with a fixed checksum.
+        let mut bad = bytes.clone();
+        bad[38] = UORBFY04_COPY_FLAG;
+        let n = bad.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&bad[..n]);
+        bad[n..].copy_from_slice(&sum.to_le_bytes());
+        assert!(ButterflyV4Model::from_bytes(&bad).is_err());
+        // The pointer needs the read.
+        let mut no_read = ButterflyV4Model::new(kv_cfg()).unwrap();
+        assert!(no_read.enable_copy_pointer().is_err());
+    }
+
+    #[test]
+    fn copy_pointer_prepared_matches_reference_and_changes_scores() {
+        let m = live_copy_model();
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut gateless = m.clone();
+        gateless.kv.as_mut().unwrap().copy = None;
+        let (mut s, mut f, mut sg) = (m.new_session(), p.new_session(), gateless.new_session());
+        let mut mixed_steps = 0usize;
+        for &t in &TOKENS {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15());
+            let last = f.kv_last.as_ref().unwrap();
+            assert!((0..=32768).contains(&last.g));
+            let og = gateless.step(t, &mut sg).unwrap();
+            // The trunk is the same; only the head's scores move.
+            assert_eq!(o.hidden_fine_q15, og.hidden_fine_q15);
+            if o.coarse_scores != og.coarse_scores {
+                mixed_steps += 1;
+            }
+        }
+        assert_eq!(s.kv_mem, f.kv_mem);
+        assert_eq!(s.kv_mem.tokens, TOKENS[1..].to_vec());
+        assert!(mixed_steps >= TOKENS.len() - 2, "mixture live on {mixed_steps} steps");
+    }
+
+    /// The owner's pre-check: a key planted to match the last query points at a token the head
+    /// alone would not say, and a full gate emits exactly that token, reference and prepared.
+    #[test]
+    fn copy_pointer_planted_key_match_emits_an_unseen_token() {
+        let mut m = live_kv_model();
+        m.enable_copy_pointer().unwrap();
+        m.kv.as_mut().unwrap().copy.as_mut().unwrap().b_q14[0] = 16384; // g = 32768
+        let mut ablated = m.clone();
+        ablated.kv.as_mut().unwrap().copy.as_mut().unwrap().b_q14[0] = 0; // g = 0
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let rest = [33u16, 7, 19, 44, 9];
+        // The planted token: the first candidate the head alone does not emit at the end.
+        let run_ablated = |x: u16| {
+            let mut s = ablated.new_session();
+            let mut last = 0u16;
+            for &t in [5u16, x].iter().chain(&rest) {
+                last = ablated.step(t, &mut s).unwrap().greedy_token;
+            }
+            last
+        };
+        let x = (120u16..200).find(|&x| run_ablated(x) != x).unwrap();
+        let seq: Vec<u16> = [5u16, x].iter().chain(&rest).copied().collect();
+        let (prefix, last) = seq.split_at(seq.len() - 1);
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        for &t in prefix {
+            m.step(t, &mut s).unwrap();
+            p.step_greedy(t, &mut f).unwrap();
+        }
+        // The query of the last step depends on the trunk only: read it from a probe copy.
+        let mut probe = f.clone();
+        p.step_greedy(last[0], &mut probe).unwrap();
+        let q = probe.kv_last.as_ref().unwrap().q_out.clone();
+        // Entry 0 holds the token of step 1, which is `x`; plant its key on the query.
+        assert_eq!(s.kv_mem.tokens[0], x);
+        let planted: [i32; crate::butterfly_kvread::KV_KEY_DIM] = std::array::from_fn(|d| q[d].saturating_mul(4));
+        s.kv_mem.keys[0] = planted;
+        f.kv_mem.keys[0] = planted;
+        let o = m.step(last[0], &mut s).unwrap();
+        let g = p.step_greedy(last[0], &mut f).unwrap();
+        let kvc = f.kv_last.as_ref().unwrap();
+        assert_eq!(kvc.picked[0], 0, "the planted entry is the top pick");
+        assert_eq!(kvc.p[0], 32768, "sparsemax gives it all the weight");
+        assert_eq!(kvc.g, 32768);
+        assert_eq!(o.greedy_token, x, "the pointer emits the planted token");
+        assert_eq!(g, x, "prepared agrees");
+        assert_ne!(run_ablated(x), x, "the head alone does not");
+    }
+
+    #[test]
+    fn copy_pointer_central_finite_difference_signs_on_wq_wk_and_the_gate() {
+        // The residual is off (`o_gain = 0`), so `wq` and `wk` learn through the pointer alone.
+        let mut m = live_copy_model();
+        m.kv.as_mut().unwrap().o_gain_q12.fill(0);
+        let mask = [1u8; TOKENS.len()];
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut s = m.new_session();
+        m.accumulate_sequence_grad_with_state(
+            &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut grad,
+        )
+        .unwrap();
+        let gkv = grad.g_kv.clone().unwrap();
+        assert_eq!(gkv.copy_w.len(), m.cfg.dim);
+        let eval_loss = |model: &ButterflyV4Model| -> i128 {
+            let mut g = ButterflyV4Grad::zeros_for(model);
+            let mut s = model.new_session();
+            i128::from(
+                model
+                    .accumulate_sequence_grad_with_state(
+                        &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut g,
+                    )
+                    .unwrap()
+                    .0,
+            )
+        };
+        let check = |name: &str, eps: i16, extract: fn(&mut ButterflyV4Model) -> &mut [i16], g: &[i64], need: usize| {
+            let mut idxs: Vec<usize> = (0..g.len()).filter(|&i| g[i] != 0).collect();
+            idxs.sort_by(|&a, &b| g[b].abs().cmp(&g[a].abs()));
+            let (mut checked, mut aligned) = (0usize, 0usize);
+            for &idx in idxs.iter().take(16) {
+                let (mut mp, mut mm) = (m.clone(), m.clone());
+                let (wp, wm) = (extract(&mut mp), extract(&mut mm));
+                if i32::from(wp[idx]).abs() + i32::from(eps) >= i32::from(Q15_MAX_I16) {
+                    continue;
+                }
+                wp[idx] += eps;
+                wm[idx] -= eps;
+                let fd = eval_loss(&mp) - eval_loss(&mm);
+                if fd == 0 {
+                    continue;
+                }
+                checked += 1;
+                if (fd > 0) == (g[idx] > 0) {
+                    aligned += 1;
+                } else {
+                    eprintln!("FD diag {name}[{idx}] eps={eps}: fd={fd} ag={}", g[idx]);
+                }
+                if checked >= 6 {
+                    break;
+                }
+            }
+            eprintln!("FD {name}: {aligned}/{checked}");
+            assert!(checked >= need && aligned == checked, "FD mismatch on {name}: {aligned}/{checked}");
+        };
+        check("copy.b", 64, |x| &mut x.kv.as_mut().unwrap().copy.as_mut().unwrap().b_q14, &gkv.copy_b, 1);
+        check("copy.w", 512, |x| &mut x.kv.as_mut().unwrap().copy.as_mut().unwrap().w, &gkv.copy_w, 3);
+        check("kv.wq.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_out.shears, &gkv.wq.b_out, 3);
+        check("kv.wk.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out, 3);
+        check("kv.wq.b_in", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in, 3);
     }
 }

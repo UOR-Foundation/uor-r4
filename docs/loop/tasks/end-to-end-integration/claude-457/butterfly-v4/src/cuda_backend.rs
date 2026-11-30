@@ -116,6 +116,13 @@ impl FlatV4AdamWBuffers {
             push_lin!(&kv.wk, &akv.wk);
             push_lin!(&kv.wv, &akv.wv);
             push_slice!(&kv.o_gain_q12, &akv.m_o_gain, &akv.v_o_gain, true, false, true, false);
+            // The copy gate (claude-459): `w` then `b`, as the CPU AdamW step orders them.
+            if let Some(gate) = kv.copy.as_ref() {
+                assert_eq!(akv.m_copy_w.len(), gate.w.len(), "copy-gate moments are not shaped for the gate");
+                assert_eq!(akv.m_copy_b.len(), gate.b_q14.len(), "copy-gate moments are not shaped for the gate");
+                push_slice!(&gate.w, &akv.m_copy_w, &akv.v_copy_w, false, false, true, false);
+                push_slice!(&gate.b_q14, &akv.m_copy_b, &akv.v_copy_b, false, false, true, false);
+            }
         }
         let _ = cursor;
         assert_eq!(weights.len(), model.param_count());
@@ -193,6 +200,10 @@ impl FlatV4AdamWBuffers {
             copy_lin(&mut cur, &mut kv.wk, &mut akv.wk);
             copy_lin(&mut cur, &mut kv.wv, &mut akv.wv);
             copy_slice(&mut cur, &mut kv.o_gain_q12, &mut akv.m_o_gain, &mut akv.v_o_gain);
+            if let Some(gate) = kv.copy.as_mut() {
+                copy_slice(&mut cur, &mut gate.w, &mut akv.m_copy_w, &mut akv.v_copy_w);
+                copy_slice(&mut cur, &mut gate.b_q14, &mut akv.m_copy_b, &mut akv.v_copy_b);
+            }
         }
         assert_eq!(cur, self.weights.len());
     }
@@ -243,6 +254,8 @@ impl FlatV4AdamWBuffers {
             push_lin_g(&mut out, &gkv.wk);
             push_lin_g(&mut out, &gkv.wv);
             out.extend_from_slice(&gkv.o_gain);
+            out.extend_from_slice(&gkv.copy_w);
+            out.extend_from_slice(&gkv.copy_b);
             kv_len = out.len() - before;
         }
         assert_eq!(out.len(), model.param_count());
@@ -287,11 +300,13 @@ pub mod gpu {
         let steps = if keep { max_seq } else { 1 };
         max_seq * KV_KEY_DIM + max_seq * dim + KV_KEY_DIM + 2 * max_seq + 9 * steps * dim
             + 2 * max_seq * KV_TOP_K + 2 * max_seq + 5 * dim
+            + 2 * max_seq + 4 * 64
     }
 
     /// Mirror of `kv_ws64_len` in the kernel source.
     pub fn kv_ws64_len(max_seq: usize, dim: usize, keep: bool) -> usize {
         (if keep { max_seq * KV_KEY_DIM + max_seq * dim + max_seq } else { max_seq }) + KV_TOP_K
+            + max_seq * (2 + KV_TOP_K)
     }
 
     /// Offset of `picked[max_seq][8]` inside one record's int32 workspace; `p[max_seq][8]`
@@ -308,6 +323,8 @@ pub mod gpu {
         pub picked: Vec<i32>,
         pub p: Vec<i32>,
         pub nsel: Vec<i32>,
+        /// The copy gate of every position, `[record][position]` (claude-459); empty without one.
+        pub g: Vec<i32>,
     }
 
     pub struct CudaV4ButterflyEngine {
@@ -392,12 +409,17 @@ pub mod gpu {
             let d_shift_state = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
             let d_dh_carry_ws = stream.alloc_zeros::<i32>(carry_elems).map_err(|e| e.to_string())?;
             let d_dshift_ws = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
-            let kv_on = u32::from(model.kv.is_some());
+            // 1 = the read (claude-457); 3 = the read with its copy pointer (claude-459).
+            let kv_on = match model.kv.as_ref() {
+                None => 0u32,
+                Some(k) if k.copy.is_some() => 3u32,
+                Some(_) => 1u32,
+            };
             let kv_off = (model.param_count() - model.kv.as_ref().map_or(0, |k| k.param_count())) as u64;
-            if kv_on == 1 && adam.kv.is_none() {
+            if kv_on != 0 && adam.kv.is_none() {
                 return Err("model has the read but the AdamW state does not".to_string());
             }
-            let (kv32, kv64) = if kv_on == 1 {
+            let (kv32, kv64) = if kv_on != 0 {
                 (
                     max_batch * kv_ws32_len(max_seq_len, model.cfg.dim, true),
                     max_batch * kv_ws64_len(max_seq_len, model.cfg.dim, true),
@@ -649,12 +671,12 @@ pub mod gpu {
         ) -> Result<(Vec<u64>, Vec<u16>, KvEvalReads), String> {
             let n_recs = rec_lens.len();
             let kv_max_seq = rec_lens.iter().map(|&l| (l as usize).saturating_sub(1)).max().unwrap_or(0).max(1);
-            let empty_reads = KvEvalReads { max_seq: kv_max_seq, picked: Vec::new(), p: Vec::new(), nsel: Vec::new() };
+            let empty_reads = KvEvalReads { max_seq: kv_max_seq, picked: Vec::new(), p: Vec::new(), nsel: Vec::new(), g: Vec::new() };
             if n_recs == 0 {
                 return Ok((Vec::new(), Vec::new(), empty_reads));
             }
             let dim_us = self.cfg.dim;
-            let (kv32, kv64) = if self.kv_on == 1 {
+            let (kv32, kv64) = if self.kv_on != 0 {
                 (
                     n_recs * kv_ws32_len(kv_max_seq, dim_us, false),
                     n_recs * kv_ws64_len(kv_max_seq, dim_us, false),
@@ -744,7 +766,7 @@ pub mod gpu {
             let h_masses = self.stream.clone_dtoh(&d_masses).map_err(|e| e.to_string())?;
             let h_greedy = self.stream.clone_dtoh(&d_greedy).map_err(|e| e.to_string())?;
             let mut reads = empty_reads;
-            if self.kv_on == 1 {
+            if self.kv_on != 0 {
                 let ws = self.stream.clone_dtoh(&d_kv32).map_err(|e| e.to_string())?;
                 let rec_len = kv_ws32_len(kv_max_seq, dim_us, false);
                 let off = kv_ws32_picked_off(kv_max_seq, dim_us, false);
@@ -754,6 +776,12 @@ pub mod gpu {
                     reads.picked.extend_from_slice(&ws[base..base + pk]);
                     reads.p.extend_from_slice(&ws[base + pk..base + 2 * pk]);
                     reads.nsel.extend_from_slice(&ws[base + 2 * pk..base + 2 * pk + kv_max_seq]);
+                    if self.kv_on & 2 != 0 {
+                        // `support[max_seq]`, five `[dim]` scratch rows and `tok[max_seq]` lie
+                        // between `nsel` and `g` (the kernel's `kv_seq_ws`).
+                        let g0 = base + 2 * pk + 3 * kv_max_seq + 5 * dim_us;
+                        reads.g.extend_from_slice(&ws[g0..g0 + kv_max_seq]);
+                    }
                 }
             }
             Ok((h_masses, h_greedy, reads))

@@ -27,14 +27,15 @@ struct Pool {
 }
 
 #[derive(serde::Deserialize)]
-struct Tpl {
-    id: String,
-    pool: String,
-    passage: String,
-    q1: String,
-    a1: String,
-    q2: String,
-    a2: String,
+pub(crate) struct Tpl {
+    pub(crate) id: String,
+    #[serde(default)]
+    pub(crate) pool: String,
+    pub(crate) passage: String,
+    pub(crate) q1: String,
+    pub(crate) a1: String,
+    pub(crate) q2: String,
+    pub(crate) a2: String,
 }
 
 #[derive(serde::Deserialize)]
@@ -58,13 +59,13 @@ pub struct Row {
     pub partner: String,
 }
 
-fn fill(s: &str, name: &str, value: &str) -> String {
+pub(crate) fn fill(s: &str, name: &str, value: &str) -> String {
     s.replace("{N}", name).replace("{V}", value)
 }
 
 /// Token ids of `text` (encoded with its leading space, as a reply or user content is) whose
 /// bytes overlap the first occurrence of `value`.
-fn value_tokens(tok: &ByteBpeTokenizer, text: &str, value: &str) -> Res<Vec<u32>> {
+pub(crate) fn value_tokens(tok: &ByteBpeTokenizer, text: &str, value: &str) -> Res<Vec<u32>> {
     let start = text.find(value).ok_or_else(|| format!("`{value}` not in `{text}`"))?;
     let (lo, hi) = (start + 1, start + 1 + value.len());
     let ids = tok.encode(&format!(" {text}"));
@@ -190,7 +191,7 @@ fn generate(t: &Templates, tok: &ByteBpeTokenizer, n_train: usize, n_eval: usize
     Ok(rows)
 }
 
-fn push_pair(rows: &mut Vec<Row>, tpl: &Tpl, split: &str, id: &str, name: &str, orig: &str, edit: &str) -> Res<()> {
+pub(crate) fn push_pair(rows: &mut Vec<Row>, tpl: &Tpl, split: &str, id: &str, name: &str, orig: &str, edit: &str) -> Res<()> {
     for (version, v) in [("orig", orig), ("edit", edit)] {
         let passage = fill(&tpl.passage, name, v);
         let user1 = format!("{passage} {}", fill(&tpl.q1, name, v));
@@ -217,7 +218,7 @@ fn push_pair(rows: &mut Vec<Row>, tpl: &Tpl, split: &str, id: &str, name: &str, 
 
 /// The programmatic check on the generated rows themselves: fact-value tokens of every A reply
 /// against those of every B reply; also (stronger, reported) B fact tokens anywhere in an A reply.
-fn overlap_check(tok: &ByteBpeTokenizer, rows: &[Row]) -> Res<Value> {
+pub(crate) fn overlap_check(tok: &ByteBpeTokenizer, rows: &[Row]) -> Res<Value> {
     let (mut a_fact, mut b_fact, mut a_any) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
     for r in rows {
         let toks = value_tokens(tok, &r.fact, &r.value)?;
@@ -273,11 +274,26 @@ pub fn cmd_gate0b_ablate(args: &[String]) -> Res<()> {
     if out.exists() {
         return Err(format!("refusing to overwrite {}", out.display()));
     }
+    // `--target o_gain` (claude-458: the whole read off) or `copy` (claude-459: the pointer's gate
+    // `w` and `b` zeroed, so `g = 0` at every step and the head is the read-fed head alone).
+    let target = opt_flag(args, "--target").unwrap_or_else(|| "o_gain".to_owned());
     let bytes = fs::read(&ckpt).map_err(|e| format!("read {}: {e}", ckpt.display()))?;
     let mut model = ButterflyV4Model::from_bytes(&bytes).map_err(|e| e.to_string())?;
     let kv = model.kv.as_mut().ok_or("the checkpoint has no read to ablate")?;
-    let before = kv.o_gain_q12.iter().filter(|&&g| g != 0).count();
-    kv.o_gain_q12.iter_mut().for_each(|g| *g = 0);
+    let before = match target.as_str() {
+        "o_gain" => {
+            let n = kv.o_gain_q12.iter().filter(|&&g| g != 0).count();
+            kv.o_gain_q12.iter_mut().for_each(|g| *g = 0);
+            n
+        }
+        "copy" => {
+            let gate = kv.copy.as_mut().ok_or("the checkpoint has no copy pointer to ablate")?;
+            let n = gate.w.iter().chain(&gate.b_q14).filter(|&&g| g != 0).count();
+            gate.w.iter_mut().chain(gate.b_q14.iter_mut()).for_each(|g| *g = 0);
+            n
+        }
+        other => return Err(format!("--target: expected o_gain or copy, got {other}")),
+    };
     let ab = model.to_bytes();
     if ab.len() != bytes.len() {
         return Err("ablation changed the file length".to_owned());
@@ -285,7 +301,7 @@ pub fn cmd_gate0b_ablate(args: &[String]) -> Res<()> {
     let changed = ab.iter().zip(&bytes).filter(|(x, y)| x != y).count();
     fs::write(&out, &ab).map_err(|e| format!("write {}: {e}", out.display()))?;
     println!(
-        "[gate0b-ablate] from={} to={} o_gain nonzero before={before} bytes changed={changed}",
+        "[gate0b-ablate] target={target} from={} to={} nonzero before={before} bytes changed={changed}",
         sha256_hex(&bytes),
         sha256_hex(&ab)
     );
@@ -301,6 +317,9 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
     let tok = load_tokenizer(&PathBuf::from(flag_val(args, "--tokenizer")?))?;
     let out = PathBuf::from(flag_val(args, "--out")?);
     let cap: usize = opt_flag(args, "--cap").and_then(|s| s.parse().ok()).unwrap_or(48);
+    let unit = opt_flag(args, "--unit").unwrap_or_else(|| "claude-458".to_owned());
+    // `--limit N`: the first N conversations of the split (whole pairs), e.g. a Pool A sample.
+    let limit: Option<usize> = opt_flag(args, "--limit").and_then(|s| s.parse().ok());
     if out.exists() {
         return Err(format!("refusing to overwrite {}", out.display()));
     }
@@ -308,18 +327,37 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
     let ckpt_sha = sha256_hex(&bytes);
     let model = ButterflyV4Model::from_bytes(&bytes).map_err(|e| e.to_string())?;
     let prepared = ButterflyV4Prepared::from_model(&model).map_err(|e| e.to_string())?;
-    let (rows, convs, data_sha) = load_split(&data, &split)?;
+    let (mut rows, mut convs, data_sha) = load_split(&data, &split)?;
+    if let Some(n) = limit {
+        if n == 0 || n % 2 != 0 {
+            return Err(format!("--limit {n}: expected a positive even count"));
+        }
+        rows.truncate(n);
+        convs.truncate(n);
+    }
 
     let t0 = Instant::now();
     let (mut steps, mut dec_tokens, mut dec_ns) = (0usize, 0usize, 0u128);
     let mut results = Vec::new();
     let mut seqs: Vec<Reply> = Vec::new();
     let (mut fact_hits, mut partner_hits, mut eos) = (0usize, 0usize, 0usize);
-    for c in &convs {
+    let (mut tf_g, mut tf_mass, mut tf_hit, mut tf_n) = (0i64, 0i64, 0usize, 0i64);
+    for (ci, c) in convs.iter().enumerate() {
         let (p1, u1) = encode_prompt(&tok, &[("user", c.user1.as_str())])?;
         let (doc, mask) = encode_training(&tok, c)?;
         check_train_matches_client(&tok, c, &doc, &mask)?;
         let fp1 = fact_positions(&tok, &p1, &u1, &c.user1, &c.fact_words)?;
+        // FIT round 1: the teacher-forced fact step, the expected reply fed up to the first step
+        // where the pair's expected replies differ, so every turn gives a gate and mass reading.
+        let tf = {
+            let ids = |s: &str| tok.encode(&format!(" {s}"));
+            let (want, other) = (ids(&c.fact), ids(&convs[ci ^ 1].fact));
+            let k = (0..want.len().min(other.len())).find(|&j| want[j] != other[j]).ok_or("expected facts do not diverge")?;
+            let (g, mass, chose) = forced_fact_step(&prepared, &p1, &want[..k], &fp1)?;
+            (tf_g, tf_mass, tf_n) = (tf_g + i64::from(g), tf_mass + i64::from(mass), tf_n + 1);
+            tf_hit += usize::from(u32::from(chose) == want[k]);
+            json!({"step": k, "g": g, "fact_mass_q15": mass, "chose": tok.decode(&[u32::from(chose)]), "expected": tok.decode(&[want[k]])})
+        };
         let r1 = reply(&prepared, &tok, p1, cap)?;
         let turns2 = [("user", c.user1.as_str()), ("assistant", r1.text.as_str()), ("user", c.q2.as_str())];
         let (p2, _) = encode_prompt(&tok, &turns2)?;
@@ -338,7 +376,7 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
             "q2": c.q2, "partner_expected": c.partner, "partner_reply": r2.text, "partner_stop": r2.stop, "partner_hit": h2,
             "fact_positions": fp1,
             "fact_reads": reads_json(&r1, &tok, &fp1),
-            "fact_ids": r1.emitted, "partner_ids": r2.emitted,
+            "fact_ids": r1.emitted, "partner_ids": r2.emitted, "forced_fact_step": tf,
         }));
         seqs.push(r1);
         seqs.push(r2);
@@ -347,6 +385,11 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
     let mut pairs_fact = 0usize;
     let mut pairs_partner = 0usize;
     let mut diverge = Vec::new();
+    // claude-459: the copy gate at the fact step (the first step where the expected facts of a
+    // pair differ) against every other reply step (frame steps), and the read's fact mass there.
+    let (mut g_fact, mut n_fact, mut g_frame, mut n_frame) = (0i64, 0i64, 0i64, 0i64);
+    let (mut mass_sum, mut mass_n) = (0i64, 0i64);
+    let mut on_path_steps = 0i64;
     for (i, pair) in convs.chunks(2).enumerate() {
         let (o, e) = (&results[2 * i], &results[2 * i + 1]);
         if rows[2 * i].id != rows[2 * i + 1].id || rows[2 * i].version != "orig" {
@@ -362,11 +405,33 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
         for (v, (res, want)) in [(o, &xo), (e, &xe)].into_iter().enumerate() {
             let rd = &res["fact_reads"][k];
             let r = &seqs[2 * (2 * i + v)];
+            let first = r.prompt.len() - 1;
+            // FIT round 1: the fact step counts only on turns that reached it on the expected
+            // path (the emitted reply equals the expected one up to step k and goes past it).
+            let on_path = r.emitted.len() > k && r.emitted[..k].iter().zip(&want[..k]).all(|(&a, &b)| u32::from(a) == b);
+            on_path_steps += i64::from(on_path);
+            for (j, &g) in r.gates.iter().enumerate().skip(first).take(r.emitted.len()) {
+                if j == first + k && !on_path {
+                    continue;
+                }
+                if j == first + k {
+                    (g_fact, n_fact) = (g_fact + i64::from(g), n_fact + 1);
+                } else {
+                    (g_frame, n_frame) = (g_frame + i64::from(g), n_frame + 1);
+                }
+            }
+            let r2 = &seqs[2 * (2 * i + v) + 1];
+            for &g in r2.gates.iter().skip(r2.prompt.len() - 1).take(r2.emitted.len()) {
+                (g_frame, n_frame) = (g_frame + i64::from(g), n_frame + 1);
+            }
+            if let Some(m) = rd["fact_mass_q15"].as_i64().filter(|_| on_path) {
+                (mass_sum, mass_n) = (mass_sum + m, mass_n + 1);
+            }
             diverge.push(json!({
                 "conv": format!("{}-{}", pair[v].id, pair[v].version),
                 "step": k, "expected": tok.decode(&[want[k]]),
                 "chose": rd["chose"], "matches_expected": r.greedy.get(r.prompt.len() - 1 + k).map(|&g| u32::from(g) == want[k]),
-                "fact_mass_q15": rd["fact_mass_q15"], "picks": rd["picks"],
+                "fact_mass_q15": rd["fact_mass_q15"], "picks": rd["picks"], "on_expected_path": on_path,
             }));
         }
     }
@@ -383,10 +448,26 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
         let mean_abs = k.o_gain_q12.iter().map(|&g| i64::from(g).abs()).sum::<i64>() / k.o_gain_q12.len().max(1) as i64;
         json!({"nonzero": nz, "max_abs_q12": max, "mean_abs_q12": mean_abs, "dim": k.o_gain_q12.len()})
     });
+    let copy = model.kv.as_ref().and_then(|k| k.copy.as_ref()).map(|c| {
+        let nz = c.w.iter().filter(|&&w| w != 0).count();
+        let max = c.w.iter().map(|&w| i32::from(w).abs()).max().unwrap_or(0);
+        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len()})
+    });
+    let mean = |s: i64, n: i64| if n == 0 { Value::Null } else { json!(s / n) };
+    let gates = json!({
+        "fact_step_mean_g": mean(g_fact, n_fact), "fact_steps": n_fact,
+        "frame_step_mean_g": mean(g_frame, n_frame), "frame_steps": n_frame,
+        "fact_steps_on_expected_path": on_path_steps, "fact_turns_scored": 2 * (convs.len() / 2),
+    });
+    let forced = json!({
+        "turns": tf_n, "mean_g": mean(tf_g, tf_n), "mean_fact_mass_q15": mean(tf_mass, tf_n), "argmax_is_expected": tf_hit,
+    });
     let n = convs.len();
     let report = json!({
-        "unit": "claude-458", "what": "gate0b-replay", "split": split, "data_sha256": data_sha,
+        "unit": unit, "what": "gate0b-replay", "split": split, "limit": limit, "data_sha256": data_sha,
         "checkpoint_sha256": ckpt_sha, "has_read": model.kv.is_some(), "o_gain": o_gain, "cap": cap,
+        "copy_pointer": copy, "copy_gate": gates, "forced_fact_step": forced,
+        "fact_mass_q15_mean_at_fact_step": mean(mass_sum, mass_n), "fact_mass_steps": mass_n,
         "fact_hits": fact_hits, "fact_turns": n, "fact_pairs_both_exact": pairs_fact, "pairs": n / 2,
         "partner_hits": partner_hits, "partner_pairs_identical_exact": pairs_partner, "eos_count": eos,
         "cpu_steps": steps, "cpu_ms": secs_ms as u64,
@@ -399,17 +480,38 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
     fs::write(&out, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
         .map_err(|e| format!("write {}: {e}", out.display()))?;
     println!(
-        "[gate0b-replay] ckpt={ckpt_sha} split={split} fact={fact_hits}/{n} pairs={pairs_fact}/{} partner={partner_hits}/{n} partner_pairs={pairs_partner}/{} eos={eos}/{} digest={digest} decode_tok/s={:.1}",
+        "[gate0b-replay] ckpt={ckpt_sha} split={split} fact={fact_hits}/{n} pairs={pairs_fact}/{} partner={partner_hits}/{n} partner_pairs={pairs_partner}/{} eos={eos}/{} g_fact={} g_frame={} fact_mass={} digest={digest} decode_tok/s={:.1}",
         n / 2,
         n / 2,
         2 * n,
+        report["copy_gate"]["fact_step_mean_g"],
+        report["copy_gate"]["frame_step_mean_g"],
+        report["fact_mass_q15_mean_at_fact_step"],
         dec_tokens as f64 * 1e9 / dec_ns.max(1) as f64
     );
     Ok(())
 }
 
+/// One teacher-forced step: the prompt, then `forced` (the expected reply before the fact step);
+/// returns the gate, the read's weight on the passage's fact positions and the greedy choice there.
+fn forced_fact_step(prepared: &ButterflyV4Prepared, prompt: &[u16], forced: &[u32], fact_pos: &[usize]) -> Res<(i32, i32, u16)> {
+    let mut s = prepared.new_session();
+    let mut next = 0u16;
+    for &t in prompt.iter().chain(forced.iter().map(|&t| t as u16).collect::<Vec<u16>>().iter()) {
+        next = prepared.step_greedy(t, &mut s).map_err(|e| e.to_string())?;
+    }
+    let (g, mass) = match s.kv_last.as_ref() {
+        Some(k) => (
+            k.g,
+            k.picked.iter().zip(&k.p).filter(|(&e, _)| fact_pos.contains(&s.kv_mem.entry_step[e])).map(|(_, &p)| p).sum(),
+        ),
+        None => (0, 0),
+    };
+    Ok((g, mass, next))
+}
+
 /// A deterministic shuffle (xorshift64*, Fisher-Yates) for the epoch order of the minibatches.
-fn shuffle(order: &mut [usize], seed: u64) {
+pub(crate) fn shuffle(order: &mut [usize], seed: u64) {
     let mut s = seed | 1;
     for i in (1..order.len()).rev() {
         s ^= s >> 12;
@@ -442,8 +544,10 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     let eps: u64 = opt_flag(args, "--eps").and_then(|s| s.parse().ok()).unwrap_or(16);
     let seed: u64 = opt_flag(args, "--seed").and_then(|s| s.parse().ok()).unwrap_or(20_261_130);
     let o_gain_init: i16 = opt_flag(args, "--o-gain-init").and_then(|s| s.parse().ok()).unwrap_or(256);
-    if !matches!(arm.as_str(), "kv" | "nokv") {
-        return Err(format!("--arm: expected kv or nokv, got {arm}"));
+    let unit = opt_flag(args, "--unit").unwrap_or_else(|| "claude-458".to_owned());
+    // `kv-ptr` (claude-459): the read plus the integer copy pointer, its gate bias at the default.
+    if !matches!(arm.as_str(), "kv" | "kv-ptr" | "nokv") {
+        return Err(format!("--arm: expected kv, kv-ptr or nokv, got {arm}"));
     }
     for p in [&out_ckpt, &out_report] {
         if p.exists() {
@@ -455,10 +559,14 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     if model.kv.is_some() {
         return Err("the base already carries a read".to_owned());
     }
-    if arm == "kv" {
+    let has_read = arm != "nokv";
+    if has_read {
         model.enable_kv_read(seed ^ KV_SEED_SALT).map_err(|e| e.to_string())?;
         let kv = model.kv.as_mut().ok_or("enable_kv_read left no read")?;
         kv.o_gain_q12.iter_mut().for_each(|g| *g = o_gain_init);
+    }
+    if arm == "kv-ptr" {
+        model.enable_copy_pointer().map_err(|e| e.to_string())?;
     }
     let mut adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
 
@@ -476,7 +584,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "[gate0b-train] arm={arm} base={base_pin} params={} docs={} batch={batch} stride={stride} supervised={supervised} steps={steps} lr_q8={lr_q8} o_gain_init={}",
         model.param_count(),
         docs.len(),
-        if arm == "kv" { i32::from(o_gain_init) } else { 0 }
+        if has_read { i32::from(o_gain_init) } else { 0 }
     );
     let mut gpu = crate::cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch, stride - 1)?;
     let mut order: Vec<usize> = (0..docs.len()).collect();
@@ -532,15 +640,20 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         let mean_abs = k.o_gain_q12.iter().map(|&g| i64::from(g).abs()).sum::<i64>() / k.o_gain_q12.len().max(1) as i64;
         json!({"nonzero": nz, "max_abs_q12": max, "mean_abs_q12": mean_abs})
     });
+    let copy = model.kv.as_ref().and_then(|k| k.copy.as_ref()).map(|c| {
+        let nz = c.w.iter().filter(|&&w| w != 0).count();
+        let max = c.w.iter().map(|&w| i32::from(w).abs()).max().unwrap_or(0);
+        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len()})
+    });
     let report = json!({
-        "unit": "claude-458", "what": "gate0b-train", "arm": arm, "data_sha256": data_sha,
+        "unit": unit, "what": "gate0b-train", "arm": arm, "data_sha256": data_sha,
         "base_sha256": base_pin, "checkpoint_sha256": sha, "artifact_bytes": bytes.len(),
         "params": model.param_count(), "steps": steps, "batch": batch, "epochs_started": epoch,
         "lr_q8_init": lr_q8, "sft_eos_shift": eos_shift, "wd_shift": wd_shift, "eps": eps, "seed": seed,
-        "o_gain_init_q12": if arm == "kv" { i32::from(o_gain_init) } else { 0 },
+        "o_gain_init_q12": if has_read { i32::from(o_gain_init) } else { 0 },
         "stride": stride, "documents": docs.len(), "supervised_tokens": supervised,
         "batch_order_sha256": sha256_hex(&batch_digest), "seconds": t0.elapsed().as_secs(),
-        "curve": curve, "o_gain": o_gain,
+        "curve": curve, "o_gain": o_gain, "copy_pointer": copy,
     });
     fs::write(&out_report, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
         .map_err(|e| format!("write {}: {e}", out_report.display()))?;

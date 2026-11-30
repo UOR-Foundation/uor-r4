@@ -176,6 +176,8 @@ pub(crate) struct Reply {
     pub greedy: Vec<u16>,
     /// Per position: the read's picked entry positions and weights (empty without the read).
     pub reads: Vec<Vec<(usize, i32)>>,
+    /// Per position: the copy gate `g` (Q15; `0` without a pointer, claude-459).
+    pub gates: Vec<i32>,
     pub steps: usize,
     /// Wall time of the emission loop only (decode, not prompt prefill).
     pub decode_ns: u128,
@@ -185,12 +187,14 @@ pub(crate) fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prom
     let mut s = prepared.new_session();
     let mut greedy = Vec::new();
     let mut reads = Vec::new();
+    let mut gates = Vec::new();
     let mut record = |s: &uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4FastSession, g: u16| {
         greedy.push(g);
         reads.push(match s.kv_last.as_ref() {
             Some(k) => k.picked.iter().zip(&k.p).map(|(&e, &p)| (s.kv_mem.entry_step[e], p)).collect(),
             None => Vec::new(),
         });
+        gates.push(s.kv_last.as_ref().map_or(0, |k| k.g));
     };
     let mut next = 0u16;
     for &t in &prompt {
@@ -218,7 +222,7 @@ pub(crate) fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prom
     let raw = tok.decode(&ids);
     let text = raw.strip_prefix(' ').unwrap_or(&raw).to_owned();
     let steps = prompt.len() + emitted.len();
-    Ok(Reply { prompt, emitted, stop, text, greedy, reads, steps, decode_ns })
+    Ok(Reply { prompt, emitted, stop, text, greedy, reads, gates, steps, decode_ns })
 }
 
 pub(crate) fn reads_json(r: &Reply, tok: &ByteBpeTokenizer, fact_pos: &[usize]) -> Value {
@@ -357,6 +361,7 @@ pub(crate) fn gpu_replay(model: &ButterflyV4Model, seqs: &[Reply]) -> Res<Value>
     }
     let (_m, g, reads) = gpu.eval_records_with_reads(&ft, &fm, &offs, &lens, true)?;
     let (mut tok_diffs, mut read_diffs, mut checked) = (0usize, 0usize, 0usize);
+    let mut gate_diffs = 0usize;
     for (i, (s, r)) in full.iter().zip(seqs).enumerate() {
         let off = offs[i] as usize;
         // The GPU predicts position `pos + 1` from `pos`; the CPU recorded the same choice at `pos`.
@@ -375,11 +380,14 @@ pub(crate) fn gpu_replay(model: &ButterflyV4Model, seqs: &[Reply]) -> Res<Value>
                 {
                     read_diffs += 1;
                 }
+                if !reads.g.is_empty() && reads.g[i * reads.max_seq + pos] != r.gates[pos] {
+                    gate_diffs += 1;
+                }
             }
         }
     }
-    println!("[gate0-replay gpu] positions={checked} token_diffs={tok_diffs} read_diffs={read_diffs}");
-    Ok(json!({"positions": checked, "token_diffs": tok_diffs, "read_diffs": read_diffs}))
+    println!("[gate0-replay gpu] positions={checked} token_diffs={tok_diffs} read_diffs={read_diffs} gate_diffs={gate_diffs} gates_checked={}", !reads.g.is_empty());
+    Ok(json!({"positions": checked, "token_diffs": tok_diffs, "read_diffs": read_diffs, "gate_diffs": gate_diffs, "gates_checked": !reads.g.is_empty()}))
 }
 
 #[cfg(not(feature = "cuda"))]

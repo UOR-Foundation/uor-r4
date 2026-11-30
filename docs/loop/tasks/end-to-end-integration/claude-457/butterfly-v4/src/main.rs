@@ -15,6 +15,9 @@ mod cuda_backend;
 mod lawful_likelihood;
 mod gate0;
 mod gate0b;
+mod gate0c_data;
+#[cfg(feature = "cuda")]
+mod gate0c;
 
 #[allow(dead_code, unused_imports)]
 use cuda_backend::FlatV4AdamWBuffers;
@@ -994,6 +997,8 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         sft_eos_shift: u32,
         carry_chunks: usize,
         kv: bool,
+        /// The read's copy pointer (claude-459); needs `kv`.
+        copy: bool,
     }
     let cases = [
         ParityCase {
@@ -1008,6 +1013,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             sft_eos_shift: 2,
             carry_chunks: 3,
             kv: false,
+            copy: false,
         },
         ParityCase {
             name: "v4_d256_l2_reglu4_h8sk8_hb64_carry",
@@ -1021,6 +1027,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             sft_eos_shift: 0,
             carry_chunks: 2,
             kv: false,
+            copy: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape",
@@ -1034,6 +1041,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             sft_eos_shift: 0,
             carry_chunks: 2,
             kv: false,
+            copy: false,
         },
         ParityCase {
             name: "v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape",
@@ -1047,6 +1055,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             sft_eos_shift: 2,
             carry_chunks: 2,
             kv: false,
+            copy: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry",
@@ -1060,6 +1069,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             sft_eos_shift: 0,
             carry_chunks: 3,
             kv: false,
+            copy: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos",
@@ -1073,6 +1083,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             sft_eos_shift: 2,
             carry_chunks: 3,
             kv: true,
+            copy: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape",
@@ -1086,6 +1097,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             sft_eos_shift: 0,
             carry_chunks: 2,
             kv: true,
+            copy: false,
         },
         // The shape of `f0` itself (claude-448 band 0), the model Gate 0 fine-tunes.
         ParityCase {
@@ -1100,6 +1112,36 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             sft_eos_shift: 2,
             carry_chunks: 2,
             kv: true,
+            copy: false,
+        },
+        // The read with its copy pointer (claude-459): small, then the shape Gate 0c trains.
+        ParityCase {
+            name: "v4_d64_l2_reglu2_h4sk4_kv_copy_carry_bos_eos4x",
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 3,
+            kv: true,
+            copy: true,
+        },
+        ParityCase {
+            name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape",
+            dim: 1024,
+            layers: 6,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            sub_keys: 16,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 2,
+            kv: true,
+            copy: true,
         },
     ];
 
@@ -1150,6 +1192,16 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             }
             for (i, s) in kv.wv.diag_q12.iter_mut().enumerate() {
                 *s = 4096 * 6 + ((i % 64) as i16) * 8;
+            }
+        }
+        if tc.copy {
+            // A live gate: a bias inside the clamp's linear range and a state-dependent weight,
+            // so `g` moves from step to step and its gradient passes.
+            cpu_model.enable_copy_pointer().map_err(|e| e.to_string())?;
+            let gate = cpu_model.kv.as_mut().and_then(|k| k.copy.as_mut()).expect("gate enabled");
+            gate.b_q14[0] = 6000;
+            for (d, w) in gate.w.iter_mut().enumerate() {
+                *w = (((d * 37) % 41) as i16 - 20) * 900;
             }
         }
         let mut cpu_adam =
@@ -1365,14 +1417,26 @@ fn cmd_finite(args: &[String]) -> Res<()> {
                     eval_diffs += 1;
                 }
                 if m[pos + 1] == 1 {
+                    // With the pointer the mass is of the mixed scores; the votes come from the
+                    // fast session, whose reads were just checked against the GPU's.
+                    let votes = prepared.last_copy_votes(&fast_sess);
+                    if tc.copy != votes.is_some() {
+                        eval_diffs += 1;
+                    }
                     let cpu_mass = reloaded
-                        .target_q48_mass(&out.hidden_coarse_q15, &out.hidden_fine_q15, t[pos + 1])
+                        .target_q48_mass_with_votes(
+                            &out.hidden_coarse_q15,
+                            &out.hidden_fine_q15,
+                            t[pos + 1],
+                            votes.as_ref(),
+                        )
                         .map_err(|e| e.to_string())?;
                     let fast_mass = prepared
-                        .target_q48_mass(
+                        .target_q48_mass_with_votes(
                             fast_sess.last_hidden_coarse_q15(),
                             fast_sess.last_hidden_fine_q15(),
                             t[pos + 1],
+                            votes.as_ref(),
                         )
                         .map_err(|e| e.to_string())?;
                     if cpu_mass != gpu_masses[off + pos + 1]
@@ -1413,6 +1477,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             "adam_v_diffs": adam_v_diffs,
             "eval_diffs": eval_diffs,
             "kv": tc.kv,
+            "copy": tc.copy,
             "read_diffs": read_diffs,
             "reads_checked": reads_checked,
             "reads_nonempty": reads_nonempty,
@@ -2516,8 +2581,11 @@ fn main() -> Res<()> {
         "gate0b-data" => gate0b::cmd_gate0b_data(&args[2..]),
         "gate0b-replay" => gate0b::cmd_gate0b_replay(&args[2..]),
         "gate0b-ablate" => gate0b::cmd_gate0b_ablate(&args[2..]),
+        "gate0c-data" => gate0c_data::cmd_gate0c_data(&args[2..]),
         #[cfg(feature = "cuda")]
         "gate0b-train" => gate0b::cmd_gate0b_train(&args[2..]),
+        #[cfg(feature = "cuda")]
+        "gate0c-plant" => gate0c::cmd_gate0c_plant(&args[2..]),
         #[cfg(feature = "cuda")]
         "gate0-train" => gate0::cmd_gate0_train(&args[2..]),
         #[cfg(feature = "cuda")]
@@ -2525,7 +2593,7 @@ fn main() -> Res<()> {
         #[cfg(feature = "cuda")]
         "train-int" => cmd_train_int(&args[2..]),
         #[cfg(not(feature = "cuda"))]
-        "finite" | "train-int" | "gate0-train" | "gate0b-train" => {
+        "finite" | "train-int" | "gate0-train" | "gate0b-train" | "gate0c-plant" => {
             Err("rebuild with --features cuda to run GPU commands".to_owned())
         }
         other => Err(format!("unknown subcommand `{other}`")),
