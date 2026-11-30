@@ -1393,6 +1393,62 @@ mod tests {
         Ok(())
     }
     #[test]
+    fn corpus_checkpoint_exports_with_its_tokenizer_pin() -> Result<()> {
+        let driver = metadata_fixture(7, ReadSpec::Route)?;
+        let spec = driver.config.spec;
+        let stages = BinderPlan::new(spec.context as usize)?.stages();
+        let root = crate::p5_brier_core::orbit_root_vec(0)?;
+        let model = json!({
+            "schema": crate::SCHEMA,
+            "spec": spec,
+            "read_spec": ReadSpec::Route,
+            "seed": 7,
+            "epoch": 0,
+            "table": root.repeat((spec.vocabulary * spec.blocks) as usize),
+            "routes": vec![0u32; spec.blocks as usize * stages],
+            "gates": vec![0i32; spec.blocks as usize * stages],
+            "operator_kappa": crate::q4_import::OPERATOR_KAPPA,
+            "composition_kappa": crate::q4_import::COMPOSITION_KAPPA,
+            "kernel_sha256": "11".repeat(32),
+            "source_sha256": "22".repeat(32),
+            "geometry_sha256": "33".repeat(32),
+        });
+        let checkpoint = DriverCheckpoint {
+            schema: CHECKPOINT_SCHEMA.into(),
+            lineage: driver.lineage.clone(),
+            cursor: Cursor::initial(),
+            model_sha256: corpus::sha256(&serde_json::to_vec(&model).unwrap()),
+            model,
+        };
+        driver.validate_checkpoint(&checkpoint)?;
+        let dir = std::env::temp_dir().join(format!("uor-corpus-export-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let input = dir.join("checkpoint.json");
+        let output = dir.join("model.d11");
+        let checkpoint_bytes = serde_json::to_vec(&checkpoint).unwrap();
+        let pin = corpus::sha256(&checkpoint_bytes);
+        let mut swapped = checkpoint.clone();
+        swapped.lineage.config.tokenizer.sha256 = "88".repeat(32);
+        std::fs::write(&input, serde_json::to_vec(&swapped).unwrap()).unwrap();
+        assert!(crate::corpus_train::export_with_checkpoint_pin(&input, &output, Some(&pin))
+            .is_err_and(|err| err.to_string().contains("pinned SHA-256")));
+        assert!(!output.exists());
+        std::fs::write(&input, checkpoint_bytes).unwrap();
+        let receipt = crate::corpus_train::export_with_checkpoint_pin(&input, &output, Some(&pin))?;
+        let bytes = std::fs::read(output).unwrap();
+        std::fs::remove_dir_all(dir).unwrap();
+        let served = uor_r4_integer::discrete_d11::IntegerDiscreteModel::from_bytes(&bytes)
+            .map_err(|e| invalid(e.to_string()))?;
+        let digest = driver.config.tokenizer.sha256.as_str();
+        assert_eq!(receipt["tokenizer_sha256"], digest);
+        assert_eq!(served.tokenizer_sha256(), Some(digest));
+        assert_eq!(
+            serde_json::to_value(crate::d11_export::import_d11(&bytes)?).unwrap(),
+            checkpoint.model
+        );
+        Ok(())
+    }
+    #[test]
     fn checkpoint_metadata_refuses_swapped_config_data_and_cursor() -> Result<()> {
         let driver = metadata_fixture(1, ReadSpec::Route)?;
         // Storage-header fixture only; no GPU model or numeric reference is constructed.

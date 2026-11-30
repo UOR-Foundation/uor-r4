@@ -296,27 +296,49 @@ pub fn run(
 
 /// `corpus-export`: writes a checkpoint's model as the D11 integer artifact
 /// the reply client loads. Host only: the stored snapshot is re-hashed against
-/// the checkpoint, then passed to `export_d11` unchanged.
+/// the checkpoint and exported unchanged with the training tokenizer pin.
 pub fn export(checkpoint_path: &Path, out: &Path) -> Result<serde_json::Value> {
-    use crate::training::DriverCheckpoint;
+    export_with_checkpoint_pin(checkpoint_path, out, None)
+}
+
+/// Export a checkpoint admitted against an independently recorded file digest
+/// when one is available. The model hash alone covers only the snapshot words.
+pub fn export_with_checkpoint_pin(
+    checkpoint_path: &Path,
+    out: &Path,
+    expected_checkpoint_sha256: Option<&str>,
+) -> Result<serde_json::Value> {
+    use crate::training::{DriverCheckpoint, CHECKPOINT_SCHEMA};
     if out.exists() {
         return Err(invalid("the artifact path already exists"));
     }
     let bytes = fs::read(checkpoint_path).map_err(|e| invalid(e.to_string()))?;
+    let checkpoint_sha256 = crate::corpus::sha256(&bytes);
+    if let Some(expected) = expected_checkpoint_sha256 {
+        crate::corpus::validate_sha256(expected)?;
+        if checkpoint_sha256 != expected {
+            return Err(invalid("checkpoint file differs from its pinned SHA-256"));
+        }
+    }
     let checkpoint: DriverCheckpoint =
         serde_json::from_slice(&bytes).map_err(|e| invalid(e.to_string()))?;
+    if checkpoint.schema != CHECKPOINT_SCHEMA {
+        return Err(invalid("unsupported checkpoint schema"));
+    }
     let stored = serde_json::to_vec(&checkpoint.model).map_err(|e| invalid(e.to_string()))?;
     if crate::corpus::sha256(&stored) != checkpoint.model_sha256 {
         return Err(invalid("the checkpoint's model differs from its hash"));
     }
     let snapshot: crate::snapshot::Snapshot =
         serde_json::from_value(checkpoint.model).map_err(|e| invalid(e.to_string()))?;
-    let artifact = crate::d11_export::export_d11(&snapshot)?;
+    let tokenizer_sha256 = &checkpoint.lineage.config.tokenizer.sha256;
+    let artifact = crate::d11_export::export_with_tokenizer(&snapshot, Some(tokenizer_sha256))?;
     write_atomic(out, &artifact)?;
     Ok(serde_json::json!({
         "schema": "uor-r4.discrete-corpus-export/1",
-        "checkpoint_sha256": crate::corpus::sha256(&bytes),
+        "checkpoint_sha256": checkpoint_sha256,
         "model_sha256": checkpoint.model_sha256,
+        "tokenizer_sha256": tokenizer_sha256,
         "completed_batches": checkpoint.cursor.completed_batches,
         "accepted_updates": checkpoint.cursor.accepted_updates,
         "artifact_bytes": artifact.len(),
