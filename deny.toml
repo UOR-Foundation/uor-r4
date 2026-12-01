@@ -61,9 +61,9 @@ allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 # trust of the org --- the revision is what is trusted, and it is reviewed where
 # it is bumped. `unknown-git = "deny"` keeps any other git source failing.
 allow-git = [
-    "https://github.com/R4-Laboratories/uor-addr",
-    "https://github.com/R4-Laboratories/UOR-Framework",
+    "https://github.com/UOR-Foundation/uor-addr",
+    "https://github.com/UOR-Foundation/UOR-Framework",
     # #622/#626: uor-matmul-core as a dev-only tropical-semantics reference
     # (parity test in uor-r4-graph-cli). Rev-pinned in the consuming manifest.
-    "https://github.com/R4-Laboratories/uor-matmul",
+    "https://github.com/UOR-Foundation/uor-matmul",
 ]
