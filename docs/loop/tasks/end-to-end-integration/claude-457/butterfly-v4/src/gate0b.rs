@@ -568,6 +568,18 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     let seed: u64 = opt_flag(args, "--seed").and_then(|s| s.parse().ok()).unwrap_or(20_261_130);
     let o_gain_init: i16 = opt_flag(args, "--o-gain-init").and_then(|s| s.parse().ok()).unwrap_or(256);
     let unit = opt_flag(args, "--unit").unwrap_or_else(|| "claude-458".to_owned());
+    // `--snapshot-at A,B` (claude-468): also save the model after steps A and B, read back from the
+    // GPU without touching its state, to `<out-ckpt>.step-NNNNNN`. The final file is unchanged.
+    let snapshot_at: Vec<u64> = match opt_flag(args, "--snapshot-at") {
+        None => Vec::new(),
+        Some(s) => s
+            .split(',')
+            .map(|x| x.parse::<u64>().map_err(|e| format!("--snapshot-at {x}: {e}")))
+            .collect::<Result<_, _>>()?,
+    };
+    if snapshot_at.iter().any(|&s| s == 0 || s >= steps) || snapshot_at.windows(2).any(|w| w[0] >= w[1]) {
+        return Err("--snapshot-at: steps must be ascending, above 0 and below --steps".to_owned());
+    }
     // `kv-ptr` (claude-459): the read plus the integer copy pointer, its gate bias at the default.
     // `kv-ptr-adv` (claude-464): the same with the advancing copy (claude-463).
     if !matches!(arm.as_str(), "kv" | "kv-ptr" | "kv-ptr-adv" | "nokv") {
@@ -654,6 +666,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     let mut batch_digest = Vec::new();
     let t0 = Instant::now();
     let mut curve = Vec::new();
+    let mut snapshots = Vec::new();
     for step in 1..=steps {
         toks.iter_mut().for_each(|x| *x = 0);
         mask.iter_mut().for_each(|x| *x = 0);
@@ -681,6 +694,25 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         if step == 1 || step % 50 == 0 || step == steps {
             println!("  [gate0b-train {arm} {step}/{steps}] loss_q15={mean} lr_q8={lr} s={}", t0.elapsed().as_secs());
             curve.push(json!({"step": step, "loss_q15": mean, "lr_q8": lr}));
+        }
+        if snapshot_at.contains(&step) {
+            let mut snap = model.clone();
+            let mut snap_adam = adam.clone();
+            gpu.download_into(&mut snap, &mut snap_adam)?;
+            snap.step += step;
+            let sbytes = snap.to_bytes();
+            let sback = ButterflyV4Model::from_bytes(&sbytes).map_err(|e| e.to_string())?;
+            if sback.to_bytes() != sbytes {
+                return Err("snapshot bytes do not round-trip".to_owned());
+            }
+            let spath = PathBuf::from(format!("{}.step-{step:06}", out_ckpt.display()));
+            if spath.exists() {
+                return Err(format!("refusing to overwrite {}", spath.display()));
+            }
+            fs::write(&spath, &sbytes).map_err(|e| format!("write {}: {e}", spath.display()))?;
+            let ssha = sha256_hex(&sbytes);
+            println!("[gate0b-train] snapshot step={step} {} sha256={ssha}", spath.display());
+            snapshots.push(json!({"step": step, "path": spath.display().to_string(), "checkpoint_sha256": ssha}));
         }
     }
     gpu.download_into(&mut model, &mut adam)?;
@@ -711,7 +743,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "o_gain_init_q12": if has_read { i32::from(o_gain_init) } else { 0 },
         "stride": stride, "documents": docs.len(), "supervised_tokens": supervised,
         "batch_order_sha256": sha256_hex(&batch_digest), "seconds": t0.elapsed().as_secs(),
-        "curve": curve, "o_gain": o_gain, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad,
+        "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad,
     });
     fs::write(&out_report, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
         .map_err(|e| format!("write {}: {e}", out_report.display()))?;

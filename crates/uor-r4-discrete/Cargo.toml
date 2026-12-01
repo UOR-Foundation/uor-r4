@@ -132,13 +132,3 @@ uor-r4-integer = { path = "../uor-r4-integer" }
 [[bin]]
 name = "kin-probe"
 path = "src/bin/kin-probe.rs"
-
-# These two examples drive `native_vector_device`, which exists only with
-# `cuda`. Without this, a host `cargo test -p uor-r4-discrete` fails to build.
-[[example]]
-name = "first_pick_read_parity"
-required-features = ["cuda"]
-
-[[example]]
-name = "native_vector_qualify"
-required-features = ["cuda"]
