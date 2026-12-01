@@ -2,17 +2,15 @@
 
 `build.sh REPO NEW_STAGE` materializes the pinned #4369 integer CUDA driver, staged update and dependencies. It reuses the #4370 full-row witness with the current pair's source indices and groups. The local delta binds the staged optimizer transition to the launch's validated epoch. Compile the generated trainer manifest on the Linux staging host.
 
-In a fresh checkout, fetch the two pinned source objects before materializing the trainer. Its inputs are pinned Git objects that can be absent from a checkout of this PR alone. Run the following from the checkout root. Set `NEW_STAGE` to a new, absolute staging directory. The build script creates it.
+In a fresh checkout, fetch the two upstream PR histories before materializing the trainer. Its inputs are pinned Git objects that can be absent from a checkout of this PR alone. Run the following from the checkout root. Set `NEW_STAGE` to a new, absolute staging directory. The build script creates it.
 
 ```sh
-git fetch origin 13b5fb4e6ccfbe9eb3df8d74840433969d41dfd7 b297baf073fb7d02e4ee7a1cbb5101ec5f95ba1f
+git fetch origin refs/pull/4369/head refs/pull/4370/head
 git cat-file -e '13b5fb4e6ccfbe9eb3df8d74840433969d41dfd7^{commit}'
 git cat-file -e 'b297baf073fb7d02e4ee7a1cbb5101ec5f95ba1f^{commit}'
 bash docs/loop/tasks/end-to-end-integration/codex-4371/trainer/build.sh "$PWD" "$NEW_STAGE"
 cd "$NEW_STAGE"
 ```
-
-If the new remote no longer serves these objects after branch cleanup, recover them with `git fetch https://github.com/UOR-Foundation/uor-r4.git refs/pull/4369/head refs/pull/4370/head` from the read-only historical repo. Verify both pinned commits before staging.
 
 ```sh
 UOR_PRIOR_OPENING_CUBIN=/absolute/path/to/legacy.sm89.cubin \
