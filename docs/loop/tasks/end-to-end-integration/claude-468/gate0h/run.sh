@@ -30,7 +30,9 @@ if [[ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ]] \
   echo "THE GPU IS IN USE OR LACKS 16 GB FREE; not starting:" >&2
   nvidia-smi --query-compute-apps=pid,used_memory --format=csv >&2; exit 9
 fi
-for pair in "$F0 8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f" \
+for pair in "$B ed3c51441ac47556013c7d3819378870fe2b2556fb7339517d9d0818bc7bca16" \
+            "$UOR_462_CHAT 213238951bd5bb5618c59254e4c1ca91f0c35d00a330cde5d3b64c59b99d30c5" \
+            "$F0 8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f" \
             "$T a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377" \
             "$DIALOGS d438b71c3e64c62cb5bbf563601d256539096e0c50bef40288f72ba17243d9fd" \
             "${DATA[P]} 71c43cef32dfa01ff2f53e186d551d3e7514f49e4c9cba726ae9405abdbe8d96" \
@@ -60,6 +62,10 @@ fresh() { # label checkpoint
   jq -e '.gpu.positions > 0 and .gpu.token_diffs == 0 and .gpu.read_diffs == 0 and .gpu.gate_diffs == 0' "$R" > /dev/null \
     || { echo "[$L fresh] GPU REPLAY DIFFERS: $(jq -c .gpu "$R")" >&2; exit 5; }
   jq -e '.arms.active.rows == 256' "$R" > /dev/null || { echo "[$L fresh] not 256 rows" >&2; exit 7; }
+  # wording.jq pairs k with k^1 by array position: the replies must be in k order (FIT should-fix 2).
+  jq -e '[.arms.active.replies[].k] == [range(256)]' "$R" > /dev/null || { echo "[$L fresh] replies not in k order" >&2; exit 7; }
+  if [[ $L == kv-ptr-adv-ablated ]] && ! jq -e '.active_reply_mean_g == 0' "$R" > /dev/null; then
+    echo "[$L fresh] THE ABLATED GATE IS NOT 0" >&2; exit 8; fi
   # The exported conversations must be the panel's own turns, decoded independently of the replay
   # from inputs.json's token ids (claude-466's check, unchanged).
   jq -cS --slurpfile tk "$T" '($tk[0].model.vocab | to_entries | map({key: (.value|tostring), value: .key}) | from_entries) as $v
