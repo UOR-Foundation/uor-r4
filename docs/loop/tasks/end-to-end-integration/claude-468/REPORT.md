@@ -12,7 +12,7 @@ Lab: claude. Item: [End-to-end integration](../../../../roadmap/items/end-to-end
 - **[claude] `role_swapped` is 22, not 0:** with the pair mate's question, 22 replies are complete. It is under the sheet's bar (a quarter of 233), and 11 below claude-467's 33.
 - **[claude] Two smaller misses:** "Remind me where I currently live." gives the job fact 2 of 24 times; one "What job do I currently have?" reply is cut to "in a dry cabin." (accepted "the iron anchor hangs within a dry cabin.").
 - **[claude] `verdict.json` was sealed with `m1_digest: "pending"`,** because M1 runs on the laptop after the Wick run. The M1 line under "Checks run at the head" closes it.
-- **[claude] Left as is, from the FIT:** the GPU check in `run.sh` runs only at start (nit 5); M1 is closed by hand (nit 6).
+- **[claude] Left as is, from the FIT:** the GPU check in `run.sh` runs only at start (nit 5); M1 is closed by hand (nit 6). `uor-chat` decode tok/s on the laptop, which the sheet and ORDER name, was not measured as such; the replay of the same forward was (see Measurements).
 
 ## What changed
 
@@ -42,7 +42,7 @@ Lab: claude. Item: [End-to-end integration](../../../../roadmap/items/end-to-end
   - "Pairs ≥ 52 with a control high": no.
 - **Against the predictions:**
   - Pairs: s2000 82 (predicted 15–50), s3500 102 (20–65) and s5000 105 (25–75) are all above their ranges. Complete: 210 (110–180), 230 (120–200) and 233 (130–210) are above too.
-  - Inside: `role_swapped` (≤ 45), `no_memory` (≤ 2), ablated (≤ 4 and ≤ 10), P/Q (0–20), and imperative acknowledgements (0 at every snapshot; predicted ≤ 40, ≤ 30 and ≤ 25).
+  - Inside: `role_swapped` (≤ 45), `no_memory` (≤ 2), ablated (≤ 4 and ≤ 10), P/Q (0–20), and imperative acknowledgements (0 at every snapshot; predicted ≤ 40, ≤ 30 and ≤ 25), and `nokv` (0 everywhere, as predicted).
 - **By form** ([`wording.json`](evidence/run1/wording.json); asked / other / acknowledgement / neither):
 
 | | claude-467 | s2000 | s3500 | s5000 |
@@ -68,7 +68,7 @@ Lab: claude. Item: [End-to-end integration](../../../../roadmap/items/end-to-end
   - The laptop's `uor-chat` replies equal Wick's client replies byte for byte (`cmp`) on all 256.
   - **Decode speed: 1,562.4 tok/s** on the laptop CPU for the integer forward the client runs (`fresh256-replay`, `decode_tok_per_s_x1000` 1562405); claude-467's file gave 1,526.4.
   - 769.3 tok/s for the Wick GPU replay with its CPU cross-check.
-  - Client wall clock: 256 replies in 43 s on the laptop, timed by the shell (not recorded in a file), including a process start and model load per call.
+  - Client wall clock: 256 replies in 43 s on the laptop, timed by the shell (not recorded in a file), including a process start and model load per call. `uor-chat` has no tok/s of its own in this run; the sheet asked for one (§ "laptop"), so the decode figure above is the replay of the same integer forward, not the client binary.
 
 **Verbatim pairs through `uor-chat`, s5000:**
 
