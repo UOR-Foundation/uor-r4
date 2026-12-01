@@ -19,8 +19,19 @@ p1-count-serving = ["serving-wasm", "dep:uor-r4-count-runtime"]
 # Carry the discrete crate's saved question reader (conjunction rows) in a D11
 # artifact and answer from it with the reader's own source (claude-443).
 reader-serving = ["serving-wasm", "dep:uor-r4-reader-runtime"]
-# Explicit development build for the experimental ordinary home-release action.
-home-release-dev = ["reader-serving", "uor-r4-reader-runtime/home-release-dev"]
+chat-client = []
+# Opt-in cold research replay. The reference step allocates and has no M4 runtime qualification.
+butterfly-v3-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+# Opt-in ordinary chat through the prepared UORBFY04 transition.
+butterfly-v4-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+# The same plain UORBFY04 reply in the Studio WASM engine (claude-460): the library module
+# `butterfly_v4_chat` and its two exports, loadButterflyV4 and replyButterflyV4.
+butterfly-v4-serving = ["serving-wasm", "uor-r4-native-vector/butterfly-research"]
+p4-only-client = ["chat-client", "dep:uor-r4-count-runtime"]
+# Read-only replay for the frozen post-period experiment.
+postperiod-diagnostic = []
+# Cold replay of the two frozen source-choice releases.
+release-factorial-diagnostic = []
 # Serve the preserved D11 integer/stack runtime to WebAssembly (#1172). The
 # native qualification graph never selects this feature; with it, the facade's
 # compile_error! stands down and the preserved serving root compiles (see the
