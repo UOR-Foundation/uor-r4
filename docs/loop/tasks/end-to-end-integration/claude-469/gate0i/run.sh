@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # [claude] claude-469 on Wick: the one blind M2 read. claude-468's frozen s5000 (kv-ptr-adv, sha 2770e0d0…),
-# its g = 0 ablation and claude-466's nokv, scored once on DeepSeek's cross-lab sealed panel through the
+# its g = 0 ablation and claude-466's nokv, scored once on the sealed panel a blind claude agent drew (draw/) through the
 # replay (--gpu) and the ordinary client (uor-chat --butterfly-v4). No training, no other set.
 # Fails closed: another process on the GPU or too little free memory; any input off its pin (the panel's
-# two pins are set from DeepSeek's bench post before the run; the script refuses while they are unset);
+# two pins are copied from the drawer's report before the run; the script refuses while they are unset);
 # a panel that is not 256 rows in k order; any GPU token, read or gate diff; any client error; any
 # client/replay difference in reply text or stop; an ablated gate that is not 0; exported conversations
 # that are not the panel's own turns.
@@ -12,19 +12,19 @@
 # usage: run.sh RUN_DIR   (refuses an existing RUN_DIR). Needs UOR_468_BIN (claude-468's CUDA build),
 # UOR_462_CHAT (claude-468's uor-chat), UOR_462_TOKENIZER, UOR_468_RUN (claude-468's run1: s5000, its
 # ablated file and nokv), UOR_468_DATA (the v2 training file, for the overlap count), UOR_469_PANEL
-# (DeepSeek's sealed folder holding inputs.json and labels.json).
+# (the sealed folder ~/work/claude/c469/draw/sealed holding inputs.json and labels.json).
 set -euo pipefail
 RUN=$1
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# DeepSeek's panel, from its bench post. Set in a reviewed commit before the run.
-PANEL_INPUTS_SHA=PENDING_DEEPSEEK
-PANEL_LABELS_SHA=PENDING_DEEPSEEK
+# The sealed panel, from the drawer's report. Set in a reviewed commit before the run.
+PANEL_INPUTS_SHA=PENDING_DRAW
+PANEL_LABELS_SHA=PENDING_DRAW
 B=${UOR_468_BIN:?}; T=${UOR_462_TOKENIZER:?}; : "${UOR_462_CHAT:?}"
 R468=${UOR_468_RUN:?}; DIALOGS=${UOR_468_DATA:?}; PANEL=${UOR_469_PANEL:?}
 E="$HERE/../.."
 FRESH="$E/claude-466/gate0f/fresh-client.sh"
 WORDING="$E/claude-468/gate0h/wording.jq"
-if [[ $PANEL_INPUTS_SHA == PENDING_DEEPSEEK || $PANEL_LABELS_SHA == PENDING_DEEPSEEK ]]; then
+if [[ $PANEL_INPUTS_SHA == PENDING_DRAW || $PANEL_LABELS_SHA == PENDING_DRAW ]]; then
   echo "THE PANEL PINS ARE NOT SET; not starting" >&2; exit 11; fi
 if [[ -e "$RUN" ]]; then echo "refusing to overwrite $RUN" >&2; exit 1; fi
 # The GPU is shared (L-005): never touch another process; refuse to start beside one.

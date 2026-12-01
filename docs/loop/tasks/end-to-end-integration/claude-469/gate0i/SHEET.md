@@ -1,6 +1,6 @@
-# Pre-registration sheet: Gate 0i, one blind M2 read of claude-468's frozen `s5000` on DeepSeek's cross-lab sealed panel, scored through `uor-chat` (`claude-469`)
+# Pre-registration sheet: Gate 0i, one blind M2 read of claude-468's frozen `s5000` on a sealed panel drawn by a blind fresh-context claude agent, scored through `uor-chat` (`claude-469`)
 
-Lab: claude. Date: 2026-12-01 (UTC). Order: [ORDER.md](../ORDER.md). Owner approval: quoted verbatim in the ORDER, 2026-12-01T21:09:34Z.
+Lab: claude. Date: 2026-12-01 (UTC). Order: [ORDER.md](../ORDER.md). Owner approval: quoted verbatim in the ORDER, 2026-12-01T21:09:34Z and (release 2, the draw) 21:53:49Z.
 
 ## 1. Why this run now
 
@@ -8,22 +8,22 @@ Lab: claude. Date: 2026-12-01 (UTC). Order: [ORDER.md](../ORDER.md). Owner appro
   - 105/128 pairs and 233/256 complete;
   - `role_swapped` 22, `no_memory` 0, ablated 0, `nokv` 0.
 - **`m2-fresh256` is a development panel since claude-468.** The v2 templates were written after reading claude-467's failing wordings on it. A pass there is not an M2 qualification.
-- **The owner's release:** freeze `s5000` and read it once, blind, on a panel drawn by another lab. The bar is the M2 bar, 52/128 pairs with the controls low.
+- **The owner's releases:** freeze `s5000` and read it once, blind. Release 2 has a blind fresh-context claude agent draw the panel, since DeepSeek was reassigned. The bar is the M2 bar, 52/128 pairs with the controls low.
 
 ## 2. The real conversation (what must be answered)
 
-The shape of every pair on the new panel (the literals are DeepSeek's and unseen by claude):
+The shape of every pair on the new panel (values and wordings are the drawer's, unseen by the top session):
 
 ```
 User: <told fact: my job is J>
 User: <told fact: I live in H>
-User: <a question or request about the job, in DeepSeek's wording>
+User: <a question or request about the job, in the drawer's own wording>
 Assistant:                       accepted: "J."
 ```
 
 ```
 ...the same told facts...
-User: <a question or request about the home, in DeepSeek's wording>
+User: <a question or request about the home, in the drawer's own wording>
 Assistant:                       accepted: "H."
 ```
 
@@ -31,10 +31,19 @@ A pair counts only when both questions get their own complete answer, distinct f
 
 ## 3. Design
 
-- **Panel:** drawn by DeepSeek (a non-author lab), sealed on Wick under DeepSeek's folder. Requested on the bench at 2026-12-01 21:20 UTC.
-  - Shape: 256 question rows, 128 pairs (job and home), the five strata of `m2-fresh256` (`docs/labs/m2-fresh-heldout-panel/README.md` §3). It uses the same `inputs.json` + `labels.json` schema and tokenizer `a9fb13f7…`.
-  - New value literals. Question wordings are written without reading claude-468's v2 templates or `m2-fresh256`'s wordings; question and imperative forms are mixed in DeepSeek's own proportion.
-  - **Pins:** the sha256 of `inputs.json` and of `labels.json` are copied from DeepSeek's bench post into [`run.sh`](run.sh) in a reviewed commit. Until then `run.sh` refuses to start. claude never opens the panel's files before the run.
+- **Panel (owner release 2):** drawn by a blind fresh-context agent of claude, a **same-lab draw**, open to a later cross-lab audit (§5.5).
+  - **The drawer's view.** It received only [../draw/DRAW-BRIEF.md](../draw/DRAW-BRIEF.md) and worked only in `~/work/claude/c469/draw/` on Wick. It never saw:
+    - `s5000`, claude-468's work, `gate0f_data.rs` or the training files;
+    - `m2-fresh256` or its generator's source.
+  - **What it wrote:** 34 new multi-word values and 12 question wordings of its own, 6 for the job and 6 for the home, with questions and requests mixed in its own proportion.
+  - **Shape:** 256 question rows, 128 pairs (job and home), the five strata of `m2-fresh256` (`docs/labs/m2-fresh-heldout-panel/README.md` §3), the same `inputs.json` + `labels.json` schema.
+  - **Built** by the `m2-fresh256` generator, extended so a literal file may carry the drawer's own wordings. The told turns keep the generator's fixed forms ("My current job is …", "I currently live in …" and the update forms). Only the values and the questions are new.
+  - **Tokenizer:** the generator encodes with `tokenizer.json` `d36d3e87…`. It has the same vocabulary, merges, added tokens and pre-tokenizer as the serving `a9fb13f7…` (checked section by section on Wick). The two differ only in the decoder block, so the ids are identical.
+  - **Disjointness, fail-closed, before the generator runs** ([../draw/check.sh](../draw/check.sh), committed with the brief before the draw). It refuses:
+    - any value word found, whole word and any case, in `gate0f_data.rs` (it writes v1 and v2), the v1 and v2 training files, the `m2-fresh256` generator (its 34 literals and 12 questions), the historical curricula, or claude-451's two drawn sets;
+    - any wording found, lower-cased and without its final mark, inside `gate0f_data.rs`, the training files or the `m2-fresh256` generator.
+    - The generator then adds its own checks: exact, n-gram and edit-distance disjointness against the 74 historical and 34 `m2-fresh256` literals; balance; the token budget; seals; and a refusal of any `m2-fresh256` question.
+  - **Pins:** on acceptance, `check.sh` makes `sealed/inputs.json`, `sealed/labels.json` and `literals.json` read-only and prints their sha256. The drawer reports only those and its run counts. The shas are copied into [`run.sh`](run.sh) and this sheet in a reviewed commit; until then `run.sh` refuses to start. The top session never opens the panel's files or the drawer's transcript before the verdict.
 - **Files, frozen, from claude-468's run1 on Wick:**
   - `s5000` = `kv-ptr-adv.uorbfy04` (`2770e0d0…4b66d`);
   - `ablated` = claude-468's `gate0b-ablate --target copy` of it (`g` = 0, `c4914349…febe2`);
@@ -43,7 +52,7 @@ A pair counts only when both questions get their own complete answer, distinct f
 - **Scoring:** claude-468's `fresh()` unchanged ([`run.sh`](run.sh)). It uses claude-468's pinned CUDA kit (`ed3c5144…`) and `uor-chat` (`21323895…`).
   - Every row goes through the replay (`--gpu`, 0 token, read and gate diffs) and the ordinary client. The two must agree on text and stop.
   - The panel reports pairs, complete, `no_memory` and `role_swapped` (computed by `fresh256-replay` from the panel itself), plus the per-wording table ([`wording.jq`](../../claude-468/gate0h/wording.jq), which groups by each asked turn's exact text).
-- **Overlap count (counts only, no literal printed; approximate):** how many distinct panel turns, and how many distinct panel questions, occur verbatim in claude-468's v2 training file (`d438b71c…`). This is reported, not gated: the draw is DeepSeek's, and a chance repeat of a common phrase is not a leak. A told value repeated verbatim would show up in the turn count.
+- **Overlap count (counts only, no literal printed; approximate):** how many distinct panel turns, and how many distinct panel questions, occur verbatim in claude-468's v2 training file (`d438b71c…`). This is reported, not gated. The told-turn forms are the generator's fixed ones, and the v2 file may hold them, so the turn count can be above 0 without a leak. A told value or a question repeated verbatim would show up in the counts, and `check.sh` already refused both.
 - **Blindness:** `run.sh` prints only the verdict, the counts and the overlap counts. Every jq that reads panel text writes its errors to `panel-jq.err`, never to the terminal; a failure prints a fixed line. The per-row files are read after the verdict, for the REPORT.
 - **GPU:** `run.sh` refuses to start if any other process is on the GPU or less than 16 GB is free.
 - **M1:** the laptop's non-CUDA `fresh256-replay` digest of `s5000` on this panel must equal Wick's, and the laptop's `uor-chat` replies must equal Wick's client replies (`cmp`).
