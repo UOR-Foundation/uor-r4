@@ -2616,18 +2616,6 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "flat_slots_anchored_on_the_reply": reply_anchored,
         "control_prompts_differ_with_reply_anchors_counted_from_the_question": reply_anchor_moved_differs,
     });
-    // The replies of the two trunk controls, one per prompt in panel order,
-    // for a grader outside this command; null where a control was not run.
-    report["trunk_keys"]["control_replies_with_trunk_tables_turned"] =
-        serde_json::json!(turned_read.as_ref().map(|(_, control)| control
-            .iter()
-            .map(|read| read.reply.clone())
-            .collect::<Vec<_>>()));
-    report["trunk_keys"]["control_replies_with_only_the_step_table_turned"] =
-        serde_json::json!(framed_read.as_ref().map(|(_, control)| control
-            .iter()
-            .map(|read| read.reply.clone())
-            .collect::<Vec<_>>()));
     std::fs::write(&args[4], report.to_string()).map_err(|e| format!("{}: {e}", args[4]))?;
     println!("{report}");
     if !equal {
