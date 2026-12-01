@@ -1,7 +1,8 @@
 // Browser Web Worker connecting Studio (`web/studio/`) to the `crates/uor-r4-integer`
 // (`--features serving-wasm`) integer execution engine:
 // `init`, `tickClock`, `loadStack`, `step`, `saveSession`, `restoreSession`,
-// `weightsPerToken`, `allocEvents`, `leakedModels` (`crates/uor-r4-integer/src/wasm_bindgen_exports.rs`).
+// `weightsPerToken`, `allocEvents`, `leakedModels`, and for the discrete family `loadDiscrete`,
+// `predictDiscrete`, `discreteInfo`, `unloadDiscrete` (`crates/uor-r4-integer/src/wasm_bindgen_exports.rs`).
 //
 // Container family: this worker admits `uor-r4.lut-stack/1` .. `uor-r4.lut-stack/7`
 // and tokenizer-bound `/10` stacks in explicit token-ID mode
@@ -102,6 +103,16 @@ async function ensureWasmLoaded() {
         });
     }
     return wasmInitPromise;
+}
+
+// Drop the loaded discrete model, if any. Discrete models are owned by their
+// WASM slot (`unloadDiscrete`); stack models stay held for the worker's life.
+function releaseDiscrete() {
+    const handle = activeDiscrete;
+    activeDiscrete = null;
+    if (handle !== null && wasmModule) {
+        wasmModule.unloadDiscrete(handle);
+    }
 }
 
 function unsupportedSchemaReason(schema) {
@@ -565,7 +576,10 @@ self.onmessage = async ({ data }) => {
             capabilities = null;
             tokenizerArtifact = null;
             activeHandle = null;
-            activeDiscrete = null;
+            // A load attempt retires the previous discrete model whether or not
+            // the new one loads, so free it here before the next artifact is
+            // parsed into the same linear memory (#4372).
+            releaseDiscrete();
             initialSessionBytes = null;
             sessions.clear();
             sessionEpochs.clear();
