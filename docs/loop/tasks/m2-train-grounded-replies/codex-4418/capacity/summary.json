@@ -1,0 +1,851 @@
+{
+  "allocated_words": 256,
+  "allocated_writer_bytes": 512,
+  "arms": [
+    {
+      "all": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          13,
+          41,
+          144,
+          472
+        ],
+        "final_correct": 309,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1346648340955136,
+        "minimum_best_pair_margin_q48": 179391281221652,
+        "minimum_missed_pair_headroom_q48": 280066227437568,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 346,
+        "prior_misses_recovered": 9,
+        "prior_wins_lost": 46,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 670
+      },
+      "arm": "441600-masked",
+      "eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          6,
+          2,
+          4,
+          24
+        ],
+        "final_correct": 1,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1293506710601728,
+        "minimum_best_pair_margin_q48": 281763454745465,
+        "minimum_missed_pair_headroom_q48": 296442937737216,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 0,
+        "prior_misses_recovered": 1,
+        "prior_wins_lost": 0,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "first_token": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          1,
+          7,
+          28
+        ],
+        "final_correct": 1,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1303393725317120,
+        "minimum_best_pair_margin_q48": 563000184124846,
+        "minimum_missed_pair_headroom_q48": 608287628197888,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 0,
+        "prior_misses_recovered": 1,
+        "prior_wins_lost": 0,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "fit_epoch_sums": {
+        "blocked_alias_events": 0,
+        "clip_events": 23,
+        "failed_current_pair_margin_after_update": 23,
+        "updates": 2979
+      },
+      "i16_max_words": 0,
+      "i16_min_words": 0,
+      "interior": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          7,
+          36,
+          127,
+          392
+        ],
+        "final_correct": 306,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1346648340955136,
+        "minimum_best_pair_margin_q48": 179391281221652,
+        "minimum_missed_pair_headroom_q48": 280066227437568,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 342,
+        "prior_misses_recovered": 7,
+        "prior_wins_lost": 43,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 562
+      },
+      "last_non_eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          2,
+          6,
+          28
+        ],
+        "final_correct": 1,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1343289676529664,
+        "minimum_best_pair_margin_q48": 485363499545370,
+        "minimum_missed_pair_headroom_q48": 625158259736576,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 4,
+        "prior_misses_recovered": 0,
+        "prior_wins_lost": 3,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "maximum_word": 12264,
+      "minimum_word": -30998,
+      "non_eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          7,
+          39,
+          140,
+          448
+        ],
+        "final_correct": 308,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1346648340955136,
+        "minimum_best_pair_margin_q48": 179391281221652,
+        "minimum_missed_pair_headroom_q48": 280066227437568,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 346,
+        "prior_misses_recovered": 8,
+        "prior_wins_lost": 46,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 634
+      },
+      "nonzero_words": 104,
+      "observed_gold_or_rival_slots_by_bank": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "observed_gold_slots_by_bank": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "observed_rival_slots_by_bank": [
+        26,
+        25,
+        26,
+        25
+      ],
+      "word_counts_by_bank": [
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        }
+      ]
+    },
+    {
+      "all": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          9,
+          47,
+          104,
+          510
+        ],
+        "final_correct": 262,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1447670266724352,
+        "minimum_best_pair_margin_q48": 179391281221652,
+        "minimum_missed_pair_headroom_q48": 285726994333696,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 346,
+        "prior_misses_recovered": 5,
+        "prior_wins_lost": 89,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 670
+      },
+      "arm": "441600-exposed",
+      "eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          2,
+          1,
+          33
+        ],
+        "final_correct": 0,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1344350533451776,
+        "minimum_best_pair_margin_q48": 548628607022130,
+        "minimum_missed_pair_headroom_q48": 599401340862464,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 0,
+        "prior_misses_recovered": 0,
+        "prior_wins_lost": 0,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "first_token": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          2,
+          1,
+          33
+        ],
+        "final_correct": 0,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1304407337598976,
+        "minimum_best_pair_margin_q48": 562966618854861,
+        "minimum_missed_pair_headroom_q48": 610898968313856,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 0,
+        "prior_misses_recovered": 0,
+        "prior_wins_lost": 0,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "fit_epoch_sums": {
+        "blocked_alias_events": 0,
+        "clip_events": 20,
+        "failed_current_pair_margin_after_update": 20,
+        "updates": 3058
+      },
+      "i16_max_words": 0,
+      "i16_min_words": 0,
+      "interior": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          9,
+          40,
+          96,
+          417
+        ],
+        "final_correct": 258,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1447670266724352,
+        "minimum_best_pair_margin_q48": 179391281221652,
+        "minimum_missed_pair_headroom_q48": 285726994333696,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 342,
+        "prior_misses_recovered": 3,
+        "prior_wins_lost": 87,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 562
+      },
+      "last_non_eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          3,
+          6,
+          27
+        ],
+        "final_correct": 4,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1368917746384896,
+        "minimum_best_pair_margin_q48": 582395984490124,
+        "minimum_missed_pair_headroom_q48": 612234703142912,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 4,
+        "prior_misses_recovered": 2,
+        "prior_wins_lost": 2,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "maximum_word": 16858,
+      "minimum_word": -24886,
+      "non_eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          9,
+          45,
+          103,
+          477
+        ],
+        "final_correct": 262,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1447670266724352,
+        "minimum_best_pair_margin_q48": 179391281221652,
+        "minimum_missed_pair_headroom_q48": 285726994333696,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 346,
+        "prior_misses_recovered": 5,
+        "prior_wins_lost": 89,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 634
+      },
+      "nonzero_words": 104,
+      "observed_gold_or_rival_slots_by_bank": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "observed_gold_slots_by_bank": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "observed_rival_slots_by_bank": [
+        24,
+        25,
+        20,
+        22
+      ],
+      "word_counts_by_bank": [
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        }
+      ]
+    },
+    {
+      "all": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          7,
+          41,
+          117,
+          505
+        ],
+        "final_correct": 305,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1409926094127104,
+        "minimum_best_pair_margin_q48": 265542552593515,
+        "minimum_missed_pair_headroom_q48": 267258634960896,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 346,
+        "prior_misses_recovered": 7,
+        "prior_wins_lost": 48,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 670
+      },
+      "arm": "441601-masked",
+      "eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          1,
+          6,
+          0,
+          29
+        ],
+        "final_correct": 0,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1267891525648384,
+        "minimum_best_pair_margin_q48": 269509863760455,
+        "minimum_missed_pair_headroom_q48": 287084203999232,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 0,
+        "prior_misses_recovered": 0,
+        "prior_wins_lost": 0,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "first_token": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          1,
+          3,
+          32
+        ],
+        "final_correct": 2,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1348619730944000,
+        "minimum_best_pair_margin_q48": 583133682959347,
+        "minimum_missed_pair_headroom_q48": 610795889098752,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 0,
+        "prior_misses_recovered": 2,
+        "prior_wins_lost": 0,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "fit_epoch_sums": {
+        "blocked_alias_events": 0,
+        "clip_events": 26,
+        "failed_current_pair_margin_after_update": 26,
+        "updates": 2953
+      },
+      "i16_max_words": 0,
+      "i16_min_words": 0,
+      "interior": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          6,
+          32,
+          101,
+          423
+        ],
+        "final_correct": 301,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1409926094127104,
+        "minimum_best_pair_margin_q48": 265542552593515,
+        "minimum_missed_pair_headroom_q48": 267258634960896,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 342,
+        "prior_misses_recovered": 5,
+        "prior_wins_lost": 46,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 562
+      },
+      "last_non_eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          2,
+          13,
+          21
+        ],
+        "final_correct": 2,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1217219501490176,
+        "minimum_best_pair_margin_q48": 484812599723000,
+        "minimum_missed_pair_headroom_q48": 563924910997504,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 4,
+        "prior_misses_recovered": 0,
+        "prior_wins_lost": 2,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "maximum_word": 13644,
+      "minimum_word": -32007,
+      "non_eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          6,
+          35,
+          117,
+          476
+        ],
+        "final_correct": 305,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1409926094127104,
+        "minimum_best_pair_margin_q48": 265542552593515,
+        "minimum_missed_pair_headroom_q48": 267258634960896,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 346,
+        "prior_misses_recovered": 7,
+        "prior_wins_lost": 48,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 634
+      },
+      "nonzero_words": 104,
+      "observed_gold_or_rival_slots_by_bank": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "observed_gold_slots_by_bank": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "observed_rival_slots_by_bank": [
+        25,
+        26,
+        24,
+        23
+      ],
+      "word_counts_by_bank": [
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        }
+      ]
+    },
+    {
+      "all": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          6,
+          40,
+          131,
+          493
+        ],
+        "final_correct": 280,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1429863332315136,
+        "minimum_best_pair_margin_q48": 265542552593515,
+        "minimum_missed_pair_headroom_q48": 302524611428352,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 346,
+        "prior_misses_recovered": 7,
+        "prior_wins_lost": 73,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 670
+      },
+      "arm": "441601-exposed",
+      "eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          3,
+          7,
+          26
+        ],
+        "final_correct": 0,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1294619107131392,
+        "minimum_best_pair_margin_q48": 473591937359612,
+        "minimum_missed_pair_headroom_q48": 606960483303424,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 0,
+        "prior_misses_recovered": 0,
+        "prior_wins_lost": 0,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "first_token": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          0,
+          9,
+          27
+        ],
+        "final_correct": 0,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1287034194886656,
+        "minimum_best_pair_margin_q48": 844524458728112,
+        "minimum_missed_pair_headroom_q48": 887456207470592,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 0,
+        "prior_misses_recovered": 0,
+        "prior_wins_lost": 0,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "fit_epoch_sums": {
+        "blocked_alias_events": 0,
+        "clip_events": 21,
+        "failed_current_pair_margin_after_update": 21,
+        "updates": 3003
+      },
+      "i16_max_words": 0,
+      "i16_min_words": 0,
+      "interior": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          6,
+          34,
+          104,
+          418
+        ],
+        "final_correct": 278,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1429863332315136,
+        "minimum_best_pair_margin_q48": 265542552593515,
+        "minimum_missed_pair_headroom_q48": 302524611428352,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 342,
+        "prior_misses_recovered": 7,
+        "prior_wins_lost": 71,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 562
+      },
+      "last_non_eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          0,
+          3,
+          11,
+          22
+        ],
+        "final_correct": 2,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1285247488491520,
+        "minimum_best_pair_margin_q48": 484812599723000,
+        "minimum_missed_pair_headroom_q48": 615412978941952,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 4,
+        "prior_misses_recovered": 0,
+        "prior_wins_lost": 2,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 36
+      },
+      "maximum_word": 14283,
+      "minimum_word": -26708,
+      "non_eos": {
+        "alias_blocked": 0,
+        "differing_banks": [
+          0,
+          6,
+          37,
+          124,
+          467
+        ],
+        "final_correct": 280,
+        "known_impossible_alias_or_recorded_pair": 0,
+        "known_impossible_zero_based_fit_steps": [],
+        "maximum_missed_pair_headroom_q48": 1429863332315136,
+        "minimum_best_pair_margin_q48": 265542552593515,
+        "minimum_missed_pair_headroom_q48": 302524611428352,
+        "missed_with_pair_at_ceiling": 0,
+        "pair_at_ceiling": 0,
+        "prior_correct": 346,
+        "prior_misses_recovered": 7,
+        "prior_wins_lost": 73,
+        "recorded_pair_impossible": 0,
+        "recorded_pair_impossible_despite_distinct_slots": 0,
+        "rows": 634
+      },
+      "nonzero_words": 104,
+      "observed_gold_or_rival_slots_by_bank": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "observed_gold_slots_by_bank": [
+        26,
+        26,
+        26,
+        26
+      ],
+      "observed_rival_slots_by_bank": [
+        25,
+        25,
+        24,
+        24
+      ],
+      "word_counts_by_bank": [
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        },
+        {
+          "i16_max": 0,
+          "i16_min": 0,
+          "nonzero": 26
+        }
+      ]
+    }
+  ],
+  "bfs_sha256": "a25ab88a801890618d5e61c892ff8aaf778606ef4f7f43cd288a70d65243fc51",
+  "distinct_slots_by_single_carry_root": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "fit_manifest_sha256": "e9af64fa9d0fe89dcf05312a4aeff8ccd7dff1890d92d246ca5a8978cffe1f07",
+  "maximum_ranking_slot_contrasts": 100,
+  "reachable_slots_per_bank": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    24,
+    26,
+    27,
+    34,
+    35,
+    41,
+    42,
+    47,
+    48
+  ],
+  "reachable_words": 104,
+  "reachable_writer_bytes": 208,
+  "schema": "uor-r4.4418-writer-capacity-static/1",
+  "score_units_per_word_q48": 4294967296
+}

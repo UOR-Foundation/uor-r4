@@ -1,0 +1,8 @@
+{
+  "compute_capability": [
+    8,
+    9
+  ],
+  "name": "NVIDIA GeForce RTX 4090",
+  "uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41"
+}

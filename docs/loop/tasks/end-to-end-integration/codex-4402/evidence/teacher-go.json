@@ -1,0 +1,8 @@
+{
+  "cold_release_sha256": "a46884b4bbb94b16ce3546b1568f4f1bc91eebcbc62f91fbaf02d52454bbde48",
+  "truth": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/paired-panel/truth.json",
+    "sha256": "9509732b77384926c1598c58e76464100b7a373dfa668531ff7a33efe6734c32"
+  },
+  "schema": "uor-r4.4402-teacher-release/1"
+}

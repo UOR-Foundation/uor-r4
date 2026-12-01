@@ -1,0 +1,15 @@
+{
+  "arch": "sm_89",
+  "cubin_sha256": "01fe3b89d2f7be83f95435ab40a0dbc9f0ff8c15fcc37b0afd4916368b279826",
+  "ptx_float": 0,
+  "ptx_div": 0,
+  "ptx_mma": 0,
+  "sass_float_or_mufu": 0,
+  "sass_mma": 0,
+  "static_smem_bytes": {
+    "bfy_v4_batch_fwd_bwd_kernel": 46512,
+    "bfy_v4_adamw_update_kernel": 0,
+    "bfy_v4_eval_records_kernel": 34356
+  },
+  "pass": true
+}

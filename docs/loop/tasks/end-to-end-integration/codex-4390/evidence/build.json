@@ -1,0 +1,25 @@
+{
+  "aot_no_ptx": true,
+  "archive_member_readback": true,
+  "archive_members": [
+    "bin/trainer",
+    "bin/eval",
+    "projection.json"
+  ],
+  "compute_cap": "8.9",
+  "cuda_toolkit": "13.1.115",
+  "embedded_trainer_cubin_verified": true,
+  "eval_sha256": "629ca4639d00e3ba2aeed1439a609cb313b435f696b37fdef3e1d588f0231a9c",
+  "glibc_maximum": "2.39",
+  "host_tests_passed": 2,
+  "input_archive_bytes": 21686627,
+  "input_archive_sha256": "5d05db1470e7e01a494a9666753aebc7dec637b2a86204e5c3c6a7948695fc4d",
+  "ordinary_cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5",
+  "plan_sha256": "e0c712fc924636a6178f13641fbfe076bc8dbba3f8ea46f0dc91b5e04e6962b2",
+  "projection_sha256": "d50520f49e41340a29f7ee726b2cb95f815f9f26bc2b2f60ff50868b3c65dec3",
+  "schema": "uor-r4.4390-measured-build/1",
+  "stage_archive_bytes": 1756031,
+  "stage_archive_sha256": "50e6f6e1139ded7964d614f1482538caf9ce1abe6a17c713315c8d661a260c12",
+  "trainer_cubin_sha256": "6cdad5c52bbc5282dc8c2b4d9a289e6564f8b2652fc1d2b7a15c9ece7722e34e",
+  "trainer_sha256": "580a36ff052faeffe164f853705efd4fd2d3abdfb976ae219e33fc4f2f7340a1"
+}

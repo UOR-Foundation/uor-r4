@@ -1,0 +1,109 @@
+--- parent.cu	2026-11-29 12:14:15.876185014 -0500
++++ sequential.cu	2026-11-29 12:15:23.912918066 -0500
+@@ -827,10 +827,18 @@
+             nullptr,
+             s_raw_scores
+         );
+-        if (trace != nullptr && tid < PKM_TOP_K) {
+-            trace[mh * 3U * PKM_TOP_K + tid] = (int32_t)s_slots[tid];
+-            trace[mh * 3U * PKM_TOP_K + PKM_TOP_K + tid] = s_raw_scores[tid];
+-            trace[mh * 3U * PKM_TOP_K + 2U * PKM_TOP_K + tid] = s_weights_q15[tid];
++        if (trace != nullptr) {
++            int32_t* head = trace + mh * (4U * PKM_TOP_K + 2U * sub_keys);
++            if (tid < PKM_TOP_K) {
++                head[tid] = (int32_t)s_slots[tid];
++                head[PKM_TOP_K + tid] = s_raw_scores[tid];
++                head[2U * PKM_TOP_K + tid] = s_weights_q15[tid];
++                head[3U * PKM_TOP_K + tid] = (int32_t)(v_base + (size_t)s_slots[tid] * hd);
++            }
++            if (tid < sub_keys) {
++                head[4U * PKM_TOP_K + tid] = s_sa[tid];
++                head[4U * PKM_TOP_K + sub_keys + tid] = s_sb[tid];
++            }
+         }
+         for (uint32_t j = tid; j < hd; j += bdim) {
+             int32_t acc = 0;
+@@ -1138,7 +1146,7 @@
+ // Kernel 1: Exact Carry-Preserving Reversible-Checkpointed `UORBFY04` Fwd+Bwd
+ // Static shared memory: `45.5 KB <= 48 KB` at `MAX_DIM = 1024`.
+ // ---------------------------------------------------------------------------
+-extern "C" __global__ void bfy_v4_tail_pkm_records_kernel(
++extern "C" __global__ void bfy_v4_sequential_observe_kernel(
+     const int16_t* __restrict__ weights,
+     const uint16_t* __restrict__ vocab_perm,
+     const uint16_t* __restrict__ vocab_inv,
+@@ -1164,13 +1172,16 @@
+     uint64_t* __restrict__ out_target_mass_q48,
+     uint16_t* __restrict__ out_greedy_tok,
+     int32_t* __restrict__ out_route,
+-    int32_t* __restrict__ out_tail
++    int32_t* __restrict__ out_tail,
++    int32_t* __restrict__ out_layer_read,
++    int32_t* __restrict__ out_gate,
++    int32_t* __restrict__ out_head
+ ) {
+     uint32_t r_idx = blockIdx.x;
+     uint32_t tid = threadIdx.x;
+     uint32_t bdim = blockDim.x;
+     uint32_t rlen = rec_lens[r_idx];
+-    if (rlen < 2U) return;
++    if (rlen != 2U) return;
+     uint64_t roff = rec_offsets[r_idx];
+     const uint16_t* toks = flat_tokens + roff;
+     const uint8_t* mask = flat_mask + roff;
+@@ -1209,16 +1220,7 @@
+     int32_t* s_buf1 = s_work_pair;
+     int32_t* s_buf2 = s_work_pair + MAX_DIM;
+ 
+-    for (uint32_t l = 0U; l < layers; ++l) {
+-        for (uint32_t d = tid; d < dim; d += bdim) {
+-            carry_gl[(size_t)l * dim + d] = 0;
+-        }
+-        for (uint32_t d = tid; d < (uint32_t)SHIFT_HIST_LEN_V4 * dim; d += bdim) {
+-            shift_gl[(size_t)l * (size_t)SHIFT_HIST_LEN_V4 * dim + d] = 0;
+-        }
+-    }
+-    __syncthreads();
+-
++    // Caller initializes private lane state once and retains it across launches.
+     uint32_t n_quats = dim >> 2;
+     for (uint32_t t = 0U; t < rlen - 1U; ++t) {
+         if (reset_on_bos != 0U && toks[t] == 0U && t > 0U) {
+@@ -1278,6 +1280,7 @@
+                 int32_t z_g = clamp_act64((int64_t)s_buf2[b] + (int64_t)gb[q]);
+                 int32_t g, dg;
+                 carry_gate_q15_dev(z_g, carry_band_nibbles, q, &g, &dg);
++                out_gate[((size_t)r_idx * layers + l) * n_quats + q] = g;
+                 int64_t keep = (int64_t)(Q15_ONE - g);
+                 int64_t g64 = (int64_t)g;
+                 Quat4 hp = { carry_l[b], carry_l[b + 1U], carry_l[b + 2U], carry_l[b + 3U] };
+@@ -1322,7 +1325,7 @@
+                 }
+                 __syncthreads();
+             }
+-            const uint32_t route_width = pkm_heads * 3U * PKM_TOP_K;
++            const uint32_t route_width = pkm_heads * (4U * PKM_TOP_K + 2U * sub_keys);
+             const bool observe = mask[t + 1U] != 0U;
+             const bool tail = observe && l + 1U == layers;
+             int32_t* trace = observe ? out_route + ((size_t)r_idx * layers + l) * route_width : nullptr;
+@@ -1353,6 +1356,7 @@
+             );
+             for (uint32_t d = tid; d < dim; d += bdim) {
+                 s_x[d] = clamp_act(s_buf6[d] + s_buf5[d] + s_buf4[d]);
++                out_layer_read[((size_t)r_idx * layers + l) * dim + d] = s_buf4[d];
+                 if (tail) {
+                     words[3U * dim + d] = s_buf4[d];
+                     words[4U * dim + d] = s_x[d];
+@@ -1444,6 +1448,12 @@
+                         found_f = true;
+                     }
+                 }
++                int32_t* head = out_head + (size_t)r_idx * (3U + HIER_COARSE + HIER_FINE);
++                head[0] = (int32_t)inp_slot;
++                head[1] = (int32_t)best_c;
++                head[2] = (int32_t)best_f;
++                for (uint32_t c = 0U; c < HIER_COARSE; ++c) head[3U + c] = s_c_scores[c];
++                for (uint32_t f = 0U; f < HIER_FINE; ++f) head[3U + HIER_COARSE + f] = s_f_scores[f];
+                 out_greedy_tok[roff + t + 1U] = vocab_inv[best_c * (uint32_t)HIER_FINE + best_f];
+             }
+             __syncthreads();

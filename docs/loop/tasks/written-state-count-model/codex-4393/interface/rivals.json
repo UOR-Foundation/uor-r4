@@ -1,0 +1,40 @@
+{
+  "ambiguous_rows_excluded": 64,
+  "gold_targets_with_identical_competing_span_within_row": {
+    "identity": [
+      0,
+      0
+    ],
+    "positional": [
+      0,
+      0
+    ]
+  },
+  "identity": {
+    "keys": 5164,
+    "keys_with_excluded_and_non_target": 4,
+    "keys_with_requested_and_non_target": 0,
+    "minimum_three_way_errors": 512,
+    "mixed_keys": 13,
+    "occurrences_in_mixed_keys": 1152
+  },
+  "population": [
+    1536,
+    4608,
+    115200
+  ],
+  "population_order": [
+    "requested",
+    "excluded",
+    "non_target"
+  ],
+  "positional": {
+    "keys": 5542,
+    "keys_with_excluded_and_non_target": 0,
+    "keys_with_requested_and_non_target": 0,
+    "minimum_three_way_errors": 0,
+    "mixed_keys": 0,
+    "occurrences_in_mixed_keys": 0
+  },
+  "rows": 3584
+}

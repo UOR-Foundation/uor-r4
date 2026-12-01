@@ -1,0 +1,55 @@
+{
+  "schema": "uor-r4.real-kv-fitter/2",
+  "go_sha256": "b7174e025eaff0ff9cfc3103d4074fce148d100e7a2e5ec74ba07c57f47b731d",
+  "fit_sha256": "3083ee67bb07d247c22dca7f94ec75a623cc1fa2a91fdaf49dc7fd0812fafde3",
+  "binary_sha256": "463b8c022a162b45c07b2a327c01c9b9dd4617385337b9914e6b82641ed46fa9",
+  "parent_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "device_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "plan": "omit-asked",
+  "optimizer": "write",
+  "packet_members_sha256": "da32842570930d568c26a83349baf61d96001840583041dd0adbb3de722f95a5",
+  "steps": 128,
+  "supervised_ids": 3072,
+  "backward_passes": 256,
+  "changed_key_value_query_diag_shear": [
+    1023,
+    4096,
+    1020,
+    5117,
+    0,
+    0
+  ],
+  "protected_weights_sha256": "d6e285be142de51bdcd9e0141c163db08382d9a40c910249ef913f1b95f33642",
+  "protected_m_sha256": "74fe1c3ff55bd238645fc6ee5d72b0ad6f0d4a5748889bad352eb8d2c36b6c20",
+  "protected_v_sha256": "a414d2d7daeaddaa52a9ba3394c60143f9904706c8382be3d5d587c68433e519",
+  "init": {
+    "weight": [
+      "a740158d48bf2e9926c29bd69aec336f1b2365acf7d92d19a36ee5403c8e8f47",
+      "52d1a1779950035545c196c287dab54eb0b16e28d812419e9a7b34a7f6055ba9"
+    ],
+    "m": [
+      "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3",
+      "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    ],
+    "v": [
+      "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+      "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606"
+    ]
+  },
+  "final_state": {
+    "weight": [
+      "a899057093baa9715b0760c34499f11087ecacee57e78128ac9477e21cc65465",
+      "ee1c62aa0f1b30e5e70b2bd3ee09cf6544ec134eb5e3813364658cf20aadee48"
+    ],
+    "m": [
+      "e11a941d5b95e36f3c48919b293394f700f6bc5eafc3f5bd178f160c4cd36b16",
+      "5b25b314fd9083d31e84d5ad7c19a840213af2ae208de5c66d01d94787caf124"
+    ],
+    "v": [
+      "f0bf0778405ad163e8cc131e6fef36ea647976a991aeb43390500c469daedebc",
+      "640444916795f9b79ae92a2d31ce2d44e8a25a59208d536a5ca174b14cb615b0"
+    ]
+  },
+  "checkpoint_sha256": "166b0753fb569a50661525af29c8a9112e3b59080a000268cc62161b843d2f08",
+  "step_ledger_sha256": "82e0f70b16d2178283e1acbffa8eefdfb8190e8d08aea7c8e2683ab79780dafc"
+}

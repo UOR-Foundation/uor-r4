@@ -1,0 +1,7 @@
+--- capture.sh
++++ capture.sh
+@@ -3,0 +4 @@
++here=$(cd "$(dirname "$0")" && pwd)
+@@ -26 +27 @@
+-test -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"
++bash "$here/require-idle.sh"

@@ -443,9 +443,8 @@ fn print_usage() {
     );
     #[cfg(feature = "p1-count-serving")]
     eprintln!("      --p4-lexical <FILE>      Apply a bound geometric or ordered lexical rank at P4 commit");
-    #[cfg(feature = "p1-count-serving")]
     eprintln!(
-        "      --messages <FILE>       P4 JSON array of user/assistant messages ending in user"
+        "      --messages <FILE>       Protocol-2 JSON array of user/assistant messages ending in user"
     );
     #[cfg(feature = "p1-count-serving")]
     eprintln!("      --p4-source-mode <MODE> active (default), disabled, wrong-address, role-blind, shuffled-role");
@@ -1300,8 +1299,7 @@ fn parse_cli_args() -> CliArgs {
         process::exit(1);
     }
     if args.messages_path.is_some()
-        && (!cfg!(feature = "p1-count-serving")
-            || args.discrete_path.is_none()
+        && (args.discrete_path.is_none()
             || args.tokenizer_path.is_none()
             || args.protocol != 2
             || args.say.is_some()
@@ -1310,7 +1308,7 @@ fn parse_cli_args() -> CliArgs {
             || args.interval_features.is_some()
             || args.ordinary_termination_capture.is_some())
     {
-        eprintln!("--messages requires a protocol-2 P4 --discrete deployment with its --tokenizer and supplies the sole prompt");
+        eprintln!("--messages requires a protocol-2 --discrete artifact with its --tokenizer and supplies the sole prompt");
         process::exit(1);
     }
     if args.script_path.is_some() && (args.say.is_some() || args.prompt_ids.is_some()) {
@@ -2877,9 +2875,9 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     #[cfg(feature = "p1-count-serving")]
     let (model, p1, p4) = (deployment.model, deployment.state, deployment.p4);
     #[cfg(feature = "p1-count-serving")]
-    if cli.messages_path.is_some() && p4.is_none() {
+    if cli.messages_path.is_some() && p1.is_some() && p4.is_none() {
         return Err(IntegerError::Invalid(
-            "--messages requires an embedded P4 deployment".into(),
+            "--messages requires bare D11 or an embedded P4 deployment".into(),
         ));
     }
     if let Some(path) = &cli.ordinary_termination_capture {

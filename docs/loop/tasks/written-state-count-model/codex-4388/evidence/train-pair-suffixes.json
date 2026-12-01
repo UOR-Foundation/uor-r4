@@ -1,0 +1,19 @@
+{
+  "scope": "released authentic matched TRAIN pairs only",
+  "pairs": 89,
+  "differing_first_gold": 89,
+  "same_first_gold": 0,
+  "same_final_question_all": 89,
+  "same_final_question_differing_gold": 89,
+  "longest_tail_min": 16,
+  "longest_tail_max": 46,
+  "bins": {
+    "<8": 0,
+    "8..15": 0,
+    "16..31": 77,
+    "32..63": 12,
+    ">=64": 0
+  },
+  "wick_intake": "/mnt/plexpool/uor-r4-corpus/runs/codex-4389-train-tail-intake.80QEWVG2",
+  "members_sha256": "38ec39c716d575c1b4cadb562d2705be34ae28fdf14c768a98324fe0be4dafe8"
+}

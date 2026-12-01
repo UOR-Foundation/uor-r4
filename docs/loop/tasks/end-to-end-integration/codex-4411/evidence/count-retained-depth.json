@@ -1,0 +1,56 @@
+{
+  "cohort": "TRAIN",
+  "count_grade_sha256": "27bd0fed5bd1c8293c5eef29bf2588a659e8a93599e74b400ab63b91637873e9",
+  "arms": [
+    {
+      "arm": "frozen",
+      "at_opening": {
+        "identical_final_64": 19,
+        "same_retained_key": 5
+      },
+      "at_deciding_digit": {
+        "lost_gold_prefix": 24
+      },
+      "five_with_visible_edits_at_opening": {
+        "same_retained_key": 5
+      },
+      "five_with_visible_edits_at_deciding_digit": {
+        "lost_gold_prefix": 5
+      }
+    },
+    {
+      "arm": "aligned",
+      "at_opening": {
+        "identical_final_64": 19,
+        "same_retained_key": 5
+      },
+      "at_deciding_digit": {
+        "identical_final_64": 19,
+        "same_retained_key": 5
+      },
+      "five_with_visible_edits_at_opening": {
+        "same_retained_key": 5
+      },
+      "five_with_visible_edits_at_deciding_digit": {
+        "same_retained_key": 5
+      }
+    },
+    {
+      "arm": "exchanged",
+      "at_opening": {
+        "identical_final_64": 19,
+        "same_retained_key": 5
+      },
+      "at_deciding_digit": {
+        "identical_final_64": 1,
+        "lost_gold_prefix": 23
+      },
+      "five_with_visible_edits_at_opening": {
+        "same_retained_key": 5
+      },
+      "five_with_visible_edits_at_deciding_digit": {
+        "lost_gold_prefix": 5
+      }
+    }
+  ]
+}

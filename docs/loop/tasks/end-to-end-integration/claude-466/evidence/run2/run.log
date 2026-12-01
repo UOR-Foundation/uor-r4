@@ -1,0 +1,102 @@
+=== step 1: client parity on m2-fresh256 with claude-464 kv-ptr-adv 2026-12-01T07:08:31Z
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=248 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=216 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=248 value_in_reply=0
+[gate0-replay gpu] positions=46616 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=9e3c4b6e17c7cbca41326b8d4e47369c2b64f242efbe94dc4a5f05edb2c30c11
+[fresh-client] /home/callard/work/claude/c464/run1/kv-ptr-adv.uorbfy04 rows=256 errors=0
+[c464-kv-ptr-adv fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+=== reuse trained kv-ptr-adv from /home/callard/work/claude/c466/run1 2026-12-01T07:10:14Z
+=== reuse trained nokv from /home/callard/work/claude/c466/run1 2026-12-01T07:10:14Z
+[gate0b-ablate] target=copy from=caffef346a3b385a1e780cb4f6deebc6137d82d01ce45c1075e368920d64b8cc to=19b977d88ab5dff4ad74b74d39149ec3eb10fdf0d1f06df1451d2ad1034ccbf9 nonzero before=1025 bytes changed=2051
+=== score kv-ptr-adv P 2026-12-01T07:10:14Z
+[gate0-replay gpu] positions=11945 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=caffef346a3b385a1e780cb4f6deebc6137d82d01ce45c1075e368920d64b8cc split=P fact=0/64 copied=40/64 pairs=0/32 partner=9/64 partner_pairs=4/32 eos=122/128 g_fact=23825 g_frame=22073 fact_mass=24102 digest=d366def6a370f098d01c1ba8d32478b450069103767271455aefa28c08fa2252 decode_tok/s=745.3
+[score kv-ptr-adv P] fact=0/64 pairs=0/32 partner=9/64 errors=0 checkpoint=caffef346a3b385a1e780cb4f6deebc6137d82d01ce45c1075e368920d64b8cc
+=== score kv-ptr-adv Q 2026-12-01T07:11:01Z
+[gate0-replay gpu] positions=12317 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=caffef346a3b385a1e780cb4f6deebc6137d82d01ce45c1075e368920d64b8cc split=Q fact=0/64 copied=36/64 pairs=0/32 partner=9/64 partner_pairs=4/32 eos=127/128 g_fact=null g_frame=22489 fact_mass=null digest=b0ddb165100bb56c29e834adad37080a8078874ce35628ef522c771506203cc3 decode_tok/s=745.3
+[score kv-ptr-adv Q] fact=0/64 pairs=0/32 partner=9/64 errors=0 checkpoint=caffef346a3b385a1e780cb4f6deebc6137d82d01ce45c1075e368920d64b8cc
+[fresh256-replay] arm=active complete=85/256 pairs=0/128 eos=253 value_in_reply=85
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=164 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=79/256 pairs=0/128 eos=253 value_in_reply=81
+[gate0-replay gpu] positions=48082 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=59e9675a2850ad3c2dbb7f58c4986961c89776b125eb6400d94669b014923ae1
+[fresh-client] kv-ptr-adv.uorbfy04 rows=256 errors=0
+[kv-ptr-adv fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+=== score kv-ptr-adv-ablated P 2026-12-01T07:13:34Z
+[gate0-replay gpu] positions=11492 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=19b977d88ab5dff4ad74b74d39149ec3eb10fdf0d1f06df1451d2ad1034ccbf9 split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=aceabe6d6efd3bc7f66db91d39477d3a41d8cf8070e564b9cae8d533d7232c6d decode_tok/s=745.0
+[score kv-ptr-adv-ablated P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=19b977d88ab5dff4ad74b74d39149ec3eb10fdf0d1f06df1451d2ad1034ccbf9
+=== score kv-ptr-adv-ablated Q 2026-12-01T07:14:19Z
+[gate0-replay gpu] positions=11771 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=19b977d88ab5dff4ad74b74d39149ec3eb10fdf0d1f06df1451d2ad1034ccbf9 split=Q fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=508d82b219cd1a4cbeced3687d7b45db48c1942118aaedf1214fb8af40b1cc32 decode_tok/s=712.0
+[score kv-ptr-adv-ablated Q] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=19b977d88ab5dff4ad74b74d39149ec3eb10fdf0d1f06df1451d2ad1034ccbf9
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[gate0-replay gpu] positions=42360 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=945bfd1a1f4e589c609f8830f12845c9e0c20427d2bf0eb7e1a2b475c3931220
+[fresh-client] kv-ptr-adv-ablated.uorbfy04 rows=256 errors=0
+[kv-ptr-adv-ablated fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+=== score nokv P 2026-12-01T07:16:48Z
+[gate0-replay gpu] positions=11946 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0 split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=1bea711bda0aaf7958dc1cbc5833b36b63c9a522bb63e301420197b6eb08d79a decode_tok/s=811.7
+[score nokv P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0
+=== score nokv Q 2026-12-01T07:17:32Z
+[gate0-replay gpu] positions=12290 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0 split=Q fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=3aaf5b8498002f4478428c4ce737ffed17e4c4408d38f05a64b329306cea5bf8 decode_tok/s=817.1
+[score nokv Q] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[gate0-replay gpu] positions=44400 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[fresh256-replay] digest=a95b19dedb304ebd82d84996cdbdbee0441fa3ede71a462a835edd205d07dd43
+[fresh-client] nokv.uorbfy04 rows=256 errors=0
+[nokv fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+{
+  "P_exact": {
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "adv": 85,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "before_c464_m2_complete": 0,
+  "ablation_drop": {
+    "P": 0,
+    "Q": 0,
+    "m2": 85
+  },
+  "over_nokv": {
+    "P": 0,
+    "Q": 0,
+    "m2": 85
+  },
+  "H1_prose": false,
+  "H2_m2": true,
+  "M2_bar_52_pairs": false,
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending"
+}
+GATE0F_RUN_DONE 2026-12-01T07:19:50Z
+RUN_EXIT 0

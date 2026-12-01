@@ -250,7 +250,7 @@ for f in index.html 404.html holo.html manifest.json sw.js models.json host.bund
          q/pkg/holospaces_web.js q/pkg/holospaces_web_bg.wasm \
          pkg/uor_r4_integer.js pkg/uor_r4_integer_bg.wasm pkg/synthetic-stack.lut pkg/tokenizer.json \
          pkg-mvm/uor_r4_mvm.js pkg-mvm/uor_r4_mvm_bg.wasm \
-         uor/js/uor_model_worker.js uor/js/uor_tokenizer_artifact.js; do
+         uor/js/uor_model_worker.js uor/js/uor_tokenizer_artifact.js uor/js/butterfly_v4_worker.js; do
     [ -f "$site_wt/studio/$f" ] || die "staged $site_wt/studio/$f is missing"
 done
 if [ -e "$site_wt/studio/pkg/uor_r4_wasm_router_bg.wasm" ]; then

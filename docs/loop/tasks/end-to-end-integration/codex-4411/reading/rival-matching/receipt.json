@@ -1,0 +1,445 @@
+{
+  "schema": "uor-r4.4411-rival-matching/1",
+  "truth_sha256": "4ed4b6cb556f1aa55a63d7224b04b9fffe62ed2996149f6b17b8fdc544176f5c",
+  "parent_sha256_from_4411_release": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "vocab_preamble_sha256": "6837a3c047391fabd82ec711928a223adc4887aad0ab3fb8da7e950d3a5d047d",
+  "vocab_permutation_u16le_sha256": "4bf2f24d61d0493352d880843f224efe7b79796864950f358d68669216256db9",
+  "bytes_read_from_parent": 8252,
+  "directed_edges": 144,
+  "distinct_row_offsets": 142,
+  "full_receipt_sha256": "aad53e00387087b245d9a5d3ad55978db09d9f1aa49468fd696418e6a47848fc",
+  "private_certificates_sha256": "d0b1df6ce6573a22e534fb62fc52abf04a5266450f1f4f239572b983d8fc75ae",
+  "reproduced_byte_for_byte": true,
+  "controls": {
+    "acyclic_partial_is_not_a_reduced_permutation": true,
+    "hall_shortage": true,
+    "invalid_cover_rejected": true,
+    "perfect_cycle": true
+  },
+  "policies": {
+    "axis_and_offset": {
+      "maximum_partial_matching": 84,
+      "maximum_closed_multiset_preserving_subset": 79,
+      "full_bijection_exists": false,
+      "no_admissible_donor": 22,
+      "by_axis": [
+        {
+          "axis": "question",
+          "closed_maximum": 42,
+          "edges": 96,
+          "maximum": 46
+        },
+        {
+          "axis": "fact",
+          "closed_maximum": 37,
+          "edges": 48,
+          "maximum": 38
+        }
+      ],
+      "paired_coverage_max_cardinality_witness": {
+        "article_groups_all_six_directions": 11,
+        "fact": {
+          "articles_complete_for_axis": 19,
+          "pairs_both_directions": 19,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 11,
+          "pairs_both_directions": 23,
+          "pairs_total": 48
+        }
+      },
+      "paired_coverage_max_closed_witness": {
+        "article_groups_all_six_directions": 1,
+        "fact": {
+          "articles_complete_for_axis": 15,
+          "pairs_both_directions": 15,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 2,
+          "pairs_both_directions": 4,
+          "pairs_total": 48
+        }
+      }
+    },
+    "axis_offset_decision_level_exclusion": {
+      "maximum_partial_matching": 76,
+      "maximum_closed_multiset_preserving_subset": 65,
+      "full_bijection_exists": false,
+      "no_admissible_donor": 22,
+      "by_axis": [
+        {
+          "axis": "question",
+          "closed_maximum": 38,
+          "edges": 96,
+          "maximum": 38
+        },
+        {
+          "axis": "fact",
+          "closed_maximum": 27,
+          "edges": 48,
+          "maximum": 38
+        }
+      ],
+      "paired_coverage_max_cardinality_witness": {
+        "article_groups_all_six_directions": 8,
+        "fact": {
+          "articles_complete_for_axis": 19,
+          "pairs_both_directions": 19,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 8,
+          "pairs_both_directions": 19,
+          "pairs_total": 48
+        }
+      },
+      "paired_coverage_max_closed_witness": {
+        "article_groups_all_six_directions": 0,
+        "fact": {
+          "articles_complete_for_axis": 7,
+          "pairs_both_directions": 7,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 0,
+          "pairs_both_directions": 0,
+          "pairs_total": 48
+        }
+      }
+    },
+    "axis_offset_donor_decision_locked": {
+      "maximum_partial_matching": 70,
+      "maximum_closed_multiset_preserving_subset": 69,
+      "full_bijection_exists": false,
+      "no_admissible_donor": 22,
+      "by_axis": [
+        {
+          "axis": "question",
+          "closed_maximum": 42,
+          "edges": 96,
+          "maximum": 42
+        },
+        {
+          "axis": "fact",
+          "closed_maximum": 27,
+          "edges": 48,
+          "maximum": 28
+        }
+      ],
+      "paired_coverage_max_cardinality_witness": {
+        "article_groups_all_six_directions": 9,
+        "fact": {
+          "articles_complete_for_axis": 13,
+          "pairs_both_directions": 13,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 10,
+          "pairs_both_directions": 21,
+          "pairs_total": 48
+        }
+      },
+      "paired_coverage_max_closed_witness": {
+        "article_groups_all_six_directions": 1,
+        "fact": {
+          "articles_complete_for_axis": 6,
+          "pairs_both_directions": 6,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 2,
+          "pairs_both_directions": 4,
+          "pairs_total": 48
+        }
+      }
+    },
+    "axis_only": {
+      "maximum_partial_matching": 104,
+      "maximum_closed_multiset_preserving_subset": 103,
+      "full_bijection_exists": false,
+      "no_admissible_donor": 2,
+      "by_axis": [
+        {
+          "axis": "question",
+          "closed_maximum": 66,
+          "edges": 96,
+          "maximum": 66
+        },
+        {
+          "axis": "fact",
+          "closed_maximum": 37,
+          "edges": 48,
+          "maximum": 38
+        }
+      ],
+      "paired_coverage_max_cardinality_witness": {
+        "article_groups_all_six_directions": 15,
+        "fact": {
+          "articles_complete_for_axis": 19,
+          "pairs_both_directions": 19,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 15,
+          "pairs_both_directions": 31,
+          "pairs_total": 48
+        }
+      },
+      "paired_coverage_max_closed_witness": {
+        "article_groups_all_six_directions": 4,
+        "fact": {
+          "articles_complete_for_axis": 15,
+          "pairs_both_directions": 15,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 7,
+          "pairs_both_directions": 18,
+          "pairs_total": 48
+        }
+      }
+    },
+    "axis_only_decision_level_exclusion": {
+      "maximum_partial_matching": 96,
+      "maximum_closed_multiset_preserving_subset": 85,
+      "full_bijection_exists": false,
+      "no_admissible_donor": 2,
+      "by_axis": [
+        {
+          "axis": "question",
+          "closed_maximum": 58,
+          "edges": 96,
+          "maximum": 58
+        },
+        {
+          "axis": "fact",
+          "closed_maximum": 27,
+          "edges": 48,
+          "maximum": 38
+        }
+      ],
+      "paired_coverage_max_cardinality_witness": {
+        "article_groups_all_six_directions": 14,
+        "fact": {
+          "articles_complete_for_axis": 19,
+          "pairs_both_directions": 19,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 14,
+          "pairs_both_directions": 29,
+          "pairs_total": 48
+        }
+      },
+      "paired_coverage_max_closed_witness": {
+        "article_groups_all_six_directions": 1,
+        "fact": {
+          "articles_complete_for_axis": 7,
+          "pairs_both_directions": 7,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 5,
+          "pairs_both_directions": 12,
+          "pairs_total": 48
+        }
+      }
+    },
+    "axis_only_donor_decision_locked": {
+      "maximum_partial_matching": 84,
+      "maximum_closed_multiset_preserving_subset": 83,
+      "full_bijection_exists": false,
+      "no_admissible_donor": 13,
+      "by_axis": [
+        {
+          "axis": "question",
+          "closed_maximum": 56,
+          "edges": 96,
+          "maximum": 56
+        },
+        {
+          "axis": "fact",
+          "closed_maximum": 27,
+          "edges": 48,
+          "maximum": 28
+        }
+      ],
+      "paired_coverage_max_cardinality_witness": {
+        "article_groups_all_six_directions": 10,
+        "fact": {
+          "articles_complete_for_axis": 13,
+          "pairs_both_directions": 13,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 12,
+          "pairs_both_directions": 25,
+          "pairs_total": 48
+        }
+      },
+      "paired_coverage_max_closed_witness": {
+        "article_groups_all_six_directions": 1,
+        "fact": {
+          "articles_complete_for_axis": 6,
+          "pairs_both_directions": 6,
+          "pairs_total": 24
+        },
+        "question": {
+          "articles_complete_for_axis": 4,
+          "pairs_both_directions": 14,
+          "pairs_total": 48
+        }
+      }
+    }
+  },
+  "locked_offset_primary_strata": [
+    {
+      "axis": "question",
+      "closed_witness_covered": 34,
+      "decision": "coarse",
+      "edges": 68,
+      "maximum_witness_covered": 38,
+      "offset": 0,
+      "standalone_maximum_competing_for_donors": 38
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 0,
+      "decision": "fine",
+      "edges": 8,
+      "maximum_witness_covered": 0,
+      "offset": 0,
+      "standalone_maximum_competing_for_donors": 0
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 0,
+      "decision": "coarse",
+      "edges": 4,
+      "maximum_witness_covered": 0,
+      "offset": 1,
+      "standalone_maximum_competing_for_donors": 0
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 0,
+      "decision": "fine",
+      "edges": 4,
+      "maximum_witness_covered": 0,
+      "offset": 2,
+      "standalone_maximum_competing_for_donors": 0
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 8,
+      "decision": "coarse",
+      "edges": 8,
+      "maximum_witness_covered": 8,
+      "offset": 3,
+      "standalone_maximum_competing_for_donors": 8
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 0,
+      "decision": "fine",
+      "edges": 4,
+      "maximum_witness_covered": 0,
+      "offset": 4,
+      "standalone_maximum_competing_for_donors": 0
+    },
+    {
+      "axis": "fact",
+      "closed_witness_covered": 10,
+      "decision": "coarse",
+      "edges": 10,
+      "maximum_witness_covered": 10,
+      "offset": 4,
+      "standalone_maximum_competing_for_donors": 10
+    },
+    {
+      "axis": "fact",
+      "closed_witness_covered": 27,
+      "decision": "fine",
+      "edges": 38,
+      "maximum_witness_covered": 28,
+      "offset": 4,
+      "standalone_maximum_competing_for_donors": 28
+    }
+  ],
+  "relaxed_offset_primary_strata": [
+    {
+      "axis": "question",
+      "closed_witness_covered": 42,
+      "decision": "coarse",
+      "edges": 68,
+      "maximum_witness_covered": 50,
+      "offset": 0,
+      "standalone_maximum_competing_for_donors": 58
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 4,
+      "decision": "fine",
+      "edges": 8,
+      "maximum_witness_covered": 4,
+      "offset": 0,
+      "standalone_maximum_competing_for_donors": 4
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 4,
+      "decision": "coarse",
+      "edges": 4,
+      "maximum_witness_covered": 2,
+      "offset": 1,
+      "standalone_maximum_competing_for_donors": 4
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 4,
+      "decision": "fine",
+      "edges": 4,
+      "maximum_witness_covered": 4,
+      "offset": 2,
+      "standalone_maximum_competing_for_donors": 4
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 8,
+      "decision": "coarse",
+      "edges": 8,
+      "maximum_witness_covered": 6,
+      "offset": 3,
+      "standalone_maximum_competing_for_donors": 8
+    },
+    {
+      "axis": "question",
+      "closed_witness_covered": 4,
+      "decision": "fine",
+      "edges": 4,
+      "maximum_witness_covered": 0,
+      "offset": 4,
+      "standalone_maximum_competing_for_donors": 4
+    },
+    {
+      "axis": "fact",
+      "closed_witness_covered": 10,
+      "decision": "coarse",
+      "edges": 10,
+      "maximum_witness_covered": 10,
+      "offset": 4,
+      "standalone_maximum_competing_for_donors": 10
+    },
+    {
+      "axis": "fact",
+      "closed_witness_covered": 27,
+      "decision": "fine",
+      "edges": 38,
+      "maximum_witness_covered": 28,
+      "offset": 4,
+      "standalone_maximum_competing_for_donors": 28
+    }
+  ]
+}

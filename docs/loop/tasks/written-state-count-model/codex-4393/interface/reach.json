@@ -1,0 +1,67 @@
+{
+  "ambiguous_rows": 64,
+  "by_other_provenance": {
+    "denied": {
+      "additional_identity_aliases": 0,
+      "additional_positional_aliases": 0,
+      "equal_identity": 256,
+      "equal_literal_windows": 256,
+      "equal_positional": 256,
+      "pairs": 256
+    },
+    "missing": {
+      "additional_identity_aliases": 0,
+      "additional_positional_aliases": 0,
+      "equal_identity": 256,
+      "equal_literal_windows": 256,
+      "equal_positional": 256,
+      "pairs": 256
+    },
+    "unendorsed_quote": {
+      "additional_identity_aliases": 0,
+      "additional_positional_aliases": 0,
+      "equal_identity": 256,
+      "equal_literal_windows": 256,
+      "equal_positional": 256,
+      "pairs": 256
+    }
+  },
+  "categories": {
+    "ambiguous": 64,
+    "conflict": 256,
+    "corrective": 256,
+    "factorial": 3072
+  },
+  "direct_request_vs_same_request_other_provenance": {
+    "additional_identity_aliases": 0,
+    "additional_positional_aliases": 0,
+    "equal_identity": 768,
+    "equal_literal_windows": 768,
+    "equal_positional": 768,
+    "pairs": 768
+  },
+  "example_same_window": {
+    "negative": 961,
+    "negative_span": [
+      54,
+      56
+    ],
+    "other": "denied",
+    "positive": 960,
+    "positive_span": [
+      53,
+      55
+    ],
+    "same_identity": true,
+    "same_positional": true,
+    "same_token_window": true
+  },
+  "missing_excluded_addresses_even_under_best_slot_choice": 1024,
+  "rows": 3648,
+  "unambiguous_role_shapes": {
+    "requested=0,excluded=1": 1024,
+    "requested=0,excluded=2": 1024,
+    "requested=1,excluded=1": 1536
+  },
+  "unambiguous_rows_exceeding_single_slot": 1024
+}

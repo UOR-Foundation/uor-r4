@@ -1,0 +1,296 @@
+{
+  "exchanged": {
+    "all": {
+      "exchanged": {
+        "first_error_movement": {
+          "same_offset_changed_actual_id": 73,
+          "same_offset_same_actual_id": 105
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 5,
+        "new_first_wrong_offsets": {
+          "0": 173,
+          "1": 5
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 5,
+        "old_first_wrong_offsets": {
+          "0": 173,
+          "1": 5
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      },
+      "new_eos": 5,
+      "old_eos": 15,
+      "own": {
+        "first_error_movement": {
+          "earlier": 2,
+          "same_offset_changed_actual_id": 71,
+          "same_offset_same_actual_id": 105
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 2,
+        "new_first_wrong_offsets": {
+          "0": 176,
+          "1": 2
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 4,
+        "old_first_wrong_offsets": {
+          "0": 174,
+          "1": 4
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      }
+    },
+    "clean": {
+      "exchanged": {
+        "first_error_movement": {
+          "same_offset_changed_actual_id": 71,
+          "same_offset_same_actual_id": 105
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 5,
+        "new_first_wrong_offsets": {
+          "0": 171,
+          "1": 5
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 5,
+        "old_first_wrong_offsets": {
+          "0": 171,
+          "1": 5
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      },
+      "new_eos": 5,
+      "old_eos": 14,
+      "own": {
+        "first_error_movement": {
+          "earlier": 2,
+          "same_offset_changed_actual_id": 69,
+          "same_offset_same_actual_id": 105
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 2,
+        "new_first_wrong_offsets": {
+          "0": 174,
+          "1": 2
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 4,
+        "old_first_wrong_offsets": {
+          "0": 172,
+          "1": 4
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      }
+    }
+  },
+  "frozen": {
+    "all": {
+      "exchanged": {
+        "first_error_movement": {
+          "same_offset_same_actual_id": 178
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 1,
+        "new_first_wrong_offsets": {
+          "0": 177,
+          "1": 1
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 1,
+        "old_first_wrong_offsets": {
+          "0": 177,
+          "1": 1
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      },
+      "new_eos": 3,
+      "old_eos": 3,
+      "own": {
+        "first_error_movement": {
+          "same_offset_same_actual_id": 178
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 1,
+        "new_first_wrong_offsets": {
+          "0": 177,
+          "1": 1
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 1,
+        "old_first_wrong_offsets": {
+          "0": 177,
+          "1": 1
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      }
+    },
+    "clean": {
+      "exchanged": {
+        "first_error_movement": {
+          "same_offset_same_actual_id": 176
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 1,
+        "new_first_wrong_offsets": {
+          "0": 175,
+          "1": 1
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 1,
+        "old_first_wrong_offsets": {
+          "0": 175,
+          "1": 1
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      },
+      "new_eos": 3,
+      "old_eos": 3,
+      "own": {
+        "first_error_movement": {
+          "same_offset_same_actual_id": 176
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 1,
+        "new_first_wrong_offsets": {
+          "0": 175,
+          "1": 1
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 1,
+        "old_first_wrong_offsets": {
+          "0": 175,
+          "1": 1
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      }
+    }
+  },
+  "true": {
+    "all": {
+      "exchanged": {
+        "first_error_movement": {
+          "later": 5,
+          "same_offset_changed_actual_id": 62,
+          "same_offset_same_actual_id": 111
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 5,
+        "new_first_wrong_offsets": {
+          "0": 173,
+          "1": 5
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 0,
+        "old_first_wrong_offsets": {
+          "0": 178
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      },
+      "new_eos": 9,
+      "old_eos": 13,
+      "own": {
+        "first_error_movement": {
+          "later": 2,
+          "same_offset_changed_actual_id": 65,
+          "same_offset_same_actual_id": 111
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 4,
+        "new_first_wrong_offsets": {
+          "0": 174,
+          "1": 4
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 2,
+        "old_first_wrong_offsets": {
+          "0": 176,
+          "1": 2
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      }
+    },
+    "clean": {
+      "exchanged": {
+        "first_error_movement": {
+          "later": 5,
+          "same_offset_changed_actual_id": 61,
+          "same_offset_same_actual_id": 110
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 5,
+        "new_first_wrong_offsets": {
+          "0": 171,
+          "1": 5
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 0,
+        "old_first_wrong_offsets": {
+          "0": 176
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      },
+      "new_eos": 9,
+      "old_eos": 13,
+      "own": {
+        "first_error_movement": {
+          "later": 2,
+          "same_offset_changed_actual_id": 64,
+          "same_offset_same_actual_id": 110
+        },
+        "new_exact_bytes": 0,
+        "new_exact_ids": 0,
+        "new_first_id_correct": 4,
+        "new_first_wrong_offsets": {
+          "0": 172,
+          "1": 4
+        },
+        "old_exact_bytes": 0,
+        "old_exact_ids": 0,
+        "old_first_id_correct": 2,
+        "old_first_wrong_offsets": {
+          "0": 174,
+          "1": 2
+        },
+        "pair_both_references_fit_cap": 27,
+        "reference_fits_cap": 91
+      }
+    }
+  }
+}

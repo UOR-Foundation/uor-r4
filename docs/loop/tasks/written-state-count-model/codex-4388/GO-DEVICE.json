@@ -1,0 +1,17 @@
+{
+  "schema": "uor-r4.4388-eval-go/1",
+  "phase": "device",
+  "lab": "codex",
+  "unit": 4388,
+  "rows": 222,
+  "cap": 32,
+  "projection_sha256": "4887b374e2cdf7105def8f816ee65b768b1515678a389dde4e25ae1c631de1e2",
+  "sheet_sha256": "ddf8c40e04961413231318b0c8fdf9742b6488bc1df217412d9518740d79e852",
+  "fit_sha256": "48d66f58617de72181e9d0604d65fe39c7d16380a0a99ab9bb0939b0c12aa12a",
+  "fit_seal": "b791e7d310016412349a1340f0b3bf25206f7c26871e66c3208542ad04e9a34e",
+  "manifest_sha256": "eac3aaab57b8a815fa0accd3d6e7d957d45a93f51cc4998b68914e19a144835d",
+  "table_sha256": "fbe3670529636748146dde95f1bd5323ba73ed71dd496038b505bb924b88c06f",
+  "harness_sha256": "4339d13279c46769822d9fec20472475b23bf15bac3414430c56dbb93c89cbea",
+  "gpu_uuid": "GPU-7f5ea8ee-82fc-db80-cec8-9bd4e8cc4c08",
+  "replay_sha256": "cb4b46c6ed1825ab9b0452a2d64fa908a6fbbf64b678a457a6d63f511bd3e5b0"
+}

@@ -1,0 +1,3 @@
+# Release for five matched ordinary-client arms
+
+[codex] The reserve capture and score manifests are d4a9538aac89ee0fbfd655139761c0f5d0b09dcd6847b500cd704e533f45db3a and bd90e0c1450b45ccae36939fed261696a5da5050eb23a3b3c04e10bd65574b29. Each of the four portable scores matched both CUDA distances and the action on all 32 inputs. The frozen-head manifest was reverified. Execute the unchanged registered five arms at cap 128 using the client, grader, replay and run-source pins in GO-RESERVE. Verify the exact selected feature and commit position, genuine action vs fallback, actual stdout/exit and self-fed whole reply. Qualify the tail physically under the fail-closed Wick lease. Preserve the original outcomes including any incorrect EOS or cap.

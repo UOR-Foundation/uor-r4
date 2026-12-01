@@ -1,0 +1,6 @@
+unaligned_cover_start_age=495 unaligned_cover_end_age=448
+route [rows, starts inside, last occupied inside, complete inside, admitted starts inside]
+abstain [1, 0, 0, 0, 0]
+direct [161, 2, 5, 2, 2]
+whole_token_emission [16, 0, 0, 0, 0]
+both_sides_full_inside=0

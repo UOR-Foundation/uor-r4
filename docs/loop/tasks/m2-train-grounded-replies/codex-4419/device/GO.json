@@ -1,0 +1,98 @@
+{
+  "schema": "uor-r4.4419-physical-cross-cold-go/1",
+  "decision": "GO",
+  "author": "codex",
+  "gpu_uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41",
+  "prior_fit_gpu_uuid_hex": "673377324b39416013849dd0c4730815",
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-writer-cross-cold-gpu-wick-4wT218nx",
+  "binary": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4419-cross-device.4wT218nx/uor-source-writer-cross-device",
+    "sha256": "660da53c4799dbc2f7abb6158687aca14fd37770572c47f3182f11f27f909d44"
+  },
+  "stage_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4419-cross-device.4wT218nx/members.sha256",
+    "sha256": "368bca075bb55e28f582ed3b08af87060b1b40ba6a9128806892e531ef408472"
+  },
+  "order": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4419-cross-device.4wT218nx/ORDER.md",
+    "sha256": "b02fc18adc2a1ed4ed34488250e9c7fb5a2f5e7719da3faab9568aa1c430217f"
+  },
+  "sheet": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4419-cross-device.4wT218nx/SHEET.md",
+    "sha256": "10667107a3194cb9c8d2a060a1a7be673c5b3229b55ed2e5f159816e626efb1b"
+  },
+  "p4": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+    "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "fit_result": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/fit.json",
+    "sha256": "fa9d1caab31f8a203c7c32cebefb02a8c61b978bf99607926d32526cc9db3a11"
+  },
+  "fit_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/members.sha256",
+    "sha256": "e9af64fa9d0fe89dcf05312a4aeff8ccd7dff1890d92d246ca5a8978cffe1f07"
+  },
+  "blind": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-ordinary-packet.6jxiCAfj/blind.jsonl",
+    "sha256": "a5b3ec8bcec9f62da535902d5c8ee4a3b39d7914f70ec43feffac422b35245d6"
+  },
+  "bundles": [
+    {
+      "seed": 441600,
+      "train_arm": "masked",
+      "serve_mode": "exposed",
+      "parent_bundle": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/441600-masked.uorpw",
+        "sha256": "05e1732d8a188b4be2b764ca389d67047438951f57eb2be3c7afb4586c9bd710"
+      },
+      "bundle": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-crossed-bundles.hMxsRxHs/bundles/441600-train-masked-serve-exposed.uorpw",
+        "sha256": "e66ab197f7575dededf7bcaae8b2058fdfdf204508b80ca4edfa1b176bdb70e0"
+      }
+    },
+    {
+      "seed": 441600,
+      "train_arm": "exposed",
+      "serve_mode": "masked",
+      "parent_bundle": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/441600-exposed.uorpw",
+        "sha256": "85cfbbc54ba4f8742023909467cf1181d12796e415a56fe67813ef4f07c0e843"
+      },
+      "bundle": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-crossed-bundles.hMxsRxHs/bundles/441600-train-exposed-serve-masked.uorpw",
+        "sha256": "031d38741227d9e88fbbbd59133568cfe6d1eb91847ab215a975e8e0887d8540"
+      }
+    },
+    {
+      "seed": 441601,
+      "train_arm": "masked",
+      "serve_mode": "exposed",
+      "parent_bundle": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/441601-masked.uorpw",
+        "sha256": "de76141392593c352cc49e3a4dae284cc029aca0d90e3be4b267023cd873455f"
+      },
+      "bundle": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-crossed-bundles.hMxsRxHs/bundles/441601-train-masked-serve-exposed.uorpw",
+        "sha256": "40491bf81f0a4fdb74be5a0ca10589f8d5ae4d21c724eaa1c8d7cd7e68b29bda"
+      }
+    },
+    {
+      "seed": 441601,
+      "train_arm": "exposed",
+      "serve_mode": "masked",
+      "parent_bundle": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/441601-exposed.uorpw",
+        "sha256": "6ac669b40047d64eed87cb82194b98ac351a3bb16c96cbd54b1b7849ef1ffbf6"
+      },
+      "bundle": {
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-crossed-bundles.hMxsRxHs/bundles/441601-train-exposed-serve-masked.uorpw",
+        "sha256": "93d4841db7521baeacfd90793eefb9891208b55b6034a3254e68a0c7928b601d"
+      }
+    }
+  ]
+}

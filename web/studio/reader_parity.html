@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reader-parity: waiting</title>
+<style>
+  body { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 24px; max-width: 980px; }
+  h1 { font-size: 16px; }
+  #status { margin: 12px 0; }
+  pre { white-space: pre-wrap; word-break: break-all; border: 1px solid #8884; padding: 12px; }
+</style>
+</head>
+<body>
+<h1>Question reader: reply parity in this browser</h1>
+<p>
+  Loads a question-reader artifact into the Studio worker, answers every row of a panel of
+  token ids, and prints the SHA-256 of the reply ids as the command line hashes them. Every
+  file is read from this origin. Compare the report with
+  <code>node web/studio/verify_reader_parity.mjs --browser-report</code>.
+</p>
+<p>
+  Query: <code>?artifact=PATH&amp;panel=PATH&amp;tokenizer=PATH&amp;limit=48</code>
+</p>
+<div id="status">starting</div>
+<pre id="report"></pre>
+<script type="module" src="./assets/js/reader_parity_page.js"></script>
+</body>
+</html>

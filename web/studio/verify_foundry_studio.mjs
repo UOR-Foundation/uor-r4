@@ -673,7 +673,7 @@ async function verifyOriginPath(cdp, origin, basePath, mirrors, mockGitHub, mock
   assert(pageExceptions.length === 0, `Uncaught page exceptions on ${basePath}: ${JSON.stringify(pageExceptions)}`);
   console.error(`[verify] boot clean on ${basePath}`);
 
-  // 1. Check catalog, scaffold & UI ModelPicker: built-in Qwen3-0.6B only; zero M1, zero weight upload, zero desktop window controls.
+  // 1. Check catalog, scaffold & UI ModelPicker: the two Qwen3 packs and the question reader, Qwen3-0.6B the default; zero M1, zero weight upload, zero desktop window controls.
   const catalogCheck = await evalAsync(
     cdp,
     sessionId,
@@ -736,9 +736,17 @@ async function verifyOriginPath(cdp, origin, basePath, mirrors, mockGitHub, mock
     JSON.stringify(catalogCheck.providerIds) === JSON.stringify(['uor-r4']),
     `Expected sole default provider ['uor-r4'], got ${JSON.stringify(catalogCheck.providerIds)}`,
   );
+  // The two Qwen3 packs come from models.json. The question reader is the runtime's own entry and
+  // is listed after them since its files have a public address (unit claude-452); it is never the
+  // default, and listing it must fetch nothing (the boot check above saw no external request).
+  const expectedUorModels = ['uor-r4:qwen3-0.6b', 'uor-r4:qwen3-1.7b', 'uor-r4:m2-question-reader'];
   assert(
-    JSON.stringify(catalogCheck.uorModelNames) === JSON.stringify(['uor-r4:qwen3-0.6b', 'uor-r4:qwen3-1.7b']),
-    `Expected dual built-in models ['uor-r4:qwen3-0.6b', 'uor-r4:qwen3-1.7b'], got ${JSON.stringify(catalogCheck.uorModelNames)}`,
+    JSON.stringify(catalogCheck.uorModelNames) === JSON.stringify(expectedUorModels),
+    `Expected built-in models ${JSON.stringify(expectedUorModels)}, got ${JSON.stringify(catalogCheck.uorModelNames)}`,
+  );
+  assert(
+    catalogCheck.selectedModel?.provider === 'uor-r4' && catalogCheck.selectedModel?.name === 'uor-r4:qwen3-0.6b',
+    `Expected the default model to stay uor-r4:qwen3-0.6b, got ${JSON.stringify(catalogCheck.selectedModel)}`,
   );
   assert(
     JSON.stringify(catalogCheck.jsonIds) === JSON.stringify(['qwen3-0.6b', 'qwen3-1.7b']) && catalogCheck.localFileSource === false,

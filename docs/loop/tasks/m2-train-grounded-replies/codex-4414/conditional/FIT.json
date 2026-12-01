@@ -1,0 +1,11 @@
+{
+  "schema": "uor-r4.4414-p4-candidate-host-fit/1",
+  "scope": "train-oracle-four-response-ids-only",
+  "disposition": "PASS",
+  "reviewer": "codex-independent-4411",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-candidate-release.k1t2MqYO/GO.json",
+    "sha256": "54877c4b978720b966bbba6dd8b487aa7be639ce88e6c5d74eefd88307df477e"
+  },
+  "observer_members_sha256": "58e95e0dc814318caa86f8a43ba77bfce53e0551657303607d56854a25995bd5"
+}

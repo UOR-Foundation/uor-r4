@@ -1,0 +1,7 @@
+preflight PASS arm=frozen rows=64 artifact=7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8
+preflight PASS arm=true rows=64 artifact=2189f4baf2bb03d8ec7f36aff449bfb51606ea3ce81ea0504c687bdc0f876820
+preflight PASS arm=exchanged rows=64 artifact=f508d8a27e0d4a2eb95c6b56fa6bdbc42e122ea52c661a9e24400a7879994392
+52ed17c03f9f033f745e06f29a9cdd97a9d5f2bb09b746bdfdc4ecadbf9c1c5a  /mnt/plexpool/uor-r4-corpus/runs/codex-4399-scores.fme2GoZi/grader/target/release/v4-paired-opening-grade
+09dc6398aa684a3a8f022df772ed58ef780463093010743be4ba260f8e3d9891  device-go.json
+f215213b977d5312d01373301f5b3b22644534c3e962b1f2263ee82469f83328  observer.sm89.cubin
+3463ae1a5ae00ecf064f577633dd5ebe6b187d09422e48e0fe1e121ad2543f27  device-target/release/v4-first-boundary-device

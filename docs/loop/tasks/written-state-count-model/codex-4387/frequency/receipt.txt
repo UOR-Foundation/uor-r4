@@ -1,0 +1,12 @@
+/mnt/plexpool/uor-r4-corpus/runs/20261127-antigravity-gate0-d87-proto2/corpus/train.tokens.u16: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261129-codex-4386-historical.ouoXDWmn/client-inputs/checkpoint.uorbfy04: OK
+nominal_positions=250000000
+bos_positions=176672
+out_of_vocabulary_positions=0
+counted_non_bos_positions=249823328
+distinct_counted_original_ids=4068
+matched_original_id_slots=4096
+bos_slot=4095
+3eda1934f4f49eb8e9fbd1b8daa834cb0b75311b23794ec7f20ab2cac45bd9a7  trainer_functions.rs
+d3c32d503057f2c3cc2d9fb5c06742914febeba5ca5a469ecf30b63bd078194b  verify.rs
+4bf2f24d61d0493352d880843f224efe7b79796864950f358d68669216256db9  permutation.u16le

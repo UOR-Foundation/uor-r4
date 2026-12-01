@@ -1,0 +1,39 @@
+{
+  "schema": "uor-r4.4414-p4-train-go/1",
+  "decision": "GO",
+  "scope": "two-article-natural-train-only",
+  "author": "codex-transfer-fit4411",
+  "issued_by": "codex-main",
+  "order_sha256": "cce9ce9b64b605c50edaa98b6299fabd6388fed2880769d0549ea37730fb59f8",
+  "sheet_sha256": "298f71d0befe64a8f1b536ec4d0a4a3e82a457e5aeb184111f92edc8e67b623d",
+  "stage_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4414-p4-backend.SZJ0evh6/members.sha256",
+    "sha256": "38bc359ae8b12d11612ef30bab1386f648b3f3539a92a32d43067503840e2306"
+  },
+  "ordinary": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-minimal-client.OOHlQ3Qx/strict-target/release/uor-chat",
+    "sha256": "c3d353d492eedd87d520f6604dee0dccb71f5893b785c7c0324c6d617efd6b9c"
+  },
+  "grader": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-ordinary-v2.hqFkopC1/target/release/p4-4414-ordinary",
+    "sha256": "ef9a6d5d3cb078222ba3fa2875a07fa869a4170657c74ce60e35a1bf0fc1a142"
+  },
+  "p4": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+    "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "blind": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-ordinary.AAONqtrM/packet-v1/blind/blind.jsonl",
+    "sha256": "0ec8584fe02d24c859c917123689d4c9d4b2d3669dd3ed14dc09224e47131d9c"
+  },
+  "targets": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-ordinary.AAONqtrM/packet-v1/fit/fit.jsonl",
+    "sha256": "dd8b3295894912ac66e4fb0073457e6cdab4ba33f1416f1e14128624908f8299"
+  },
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS",
+  "gpu_uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41"
+}

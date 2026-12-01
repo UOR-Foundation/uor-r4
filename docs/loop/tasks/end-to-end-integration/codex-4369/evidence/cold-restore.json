@@ -1,0 +1,20 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-paired-opening-cold-4369/vast-63034892-disk-replay.tar.zst",
+  "revision": "ba7232c0da948be48b30f48a25e31e65cebd913b",
+  "sha256": "edacd7a57e18211cbb0641f9a87e132a1cd21f8401ae787cddf94136c7b2f56c",
+  "bytes": 79639386,
+  "verified_members": 64,
+  "forced_restore_verified": true,
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-paired-opening-cold/custody/vast-63034892/disk-replay.tar.zst",
+  "wick_backup_verified": true,
+  "fixture_parent_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+  "attempt": {
+    "device_exit": 0,
+    "verdict": "PASS",
+    "fixture_parent_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+    "device_manifest_sha256": "589d727d3f256aef6bd0f737cd2f6da599229b546058b3793da3a66ddf79a993",
+    "paired_cubin_sha256": "889aafbd184105c1da5957ebd8050290a24d25fb0ccec1a3092ab5edd88cc0ac",
+    "scope": "supplemental synthetic checkpoint disk replay"
+  }
+}

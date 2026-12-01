@@ -1,0 +1,28 @@
+warning: function `orbit_snap` is never used
+    --> crates/uor-r4-integer/src/discrete_d11.rs:1852:15
+     |
+1852 | pub(crate) fn orbit_snap(block: &[i32; 8], n: usize) -> usize {
+     |               ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `fbs_binder_summary` is never used
+    --> crates/uor-r4-integer/src/discrete_d11.rs:1899:15
+     |
+1899 | pub(crate) fn fbs_binder_summary(length: usize) -> Result<(usize, usize, u32)> {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: `uor-r4-integer` (lib) generated 2 warnings
+   Compiling uor-r4-integer v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-client.Bn3bYQhg/source/crates/uor-r4-integer)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
+     Running unittests src/bin/uor-chat-entry.rs (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-client.Bn3bYQhg/target/debug/deps/uor_chat-9095be3a4a4c6f32)
+
+running 5 tests
+test client::source_writer::tests::projected_trace_keeps_prior_and_commits_writer_id_even_when_source_differs ... ok
+test client::frequency::tests::synthetic_bound_reader_uses_exact_identity_and_caps_input ... ok
+test client::frequency::tests::zero_preserves_exact_prior_winner_and_tie_trace ... ok
+test client::frequency::tests::learned_reads_share_one_artifact_and_use_distinct_ordering ... ok
+test client::source_entry::tests::attached_source_commits_original_id_and_fallback_preserves_prior ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

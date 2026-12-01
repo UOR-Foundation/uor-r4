@@ -1,0 +1,58 @@
+{
+  "blind_sha256": "d4ba4771faa2ae269b669b2700fd4aed59f1e262fcb1871e0115660fe7d6cea4",
+  "category_rows": {
+    "ambiguous": 64,
+    "conflict": 256,
+    "corrective": 256,
+    "factorial": 3072
+  },
+  "eligible_exact_original_to_eos_by_category": {
+    "ambiguous": 0,
+    "conflict": 0,
+    "corrective": 256,
+    "factorial": 256
+  },
+  "exchange": {
+    "exact_same_facts_roles_per_group": 64,
+    "exact_same_question_provenances_per_group": 48,
+    "factorial_groups": 16,
+    "identical_fact_texts_with_mixed_copy_eligibility": 32,
+    "identical_query_texts_with_mixed_copy_eligibility": 64,
+    "paired_binary_axes": [
+      "name",
+      "value",
+      "fact_order",
+      "mention_order"
+    ],
+    "rows_per_cell": 256,
+    "rows_per_group": 192
+  },
+  "focal_factorial_role_assertion": {
+    "excluded": {
+      "denied": 256,
+      "direct": 256,
+      "missing": 256,
+      "unendorsed_quote": 256
+    },
+    "incidental": {
+      "denied": 256,
+      "direct": 256,
+      "missing": 256,
+      "unendorsed_quote": 256
+    },
+    "requested": {
+      "denied": 256,
+      "direct": 256,
+      "missing": 256,
+      "unendorsed_quote": 256
+    }
+  },
+  "grade_sha256": "4836856c2323ae5a699dad8cf559b1b7971391084af889a97d62d9a0629f15c8",
+  "maximum_eligible_original_ids": 3,
+  "maximum_prefix_ids": 110,
+  "role_occurrences": 7296,
+  "rows": 3648,
+  "schema": "uor-r4.4392-independent-coverage/1",
+  "split": "train",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

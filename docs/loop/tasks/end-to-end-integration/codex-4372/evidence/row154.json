@@ -1,0 +1,93 @@
+{
+  "row": 154,
+  "pair": 101,
+  "side": "B",
+  "expected": [
+    262,
+    292,
+    14,
+    1
+  ],
+  "true_range": [
+    818,
+    821
+  ],
+  "mismatch": {
+    "distinct_token_occurrence": true,
+    "identical_full_source_ids": true,
+    "matches_source_id": 262,
+    "raw_bytes": [
+      2005,
+      2010
+    ],
+    "token_index": 851
+  },
+  "measured": [
+    {
+      "endpoint": "zero",
+      "condition": "baseline",
+      "first_wrong_index": 0,
+      "first_wrong_actual": 318,
+      "first_wrong_expected": 262,
+      "release_id": null,
+      "stop_reason": "eos",
+      "source_copy_count": 0,
+      "archived_stock_equal": true
+    },
+    {
+      "endpoint": "zero",
+      "condition": "true",
+      "first_wrong_index": 3,
+      "first_wrong_actual": 201,
+      "first_wrong_expected": 1,
+      "release_id": 201,
+      "stop_reason": "cap",
+      "source_copy_count": 3,
+      "archived_stock_equal": null
+    },
+    {
+      "endpoint": "zero",
+      "condition": "mismatch",
+      "first_wrong_index": 0,
+      "first_wrong_actual": 318,
+      "first_wrong_expected": 262,
+      "release_id": null,
+      "stop_reason": "eos",
+      "source_copy_count": 0,
+      "archived_stock_equal": true
+    },
+    {
+      "endpoint": "paired",
+      "condition": "baseline",
+      "first_wrong_index": 0,
+      "first_wrong_actual": 318,
+      "first_wrong_expected": 262,
+      "release_id": null,
+      "stop_reason": "cap",
+      "source_copy_count": 0,
+      "archived_stock_equal": true
+    },
+    {
+      "endpoint": "paired",
+      "condition": "true",
+      "first_wrong_index": 3,
+      "first_wrong_actual": 201,
+      "first_wrong_expected": 1,
+      "release_id": 201,
+      "stop_reason": "eos",
+      "source_copy_count": 3,
+      "archived_stock_equal": null
+    },
+    {
+      "endpoint": "paired",
+      "condition": "mismatch",
+      "first_wrong_index": 0,
+      "first_wrong_actual": 318,
+      "first_wrong_expected": 262,
+      "release_id": null,
+      "stop_reason": "cap",
+      "source_copy_count": 0,
+      "archived_stock_equal": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "main": "2faf1f6ef1a5a5a98a3dfae860b94669b2381b11",
+  "overlay_commit": "27b85ea2e",
+  "changed_source_files": 1,
+  "source_sha256": "889b046d44cdedecf7683819a0229aafd5919cdc0bcf40606456c1e35bf32c6e",
+  "client_sha256": "1597491838a0d90799f9f2d0a4fe294cf8fb400f319810e84bebd3c2824cb21b",
+  "band0_original_trace_bytes_equal": true,
+  "band1_parent_loaded": true,
+  "finite_joint_histories_with_ids_and_state_equal": 2,
+  "cap": 1
+}

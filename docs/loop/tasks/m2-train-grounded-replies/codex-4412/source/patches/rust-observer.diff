@@ -1,0 +1,90 @@
+--- original-native.rs	2026-11-29 12:18:31.698771711 -0500
++++ crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs	2026-11-29 12:21:10.919949008 -0500
+@@ -221,6 +221,12 @@
+     Tail(&'a [i32], &'a [i32], &'a [i32], &'a [i32]),
+     BeforeNorm(&'a [i32]),
+     Heads(&'a [i32], &'a [i32]),
++    Gate(usize, usize, i32),
++    Candidates(usize, usize, usize, i32, i32),
++    ValueOffset(usize, usize, usize, usize),
++    LayerRead(usize, &'a [i32]),
++    ReadoutScore(bool, usize, i32),
++    ReadoutChoice(usize, usize, usize),
+ }
+ 
+ impl MultiHeadSparsePkm {
+@@ -3205,6 +3211,7 @@
+                 let z_g =
+                     clamp_act(s.rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
+                 let g = carry_gate_forward_q15(z_g, carry_band_shift(self.carry_band, q));
++                observe(PkmV4Observation::Gate(l_idx, q, g));
+                 let keep = i64::from(Q15_ONE - g);
+                 let g64 = i64::from(g);
+ 
+@@ -3264,6 +3271,7 @@
+                     }
+                     let sa_q = round_shift_q15(sa);
+                     let sb_q = round_shift_q15(sb);
++                    observe(PkmV4Observation::Candidates(l_idx, mh, k, sa_q, sb_q));
+                     if sa_q > top_a[0].0 {
+                         top_a[1] = top_a[0];
+                         top_a[0] = (sa_q, k);
+@@ -3298,7 +3306,9 @@
+                 for idx in 0..PKM_TOP_K {
+                     let w = ((pos_scores[idx] * i64::from(Q15_ONE)) / denom) as i32;
+                     route_weights[idx] = w;
+-                    let row = &layer.pkm_values[v_base + slots[idx] * hd..v_base + (slots[idx] + 1) * hd];
++                    let offset = v_base + slots[idx] * hd;
++                    let row = &layer.pkm_values[offset..offset + hd];
++                    observe(PkmV4Observation::ValueOffset(l_idx, mh, idx, offset));
+                     // `0 <= w <= Q15_ONE (32768)` and `|rv| <= 32768`, so `|w * rv + 16384| <= 2^30 + 16384 < i32::MAX`.
+                     for (dst, &rv) in dst_slice.iter_mut().zip(row) {
+                         let delta = (w * i32::from(rv) + (Q15_HALF as i32)) >> Q15_SHIFT;
+@@ -3308,6 +3318,7 @@
+                 observe(PkmV4Observation::Route(l_idx, mh, slots, raw, route_weights));
+             }
+ 
++            observe(PkmV4Observation::LayerRead(l_idx, &s.pkm_out));
+             if l_idx + 1 == self.layers.len() {
+                 observe(PkmV4Observation::Tail(&s.n2, &s.x, &s.ffn_sum, &s.pkm_out));
+             }
+@@ -3345,6 +3356,7 @@
+                     self.head_shift,
+                 );
+                 for (off, &sc) in sc4.iter().enumerate() {
++                    observe(PkmV4Observation::ReadoutScore(false, c0 + off, sc));
+                     if best_c.is_none() || sc > best_c_score {
+                         best_c_score = sc;
+                         best_c = Some(c0 + off);
+@@ -3361,6 +3373,7 @@
+                         &self.coarse_centroids[c * dim..(c + 1) * dim],
+                         self.head_shift,
+                     );
++                    observe(PkmV4Observation::ReadoutScore(false, c, sc));
+                     if best_c.is_none() || sc > best_c_score {
+                         best_c_score = sc;
+                         best_c = Some(c);
+@@ -3387,6 +3400,7 @@
+                     self.head_shift,
+                 );
+                 for (off, &sc) in sc4.iter().enumerate() {
++                    observe(PkmV4Observation::ReadoutScore(true, f0 + off, sc));
+                     if best_f.is_none() || sc > best_f_score {
+                         best_f_score = sc;
+                         best_f = Some(f0 + off);
+@@ -3405,6 +3419,7 @@
+                         &self.readout_emb[slot * dim..(slot + 1) * dim],
+                         self.head_shift,
+                     );
++                    observe(PkmV4Observation::ReadoutScore(true, f, sc));
+                     if best_f.is_none() || sc > best_f_score {
+                         best_f_score = sc;
+                         best_f = Some(f);
+@@ -3413,6 +3428,7 @@
+             }
+         }
+         let best_f = best_f.ok_or_else(|| invalid("no admissible fine token in coarse cell"))?;
++        observe(PkmV4Observation::ReadoutChoice(slot, best_c, best_f));
+         Ok(self.vocab_inv[best_c * HIER_FINE + best_f])
+     }
+ 

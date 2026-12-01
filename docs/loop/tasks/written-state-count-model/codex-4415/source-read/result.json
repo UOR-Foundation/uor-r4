@@ -1,0 +1,158 @@
+{
+  "rows": [
+    {
+      "edition": 0,
+      "question_slot": 0,
+      "prior_elected": 25,
+      "correct_digit": 21,
+      "source_positions": [
+        9,
+        80
+      ],
+      "source_ids": [
+        21,
+        25
+      ],
+      "matched_predecessors": [
+        26,
+        23
+      ],
+      "ties": 2,
+      "role_choice": 1,
+      "role_scores": [
+        196608,
+        196608,
+        0
+      ]
+    },
+    {
+      "edition": 0,
+      "question_slot": 1,
+      "prior_elected": 25,
+      "correct_digit": 25,
+      "source_positions": [
+        9,
+        80
+      ],
+      "source_ids": [
+        21,
+        25
+      ],
+      "matched_predecessors": [
+        26,
+        23
+      ],
+      "ties": 2,
+      "role_choice": 1,
+      "role_scores": [
+        269689,
+        269689,
+        50445
+      ]
+    },
+    {
+      "edition": 1,
+      "question_slot": 0,
+      "prior_elected": 25,
+      "correct_digit": 22,
+      "source_positions": [
+        9,
+        80
+      ],
+      "source_ids": [
+        22,
+        25
+      ],
+      "matched_predecessors": [
+        26,
+        23
+      ],
+      "ties": 2,
+      "role_choice": 1,
+      "role_scores": [
+        196608,
+        196608,
+        0
+      ]
+    },
+    {
+      "edition": 1,
+      "question_slot": 1,
+      "prior_elected": 25,
+      "correct_digit": 25,
+      "source_positions": [
+        9,
+        80
+      ],
+      "source_ids": [
+        22,
+        25
+      ],
+      "matched_predecessors": [
+        26,
+        23
+      ],
+      "ties": 2,
+      "role_choice": 1,
+      "role_scores": [
+        269689,
+        269689,
+        50445
+      ]
+    },
+    {
+      "edition": 2,
+      "question_slot": 0,
+      "prior_elected": 26,
+      "correct_digit": 21,
+      "source_positions": [
+        9,
+        80
+      ],
+      "source_ids": [
+        21,
+        26
+      ],
+      "matched_predecessors": [
+        26,
+        23
+      ],
+      "ties": 2,
+      "role_choice": 1,
+      "role_scores": [
+        196608,
+        196608,
+        0
+      ]
+    },
+    {
+      "edition": 2,
+      "question_slot": 1,
+      "prior_elected": 26,
+      "correct_digit": 26,
+      "source_positions": [
+        9,
+        80
+      ],
+      "source_ids": [
+        21,
+        26
+      ],
+      "matched_predecessors": [
+        26,
+        23
+      ],
+      "ties": 2,
+      "role_choice": 1,
+      "role_scores": [
+        269689,
+        269689,
+        50445
+      ]
+    }
+  ],
+  "native_source_correct": 3,
+  "gold_site_successor_correct": 6,
+  "swapped_site_successor_correct": 0,
+  "distinct_questions_sharing_both_route_scores": 0
+}

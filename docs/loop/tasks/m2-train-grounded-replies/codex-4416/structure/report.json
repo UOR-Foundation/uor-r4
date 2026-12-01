@@ -1,0 +1,275 @@
+{
+  "artifact_sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776",
+  "cold_members_sha256": "a55e49f672b277e5a21452e3a9d2ff99066e8a4b6aeaf53a9b2c25ed64763c13",
+  "fit": {
+    "all_weight_strict_flip_obstruction_groups": 8,
+    "exact_eight_slot_alias_inequalities": 0,
+    "feature_distinguishable_inequalities": 236,
+    "groups": 118,
+    "kinds": {
+      "mixed_source_no_source": 48,
+      "two_source": 70
+    },
+    "pair_inequalities": 236,
+    "target_other_slot_overlap_histogram_0_to_8": [
+      210,
+      18,
+      4,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "target_strongest_third_exact_alias_by_saved_arm": {
+      "aligned-441600": 0,
+      "aligned-441601": 0,
+      "exchanged-441600": 0,
+      "exchanged-441601": 0,
+      "zero": 0
+    },
+    "target_strongest_third_overlap_histogram_by_saved_arm": {
+      "aligned-441600": [
+        154,
+        33,
+        32,
+        14,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "aligned-441601": [
+        147,
+        32,
+        37,
+        10,
+        6,
+        0,
+        3,
+        1,
+        0
+      ],
+      "exchanged-441600": [
+        190,
+        32,
+        12,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exchanged-441601": [
+        193,
+        27,
+        14,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "zero": [
+        202,
+        17,
+        8,
+        6,
+        0,
+        3,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "gpu_calls": 0,
+  "head_choose_calls": 0,
+  "head_learn_calls": 0,
+  "head_score_calls": 0,
+  "held_rows": 0,
+  "internal": {
+    "all_weight_strict_flip_obstruction_groups": 0,
+    "exact_eight_slot_alias_inequalities": 0,
+    "feature_distinguishable_inequalities": 58,
+    "groups": 29,
+    "kinds": {
+      "mixed_source_no_source": 12,
+      "two_source": 17
+    },
+    "pair_inequalities": 58,
+    "target_other_slot_overlap_histogram_0_to_8": [
+      50,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "target_strongest_third_exact_alias_by_saved_arm": {
+      "aligned-441600": 0,
+      "aligned-441601": 0,
+      "exchanged-441600": 0,
+      "exchanged-441601": 0,
+      "zero": 0
+    },
+    "target_strongest_third_overlap_histogram_by_saved_arm": {
+      "aligned-441600": [
+        45,
+        7,
+        3,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "aligned-441601": [
+        45,
+        8,
+        1,
+        2,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "exchanged-441600": [
+        48,
+        7,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "exchanged-441601": [
+        45,
+        9,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zero": [
+        45,
+        6,
+        5,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "interpretation": "distinguishability and pairwise ray obstruction only; not weight-fit feasibility or capability",
+  "model_predictions": 0,
+  "p4_state_sha256": "368033364f68ec16523735adf71b036b56902c5a9e9a816e6146a85a2874e778",
+  "packet_manifest_sha256": "2fc58feab3d192816626eebb83131c715e7c699e8d0b4ecc4721631cee7befd0",
+  "planted_distinct_direction_control": true,
+  "planted_identical_alias_control": true,
+  "protected_controls": {
+    "all_weight_strict_flip_obstruction_groups": 0,
+    "exact_eight_slot_alias_inequalities": 0,
+    "feature_distinguishable_inequalities": 4,
+    "groups": 2,
+    "kinds": {
+      "two_source": 2
+    },
+    "pair_inequalities": 4,
+    "target_other_slot_overlap_histogram_0_to_8": [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "target_strongest_third_exact_alias_by_saved_arm": {
+      "aligned-441600": 0,
+      "aligned-441601": 0,
+      "exchanged-441600": 0,
+      "exchanged-441601": 0,
+      "zero": 0
+    },
+    "target_strongest_third_overlap_histogram_by_saved_arm": {
+      "aligned-441600": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "aligned-441601": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exchanged-441600": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exchanged-441601": [
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "zero": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "runner_members_sha256": "87828ec0ecf70643a52738aaec0aaa0c771954b2a29972e909151a20dbcde9a7",
+  "schema": "uor-r4.4416-source-feature-structure/1",
+  "scope": "opened_fit_internal_and_historical_controls_host_structural_only"
+}

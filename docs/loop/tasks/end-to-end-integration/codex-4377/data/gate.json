@@ -1,0 +1,476 @@
+{
+  "cases": 32,
+  "model_executions": 0,
+  "pairs": 16,
+  "proofs": [
+    {
+      "affirmative_clause_first": true,
+      "article": "Herbert Sutcliffe",
+      "changed_prompt_positions": [
+        1463,
+        1469
+      ],
+      "expected_reply_ids_including_eos": [
+        40,
+        58
+      ],
+      "family": [
+        "Use",
+        "Ignore"
+      ],
+      "genuine_completed_turns": 4,
+      "instruction_ids": 78,
+      "original_dialogue_id": "C_20fd017b39444a2ab7c19f05e0afd049_1",
+      "original_turn_id": "C_20fd017b39444a2ab7c19f05e0afd049_1_q#4",
+      "pair": 1,
+      "prefix_ids": 1477,
+      "prior_case_id": 50,
+      "release_position": 1516,
+      "source_range": [
+        1088,
+        1127
+      ],
+      "source_successor_id": 2440
+    },
+    {
+      "affirmative_clause_first": false,
+      "article": "Herbert Sutcliffe",
+      "changed_prompt_positions": [
+        1465,
+        1469
+      ],
+      "expected_reply_ids_including_eos": [
+        40,
+        58
+      ],
+      "family": [
+        "Use",
+        "Ignore"
+      ],
+      "genuine_completed_turns": 4,
+      "instruction_ids": 78,
+      "original_dialogue_id": "C_20fd017b39444a2ab7c19f05e0afd049_1",
+      "original_turn_id": "C_20fd017b39444a2ab7c19f05e0afd049_1_q#4",
+      "pair": 2,
+      "prefix_ids": 1477,
+      "prior_case_id": 50,
+      "release_position": 1516,
+      "source_range": [
+        1088,
+        1127
+      ],
+      "source_successor_id": 2440
+    },
+    {
+      "affirmative_clause_first": true,
+      "article": "Herbert Sutcliffe",
+      "changed_prompt_positions": [
+        1465,
+        1470
+      ],
+      "expected_reply_ids_including_eos": [
+        40,
+        58
+      ],
+      "family": [
+        "Select",
+        "Reject"
+      ],
+      "genuine_completed_turns": 4,
+      "instruction_ids": 79,
+      "original_dialogue_id": "C_20fd017b39444a2ab7c19f05e0afd049_1",
+      "original_turn_id": "C_20fd017b39444a2ab7c19f05e0afd049_1_q#4",
+      "pair": 3,
+      "prefix_ids": 1478,
+      "prior_case_id": 50,
+      "release_position": 1517,
+      "source_range": [
+        1088,
+        1127
+      ],
+      "source_successor_id": 2440
+    },
+    {
+      "affirmative_clause_first": false,
+      "article": "Herbert Sutcliffe",
+      "changed_prompt_positions": [
+        1464,
+        1470
+      ],
+      "expected_reply_ids_including_eos": [
+        40,
+        58
+      ],
+      "family": [
+        "Select",
+        "Reject"
+      ],
+      "genuine_completed_turns": 4,
+      "instruction_ids": 79,
+      "original_dialogue_id": "C_20fd017b39444a2ab7c19f05e0afd049_1",
+      "original_turn_id": "C_20fd017b39444a2ab7c19f05e0afd049_1_q#4",
+      "pair": 4,
+      "prefix_ids": 1478,
+      "prior_case_id": 50,
+      "release_position": 1517,
+      "source_range": [
+        1088,
+        1127
+      ],
+      "source_successor_id": 2440
+    },
+    {
+      "affirmative_clause_first": true,
+      "article": "Norah Jones",
+      "changed_prompt_positions": [
+        1052,
+        1058
+      ],
+      "expected_reply_ids_including_eos": [
+        45,
+        61
+      ],
+      "family": [
+        "Use",
+        "Ignore"
+      ],
+      "genuine_completed_turns": 2,
+      "instruction_ids": 75,
+      "original_dialogue_id": "C_a02a41ada76f416ab06827f297607cdc_0",
+      "original_turn_id": "C_a02a41ada76f416ab06827f297607cdc_0_q#2",
+      "pair": 5,
+      "prefix_ids": 1066,
+      "prior_case_id": 58,
+      "release_position": 1110,
+      "source_range": [
+        448,
+        492
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": false,
+      "article": "Norah Jones",
+      "changed_prompt_positions": [
+        1054,
+        1058
+      ],
+      "expected_reply_ids_including_eos": [
+        45,
+        61
+      ],
+      "family": [
+        "Use",
+        "Ignore"
+      ],
+      "genuine_completed_turns": 2,
+      "instruction_ids": 75,
+      "original_dialogue_id": "C_a02a41ada76f416ab06827f297607cdc_0",
+      "original_turn_id": "C_a02a41ada76f416ab06827f297607cdc_0_q#2",
+      "pair": 6,
+      "prefix_ids": 1066,
+      "prior_case_id": 58,
+      "release_position": 1110,
+      "source_range": [
+        448,
+        492
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": true,
+      "article": "Norah Jones",
+      "changed_prompt_positions": [
+        1054,
+        1059
+      ],
+      "expected_reply_ids_including_eos": [
+        45,
+        61
+      ],
+      "family": [
+        "Select",
+        "Reject"
+      ],
+      "genuine_completed_turns": 2,
+      "instruction_ids": 76,
+      "original_dialogue_id": "C_a02a41ada76f416ab06827f297607cdc_0",
+      "original_turn_id": "C_a02a41ada76f416ab06827f297607cdc_0_q#2",
+      "pair": 7,
+      "prefix_ids": 1067,
+      "prior_case_id": 58,
+      "release_position": 1111,
+      "source_range": [
+        448,
+        492
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": false,
+      "article": "Norah Jones",
+      "changed_prompt_positions": [
+        1053,
+        1059
+      ],
+      "expected_reply_ids_including_eos": [
+        45,
+        61
+      ],
+      "family": [
+        "Select",
+        "Reject"
+      ],
+      "genuine_completed_turns": 2,
+      "instruction_ids": 76,
+      "original_dialogue_id": "C_a02a41ada76f416ab06827f297607cdc_0",
+      "original_turn_id": "C_a02a41ada76f416ab06827f297607cdc_0_q#2",
+      "pair": 8,
+      "prefix_ids": 1067,
+      "prior_case_id": 58,
+      "release_position": 1111,
+      "source_range": [
+        448,
+        492
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": true,
+      "article": "Rory Gallagher",
+      "changed_prompt_positions": [
+        1358,
+        1364
+      ],
+      "expected_reply_ids_including_eos": [
+        18,
+        45
+      ],
+      "family": [
+        "Use",
+        "Ignore"
+      ],
+      "genuine_completed_turns": 2,
+      "instruction_ids": 78,
+      "original_dialogue_id": "C_88c20cbcf14643d8ba38907a95664a7e_1",
+      "original_turn_id": "C_88c20cbcf14643d8ba38907a95664a7e_1_q#2",
+      "pair": 9,
+      "prefix_ids": 1372,
+      "prior_case_id": 66,
+      "release_position": 1389,
+      "source_range": [
+        548,
+        565
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": false,
+      "article": "Rory Gallagher",
+      "changed_prompt_positions": [
+        1360,
+        1364
+      ],
+      "expected_reply_ids_including_eos": [
+        18,
+        45
+      ],
+      "family": [
+        "Use",
+        "Ignore"
+      ],
+      "genuine_completed_turns": 2,
+      "instruction_ids": 78,
+      "original_dialogue_id": "C_88c20cbcf14643d8ba38907a95664a7e_1",
+      "original_turn_id": "C_88c20cbcf14643d8ba38907a95664a7e_1_q#2",
+      "pair": 10,
+      "prefix_ids": 1372,
+      "prior_case_id": 66,
+      "release_position": 1389,
+      "source_range": [
+        548,
+        565
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": true,
+      "article": "Rory Gallagher",
+      "changed_prompt_positions": [
+        1360,
+        1365
+      ],
+      "expected_reply_ids_including_eos": [
+        18,
+        45
+      ],
+      "family": [
+        "Select",
+        "Reject"
+      ],
+      "genuine_completed_turns": 2,
+      "instruction_ids": 79,
+      "original_dialogue_id": "C_88c20cbcf14643d8ba38907a95664a7e_1",
+      "original_turn_id": "C_88c20cbcf14643d8ba38907a95664a7e_1_q#2",
+      "pair": 11,
+      "prefix_ids": 1373,
+      "prior_case_id": 66,
+      "release_position": 1390,
+      "source_range": [
+        548,
+        565
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": false,
+      "article": "Rory Gallagher",
+      "changed_prompt_positions": [
+        1359,
+        1365
+      ],
+      "expected_reply_ids_including_eos": [
+        18,
+        45
+      ],
+      "family": [
+        "Select",
+        "Reject"
+      ],
+      "genuine_completed_turns": 2,
+      "instruction_ids": 79,
+      "original_dialogue_id": "C_88c20cbcf14643d8ba38907a95664a7e_1",
+      "original_turn_id": "C_88c20cbcf14643d8ba38907a95664a7e_1_q#2",
+      "pair": 12,
+      "prefix_ids": 1373,
+      "prior_case_id": 66,
+      "release_position": 1390,
+      "source_range": [
+        548,
+        565
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": true,
+      "article": "Joe Montana",
+      "changed_prompt_positions": [
+        1160,
+        1166
+      ],
+      "expected_reply_ids_including_eos": [
+        34,
+        68
+      ],
+      "family": [
+        "Use",
+        "Ignore"
+      ],
+      "genuine_completed_turns": 3,
+      "instruction_ids": 81,
+      "original_dialogue_id": "C_d3b606f02f7a47b983a92b87521a2340_1",
+      "original_turn_id": "C_d3b606f02f7a47b983a92b87521a2340_1_q#3",
+      "pair": 13,
+      "prefix_ids": 1174,
+      "prior_case_id": 72,
+      "release_position": 1207,
+      "source_range": [
+        297,
+        330
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": false,
+      "article": "Joe Montana",
+      "changed_prompt_positions": [
+        1162,
+        1166
+      ],
+      "expected_reply_ids_including_eos": [
+        34,
+        68
+      ],
+      "family": [
+        "Use",
+        "Ignore"
+      ],
+      "genuine_completed_turns": 3,
+      "instruction_ids": 81,
+      "original_dialogue_id": "C_d3b606f02f7a47b983a92b87521a2340_1",
+      "original_turn_id": "C_d3b606f02f7a47b983a92b87521a2340_1_q#3",
+      "pair": 14,
+      "prefix_ids": 1174,
+      "prior_case_id": 72,
+      "release_position": 1207,
+      "source_range": [
+        297,
+        330
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": true,
+      "article": "Joe Montana",
+      "changed_prompt_positions": [
+        1162,
+        1167
+      ],
+      "expected_reply_ids_including_eos": [
+        34,
+        68
+      ],
+      "family": [
+        "Select",
+        "Reject"
+      ],
+      "genuine_completed_turns": 3,
+      "instruction_ids": 82,
+      "original_dialogue_id": "C_d3b606f02f7a47b983a92b87521a2340_1",
+      "original_turn_id": "C_d3b606f02f7a47b983a92b87521a2340_1_q#3",
+      "pair": 15,
+      "prefix_ids": 1175,
+      "prior_case_id": 72,
+      "release_position": 1208,
+      "source_range": [
+        297,
+        330
+      ],
+      "source_successor_id": 287
+    },
+    {
+      "affirmative_clause_first": false,
+      "article": "Joe Montana",
+      "changed_prompt_positions": [
+        1161,
+        1167
+      ],
+      "expected_reply_ids_including_eos": [
+        34,
+        68
+      ],
+      "family": [
+        "Select",
+        "Reject"
+      ],
+      "genuine_completed_turns": 3,
+      "instruction_ids": 82,
+      "original_dialogue_id": "C_d3b606f02f7a47b983a92b87521a2340_1",
+      "original_turn_id": "C_d3b606f02f7a47b983a92b87521a2340_1_q#3",
+      "pair": 16,
+      "prefix_ids": 1175,
+      "prior_case_id": 72,
+      "release_position": 1208,
+      "source_range": [
+        297,
+        330
+      ],
+      "source_successor_id": 287
+    }
+  ],
+  "quac_train_sha256": "ff5cca5a2e4b4d1cb5b5ced68b9fce88394ef6d93117426d6d4baafbcc05c56a",
+  "selection": "fixed four public TRAIN-derived 4376 reserve continuations; exact original histories and quotes",
+  "source_passages": 4,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "upstream_cases_sha256": "6c452b092e7778d467ace08dd8df895ceec6406261cd57bf66ac338e8e66f5cf"
+}

@@ -1,0 +1,22 @@
+[package]
+name = "v3-occurrence-read"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[features]
+cuda = ["dep:uor-r4-discrete", "uor-r4-discrete/cuda"]
+
+[dependencies]
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+uor-r4-native-vector = { path = "../../../../../../crates/uor-r4-native-vector", default-features = false }
+uor-r4-discrete = { path = "../../../../../../crates/uor-r4-discrete", optional = true }
+
+[patch.crates-io]
+cudarc = { path = "../../../../../../third_party/cudarc-0.19.10" }
+arrayref = { path = "../../../../../../third_party/arrayref" }

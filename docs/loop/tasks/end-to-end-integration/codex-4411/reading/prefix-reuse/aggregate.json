@@ -1,0 +1,73 @@
+{
+  "aligned": {
+    "duplicate_transition_range_per_article": [
+      348,
+      1156
+    ],
+    "one_epoch": {
+      "distinct_forward_prefixes": 12861,
+      "duplicate_forward_transitions": 15887,
+      "duplicate_supervised_head_events": 0,
+      "forward_transitions": 28748,
+      "longest_lane_transitions": 7284,
+      "padded_forward_slots_not_executed": 388,
+      "shared_prefixes_with_different_supervised_target_ids": 0,
+      "shared_prefixes_with_masked_and_supervised_uses": 0,
+      "shared_prefixes_with_supervised_uses": 0,
+      "supervised_head_events": 654,
+      "unique_prefixes_by_lane_count": [
+        3180,
+        6578,
+        0,
+        3103
+      ]
+    },
+    "per_fit": {
+      "distinct_forward_prefixes_within_updates": 411552,
+      "duplicate_forward_transitions_within_updates": 508384,
+      "forward_transitions": 919936,
+      "updates": 768
+    }
+  },
+  "articles": 24,
+  "cohort": "train",
+  "epochs_per_fit": 32,
+  "exchanged": {
+    "duplicate_transition_range_per_article": [
+      348,
+      1156
+    ],
+    "one_epoch": {
+      "distinct_forward_prefixes": 12861,
+      "duplicate_forward_transitions": 15887,
+      "duplicate_supervised_head_events": 0,
+      "forward_transitions": 28748,
+      "longest_lane_transitions": 7287,
+      "padded_forward_slots_not_executed": 400,
+      "shared_prefixes_with_different_supervised_target_ids": 0,
+      "shared_prefixes_with_masked_and_supervised_uses": 0,
+      "shared_prefixes_with_supervised_uses": 0,
+      "supervised_head_events": 654,
+      "unique_prefixes_by_lane_count": [
+        3180,
+        6578,
+        0,
+        3103
+      ]
+    },
+    "per_fit": {
+      "distinct_forward_prefixes_within_updates": 411552,
+      "duplicate_forward_transitions_within_updates": 508384,
+      "forward_transitions": 919936,
+      "updates": 768
+    }
+  },
+  "gpu_or_timing_measured": false,
+  "input_sha256": {
+    "aligned": "6a30dd373a16340e809ee2fd2da3a47d7b09474b5d51a2ed358085e315317e37",
+    "exchanged": "9591f9124a15aa0548b5be9d2353bbc338e69fcbd3fa9eead7d4fe0162a5c1d1"
+  },
+  "lanes_per_update": 4,
+  "schema": "uor-r4.4411-train-prefix-reuse/1",
+  "trie_and_sorted_lcp_agree_in_every_article": true
+}

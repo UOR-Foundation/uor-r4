@@ -1,0 +1,389 @@
+{
+  "assignments": {
+    "exchanged": {
+      "all": {
+        "both_heads_previous_total_gain": 9895936,
+        "both_heads_proposed_total_gain": 9895936,
+        "changed_gradient_words": 178,
+        "coarse_native_failures": 171,
+        "coarse_native_failures_partner_only": 0,
+        "coarse_native_failures_partner_top": 6,
+        "coarse_native_failures_third_beats_target": 171,
+        "compared_head_budget_changes": 0,
+        "compared_head_changes": 89,
+        "compared_head_previous_gain": [
+          {
+            "count": 6,
+            "gain": 0
+          },
+          {
+            "count": 172,
+            "gain": 32768
+          }
+        ],
+        "compared_head_proposed_gain": [
+          {
+            "count": 6,
+            "gain": 0
+          },
+          {
+            "count": 172,
+            "gain": 32768
+          }
+        ],
+        "masked_head_count": 0,
+        "pair_changes": 89,
+        "pairs": 89,
+        "same_cell_pairs": 1,
+        "stronger_changes": 0,
+        "stronger_previous_top_is_partner": 0,
+        "stronger_third_active": 83,
+        "tied_weaker": 0,
+        "violations": 0,
+        "weaker_a": 47,
+        "weaker_b": 42,
+        "weaker_changes": 89,
+        "weaker_partner_active": 89,
+        "weaker_previous_top_is_partner": 7,
+        "weaker_third_active": 89
+      },
+      "coarse_distinguishes": {
+        "both_heads_previous_total_gain": 9797632,
+        "both_heads_proposed_total_gain": 9797632,
+        "changed_gradient_words": 176,
+        "coarse_native_failures": 169,
+        "coarse_native_failures_partner_only": 0,
+        "coarse_native_failures_partner_top": 6,
+        "coarse_native_failures_third_beats_target": 169,
+        "compared_head_budget_changes": 0,
+        "compared_head_changes": 88,
+        "compared_head_previous_gain": [
+          {
+            "count": 5,
+            "gain": 0
+          },
+          {
+            "count": 171,
+            "gain": 32768
+          }
+        ],
+        "compared_head_proposed_gain": [
+          {
+            "count": 5,
+            "gain": 0
+          },
+          {
+            "count": 171,
+            "gain": 32768
+          }
+        ],
+        "masked_head_count": 0,
+        "pair_changes": 88,
+        "pairs": 88,
+        "same_cell_pairs": 0,
+        "stronger_changes": 0,
+        "stronger_previous_top_is_partner": 0,
+        "stronger_third_active": 83,
+        "tied_weaker": 0,
+        "violations": 0,
+        "weaker_a": 46,
+        "weaker_b": 42,
+        "weaker_changes": 88,
+        "weaker_partner_active": 88,
+        "weaker_previous_top_is_partner": 6,
+        "weaker_third_active": 88
+      },
+      "fine_distinguishes": {
+        "both_heads_previous_total_gain": 98304,
+        "both_heads_proposed_total_gain": 98304,
+        "changed_gradient_words": 2,
+        "coarse_native_failures": 2,
+        "coarse_native_failures_partner_only": 0,
+        "coarse_native_failures_partner_top": 0,
+        "coarse_native_failures_third_beats_target": 2,
+        "compared_head_budget_changes": 0,
+        "compared_head_changes": 1,
+        "compared_head_previous_gain": [
+          {
+            "count": 1,
+            "gain": 0
+          },
+          {
+            "count": 1,
+            "gain": 32768
+          }
+        ],
+        "compared_head_proposed_gain": [
+          {
+            "count": 1,
+            "gain": 0
+          },
+          {
+            "count": 1,
+            "gain": 32768
+          }
+        ],
+        "masked_head_count": 0,
+        "pair_changes": 1,
+        "pairs": 1,
+        "same_cell_pairs": 1,
+        "stronger_changes": 0,
+        "stronger_previous_top_is_partner": 0,
+        "stronger_third_active": 0,
+        "tied_weaker": 0,
+        "violations": 0,
+        "weaker_a": 1,
+        "weaker_b": 0,
+        "weaker_changes": 1,
+        "weaker_partner_active": 1,
+        "weaker_previous_top_is_partner": 1,
+        "weaker_third_active": 1
+      },
+      "without_prior_verbatim": {
+        "both_heads_previous_total_gain": 9797632,
+        "both_heads_proposed_total_gain": 9797632,
+        "changed_gradient_words": 176,
+        "coarse_native_failures": 169,
+        "coarse_native_failures_partner_only": 0,
+        "coarse_native_failures_partner_top": 6,
+        "coarse_native_failures_third_beats_target": 169,
+        "compared_head_budget_changes": 0,
+        "compared_head_changes": 88,
+        "compared_head_previous_gain": [
+          {
+            "count": 6,
+            "gain": 0
+          },
+          {
+            "count": 170,
+            "gain": 32768
+          }
+        ],
+        "compared_head_proposed_gain": [
+          {
+            "count": 6,
+            "gain": 0
+          },
+          {
+            "count": 170,
+            "gain": 32768
+          }
+        ],
+        "masked_head_count": 0,
+        "pair_changes": 88,
+        "pairs": 88,
+        "same_cell_pairs": 1,
+        "stronger_changes": 0,
+        "stronger_previous_top_is_partner": 0,
+        "stronger_third_active": 82,
+        "tied_weaker": 0,
+        "violations": 0,
+        "weaker_a": 47,
+        "weaker_b": 41,
+        "weaker_changes": 88,
+        "weaker_partner_active": 88,
+        "weaker_previous_top_is_partner": 7,
+        "weaker_third_active": 88
+      }
+    },
+    "original": {
+      "all": {
+        "both_heads_previous_total_gain": 9895936,
+        "both_heads_proposed_total_gain": 9895936,
+        "changed_gradient_words": 178,
+        "coarse_native_failures": 172,
+        "coarse_native_failures_partner_only": 0,
+        "coarse_native_failures_partner_top": 7,
+        "coarse_native_failures_third_beats_target": 172,
+        "compared_head_budget_changes": 0,
+        "compared_head_changes": 89,
+        "compared_head_previous_gain": [
+          {
+            "count": 7,
+            "gain": 0
+          },
+          {
+            "count": 171,
+            "gain": 32768
+          }
+        ],
+        "compared_head_proposed_gain": [
+          {
+            "count": 7,
+            "gain": 0
+          },
+          {
+            "count": 171,
+            "gain": 32768
+          }
+        ],
+        "masked_head_count": 0,
+        "pair_changes": 89,
+        "pairs": 89,
+        "same_cell_pairs": 1,
+        "stronger_changes": 0,
+        "stronger_previous_top_is_partner": 0,
+        "stronger_third_active": 82,
+        "tied_weaker": 0,
+        "violations": 0,
+        "weaker_a": 42,
+        "weaker_b": 47,
+        "weaker_changes": 89,
+        "weaker_partner_active": 89,
+        "weaker_previous_top_is_partner": 8,
+        "weaker_third_active": 89
+      },
+      "coarse_distinguishes": {
+        "both_heads_previous_total_gain": 9797632,
+        "both_heads_proposed_total_gain": 9797632,
+        "changed_gradient_words": 176,
+        "coarse_native_failures": 170,
+        "coarse_native_failures_partner_only": 0,
+        "coarse_native_failures_partner_top": 7,
+        "coarse_native_failures_third_beats_target": 170,
+        "compared_head_budget_changes": 0,
+        "compared_head_changes": 88,
+        "compared_head_previous_gain": [
+          {
+            "count": 6,
+            "gain": 0
+          },
+          {
+            "count": 170,
+            "gain": 32768
+          }
+        ],
+        "compared_head_proposed_gain": [
+          {
+            "count": 6,
+            "gain": 0
+          },
+          {
+            "count": 170,
+            "gain": 32768
+          }
+        ],
+        "masked_head_count": 0,
+        "pair_changes": 88,
+        "pairs": 88,
+        "same_cell_pairs": 0,
+        "stronger_changes": 0,
+        "stronger_previous_top_is_partner": 0,
+        "stronger_third_active": 82,
+        "tied_weaker": 0,
+        "violations": 0,
+        "weaker_a": 42,
+        "weaker_b": 46,
+        "weaker_changes": 88,
+        "weaker_partner_active": 88,
+        "weaker_previous_top_is_partner": 7,
+        "weaker_third_active": 88
+      },
+      "fine_distinguishes": {
+        "both_heads_previous_total_gain": 98304,
+        "both_heads_proposed_total_gain": 98304,
+        "changed_gradient_words": 2,
+        "coarse_native_failures": 2,
+        "coarse_native_failures_partner_only": 0,
+        "coarse_native_failures_partner_top": 0,
+        "coarse_native_failures_third_beats_target": 2,
+        "compared_head_budget_changes": 0,
+        "compared_head_changes": 1,
+        "compared_head_previous_gain": [
+          {
+            "count": 1,
+            "gain": 0
+          },
+          {
+            "count": 1,
+            "gain": 32768
+          }
+        ],
+        "compared_head_proposed_gain": [
+          {
+            "count": 1,
+            "gain": 0
+          },
+          {
+            "count": 1,
+            "gain": 32768
+          }
+        ],
+        "masked_head_count": 0,
+        "pair_changes": 1,
+        "pairs": 1,
+        "same_cell_pairs": 1,
+        "stronger_changes": 0,
+        "stronger_previous_top_is_partner": 0,
+        "stronger_third_active": 0,
+        "tied_weaker": 0,
+        "violations": 0,
+        "weaker_a": 0,
+        "weaker_b": 1,
+        "weaker_changes": 1,
+        "weaker_partner_active": 1,
+        "weaker_previous_top_is_partner": 1,
+        "weaker_third_active": 1
+      },
+      "without_prior_verbatim": {
+        "both_heads_previous_total_gain": 9797632,
+        "both_heads_proposed_total_gain": 9797632,
+        "changed_gradient_words": 176,
+        "coarse_native_failures": 170,
+        "coarse_native_failures_partner_only": 0,
+        "coarse_native_failures_partner_top": 7,
+        "coarse_native_failures_third_beats_target": 170,
+        "compared_head_budget_changes": 0,
+        "compared_head_changes": 88,
+        "compared_head_previous_gain": [
+          {
+            "count": 7,
+            "gain": 0
+          },
+          {
+            "count": 169,
+            "gain": 32768
+          }
+        ],
+        "compared_head_proposed_gain": [
+          {
+            "count": 7,
+            "gain": 0
+          },
+          {
+            "count": 169,
+            "gain": 32768
+          }
+        ],
+        "masked_head_count": 0,
+        "pair_changes": 88,
+        "pairs": 88,
+        "same_cell_pairs": 1,
+        "stronger_changes": 0,
+        "stronger_previous_top_is_partner": 0,
+        "stronger_third_active": 81,
+        "tied_weaker": 0,
+        "violations": 0,
+        "weaker_a": 41,
+        "weaker_b": 47,
+        "weaker_changes": 88,
+        "weaker_partner_active": 88,
+        "weaker_previous_top_is_partner": 8,
+        "weaker_third_active": 88
+      }
+    }
+  },
+  "hand_examples": [
+    "half_partner",
+    "split",
+    "full_third",
+    "stronger_third_satisfied",
+    "equal_margin_satisfied",
+    "ordinary",
+    "equal_side_margins_choose_a",
+    "lower_index_wins_third_tie",
+    "masked_slot_zero"
+  ],
+  "original_id_zero_slot": 4095,
+  "schema": "uor-r4.4391-frozen-gradient-preflight/1"
+}

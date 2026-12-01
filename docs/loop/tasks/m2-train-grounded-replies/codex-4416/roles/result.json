@@ -1,0 +1,90 @@
+[
+  {
+    "packet": "codex-role-assertion-expansion.3WdbwMRs",
+    "licensed": false,
+    "rows": 6,
+    "with_site": 6,
+    "with_other_same_first_id": 0,
+    "with_other_same_whole_span": 0,
+    "answer_policies": [
+      {
+        "policy": "acknowledge_denial_without_inventing_replacement",
+        "rows": 2
+      },
+      {
+        "policy": "attribute_claim_without_asserting",
+        "rows": 2
+      },
+      {
+        "policy": "separate_question_from_answer",
+        "rows": 2
+      }
+    ]
+  },
+  {
+    "packet": "codex-role-assertion-expansion.3WdbwMRs",
+    "licensed": true,
+    "rows": 16,
+    "with_site": 16,
+    "with_other_same_first_id": 3,
+    "with_other_same_whole_span": 0,
+    "answer_policies": [
+      {
+        "policy": "answer_from_assertion",
+        "rows": 16
+      }
+    ]
+  },
+  {
+    "packet": "codex-role-assertion-inventory.Ehjt53xb",
+    "licensed": false,
+    "rows": 7,
+    "with_site": 6,
+    "with_other_same_first_id": 0,
+    "with_other_same_whole_span": 0,
+    "answer_policies": [
+      {
+        "policy": "acknowledge_denial_without_inventing_replacement",
+        "rows": 2
+      },
+      {
+        "policy": "attribute_claim_without_asserting",
+        "rows": 2
+      },
+      {
+        "policy": "separate_question_from_answer",
+        "rows": 2
+      },
+      {
+        "policy": "state_source_insufficiency",
+        "rows": 1
+      }
+    ]
+  },
+  {
+    "packet": "codex-role-assertion-inventory.Ehjt53xb",
+    "licensed": true,
+    "rows": 21,
+    "with_site": 21,
+    "with_other_same_first_id": 0,
+    "with_other_same_whole_span": 0,
+    "answer_policies": [
+      {
+        "policy": "answer_from_assertion",
+        "rows": 18
+      },
+      {
+        "policy": "report_the_speakers_description",
+        "rows": 1
+      },
+      {
+        "policy": "state_the_documented_absence",
+        "rows": 1
+      },
+      {
+        "policy": "state_the_documented_exclusion",
+        "rows": 1
+      }
+    ]
+  }
+]

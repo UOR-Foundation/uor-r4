@@ -27,7 +27,6 @@ use std::path::{Path, PathBuf};
 use crate::book_fresh;
 use crate::docs_links::{fence_marker, normalize};
 
-pub(crate) const REPO_URL: &str = "https://github.com/UOR-Foundation/uor-r4";
 const FIGURES: &str = "docs/figures/";
 const IMAGE_EXTS: [&str; 6] = [".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"];
 
@@ -166,7 +165,10 @@ fn rewrite_dest(
         } else {
             "blob"
         };
-        return Some(format!("{REPO_URL}/{kind}/main/{repo}{anchor}"));
+        return Some(format!(
+            "{}/{kind}/main/{repo}{anchor}",
+            crate::github::repo_url()
+        ));
     }
     let readme = if repo.is_empty() {
         "README.md".to_string()
@@ -176,7 +178,10 @@ fn rewrite_dest(
     if let Some(to) = book.staged(&readme) {
         return Some(format!("{}{anchor}", index_page(&relative(&from, &to))));
     }
-    Some(format!("{REPO_URL}/tree/main/{repo}{anchor}"))
+    Some(format!(
+        "{}/tree/main/{repo}{anchor}",
+        crate::github::repo_url()
+    ))
 }
 
 /// Byte ranges of the inline code spans in `line`.

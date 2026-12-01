@@ -1,0 +1,25 @@
+{
+  "schema": "uor-r4.4418-detached-writer-finite/1",
+  "scope": "synthetic host-only detached-grader validation with the pinned ordinary tokenizer",
+  "wick_source": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-grader-source.DQX8EIpc",
+  "wick_stage": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-grading.sJCWkImF",
+  "tests_passed": 6,
+  "tests_failed": 0,
+  "synthetic_capture_rows": 80,
+  "synthetic_prose_tickets": 80,
+  "synthetic_case_contrasts": 64,
+  "frozen_unbundled_parity_controls": 16,
+  "model_calls": 0,
+  "gpu_calls": 0,
+  "corpus_rows": 0,
+  "sha256": {
+    "src/main.rs": "fd023a91259d70b7a767e382f3117e85d440f3dc524af70f2d90430b69fec193",
+    "src/checks.rs": "38f4d6f382237ea0f3fd3d1a8c85c967eb315597ccd94956fd3da06bae7b26e8",
+    "run.sh": "1ddc89ddf56a5f2b3881cd9150724567d93696b9d7fcc6109312d03f3920dece",
+    "tests.log": "9a2bd0dc310eedec671217f8e537f15aff6208a17a79f91be0190fd18d5c5ef1",
+    "synthetic-grade/summary.json": "c9579e4e9f66f83bbbf50109ed4be3e6f1464a2d8e1279e6e9beb7f8093edfc7",
+    "members.sha256": "ab4f47695da6c59fedfc8a0d07818828565ffe1e65005bfd4e5da082b4d28b39"
+  },
+  "trained_grade": "NOT_RUN",
+  "prose_review": "NOT_RUN"
+}

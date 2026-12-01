@@ -1,0 +1,1859 @@
+{
+  "schema": "uor-r4.4411-train-source-credit-feasibility/1",
+  "cohort": "train",
+  "packet_members_sha256": "e0981a016038053231a5818f27d6ac5c3b354c470d0435fe0e43041f30b6a9a1",
+  "all": {
+    "articles": 24,
+    "histories": 96,
+    "equal_width_articles": 4,
+    "equal_width_and_edited_earlier": 3,
+    "equal_width_and_edited_later": 1,
+    "relative_site_is_earlier": 48,
+    "relative_site_is_later": 48,
+    "source_addresses_preserved_on_edit": 24,
+    "question_reverses_signed_site_displacement": 24,
+    "same_question_lengths": 1,
+    "same_cross_question_target_lengths": 7,
+    "target_lengths_unchanged_on_edit": 24,
+    "prompt_lengths_unchanged_on_edit": 24,
+    "matches": {
+      "version_absolute_omitted_positions": 24,
+      "version_omitted_opening_lags": 1,
+      "version_site_by_answer_offset": 7,
+      "version_site_by_absolute_loss": 0,
+      "version_site_by_eos_offset": 7,
+      "version_site_by_absolute_eos": 1
+    },
+    "target_events": 654,
+    "eos_events": 96,
+    "opportunities": {
+      "asked": 4224,
+      "rival": 3312,
+      "asked_lexical": 3724,
+      "rival_lexical": 2812,
+      "asked_eos": 500,
+      "rival_eos": 500
+    },
+    "omitted_target_total_equal": 7,
+    "omitted_target_total_asked_higher": 17,
+    "omitted_target_total_rival_higher": 0,
+    "question_prefix_length_delta_range": [
+      -20,
+      16
+    ],
+    "exchanged_target_length_diff_lanes": 68,
+    "source_gap_range": [
+      6,
+      288
+    ],
+    "signed_position_delta_histogram": [
+      {
+        "value": -288,
+        "count": 2
+      },
+      {
+        "value": -241,
+        "count": 2
+      },
+      {
+        "value": -226,
+        "count": 2
+      },
+      {
+        "value": -222,
+        "count": 2
+      },
+      {
+        "value": -196,
+        "count": 2
+      },
+      {
+        "value": -182,
+        "count": 2
+      },
+      {
+        "value": -178,
+        "count": 2
+      },
+      {
+        "value": -139,
+        "count": 2
+      },
+      {
+        "value": -117,
+        "count": 2
+      },
+      {
+        "value": -99,
+        "count": 2
+      },
+      {
+        "value": -98,
+        "count": 4
+      },
+      {
+        "value": -95,
+        "count": 2
+      },
+      {
+        "value": -82,
+        "count": 2
+      },
+      {
+        "value": -63,
+        "count": 2
+      },
+      {
+        "value": -45,
+        "count": 2
+      },
+      {
+        "value": -33,
+        "count": 2
+      },
+      {
+        "value": -24,
+        "count": 2
+      },
+      {
+        "value": -20,
+        "count": 2
+      },
+      {
+        "value": -11,
+        "count": 2
+      },
+      {
+        "value": -10,
+        "count": 2
+      },
+      {
+        "value": -7,
+        "count": 4
+      },
+      {
+        "value": -6,
+        "count": 2
+      },
+      {
+        "value": 6,
+        "count": 2
+      },
+      {
+        "value": 7,
+        "count": 4
+      },
+      {
+        "value": 10,
+        "count": 2
+      },
+      {
+        "value": 11,
+        "count": 2
+      },
+      {
+        "value": 20,
+        "count": 2
+      },
+      {
+        "value": 24,
+        "count": 2
+      },
+      {
+        "value": 33,
+        "count": 2
+      },
+      {
+        "value": 45,
+        "count": 2
+      },
+      {
+        "value": 63,
+        "count": 2
+      },
+      {
+        "value": 82,
+        "count": 2
+      },
+      {
+        "value": 95,
+        "count": 2
+      },
+      {
+        "value": 98,
+        "count": 4
+      },
+      {
+        "value": 99,
+        "count": 2
+      },
+      {
+        "value": 117,
+        "count": 2
+      },
+      {
+        "value": 139,
+        "count": 2
+      },
+      {
+        "value": 178,
+        "count": 2
+      },
+      {
+        "value": 182,
+        "count": 2
+      },
+      {
+        "value": 196,
+        "count": 2
+      },
+      {
+        "value": 222,
+        "count": 2
+      },
+      {
+        "value": 226,
+        "count": 2
+      },
+      {
+        "value": 241,
+        "count": 2
+      },
+      {
+        "value": 288,
+        "count": 2
+      }
+    ]
+  },
+  "equal_width": {
+    "articles": 4,
+    "histories": 16,
+    "equal_width_articles": 4,
+    "equal_width_and_edited_earlier": 3,
+    "equal_width_and_edited_later": 1,
+    "relative_site_is_earlier": 8,
+    "relative_site_is_later": 8,
+    "source_addresses_preserved_on_edit": 4,
+    "question_reverses_signed_site_displacement": 4,
+    "same_question_lengths": 0,
+    "same_cross_question_target_lengths": 4,
+    "target_lengths_unchanged_on_edit": 4,
+    "prompt_lengths_unchanged_on_edit": 4,
+    "matches": {
+      "version_absolute_omitted_positions": 4,
+      "version_omitted_opening_lags": 0,
+      "version_site_by_answer_offset": 4,
+      "version_site_by_absolute_loss": 0,
+      "version_site_by_eos_offset": 4,
+      "version_site_by_absolute_eos": 0
+    },
+    "target_events": 96,
+    "eos_events": 16,
+    "opportunities": {
+      "asked": 384,
+      "rival": 384,
+      "asked_lexical": 320,
+      "rival_lexical": 320,
+      "asked_eos": 64,
+      "rival_eos": 64
+    },
+    "omitted_target_total_equal": 4,
+    "omitted_target_total_asked_higher": 0,
+    "omitted_target_total_rival_higher": 0,
+    "question_prefix_length_delta_range": [
+      -9,
+      5
+    ],
+    "exchanged_target_length_diff_lanes": 0,
+    "source_gap_range": [
+      7,
+      182
+    ],
+    "signed_position_delta_histogram": [
+      {
+        "value": -182,
+        "count": 2
+      },
+      {
+        "value": -139,
+        "count": 2
+      },
+      {
+        "value": -7,
+        "count": 4
+      },
+      {
+        "value": 7,
+        "count": 4
+      },
+      {
+        "value": 139,
+        "count": 2
+      },
+      {
+        "value": 182,
+        "count": 2
+      }
+    ]
+  },
+  "unequal_width": {
+    "articles": 20,
+    "histories": 80,
+    "equal_width_articles": 0,
+    "equal_width_and_edited_earlier": 0,
+    "equal_width_and_edited_later": 0,
+    "relative_site_is_earlier": 40,
+    "relative_site_is_later": 40,
+    "source_addresses_preserved_on_edit": 20,
+    "question_reverses_signed_site_displacement": 20,
+    "same_question_lengths": 1,
+    "same_cross_question_target_lengths": 3,
+    "target_lengths_unchanged_on_edit": 20,
+    "prompt_lengths_unchanged_on_edit": 20,
+    "matches": {
+      "version_absolute_omitted_positions": 20,
+      "version_omitted_opening_lags": 1,
+      "version_site_by_answer_offset": 3,
+      "version_site_by_absolute_loss": 0,
+      "version_site_by_eos_offset": 3,
+      "version_site_by_absolute_eos": 1
+    },
+    "target_events": 558,
+    "eos_events": 80,
+    "opportunities": {
+      "asked": 3840,
+      "rival": 2928,
+      "asked_lexical": 3404,
+      "rival_lexical": 2492,
+      "asked_eos": 436,
+      "rival_eos": 436
+    },
+    "omitted_target_total_equal": 3,
+    "omitted_target_total_asked_higher": 17,
+    "omitted_target_total_rival_higher": 0,
+    "question_prefix_length_delta_range": [
+      -20,
+      16
+    ],
+    "exchanged_target_length_diff_lanes": 68,
+    "source_gap_range": [
+      6,
+      288
+    ],
+    "signed_position_delta_histogram": [
+      {
+        "value": -288,
+        "count": 2
+      },
+      {
+        "value": -241,
+        "count": 2
+      },
+      {
+        "value": -226,
+        "count": 2
+      },
+      {
+        "value": -222,
+        "count": 2
+      },
+      {
+        "value": -196,
+        "count": 2
+      },
+      {
+        "value": -178,
+        "count": 2
+      },
+      {
+        "value": -117,
+        "count": 2
+      },
+      {
+        "value": -99,
+        "count": 2
+      },
+      {
+        "value": -98,
+        "count": 4
+      },
+      {
+        "value": -95,
+        "count": 2
+      },
+      {
+        "value": -82,
+        "count": 2
+      },
+      {
+        "value": -63,
+        "count": 2
+      },
+      {
+        "value": -45,
+        "count": 2
+      },
+      {
+        "value": -33,
+        "count": 2
+      },
+      {
+        "value": -24,
+        "count": 2
+      },
+      {
+        "value": -20,
+        "count": 2
+      },
+      {
+        "value": -11,
+        "count": 2
+      },
+      {
+        "value": -10,
+        "count": 2
+      },
+      {
+        "value": -6,
+        "count": 2
+      },
+      {
+        "value": 6,
+        "count": 2
+      },
+      {
+        "value": 10,
+        "count": 2
+      },
+      {
+        "value": 11,
+        "count": 2
+      },
+      {
+        "value": 20,
+        "count": 2
+      },
+      {
+        "value": 24,
+        "count": 2
+      },
+      {
+        "value": 33,
+        "count": 2
+      },
+      {
+        "value": 45,
+        "count": 2
+      },
+      {
+        "value": 63,
+        "count": 2
+      },
+      {
+        "value": 82,
+        "count": 2
+      },
+      {
+        "value": 95,
+        "count": 2
+      },
+      {
+        "value": 98,
+        "count": 4
+      },
+      {
+        "value": 99,
+        "count": 2
+      },
+      {
+        "value": 117,
+        "count": 2
+      },
+      {
+        "value": 178,
+        "count": 2
+      },
+      {
+        "value": 196,
+        "count": 2
+      },
+      {
+        "value": 222,
+        "count": 2
+      },
+      {
+        "value": 226,
+        "count": 2
+      },
+      {
+        "value": 241,
+        "count": 2
+      },
+      {
+        "value": 288,
+        "count": 2
+      }
+    ]
+  },
+  "equal_width_article_ordinals": [
+    5,
+    8,
+    17,
+    19
+  ],
+  "equal_target_length_article_ordinals": [
+    2,
+    5,
+    8,
+    12,
+    17,
+    19,
+    20
+  ],
+  "articles": [
+    {
+      "article": 1,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 117,
+      "source_starts_by_version": [
+        [
+          27,
+          144
+        ],
+        [
+          27,
+          144
+        ]
+      ],
+      "widths_by_version": [
+        [
+          12,
+          4
+        ],
+        [
+          12,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -11,
+        -11
+      ],
+      "target_lengths": [
+        13,
+        6,
+        13,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 360,
+        "rival": 248,
+        "asked_lexical": 328,
+        "rival_lexical": 216,
+        "asked_eos": 32,
+        "rival_eos": 32
+      }
+    },
+    {
+      "article": 2,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 33,
+      "source_starts_by_version": [
+        [
+          68,
+          101
+        ],
+        [
+          68,
+          101
+        ]
+      ],
+      "widths_by_version": [
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -20,
+        -20
+      ],
+      "target_lengths": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": true,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": true,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": true,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 108,
+        "rival": 108,
+        "asked_lexical": 90,
+        "rival_lexical": 90,
+        "asked_eos": 18,
+        "rival_eos": 18
+      }
+    },
+    {
+      "article": 3,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 11,
+      "source_starts_by_version": [
+        [
+          17,
+          28
+        ],
+        [
+          17,
+          28
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        10,
+        10
+      ],
+      "target_lengths": [
+        6,
+        2,
+        6,
+        2
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 52,
+        "rival": 28,
+        "asked_lexical": 42,
+        "rival_lexical": 18,
+        "asked_eos": 10,
+        "rival_eos": 10
+      }
+    },
+    {
+      "article": 4,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 95,
+      "source_starts_by_version": [
+        [
+          293,
+          388
+        ],
+        [
+          293,
+          388
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          14
+        ],
+        [
+          4,
+          14
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -2,
+        -2
+      ],
+      "target_lengths": [
+        6,
+        15,
+        6,
+        15
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 468,
+        "rival": 288,
+        "asked_lexical": 432,
+        "rival_lexical": 252,
+        "asked_eos": 36,
+        "rival_eos": 36
+      }
+    },
+    {
+      "article": 5,
+      "edited_slot": 0,
+      "equal_source_width": true,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 139,
+      "source_starts_by_version": [
+        [
+          21,
+          160
+        ],
+        [
+          21,
+          160
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -9,
+        -9
+      ],
+      "target_lengths": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": true,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": true,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": true,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 96,
+        "rival": 96,
+        "asked_lexical": 80,
+        "rival_lexical": 80,
+        "asked_eos": 16,
+        "rival_eos": 16
+      }
+    },
+    {
+      "article": 6,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 196,
+      "source_starts_by_version": [
+        [
+          5,
+          201
+        ],
+        [
+          5,
+          201
+        ]
+      ],
+      "widths_by_version": [
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        15,
+        15
+      ],
+      "target_lengths": [
+        11,
+        6,
+        11,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 268,
+        "rival": 208,
+        "asked_lexical": 240,
+        "rival_lexical": 180,
+        "asked_eos": 28,
+        "rival_eos": 28
+      }
+    },
+    {
+      "article": 7,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 82,
+      "source_starts_by_version": [
+        [
+          84,
+          166
+        ],
+        [
+          84,
+          166
+        ]
+      ],
+      "widths_by_version": [
+        [
+          14,
+          4
+        ],
+        [
+          14,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        0,
+        0
+      ],
+      "target_lengths": [
+        15,
+        6,
+        15,
+        6
+      ],
+      "same_question_lengths": true,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": true,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 468,
+        "rival": 288,
+        "asked_lexical": 432,
+        "rival_lexical": 252,
+        "asked_eos": 36,
+        "rival_eos": 36
+      }
+    },
+    {
+      "article": 8,
+      "edited_slot": 0,
+      "equal_source_width": true,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 182,
+      "source_starts_by_version": [
+        [
+          26,
+          208
+        ],
+        [
+          26,
+          208
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -4,
+        -4
+      ],
+      "target_lengths": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": true,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": true,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": true,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 96,
+        "rival": 96,
+        "asked_lexical": 80,
+        "rival_lexical": 80,
+        "asked_eos": 16,
+        "rival_eos": 16
+      }
+    },
+    {
+      "article": 9,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 63,
+      "source_starts_by_version": [
+        [
+          131,
+          194
+        ],
+        [
+          131,
+          194
+        ]
+      ],
+      "widths_by_version": [
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -9,
+        -9
+      ],
+      "target_lengths": [
+        8,
+        6,
+        8,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 160,
+        "rival": 148,
+        "asked_lexical": 138,
+        "rival_lexical": 126,
+        "asked_eos": 22,
+        "rival_eos": 22
+      }
+    },
+    {
+      "article": 10,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 288,
+      "source_starts_by_version": [
+        [
+          22,
+          310
+        ],
+        [
+          22,
+          310
+        ]
+      ],
+      "widths_by_version": [
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -1,
+        -1
+      ],
+      "target_lengths": [
+        14,
+        6,
+        14,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 412,
+        "rival": 268,
+        "asked_lexical": 378,
+        "rival_lexical": 234,
+        "asked_eos": 34,
+        "rival_eos": 34
+      }
+    },
+    {
+      "article": 11,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 178,
+      "source_starts_by_version": [
+        [
+          13,
+          191
+        ],
+        [
+          13,
+          191
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        16,
+        16
+      ],
+      "target_lengths": [
+        6,
+        4,
+        6,
+        4
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 72,
+        "rival": 68,
+        "asked_lexical": 58,
+        "rival_lexical": 54,
+        "asked_eos": 14,
+        "rival_eos": 14
+      }
+    },
+    {
+      "article": 12,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 241,
+      "source_starts_by_version": [
+        [
+          61,
+          302
+        ],
+        [
+          61,
+          302
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        1,
+        1
+      ],
+      "target_lengths": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": true,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": true,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": true,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 108,
+        "rival": 108,
+        "asked_lexical": 90,
+        "rival_lexical": 90,
+        "asked_eos": 18,
+        "rival_eos": 18
+      }
+    },
+    {
+      "article": 13,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 226,
+      "source_starts_by_version": [
+        [
+          74,
+          300
+        ],
+        [
+          74,
+          300
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        16,
+        16
+      ],
+      "target_lengths": [
+        6,
+        3,
+        6,
+        3
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 60,
+        "rival": 48,
+        "asked_lexical": 48,
+        "rival_lexical": 36,
+        "asked_eos": 12,
+        "rival_eos": 12
+      }
+    },
+    {
+      "article": 14,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 10,
+      "source_starts_by_version": [
+        [
+          125,
+          135
+        ],
+        [
+          125,
+          135
+        ]
+      ],
+      "widths_by_version": [
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -3,
+        -3
+      ],
+      "target_lengths": [
+        9,
+        6,
+        9,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 192,
+        "rival": 168,
+        "asked_lexical": 168,
+        "rival_lexical": 144,
+        "asked_eos": 24,
+        "rival_eos": 24
+      }
+    },
+    {
+      "article": 15,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 99,
+      "source_starts_by_version": [
+        [
+          25,
+          124
+        ],
+        [
+          25,
+          124
+        ]
+      ],
+      "widths_by_version": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        1,
+        1
+      ],
+      "target_lengths": [
+        3,
+        6,
+        3,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 60,
+        "rival": 48,
+        "asked_lexical": 48,
+        "rival_lexical": 36,
+        "asked_eos": 12,
+        "rival_eos": 12
+      }
+    },
+    {
+      "article": 16,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 24,
+      "source_starts_by_version": [
+        [
+          168,
+          192
+        ],
+        [
+          168,
+          192
+        ]
+      ],
+      "widths_by_version": [
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -4,
+        -4
+      ],
+      "target_lengths": [
+        7,
+        6,
+        7,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 132,
+        "rival": 128,
+        "asked_lexical": 112,
+        "rival_lexical": 108,
+        "asked_eos": 20,
+        "rival_eos": 20
+      }
+    },
+    {
+      "article": 17,
+      "edited_slot": 0,
+      "equal_source_width": true,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 7,
+      "source_starts_by_version": [
+        [
+          100,
+          107
+        ],
+        [
+          100,
+          107
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -8,
+        -8
+      ],
+      "target_lengths": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": true,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": true,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": true,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 96,
+        "rival": 96,
+        "asked_lexical": 80,
+        "rival_lexical": 80,
+        "asked_eos": 16,
+        "rival_eos": 16
+      }
+    },
+    {
+      "article": 18,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 98,
+      "source_starts_by_version": [
+        [
+          116,
+          214
+        ],
+        [
+          116,
+          214
+        ]
+      ],
+      "widths_by_version": [
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        4,
+        4
+      ],
+      "target_lengths": [
+        10,
+        6,
+        10,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": true,
+      "opportunities": {
+        "asked": 228,
+        "rival": 188,
+        "asked_lexical": 202,
+        "rival_lexical": 162,
+        "asked_eos": 26,
+        "rival_eos": 26
+      }
+    },
+    {
+      "article": 19,
+      "edited_slot": 1,
+      "equal_source_width": true,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 7,
+      "source_starts_by_version": [
+        [
+          319,
+          326
+        ],
+        [
+          319,
+          326
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        5,
+        5
+      ],
+      "target_lengths": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": true,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": true,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": true,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 96,
+        "rival": 96,
+        "asked_lexical": 80,
+        "rival_lexical": 80,
+        "asked_eos": 16,
+        "rival_eos": 16
+      }
+    },
+    {
+      "article": 20,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 6,
+      "source_starts_by_version": [
+        [
+          51,
+          57
+        ],
+        [
+          51,
+          57
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        5,
+        5
+      ],
+      "target_lengths": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": true,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": true,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": true,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 108,
+        "rival": 108,
+        "asked_lexical": 90,
+        "rival_lexical": 90,
+        "asked_eos": 18,
+        "rival_eos": 18
+      }
+    },
+    {
+      "article": 21,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 20,
+      "source_starts_by_version": [
+        [
+          11,
+          31
+        ],
+        [
+          11,
+          31
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        2,
+        2
+      ],
+      "target_lengths": [
+        6,
+        3,
+        6,
+        3
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 60,
+        "rival": 48,
+        "asked_lexical": 48,
+        "rival_lexical": 36,
+        "asked_eos": 12,
+        "rival_eos": 12
+      }
+    },
+    {
+      "article": 22,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 45,
+      "source_starts_by_version": [
+        [
+          137,
+          182
+        ],
+        [
+          137,
+          182
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        6,
+        6
+      ],
+      "target_lengths": [
+        6,
+        11,
+        6,
+        11
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 268,
+        "rival": 208,
+        "asked_lexical": 240,
+        "rival_lexical": 180,
+        "asked_eos": 28,
+        "rival_eos": 28
+      }
+    },
+    {
+      "article": 23,
+      "edited_slot": 0,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 222,
+      "source_starts_by_version": [
+        [
+          11,
+          233
+        ],
+        [
+          11,
+          233
+        ]
+      ],
+      "widths_by_version": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        16,
+        16
+      ],
+      "target_lengths": [
+        6,
+        4,
+        6,
+        4
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 64,
+        "rival": 56,
+        "asked_lexical": 52,
+        "rival_lexical": 44,
+        "asked_eos": 12,
+        "rival_eos": 12
+      }
+    },
+    {
+      "article": 24,
+      "edited_slot": 1,
+      "equal_source_width": false,
+      "source_positions_unchanged_on_edit": true,
+      "question_reverses_signed_source_displacement": true,
+      "source_gap": 98,
+      "source_starts_by_version": [
+        [
+          11,
+          109
+        ],
+        [
+          11,
+          109
+        ]
+      ],
+      "widths_by_version": [
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "question_prefix_length_delta_q1_minus_q0": [
+        -1,
+        -1
+      ],
+      "target_lengths": [
+        9,
+        6,
+        9,
+        6
+      ],
+      "same_question_lengths": false,
+      "same_cross_question_target_lengths": false,
+      "target_lengths_unchanged_on_edit": true,
+      "prompt_lengths_unchanged_on_edit": true,
+      "same_omitted_source_positions": true,
+      "same_omitted_opening_lags": false,
+      "same_omitted_site_by_answer_offset": false,
+      "same_omitted_site_by_absolute_loss": false,
+      "same_omitted_site_by_eos_offset": false,
+      "same_omitted_site_by_absolute_eos": false,
+      "opportunities": {
+        "asked": 192,
+        "rival": 168,
+        "asked_lexical": 168,
+        "rival_lexical": 144,
+        "asked_eos": 24,
+        "rival_eos": 24
+      }
+    }
+  ]
+}
