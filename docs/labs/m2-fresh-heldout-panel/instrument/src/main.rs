@@ -54,7 +54,8 @@ fn main() -> Result<(), String> {
     // `--literals FILE`: the panel is built from that literal set (kept
     // outside git), encoded with the pinned tokenizer, checked against the
     // 74 historical and the 34 `FRESH256_*` literals, and required to sit
-    // inside the reader grammar's published forms.
+    // inside the reader grammar's published forms, unless the file also
+    // carries the drawer's own `queries` (then the count is only reported).
     let literals = match args.iter().position(|a| a == "--literals") {
         Some(pos) => {
             let path = args
@@ -79,7 +80,11 @@ fn main() -> Result<(), String> {
             let grammar: serde_json::Value = serde_json::from_slice(&grammar_bytes)
                 .map_err(|e| format!("{}: {e}", grammar_path.display()))?;
             let outside = cases_outside_reader_grammar(&grammar, &bundle)?;
-            if outside != 0 {
+            // The reader grammar publishes `m2-fresh256`'s own twelve
+            // questions, so a set carrying the drawer's own wordings is
+            // outside it by design (the reader line is dropped, D92/D93):
+            // its count is reported, not enforced.
+            if outside != 0 && set.queries.is_none() {
                 return Err(format!(
                     "{outside} cases are outside the reader grammar's published forms"
                 ));

@@ -94,6 +94,18 @@ pub struct LiteralSet {
     pub len4: Vec<String>,
     pub len8: Vec<String>,
     pub update_init: Vec<String>,
+    /// Six job and six home question wordings written by the drawer. Absent:
+    /// the registered `CURRENT_JOB_QUERIES` / `CURRENT_HOME_QUERIES`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub queries: Option<QuerySet>,
+}
+
+/// A drawer's own question wordings: `job` asks the job, `home` the home.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct QuerySet {
+    pub job: Vec<String>,
+    pub home: Vec<String>,
 }
 
 impl LiteralSet {
@@ -105,6 +117,7 @@ impl LiteralSet {
             len4: own(&FRESH256_LEN4),
             len8: own(&FRESH256_LEN8),
             update_init: own(&FRESH256_UPDATE_INIT),
+            queries: None,
         }
     }
 
@@ -147,7 +160,21 @@ impl LiteralSet {
         if self.all().len() != 34 {
             return Err("a literal appears twice in the set".to_string());
         }
+        if let Some(q) = &self.queries {
+            q.check_shape()?;
+        }
         Ok(())
+    }
+
+    /// The wording asked for `relation` ("job" or "home") at `query_index`:
+    /// the drawer's own when the set carries them, else the registered ones.
+    pub fn query_text(&self, relation: &str, query_index: usize) -> Result<String, String> {
+        match (&self.queries, relation) {
+            (Some(q), "job") => Ok(q.job[query_index % q.job.len()].clone()),
+            (Some(q), "home") => Ok(q.home[query_index % q.home.len()].clone()),
+            (None, "job" | "home") => Ok(supported_wire(relation, "query", "", query_index)?.text),
+            _ => Err(format!("unsupported query relation {relation}")),
+        }
     }
 
     /// Every literal of the set, once.
@@ -159,6 +186,50 @@ impl LiteralSet {
             .chain(&self.update_init)
             .cloned()
             .collect()
+    }
+}
+
+impl QuerySet {
+    /// Six wordings per role; each one line of printable ASCII that starts
+    /// with a capital letter, ends in `?` or `.`, and has no doubled space;
+    /// all twelve distinct; none equal (ignoring case) to a registered
+    /// `m2-fresh256` wording.
+    pub fn check_shape(&self) -> Result<(), String> {
+        let registered: BTreeSet<String> = CURRENT_JOB_QUERIES
+            .iter()
+            .chain(CURRENT_HOME_QUERIES.iter())
+            .map(|s| s.to_ascii_lowercase())
+            .collect();
+        let mut seen = BTreeSet::new();
+        for (name, list) in [("job", &self.job), ("home", &self.home)] {
+            if list.len() != 6 {
+                return Err(format!(
+                    "queries.{name}: {} wordings, expected 6",
+                    list.len()
+                ));
+            }
+            for (at, text) in list.iter().enumerate() {
+                let ok = (4..=120).contains(&text.len())
+                    && text.bytes().all(|b| (0x20..=0x7e).contains(&b))
+                    && text.starts_with(|c: char| c.is_ascii_uppercase())
+                    && (text.ends_with('?') || text.ends_with('.'))
+                    && !text.contains("  ");
+                if !ok {
+                    return Err(format!(
+                        "queries.{name}[{at}]: not one line of printable ASCII starting with a capital and ending in ? or ."
+                    ));
+                }
+                if registered.contains(&text.to_ascii_lowercase()) {
+                    return Err(format!(
+                        "queries.{name}[{at}]: a registered m2-fresh256 wording"
+                    ));
+                }
+                if !seen.insert(text.to_ascii_lowercase()) {
+                    return Err(format!("queries.{name}[{at}]: a wording appears twice"));
+                }
+            }
+        }
+        Ok(())
     }
 }
 
@@ -1095,10 +1166,16 @@ pub fn generate_m2_fresh256_panel_from(
                     after.push(if swapped { h.clone() } else { j.clone() });
                 }
                 for query_index in [block % 6, (block + 3) % 6] {
-                    let queries = vec![
-                        supported_wire("job", "query", "", query_index)?,
-                        supported_wire("home", "query", "", query_index)?,
-                    ];
+                    let query_wire = |relation: &str| -> Result<Wire, String> {
+                        let text = set.query_text(relation, query_index)?;
+                        Ok(Wire {
+                            text: text.clone(),
+                            relation: relation.to_string(),
+                            act: "query".to_string(),
+                            template: Some(text),
+                        })
+                    };
+                    let queries = vec![query_wire("job")?, query_wire("home")?];
                     let base_id = format!(
                         "diverse-{stratum}-{selected:02}-swap{}-q{query_index}",
                         usize::from(swapped)
@@ -2197,6 +2274,36 @@ mod tests {
         let control = grade_reader_replies(&tok, &bundle, &swapped).expect("grade");
         assert_eq!((control.complete, control.pairs_both_complete_distinct), (0, 0));
         assert!(swap_pair_replies(&replies[1..]).is_err());
+    }
+
+    /// A set carrying its own `queries` puts exactly those wordings in the
+    /// panel's question turns (six per role, balanced), still passes every
+    /// literal check, and refuses a wording `m2-fresh256` already asks.
+    #[test]
+    fn a_set_with_its_own_queries_asks_them() {
+        let root = repo_root();
+        let tok = load_pinned_byte_bpe_tokenizer(&root).expect("tokenizer");
+        let real = real_encoder(&tok);
+        let own = |p: &str| (0..6).map(|i| format!("{p} {i}?")).collect::<Vec<_>>();
+        let mut set = LiteralSet::fresh256();
+        set.queries = Some(QuerySet { job: own("Job wording"), home: own("Home wording") });
+        let bundle = generate_m2_fresh256_panel_from(&set, &real, Some("test")).expect("bundle");
+        verify_m2_fresh256_panel_from(&root, &bundle, &set, &real, &[]).expect("verify");
+        let inputs: ProbeInputs = serde_json::from_slice(&bundle.inputs_json).expect("inputs");
+        let mut asked: BTreeMap<Vec<u32>, usize> = BTreeMap::new();
+        for case in &inputs.cases {
+            *asked.entry(case.query_ids.clone()).or_default() += 1;
+        }
+        let expected: BTreeSet<Vec<u32>> = own("Job wording")
+            .iter()
+            .chain(own("Home wording").iter())
+            .map(|q| tok.encode(q))
+            .collect();
+        assert_eq!(asked.keys().cloned().collect::<BTreeSet<_>>(), expected);
+        assert!(asked.values().all(|&n| n >= 16), "{asked:?}");
+
+        set.queries.as_mut().unwrap().home[2] = "What is my current residence?".to_string();
+        assert!(set.check_shape().unwrap_err().contains("registered m2-fresh256 wording"));
     }
 
     /// A set given as a file is checked through the real tokenizer against
