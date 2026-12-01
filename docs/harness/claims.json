@@ -76,6 +76,13 @@
     "lab": "codex",
     "note": ""
   },
+  "codex/filemap-existing-dirs": {
+    "branch": "codex/filemap-existing-dirs",
+    "claimed_at": "2026-12-01T12:21:41-05:00",
+    "head": "b36415a4c",
+    "lab": "deepseek",
+    "note": ""
+  },
   "codex/fresh-boundary-validity": {
     "branch": "codex/fresh-boundary-validity",
     "claimed_at": "2026-11-19T00:00:33-05:00",
