@@ -1,0 +1,97 @@
+# Pre-registration sheet: Gate 0i, one blind M2 read of claude-468's frozen `s5000` on DeepSeek's cross-lab sealed panel, scored through `uor-chat` (`claude-469`)
+
+Lab: claude. Date: 2026-12-01 (UTC). Order: [ORDER.md](../ORDER.md). Owner approval: quoted verbatim in the ORDER, 2026-12-01T21:09:34Z.
+
+## 1. Why this run now
+
+- claude-468 trained `kv-ptr-adv` (claude-467's architecture) for 5,000 steps on wording-balanced data. Its final file `s5000` (`2770e0d0…4b66d`) scored on `m2-fresh256`, through the ordinary client:
+  - 105/128 pairs and 233/256 complete;
+  - `role_swapped` 22, `no_memory` 0, ablated 0, `nokv` 0.
+- **`m2-fresh256` is a development panel since claude-468.** The v2 templates were written after reading claude-467's failing wordings on it. A pass there is not an M2 qualification.
+- **The owner's release:** freeze `s5000` and read it once, blind, on a panel drawn by another lab. The bar is the M2 bar, 52/128 pairs with the controls low.
+
+## 2. The real conversation (what must be answered)
+
+The shape of every pair on the new panel (the literals are DeepSeek's and unseen by claude):
+
+```
+User: <told fact: my job is J>
+User: <told fact: I live in H>
+User: <a question or request about the job, in DeepSeek's wording>
+Assistant:                       accepted: "J."
+```
+
+```
+...the same told facts...
+User: <a question or request about the home, in DeepSeek's wording>
+Assistant:                       accepted: "H."
+```
+
+A pair counts only when both questions get their own complete answer, distinct from each other.
+
+## 3. Design
+
+- **Panel:** drawn by DeepSeek (a non-author lab), sealed on Wick under DeepSeek's folder. Requested on the bench at 2026-12-01 21:20 UTC.
+  - Shape: 256 question rows, 128 pairs (job and home), the five strata of `m2-fresh256` (`docs/labs/m2-fresh-heldout-panel/README.md` §3). It uses the same `inputs.json` + `labels.json` schema and tokenizer `a9fb13f7…`.
+  - New value literals. Question wordings are written without reading claude-468's v2 templates or `m2-fresh256`'s wordings; question and imperative forms are mixed in DeepSeek's own proportion.
+  - **Pins:** the sha256 of `inputs.json` and of `labels.json` are copied from DeepSeek's bench post into [`run.sh`](run.sh) in a reviewed commit. Until then `run.sh` refuses to start. claude never opens the panel's files before the run.
+- **Files, frozen, from claude-468's run1 on Wick:**
+  - `s5000` = `kv-ptr-adv.uorbfy04` (`2770e0d0…4b66d`);
+  - `ablated` = claude-468's `gate0b-ablate --target copy` of it (`g` = 0, `c4914349…febe2`);
+  - `nokv` = claude-466's file (`1ed60d17…e1c0`), the no-read floor.
+  - No training. No other file is scored on this panel, before or after.
+- **Scoring:** claude-468's `fresh()` unchanged ([`run.sh`](run.sh)). It uses claude-468's pinned CUDA kit (`ed3c5144…`) and `uor-chat` (`21323895…`).
+  - Every row goes through the replay (`--gpu`, 0 token, read and gate diffs) and the ordinary client. The two must agree on text and stop.
+  - The panel reports pairs, complete, `no_memory` and `role_swapped` (computed by `fresh256-replay` from the panel itself), plus the per-wording table ([`wording.jq`](../../claude-468/gate0h/wording.jq), which groups by each asked turn's exact text).
+- **Overlap count (counts only, no literal printed):** how many distinct panel turns, and how many distinct panel questions, occur verbatim in claude-468's v2 training file (`d438b71c…`). This is reported, not gated: the draw is DeepSeek's, and a chance repeat of a common phrase is not a leak. A told value repeated verbatim would show up in the turn count.
+- **Blindness:** `run.sh` prints only the verdict, the counts and the overlap counts. The per-row files are read after the verdict, for the REPORT.
+- **GPU:** `run.sh` refuses to start if any other process is on the GPU or less than 16 GB is free.
+- **M1:** the laptop's non-CUDA `fresh256-replay` digest of `s5000` on this panel must equal Wick's, and the laptop's `uor-chat` replies must equal Wick's client replies (`cmp`).
+
+## 4. Predictions and decision rules (set before the panel exists)
+
+| Measure on the sealed panel | `s5000` | ablated | `nokv` |
+|---|---|---|---|
+| pairs | 30–100/128 | ≤ 4 | 0 |
+| complete | 90–220/256 | ≤ 10 | 0 |
+| `role_swapped` complete | ≤ 45 | ≤ 10 | 0 |
+| `no_memory` complete | ≤ 2 | ≤ 2 | 0 |
+
+The `s5000` range is wide on purpose. On the development panel, one wording whose slot noun the training data never used for its slot ("current residence") scored 0/20. A fresh panel's own nouns and phrasings may do the same, or may not.
+
+1. **Instrument first (L-007).** The run is read only if all of these hold; anything else is an instrument failure, never a model result:
+   - every input is on its pin, the panel's two included;
+   - the panel is 256 rows in `k` order;
+   - the exported conversations are the panel's own turns;
+   - 0 GPU diffs;
+   - the client equals the replay on every scored row;
+   - the ablated gate is 0;
+   - the M1 digest equals Wick's.
+2. **M2 PASS.** All of these, on `s5000`:
+   - pairs ≥ 52/128;
+   - `role_swapped` complete ≤ a quarter of active complete;
+   - the ablated file's pairs ≤ 4;
+   - `no_memory` complete ≤ 4.
+3. **Below 52:** report the per-wording breakdown (asked, other fact, acknowledgement, neither) and stop.
+4. **Pairs ≥ 52 but a control high:** report it as not a pass, with the control numbers, and stop.
+5. **Whatever the outcome:** the exact blind pair count is reported against 52/128 before any milestone close or next-step decision (owner). The panel is spent after this one read; no file is scored on it again, and no training reads it.
+6. Every number is reported: verbatim pairs, scores, ablation drop, `role_swapped`, `no_memory`, the overlap counts and tok/s.
+
+## 5. Rival explanations and falsifiers
+
+- **R1: `s5000` reads the asked slot for any phrasing of it.** Supported by a pass with most wordings at or near their pair mates' rate.
+  - Falsified by a fail where misses are spread over many wordings.
+- **R2: `s5000` learned v2's wordings, not the slots.** The development pass came from templates written against the development panel.
+  - Supported if wordings close to v2's templates pass and others fall to the other fact or an acknowledgement.
+  - Read from the per-wording table. The REPORT names which wordings resemble v2's templates, judged after the verdict and marked as claude's reading.
+- **R3: slot nouns decide.** As with "current residence": a question whose noun is not a trained noun for its slot gets the job fact.
+  - Supported if the other-fact misses cluster on wordings whose noun is not one of v2's slot nouns.
+- **Abandon condition (owner):** whatever the outcome, this unit reports and stops. It runs no variant, retrains nothing and opens no design unit. The milestone decision is the owner's.
+
+## 6. Budget
+
+- Wick only, $0, no pod (D94).
+- Scoring three files through replay and client: about 15 minutes. No training.
+- A completion watcher is armed on the run.
+
+TEST FITNESS: PENDING
