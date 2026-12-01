@@ -40,7 +40,7 @@ test -f literals.json || { echo "no literals.json here"; exit 1; }
 jq -e . literals.json > /dev/null 2>&1 || { echo "literals.json is not JSON"; exit 1; }
 # grep -q exit: 0 found, 1 not found, >= 2 error (refuse)
 found_word() { grep -qiw -- "$1" "$2" 2>/dev/null; local r=$?; [ $r -ge 2 ] && fail "grep"; return $r; }
-found_text() { local r; tr 'A-Z' 'a-z' < "$2" | grep -qF -- "$1"; r=$?; [ $r -ge 2 ] && fail "grep"; return $r; }
+found_text() { grep -qiF -- "$1" "$2" 2>/dev/null; local r=$?; [ $r -ge 2 ] && fail "grep"; return $r; }
 J() { jq -r "$@" literals.json || fail "jq"; }
 bad=0
 jq -e '(keys == ["len2","len4","len8","queries","update_init"]) and (.len2|length)==10 and (.len4|length)==10 and (.len8|length)==10 and (.update_init|length)==4 and ((.queries|keys) == ["home","job"]) and (.queries.job|length)==6 and (.queries.home|length)==6 and ([.len2[],.len4[],.len8[],.update_init[],.queries[][]] | all(type == "string"))' literals.json > /dev/null 2>&1 \
