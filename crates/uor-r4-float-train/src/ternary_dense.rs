@@ -234,6 +234,131 @@ impl CustomOp2 for L1Scores {
 }
 
 
+thread_local! {
+    /// Use int8 (256-level) codes with dp4a for the dense core instead of ternary popcount.
+    static CORE_INT8: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+pub fn set_core_int8(on: bool) {
+    CORE_INT8.with(|c| c.set(on));
+}
+
+pub(crate) fn core_int8() -> bool {
+    CORE_INT8.with(std::cell::Cell::get)
+}
+
+/// The dense block's activation: ternary popcount by default, int8 when asked.
+pub(crate) fn dense_core(w: &Tensor, x: &Tensor) -> CResult<Tensor> {
+    if core_int8() {
+        w.apply_op2(x, DenseInt8)
+    } else {
+        dense(w, x)
+    }
+}
+
+struct DenseInt8;
+struct Int8GradW;
+struct Int8GradX;
+
+impl CustomOp2 for DenseInt8 {
+    fn name(&self) -> &'static str {
+        "dense-int8"
+    }
+
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> CResult<(CpuStorage, Shape)> {
+        candle_core::bail!("D24/D29: the int8 dense core is a CUDA training kernel")
+    }
+
+    #[cfg(feature = "cuda")]
+    fn cuda_fwd(
+        &self,
+        w: &candle_core::CudaStorage,
+        w_layout: &Layout,
+        x: &candle_core::CudaStorage,
+        x_layout: &Layout,
+    ) -> CResult<(candle_core::CudaStorage, Shape)> {
+        // The layer's forward is the readout's int8 dot with x as the query and W as the table.
+        cuda::int8_scores(x, x_layout, w, w_layout)
+    }
+
+    #[cfg(feature = "cuda")]
+    fn bwd(
+        &self,
+        w: &Tensor,
+        x: &Tensor,
+        _res: &Tensor,
+        grad: &Tensor,
+    ) -> CResult<(Option<Tensor>, Option<Tensor>)> {
+        let gw = w.apply_op3_no_bwd(x, grad, &Int8GradW)?;
+        let gx = w.apply_op3_no_bwd(x, grad, &Int8GradX)?;
+        Ok((Some(gw), Some(gx)))
+    }
+}
+
+impl CustomOp3 for Int8GradW {
+    fn name(&self) -> &'static str {
+        "int8-grad-w"
+    }
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> CResult<(CpuStorage, Shape)> {
+        candle_core::bail!("D24/D29: the int8 dense core is a CUDA training kernel")
+    }
+    #[cfg(feature = "cuda")]
+    fn cuda_fwd(
+        &self,
+        w: &candle_core::CudaStorage,
+        w_layout: &Layout,
+        x: &candle_core::CudaStorage,
+        x_layout: &Layout,
+        g: &candle_core::CudaStorage,
+        g_layout: &Layout,
+    ) -> CResult<(candle_core::CudaStorage, Shape)> {
+        cuda::int8_grad_w(w, w_layout, x, x_layout, g, g_layout)
+    }
+}
+
+impl CustomOp3 for Int8GradX {
+    fn name(&self) -> &'static str {
+        "int8-grad-x"
+    }
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> CResult<(CpuStorage, Shape)> {
+        candle_core::bail!("D24/D29: the int8 dense core is a CUDA training kernel")
+    }
+    #[cfg(feature = "cuda")]
+    fn cuda_fwd(
+        &self,
+        w: &candle_core::CudaStorage,
+        w_layout: &Layout,
+        x: &candle_core::CudaStorage,
+        x_layout: &Layout,
+        g: &candle_core::CudaStorage,
+        g_layout: &Layout,
+    ) -> CResult<(candle_core::CudaStorage, Shape)> {
+        cuda::int8_grad_x(w, w_layout, x, x_layout, g, g_layout)
+    }
+}
+
 #[cfg(feature = "cuda")]
 mod cuda {
     use candle_core::backend::BackendStorage;
@@ -503,6 +628,130 @@ mod cuda {
         Ok((
             CudaStorage::wrap_cuda_slice(out, device.clone()),
             Shape::from_dims(&[*b, *m]),
+        ))
+    }
+
+    /// Quantise a (rows, width) tensor to signed int8 with one scale per row.
+    fn quantise_rows(
+        device: &candle_core::CudaDevice,
+        storage: &CudaStorage,
+        layout: &Layout,
+        rows: usize,
+        k: usize,
+    ) -> CResult<(CudaSlice<i8>, CudaSlice<f32>)> {
+        let max = uninit::<f32>(device, rows)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "int8_rowmax",
+            (rows, 1, 1),
+            (THREADS, 1, 1),
+            &[Arg::F(f32_view(storage, layout)?), Arg::f(&max), Arg::U32(k as u32)],
+        )?;
+        let q = uninit::<i8>(device, rows * k)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "int8_quantise_rows",
+            (rows, 1, 1),
+            (THREADS, 1, 1),
+            &[
+                Arg::F(f32_view(storage, layout)?),
+                Arg::I8(q.as_view()),
+                Arg::f(&max),
+                Arg::U32(k as u32),
+            ],
+        )?;
+        Ok((q, max))
+    }
+
+    pub(super) fn int8_grad_w(
+        w: &CudaStorage,
+        w_layout: &Layout,
+        x: &CudaStorage,
+        x_layout: &Layout,
+        g: &CudaStorage,
+        g_layout: &Layout,
+    ) -> CResult<(CudaStorage, Shape)> {
+        let [m, k] = w_layout.shape().dims() else {
+            candle_core::bail!("the int8 core needs a (outputs, width) weight");
+        };
+        let [b, xk] = x_layout.shape().dims() else {
+            candle_core::bail!("the int8 core needs a (tokens, width) activation");
+        };
+        if k != xk || g_layout.shape().dims() != [*b, *m] {
+            candle_core::bail!("the int8 core's shapes disagree");
+        }
+        let device = &w.device;
+        let (w8, sw) = quantise_rows(device, w, w_layout, *m, *k)?;
+        let (x8, sx) = quantise_rows(device, x, x_layout, *b, *k)?;
+        let out = uninit::<f32>(device, m * k)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "int8_grad_weight_tiled",
+            (k.div_ceil(64), m.div_ceil(64), 1),
+            (16, 16, 1),
+            &[
+                Arg::I8(x8.as_view()),
+                Arg::f(&sx),
+                Arg::F(f32_view(g, g_layout)?),
+                Arg::U32(*b as u32),
+                Arg::U32(*k as u32),
+                Arg::f(&out),
+                Arg::U32(*m as u32),
+                Arg::f(&sw),
+            ],
+        )?;
+        Ok((
+            CudaStorage::wrap_cuda_slice(out, device.clone()),
+            Shape::from_dims(&[*m, *k]),
+        ))
+    }
+
+    pub(super) fn int8_grad_x(
+        w: &CudaStorage,
+        w_layout: &Layout,
+        x: &CudaStorage,
+        x_layout: &Layout,
+        g: &CudaStorage,
+        g_layout: &Layout,
+    ) -> CResult<(CudaStorage, Shape)> {
+        let [m, k] = w_layout.shape().dims() else {
+            candle_core::bail!("the int8 core needs a (outputs, width) weight");
+        };
+        let [b, xk] = x_layout.shape().dims() else {
+            candle_core::bail!("the int8 core needs a (tokens, width) activation");
+        };
+        if k != xk || g_layout.shape().dims() != [*b, *m] {
+            candle_core::bail!("the int8 core's shapes disagree");
+        }
+        let device = &w.device;
+        let (w8, sw) = quantise_rows(device, w, w_layout, *m, *k)?;
+        let out = uninit::<f32>(device, b * k)?;
+        launch_groups_prebuilt(
+            device,
+            TERNARY_DENSE_MODULE,
+            PTX,
+            "int8_grad_input_tiled",
+            (k.div_ceil(64), b.div_ceil(64), 1),
+            (16, 16, 1),
+            &[
+                Arg::I8(w8.as_view()),
+                Arg::f(&sw),
+                Arg::F(f32_view(g, g_layout)?),
+                Arg::U32(*m as u32),
+                Arg::f(&out),
+                Arg::U32(*k as u32),
+                Arg::U32(*b as u32),
+            ],
+        )?;
+        Ok((
+            CudaStorage::wrap_cuda_slice(out, device.clone()),
+            Shape::from_dims(&[*b, *k]),
         ))
     }
 

@@ -906,6 +906,9 @@ fn main() -> Result<()> {
             "--readout-popcount" => {
                 uor_r4_float_train::ternary_dense::set_readout_popcount(switch(&value)?)
             }
+            "--core-int8" => {
+                uor_r4_float_train::ternary_dense::set_core_int8(switch(&value)?)
+            }
             "--dense-mlp" => {
                 let hidden = number(&value)? as usize;
                 config.dense_mlp = hidden;

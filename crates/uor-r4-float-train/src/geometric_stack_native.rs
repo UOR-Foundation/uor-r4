@@ -2011,9 +2011,9 @@ impl StackModel {
             let width = *dims.last().ok_or_else(|| invalid("dense mlp needs a width"))?;
             let tokens = u.elem_count() / width;
             let flat = u.reshape((tokens, width))?;
-            let up = crate::ternary_dense::dense(p.layer(layer, "mlp.t_up.weight")?, &flat)?;
+            let up = crate::ternary_dense::dense_core(p.layer(layer, "mlp.t_up.weight")?, &flat)?;
             let up = up.relu()?;
-            let down = crate::ternary_dense::dense(p.layer(layer, "mlp.t_down.weight")?, &up)?;
+            let down = crate::ternary_dense::dense_core(p.layer(layer, "mlp.t_down.weight")?, &up)?;
             return Ok(down.reshape(dims)?);
         }
         let u = self.norm(p, x, &layer_name(layer, "mlp_norm.weight"))?;

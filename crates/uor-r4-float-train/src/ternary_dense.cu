@@ -380,3 +380,89 @@ extern "C" __global__ void int8_dot_scores(
     for (int i = 0; i < words4; ++i) acc = __dp4a(qi[i], vi[i], acc);
     out[(long long)tok * vocab + r] = sq[tok] * sv[r] * (float)acc / (float)width;
 }
+
+// ---- int8 core adjoints ---------------------------------------------------------------------
+// The dense layer's forward is the readout's int8 dot with the roles swapped (x is the query, W the
+// table), so it is already exact. These are its adjoints, tiled like the ternary versions but
+// decoding signed int8 with per-row scales instead of bitplanes.
+
+extern "C" __global__ void int8_grad_input_tiled(
+    const signed char* __restrict__ w8, const float* __restrict__ sw,
+    const float* __restrict__ g, int m_out, float* __restrict__ gx, int k, int batch
+) {
+    __shared__ float sW[TD_TM][TD_TK];
+    __shared__ float sG[TD_TB][TD_TM];
+    const int tx = threadIdx.x, ty = threadIdx.y;
+    const int b0 = blockIdx.y * TD_TB, k0 = blockIdx.x * TD_TK;
+    float acc[4][4];
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) acc[i][j] = 0.f;
+    for (int m0 = 0; m0 < m_out; m0 += TD_TM) {
+        for (int idx = ty * TD_TX + tx; idx < TD_TM * TD_TK; idx += TD_TX * TD_TY) {
+            const int mm = idx / TD_TK, kk = idx % TD_TK;
+            const int m = m0 + mm, kx = k0 + kk;
+            sW[mm][kk] = (m < m_out && kx < k)
+                ? sw[m] * (float)w8[(long long)m * k + kx] : 0.f;
+        }
+        for (int idx = ty * TD_TX + tx; idx < TD_TB * TD_TM; idx += TD_TX * TD_TY) {
+            const int bb = idx / TD_TM, mm = idx % TD_TM;
+            const int b = b0 + bb, m = m0 + mm;
+            sG[bb][mm] = (b < batch && m < m_out) ? g[(long long)b * m_out + m] : 0.f;
+        }
+        __syncthreads();
+        for (int mm = 0; mm < TD_TM; ++mm) {
+            float av[4], bv[4];
+            for (int i = 0; i < 4; ++i) av[i] = sG[ty * 4 + i][mm];
+            for (int j = 0; j < 4; ++j) bv[j] = sW[mm][tx * 4 + j];
+            for (int i = 0; i < 4; ++i)
+                for (int j = 0; j < 4; ++j) acc[i][j] += av[i] * bv[j];
+        }
+        __syncthreads();
+    }
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) {
+            const int b = b0 + ty * 4 + i, kx = k0 + tx * 4 + j;
+            if (b < batch && kx < k) gx[(long long)b * k + kx] = acc[i][j] / (float)k;
+        }
+}
+
+extern "C" __global__ void int8_grad_weight_tiled(
+    const signed char* __restrict__ x8, const float* __restrict__ sx,
+    const float* __restrict__ g, int batch, int k, float* __restrict__ gw,
+    int m_out, const float* __restrict__ sw
+) {
+    __shared__ float sX[TD_TM][TD_TK];
+    __shared__ float sG[TD_TB][TD_TM];
+    const int tx = threadIdx.x, ty = threadIdx.y;
+    const int m0 = blockIdx.y * TD_TB, k0 = blockIdx.x * TD_TK;
+    float acc[4][4];
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) acc[i][j] = 0.f;
+    for (int b0 = 0; b0 < batch; b0 += TD_TM) {
+        for (int idx = ty * TD_TX + tx; idx < TD_TM * TD_TK; idx += TD_TX * TD_TY) {
+            const int bb = idx / TD_TK, kk = idx % TD_TK;
+            const int b = b0 + bb, kx = k0 + kk;
+            sX[bb][kk] = (b < batch && kx < k)
+                ? sx[b] * (float)x8[(long long)b * k + kx] : 0.f;
+        }
+        for (int idx = ty * TD_TX + tx; idx < TD_TB * TD_TM; idx += TD_TX * TD_TY) {
+            const int mm = idx / TD_TM, bb = idx % TD_TM;
+            const int m = m0 + mm, b = b0 + bb;
+            sG[mm][bb] = (m < m_out && b < batch) ? g[(long long)b * m_out + m] : 0.f;
+        }
+        __syncthreads();
+        for (int bb = 0; bb < TD_TM; ++bb) {
+            float av[4], bv[4];
+            for (int i = 0; i < 4; ++i) av[i] = sG[ty * 4 + i][bb];
+            for (int j = 0; j < 4; ++j) bv[j] = sX[bb][tx * 4 + j];
+            for (int i = 0; i < 4; ++i)
+                for (int j = 0; j < 4; ++j) acc[i][j] += av[i] * bv[j];
+        }
+        __syncthreads();
+    }
+    for (int i = 0; i < 4; ++i)
+        for (int j = 0; j < 4; ++j) {
+            const int m = m0 + ty * 4 + i, kx = k0 + tx * 4 + j;
+            if (m < m_out && kx < k) gw[(long long)m * k + kx] = acc[i][j] * sw[m] / (float)k;
+        }
+}
