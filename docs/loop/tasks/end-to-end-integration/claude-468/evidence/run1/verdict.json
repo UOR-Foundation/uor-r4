@@ -1,0 +1,62 @@
+{
+  "P_exact": {
+    "before_c467": 7,
+    "s2000": 2,
+    "s3500": 10,
+    "s5000": 6,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "before_c467": 8,
+    "s2000": 1,
+    "s3500": 8,
+    "s5000": 5,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "before_c467": 121,
+    "s2000": 210,
+    "s3500": 230,
+    "s5000": 233,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "before_c467": 22,
+    "s2000": 82,
+    "s3500": 102,
+    "s5000": 105,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "before_c467": 0,
+    "s2000": 0,
+    "s3500": 0,
+    "s5000": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_role_swapped_complete": {
+    "before_c467": 33,
+    "s2000": 32,
+    "s3500": 22,
+    "s5000": 22,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "ablation_drop_s5000": {
+    "P": 6,
+    "Q": 5,
+    "m2": 233,
+    "m2_pairs": 105
+  },
+  "PASS_52": true,
+  "pairs_at_52_but_controls_high": false,
+  "best_snapshot_pairs": 105,
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending"
+}

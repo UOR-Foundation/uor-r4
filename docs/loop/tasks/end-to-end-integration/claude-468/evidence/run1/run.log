@@ -1,0 +1,253 @@
+=== train kv-ptr-adv 5,000 steps, snapshots 2,000 and 3,500 2026-12-01T17:26:31Z
+[gate0b-train] arm=kv-ptr-adv base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10899969 docs=7125 batch=32 stride=190 supervised=116643 steps=5000 lr_q8=8192 o_gain_init=256
+[gate0b-train] kv_trunk_grad=true
+  [gate0b-train kv-ptr-adv 1/5000] loss_q15=668401 lr_q8=2048 s=1
+  [gate0b-train kv-ptr-adv 50/5000] loss_q15=235674 lr_q8=2031 s=79
+  [gate0b-train kv-ptr-adv 100/5000] loss_q15=172334 lr_q8=2013 s=157
+  [gate0b-train kv-ptr-adv 150/5000] loss_q15=126166 lr_q8=1995 s=236
+  [gate0b-train kv-ptr-adv 200/5000] loss_q15=132267 lr_q8=1977 s=319
+  [gate0b-train kv-ptr-adv 250/5000] loss_q15=101972 lr_q8=1959 s=399
+  [gate0b-train kv-ptr-adv 300/5000] loss_q15=102742 lr_q8=1941 s=479
+  [gate0b-train kv-ptr-adv 350/5000] loss_q15=88789 lr_q8=1923 s=561
+  [gate0b-train kv-ptr-adv 400/5000] loss_q15=89618 lr_q8=1905 s=639
+  [gate0b-train kv-ptr-adv 450/5000] loss_q15=77015 lr_q8=1887 s=721
+  [gate0b-train kv-ptr-adv 500/5000] loss_q15=69074 lr_q8=1869 s=803
+  [gate0b-train kv-ptr-adv 550/5000] loss_q15=59735 lr_q8=1851 s=881
+  [gate0b-train kv-ptr-adv 600/5000] loss_q15=50552 lr_q8=1833 s=961
+  [gate0b-train kv-ptr-adv 650/5000] loss_q15=45663 lr_q8=1816 s=1041
+  [gate0b-train kv-ptr-adv 700/5000] loss_q15=40038 lr_q8=1798 s=1121
+  [gate0b-train kv-ptr-adv 750/5000] loss_q15=37621 lr_q8=1780 s=1202
+  [gate0b-train kv-ptr-adv 800/5000] loss_q15=39648 lr_q8=1762 s=1283
+  [gate0b-train kv-ptr-adv 850/5000] loss_q15=39924 lr_q8=1744 s=1361
+  [gate0b-train kv-ptr-adv 900/5000] loss_q15=35379 lr_q8=1726 s=1440
+  [gate0b-train kv-ptr-adv 950/5000] loss_q15=39290 lr_q8=1708 s=1520
+  [gate0b-train kv-ptr-adv 1000/5000] loss_q15=30681 lr_q8=1690 s=1600
+  [gate0b-train kv-ptr-adv 1050/5000] loss_q15=24528 lr_q8=1672 s=1682
+  [gate0b-train kv-ptr-adv 1100/5000] loss_q15=30207 lr_q8=1654 s=1761
+  [gate0b-train kv-ptr-adv 1150/5000] loss_q15=41177 lr_q8=1636 s=1842
+  [gate0b-train kv-ptr-adv 1200/5000] loss_q15=23386 lr_q8=1618 s=1923
+  [gate0b-train kv-ptr-adv 1250/5000] loss_q15=23497 lr_q8=1600 s=2003
+  [gate0b-train kv-ptr-adv 1300/5000] loss_q15=24577 lr_q8=1583 s=2083
+  [gate0b-train kv-ptr-adv 1350/5000] loss_q15=15349 lr_q8=1565 s=2164
+  [gate0b-train kv-ptr-adv 1400/5000] loss_q15=28852 lr_q8=1547 s=2245
+  [gate0b-train kv-ptr-adv 1450/5000] loss_q15=25927 lr_q8=1529 s=2323
+  [gate0b-train kv-ptr-adv 1500/5000] loss_q15=19274 lr_q8=1511 s=2403
+  [gate0b-train kv-ptr-adv 1550/5000] loss_q15=14427 lr_q8=1493 s=2483
+  [gate0b-train kv-ptr-adv 1600/5000] loss_q15=12616 lr_q8=1475 s=2562
+  [gate0b-train kv-ptr-adv 1650/5000] loss_q15=60612 lr_q8=1457 s=2644
+  [gate0b-train kv-ptr-adv 1700/5000] loss_q15=25639 lr_q8=1439 s=2724
+  [gate0b-train kv-ptr-adv 1750/5000] loss_q15=16515 lr_q8=1421 s=2805
+  [gate0b-train kv-ptr-adv 1800/5000] loss_q15=16180 lr_q8=1403 s=2884
+  [gate0b-train kv-ptr-adv 1850/5000] loss_q15=18931 lr_q8=1385 s=2965
+  [gate0b-train kv-ptr-adv 1900/5000] loss_q15=14188 lr_q8=1368 s=3044
+  [gate0b-train kv-ptr-adv 1950/5000] loss_q15=11317 lr_q8=1350 s=3126
+  [gate0b-train kv-ptr-adv 2000/5000] loss_q15=18474 lr_q8=1332 s=3205
+[gate0b-train] snapshot step=2000 kv-ptr-adv.uorbfy04.step-002000 sha256=a0ef105fd3f731c40ab6517c153609324190fabfbd003b4f40359d9d67e708d3
+  [gate0b-train kv-ptr-adv 2050/5000] loss_q15=13966 lr_q8=1314 s=3287
+  [gate0b-train kv-ptr-adv 2100/5000] loss_q15=12920 lr_q8=1296 s=3366
+  [gate0b-train kv-ptr-adv 2150/5000] loss_q15=21317 lr_q8=1278 s=3446
+  [gate0b-train kv-ptr-adv 2200/5000] loss_q15=22599 lr_q8=1260 s=3525
+  [gate0b-train kv-ptr-adv 2250/5000] loss_q15=18619 lr_q8=1242 s=3605
+  [gate0b-train kv-ptr-adv 2300/5000] loss_q15=16577 lr_q8=1224 s=3687
+  [gate0b-train kv-ptr-adv 2350/5000] loss_q15=18281 lr_q8=1206 s=3768
+  [gate0b-train kv-ptr-adv 2400/5000] loss_q15=11489 lr_q8=1188 s=3847
+  [gate0b-train kv-ptr-adv 2450/5000] loss_q15=19484 lr_q8=1170 s=3926
+  [gate0b-train kv-ptr-adv 2500/5000] loss_q15=10686 lr_q8=1152 s=4006
+  [gate0b-train kv-ptr-adv 2550/5000] loss_q15=9258 lr_q8=1135 s=4088
+  [gate0b-train kv-ptr-adv 2600/5000] loss_q15=9400 lr_q8=1117 s=4165
+  [gate0b-train kv-ptr-adv 2650/5000] loss_q15=24180 lr_q8=1099 s=4246
+  [gate0b-train kv-ptr-adv 2700/5000] loss_q15=8271 lr_q8=1081 s=4328
+  [gate0b-train kv-ptr-adv 2750/5000] loss_q15=13820 lr_q8=1063 s=4409
+  [gate0b-train kv-ptr-adv 2800/5000] loss_q15=10079 lr_q8=1045 s=4489
+  [gate0b-train kv-ptr-adv 2850/5000] loss_q15=16368 lr_q8=1027 s=4567
+  [gate0b-train kv-ptr-adv 2900/5000] loss_q15=9229 lr_q8=1009 s=4646
+  [gate0b-train kv-ptr-adv 2950/5000] loss_q15=6844 lr_q8=991 s=4726
+  [gate0b-train kv-ptr-adv 3000/5000] loss_q15=14638 lr_q8=973 s=4805
+  [gate0b-train kv-ptr-adv 3050/5000] loss_q15=7256 lr_q8=955 s=4886
+  [gate0b-train kv-ptr-adv 3100/5000] loss_q15=11811 lr_q8=937 s=4965
+  [gate0b-train kv-ptr-adv 3150/5000] loss_q15=14853 lr_q8=920 s=5047
+  [gate0b-train kv-ptr-adv 3200/5000] loss_q15=9391 lr_q8=902 s=5128
+  [gate0b-train kv-ptr-adv 3250/5000] loss_q15=8118 lr_q8=884 s=5205
+  [gate0b-train kv-ptr-adv 3300/5000] loss_q15=11892 lr_q8=866 s=5286
+  [gate0b-train kv-ptr-adv 3350/5000] loss_q15=10308 lr_q8=848 s=5366
+  [gate0b-train kv-ptr-adv 3400/5000] loss_q15=17308 lr_q8=830 s=5446
+  [gate0b-train kv-ptr-adv 3450/5000] loss_q15=8864 lr_q8=812 s=5527
+  [gate0b-train kv-ptr-adv 3500/5000] loss_q15=8515 lr_q8=794 s=5608
+[gate0b-train] snapshot step=3500 kv-ptr-adv.uorbfy04.step-003500 sha256=1bbe4a50bf15c993e65b79e57c02e8896ab72fd5686d0504c6e267f7098db5aa
+  [gate0b-train kv-ptr-adv 3550/5000] loss_q15=10336 lr_q8=776 s=5689
+  [gate0b-train kv-ptr-adv 3600/5000] loss_q15=8269 lr_q8=758 s=5770
+  [gate0b-train kv-ptr-adv 3650/5000] loss_q15=7118 lr_q8=740 s=5848
+  [gate0b-train kv-ptr-adv 3700/5000] loss_q15=10432 lr_q8=722 s=5928
+  [gate0b-train kv-ptr-adv 3750/5000] loss_q15=10616 lr_q8=704 s=6011
+  [gate0b-train kv-ptr-adv 3800/5000] loss_q15=5483 lr_q8=687 s=6090
+  [gate0b-train kv-ptr-adv 3850/5000] loss_q15=6622 lr_q8=669 s=6171
+  [gate0b-train kv-ptr-adv 3900/5000] loss_q15=6604 lr_q8=651 s=6250
+  [gate0b-train kv-ptr-adv 3950/5000] loss_q15=13025 lr_q8=633 s=6330
+  [gate0b-train kv-ptr-adv 4000/5000] loss_q15=7688 lr_q8=615 s=6411
+  [gate0b-train kv-ptr-adv 4050/5000] loss_q15=8751 lr_q8=597 s=6492
+  [gate0b-train kv-ptr-adv 4100/5000] loss_q15=5668 lr_q8=579 s=6572
+  [gate0b-train kv-ptr-adv 4150/5000] loss_q15=13070 lr_q8=561 s=6650
+  [gate0b-train kv-ptr-adv 4200/5000] loss_q15=15389 lr_q8=543 s=6731
+  [gate0b-train kv-ptr-adv 4250/5000] loss_q15=12020 lr_q8=525 s=6809
+  [gate0b-train kv-ptr-adv 4300/5000] loss_q15=4628 lr_q8=507 s=6888
+  [gate0b-train kv-ptr-adv 4350/5000] loss_q15=6394 lr_q8=489 s=6969
+  [gate0b-train kv-ptr-adv 4400/5000] loss_q15=9459 lr_q8=472 s=7049
+  [gate0b-train kv-ptr-adv 4450/5000] loss_q15=5747 lr_q8=454 s=7131
+  [gate0b-train kv-ptr-adv 4500/5000] loss_q15=11462 lr_q8=436 s=7209
+  [gate0b-train kv-ptr-adv 4550/5000] loss_q15=4194 lr_q8=418 s=7289
+  [gate0b-train kv-ptr-adv 4600/5000] loss_q15=4405 lr_q8=400 s=7367
+  [gate0b-train kv-ptr-adv 4650/5000] loss_q15=7754 lr_q8=382 s=7450
+  [gate0b-train kv-ptr-adv 4700/5000] loss_q15=8777 lr_q8=364 s=7531
+  [gate0b-train kv-ptr-adv 4750/5000] loss_q15=6775 lr_q8=346 s=7610
+  [gate0b-train kv-ptr-adv 4800/5000] loss_q15=5080 lr_q8=328 s=7689
+  [gate0b-train kv-ptr-adv 4850/5000] loss_q15=8400 lr_q8=310 s=7770
+  [gate0b-train kv-ptr-adv 4900/5000] loss_q15=7195 lr_q8=292 s=7850
+  [gate0b-train kv-ptr-adv 4950/5000] loss_q15=10826 lr_q8=274 s=7929
+  [gate0b-train kv-ptr-adv 5000/5000] loss_q15=3403 lr_q8=256 s=8009
+[gate0b-train] saved kv-ptr-adv.uorbfy04 sha256=2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d seconds=8009
+[gate0b-ablate] target=copy from=2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d to=c4914349908ff79f76db869fc81fa3fcd8ebbb7a20067c3a280333ce503febe2 nonzero before=1025 bytes changed=2054
+=== score kv-ptr-adv-s2000 P 2026-12-01T19:40:01Z
+[gate0-replay gpu] positions=13424 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=a0ef105fd3f731c40ab6517c153609324190fabfbd003b4f40359d9d67e708d3 split=P fact=2/64 copied=32/64 pairs=1/32 partner=6/64 partner_pairs=3/32 eos=101/128 g_fact=27376 g_frame=25665 fact_mass=19061 digest=1a9895961d520361ad4df9a55f4af5ecd8c30dc3e47118c1a30d8e80ce6570b5 decode_tok/s=776.4
+[score kv-ptr-adv-s2000 P] fact=2/64 pairs=1/32 partner=6/64 errors=0 checkpoint=a0ef105fd3f731c40ab6517c153609324190fabfbd003b4f40359d9d67e708d3
+=== score kv-ptr-adv-s2000 Q 2026-12-01T19:40:50Z
+[gate0-replay gpu] positions=14094 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=a0ef105fd3f731c40ab6517c153609324190fabfbd003b4f40359d9d67e708d3 split=Q fact=1/64 copied=32/64 pairs=0/32 partner=7/64 partner_pairs=3/32 eos=105/128 g_fact=27391 g_frame=26054 fact_mass=19807 digest=1c1ba4de8b7f0cfdbf031cefaf6a548a7f5867c05780b594e5557f55aeea6363 decode_tok/s=776.5
+[score kv-ptr-adv-s2000 Q] fact=1/64 pairs=0/32 partner=7/64 errors=0 checkpoint=a0ef105fd3f731c40ab6517c153609324190fabfbd003b4f40359d9d67e708d3
+[fresh256-replay] arm=active complete=210/256 pairs=82/128 eos=254 value_in_reply=214
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=84 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=32/256 pairs=0/128 eos=254 value_in_reply=33
+[gate0-replay gpu] positions=51370 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=42d90497a9dcfa26098879e38c7a399a63225b3ae27808707966db5e928a05d6
+[fresh-client] kv-ptr-adv-s2000.uorbfy04 rows=256 errors=0
+[kv-ptr-adv-s2000 fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+=== score kv-ptr-adv-s3500 P 2026-12-01T19:43:26Z
+[gate0-replay gpu] positions=12970 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=1bbe4a50bf15c993e65b79e57c02e8896ab72fd5686d0504c6e267f7098db5aa split=P fact=10/64 copied=32/64 pairs=3/32 partner=6/64 partner_pairs=3/32 eos=113/128 g_fact=29377 g_frame=26319 fact_mass=7557 digest=2aeef3631d3962e438036fba9a0eff1af33e1680c5ab1921a163b3effc380526 decode_tok/s=777.0
+[score kv-ptr-adv-s3500 P] fact=10/64 pairs=3/32 partner=6/64 errors=0 checkpoint=1bbe4a50bf15c993e65b79e57c02e8896ab72fd5686d0504c6e267f7098db5aa
+=== score kv-ptr-adv-s3500 Q 2026-12-01T19:44:13Z
+[gate0-replay gpu] positions=13479 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=1bbe4a50bf15c993e65b79e57c02e8896ab72fd5686d0504c6e267f7098db5aa split=Q fact=8/64 copied=31/64 pairs=2/32 partner=8/64 partner_pairs=4/32 eos=113/128 g_fact=29374 g_frame=26572 fact_mass=7829 digest=377acd3bf3085d6f8201a9550f567528790464d5aff52add4e8c0fcbc3cf4616 decode_tok/s=777.0
+[score kv-ptr-adv-s3500 Q] fact=8/64 pairs=2/32 partner=8/64 errors=0 checkpoint=1bbe4a50bf15c993e65b79e57c02e8896ab72fd5686d0504c6e267f7098db5aa
+[fresh256-replay] arm=active complete=230/256 pairs=102/128 eos=256 value_in_reply=230
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=0 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=22/256 pairs=0/128 eos=256 value_in_reply=22
+[gate0-replay gpu] positions=54532 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=4cff39e76ac5632421160bcffb69499bc0da3e95e84575f909b783a8dd215248
+[fresh-client] kv-ptr-adv-s3500.uorbfy04 rows=256 errors=0
+[kv-ptr-adv-s3500 fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+=== score kv-ptr-adv P 2026-12-01T19:46:53Z
+[gate0-replay gpu] positions=12408 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d split=P fact=6/64 copied=24/64 pairs=2/32 partner=6/64 partner_pairs=3/32 eos=119/128 g_fact=29253 g_frame=26445 fact_mass=5487 digest=5d889eb949e62001598d3f0c4e8290d5f1a1a23677992b82e30110308b712772 decode_tok/s=773.6
+[score kv-ptr-adv P] fact=6/64 pairs=2/32 partner=6/64 errors=0 checkpoint=2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d
+=== score kv-ptr-adv Q 2026-12-01T19:47:39Z
+[gate0-replay gpu] positions=13049 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d split=Q fact=5/64 copied=26/64 pairs=0/32 partner=8/64 partner_pairs=4/32 eos=119/128 g_fact=29175 g_frame=26852 fact_mass=5247 digest=223ef89db3c3a62c96de3d494c1797081348fc8160df02c266bc4c8bd99d7e7a decode_tok/s=747.0
+[score kv-ptr-adv Q] fact=5/64 pairs=0/32 partner=8/64 errors=0 checkpoint=2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d
+[fresh256-replay] arm=active complete=233/256 pairs=105/128 eos=256 value_in_reply=233
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=64 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=22/256 pairs=0/128 eos=256 value_in_reply=22
+[gate0-replay gpu] positions=52276 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=82387a4cb63fc3f2d19b8114d629ae6df0ccbc71336cedcc2b0a24b231b48966
+[fresh-client] kv-ptr-adv.uorbfy04 rows=256 errors=0
+[kv-ptr-adv fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+=== score kv-ptr-adv-ablated P 2026-12-01T19:50:16Z
+[gate0-replay gpu] positions=11208 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=c4914349908ff79f76db869fc81fa3fcd8ebbb7a20067c3a280333ce503febe2 split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=e7fe6bac70bdb762e3d56146ccb779cf01597df74ef004b834316d2fb646ef5c decode_tok/s=770.6
+[score kv-ptr-adv-ablated P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=c4914349908ff79f76db869fc81fa3fcd8ebbb7a20067c3a280333ce503febe2
+=== score kv-ptr-adv-ablated Q 2026-12-01T19:50:59Z
+[gate0-replay gpu] positions=11698 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=c4914349908ff79f76db869fc81fa3fcd8ebbb7a20067c3a280333ce503febe2 split=Q fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=d01946b54e4a92d48f1d672d8fba1de35828412c5047d4142b6a5f72620fbf37 decode_tok/s=762.4
+[score kv-ptr-adv-ablated Q] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=c4914349908ff79f76db869fc81fa3fcd8ebbb7a20067c3a280333ce503febe2
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[gate0-replay gpu] positions=43264 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=d0f0ccd53e21cde2db3982c28ceb9d88bce951c7ae717e6979eb60f5d265ce36
+[fresh-client] kv-ptr-adv-ablated.uorbfy04 rows=256 errors=0
+[kv-ptr-adv-ablated fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+=== score nokv P 2026-12-01T19:53:17Z
+[gate0-replay gpu] positions=11946 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0 split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=1bea711bda0aaf7958dc1cbc5833b36b63c9a522bb63e301420197b6eb08d79a decode_tok/s=872.2
+[score nokv P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0
+=== score nokv Q 2026-12-01T19:53:57Z
+[gate0-replay gpu] positions=12290 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0 split=Q fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=3aaf5b8498002f4478428c4ce737ffed17e4c4408d38f05a64b329306cea5bf8 decode_tok/s=871.3
+[score nokv Q] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[gate0-replay gpu] positions=44400 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[fresh256-replay] digest=a95b19dedb304ebd82d84996cdbdbee0441fa3ede71a462a835edd205d07dd43
+[fresh-client] nokv.uorbfy04 rows=256 errors=0
+[nokv fresh] client == replay on 256/256 (text and stop); gpu diffs 0
+{
+  "P_exact": {
+    "before_c467": 7,
+    "s2000": 2,
+    "s3500": 10,
+    "s5000": 6,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "before_c467": 8,
+    "s2000": 1,
+    "s3500": 8,
+    "s5000": 5,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "before_c467": 121,
+    "s2000": 210,
+    "s3500": 230,
+    "s5000": 233,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "before_c467": 22,
+    "s2000": 82,
+    "s3500": 102,
+    "s5000": 105,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "before_c467": 0,
+    "s2000": 0,
+    "s3500": 0,
+    "s5000": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_role_swapped_complete": {
+    "before_c467": 33,
+    "s2000": 32,
+    "s3500": 22,
+    "s5000": 22,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "ablation_drop_s5000": {
+    "P": 6,
+    "Q": 5,
+    "m2": 233,
+    "m2_pairs": 105
+  },
+  "PASS_52": true,
+  "pairs_at_52_but_controls_high": false,
+  "best_snapshot_pairs": 105,
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending"
+}
+{"arm":"c467-kv-ptr-adv","by_form":[{"form":"imperative","n":84,"asked":10,"other":0,"ack":74,"neither":0},{"form":"question","n":172,"asked":115,"other":42,"ack":0,"neither":15}]}
+{"arm":"kv-ptr-adv-s2000","by_form":[{"form":"imperative","n":84,"asked":74,"other":10,"ack":0,"neither":0},{"form":"question","n":172,"asked":140,"other":23,"ack":0,"neither":9}]}
+{"arm":"kv-ptr-adv-s3500","by_form":[{"form":"imperative","n":84,"asked":78,"other":2,"ack":0,"neither":4},{"form":"question","n":172,"asked":152,"other":20,"ack":0,"neither":0}]}
+{"arm":"kv-ptr-adv","by_form":[{"form":"imperative","n":84,"asked":82,"other":2,"ack":0,"neither":0},{"form":"question","n":172,"asked":151,"other":20,"ack":0,"neither":1}]}
+{"arm":"kv-ptr-adv-ablated","by_form":[{"form":"imperative","n":84,"asked":0,"other":0,"ack":64,"neither":20},{"form":"question","n":172,"asked":0,"other":0,"ack":0,"neither":172}]}
+{"arm":"nokv","by_form":[{"form":"imperative","n":84,"asked":0,"other":0,"ack":84,"neither":0},{"form":"question","n":172,"asked":0,"other":0,"ack":20,"neither":152}]}
+GATE0H_RUN_DONE 2026-12-01T19:56:06Z
+RUN_EXIT 0
