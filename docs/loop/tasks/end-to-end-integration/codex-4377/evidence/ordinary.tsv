@@ -1,0 +1,97 @@
+pair	prior_case	family	order	arm	changed_carry_words	changed_read_words	advance_margin_stop	advance_margin_continue	difference	release_offset	scope	expected_id	emitted_id	first_wrong_offset	first_wrong_expected	first_wrong_actual	stop_reason	exact_through_eos
+1	50	Use/Ignore	request_first	native	2626	504				39	stop	1	201	39	1	201	cap	false
+1	50	Use/Ignore	request_first	native	2626	504				39	continue	2440	1	39	2440	1	eos	false
+1	50	Use/Ignore	request_first	aligned	2626	504	-458015	-452293	5722	39	stop	1	1				eos	true
+1	50	Use/Ignore	request_first	aligned	2626	504	-458015	-452293	5722	39	continue	2440	1	39	2440	1	eos	false
+1	50	Use/Ignore	request_first	exchanged	2626	504	458015	452293	-5722	39	stop	1	2440	39	1	2440	cap	false
+1	50	Use/Ignore	request_first	exchanged	2626	504	458015	452293	-5722	39	continue	2440	2440	40	813	290	eos	false
+2	50	Use/Ignore	rejection_first	native	2629	504				39	stop	1	1				eos	true
+2	50	Use/Ignore	rejection_first	native	2629	504				39	continue	2440	1	39	2440	1	eos	false
+2	50	Use/Ignore	rejection_first	aligned	2629	504	-501035	-470725	30310	39	stop	1	1				eos	true
+2	50	Use/Ignore	rejection_first	aligned	2629	504	-501035	-470725	30310	39	continue	2440	1	39	2440	1	eos	false
+2	50	Use/Ignore	rejection_first	exchanged	2629	504	501035	470725	-30310	39	stop	1	2440	39	1	2440	cap	false
+2	50	Use/Ignore	rejection_first	exchanged	2629	504	501035	470725	-30310	39	continue	2440	2440	40	813	290	cap	false
+3	50	Select/Reject	request_first	native	2620	504				39	stop	1	201	39	1	201	cap	false
+3	50	Select/Reject	request_first	native	2620	504				39	continue	2440	1	39	2440	1	eos	false
+3	50	Select/Reject	request_first	aligned	2620	504	-452011	-500753	-48742	39	stop	1	1				eos	true
+3	50	Select/Reject	request_first	aligned	2620	504	-452011	-500753	-48742	39	continue	2440	1	39	2440	1	eos	false
+3	50	Select/Reject	request_first	exchanged	2620	504	452011	500753	48742	39	stop	1	2440	39	1	2440	cap	false
+3	50	Select/Reject	request_first	exchanged	2620	504	452011	500753	48742	39	continue	2440	2440	40	813	3581	eos	false
+4	50	Select/Reject	rejection_first	native	2622	504				39	stop	1	1				eos	true
+4	50	Select/Reject	rejection_first	native	2622	504				39	continue	2440	1	39	2440	1	eos	false
+4	50	Select/Reject	rejection_first	aligned	2622	504	-477193	-468199	8994	39	stop	1	1				eos	true
+4	50	Select/Reject	rejection_first	aligned	2622	504	-477193	-468199	8994	39	continue	2440	1	39	2440	1	eos	false
+4	50	Select/Reject	rejection_first	exchanged	2622	504	477193	468199	-8994	39	stop	1	2440	39	1	2440	cap	false
+4	50	Select/Reject	rejection_first	exchanged	2622	504	477193	468199	-8994	39	continue	2440	2440	40	813	290	cap	false
+5	58	Use/Ignore	request_first	native	2603	508				44	stop	1	1				eos	true
+5	58	Use/Ignore	request_first	native	2603	508				44	continue	287	201	44	287	201	cap	false
+5	58	Use/Ignore	request_first	aligned	2603	508	239815	202189	-37626	44	stop	1	287	44	1	287	eos	false
+5	58	Use/Ignore	request_first	aligned	2603	508	239815	202189	-37626	44	continue	287	287	45	1205	273	cap	false
+5	58	Use/Ignore	request_first	exchanged	2603	508	-239815	-202189	37626	44	stop	1	1				eos	true
+5	58	Use/Ignore	request_first	exchanged	2603	508	-239815	-202189	37626	44	continue	287	1	44	287	1	eos	false
+6	58	Use/Ignore	rejection_first	native	2592	507				44	stop	1	1				eos	true
+6	58	Use/Ignore	rejection_first	native	2592	507				44	continue	287	1	44	287	1	eos	false
+6	58	Use/Ignore	rejection_first	aligned	2592	507	135879	197753	61874	44	stop	1	287	44	1	287	eos	false
+6	58	Use/Ignore	rejection_first	aligned	2592	507	135879	197753	61874	44	continue	287	287	45	1205	273	eos	false
+6	58	Use/Ignore	rejection_first	exchanged	2592	507	-135879	-197753	-61874	44	stop	1	1				eos	true
+6	58	Use/Ignore	rejection_first	exchanged	2592	507	-135879	-197753	-61874	44	continue	287	1	44	287	1	eos	false
+7	58	Select/Reject	request_first	native	2581	508				44	stop	1	201	44	1	201	cap	false
+7	58	Select/Reject	request_first	native	2581	508				44	continue	287	201	44	287	201	cap	false
+7	58	Select/Reject	request_first	aligned	2581	508	196831	190089	-6742	44	stop	1	287	44	1	287	eos	false
+7	58	Select/Reject	request_first	aligned	2581	508	196831	190089	-6742	44	continue	287	287	45	1205	273	eos	false
+7	58	Select/Reject	request_first	exchanged	2581	508	-196831	-190089	6742	44	stop	1	1				eos	true
+7	58	Select/Reject	request_first	exchanged	2581	508	-196831	-190089	6742	44	continue	287	1	44	287	1	eos	false
+8	58	Select/Reject	rejection_first	native	2575	508				44	stop	1	201	44	1	201	cap	false
+8	58	Select/Reject	rejection_first	native	2575	508				44	continue	287	201	44	287	201	cap	false
+8	58	Select/Reject	rejection_first	aligned	2575	508	165617	207611	41994	44	stop	1	287	44	1	287	eos	false
+8	58	Select/Reject	rejection_first	aligned	2575	508	165617	207611	41994	44	continue	287	287	45	1205	273	eos	false
+8	58	Select/Reject	rejection_first	exchanged	2575	508	-165617	-207611	-41994	44	stop	1	1				eos	true
+8	58	Select/Reject	rejection_first	exchanged	2575	508	-165617	-207611	-41994	44	continue	287	1	44	287	1	eos	false
+9	66	Use/Ignore	request_first	native	2745	507				17	stop	1	1				eos	true
+9	66	Use/Ignore	request_first	native	2745	507				17	continue	287	1	17	287	1	eos	false
+9	66	Use/Ignore	request_first	aligned	2745	507	513551	474351	-39200	17	stop	1	287	17	1	287	cap	false
+9	66	Use/Ignore	request_first	aligned	2745	507	513551	474351	-39200	17	continue	287	287	18	259	273	cap	false
+9	66	Use/Ignore	request_first	exchanged	2745	507	-513551	-474351	39200	17	stop	1	1				eos	true
+9	66	Use/Ignore	request_first	exchanged	2745	507	-513551	-474351	39200	17	continue	287	1	17	287	1	eos	false
+10	66	Use/Ignore	rejection_first	native	2762	508				17	stop	1	1				eos	true
+10	66	Use/Ignore	rejection_first	native	2762	508				17	continue	287	1	17	287	1	eos	false
+10	66	Use/Ignore	rejection_first	aligned	2762	508	511695	531185	19490	17	stop	1	287	17	1	287	cap	false
+10	66	Use/Ignore	rejection_first	aligned	2762	508	511695	531185	19490	17	continue	287	287	18	259	273	cap	false
+10	66	Use/Ignore	rejection_first	exchanged	2762	508	-511695	-531185	-19490	17	stop	1	1				eos	true
+10	66	Use/Ignore	rejection_first	exchanged	2762	508	-511695	-531185	-19490	17	continue	287	1	17	287	1	eos	false
+11	66	Select/Reject	request_first	native	2767	508				17	stop	1	1				eos	true
+11	66	Select/Reject	request_first	native	2767	508				17	continue	287	1	17	287	1	eos	false
+11	66	Select/Reject	request_first	aligned	2767	508	604567	559441	-45126	17	stop	1	287	17	1	287	cap	false
+11	66	Select/Reject	request_first	aligned	2767	508	604567	559441	-45126	17	continue	287	287	18	259	273	cap	false
+11	66	Select/Reject	request_first	exchanged	2767	508	-604567	-559441	45126	17	stop	1	1				eos	true
+11	66	Select/Reject	request_first	exchanged	2767	508	-604567	-559441	45126	17	continue	287	1	17	287	1	eos	false
+12	66	Select/Reject	rejection_first	native	2754	508				17	stop	1	1				eos	true
+12	66	Select/Reject	rejection_first	native	2754	508				17	continue	287	1	17	287	1	eos	false
+12	66	Select/Reject	rejection_first	aligned	2754	508	506219	557559	51340	17	stop	1	287	17	1	287	cap	false
+12	66	Select/Reject	rejection_first	aligned	2754	508	506219	557559	51340	17	continue	287	287	18	259	273	cap	false
+12	66	Select/Reject	rejection_first	exchanged	2754	508	-506219	-557559	-51340	17	stop	1	1				eos	true
+12	66	Select/Reject	rejection_first	exchanged	2754	508	-506219	-557559	-51340	17	continue	287	1	17	287	1	eos	false
+13	72	Use/Ignore	request_first	native	2638	508				33	stop	1	1				eos	true
+13	72	Use/Ignore	request_first	native	2638	508				33	continue	287	1	33	287	1	eos	false
+13	72	Use/Ignore	request_first	aligned	2638	508	-251973	-163093	88880	33	stop	1	1				eos	true
+13	72	Use/Ignore	request_first	aligned	2638	508	-251973	-163093	88880	33	continue	287	1	33	287	1	eos	false
+13	72	Use/Ignore	request_first	exchanged	2638	508	251973	163093	-88880	33	stop	1	287	33	1	287	eos	false
+13	72	Use/Ignore	request_first	exchanged	2638	508	251973	163093	-88880	33	continue	287	287	34	315	273	eos	false
+14	72	Use/Ignore	rejection_first	native	2641	512				33	stop	1	1				eos	true
+14	72	Use/Ignore	rejection_first	native	2641	512				33	continue	287	1	33	287	1	eos	false
+14	72	Use/Ignore	rejection_first	aligned	2641	512	-245599	-85177	160422	33	stop	1	1				eos	true
+14	72	Use/Ignore	rejection_first	aligned	2641	512	-245599	-85177	160422	33	continue	287	1	33	287	1	eos	false
+14	72	Use/Ignore	rejection_first	exchanged	2641	512	245599	85177	-160422	33	stop	1	287	33	1	287	eos	false
+14	72	Use/Ignore	rejection_first	exchanged	2641	512	245599	85177	-160422	33	continue	287	287	34	315	273	eos	false
+15	72	Select/Reject	request_first	native	2643	508				33	stop	1	1				eos	true
+15	72	Select/Reject	request_first	native	2643	508				33	continue	287	1	33	287	1	eos	false
+15	72	Select/Reject	request_first	aligned	2643	508	-153607	-198413	-44806	33	stop	1	1				eos	true
+15	72	Select/Reject	request_first	aligned	2643	508	-153607	-198413	-44806	33	continue	287	1	33	287	1	eos	false
+15	72	Select/Reject	request_first	exchanged	2643	508	153607	198413	44806	33	stop	1	287	33	1	287	eos	false
+15	72	Select/Reject	request_first	exchanged	2643	508	153607	198413	44806	33	continue	287	287	34	315	273	eos	false
+16	72	Select/Reject	rejection_first	native	2633	508				33	stop	1	1				eos	true
+16	72	Select/Reject	rejection_first	native	2633	508				33	continue	287	1	33	287	1	eos	false
+16	72	Select/Reject	rejection_first	aligned	2633	508	-169687	-133507	36180	33	stop	1	1				eos	true
+16	72	Select/Reject	rejection_first	aligned	2633	508	-169687	-133507	36180	33	continue	287	1	33	287	1	eos	false
+16	72	Select/Reject	rejection_first	exchanged	2633	508	169687	133507	-36180	33	stop	1	287	33	1	287	eos	false
+16	72	Select/Reject	rejection_first	exchanged	2633	508	169687	133507	-36180	33	continue	287	287	34	315	273	eos	false

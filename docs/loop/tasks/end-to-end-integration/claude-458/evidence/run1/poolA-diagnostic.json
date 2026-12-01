@@ -1,0 +1,33 @@
+{
+  "unit": "claude-458",
+  "what": "Pool A (training split) replay of the trained kv and nokv files on the M1, diagnostic only",
+  "rows": [
+    {
+      "arm": "kv",
+      "split": "A",
+      "checkpoint_sha256": "5142fa9c258c3126834e29982bbde2a665fa1a3758176c6176bccb91350feb46",
+      "fact_hits": 838,
+      "fact_turns": 1024,
+      "fact_pairs_both_exact": 338,
+      "partner_hits": 1024,
+      "replay_digest": "abfd716ec997347af79b5615ddfdb454af2d7d92c7030429415d57f6e2f33aa9",
+      "read_mass_on_value_at_divergence": {
+        "n": 1024,
+        "nonzero": 143,
+        "at_least_half": 40,
+        "mean_q15": 1470.759765625
+      }
+    },
+    {
+      "arm": "nokv",
+      "split": "A",
+      "checkpoint_sha256": "04d24c311ab036ee92ce3be1b585b453b755a73ad774644a0c512953ea79c44a",
+      "fact_hits": 876,
+      "fact_turns": 1024,
+      "fact_pairs_both_exact": 374,
+      "partner_hits": 1024,
+      "replay_digest": "5d6883f2c745aea62dc37965d3123dfe1018f0be083a4e475b5ef05ba5db64d1",
+      "read_mass_on_value_at_divergence": null
+    }
+  ]
+}

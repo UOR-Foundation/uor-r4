@@ -1,0 +1,10 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-original-id-count-4379/confirmation.tar.zst",
+  "revision": "0839123e953b789b5f598e5a8fad4d7c8e0d78c6",
+  "sha256": "d400d83dde5264746da31999b389f4e2d57bee4def6870d25ac605cbcc71387d",
+  "manifest_sha256": "f7792263e8b2fbc209129c3db8eacbdd9320332c37d2fa90d4585bf2ea9913b0",
+  "wick_archive": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4379-confirm.XDfJpuLB/finite.tar.zst",
+  "bytes": 13441898,
+  "restored_files": 132
+}

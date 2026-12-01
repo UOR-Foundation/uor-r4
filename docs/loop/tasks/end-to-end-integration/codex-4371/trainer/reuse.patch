@@ -1,0 +1,113 @@
+--- a/stage.rs
++++ b/stage.rs
+@@ -5,7 +5,6 @@
+ pub(crate) type PairRows = [[i64; 8]; 2];
+ pub(crate) const MARGIN: i32 = 256;
+ pub(crate) const RIVAL_GAIN: i32 = 32768;
+-pub(crate) const STEP: u64 = 3334;
+
+ pub(crate) struct Tape {
+     pub tokens: Vec<u16>,
+@@ -28,12 +27,14 @@
+     margin: i32,
+     gain: i32,
+     staged: CudaSlice<i64>,
++    step: u64,
+ }
+
+ pub(crate) struct Verified<'engine> {
+     engine: &'engine mut CudaV3ButterflyEngine,
+     evidence: Evidence,
+     staged: CudaSlice<i64>,
++    step: u64,
+ }
+
+ pub(crate) fn ensure(ok: bool, message: &str) -> Result<()> {
+@@ -168,6 +169,7 @@
+         margin,
+         gain,
+         staged,
++        step: u64::from(epoch),
+     })
+ }
+
+@@ -210,6 +212,7 @@
+             engine: self.engine,
+             evidence: self.evidence,
+             staged: self.staged,
++            step: self.step,
+         })
+     }
+ }
+@@ -230,7 +233,7 @@
+     pub(crate) fn apply(self) -> Result<()> {
+         self.engine.d_grads = self.staged;
+         self.engine
+-            .apply_adamw_step(STEP, 512, 19, 16, true, true)?;
++            .apply_adamw_step(self.step, 512, 19, 16, true, true)?;
+         Ok(())
+     }
+ }
+--- a/witness_body.rs
++++ b/witness_body.rs
+@@ -1,10 +1,12 @@
+-fn witness(
++pub(crate) fn witness(
+     model: &ButterflyV3Model,
+-    tape: &Tape,
++    pair: &Pair,
++    epoch: u32,
+     ws: &[i32],
+     masses: &[u64],
+     gpu_ids: &[u16],
+ ) -> Result<(PairRows, Vec<Value>, usize)> {
++    let tape = &pair.tape;
+     let dim = model.cfg.dim;
+     let layers = model.cfg.layers;
+     let layer_words = (STRIDE - 1) * dim;
+@@ -20,7 +22,7 @@
+     let mut supervised = 0;
+     for (row, pair_record) in pair_rows.iter_mut().enumerate() {
+         let base = row * STRIDE;
+-        let opening = OPENINGS[row] as usize;
++        let opening = tape.openings[row] as usize;
+         let mut state = model.new_session();
+         for t in 0..(tape.lens[row] as usize - 1) {
+             let row_offset = row * row_words;
+@@ -67,22 +69,22 @@
+                     hidden == ordinary.hidden_q15,
+                     "physical prehead differs from ordinary hidden",
+                 )?;
+-                let own = GROUPS[row];
+-                let opposite = GROUPS[1 - row];
++                let own = pair.groups[row];
++                let opposite = pair.groups[1 - row];
+                 let own_score = ordinary.coarse_scores[own];
+                 let opposite_score = ordinary.coarse_scores[opposite];
+                 *pair_record = [
+                     row as i64,
+-                    i64::from(EPOCH),
++                    i64::from(epoch),
+                     opening as i64,
+-                    i64::from(LABELS[row]),
++                    i64::from(pair.labels[row]),
+                     own as i64,
+                     opposite as i64,
+                     i64::from(own_score),
+                     i64::from(opposite_score),
+                 ];
+                 opening_report.push(json!({
+-                    "row":row, "label_index":opening, "target_id":LABELS[row], "target_group":own,
++                    "row":row, "label_index":opening, "target_id":pair.labels[row], "target_group":own,
+                     "partner_group":opposite, "own_score_q15":own_score, "partner_score_q15":opposite_score,
+                     "elected_group":ordinary.greedy_coarse, "elected_fine_slot":ordinary.greedy_fine,
+                     "emitted_id":ordinary.greedy_token, "physical_writer_id":gpu_ids[pos],
+@@ -93,7 +95,7 @@
+         }
+     }
+     ensure(
+-        supervised == 60 && opening_report.len() == 2,
++        supervised == pair.count && opening_report.len() == 2,
+         "wrong writer coverage",
+     )?;
+     Ok((pair_rows, opening_report, supervised))

@@ -1,0 +1,1432 @@
+{
+  "details": [
+    {
+      "arm": "zero",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "prior_zero": 96,
+            "rows": 96
+          },
+          "score_competition": {
+            "gold_ties_partner": 96,
+            "gold_ties_strongest_third_source": 96,
+            "neither_outscores_gold": 96
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "prior_zero": 140,
+            "rows": 140
+          },
+          "score_competition": {
+            "gold_ties_partner": 140,
+            "gold_ties_strongest_third_source": 140,
+            "neither_outscores_gold": 140
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "nonpositive_max": 236,
+        "prior": 236,
+        "rows": 236,
+        "supported": 188,
+        "tied_max": 236,
+        "true_no_source": 48
+      },
+      "pairs": {
+        "mixed": 48,
+        "two_source": 70
+      },
+      "split": "fit",
+      "verified_rows": 236
+    },
+    {
+      "arm": "zero",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "prior_zero": 24,
+            "rows": 24
+          },
+          "score_competition": {
+            "gold_ties_partner": 24,
+            "gold_ties_strongest_third_source": 24,
+            "neither_outscores_gold": 24
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "prior_zero": 34,
+            "rows": 34
+          },
+          "score_competition": {
+            "gold_ties_partner": 34,
+            "gold_ties_strongest_third_source": 34,
+            "neither_outscores_gold": 34
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "nonpositive_max": 58,
+        "prior": 58,
+        "rows": 58,
+        "supported": 46,
+        "tied_max": 58,
+        "true_no_source": 12
+      },
+      "pairs": {
+        "mixed": 12,
+        "two_source": 17
+      },
+      "split": "internal",
+      "verified_rows": 58
+    },
+    {
+      "arm": "zero",
+      "by_pair_class": {},
+      "controls": [
+        {
+          "correct": false,
+          "decision": "prior",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 1,
+          "max_address": [
+            4,
+            287,
+            0
+          ],
+          "max_score": 0,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 0
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 0
+            }
+          ],
+          "ties": 61,
+          "winner": null
+        },
+        {
+          "correct": false,
+          "decision": "prior",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 1,
+          "max_address": [
+            4,
+            287,
+            0
+          ],
+          "max_score": 0,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 0
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 0
+            }
+          ],
+          "ties": 61,
+          "winner": null
+        },
+        {
+          "correct": false,
+          "decision": "prior",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 1,
+          "max_address": [
+            4,
+            287,
+            0
+          ],
+          "max_score": 0,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 0
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 0
+            }
+          ],
+          "ties": 61,
+          "winner": null
+        },
+        {
+          "correct": false,
+          "decision": "prior",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 1,
+          "max_address": [
+            4,
+            287,
+            0
+          ],
+          "max_score": 0,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 0
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 0
+            }
+          ],
+          "ties": 61,
+          "winner": null
+        }
+      ],
+      "counts": {
+        "nonpositive_max": 4,
+        "prior": 4,
+        "rows": 4,
+        "supported": 4,
+        "tied_max": 4
+      },
+      "pairs": {},
+      "split": "controls",
+      "verified_rows": 4
+    },
+    {
+      "arm": "aligned-441600",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "gold_no_source": 27,
+            "gold_source": 25,
+            "partner_no_source": 4,
+            "partner_source": 3,
+            "prior_positive_tie": 10,
+            "rows": 96,
+            "third_source_shared_prefix": 27
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 54,
+            "gold_strictly_beats_partner": 79,
+            "gold_ties_partner": 2,
+            "gold_ties_strongest_third_source": 3,
+            "neither_outscores_gold": 56,
+            "partner_and_third_outscore_gold": 14,
+            "partner_only_outscores_gold": 1,
+            "third_only_outscores_gold": 25
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "gold_source": 91,
+            "prior_positive_tie": 16,
+            "rows": 140,
+            "third_source_shared_prefix": 32,
+            "wrong_no_source_two_source_pair": 1
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 93,
+            "gold_strictly_beats_partner": 136,
+            "gold_ties_strongest_third_source": 8,
+            "neither_outscores_gold": 100,
+            "partner_and_third_outscore_gold": 3,
+            "partner_only_outscores_gold": 1,
+            "third_only_outscores_gold": 36
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "prior": 26,
+        "rows": 236,
+        "source_on_unsupported": 16,
+        "source_starts": 116,
+        "strict_no_source": 27,
+        "supported": 188,
+        "tied_max": 26,
+        "true_no_source": 48
+      },
+      "pairs": {
+        "mixed": 48,
+        "mixed_beat_partner": 32,
+        "mixed_correct": 16,
+        "two_source": 70,
+        "two_source_beat_partner": 66,
+        "two_source_correct": 28
+      },
+      "split": "fit",
+      "verified_rows": 236
+    },
+    {
+      "arm": "aligned-441600",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "gold_source": 1,
+            "partner_no_source": 4,
+            "prior_positive_tie": 4,
+            "rows": 24,
+            "third_source_shared_prefix": 15
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 1,
+            "gold_strictly_beats_partner": 11,
+            "gold_ties_partner": 1,
+            "neither_outscores_gold": 1,
+            "partner_and_third_outscore_gold": 12,
+            "third_only_outscores_gold": 11
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "gold_source": 3,
+            "partner_source": 1,
+            "prior_positive_tie": 10,
+            "rows": 34,
+            "third_source_divergent_tail": 2,
+            "third_source_shared_prefix": 15,
+            "wrong_no_source_two_source_pair": 3
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 3,
+            "gold_strictly_beats_partner": 22,
+            "neither_outscores_gold": 3,
+            "partner_and_third_outscore_gold": 12,
+            "third_only_outscores_gold": 19
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "chose_differing_tail": 2,
+        "prior": 14,
+        "rows": 58,
+        "source_on_unsupported": 9,
+        "source_starts": 4,
+        "supported": 46,
+        "tied_max": 14,
+        "true_no_source": 12
+      },
+      "pairs": {
+        "mixed": 12,
+        "mixed_beat_partner": 1,
+        "two_source": 17,
+        "two_source_beat_partner": 6
+      },
+      "split": "internal",
+      "verified_rows": 58
+    },
+    {
+      "arm": "aligned-441600",
+      "by_pair_class": {},
+      "controls": [
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 6,
+          "max_address": [
+            27,
+            268,
+            1
+          ],
+          "max_score": 7,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 3
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -1
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            27,
+            268,
+            1
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 8,
+          "max_address": [
+            9,
+            266,
+            0
+          ],
+          "max_score": 9,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 1
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 4
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            9,
+            266,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 2,
+          "max_address": [
+            9,
+            266,
+            0
+          ],
+          "max_score": 9,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 4
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 7
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            9,
+            266,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 19,
+          "max_address": [
+            27,
+            268,
+            1
+          ],
+          "max_score": 8,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 0
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -4
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            27,
+            268,
+            1
+          ]
+        }
+      ],
+      "counts": {
+        "rows": 4,
+        "supported": 4
+      },
+      "pairs": {},
+      "split": "controls",
+      "verified_rows": 4
+    },
+    {
+      "arm": "exchanged-441600",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "gold_source": 2,
+            "partner_no_source": 23,
+            "partner_source": 22,
+            "prior_positive_tie": 17,
+            "rows": 96,
+            "third_source_divergent_tail": 3,
+            "third_source_shared_prefix": 29
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 6,
+            "gold_strictly_beats_partner": 13,
+            "gold_ties_partner": 3,
+            "gold_ties_strongest_third_source": 2,
+            "neither_outscores_gold": 4,
+            "partner_and_third_outscore_gold": 76,
+            "partner_only_outscores_gold": 4,
+            "third_only_outscores_gold": 12
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "gold_source": 6,
+            "partner_source": 64,
+            "prior_positive_tie": 29,
+            "rows": 140,
+            "third_source_divergent_tail": 2,
+            "third_source_shared_prefix": 39
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 9,
+            "gold_strictly_beats_partner": 15,
+            "gold_ties_partner": 5,
+            "gold_ties_strongest_third_source": 3,
+            "neither_outscores_gold": 9,
+            "partner_and_third_outscore_gold": 117,
+            "partner_only_outscores_gold": 3,
+            "third_only_outscores_gold": 11
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "chose_differing_tail": 5,
+        "prior": 46,
+        "rows": 236,
+        "source_on_unsupported": 38,
+        "source_starts": 8,
+        "supported": 188,
+        "tied_max": 46,
+        "true_no_source": 48
+      },
+      "pairs": {
+        "mixed": 48,
+        "two_source": 70
+      },
+      "split": "fit",
+      "verified_rows": 236
+    },
+    {
+      "arm": "exchanged-441600",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "gold_source": 1,
+            "partner_no_source": 1,
+            "prior_positive_tie": 7,
+            "rows": 24,
+            "third_source_divergent_tail": 1,
+            "third_source_shared_prefix": 14
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 1,
+            "gold_strictly_beats_partner": 14,
+            "gold_ties_strongest_third_source": 2,
+            "neither_outscores_gold": 3,
+            "partner_and_third_outscore_gold": 10,
+            "third_only_outscores_gold": 11
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "prior_positive_tie": 6,
+            "rows": 34,
+            "third_source_divergent_tail": 3,
+            "third_source_shared_prefix": 23,
+            "wrong_no_source_two_source_pair": 2
+          },
+          "score_competition": {
+            "gold_strictly_beats_partner": 13,
+            "gold_ties_partner": 2,
+            "partner_and_third_outscore_gold": 19,
+            "third_only_outscores_gold": 15
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "chose_differing_tail": 4,
+        "prior": 13,
+        "rows": 58,
+        "source_on_unsupported": 8,
+        "source_starts": 1,
+        "supported": 46,
+        "tied_max": 13,
+        "true_no_source": 12
+      },
+      "pairs": {
+        "mixed": 12,
+        "mixed_beat_partner": 3,
+        "two_source": 17,
+        "two_source_beat_partner": 3
+      },
+      "split": "internal",
+      "verified_rows": 58
+    },
+    {
+      "arm": "exchanged-441600",
+      "by_pair_class": {},
+      "controls": [
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 3,
+          "max_address": [
+            4,
+            287,
+            0
+          ],
+          "max_score": 7,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 5
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -1
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            4,
+            287,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 37,
+          "max_address": [
+            38,
+            201,
+            0
+          ],
+          "max_score": 9,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": -1
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -3
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            38,
+            201,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "prior",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 33,
+          "max_address": [
+            11,
+            1399,
+            0
+          ],
+          "max_score": 9,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 0
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -2
+            }
+          ],
+          "ties": 2,
+          "winner": null
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 6,
+          "max_address": [
+            4,
+            287,
+            0
+          ],
+          "max_score": 7,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 4
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -2
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            4,
+            287,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "prior": 1,
+        "rows": 4,
+        "supported": 4,
+        "tied_max": 1
+      },
+      "pairs": {},
+      "split": "controls",
+      "verified_rows": 4
+    },
+    {
+      "arm": "aligned-441601",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "gold_no_source": 24,
+            "gold_source": 24,
+            "partner_no_source": 5,
+            "partner_source": 2,
+            "prior_positive_tie": 9,
+            "rows": 96,
+            "third_source_divergent_tail": 1,
+            "third_source_shared_prefix": 31
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 49,
+            "gold_strictly_beats_partner": 78,
+            "gold_ties_partner": 6,
+            "gold_ties_strongest_third_source": 5,
+            "neither_outscores_gold": 53,
+            "partner_and_third_outscore_gold": 11,
+            "partner_only_outscores_gold": 1,
+            "third_only_outscores_gold": 31
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "gold_source": 85,
+            "prior_positive_tie": 17,
+            "rows": 140,
+            "third_source_divergent_tail": 1,
+            "third_source_shared_prefix": 36,
+            "wrong_no_source_two_source_pair": 1
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 85,
+            "gold_strictly_beats_partner": 139,
+            "gold_ties_partner": 1,
+            "gold_ties_strongest_third_source": 12,
+            "neither_outscores_gold": 97,
+            "third_only_outscores_gold": 43
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "chose_differing_tail": 2,
+        "prior": 26,
+        "rows": 236,
+        "source_on_unsupported": 17,
+        "source_starts": 109,
+        "strict_no_source": 24,
+        "supported": 188,
+        "tied_max": 26,
+        "true_no_source": 48
+      },
+      "pairs": {
+        "mixed": 48,
+        "mixed_beat_partner": 34,
+        "mixed_correct": 13,
+        "two_source": 70,
+        "two_source_beat_partner": 69,
+        "two_source_correct": 30
+      },
+      "split": "fit",
+      "verified_rows": 236
+    },
+    {
+      "arm": "aligned-441601",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "gold_source": 1,
+            "partner_no_source": 4,
+            "prior_positive_tie": 6,
+            "rows": 24,
+            "third_source_divergent_tail": 1,
+            "third_source_shared_prefix": 12
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 1,
+            "gold_strictly_beats_partner": 13,
+            "gold_ties_partner": 2,
+            "neither_outscores_gold": 1,
+            "partner_and_third_outscore_gold": 9,
+            "third_only_outscores_gold": 14
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "gold_source": 1,
+            "prior_positive_tie": 2,
+            "rows": 34,
+            "third_source_divergent_tail": 2,
+            "third_source_shared_prefix": 25,
+            "wrong_no_source_two_source_pair": 4
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 1,
+            "gold_strictly_beats_partner": 16,
+            "gold_ties_partner": 3,
+            "neither_outscores_gold": 1,
+            "partner_and_third_outscore_gold": 15,
+            "third_only_outscores_gold": 18
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "chose_differing_tail": 3,
+        "prior": 8,
+        "rows": 58,
+        "source_on_unsupported": 8,
+        "source_starts": 2,
+        "supported": 46,
+        "tied_max": 8,
+        "true_no_source": 12
+      },
+      "pairs": {
+        "mixed": 12,
+        "mixed_beat_partner": 1,
+        "two_source": 17,
+        "two_source_beat_partner": 3
+      },
+      "split": "internal",
+      "verified_rows": 58
+    },
+    {
+      "arm": "aligned-441601",
+      "by_pair_class": {},
+      "controls": [
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 3,
+          "max_address": [
+            40,
+            759,
+            0
+          ],
+          "max_score": 9,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 5
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 3
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            40,
+            759,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 8,
+          "max_address": [
+            8,
+            1313,
+            0
+          ],
+          "max_score": 10,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 1
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 4
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            8,
+            1313,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 3,
+          "max_address": [
+            8,
+            1313,
+            0
+          ],
+          "max_score": 10,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 5
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 8
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            8,
+            1313,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 17,
+          "max_address": [
+            40,
+            759,
+            0
+          ],
+          "max_score": 9,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 1
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -1
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            40,
+            759,
+            0
+          ]
+        }
+      ],
+      "counts": {
+        "rows": 4,
+        "supported": 4
+      },
+      "pairs": {},
+      "split": "controls",
+      "verified_rows": 4
+    },
+    {
+      "arm": "exchanged-441601",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "gold_no_source": 4,
+            "gold_source": 2,
+            "partner_no_source": 27,
+            "partner_source": 23,
+            "prior_positive_tie": 12,
+            "rows": 96,
+            "third_source_shared_prefix": 28
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 9,
+            "gold_strictly_beats_partner": 14,
+            "gold_ties_partner": 4,
+            "gold_ties_strongest_third_source": 5,
+            "neither_outscores_gold": 9,
+            "partner_and_third_outscore_gold": 73,
+            "partner_only_outscores_gold": 5,
+            "third_only_outscores_gold": 9
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "partner_source": 78,
+            "prior_positive_tie": 22,
+            "rows": 140,
+            "third_source_divergent_tail": 2,
+            "third_source_shared_prefix": 37,
+            "wrong_no_source_two_source_pair": 1
+          },
+          "score_competition": {
+            "gold_strictly_beats_partner": 6,
+            "gold_ties_partner": 5,
+            "gold_ties_strongest_third_source": 1,
+            "partner_and_third_outscore_gold": 128,
+            "partner_only_outscores_gold": 1,
+            "third_only_outscores_gold": 11
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "chose_differing_tail": 2,
+        "prior": 34,
+        "rows": 236,
+        "source_on_unsupported": 36,
+        "source_starts": 2,
+        "strict_no_source": 4,
+        "supported": 188,
+        "tied_max": 34,
+        "true_no_source": 48
+      },
+      "pairs": {
+        "mixed": 48,
+        "two_source": 70
+      },
+      "split": "fit",
+      "verified_rows": 236
+    },
+    {
+      "arm": "exchanged-441601",
+      "by_pair_class": {
+        "mixed": {
+          "outcomes": {
+            "gold_no_source": 2,
+            "partner_no_source": 3,
+            "prior_positive_tie": 4,
+            "rows": 24,
+            "third_source_shared_prefix": 15
+          },
+          "score_competition": {
+            "gold_strictly_beats_all_third_sources": 2,
+            "gold_strictly_beats_partner": 11,
+            "gold_ties_partner": 1,
+            "neither_outscores_gold": 2,
+            "partner_and_third_outscore_gold": 12,
+            "third_only_outscores_gold": 10
+          }
+        },
+        "two_source": {
+          "outcomes": {
+            "partner_source": 1,
+            "prior_positive_tie": 9,
+            "rows": 34,
+            "third_source_divergent_tail": 3,
+            "third_source_shared_prefix": 18,
+            "wrong_no_source_two_source_pair": 3
+          },
+          "score_competition": {
+            "gold_strictly_beats_partner": 10,
+            "gold_ties_partner": 1,
+            "partner_and_third_outscore_gold": 23,
+            "third_only_outscores_gold": 11
+          }
+        }
+      },
+      "controls": [],
+      "counts": {
+        "chose_differing_tail": 3,
+        "prior": 13,
+        "rows": 58,
+        "source_on_unsupported": 9,
+        "strict_no_source": 2,
+        "supported": 46,
+        "tied_max": 13,
+        "true_no_source": 12
+      },
+      "pairs": {
+        "mixed": 12,
+        "mixed_beat_partner": 1,
+        "two_source": 17,
+        "two_source_beat_partner": 1
+      },
+      "split": "internal",
+      "verified_rows": 58
+    },
+    {
+      "arm": "exchanged-441601",
+      "by_pair_class": {},
+      "controls": [
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 6,
+          "max_address": [
+            23,
+            450,
+            1
+          ],
+          "max_score": 6,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 3
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": 2
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            23,
+            450,
+            1
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 52,
+          "max_address": [
+            38,
+            201,
+            0
+          ],
+          "max_score": 9,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 0
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -4
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            38,
+            201,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "source",
+          "gold": [
+            36,
+            1074,
+            1
+          ],
+          "gold_rank": 32,
+          "max_address": [
+            38,
+            201,
+            0
+          ],
+          "max_score": 9,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 3
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -1
+            }
+          ],
+          "ties": 1,
+          "winner": [
+            38,
+            201,
+            0
+          ]
+        },
+        {
+          "correct": false,
+          "decision": "prior",
+          "gold": [
+            19,
+            1074,
+            0
+          ],
+          "gold_rank": 26,
+          "max_address": [
+            23,
+            450,
+            1
+          ],
+          "max_score": 6,
+          "same_token_sites": [
+            {
+              "address": [
+                19,
+                1074,
+                0
+              ],
+              "score": 0
+            },
+            {
+              "address": [
+                36,
+                1074,
+                1
+              ],
+              "score": -1
+            }
+          ],
+          "ties": 2,
+          "winner": null
+        }
+      ],
+      "counts": {
+        "prior": 1,
+        "rows": 4,
+        "supported": 4,
+        "tied_max": 1
+      },
+      "pairs": {},
+      "split": "controls",
+      "verified_rows": 4
+    }
+  ],
+  "historical_private_truth": "private-4416-p4-source-entry-packet.eYbbtkkn/packet",
+  "model_scoring_calls": 0,
+  "physical_capture": "codex-4416-source-entry-cold-run-7CyOuIgW",
+  "schema": "uor-r4.4416-source-independent-recount/1",
+  "source_grade": "codex-4416-source-grade.rlnEmBtm",
+  "verified_rows": 1490
+}

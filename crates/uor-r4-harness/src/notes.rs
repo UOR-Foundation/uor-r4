@@ -1304,7 +1304,7 @@ pub fn edit_comment(
     let (seen_ok, seen, seen_err) = crate::githubcards::gh_json(
         &[
             "api",
-            &format!("repos/UOR-Foundation/uor-r4/issues/comments/{comment_id}"),
+            &format!("repos/{}/issues/comments/{comment_id}", crate::GITHUB_REPO),
         ],
         repo,
     );
@@ -1319,7 +1319,7 @@ pub fn edit_comment(
             "api",
             "-X",
             "PATCH",
-            &format!("repos/UOR-Foundation/uor-r4/issues/comments/{comment_id}"),
+            &format!("repos/{}/issues/comments/{comment_id}", crate::GITHUB_REPO),
             "-F",
             &format!("body=@{}", body_file.display()),
         ],

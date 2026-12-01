@@ -1,0 +1,1858 @@
+{
+  "by_arm": {
+    "exchanged": {
+      "all": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 763,
+              "median": -1915.5,
+              "minimum": -28076,
+              "n": 178,
+              "negative": 170,
+              "positive": 8,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 170,
+            "native_own_first": 8,
+            "strict_own_first": 8,
+            "strongest_rival_is_partner": 9,
+            "third_site_margin": {
+              "maximum": 763,
+              "median": -1898.5,
+              "minimum": -28076,
+              "n": 178,
+              "negative": 170,
+              "positive": 8,
+              "tied": 0
+            },
+            "third_site_native_failure": 170
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 7279,
+              "median": -2013.5,
+              "minimum": -24005,
+              "n": 178,
+              "negative": 149,
+              "positive": 29,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 149,
+            "native_own_first": 29,
+            "strict_own_first": 29,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 7279,
+              "median": -2013.5,
+              "minimum": -24005,
+              "n": 178,
+              "negative": 149,
+              "positive": 29,
+              "tied": 0
+            },
+            "third_site_native_failure": 149
+          },
+          "first_failure_coarse": 170,
+          "first_failure_fine": 4,
+          "native_both_own_first": 0,
+          "native_own_first": 4,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 89,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 837,
+            "median": -107,
+            "minimum": -976,
+            "n": 89,
+            "negative": 56,
+            "positive": 33,
+            "tied": 0
+          },
+          "native_both_own": 1,
+          "native_both_partner": 1,
+          "native_own_lost_full_to_third_sides": 85,
+          "one_or_more_ties": 0,
+          "strict_both_own": 1,
+          "strict_both_partner": 1,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 178
+      },
+      "clean_coarse_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 763,
+              "median": -1906.5,
+              "minimum": -28076,
+              "n": 174,
+              "negative": 166,
+              "positive": 8,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 166,
+            "native_own_first": 8,
+            "strict_own_first": 8,
+            "strongest_rival_is_partner": 9,
+            "third_site_margin": {
+              "maximum": 763,
+              "median": -1889,
+              "minimum": -28076,
+              "n": 174,
+              "negative": 166,
+              "positive": 8,
+              "tied": 0
+            },
+            "third_site_native_failure": 166
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 7279,
+              "median": -2011,
+              "minimum": -24005,
+              "n": 174,
+              "negative": 145,
+              "positive": 29,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 145,
+            "native_own_first": 29,
+            "strict_own_first": 29,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 7279,
+              "median": -2011,
+              "minimum": -24005,
+              "n": 174,
+              "negative": 145,
+              "positive": 29,
+              "tied": 0
+            },
+            "third_site_native_failure": 145
+          },
+          "first_failure_coarse": 166,
+          "first_failure_fine": 4,
+          "native_both_own_first": 0,
+          "native_own_first": 4,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 87,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 837,
+            "median": -107,
+            "minimum": -976,
+            "n": 87,
+            "negative": 55,
+            "positive": 32,
+            "tied": 0
+          },
+          "native_both_own": 1,
+          "native_both_partner": 1,
+          "native_own_lost_full_to_third_sides": 83,
+          "one_or_more_ties": 0,
+          "strict_both_own": 1,
+          "strict_both_partner": 1,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 174
+      },
+      "clean_fine_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": -1996,
+              "median": -2041,
+              "minimum": -2086,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -1996,
+              "median": -2041,
+              "minimum": -2086,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": -2077,
+              "median": -2106.5,
+              "minimum": -2136,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -2077,
+              "median": -2106.5,
+              "minimum": -2136,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "first_failure_coarse": 2,
+          "first_failure_fine": 0,
+          "native_both_own_first": 0,
+          "native_own_first": 0,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 1,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 251,
+            "median": 251,
+            "minimum": 251,
+            "n": 1,
+            "negative": 0,
+            "positive": 1,
+            "tied": 0
+          },
+          "native_both_own": 0,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 1,
+          "one_or_more_ties": 0,
+          "strict_both_own": 0,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 2
+      },
+      "coarse_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 763,
+              "median": -1906.5,
+              "minimum": -28076,
+              "n": 176,
+              "negative": 168,
+              "positive": 8,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 168,
+            "native_own_first": 8,
+            "strict_own_first": 8,
+            "strongest_rival_is_partner": 9,
+            "third_site_margin": {
+              "maximum": 763,
+              "median": -1889,
+              "minimum": -28076,
+              "n": 176,
+              "negative": 168,
+              "positive": 8,
+              "tied": 0
+            },
+            "third_site_native_failure": 168
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 7279,
+              "median": -2011,
+              "minimum": -24005,
+              "n": 176,
+              "negative": 147,
+              "positive": 29,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 147,
+            "native_own_first": 29,
+            "strict_own_first": 29,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 7279,
+              "median": -2011,
+              "minimum": -24005,
+              "n": 176,
+              "negative": 147,
+              "positive": 29,
+              "tied": 0
+            },
+            "third_site_native_failure": 147
+          },
+          "first_failure_coarse": 168,
+          "first_failure_fine": 4,
+          "native_both_own_first": 0,
+          "native_own_first": 4,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 88,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 837,
+            "median": -107.5,
+            "minimum": -976,
+            "n": 88,
+            "negative": 56,
+            "positive": 32,
+            "tied": 0
+          },
+          "native_both_own": 1,
+          "native_both_partner": 1,
+          "native_own_lost_full_to_third_sides": 84,
+          "one_or_more_ties": 0,
+          "strict_both_own": 1,
+          "strict_both_partner": 1,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 176
+      },
+      "fine_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": -1996,
+              "median": -2041,
+              "minimum": -2086,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -1996,
+              "median": -2041,
+              "minimum": -2086,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": -2077,
+              "median": -2106.5,
+              "minimum": -2136,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -2077,
+              "median": -2106.5,
+              "minimum": -2136,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "first_failure_coarse": 2,
+          "first_failure_fine": 0,
+          "native_both_own_first": 0,
+          "native_own_first": 0,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 1,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 251,
+            "median": 251,
+            "minimum": 251,
+            "n": 1,
+            "negative": 0,
+            "positive": 1,
+            "tied": 0
+          },
+          "native_both_own": 0,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 1,
+          "one_or_more_ties": 0,
+          "strict_both_own": 0,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 2
+      },
+      "without_prior_verbatim": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 763,
+              "median": -1915.5,
+              "minimum": -28076,
+              "n": 176,
+              "negative": 168,
+              "positive": 8,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 168,
+            "native_own_first": 8,
+            "strict_own_first": 8,
+            "strongest_rival_is_partner": 9,
+            "third_site_margin": {
+              "maximum": 763,
+              "median": -1898.5,
+              "minimum": -28076,
+              "n": 176,
+              "negative": 168,
+              "positive": 8,
+              "tied": 0
+            },
+            "third_site_native_failure": 168
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 7279,
+              "median": -2013.5,
+              "minimum": -24005,
+              "n": 176,
+              "negative": 147,
+              "positive": 29,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 147,
+            "native_own_first": 29,
+            "strict_own_first": 29,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 7279,
+              "median": -2013.5,
+              "minimum": -24005,
+              "n": 176,
+              "negative": 147,
+              "positive": 29,
+              "tied": 0
+            },
+            "third_site_native_failure": 147
+          },
+          "first_failure_coarse": 168,
+          "first_failure_fine": 4,
+          "native_both_own_first": 0,
+          "native_own_first": 4,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 88,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 837,
+            "median": -97.5,
+            "minimum": -976,
+            "n": 88,
+            "negative": 55,
+            "positive": 33,
+            "tied": 0
+          },
+          "native_both_own": 1,
+          "native_both_partner": 1,
+          "native_own_lost_full_to_third_sides": 84,
+          "one_or_more_ties": 0,
+          "strict_both_own": 1,
+          "strict_both_partner": 1,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 176
+      }
+    },
+    "frozen": {
+      "all": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 1721,
+              "median": -7267,
+              "minimum": -32646,
+              "n": 178,
+              "negative": 172,
+              "positive": 6,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 172,
+            "native_own_first": 6,
+            "strict_own_first": 6,
+            "strongest_rival_is_partner": 7,
+            "third_site_margin": {
+              "maximum": 1721,
+              "median": -7267,
+              "minimum": -32646,
+              "n": 178,
+              "negative": 172,
+              "positive": 6,
+              "tied": 0
+            },
+            "third_site_native_failure": 172
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 13181,
+              "median": -1398.5,
+              "minimum": -35306,
+              "n": 178,
+              "negative": 128,
+              "positive": 50,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 128,
+            "native_own_first": 50,
+            "strict_own_first": 50,
+            "strongest_rival_is_partner": 1,
+            "third_site_margin": {
+              "maximum": 13181,
+              "median": -1398.5,
+              "minimum": -35306,
+              "n": 178,
+              "negative": 128,
+              "positive": 50,
+              "tied": 0
+            },
+            "third_site_native_failure": 128
+          },
+          "first_failure_coarse": 172,
+          "first_failure_fine": 5,
+          "native_both_own_first": 0,
+          "native_own_first": 1,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 89,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 1152,
+            "median": 5,
+            "minimum": -1022,
+            "n": 89,
+            "negative": 43,
+            "positive": 46,
+            "tied": 0
+          },
+          "native_both_own": 1,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 89,
+          "one_or_more_ties": 0,
+          "strict_both_own": 1,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 178
+      },
+      "clean_coarse_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 1721,
+              "median": -7891,
+              "minimum": -32646,
+              "n": 174,
+              "negative": 168,
+              "positive": 6,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 168,
+            "native_own_first": 6,
+            "strict_own_first": 6,
+            "strongest_rival_is_partner": 7,
+            "third_site_margin": {
+              "maximum": 1721,
+              "median": -7891,
+              "minimum": -32646,
+              "n": 174,
+              "negative": 168,
+              "positive": 6,
+              "tied": 0
+            },
+            "third_site_native_failure": 168
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 13181,
+              "median": -1502.5,
+              "minimum": -35306,
+              "n": 174,
+              "negative": 126,
+              "positive": 48,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 126,
+            "native_own_first": 48,
+            "strict_own_first": 48,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 13181,
+              "median": -1502.5,
+              "minimum": -35306,
+              "n": 174,
+              "negative": 126,
+              "positive": 48,
+              "tied": 0
+            },
+            "third_site_native_failure": 126
+          },
+          "first_failure_coarse": 168,
+          "first_failure_fine": 5,
+          "native_both_own_first": 0,
+          "native_own_first": 1,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 87,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 1152,
+            "median": 5,
+            "minimum": -1022,
+            "n": 87,
+            "negative": 42,
+            "positive": 45,
+            "tied": 0
+          },
+          "native_both_own": 1,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 87,
+          "one_or_more_ties": 0,
+          "strict_both_own": 1,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 174
+      },
+      "clean_fine_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": -3599,
+              "median": -3791,
+              "minimum": -3983,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -3599,
+              "median": -3791,
+              "minimum": -3983,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 320,
+              "median": -4252.5,
+              "minimum": -8825,
+              "n": 2,
+              "negative": 1,
+              "positive": 1,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 1,
+            "native_own_first": 1,
+            "strict_own_first": 1,
+            "strongest_rival_is_partner": 1,
+            "third_site_margin": {
+              "maximum": 320,
+              "median": -3827,
+              "minimum": -7974,
+              "n": 2,
+              "negative": 1,
+              "positive": 1,
+              "tied": 0
+            },
+            "third_site_native_failure": 1
+          },
+          "first_failure_coarse": 2,
+          "first_failure_fine": 0,
+          "native_both_own_first": 0,
+          "native_own_first": 0,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 1,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 189,
+            "median": 189,
+            "minimum": 189,
+            "n": 1,
+            "negative": 0,
+            "positive": 1,
+            "tied": 0
+          },
+          "native_both_own": 0,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 1,
+          "one_or_more_ties": 0,
+          "strict_both_own": 0,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 2
+      },
+      "coarse_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 1721,
+              "median": -7551,
+              "minimum": -32646,
+              "n": 176,
+              "negative": 170,
+              "positive": 6,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 170,
+            "native_own_first": 6,
+            "strict_own_first": 6,
+            "strongest_rival_is_partner": 7,
+            "third_site_margin": {
+              "maximum": 1721,
+              "median": -7551,
+              "minimum": -32646,
+              "n": 176,
+              "negative": 170,
+              "positive": 6,
+              "tied": 0
+            },
+            "third_site_native_failure": 170
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 13181,
+              "median": -1398.5,
+              "minimum": -35306,
+              "n": 176,
+              "negative": 127,
+              "positive": 49,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 127,
+            "native_own_first": 49,
+            "strict_own_first": 49,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 13181,
+              "median": -1398.5,
+              "minimum": -35306,
+              "n": 176,
+              "negative": 127,
+              "positive": 49,
+              "tied": 0
+            },
+            "third_site_native_failure": 127
+          },
+          "first_failure_coarse": 170,
+          "first_failure_fine": 5,
+          "native_both_own_first": 0,
+          "native_own_first": 1,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 88,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 1152,
+            "median": 4,
+            "minimum": -1022,
+            "n": 88,
+            "negative": 43,
+            "positive": 45,
+            "tied": 0
+          },
+          "native_both_own": 1,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 88,
+          "one_or_more_ties": 0,
+          "strict_both_own": 1,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 176
+      },
+      "fine_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": -3599,
+              "median": -3791,
+              "minimum": -3983,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -3599,
+              "median": -3791,
+              "minimum": -3983,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 320,
+              "median": -4252.5,
+              "minimum": -8825,
+              "n": 2,
+              "negative": 1,
+              "positive": 1,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 1,
+            "native_own_first": 1,
+            "strict_own_first": 1,
+            "strongest_rival_is_partner": 1,
+            "third_site_margin": {
+              "maximum": 320,
+              "median": -3827,
+              "minimum": -7974,
+              "n": 2,
+              "negative": 1,
+              "positive": 1,
+              "tied": 0
+            },
+            "third_site_native_failure": 1
+          },
+          "first_failure_coarse": 2,
+          "first_failure_fine": 0,
+          "native_both_own_first": 0,
+          "native_own_first": 0,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 1,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 189,
+            "median": 189,
+            "minimum": 189,
+            "n": 1,
+            "negative": 0,
+            "positive": 1,
+            "tied": 0
+          },
+          "native_both_own": 0,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 1,
+          "one_or_more_ties": 0,
+          "strict_both_own": 0,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 2
+      },
+      "without_prior_verbatim": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 1721,
+              "median": -7551,
+              "minimum": -32646,
+              "n": 176,
+              "negative": 170,
+              "positive": 6,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 170,
+            "native_own_first": 6,
+            "strict_own_first": 6,
+            "strongest_rival_is_partner": 7,
+            "third_site_margin": {
+              "maximum": 1721,
+              "median": -7551,
+              "minimum": -32646,
+              "n": 176,
+              "negative": 170,
+              "positive": 6,
+              "tied": 0
+            },
+            "third_site_native_failure": 170
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 13181,
+              "median": -1502.5,
+              "minimum": -35306,
+              "n": 176,
+              "negative": 127,
+              "positive": 49,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 127,
+            "native_own_first": 49,
+            "strict_own_first": 49,
+            "strongest_rival_is_partner": 1,
+            "third_site_margin": {
+              "maximum": 13181,
+              "median": -1502.5,
+              "minimum": -35306,
+              "n": 176,
+              "negative": 127,
+              "positive": 49,
+              "tied": 0
+            },
+            "third_site_native_failure": 127
+          },
+          "first_failure_coarse": 170,
+          "first_failure_fine": 5,
+          "native_both_own_first": 0,
+          "native_own_first": 1,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 88,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 1152,
+            "median": 5.5,
+            "minimum": -1022,
+            "n": 88,
+            "negative": 42,
+            "positive": 46,
+            "tied": 0
+          },
+          "native_both_own": 1,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 88,
+          "one_or_more_ties": 0,
+          "strict_both_own": 1,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 176
+      }
+    },
+    "true": {
+      "all": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 1844,
+              "median": -2426.5,
+              "minimum": -27709,
+              "n": 178,
+              "negative": 170,
+              "positive": 8,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 170,
+            "native_own_first": 8,
+            "strict_own_first": 8,
+            "strongest_rival_is_partner": 10,
+            "third_site_margin": {
+              "maximum": 1844,
+              "median": -2426.5,
+              "minimum": -27709,
+              "n": 178,
+              "negative": 170,
+              "positive": 8,
+              "tied": 0
+            },
+            "third_site_native_failure": 170
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 5934,
+              "median": -3173.5,
+              "minimum": -22963,
+              "n": 178,
+              "negative": 156,
+              "positive": 22,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 156,
+            "native_own_first": 22,
+            "strict_own_first": 22,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 5934,
+              "median": -3173.5,
+              "minimum": -22963,
+              "n": 178,
+              "negative": 156,
+              "positive": 22,
+              "tied": 0
+            },
+            "third_site_native_failure": 156
+          },
+          "first_failure_coarse": 170,
+          "first_failure_fine": 6,
+          "native_both_own_first": 0,
+          "native_own_first": 2,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 89,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 1172,
+            "median": 123,
+            "minimum": -950,
+            "n": 89,
+            "negative": 33,
+            "positive": 55,
+            "tied": 1
+          },
+          "native_both_own": 3,
+          "native_both_partner": 4,
+          "native_own_lost_full_to_third_sides": 86,
+          "one_or_more_ties": 0,
+          "strict_both_own": 3,
+          "strict_both_partner": 4,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 178
+      },
+      "clean_coarse_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 1844,
+              "median": -2384.5,
+              "minimum": -27709,
+              "n": 174,
+              "negative": 166,
+              "positive": 8,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 166,
+            "native_own_first": 8,
+            "strict_own_first": 8,
+            "strongest_rival_is_partner": 10,
+            "third_site_margin": {
+              "maximum": 1844,
+              "median": -2384.5,
+              "minimum": -27709,
+              "n": 174,
+              "negative": 166,
+              "positive": 8,
+              "tied": 0
+            },
+            "third_site_native_failure": 166
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 5934,
+              "median": -3154.5,
+              "minimum": -22963,
+              "n": 174,
+              "negative": 152,
+              "positive": 22,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 152,
+            "native_own_first": 22,
+            "strict_own_first": 22,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 5934,
+              "median": -3154.5,
+              "minimum": -22963,
+              "n": 174,
+              "negative": 152,
+              "positive": 22,
+              "tied": 0
+            },
+            "third_site_native_failure": 152
+          },
+          "first_failure_coarse": 166,
+          "first_failure_fine": 6,
+          "native_both_own_first": 0,
+          "native_own_first": 2,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 87,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 1172,
+            "median": 123,
+            "minimum": -950,
+            "n": 87,
+            "negative": 32,
+            "positive": 54,
+            "tied": 1
+          },
+          "native_both_own": 3,
+          "native_both_partner": 4,
+          "native_own_lost_full_to_third_sides": 84,
+          "one_or_more_ties": 0,
+          "strict_both_own": 3,
+          "strict_both_partner": 4,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 174
+      },
+      "clean_fine_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": -2765,
+              "median": -2830.5,
+              "minimum": -2896,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -2765,
+              "median": -2830.5,
+              "minimum": -2896,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": -2723,
+              "median": -3076.5,
+              "minimum": -3430,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -2723,
+              "median": -3076.5,
+              "minimum": -3430,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "first_failure_coarse": 2,
+          "first_failure_fine": 0,
+          "native_both_own_first": 0,
+          "native_own_first": 0,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 1,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 546,
+            "median": 546,
+            "minimum": 546,
+            "n": 1,
+            "negative": 0,
+            "positive": 1,
+            "tied": 0
+          },
+          "native_both_own": 0,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 1,
+          "one_or_more_ties": 0,
+          "strict_both_own": 0,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 2
+      },
+      "coarse_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 1844,
+              "median": -2384.5,
+              "minimum": -27709,
+              "n": 176,
+              "negative": 168,
+              "positive": 8,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 168,
+            "native_own_first": 8,
+            "strict_own_first": 8,
+            "strongest_rival_is_partner": 10,
+            "third_site_margin": {
+              "maximum": 1844,
+              "median": -2384.5,
+              "minimum": -27709,
+              "n": 176,
+              "negative": 168,
+              "positive": 8,
+              "tied": 0
+            },
+            "third_site_native_failure": 168
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 5934,
+              "median": -3173.5,
+              "minimum": -22963,
+              "n": 176,
+              "negative": 154,
+              "positive": 22,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 154,
+            "native_own_first": 22,
+            "strict_own_first": 22,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 5934,
+              "median": -3173.5,
+              "minimum": -22963,
+              "n": 176,
+              "negative": 154,
+              "positive": 22,
+              "tied": 0
+            },
+            "third_site_native_failure": 154
+          },
+          "first_failure_coarse": 168,
+          "first_failure_fine": 6,
+          "native_both_own_first": 0,
+          "native_own_first": 2,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 88,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 1172,
+            "median": 117,
+            "minimum": -950,
+            "n": 88,
+            "negative": 33,
+            "positive": 54,
+            "tied": 1
+          },
+          "native_both_own": 3,
+          "native_both_partner": 4,
+          "native_own_lost_full_to_third_sides": 85,
+          "one_or_more_ties": 0,
+          "strict_both_own": 3,
+          "strict_both_partner": 4,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 176
+      },
+      "fine_pair_comparisons": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": -2765,
+              "median": -2830.5,
+              "minimum": -2896,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -2765,
+              "median": -2830.5,
+              "minimum": -2896,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": -2723,
+              "median": -3076.5,
+              "minimum": -3430,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 2,
+            "native_own_first": 0,
+            "strict_own_first": 0,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": -2723,
+              "median": -3076.5,
+              "minimum": -3430,
+              "n": 2,
+              "negative": 2,
+              "positive": 0,
+              "tied": 0
+            },
+            "third_site_native_failure": 2
+          },
+          "first_failure_coarse": 2,
+          "first_failure_fine": 0,
+          "native_both_own_first": 0,
+          "native_own_first": 0,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 1,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 546,
+            "median": 546,
+            "minimum": 546,
+            "n": 1,
+            "negative": 0,
+            "positive": 1,
+            "tied": 0
+          },
+          "native_both_own": 0,
+          "native_both_partner": 0,
+          "native_own_lost_full_to_third_sides": 1,
+          "one_or_more_ties": 0,
+          "strict_both_own": 0,
+          "strict_both_partner": 0,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 2
+      },
+      "without_prior_verbatim": {
+        "full_field": {
+          "coarse": {
+            "all_rival_margin": {
+              "maximum": 1844,
+              "median": -2426.5,
+              "minimum": -27709,
+              "n": 176,
+              "negative": 168,
+              "positive": 8,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 168,
+            "native_own_first": 8,
+            "strict_own_first": 8,
+            "strongest_rival_is_partner": 10,
+            "third_site_margin": {
+              "maximum": 1844,
+              "median": -2426.5,
+              "minimum": -27709,
+              "n": 176,
+              "negative": 168,
+              "positive": 8,
+              "tied": 0
+            },
+            "third_site_native_failure": 168
+          },
+          "fine_conditional_on_own_cell": {
+            "all_rival_margin": {
+              "maximum": 5934,
+              "median": -3154.5,
+              "minimum": -22963,
+              "n": 176,
+              "negative": 154,
+              "positive": 22,
+              "tied": 0
+            },
+            "highest_score_ties": 0,
+            "native_failed": 154,
+            "native_own_first": 22,
+            "strict_own_first": 22,
+            "strongest_rival_is_partner": 0,
+            "third_site_margin": {
+              "maximum": 5934,
+              "median": -3154.5,
+              "minimum": -22963,
+              "n": 176,
+              "negative": 154,
+              "positive": 22,
+              "tied": 0
+            },
+            "third_site_native_failure": 154
+          },
+          "first_failure_coarse": 168,
+          "first_failure_fine": 6,
+          "native_both_own_first": 0,
+          "native_own_first": 2,
+          "strict_both_own_first": 0
+        },
+        "opening_identities": {
+          "both_boundary_hashes_equal": 0,
+          "both_score_fields_equal": 0,
+          "carry_hash_equal": 0,
+          "coarse_score_vector_equal": 0,
+          "shift_history_hash_equal": 0,
+          "target_cells_fine_score_vectors_equal": 0,
+          "tokens_seen_equal": 0
+        },
+        "pairs": 88,
+        "restricted_pair": {
+          "assignment_margin": {
+            "maximum": 1172,
+            "median": 127,
+            "minimum": -950,
+            "n": 88,
+            "negative": 32,
+            "positive": 55,
+            "tied": 1
+          },
+          "native_both_own": 3,
+          "native_both_partner": 4,
+          "native_own_lost_full_to_third_sides": 85,
+          "one_or_more_ties": 0,
+          "strict_both_own": 3,
+          "strict_both_partner": 4,
+          "tied_sides": 0,
+          "tied_sides_native_own": 0
+        },
+        "rows": 176
+      }
+    }
+  },
+  "hidden_coarse_fine_d512_hashes": "NOT_CAPTURED",
+  "notes": "First authenticated prefix boundary: raw recurrent carry/shift hashes. Score comparisons use coarse scores and fine scores in both target cells.",
+  "release_sha256": "ce00e343da342dae7bd9694fa13eda4e9a739bedd382e6465110a95a51677d36",
+  "schema": "uor-r4.4390-post-grade-audit/1",
+  "true_minus_controls": {
+    "exchanged": {
+      "all": {
+        "assignment_margin_delta": {
+          "maximum": 883,
+          "median": 236,
+          "minimum": -580,
+          "n": 89,
+          "negative": 18,
+          "positive": 71,
+          "tied": 0
+        },
+        "coarse_all_margin_delta": {
+          "maximum": 2324,
+          "median": -52.5,
+          "minimum": -1219,
+          "n": 178,
+          "negative": 92,
+          "positive": 86,
+          "tied": 0
+        },
+        "coarse_third_margin_delta": {
+          "maximum": 2324,
+          "median": -73.5,
+          "minimum": -1219,
+          "n": 178,
+          "negative": 95,
+          "positive": 83,
+          "tied": 0
+        },
+        "fine_all_margin_delta": {
+          "maximum": 3102,
+          "median": -461,
+          "minimum": -2457,
+          "n": 178,
+          "negative": 122,
+          "positive": 56,
+          "tied": 0
+        },
+        "fine_third_margin_delta": {
+          "maximum": 3102,
+          "median": -461,
+          "minimum": -2457,
+          "n": 178,
+          "negative": 122,
+          "positive": 56,
+          "tied": 0
+        },
+        "pairs": 89,
+        "strict_pair_gained": 3,
+        "strict_pair_lost": 1
+      },
+      "without_prior_verbatim": {
+        "assignment_margin_delta": {
+          "maximum": 883,
+          "median": 230,
+          "minimum": -580,
+          "n": 88,
+          "negative": 18,
+          "positive": 70,
+          "tied": 0
+        },
+        "coarse_all_margin_delta": {
+          "maximum": 2324,
+          "median": -38.5,
+          "minimum": -1219,
+          "n": 176,
+          "negative": 90,
+          "positive": 86,
+          "tied": 0
+        },
+        "coarse_third_margin_delta": {
+          "maximum": 2324,
+          "median": -65,
+          "minimum": -1219,
+          "n": 176,
+          "negative": 93,
+          "positive": 83,
+          "tied": 0
+        },
+        "fine_all_margin_delta": {
+          "maximum": 3102,
+          "median": -445,
+          "minimum": -2457,
+          "n": 176,
+          "negative": 120,
+          "positive": 56,
+          "tied": 0
+        },
+        "fine_third_margin_delta": {
+          "maximum": 3102,
+          "median": -445,
+          "minimum": -2457,
+          "n": 176,
+          "negative": 120,
+          "positive": 56,
+          "tied": 0
+        },
+        "pairs": 88,
+        "strict_pair_gained": 3,
+        "strict_pair_lost": 1
+      }
+    },
+    "frozen": {
+      "all": {
+        "assignment_margin_delta": {
+          "maximum": 1209,
+          "median": 82,
+          "minimum": -899,
+          "n": 89,
+          "negative": 37,
+          "positive": 52,
+          "tied": 0
+        },
+        "coarse_all_margin_delta": {
+          "maximum": 20361,
+          "median": 6901.5,
+          "minimum": -1893,
+          "n": 178,
+          "negative": 37,
+          "positive": 141,
+          "tied": 0
+        },
+        "coarse_third_margin_delta": {
+          "maximum": 20085,
+          "median": 6940,
+          "minimum": -1893,
+          "n": 178,
+          "negative": 38,
+          "positive": 140,
+          "tied": 0
+        },
+        "fine_all_margin_delta": {
+          "maximum": 22529,
+          "median": -1262,
+          "minimum": -13870,
+          "n": 178,
+          "negative": 100,
+          "positive": 78,
+          "tied": 0
+        },
+        "fine_third_margin_delta": {
+          "maximum": 22529,
+          "median": -1262,
+          "minimum": -13870,
+          "n": 178,
+          "negative": 100,
+          "positive": 78,
+          "tied": 0
+        },
+        "pairs": 89,
+        "strict_pair_gained": 3,
+        "strict_pair_lost": 1
+      },
+      "without_prior_verbatim": {
+        "assignment_margin_delta": {
+          "maximum": 1209,
+          "median": 73,
+          "minimum": -899,
+          "n": 88,
+          "negative": 37,
+          "positive": 51,
+          "tied": 0
+        },
+        "coarse_all_margin_delta": {
+          "maximum": 20361,
+          "median": 6945,
+          "minimum": -1893,
+          "n": 176,
+          "negative": 36,
+          "positive": 140,
+          "tied": 0
+        },
+        "coarse_third_margin_delta": {
+          "maximum": 20085,
+          "median": 7015,
+          "minimum": -1893,
+          "n": 176,
+          "negative": 37,
+          "positive": 139,
+          "tied": 0
+        },
+        "fine_all_margin_delta": {
+          "maximum": 22529,
+          "median": -1029.5,
+          "minimum": -13870,
+          "n": 176,
+          "negative": 98,
+          "positive": 78,
+          "tied": 0
+        },
+        "fine_third_margin_delta": {
+          "maximum": 22529,
+          "median": -1029.5,
+          "minimum": -13870,
+          "n": 176,
+          "negative": 98,
+          "positive": 78,
+          "tied": 0
+        },
+        "pairs": 88,
+        "strict_pair_gained": 3,
+        "strict_pair_lost": 1
+      }
+    }
+  }
+}

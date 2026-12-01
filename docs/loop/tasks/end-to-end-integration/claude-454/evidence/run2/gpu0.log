@@ -1,0 +1,41 @@
+=== [GPU 0] Arm c0: v4k_d1024_l6_h8sk16_lookback0 (200000000 unique TRAIN in 2 stages + 50000000 4x-EOS SFT with the told-fact slice, batch 170) ===
+[v4 sft-mix] 10157943 tokens, 3383633 answer-mask tokens, from /workspace/c454/inputs/recall-slice
+[v4 sft-mix] SFT span 49997818 tokens: 39839875 from TRAIN, 10157943 from the slice
+[v4 stage 0] chat-v0-p2=4920893 E1_all=7362138 E1_nov=4675180 params=10863104 bytes=21734468 D=1024 L=6 ReGLU=4 H=8 sk=16
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 100/1145 gstep=100] win_loss_q15=1161356 st_loss_q15=1161356 tok/s=18295 lr_q8=4352
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 200/1145 gstep=200] win_loss_q15=490192 st_loss_q15=825773 tok/s=18311 lr_q8=8192
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 300/1145 gstep=300] win_loss_q15=370492 st_loss_q15=674014 tok/s=18380 lr_q8=7825
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 400/1145 gstep=400] win_loss_q15=315620 st_loss_q15=584415 tok/s=18429 lr_q8=7458
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 500/1145 gstep=500] win_loss_q15=288880 st_loss_q15=525307 tok/s=18462 lr_q8=7090
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 600/1145 gstep=600] win_loss_q15=267935 st_loss_q15=482412 tok/s=18482 lr_q8=6723
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 700/1145 gstep=700] win_loss_q15=259855 st_loss_q15=450618 tok/s=18496 lr_q8=6355
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 800/1145 gstep=800] win_loss_q15=251310 st_loss_q15=425705 tok/s=18505 lr_q8=5988
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 900/1145 gstep=900] win_loss_q15=241970 st_loss_q15=405290 tok/s=18511 lr_q8=5620
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 1000/1145 gstep=1000] win_loss_q15=239878 st_loss_q15=388748 tok/s=18514 lr_q8=5253
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 1100/1145 gstep=1100] win_loss_q15=234110 st_loss_q15=374690 tok/s=18515 lr_q8=4885
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 1145/1145 gstep=1145] win_loss_q15=233908 st_loss_q15=369157 tok/s=18516 lr_q8=4720
+[v4 stage 1 DONE in 5382s] chat-v0-p2=2114503 top1=232‰ E1_all=2422663 E1_nov=2335828 shuf_delta=2838 gold_eos=1/82 win_mid=267935 win_last=233908
+[v4 save] stage 1 /workspace/uor-r4/runs/20261130-claude-454-run2/stages/v4k_d1024_l6_h8sk16_lookback0/stage1.uorbfy04 sha256=51d275ac218c0504bb69bda83df22d077f4b4804d15e75533b749a08e6d7e102
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 100/1145 gstep=1245] win_loss_q15=232554 st_loss_q15=232554 tok/s=18535 lr_q8=4352
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 200/1145 gstep=1345] win_loss_q15=223781 st_loss_q15=228167 tok/s=18523 lr_q8=3985
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 300/1145 gstep=1445] win_loss_q15=225019 st_loss_q15=227118 tok/s=18520 lr_q8=3618
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 400/1145 gstep=1545] win_loss_q15=221851 st_loss_q15=225801 tok/s=18517 lr_q8=3250
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 500/1145 gstep=1645] win_loss_q15=219841 st_loss_q15=224609 tok/s=18513 lr_q8=2883
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 600/1145 gstep=1745] win_loss_q15=221663 st_loss_q15=224118 tok/s=18508 lr_q8=2515
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 700/1145 gstep=1845] win_loss_q15=222091 st_loss_q15=223829 tok/s=18507 lr_q8=2148
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 800/1145 gstep=1945] win_loss_q15=218016 st_loss_q15=223102 tok/s=18506 lr_q8=1780
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 900/1145 gstep=2045] win_loss_q15=215380 st_loss_q15=222244 tok/s=18506 lr_q8=1413
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 1000/1145 gstep=2145] win_loss_q15=219429 st_loss_q15=221962 tok/s=18503 lr_q8=1045
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 1100/1145 gstep=2245] win_loss_q15=215888 st_loss_q15=221410 tok/s=18503 lr_q8=678
+  [v4 stage 2/3 (pretrain_stage_2_all_non_bos) 1145/1145 gstep=2290] win_loss_q15=214771 st_loss_q15=221149 tok/s=18502 lr_q8=512
+[v4 stage 2 DONE in 5386s] chat-v0-p2=2016534 top1=255‰ E1_all=2280657 E1_nov=2227599 shuf_delta=4231 gold_eos=9/82 win_mid=221663 win_last=214771
+[v4 save] stage 2 /workspace/uor-r4/runs/20261130-claude-454-run2/stages/v4k_d1024_l6_h8sk16_lookback0/stage2.uorbfy04 sha256=6c1ee47deb2dcfb18025dfc4dcc792a71c960a68fd40497249d67c23377d04f7
+  [v4 stage 3/3 (sft_answer_only_eos4x) 100/572 gstep=2390] win_loss_q15=260083 st_loss_q15=260083 tok/s=18579 lr_q8=1735
+  [v4 stage 3/3 (sft_answer_only_eos4x) 200/572 gstep=2490] win_loss_q15=248203 st_loss_q15=254151 tok/s=18566 lr_q8=1422
+  [v4 stage 3/3 (sft_answer_only_eos4x) 300/572 gstep=2590] win_loss_q15=242564 st_loss_q15=250241 tok/s=18577 lr_q8=1109
+  [v4 stage 3/3 (sft_answer_only_eos4x) 400/572 gstep=2690] win_loss_q15=243673 st_loss_q15=248588 tok/s=18581 lr_q8=795
+  [v4 stage 3/3 (sft_answer_only_eos4x) 500/572 gstep=2790] win_loss_q15=242932 st_loss_q15=247447 tok/s=18583 lr_q8=482
+  [v4 stage 3/3 (sft_answer_only_eos4x) 572/572 gstep=2862] win_loss_q15=244499 st_loss_q15=247077 tok/s=18585 lr_q8=256
+[v4 stage 3 DONE in 2678s] chat-v0-p2=2048788 top1=243‰ E1_all=2278575 E1_nov=2224928 shuf_delta=5057 gold_eos=32/82 win_mid=242564 win_last=244499
+[v4 save] stage 3 /workspace/uor-r4/runs/20261130-claude-454-run2/stages/v4k_d1024_l6_h8sk16_lookback0/stage3.uorbfy04 sha256=2167738513deb29b499f84ea00197b7c5153a1d6efa09e69c2594f48540a6b5a
+Saved /workspace/uor-r4/runs/20261130-claude-454-run2/artifacts/v4k_d1024_l6_h8sk16_lookback0.uorbfy04 (21734468 B, sha256=2167738513de) & /workspace/uor-r4/runs/20261130-claude-454-run2/evidence/v4k_d1024_l6_h8sk16_lookback0_report.json

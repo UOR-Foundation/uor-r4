@@ -1,0 +1,61 @@
+{
+  "schema": "uor-r4.4414-literal-input-ceilings/2",
+  "scope": "input and reference labels only",
+  "ceilings": [
+    {
+      "input": "constant",
+      "distinct_inputs": 1,
+      "assignments": 8,
+      "separate_maxima": {
+        "articles": 0,
+        "changed_pairs": 0,
+        "preserved_pairs": 1,
+        "replies": 2
+      }
+    },
+    {
+      "input": "question",
+      "distinct_inputs": 4,
+      "assignments": 16,
+      "separate_maxima": {
+        "articles": 0,
+        "changed_pairs": 0,
+        "preserved_pairs": 4,
+        "replies": 8
+      }
+    },
+    {
+      "input": "passage",
+      "distinct_inputs": 6,
+      "assignments": 64,
+      "separate_maxima": {
+        "articles": 0,
+        "changed_pairs": 2,
+        "preserved_pairs": 2,
+        "replies": 6
+      }
+    },
+    {
+      "input": "full",
+      "distinct_inputs": 12,
+      "assignments": 1,
+      "separate_maxima": {
+        "articles": 2,
+        "changed_pairs": 4,
+        "preserved_pairs": 4,
+        "replies": 12
+      }
+    }
+  ],
+  "conditional_ceiling_ignoring_question": {
+    "input": "passage_with_supplied_prefix",
+    "distinct_inputs": 9,
+    "assignments": 8,
+    "separate_maxima": {
+      "articles": 1,
+      "changed_pairs": 3,
+      "preserved_pairs": 3,
+      "replies": 9
+    }
+  }
+}

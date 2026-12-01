@@ -1,0 +1,19 @@
+{
+  "unit": 4383,
+  "lab": "codex",
+  "decision": "fit-and-score-train-only",
+  "reviewed_head": "adab3a91ea51e699564f57bd43a5ac282569af36",
+  "decision_at": "2026-11-28T22:20:12Z",
+  "script_sha256": "04ff68866640fe25a9cb36b26fe30063e9b0d2b200392813985a003d4b312707",
+  "bundle_members_sha256": "4c4f37d610ba1f23912804e1349f16ece46752689e770d914d135bae7fe30d3c",
+  "fit_review_sha256": "b1b3b32de5da4992342a07963d9d436cc7c421f0de36ff0665ad00919725e65c",
+  "sheet_sha256": "9f5f5975c87c8a8affe2d08817ca98fb026256f71c7367d70d58e1b910071e35",
+  "gpu_uuid": "GPU-67337732-4b39-4160-1384-9dd0c4730815",
+  "lease": "codex/fit4383",
+  "rate_usd_per_hour": 0.869,
+  "reader_sha256": "7cf39657a94888e8d6fcd60c5350eaa4f8f521d3dbe496e675e17e50dc97a86d",
+  "capture_sha256": "8d9fca4e4efb5dd4bf1c2b25f0c9189da47d97dd74da0383ef4e8c6c9f62014a",
+  "score_cases": 287,
+  "updates_per_fitted_arm": 492,
+  "scope": "Physical finite fixture, two passes, cold scoring of three heads on the fit cohort. No reserved cases or writer."
+}

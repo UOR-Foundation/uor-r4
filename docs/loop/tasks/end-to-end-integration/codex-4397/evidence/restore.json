@@ -1,0 +1,15 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4397-state.9IeSIchJ/archive.Iz92uJaV/record.tar.zst",
+    "sha256": "18059b9a22c3e126343e6ae0d9aafb85a3460c02c087aafef52fb92e599ffd6e",
+    "bytes": 24044815,
+    "verified_extraction": true
+  },
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "path": "results/codex/20261129-state-localization-4397/aggregate-6b4e58397fd41e606b2f6a5bb95a181cbaef0a52407d4ef9f0aae38519e36da9.json",
+    "revision": "73af9f45e99f98002eb32245066425e48d8151e7",
+    "sha256": "6b4e58397fd41e606b2f6a5bb95a181cbaef0a52407d4ef9f0aae38519e36da9",
+    "verified_private_readback": true
+  }
+}

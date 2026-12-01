@@ -1,0 +1,69 @@
+{
+  "censored_middle_turns_counted_as_openings": 0,
+  "clipped_dialogues": 192,
+  "consumed_source_spans_including_lookahead": 34967,
+  "cuts_after_marker_before_opening": 0,
+  "distinct_first_ids": 250,
+  "formatting_second_token": [
+    {
+      "single_byte_token_count": 4814,
+      "symbol": "backslash",
+      "token_begins_with_symbol": 4814,
+      "top_ids_and_counts": [
+        [
+          62,
+          4814
+        ]
+      ]
+    },
+    {
+      "single_byte_token_count": 2145,
+      "symbol": "asterisk",
+      "token_begins_with_symbol": 2145,
+      "top_ids_and_counts": [
+        [
+          12,
+          2145
+        ]
+      ]
+    },
+    {
+      "single_byte_token_count": 1216,
+      "symbol": "backtick",
+      "token_begins_with_symbol": 1216,
+      "top_ids_and_counts": [
+        [
+          66,
+          1216
+        ]
+      ]
+    },
+    {
+      "single_byte_token_count": 2432,
+      "symbol": "number_sign",
+      "token_begins_with_symbol": 2432,
+      "top_ids_and_counts": [
+        [
+          5,
+          2432
+        ]
+      ]
+    }
+  ],
+  "incomplete_observed_answers": 124,
+  "lanes": 192,
+  "observed_authentic_openings": 37216,
+  "planned_dialogue_assignments": 35008,
+  "stage": 3,
+  "standalone_space_completed_ppm_floor": 502776,
+  "standalone_space_on_completed_answers": 18649,
+  "standalone_space_opening_ppm_floor": 503143,
+  "standalone_space_openings": 18725,
+  "standalone_space_with_second_content_id": 18724,
+  "standalone_space_without_second_content_id_clipped": 1,
+  "standalone_space_without_second_content_id_ended_eos": 0,
+  "supervised_eos": 37092,
+  "supervised_targets": 32214358,
+  "wick_intake": "/mnt/plexpool/uor-r4-corpus/runs/codex-4387-sft-opening-audit.dlIbQ4OR",
+  "members_sha256": "dc1d4e04de221346bee6286b055fbcfef78aa2f4c97790b860fbb951ac9c48a3"
+}

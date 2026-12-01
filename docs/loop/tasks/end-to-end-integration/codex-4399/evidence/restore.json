@@ -1,0 +1,17 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4399-scores.fme2GoZi/custody.WbAsxKUW/scores.tar.zst",
+    "sha256": "87231ec6f4c5c5964e907d9eab6b75df128a1a0fdfed9b1eb1edec242e422997",
+    "bytes": 7242035,
+    "extraction_verified": true
+  },
+  "parent_unit": 4398,
+  "grade_sha256": "2341ab372352cb60f9143ce2e2dc10c5e8de13d15673ecd24c7b62a27e6bdcf0",
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "path": "results/codex/20261129-native-question-scores-4399/summary-d1ea8a64e6edd12fab7d69ce74d13f3dbbb64dc84228569f7652bec796e53310.json",
+    "revision": "4c3f28e7a062a36f9da3baf4a7708ba6b0d4f681",
+    "sha256": "d1ea8a64e6edd12fab7d69ce74d13f3dbbb64dc84228569f7652bec796e53310",
+    "private_readback_verified": true
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "aot_members_sha256": "e0e03db36bae6cdbb8308e671fcd545aeaa119b0a5b12cce9da678937f5da0d7",
+  "archived_control_rows": 72,
+  "arm_roster": [
+    {
+      "arm": "frozen",
+      "attachment": null
+    },
+    {
+      "arm": "zero",
+      "attachment": {
+        "bytes": 584,
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/zero.lex",
+        "sha256": "5c883501f58310706ac51165df7519e7b9e2435e863f7d71e7bc80ad22bad824"
+      }
+    },
+    {
+      "arm": "geometry-441400",
+      "attachment": {
+        "bytes": 584,
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/geometry-441400.lex",
+        "sha256": "9f4ff201f971e83f09ab0f4410f10f8281061dc1812e1cec34067f36ae2dcc2f"
+      }
+    },
+    {
+      "arm": "ordered-441400",
+      "attachment": {
+        "bytes": 584,
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/ordered-441400.lex",
+        "sha256": "ebd147031ea3baabef0d63c6be2b44aa390044342ff838a97d1e47938655262d"
+      }
+    },
+    {
+      "arm": "geometry-441401",
+      "attachment": {
+        "bytes": 584,
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/geometry-441401.lex",
+        "sha256": "0d09badee33186a60dcfc77c515d55f930e2e2b1651906845a2059b3f79bf26f"
+      }
+    },
+    {
+      "arm": "ordered-441401",
+      "attachment": {
+        "bytes": 584,
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/ordered-441401.lex",
+        "sha256": "7923686466ac9a6dc71478be3b2a52214e21f0b52f46f375322f33006ba033dc"
+      }
+    },
+    {
+      "arm": "frequency-additive",
+      "attachment": {
+        "bytes": 584,
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-train-run-7aJzoAff/frequency.bin",
+        "sha256": "2b1c5ce29f2351e137105c35ab93c6f012aa0048554b4776b66101ac04894bb5"
+      },
+      "mode": "additive-q32"
+    },
+    {
+      "arm": "frequency-count-first",
+      "attachment": {
+        "bytes": 584,
+        "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-train-run-7aJzoAff/frequency.bin",
+        "sha256": "2b1c5ce29f2351e137105c35ab93c6f012aa0048554b4776b66101ac04894bb5"
+      },
+      "mode": "count-first"
+    }
+  ],
+  "artifact_bytes": 3987940843,
+  "artifact_sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776",
+  "baseline_4414_members_sha256": "ff00c9261e823182d67dd445f81739b4f7963de1ef834e667e18e9af44a53f3b",
+  "baseline_gpu_generations_sha256": "9d76d1aeea263ca36756bf5890ed3a6eebea692a7bbefa748eea80c65a773ae9",
+  "blind_sha256": "0ec8584fe02d24c859c917123689d4c9d4b2d3669dd3ed14dc09224e47131d9c",
+  "cap": 32,
+  "capture_elapsed_ms": 20912,
+  "collector": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-train-v2.NKEzFO6f/target/release/uor-p4-frequency-train",
+    "sha256": "5b87549f4b1d7346d72dd6f90bfd9bb6c317bfc31631aa0527225daf9c85ffd0"
+  },
+  "common_executable_bytes": 2045944,
+  "common_ordinary_sha256": "41c229b098e1e81089e23a0384bef69555f80f9261e4e22393bb33954878be5e",
+  "deployed_bytes_per_fitted_arm": 3990252764,
+  "finite_members_sha256": "a8f3cd3f8841a83e4d16297a0cc45aae95ca9b7b608c901a71c9b7e766d0da2e",
+  "fit_members_sha256": "d7df0782169a72a54f089d9a36bff340e778f0789abc7f449f6065ce706b8a12",
+  "frequency_attachment_physical_bytes_once": 584,
+  "frequency_file": "frequency.bin",
+  "frequency_sha256": "2b1c5ce29f2351e137105c35ab93c6f012aa0048554b4776b66101ac04894bb5",
+  "gpu_generations_sha256": "cab11feb9df4ac6438f1e655135d592b828af7d148261f6c69c937e7e034ede9",
+  "grader": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-ordinary-v2.4YDyRMoK/target/release/p4-4415-frequency-ordinary",
+    "sha256": "e056156265b4b5cb372aaf4b6d36da65e6062fd8894b61b78940c4d51b69404f"
+  },
+  "held_opened": false,
+  "live_frequency_rows": 24,
+  "live_prior_checks_against_baseline": 397,
+  "model_load_ms": 20679,
+  "ordinary_self_fed_no_gold": true,
+  "p4_state_sha256": "368033364f68ec16523735adf71b036b56902c5a9e9a816e6146a85a2874e778",
+  "physical_cuda": true,
+  "schema": "uor-r4.4415-frequency-device-replay/1",
+  "scope": "two-prior-opened-4414-train-articles-only",
+  "tokenizer_bytes": 265393,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

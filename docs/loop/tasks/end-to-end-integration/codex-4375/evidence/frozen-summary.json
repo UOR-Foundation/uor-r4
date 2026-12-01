@@ -1,0 +1,119 @@
+{
+  "regression": {
+    "rows": 16,
+    "stops_exact": 8,
+    "continues_exact": 0,
+    "continue_emitted_content": 0,
+    "continue_first_id": 0,
+    "stop_first_id": 8,
+    "pairs": [
+      {
+        "pair": 1,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 2,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 3,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 4,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 5,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 6,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 7,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 8,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      }
+    ],
+    "exact": 8
+  },
+  "reserved_from_public_train": {
+    "rows": 6,
+    "stops_exact": 2,
+    "continues_exact": 0,
+    "continue_emitted_content": 1,
+    "continue_first_id": 0,
+    "stop_first_id": 2,
+    "pairs": [
+      {
+        "pair": 4,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 5,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 6,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      }
+    ],
+    "exact": 2
+  },
+  "train": {
+    "rows": 6,
+    "stops_exact": 3,
+    "continues_exact": 0,
+    "continue_emitted_content": 0,
+    "continue_first_id": 0,
+    "stop_first_id": 3,
+    "pairs": [
+      {
+        "pair": 1,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 2,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      },
+      {
+        "pair": 3,
+        "strict": false,
+        "exact": false,
+        "flip": false
+      }
+    ],
+    "exact": 3
+  }
+}

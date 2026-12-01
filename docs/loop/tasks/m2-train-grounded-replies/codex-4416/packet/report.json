@@ -1,0 +1,33 @@
+{
+  "article_overlap": 0,
+  "fit": {
+    "articles": 32,
+    "no_source_rows": 48,
+    "rows": 236,
+    "source_rows": 188
+  },
+  "held_rows": 0,
+  "internal_evaluation": {
+    "articles": 7,
+    "no_source_rows": 12,
+    "rows": 58,
+    "source_rows": 46
+  },
+  "model_calls": 0,
+  "official_article_and_passage_identity_verified": 294,
+  "official_rows_verified": 294,
+  "protected_controls": {
+    "expected_id": 1074,
+    "expected_positions": [
+      19,
+      36,
+      36,
+      19
+    ],
+    "rows": 4,
+    "trained": false
+  },
+  "reciprocal_rows_verified": 174,
+  "schema": "uor-r4.p4-source-entry-split/1",
+  "source_rows_with_multiple_official_answers": 0
+}

@@ -1,0 +1,4 @@
+49c9fa9904e3187e160dc86b1dad45a9ac64976fdd0569f19f43beb4c0bf2928  crates/uor-r4-tokenizer/Cargo.toml
+4798e92d549baa21433bb09b7ede4fb645527f9b2dd795db3944d68b16ac1afa  crates/uor-r4-tokenizer/src/dialogue.rs
+977f823c5c78f981e788c7bbe7694deb4d466a64ae0152e43f05e50d58f951eb  crates/uor-r4-tokenizer/src/lib.rs
+8395558e249e869a9d18105d6304eb2d4e747f39b7e8aa652328c02fccefeeb5  crates/uor-r4-tokenizer/src/training.rs

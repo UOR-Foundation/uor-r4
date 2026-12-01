@@ -1,0 +1,11 @@
+{
+  "boundaries": 108,
+  "all_prior_state_equal": true,
+  "head_features_equal": true,
+  "changed_final_route_or_scores": 108,
+  "changed_final_slots": 108,
+  "changed_read": 108,
+  "changed_features": 108,
+  "changed_pkm_winner": 8,
+  "changed_head_winner": 17
+}

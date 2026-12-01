@@ -1,0 +1,119 @@
+{
+  "schema": "uor-r4.4414-opening-device-join/1",
+  "scope": "detached arithmetic over sealed device traces; no model call",
+  "device_run_members_sha256": "ff00c9261e823182d67dd445f81739b4f7963de1ef834e667e18e9af44a53f3b",
+  "coverage": [
+    {
+      "distinct_prompt_prefixes_observed": 12,
+      "misses": 55,
+      "misses_with_exact_margin": 19,
+      "misses_with_witnessed_gold_prior": 31,
+      "misses_with_witnessed_same_mode_gold_addresses": 7,
+      "offset": 0,
+      "per_arm": {
+        "frozen": [
+          12,
+          12,
+          8,
+          8,
+          0
+        ],
+        "geometry-441400": [
+          12,
+          10,
+          6,
+          2,
+          6
+        ],
+        "geometry-441401": [
+          12,
+          9,
+          5,
+          1,
+          5
+        ],
+        "ordered-441400": [
+          12,
+          6,
+          2,
+          0,
+          2
+        ],
+        "ordered-441401": [
+          12,
+          6,
+          2,
+          0,
+          2
+        ],
+        "zero": [
+          12,
+          12,
+          8,
+          8,
+          0
+        ]
+      },
+      "per_arm_counter_order": [
+        "steps_checked",
+        "misses",
+        "misses_with_gold_prior",
+        "misses_with_margin",
+        "pairwise_wrong_rival_rescued"
+      ],
+      "prefixes_with_witnessed_gold_prior": 8,
+      "prior_greedy_gold_demoted": 0,
+      "steps_checked": 72,
+      "wrong_rival_lexically_rescued_against_gold": 15
+    },
+    {
+      "distinct_prompt_prefixes_observed": 8,
+      "misses": 6,
+      "misses_with_exact_margin": 1,
+      "misses_with_witnessed_gold_prior": 3,
+      "misses_with_witnessed_same_mode_gold_addresses": 1,
+      "offset": 1,
+      "per_arm": {
+        "geometry-441400": [
+          2,
+          2,
+          1,
+          0,
+          1
+        ],
+        "geometry-441401": [
+          3,
+          3,
+          1,
+          0,
+          1
+        ],
+        "ordered-441400": [
+          6,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ordered-441401": [
+          6,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "per_arm_counter_order": [
+        "steps_checked",
+        "misses",
+        "misses_with_gold_prior",
+        "misses_with_margin",
+        "pairwise_wrong_rival_rescued"
+      ],
+      "prefixes_with_witnessed_gold_prior": 6,
+      "prior_greedy_gold_demoted": 0,
+      "steps_checked": 17,
+      "wrong_rival_lexically_rescued_against_gold": 3
+    }
+  ]
+}

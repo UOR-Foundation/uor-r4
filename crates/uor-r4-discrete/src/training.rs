@@ -21,6 +21,7 @@ fn invalid(message: impl Into<String>) -> Error {
 pub fn driver_source_sha256() -> String {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(include_bytes!("corpus.rs"));
+    bytes.extend_from_slice(include_bytes!("corpus_train.rs"));
     bytes.extend_from_slice(include_bytes!("training.rs"));
     bytes.extend_from_slice(include_bytes!("controller.rs"));
     bytes.extend_from_slice(include_bytes!("completion.rs"));
@@ -303,8 +304,25 @@ impl DriverConfig {
                 "coordinate_block > 1 requires the rows_v1 counterfactual path",
             ));
         }
+        // K = 1 keeps the 64-row lanes/baseline bound; the rows_v1 block path
+        // (K > 1) scores and commits up to `corpus::MAX_BATCH_ROWS` rows. At
+        // K = 1 a count outside 1..=MAX_BATCH_ROWS falls to the shared refusal below.
+        let max_rows = if self.coordinate_block.is_one() {
+            64
+        } else {
+            corpus::MAX_BATCH_ROWS
+        };
+        let in_range = (1..=corpus::MAX_BATCH_ROWS).contains(&self.batch_rows);
+        if (in_range || !self.coordinate_block.is_one())
+            && !(1..=max_rows).contains(&self.batch_rows)
+        {
+            return Err(invalid(format!(
+                "batch_rows must be 1..={max_rows} at coordinate_block {}",
+                self.coordinate_block.get()
+            )));
+        }
         if self.schema != DRIVER_SCHEMA
-            || !(1..=corpus::MAX_BATCH_ROWS).contains(&self.batch_rows)
+            || !in_range
             || self.train.split != Split::Train
             || self.dev.split != Split::Dev
         {
@@ -339,6 +357,8 @@ pub struct Lineage {
     pub config: DriverConfig,
     pub train: CorpusBinding,
     pub dev: CorpusBinding,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub parent_checkpoint_sha256: Option<String>,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -403,6 +423,18 @@ pub struct Block {
 }
 /// The first cursor of a config's schedule (`block` present iff `K > 1`):
 /// the single definition behind `PreparedDriver::initial_cursor`.
+/// Wall time spent in the block transition, in microseconds since process
+/// start: host batch build, carry, proposal (scoring and choice), commit.
+/// Observation only; nothing reads it to decide anything.
+static BLOCK_PHASE_MICROS: [std::sync::atomic::AtomicU64; 4] = [
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+];
+pub fn block_phase_micros() -> [u64; 4] {
+    std::array::from_fn(|i| BLOCK_PHASE_MICROS[i].load(std::sync::atomic::Ordering::Relaxed))
+}
 pub fn initial_cursor_for(config: &DriverConfig) -> Cursor {
     Cursor {
         block: (!config.coordinate_block.is_one()).then_some(BlockCursor {
@@ -485,6 +517,7 @@ pub struct PreparedDriver {
     schedule_cycle: u32,
     /// The pinned initial codebook, when the config names one.
     initial_table: Option<Vec<i32>>,
+    continuation_initial_snapshot_sha256: Option<String>,
 }
 
 impl PreparedDriver {
@@ -554,6 +587,7 @@ impl PreparedDriver {
             config: config.clone(),
             train: train.binding().clone(),
             dev: dev.binding().clone(),
+            parent_checkpoint_sha256: None,
         };
         let initial_table = match &config.codebook_initialization {
             CodebookInitialization::SeededDeviceV1 => None,
@@ -569,6 +603,7 @@ impl PreparedDriver {
             coordinates,
             schedule_cycle,
             initial_table,
+            continuation_initial_snapshot_sha256: None,
         })
     }
     pub fn config(&self) -> &DriverConfig {
@@ -582,6 +617,63 @@ impl PreparedDriver {
     }
     pub fn lineage(&self) -> &Lineage {
         &self.lineage
+    }
+
+    /// Start a new corpus schedule from a pinned native model. Only the epoch,
+    /// which counts accepted updates in the new schedule, starts at zero.
+    pub fn continue_from(&mut self, parent: &FilePin) -> Result<DriverCheckpoint> {
+        if self.lineage.parent_checkpoint_sha256.is_some()
+            || self.initial_table.is_some()
+            || self.config.codebook_initialization != CodebookInitialization::SeededDeviceV1
+        {
+            return Err(invalid("continuation requires a fresh driver without a pinned table"));
+        }
+        let parent_checkpoint: DriverCheckpoint =
+            serde_json::from_slice(&parent.read()?).map_err(|e| invalid(e.to_string()))?;
+        if parent_checkpoint.schema != CHECKPOINT_SCHEMA
+            || parent_checkpoint.lineage.schema != DRIVER_SCHEMA
+            || parent_checkpoint.lineage.config.tokenizer.sha256 != self.config.tokenizer.sha256
+            || parent_checkpoint.lineage.config.bos != self.config.bos
+        {
+            return Err(invalid("parent checkpoint schema or tokenizer/BOS differs"));
+        }
+        let model = parent_checkpoint.model;
+        if corpus::sha256(&serde_json::to_vec(&model).map_err(|e| invalid(e.to_string()))?)
+            != parent_checkpoint.model_sha256
+            || parent_checkpoint.cursor.accepted_updates > parent_checkpoint.cursor.completed_batches
+            || model.get("epoch").and_then(Value::as_u64)
+                != Some(parent_checkpoint.cursor.accepted_updates)
+        {
+            return Err(invalid("parent checkpoint model hash or epoch differs"));
+        }
+        let mut snapshot: crate::snapshot::Snapshot =
+            serde_json::from_value(model).map_err(|e| invalid(e.to_string()))?;
+        if snapshot.address_metric != self.config.address_metric {
+            return Err(invalid("parent checkpoint address metric differs"));
+        }
+        // Also confirm the inherited forward state remains exportable.
+        crate::d11_export::export_d11(&snapshot)?;
+        snapshot.epoch = 0;
+        let hashes = crate::snapshot::snapshot_hash_domains(&snapshot)?;
+        let model = serde_json::to_value(snapshot).map_err(|e| invalid(e.to_string()))?;
+        let checkpoint = DriverCheckpoint {
+            schema: CHECKPOINT_SCHEMA.into(),
+            lineage: Lineage {
+                parent_checkpoint_sha256: Some(parent.sha256.clone()),
+                ..self.lineage.clone()
+            },
+            cursor: self.initial_cursor(),
+            model_sha256: hashes.model_storage_sha256,
+            model,
+        };
+        self.lineage.parent_checkpoint_sha256 = Some(parent.sha256.clone());
+        self.continuation_initial_snapshot_sha256 = Some(hashes.model_snapshot_sha256);
+        if let Err(error) = self.validate_checkpoint(&checkpoint) {
+            self.lineage.parent_checkpoint_sha256 = None;
+            self.continuation_initial_snapshot_sha256 = None;
+            return Err(error);
+        }
+        Ok(checkpoint)
     }
     pub fn lineage_sha256(&self) -> Result<String> {
         Ok(corpus::sha256(
@@ -910,6 +1002,14 @@ impl PreparedDriver {
         {
             return Err(invalid("checkpoint model storage hash mismatch"));
         }
+        if let Some(expected) = &self.continuation_initial_snapshot_sha256 {
+            if checkpoint.cursor.accepted_updates == 0
+                && crate::snapshot::stored_snapshot_hash_domains(&checkpoint.model)?
+                    .model_snapshot_sha256 != *expected
+            {
+                return Err(invalid("checkpoint before any update differs from its pinned parent"));
+            }
+        }
         let spec: Spec = serde_json::from_value(
             checkpoint
                 .model
@@ -1216,6 +1316,7 @@ mod tests {
             config: config.clone(),
             train: train.binding().clone(),
             dev: dev.binding().clone(),
+            parent_checkpoint_sha256: None,
         };
         Ok(PreparedDriver {
             config,
@@ -1225,6 +1326,7 @@ mod tests {
             coordinates,
             schedule_cycle,
             initial_table: None,
+            continuation_initial_snapshot_sha256: None,
         })
     }
     #[test]
@@ -1361,6 +1463,89 @@ mod tests {
             },
         };
         assert!(config.validate().is_err());
+        Ok(())
+    }
+    #[test]
+    fn corpus_checkpoint_exports_with_its_tokenizer_pin() -> Result<()> {
+        let driver = metadata_fixture(7, ReadSpec::Route)?;
+        let spec = driver.config.spec;
+        let stages = BinderPlan::new(spec.context as usize)?.stages();
+        let root = crate::p5_brier_core::orbit_root_vec(0)?;
+        let model = json!({
+            "schema": crate::SCHEMA,
+            "spec": spec,
+            "read_spec": ReadSpec::Route,
+            "seed": 7,
+            "epoch": 1,
+            "table": root.repeat((spec.vocabulary * spec.blocks) as usize),
+            "routes": vec![0u32; spec.blocks as usize * stages],
+            "gates": vec![0i32; spec.blocks as usize * stages],
+            "operator_kappa": crate::q4_import::OPERATOR_KAPPA,
+            "composition_kappa": crate::q4_import::COMPOSITION_KAPPA,
+            "kernel_sha256": "11".repeat(32),
+            "source_sha256": "22".repeat(32),
+            "geometry_sha256": "33".repeat(32),
+        });
+        let checkpoint = DriverCheckpoint {
+            schema: CHECKPOINT_SCHEMA.into(),
+            lineage: driver.lineage.clone(),
+            cursor: driver.advance(&Cursor::initial(), true)?,
+            model_sha256: corpus::sha256(&serde_json::to_vec(&model).unwrap()),
+            model,
+        };
+        driver.validate_checkpoint(&checkpoint)?;
+        let dir = std::env::temp_dir().join(format!("uor-corpus-export-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let input = dir.join("checkpoint.json");
+        let output = dir.join("model.d11");
+        let checkpoint_bytes = serde_json::to_vec(&checkpoint).unwrap();
+        let pin = corpus::sha256(&checkpoint_bytes);
+        let mut swapped = checkpoint.clone();
+        swapped.lineage.config.tokenizer.sha256 = "88".repeat(32);
+        std::fs::write(&input, serde_json::to_vec(&swapped).unwrap()).unwrap();
+        assert!(crate::corpus_train::export_with_checkpoint_pin(&input, &output, Some(&pin))
+            .is_err_and(|err| err.to_string().contains("pinned SHA-256")));
+        assert!(!output.exists());
+        let mut next_driver = metadata_fixture(7, ReadSpec::Route)?;
+        let pin = FilePin { path: input.clone(), sha256: pin };
+        assert!(next_driver.continue_from(&pin).is_err());
+        let swapped_pin = FilePin {
+            sha256: corpus::sha256(&std::fs::read(&input).unwrap()),
+            path: input.clone(),
+        };
+        assert!(next_driver.continue_from(&swapped_pin)
+            .is_err_and(|err| err.to_string().contains("tokenizer/BOS")));
+        std::fs::write(&input, checkpoint_bytes).unwrap();
+        let continued = next_driver.continue_from(&pin)?;
+        assert_eq!(continued.cursor, next_driver.initial_cursor());
+        assert_eq!(continued.lineage.parent_checkpoint_sha256.as_deref(), Some(pin.sha256.as_str()));
+        assert!(driver.validate_checkpoint(&continued).is_err());
+        next_driver.validate_checkpoint(&continued)?;
+        let mut expected_model = checkpoint.model.clone();
+        expected_model["epoch"] = json!(0);
+        assert_eq!(expected_model, continued.model);
+        let mut explicit = continued.clone();
+        explicit.model["objective_policy"] = json!(ObjectivePolicy::default());
+        explicit.model_sha256 = corpus::sha256(&serde_json::to_vec(&explicit.model).unwrap());
+        next_driver.validate_checkpoint(&explicit)?;
+        let mut wrong = continued;
+        wrong.model["routes"][0] = json!(1);
+        wrong.model_sha256 = corpus::sha256(&serde_json::to_vec(&wrong.model).unwrap());
+        assert!(next_driver.validate_checkpoint(&wrong)
+            .is_err_and(|err| err.to_string().contains("differs from its pinned parent")));
+        let pin = pin.sha256;
+        let receipt = crate::corpus_train::export_with_checkpoint_pin(&input, &output, Some(&pin))?;
+        let bytes = std::fs::read(output).unwrap();
+        std::fs::remove_dir_all(dir).unwrap();
+        let served = uor_r4_integer::discrete_d11::IntegerDiscreteModel::from_bytes(&bytes)
+            .map_err(|e| invalid(e.to_string()))?;
+        let digest = driver.config.tokenizer.sha256.as_str();
+        assert_eq!(receipt["tokenizer_sha256"], digest);
+        assert_eq!(served.tokenizer_sha256(), Some(digest));
+        assert_eq!(
+            serde_json::to_value(crate::d11_export::import_d11(&bytes)?).unwrap(),
+            checkpoint.model
+        );
         Ok(())
     }
     #[test]
@@ -2119,6 +2304,35 @@ mod tests {
                 }
             }
         }
+        Ok(())
+    }
+    #[test]
+    fn validate_batch_rows_4096_only_on_block_path() -> Result<()> {
+        let config = metadata_fixture(1, ReadSpec::Route)?.config.clone();
+        let mut block = config.clone();
+        block.coordinate_block = CoordinateBlock(8);
+        block.counterfactual_path = CounterfactualPath::RowsV1;
+        block.batch_rows = 4096;
+        block.validate()?;
+        block.batch_rows = 4097;
+        assert_eq!(
+            refusal(block.validate()),
+            "batch_rows must be 1..=4096 at coordinate_block 8"
+        );
+        block.batch_rows = 0;
+        assert_eq!(
+            refusal(block.validate()),
+            "batch_rows must be 1..=4096 at coordinate_block 8"
+        );
+        let mut single = config.clone();
+        assert!(single.coordinate_block.is_one());
+        single.batch_rows = 64;
+        single.validate()?;
+        single.batch_rows = 65;
+        assert_eq!(
+            refusal(single.validate()),
+            "batch_rows must be 1..=64 at coordinate_block 1"
+        );
         Ok(())
     }
     #[test]
@@ -3257,6 +3471,9 @@ impl PreparedDriver {
         Ok(())
     }
     pub fn new_model(&self, ordinal: usize) -> Result<crate::device::Device> {
+        if self.continuation_initial_snapshot_sha256.is_some() {
+            return Err(invalid("continuation driver must restore its pinned starting checkpoint"));
+        }
         let mut model = crate::device::Device::new_with_position(
             self.config.spec,
             self.config.read_spec,
@@ -3510,6 +3727,7 @@ impl PreparedDriver {
                 .map(|refused| !refused)
             })
             .collect::<Result<Vec<_>>>()?;
+        let phase_started = std::time::Instant::now();
         let batch = match source_event_order {
             Some(order) => self.train.batch_in_order(
                 cursor.next_target,
@@ -3519,7 +3737,9 @@ impl PreparedDriver {
             )?,
             None => self.batch(cursor)?,
         };
+        let host_done = phase_started.elapsed();
         let carried = model.carry_windows(&batch.windows)?;
+        let carry_done = phase_started.elapsed();
         let proposal = model.propose_block(
             &carried,
             &batch.targets,
@@ -3529,7 +3749,25 @@ impl PreparedDriver {
             bvgk,
         )?;
         let record = proposal.record().clone();
+        let propose_done = phase_started.elapsed();
         let commit = model.apply_block(&proposal)?;
+        let apply_done = phase_started.elapsed();
+        BLOCK_PHASE_MICROS[0].fetch_add(
+            host_done.as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[1].fetch_add(
+            (carry_done - host_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[2].fetch_add(
+            (propose_done - carry_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[3].fetch_add(
+            (apply_done - propose_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
         // The device commit must agree with its own record before the cursor
         // moves: a disagreement is a loud refusal, never a silent drift.
         if commit.moves as usize != record.commit_ordinals.len() || commit.joint != record.joint {
@@ -3574,7 +3812,7 @@ impl PreparedDriver {
         if self.config.coordinate_block.is_one() {
             return Err(invalid("coordinate_block 1 runs through run_transitions"));
         }
-        let rowsk = model.rowsk_scoring()?;
+        let rowsk = model.rowsk_scoring_bucketed()?;
         let bvgk = model.bvgk_kernels()?;
         let mut receipts = Vec::new();
         for _ in 0..batches.get() {

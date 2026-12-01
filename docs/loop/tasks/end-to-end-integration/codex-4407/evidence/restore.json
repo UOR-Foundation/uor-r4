@@ -1,0 +1,28 @@
+{
+  "schema": "uor-r4.4407-restore/1",
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4407-wording-facts.33IsFLNm/custody-v1/wording-facts.tar.zst",
+    "sha256": "69bfdc9d98269da1767c0cdde3312897b461ba5affff829b46714721fff3437d",
+    "bytes": 311280051,
+    "manifest": "codex-4407-wording-facts.33IsFLNm/custody-v1/members.sha256",
+    "manifest_sha256": "611c38f202167cd1de2ed9b45ac0833302bd4e6ecf9ce5cb1b4d5ab1d0560d31",
+    "members_excluding_manifest": 6344,
+    "filesystem": "plexpool/uor-r4-corpus (ZFS)",
+    "verified_at_utc": "2026-11-29T11:19:50Z",
+    "verified_every_member": true,
+    "verified_raw_run_nested_manifest": true,
+    "verified_parent_and_wrapper_from_nested_archives": true,
+    "verified_sample_model_capture_teacher_parity": true
+  },
+  "go_sha256": "27c5bad4f19436a455141ab6c0feca5344e5a3ce04f8eeeca837f85264f71845",
+  "fit_sha256": "49101ca0783363207580f5d95c6b10ed52aa012246975a3f07e53e6c351b1cac",
+  "order_sha256": "9d54e2e95c1f70dbb3c50ca54356037ad8ea0c0948f2fc53bfcea9ee5747f731",
+  "raw_run_manifest_sha256": "955f5fbf967f3288cb3bb8dfcb3532cd0adc852a7273a5602644e49604424034",
+  "parent_checkpoint_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+  "parent_archive_sha256": "f7c1127ab91a6ff36fe65b48458711eb4f974a665bb652a7efb5bef5e3ace000",
+  "prior_run_archive_sha256": "98f83b32a6c572a0187acfd13dda9f2a7373e798f4255f618f814160110e0a1d",
+  "v4_differential_archive_sha256": "4b0da34c71366b38705ef05e3ba0dbc8c9d190359b31418980d3803b1a3a5d61",
+  "allow_fit_patch_sha256": "97f70482d02034e3644b0f741ed0acbb8e0d27d7165e8b6afa15a4f669423270",
+  "held_editor_manifest_sha256": "fbddb5d27a1607dd29b5548b70deaf8698f92db5183013becb46a035d039721a",
+  "superseded_editor_manifest_sha256": "3063557d2d0dfae29eac3870d5281ca1f74706492588643acc9b815a019c9b20"
+}

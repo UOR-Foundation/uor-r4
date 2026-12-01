@@ -1,0 +1,9 @@
+# Independent FIT for ordinary-client capture
+
+**FIT for the five-arm capture after the case manifest verifies end to end.** The first version of the cases-v3 manifest included its own digest because redirection created the manifest before enumeration. My Wick verification found exactly that one mismatch. Preserve that version and use a corrected manifest that covers the same payload and excludes itself, with its new digest supplied explicitly to dispatch.
+
+I checked the ordinary runner, case preparation, first-release feedback loop, static case roster, and grade against the registered design. On Wick I independently matched the ordinary binary to SHA-256 `74d501e168143a0b4ea87ba6aaf24c11e4542dd813b7502ee4f8a3490ebf365e` and inspected the 5/5 finite client test log. The 178 frozen prompts per endpoint are prepared with five conditions each. The mismatch roster contains 131 distinct token occurrences, of which one duplicates the entire source ID sequence. The other 47 change the bounds at the same token occurrence. The independently pinned coherent-wrong source is a separate intervention.
+
+The synthetic tests cover cap before and exactly at release. Trace parity at release covers carry, shift, token count and election. Ordinary traces lack raw hidden, route and PKM words and the per-copy native proposal, so report those fields as unavailable for comparison on this binary. Report observed source commitment and release, without inferring which committed tokens differed from suppressed proposals. Apply the grade only after capture and physical receipts verify and the planted grader faults are rejected. This is TRAIN product-path instrumentation under Charter §3.6, with GPU physical qualification and no claim about learned source admission or a milestone.
+
+Signed, Codex FIT reviewer `fit_release`, 2026-11-28.

@@ -1,0 +1,33 @@
+{
+  "schema": "uor-r4.kv-linear-ordinary-review-scope/1",
+  "authorization": "diagnostic-only",
+  "reviewer": "codex-independent-4411",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-readout-release.6yUh0qb3/GO.json",
+    "sha256": "1af524409b11b1935abfdeb72c28cdc93bdb1c6786f6d55c97f24b12a496a785"
+  },
+  "fit_custody": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-fit-custody.FiBdyq6R",
+    "fit_members_sha256": "66fe16923f8f7900d2df7c2125fde1d927eb1179c7ed9bf309366c555772cd38",
+    "custody_members_sha256": "0045f382936c92209d08966a36358bfe46de2c25ee16251e134dd30b682efd32"
+  },
+  "checks": [
+    "exact authorized GO digest and schema",
+    "sealed launcher members and source closure",
+    "restored 20-file fit custody",
+    "four exact summary and checkpoint identities",
+    "stock and zero checkpoint identity",
+    "effective and distinct omission checkpoints",
+    "sequential finite, fit GO, fit FIT, binary and native pins",
+    "fresh result root",
+    "free Wick lease and zero active GPU compute processes"
+  ],
+  "limitations": [
+    "owner authorized completion as a diagnostic only",
+    "unchanged fixed-path comparison does not qualify the whole V4 state or whole training contract",
+    "source review located the V4 dense bank and dense PKM subkey bank outside the earlier named comparison boundary",
+    "full_native_parity_qualified must remain false",
+    "no held, transfer, milestone, addressing, model-quality, save-resume or release claim follows",
+    "this review does not execute the readout"
+  ]
+}

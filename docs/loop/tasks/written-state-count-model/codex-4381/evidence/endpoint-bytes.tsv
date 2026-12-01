@@ -1,0 +1,4 @@
+endpoint	checkpoint_or_table_bytes	tokenizer_bytes	manifest_bytes	bound_data_bytes	ordinary_wick_elf_bytes
+v3-zero	30270020	265393	274	30535687	1018968
+v3-paired	30270020	265393	274	30535687	1018968
+suffix	30269936	265393	358	30535687	2086720

@@ -1,0 +1,1584 @@
+[
+  {
+    "arm": "frozen",
+    "scored": 10,
+    "first_id_changed_vs_frozen": 0,
+    "rows": [
+      {
+        "case_id": "1e09ee9a485bea40a9fd0f90ce1d3f7b1282291eac864a2167585a88252dca0b",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 64,
+          "same_id_ordinal": 0,
+          "token_id": 470
+        },
+        "first_wrong": 0,
+        "expected_id": 470,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "3ffa72cce53fc88ef007a09483f286ca8c8d6ba18209b9b7c3296089a41099c3",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 17,
+          "same_id_ordinal": 0,
+          "token_id": 363
+        },
+        "first_wrong": 0,
+        "expected_id": 363,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "5704b921c45bd74da98a64562fa6339976665281338bbcf6e76e411efacbac69",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": false,
+        "action": null,
+        "address": null,
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "6075128bb4b4740b13823bf268d430c8b095f269c81e6d3beec5cc1209c0112a",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 103,
+          "same_id_ordinal": 0,
+          "token_id": 1399
+        },
+        "first_wrong": 0,
+        "expected_id": 1399,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8631aeb344e5a879c93bc034b45c22568f041534b9c1bf9521be324834095a3b",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 63,
+          "same_id_ordinal": 0,
+          "token_id": 2611
+        },
+        "first_wrong": 0,
+        "expected_id": 2611,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8ae6377dc2ebfeefb610aab47e06db7b67d38c4df476a45d90ecac33dc7c219b",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 39,
+          "same_id_ordinal": 0,
+          "token_id": 971
+        },
+        "first_wrong": 0,
+        "expected_id": 971,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "c815c391ecb764a7588de5dbe90f652b183ded1f3a3fcf726f1e09aa13c3e4ac",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": false,
+        "action": null,
+        "address": null,
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "f70bf8c1334c0c6ca84d8a1690ca64aa8d68fe5810f66bec921066696f74bfe8",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 24,
+          "same_id_ordinal": 0,
+          "token_id": 1419
+        },
+        "first_wrong": 0,
+        "expected_id": 1419,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "dd377571af161049ff7d31473304845af3d01e430e297e5608f0dd6284653a4b",
+        "group_id": "71c4be8cdbd6154f597f0b6e2e09478f78f4343c85428e4b2cebea5a55c02800",
+        "split": "controls",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "6449700f2c857b10a44e8a14bb6b0c82893f7c4157fb34e5dbee2e5d14b4d020",
+        "group_id": "07b1f47b6cfa943bfd66dad5bf362e29de5c55ef19db42dc2d0a066d9013240f",
+        "split": "controls",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "7f2366a0769390e22fe65a5dc24003e56c71a54d74a97b1727d6a529017e8ae9",
+        "group_id": "d3d4a89d260f80a518c7666211e20e8c073717ce5014f0ec8dafcf2207fa22ef",
+        "split": "controls",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "ab75b4d5cc8be675f6018b0a3ad7942462ed017baa89e82f9e0892283eff7972",
+        "group_id": "01faf229569dc46a6e97a0a22d8922e509a36fed15e7d9d0e868ec03e45cf901",
+        "split": "controls",
+        "supported": true,
+        "action": null,
+        "address": null,
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      }
+    ]
+  },
+  {
+    "arm": "zero",
+    "scored": 10,
+    "first_id_changed_vs_frozen": 0,
+    "rows": [
+      {
+        "case_id": "1e09ee9a485bea40a9fd0f90ce1d3f7b1282291eac864a2167585a88252dca0b",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 64,
+          "same_id_ordinal": 0,
+          "token_id": 470
+        },
+        "first_wrong": 0,
+        "expected_id": 470,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "3ffa72cce53fc88ef007a09483f286ca8c8d6ba18209b9b7c3296089a41099c3",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 17,
+          "same_id_ordinal": 0,
+          "token_id": 363
+        },
+        "first_wrong": 0,
+        "expected_id": 363,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "5704b921c45bd74da98a64562fa6339976665281338bbcf6e76e411efacbac69",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": false,
+        "action": "prior",
+        "address": null,
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "6075128bb4b4740b13823bf268d430c8b095f269c81e6d3beec5cc1209c0112a",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 103,
+          "same_id_ordinal": 0,
+          "token_id": 1399
+        },
+        "first_wrong": 0,
+        "expected_id": 1399,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8631aeb344e5a879c93bc034b45c22568f041534b9c1bf9521be324834095a3b",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 63,
+          "same_id_ordinal": 0,
+          "token_id": 2611
+        },
+        "first_wrong": 0,
+        "expected_id": 2611,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8ae6377dc2ebfeefb610aab47e06db7b67d38c4df476a45d90ecac33dc7c219b",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 39,
+          "same_id_ordinal": 0,
+          "token_id": 971
+        },
+        "first_wrong": 0,
+        "expected_id": 971,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "c815c391ecb764a7588de5dbe90f652b183ded1f3a3fcf726f1e09aa13c3e4ac",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": false,
+        "action": "prior",
+        "address": null,
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "f70bf8c1334c0c6ca84d8a1690ca64aa8d68fe5810f66bec921066696f74bfe8",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 24,
+          "same_id_ordinal": 0,
+          "token_id": 1419
+        },
+        "first_wrong": 0,
+        "expected_id": 1419,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "dd377571af161049ff7d31473304845af3d01e430e297e5608f0dd6284653a4b",
+        "group_id": "71c4be8cdbd6154f597f0b6e2e09478f78f4343c85428e4b2cebea5a55c02800",
+        "split": "controls",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "6449700f2c857b10a44e8a14bb6b0c82893f7c4157fb34e5dbee2e5d14b4d020",
+        "group_id": "07b1f47b6cfa943bfd66dad5bf362e29de5c55ef19db42dc2d0a066d9013240f",
+        "split": "controls",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "7f2366a0769390e22fe65a5dc24003e56c71a54d74a97b1727d6a529017e8ae9",
+        "group_id": "d3d4a89d260f80a518c7666211e20e8c073717ce5014f0ec8dafcf2207fa22ef",
+        "split": "controls",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "ab75b4d5cc8be675f6018b0a3ad7942462ed017baa89e82f9e0892283eff7972",
+        "group_id": "01faf229569dc46a6e97a0a22d8922e509a36fed15e7d9d0e868ec03e45cf901",
+        "split": "controls",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      }
+    ]
+  },
+  {
+    "arm": "aligned-441600",
+    "scored": 10,
+    "first_id_changed_vs_frozen": 7,
+    "rows": [
+      {
+        "case_id": "1e09ee9a485bea40a9fd0f90ce1d3f7b1282291eac864a2167585a88252dca0b",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          89,
+          82,
+          2
+        ],
+        "expected_address": {
+          "position": 64,
+          "same_id_ordinal": 0,
+          "token_id": 470
+        },
+        "first_wrong": 0,
+        "expected_id": 470,
+        "observed_id": 82,
+        "opening": 82,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "3ffa72cce53fc88ef007a09483f286ca8c8d6ba18209b9b7c3296089a41099c3",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          107,
+          1399,
+          0
+        ],
+        "expected_address": {
+          "position": 17,
+          "same_id_ordinal": 0,
+          "token_id": 363
+        },
+        "first_wrong": 0,
+        "expected_id": 363,
+        "observed_id": 1399,
+        "opening": 1399,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "5704b921c45bd74da98a64562fa6339976665281338bbcf6e76e411efacbac69",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": false,
+        "action": "source",
+        "address": [
+          10,
+          301,
+          0
+        ],
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 301,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "6075128bb4b4740b13823bf268d430c8b095f269c81e6d3beec5cc1209c0112a",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "no_source",
+        "address": null,
+        "expected_address": {
+          "position": 103,
+          "same_id_ordinal": 0,
+          "token_id": 1399
+        },
+        "first_wrong": 0,
+        "expected_id": 1399,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8631aeb344e5a879c93bc034b45c22568f041534b9c1bf9521be324834095a3b",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 63,
+          "same_id_ordinal": 0,
+          "token_id": 2611
+        },
+        "first_wrong": 0,
+        "expected_id": 2611,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8ae6377dc2ebfeefb610aab47e06db7b67d38c4df476a45d90ecac33dc7c219b",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          79,
+          16,
+          1
+        ],
+        "expected_address": {
+          "position": 39,
+          "same_id_ordinal": 0,
+          "token_id": 971
+        },
+        "first_wrong": 0,
+        "expected_id": 971,
+        "observed_id": 16,
+        "opening": 16,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "c815c391ecb764a7588de5dbe90f652b183ded1f3a3fcf726f1e09aa13c3e4ac",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": false,
+        "action": "source",
+        "address": [
+          124,
+          315,
+          0
+        ],
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 315,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "f70bf8c1334c0c6ca84d8a1690ca64aa8d68fe5810f66bec921066696f74bfe8",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 24,
+          "same_id_ordinal": 0,
+          "token_id": 1419
+        },
+        "first_wrong": 0,
+        "expected_id": 1419,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "dd377571af161049ff7d31473304845af3d01e430e297e5608f0dd6284653a4b",
+        "group_id": "71c4be8cdbd6154f597f0b6e2e09478f78f4343c85428e4b2cebea5a55c02800",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          27,
+          268,
+          1
+        ],
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 268,
+        "opening": 268,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "6449700f2c857b10a44e8a14bb6b0c82893f7c4157fb34e5dbee2e5d14b4d020",
+        "group_id": "07b1f47b6cfa943bfd66dad5bf362e29de5c55ef19db42dc2d0a066d9013240f",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          9,
+          266,
+          0
+        ],
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 266,
+        "opening": 266,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "7f2366a0769390e22fe65a5dc24003e56c71a54d74a97b1727d6a529017e8ae9",
+        "group_id": "d3d4a89d260f80a518c7666211e20e8c073717ce5014f0ec8dafcf2207fa22ef",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          9,
+          266,
+          0
+        ],
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 266,
+        "opening": 266,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "ab75b4d5cc8be675f6018b0a3ad7942462ed017baa89e82f9e0892283eff7972",
+        "group_id": "01faf229569dc46a6e97a0a22d8922e509a36fed15e7d9d0e868ec03e45cf901",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          27,
+          268,
+          1
+        ],
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 268,
+        "opening": 268,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      }
+    ]
+  },
+  {
+    "arm": "exchanged-441600",
+    "scored": 10,
+    "first_id_changed_vs_frozen": 7,
+    "rows": [
+      {
+        "case_id": "1e09ee9a485bea40a9fd0f90ce1d3f7b1282291eac864a2167585a88252dca0b",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          46,
+          324,
+          0
+        ],
+        "expected_address": {
+          "position": 64,
+          "same_id_ordinal": 0,
+          "token_id": 470
+        },
+        "first_wrong": 0,
+        "expected_id": 470,
+        "observed_id": 324,
+        "opening": 324,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "3ffa72cce53fc88ef007a09483f286ca8c8d6ba18209b9b7c3296089a41099c3",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 17,
+          "same_id_ordinal": 0,
+          "token_id": 363
+        },
+        "first_wrong": 0,
+        "expected_id": 363,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "5704b921c45bd74da98a64562fa6339976665281338bbcf6e76e411efacbac69",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": false,
+        "action": "source",
+        "address": [
+          53,
+          1406,
+          0
+        ],
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 1406,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "6075128bb4b4740b13823bf268d430c8b095f269c81e6d3beec5cc1209c0112a",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          9,
+          321,
+          0
+        ],
+        "expected_address": {
+          "position": 103,
+          "same_id_ordinal": 0,
+          "token_id": 1399
+        },
+        "first_wrong": 0,
+        "expected_id": 1399,
+        "observed_id": 321,
+        "opening": 321,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8631aeb344e5a879c93bc034b45c22568f041534b9c1bf9521be324834095a3b",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 63,
+          "same_id_ordinal": 0,
+          "token_id": 2611
+        },
+        "first_wrong": 0,
+        "expected_id": 2611,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8ae6377dc2ebfeefb610aab47e06db7b67d38c4df476a45d90ecac33dc7c219b",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          55,
+          78,
+          0
+        ],
+        "expected_address": {
+          "position": 39,
+          "same_id_ordinal": 0,
+          "token_id": 971
+        },
+        "first_wrong": 0,
+        "expected_id": 971,
+        "observed_id": 78,
+        "opening": 78,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "c815c391ecb764a7588de5dbe90f652b183ded1f3a3fcf726f1e09aa13c3e4ac",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": false,
+        "action": "source",
+        "address": [
+          93,
+          80,
+          0
+        ],
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 80,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "f70bf8c1334c0c6ca84d8a1690ca64aa8d68fe5810f66bec921066696f74bfe8",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          17,
+          3694,
+          0
+        ],
+        "expected_address": {
+          "position": 24,
+          "same_id_ordinal": 0,
+          "token_id": 1419
+        },
+        "first_wrong": 0,
+        "expected_id": 1419,
+        "observed_id": 3694,
+        "opening": 3694,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "dd377571af161049ff7d31473304845af3d01e430e297e5608f0dd6284653a4b",
+        "group_id": "71c4be8cdbd6154f597f0b6e2e09478f78f4343c85428e4b2cebea5a55c02800",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          4,
+          287,
+          0
+        ],
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 287,
+        "opening": 287,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "6449700f2c857b10a44e8a14bb6b0c82893f7c4157fb34e5dbee2e5d14b4d020",
+        "group_id": "07b1f47b6cfa943bfd66dad5bf362e29de5c55ef19db42dc2d0a066d9013240f",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          38,
+          201,
+          0
+        ],
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 201,
+        "opening": 201,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "7f2366a0769390e22fe65a5dc24003e56c71a54d74a97b1727d6a529017e8ae9",
+        "group_id": "d3d4a89d260f80a518c7666211e20e8c073717ce5014f0ec8dafcf2207fa22ef",
+        "split": "controls",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "ab75b4d5cc8be675f6018b0a3ad7942462ed017baa89e82f9e0892283eff7972",
+        "group_id": "01faf229569dc46a6e97a0a22d8922e509a36fed15e7d9d0e868ec03e45cf901",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          4,
+          287,
+          0
+        ],
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 287,
+        "opening": 287,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      }
+    ]
+  },
+  {
+    "arm": "aligned-441601",
+    "scored": 10,
+    "first_id_changed_vs_frozen": 10,
+    "rows": [
+      {
+        "case_id": "1e09ee9a485bea40a9fd0f90ce1d3f7b1282291eac864a2167585a88252dca0b",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          89,
+          82,
+          2
+        ],
+        "expected_address": {
+          "position": 64,
+          "same_id_ordinal": 0,
+          "token_id": 470
+        },
+        "first_wrong": 0,
+        "expected_id": 470,
+        "observed_id": 82,
+        "opening": 82,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "3ffa72cce53fc88ef007a09483f286ca8c8d6ba18209b9b7c3296089a41099c3",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          107,
+          1399,
+          0
+        ],
+        "expected_address": {
+          "position": 17,
+          "same_id_ordinal": 0,
+          "token_id": 363
+        },
+        "first_wrong": 0,
+        "expected_id": 363,
+        "observed_id": 1399,
+        "opening": 1399,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "5704b921c45bd74da98a64562fa6339976665281338bbcf6e76e411efacbac69",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": false,
+        "action": "source",
+        "address": [
+          10,
+          301,
+          0
+        ],
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 301,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "6075128bb4b4740b13823bf268d430c8b095f269c81e6d3beec5cc1209c0112a",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          125,
+          284,
+          0
+        ],
+        "expected_address": {
+          "position": 103,
+          "same_id_ordinal": 0,
+          "token_id": 1399
+        },
+        "first_wrong": 0,
+        "expected_id": 1399,
+        "observed_id": 284,
+        "opening": 284,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8631aeb344e5a879c93bc034b45c22568f041534b9c1bf9521be324834095a3b",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          142,
+          321,
+          2
+        ],
+        "expected_address": {
+          "position": 63,
+          "same_id_ordinal": 0,
+          "token_id": 2611
+        },
+        "first_wrong": 0,
+        "expected_id": 2611,
+        "observed_id": 321,
+        "opening": 321,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8ae6377dc2ebfeefb610aab47e06db7b67d38c4df476a45d90ecac33dc7c219b",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          81,
+          1788,
+          0
+        ],
+        "expected_address": {
+          "position": 39,
+          "same_id_ordinal": 0,
+          "token_id": 971
+        },
+        "first_wrong": 0,
+        "expected_id": 971,
+        "observed_id": 1788,
+        "opening": 1788,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "c815c391ecb764a7588de5dbe90f652b183ded1f3a3fcf726f1e09aa13c3e4ac",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": false,
+        "action": "source",
+        "address": [
+          100,
+          270,
+          0
+        ],
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 270,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "f70bf8c1334c0c6ca84d8a1690ca64aa8d68fe5810f66bec921066696f74bfe8",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          14,
+          372,
+          0
+        ],
+        "expected_address": {
+          "position": 24,
+          "same_id_ordinal": 0,
+          "token_id": 1419
+        },
+        "first_wrong": 0,
+        "expected_id": 1419,
+        "observed_id": 372,
+        "opening": 372,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "dd377571af161049ff7d31473304845af3d01e430e297e5608f0dd6284653a4b",
+        "group_id": "71c4be8cdbd6154f597f0b6e2e09478f78f4343c85428e4b2cebea5a55c02800",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          40,
+          759,
+          0
+        ],
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 759,
+        "opening": 759,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "6449700f2c857b10a44e8a14bb6b0c82893f7c4157fb34e5dbee2e5d14b4d020",
+        "group_id": "07b1f47b6cfa943bfd66dad5bf362e29de5c55ef19db42dc2d0a066d9013240f",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          8,
+          1313,
+          0
+        ],
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 1313,
+        "opening": 1313,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "7f2366a0769390e22fe65a5dc24003e56c71a54d74a97b1727d6a529017e8ae9",
+        "group_id": "d3d4a89d260f80a518c7666211e20e8c073717ce5014f0ec8dafcf2207fa22ef",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          8,
+          1313,
+          0
+        ],
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 1313,
+        "opening": 1313,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "ab75b4d5cc8be675f6018b0a3ad7942462ed017baa89e82f9e0892283eff7972",
+        "group_id": "01faf229569dc46a6e97a0a22d8922e509a36fed15e7d9d0e868ec03e45cf901",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          40,
+          759,
+          0
+        ],
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 759,
+        "opening": 759,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      }
+    ]
+  },
+  {
+    "arm": "exchanged-441601",
+    "scored": 10,
+    "first_id_changed_vs_frozen": 6,
+    "rows": [
+      {
+        "case_id": "1e09ee9a485bea40a9fd0f90ce1d3f7b1282291eac864a2167585a88252dca0b",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          8,
+          1545,
+          0
+        ],
+        "expected_address": {
+          "position": 64,
+          "same_id_ordinal": 0,
+          "token_id": 470
+        },
+        "first_wrong": 0,
+        "expected_id": 470,
+        "observed_id": 1545,
+        "opening": 1545,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "3ffa72cce53fc88ef007a09483f286ca8c8d6ba18209b9b7c3296089a41099c3",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          33,
+          498,
+          0
+        ],
+        "expected_address": {
+          "position": 17,
+          "same_id_ordinal": 0,
+          "token_id": 363
+        },
+        "first_wrong": 0,
+        "expected_id": 363,
+        "observed_id": 498,
+        "opening": 498,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "5704b921c45bd74da98a64562fa6339976665281338bbcf6e76e411efacbac69",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": false,
+        "action": "no_source",
+        "address": null,
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "6075128bb4b4740b13823bf268d430c8b095f269c81e6d3beec5cc1209c0112a",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "no_source",
+        "address": null,
+        "expected_address": {
+          "position": 103,
+          "same_id_ordinal": 0,
+          "token_id": 1399
+        },
+        "first_wrong": 0,
+        "expected_id": 1399,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8631aeb344e5a879c93bc034b45c22568f041534b9c1bf9521be324834095a3b",
+        "group_id": "1264c6f197fae275d7d5fa8fd8c5acfc8eac1e23ae862e1d820a111ae348c247",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 63,
+          "same_id_ordinal": 0,
+          "token_id": 2611
+        },
+        "first_wrong": 0,
+        "expected_id": 2611,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "8ae6377dc2ebfeefb610aab47e06db7b67d38c4df476a45d90ecac33dc7c219b",
+        "group_id": "10a43ede59163697a31e97e3e734e429caafd0762a9ad8f4f6cce3be9443b904",
+        "split": "internal",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 39,
+          "same_id_ordinal": 0,
+          "token_id": 971
+        },
+        "first_wrong": 0,
+        "expected_id": 971,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "c815c391ecb764a7588de5dbe90f652b183ded1f3a3fcf726f1e09aa13c3e4ac",
+        "group_id": "010a47e604cf92f7a6a2b581c6c9a4cd9d37e283bdcd86c4dd1461397a3523d5",
+        "split": "internal",
+        "supported": false,
+        "action": "source",
+        "address": [
+          93,
+          80,
+          0
+        ],
+        "expected_address": null,
+        "first_wrong": null,
+        "expected_id": null,
+        "observed_id": null,
+        "opening": 80,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": null
+      },
+      {
+        "case_id": "f70bf8c1334c0c6ca84d8a1690ca64aa8d68fe5810f66bec921066696f74bfe8",
+        "group_id": "0045298fa3adab53f209ae331c5bf40b9e025e2334c32ae00ba9b4a5c0f3882c",
+        "split": "internal",
+        "supported": true,
+        "action": "source",
+        "address": [
+          12,
+          471,
+          0
+        ],
+        "expected_address": {
+          "position": 24,
+          "same_id_ordinal": 0,
+          "token_id": 1419
+        },
+        "first_wrong": 0,
+        "expected_id": 1419,
+        "observed_id": 471,
+        "opening": 471,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "dd377571af161049ff7d31473304845af3d01e430e297e5608f0dd6284653a4b",
+        "group_id": "71c4be8cdbd6154f597f0b6e2e09478f78f4343c85428e4b2cebea5a55c02800",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          23,
+          450,
+          1
+        ],
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 450,
+        "opening": 450,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "6449700f2c857b10a44e8a14bb6b0c82893f7c4157fb34e5dbee2e5d14b4d020",
+        "group_id": "07b1f47b6cfa943bfd66dad5bf362e29de5c55ef19db42dc2d0a066d9013240f",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          38,
+          201,
+          0
+        ],
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 201,
+        "opening": 201,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "7f2366a0769390e22fe65a5dc24003e56c71a54d74a97b1727d6a529017e8ae9",
+        "group_id": "d3d4a89d260f80a518c7666211e20e8c073717ce5014f0ec8dafcf2207fa22ef",
+        "split": "controls",
+        "supported": true,
+        "action": "source",
+        "address": [
+          38,
+          201,
+          0
+        ],
+        "expected_address": {
+          "position": 36,
+          "same_id_ordinal": 1,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 201,
+        "opening": 201,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      },
+      {
+        "case_id": "ab75b4d5cc8be675f6018b0a3ad7942462ed017baa89e82f9e0892283eff7972",
+        "group_id": "01faf229569dc46a6e97a0a22d8922e509a36fed15e7d9d0e868ec03e45cf901",
+        "split": "controls",
+        "supported": true,
+        "action": "prior",
+        "address": null,
+        "expected_address": {
+          "position": 19,
+          "same_id_ordinal": 0,
+          "token_id": 1074
+        },
+        "first_wrong": 0,
+        "expected_id": 1074,
+        "observed_id": 799,
+        "opening": 799,
+        "stop": "max_tokens",
+        "length": 32,
+        "exact_through_eos": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "rows": [
+    {
+      "case_id": "protected-c021",
+      "first_token": 1074,
+      "authentic_start": 19,
+      "eligible_same_id_sites": [
+        19,
+        36
+      ],
+      "latest_right": false,
+      "earliest_right": true
+    },
+    {
+      "case_id": "protected-c022",
+      "first_token": 1074,
+      "authentic_start": 36,
+      "eligible_same_id_sites": [
+        19,
+        36
+      ],
+      "latest_right": true,
+      "earliest_right": false
+    },
+    {
+      "case_id": "protected-c023",
+      "first_token": 1074,
+      "authentic_start": 36,
+      "eligible_same_id_sites": [
+        19,
+        36
+      ],
+      "latest_right": true,
+      "earliest_right": false
+    },
+    {
+      "case_id": "protected-c024",
+      "first_token": 1074,
+      "authentic_start": 19,
+      "eligible_same_id_sites": [
+        19,
+        36
+      ],
+      "latest_right": false,
+      "earliest_right": true
+    }
+  ],
+  "earliest_correct": 2,
+  "latest_correct": 2
+}

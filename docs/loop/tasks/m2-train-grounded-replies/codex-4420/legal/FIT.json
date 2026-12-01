@@ -1,0 +1,6 @@
+{
+  "verdict": "FIT",
+  "reviewer": "codex-full-prior-4420",
+  "scope_sha256": "88ad847bbdb200d5b204b19e101973987ad9486c7c3e5230211e1de059d9e696",
+  "rationale": "Projection B binds the 141 fit teacher prefixes in eight opened turns, including eight EOS positions, to the original CUDA recurrence ABI and sealed 4418 and 4419 artifacts. Rechecked 64+4 exact recurrence words and all 4096 packed roots against the physical artifact projections, the 961-setting loop, its one-bank guard and the independent 0x206b to 0x2063 finite positive. The sealed refusal rejected the changed input word and the actual release script rejected self-FIT before dispatch. Scope charges no updates or rental; expected exposure seconds to minutes on the owned SM89 device. Acquire the exclusive lock and confirm a successful, empty process query before dispatch."
+}

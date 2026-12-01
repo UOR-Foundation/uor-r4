@@ -1,0 +1,11 @@
+=== arm kv 2026-11-30T05:21:13Z
+[gate0-train] arm=kv base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10898944 convs=20 stride=143 supervised=553 steps=600 lr_q8=8192
+  [gate0-train kv 1/600] loss_q15=463886 lr_q8=2046
+  [gate0-train kv 25/600] loss_q15=49058 lr_q8=1974
+  [gate0-train kv 50/600] loss_q15=18162 lr_q8=1899
+  [gate0-train kv 75/600] loss_q15=9051 lr_q8=1824
+  [gate0-train kv 100/600] loss_q15=5455 lr_q8=1750
+  [gate0-train kv 125/600] loss_q15=3868 lr_q8=1675
+  [gate0-train kv 150/600] loss_q15=2701 lr_q8=1600
+  [gate0-train kv 175/600] loss_q15=2104 lr_q8=1526
+  [gate0-train kv 200/600] loss_q15=1778 lr_q8=1451

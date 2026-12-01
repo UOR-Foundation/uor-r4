@@ -1,0 +1,75 @@
+{
+  "schema": "uor-r4.4415-frequency-ordinary-go/1",
+  "scope": "train-12-frequency-two-mode",
+  "decision": "GO",
+  "issuer": "codex-main",
+  "author": "codex-independent_4411",
+  "artifact": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+    "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "client": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-client.NpAPOrGn/remapped-target/release/uor-chat",
+    "sha256": "41c229b098e1e81089e23a0384bef69555f80f9261e4e22393bb33954878be5e"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "blind": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-ordinary.AAONqtrM/packet-v1/blind/blind.jsonl",
+    "sha256": "0ec8584fe02d24c859c917123689d4c9d4b2d3669dd3ed14dc09224e47131d9c"
+  },
+  "fit_manifest": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/members.sha256",
+    "sha256": "ff00c9261e823182d67dd445f81739b4f7963de1ef834e667e18e9af44a53f3b"
+  },
+  "ordinary_members_sha256": "e8a1dea9c13fc20d5b5af89fcc2312cf5bd80c3d45646f8d5f2490ee8a81fe44",
+  "packet_members_sha256": "929eb633929098c503c72dbc17b71754e0a2a2f7b926369c45e434392aecaf82",
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-cold-RGW3qKbx",
+  "cap": 32,
+  "heads": {
+    "zero": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/zero.lex",
+      "sha256": "5c883501f58310706ac51165df7519e7b9e2435e863f7d71e7bc80ad22bad824"
+    },
+    "geometry-441400": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/geometry-441400.lex",
+      "sha256": "9f4ff201f971e83f09ab0f4410f10f8281061dc1812e1cec34067f36ae2dcc2f"
+    },
+    "ordered-441400": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/ordered-441400.lex",
+      "sha256": "ebd147031ea3baabef0d63c6be2b44aa390044342ff838a97d1e47938655262d"
+    },
+    "geometry-441401": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/geometry-441401.lex",
+      "sha256": "0d09badee33186a60dcfc77c515d55f930e2e2b1651906845a2059b3f79bf26f"
+    },
+    "ordered-441401": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/ordered-441401.lex",
+      "sha256": "7923686466ac9a6dc71478be3b2a52214e21f0b52f46f375322f33006ba033dc"
+    }
+  },
+  "capture_parallelism": 2,
+  "min_mem_available_kib": 12582912,
+  "collector": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-train-v2.NKEzFO6f/target/release/uor-p4-frequency-train",
+    "sha256": "5b87549f4b1d7346d72dd6f90bfd9bb6c317bfc31631aa0527225daf9c85ffd0"
+  },
+  "grader": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-ordinary-v2.4YDyRMoK/target/release/p4-4415-frequency-ordinary",
+    "sha256": "e056156265b4b5cb372aaf4b6d36da65e6062fd8894b61b78940c4d51b69404f"
+  },
+  "frequency": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-train-run-7aJzoAff/frequency.bin",
+    "sha256": "2b1c5ce29f2351e137105c35ab93c6f012aa0048554b4776b66101ac04894bb5"
+  },
+  "device_manifest": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-train-run-7aJzoAff/members.sha256",
+    "sha256": "965deb1bf771bb55cafc5684d9797771585844b7ae8645c3130017f6f3a8871a"
+  },
+  "baseline_capture_manifest": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-cold-CvUSmFz9/members.sha256",
+    "sha256": "4953fa142f035e2b9e65ed6939e988c48e4d74ca19dcf93058aae0d7a5ea7870"
+  }
+}

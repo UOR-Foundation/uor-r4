@@ -1,0 +1,68 @@
+[
+  {
+    "split": "calibration",
+    "ordinary_rows": 64,
+    "distinct_prefixes": 64,
+    "first_ids": [
+      [
+        223,
+        7
+      ],
+      [
+        287,
+        57
+      ]
+    ],
+    "exact": 0,
+    "natural_eos": 0,
+    "errors": [
+      [
+        0,
+        64
+      ]
+    ],
+    "candidate_preferences": [
+      [
+        "alternative",
+        32
+      ],
+      [
+        "target",
+        32
+      ]
+    ]
+  },
+  {
+    "split": "challenge",
+    "ordinary_rows": 64,
+    "distinct_prefixes": 64,
+    "first_ids": [
+      [
+        223,
+        40
+      ],
+      [
+        287,
+        24
+      ]
+    ],
+    "exact": 0,
+    "natural_eos": 0,
+    "errors": [
+      [
+        0,
+        64
+      ]
+    ],
+    "candidate_preferences": [
+      [
+        "alternative",
+        32
+      ],
+      [
+        "target",
+        32
+      ]
+    ]
+  }
+]

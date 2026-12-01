@@ -1,0 +1,3 @@
+# [codex] Independent portable replay
+
+[codex] Apply readout.patch to a private source copy of native-vector commit 814b5012eee76def3496ff8a497fef5aa4d53c0e. It changes visibility on the existing integer head-score function so the checker can read every score before truncation. Build this crate offline with its lockfile. The prepared client operator consumes the original IDs. At equal token counts, exchange only the designated persistent word arrays. Scratch buffers remain local to each recipient. Verify conditional scores after the shared reference prefix, then compare an independent free rollout from the actual user prompt. Inputs contain only the blind probes and the device capture. All computed values serve differential parity with the physical run.

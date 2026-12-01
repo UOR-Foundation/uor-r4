@@ -1,0 +1,29 @@
+[
+  {
+    "arm": "write",
+    "step_ledger_sha256": "eb622c46413d7a1bb0c5c0abc62dd5298bd4bb014682382b7bb619dc1cbc9849",
+    "first_epoch_loss": 206164670,
+    "last_epoch_loss": 168535398,
+    "targets_per_epoch": 654,
+    "article_groups_lower_final_pass": 24,
+    "loss_reduction_first_to_last_percent": 18.252046774066574
+  },
+  {
+    "arm": "query",
+    "step_ledger_sha256": "b3b761367c49b1dfeb15fb08a974a4b3d1d840ff31ddc46f7d5a17dba037e4bd",
+    "first_epoch_loss": 206985666,
+    "last_epoch_loss": 186440960,
+    "targets_per_epoch": 654,
+    "article_groups_lower_final_pass": 24,
+    "loss_reduction_first_to_last_percent": 9.925666060373475
+  },
+  {
+    "arm": "joint",
+    "step_ledger_sha256": "e5efc3af6cefbfc9ba3cc8d1318ff52fd4f10b9c900f34a1147c7bd2b66ae3e5",
+    "first_epoch_loss": 205751920,
+    "last_epoch_loss": 157850560,
+    "targets_per_epoch": 654,
+    "article_groups_lower_final_pass": 24,
+    "loss_reduction_first_to_last_percent": 23.281124181003996
+  }
+]

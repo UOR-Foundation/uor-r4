@@ -1,0 +1,9 @@
+--- a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
++++ b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+@@ -1015,5 +1015,5 @@
+     #[inline]
+-    fn head_dot_q15(h: &[i32], row: &[i16]) -> i32 {
++    pub fn head_dot_q15(h: &[i32], row: &[i16]) -> i32 {
+         let mut acc = 0i64;
+         for (&hi, &wi) in h.iter().zip(row) {
+             acc += i64::from(hi) * i64::from(wi);

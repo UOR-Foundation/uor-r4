@@ -1,0 +1,49 @@
+{
+  "pairs": 89,
+  "unique_opening_token_ids": 72,
+  "distinct_coarse_groups": 32,
+  "most_frequent_openings": [
+    {
+      "id": 955,
+      "count": 22
+    },
+    {
+      "id": 318,
+      "count": 13
+    },
+    {
+      "id": 287,
+      "count": 12
+    },
+    {
+      "id": 671,
+      "count": 7
+    },
+    {
+      "id": 288,
+      "count": 6
+    },
+    {
+      "id": 439,
+      "count": 6
+    }
+  ],
+  "pairs_per_registered_question_family_desc": [
+    73,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

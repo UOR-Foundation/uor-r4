@@ -1,0 +1,66 @@
+{
+  "schema": "uor-r4.4411-finite-browser/1",
+  "browser": "google-chrome",
+  "browser_version": "Google Chrome 157.0.8103.38",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "wasm_bytes": 547770,
+  "files": {
+    "wasm": "56a23818491d0822fa70dc832e803195ab24e2e3702cc9c61426d41916daaab6",
+    "native": "1597491838a0d90799f9f2d0a4fe294cf8fb400f319810e84bebd3c2824cb21b",
+    "model": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+    "manifest": "6b6241c0ca45d42f3990ce9be133c04d07a2f8fd4dd37e0c29a6e96ffdbbf6f2",
+    "tokenizer": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "msg0": "0e53616677e547ed90d5b4c2d305a58c5c0f61f6449d70ceeebcc9df82875ed1",
+    "msg1": "a3cdd165f48e702b6feaad1d870b0f2204dd1e6e6111333280ab8ed7e5ba2e7d"
+  },
+  "rows": [
+    {
+      "message": "msg0",
+      "cap": 1,
+      "prefix_sha256": "d440f40f224be7cf942b4f3b90b7db006d6c8f3e23774f6da900292f4ff62e63",
+      "emitted": [
+        223
+      ],
+      "stop": "cap",
+      "matched_state_boundaries": 2
+    },
+    {
+      "message": "msg1",
+      "cap": 1,
+      "prefix_sha256": "778dee518dd462bcab129cd4e443126ea7e578336cbfe75147e729a00a4947ba",
+      "emitted": [
+        1180
+      ],
+      "stop": "cap",
+      "matched_state_boundaries": 2
+    },
+    {
+      "message": "msg0",
+      "cap": 6,
+      "prefix_sha256": "d440f40f224be7cf942b4f3b90b7db006d6c8f3e23774f6da900292f4ff62e63",
+      "emitted": [
+        223,
+        19,
+        26,
+        25,
+        21,
+        1
+      ],
+      "stop": "eos",
+      "matched_state_boundaries": 6
+    },
+    {
+      "message": "msg1",
+      "cap": 6,
+      "prefix_sha256": "778dee518dd462bcab129cd4e443126ea7e578336cbfe75147e729a00a4947ba",
+      "emitted": [
+        1180,
+        1
+      ],
+      "stop": "eos",
+      "matched_state_boundaries": 2
+    }
+  ],
+  "exact_native_trace_and_stdout": true,
+  "wrong_manifest_rejected_before_trace": true
+}

@@ -1,0 +1,35 @@
+{
+  "cohort": "TRAIN",
+  "arm": "joint",
+  "checkpoint_sha256": "e77f2011e4d991eeb399dcd70694e585940aff61ae0b044727a032b5efe528c9",
+  "ordinary_capture_sha256": "bf3faa7b6038b8d1326b866cd16264bd368802bb8e349b9f0495e97cdb0266a2",
+  "stock_matching_boundaries": 606,
+  "rows": 96,
+  "exact_through_eos": 2,
+  "four_reply_articles_exact": 0,
+  "correct_first_original_id": 58,
+  "stop": {
+    "cap": 1,
+    "eos": 95
+  },
+  "first_wrong_offset": {
+    "0": 38,
+    "1": 16,
+    "2": 28,
+    "3": 10,
+    "4": 2
+  },
+  "first_wrong_offset_edited_year": {
+    "1": 12,
+    "2": 24,
+    "3": 10,
+    "4": 2
+  },
+  "first_error_movement_vs_frozen": {
+    "earlier": 2,
+    "gained_exact": 2,
+    "later": 44,
+    "same_offset": 48
+  },
+  "any_emission_changed_vs_frozen": 96
+}

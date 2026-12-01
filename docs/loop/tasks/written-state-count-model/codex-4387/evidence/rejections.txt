@@ -1,0 +1,2 @@
+jq: error (at <unknown>): ordered IDs or mask mismatch
+jq: error (at <unknown>): exposure vs shard mass

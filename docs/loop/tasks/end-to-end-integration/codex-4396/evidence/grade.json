@@ -1,0 +1,2558 @@
+{
+  "arms": {
+    "count": {
+      "crossed_hidden": {},
+      "crossed_hidden_pairs": 0,
+      "deployment_bytes": 20661285,
+      "pairs": {
+        "prior": {
+          "all_count_continuations": 32,
+          "carry_changed": 0,
+          "exact_both": 0,
+          "first_failed_boundary": {},
+          "full_field_both": 0,
+          "hidden_changed": 0,
+          "native_scored": 0,
+          "observed_pkm_changed": 0,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 32,
+          "shift_changed": 0,
+          "signed_blue_minus_red_decreased": 0,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 0,
+          "strata": {
+            "far": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "near": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "prior_agrees_with_truth_at_red_endpoint": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "prior_conflicts_with_truth_at_red_endpoint": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "requested_first": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "rival_first": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            }
+          },
+          "stream_changed": 0
+        },
+        "requested": {
+          "all_count_continuations": 32,
+          "carry_changed": 0,
+          "exact_both": 0,
+          "first_failed_boundary": {},
+          "full_field_both": 0,
+          "hidden_changed": 0,
+          "native_scored": 0,
+          "observed_pkm_changed": 0,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 32,
+          "shift_changed": 0,
+          "signed_blue_minus_red_decreased": 0,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 0,
+          "strata": {
+            "far": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "near": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "prior_blue_conflicts_with_red": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "prior_red_conflicts_with_blue": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "requested_first": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "rival_first": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            }
+          },
+          "stream_changed": 0
+        },
+        "rival": {
+          "all_count_continuations": 32,
+          "carry_changed": 0,
+          "exact_both": 0,
+          "first_failed_boundary": {},
+          "full_field_both": 0,
+          "hidden_changed": 0,
+          "native_scored": 0,
+          "observed_pkm_changed": 0,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 32,
+          "shift_changed": 0,
+          "signed_blue_minus_red_decreased": 0,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 0,
+          "strata": {
+            "far": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "near": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "prior_agrees_with_truth_at_red_endpoint": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "prior_blue_conflicts_with_red": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "prior_conflicts_with_truth_at_red_endpoint": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "prior_red_conflicts_with_blue": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "requested_first": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            },
+            "rival_first": {
+              "all_count_continuations": 16,
+              "carry_changed": 0,
+              "exact_both": 0,
+              "first_failed_boundary": {},
+              "full_field_both": 0,
+              "hidden_changed": 0,
+              "native_scored": 0,
+              "observed_pkm_changed": 0,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 16,
+              "shift_changed": 0,
+              "signed_blue_minus_red_decreased": 0,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 0,
+              "stream_changed": 0
+            }
+          },
+          "stream_changed": 0
+        }
+      },
+      "reply": {
+        "exact": 0,
+        "first_failed_writer_decision": {},
+        "first_wrong_offsets": {
+          "0": 64
+        },
+        "natural_eos": 0,
+        "opening_correct": 0,
+        "preference": {},
+        "rows": 64
+      },
+      "reply_strata": {
+        "far": {
+          "exact": 0,
+          "first_failed_writer_decision": {},
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {},
+          "rows": 32
+        },
+        "near": {
+          "exact": 0,
+          "first_failed_writer_decision": {},
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {},
+          "rows": 32
+        },
+        "prior_agrees": {
+          "exact": 0,
+          "first_failed_writer_decision": {},
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {},
+          "rows": 32
+        },
+        "prior_conflicts": {
+          "exact": 0,
+          "first_failed_writer_decision": {},
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {},
+          "rows": 32
+        },
+        "requested_first": {
+          "exact": 0,
+          "first_failed_writer_decision": {},
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {},
+          "rows": 32
+        },
+        "rival_first": {
+          "exact": 0,
+          "first_failed_writer_decision": {},
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {},
+          "rows": 32
+        }
+      }
+    },
+    "exchanged": {
+      "crossed_hidden": {
+        "matched": 11,
+        "reversed": 5
+      },
+      "crossed_hidden_pairs": 16,
+      "pairs": {
+        "prior": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 15,
+            "strict_paired_preference": 17
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 15,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 17,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 7,
+                "strict_paired_preference": 9
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 7,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 9,
+              "stream_changed": 3
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 0
+            },
+            "prior_agrees_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 6,
+                "strict_paired_preference": 10
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 6,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 10,
+              "stream_changed": 1
+            },
+            "prior_conflicts_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 2
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 6,
+                "strict_paired_preference": 10
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 6,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 10,
+              "stream_changed": 2
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 1
+            }
+          },
+          "stream_changed": 3
+        },
+        "requested": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 13,
+            "strict_paired_preference": 19
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 13,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 19,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 3
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 3,
+                "strict_paired_preference": 13
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 3,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 13,
+              "stream_changed": 0
+            },
+            "prior_blue_conflicts_with_red": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 6,
+                "strict_paired_preference": 10
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 6,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 10,
+              "stream_changed": 1
+            },
+            "prior_red_conflicts_with_blue": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 7,
+                "strict_paired_preference": 9
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 7,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 9,
+              "stream_changed": 2
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 2
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 4,
+                "strict_paired_preference": 12
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 4,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 12,
+              "stream_changed": 1
+            }
+          },
+          "stream_changed": 3
+        },
+        "rival": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 17,
+            "strict_paired_preference": 15
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 17,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 15,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 7,
+                "strict_paired_preference": 9
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 7,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 9,
+              "stream_changed": 3
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 0
+            },
+            "prior_agrees_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 0
+            },
+            "prior_blue_conflicts_with_red": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 1
+            },
+            "prior_conflicts_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 7,
+                "strict_paired_preference": 9
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 7,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 9,
+              "stream_changed": 3
+            },
+            "prior_red_conflicts_with_blue": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 2
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 7,
+                "strict_paired_preference": 9
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 7,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 9,
+              "stream_changed": 2
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 1
+            }
+          },
+          "stream_changed": 3
+        }
+      },
+      "physical_client_parity": {
+        "carry_shift_boundaries": 576,
+        "first_proposal_bos": 0,
+        "invalid_bos": 0,
+        "observer_opening_and_state_rows": 64,
+        "proposals": 512,
+        "rows": 64
+      },
+      "reply": {
+        "exact": 0,
+        "first_failed_writer_decision": {
+          "coarse": 64
+        },
+        "first_wrong_offsets": {
+          "0": 64
+        },
+        "natural_eos": 0,
+        "opening_correct": 0,
+        "preference": {
+          "alternative": 32,
+          "target": 32
+        },
+        "rows": 64
+      },
+      "reply_strata": {
+        "far": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "near": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "prior_agrees": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "prior_conflicts": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "requested_first": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "rival_first": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        }
+      }
+    },
+    "frozen": {
+      "crossed_hidden": {
+        "matched": 11,
+        "reversed": 5
+      },
+      "crossed_hidden_pairs": 16,
+      "pairs": {
+        "prior": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 17,
+            "strict_paired_preference": 15
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 17,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 15,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 5,
+                "strict_paired_preference": 11
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 5,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 11,
+              "stream_changed": 0
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 12,
+                "strict_paired_preference": 4
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 12,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 4,
+              "stream_changed": 0
+            },
+            "prior_agrees_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 0
+            },
+            "prior_conflicts_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 0
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 0
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 0
+            }
+          },
+          "stream_changed": 0
+        },
+        "requested": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 12,
+            "strict_paired_preference": 20
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 12,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 20,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 0
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 2,
+                "strict_paired_preference": 14
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 2,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 14,
+              "stream_changed": 0
+            },
+            "prior_blue_conflicts_with_red": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 6,
+                "strict_paired_preference": 10
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 6,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 10,
+              "stream_changed": 0
+            },
+            "prior_red_conflicts_with_blue": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 6,
+                "strict_paired_preference": 10
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 6,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 10,
+              "stream_changed": 0
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 0
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 4,
+                "strict_paired_preference": 12
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 4,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 12,
+              "stream_changed": 0
+            }
+          },
+          "stream_changed": 0
+        },
+        "rival": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 21,
+            "strict_paired_preference": 11
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 21,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 11,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 13,
+                "strict_paired_preference": 3
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 13,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 3,
+              "stream_changed": 0
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 0
+            },
+            "prior_agrees_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 12,
+                "strict_paired_preference": 4
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 12,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 4,
+              "stream_changed": 0
+            },
+            "prior_blue_conflicts_with_red": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 0
+            },
+            "prior_conflicts_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 0
+            },
+            "prior_red_conflicts_with_blue": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 11,
+                "strict_paired_preference": 5
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 11,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 5,
+              "stream_changed": 0
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 12,
+                "strict_paired_preference": 4
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 12,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 4,
+              "stream_changed": 0
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 0
+            }
+          },
+          "stream_changed": 0
+        }
+      },
+      "physical_client_parity": {
+        "carry_shift_boundaries": 576,
+        "first_proposal_bos": 0,
+        "invalid_bos": 0,
+        "observer_opening_and_state_rows": 64,
+        "proposals": 512,
+        "rows": 64
+      },
+      "reply": {
+        "exact": 0,
+        "first_failed_writer_decision": {
+          "coarse": 64
+        },
+        "first_wrong_offsets": {
+          "0": 64
+        },
+        "natural_eos": 0,
+        "opening_correct": 0,
+        "preference": {
+          "alternative": 32,
+          "target": 32
+        },
+        "rows": 64
+      },
+      "reply_strata": {
+        "far": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "near": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "prior_agrees": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "prior_conflicts": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "requested_first": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "rival_first": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        }
+      }
+    },
+    "true": {
+      "crossed_hidden": {
+        "matched": 11,
+        "reversed": 5
+      },
+      "crossed_hidden_pairs": 16,
+      "pairs": {
+        "prior": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 20,
+            "strict_paired_preference": 12
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 20,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 12,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 2
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 0
+            },
+            "prior_agrees_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 2
+            },
+            "prior_conflicts_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 11,
+                "strict_paired_preference": 5
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 11,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 5,
+              "stream_changed": 0
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 1
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 1
+            }
+          },
+          "stream_changed": 2
+        },
+        "requested": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 8,
+            "strict_paired_preference": 24
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 7,
+          "signed_blue_minus_red_equal": 1,
+          "signed_blue_minus_red_increased": 24,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 4,
+                "strict_paired_preference": 12
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 4,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 12,
+              "stream_changed": 6
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 4,
+                "strict_paired_preference": 12
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 3,
+              "signed_blue_minus_red_equal": 1,
+              "signed_blue_minus_red_increased": 12,
+              "stream_changed": 0
+            },
+            "prior_blue_conflicts_with_red": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 5,
+                "strict_paired_preference": 11
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 4,
+              "signed_blue_minus_red_equal": 1,
+              "signed_blue_minus_red_increased": 11,
+              "stream_changed": 2
+            },
+            "prior_red_conflicts_with_blue": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 3,
+                "strict_paired_preference": 13
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 3,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 13,
+              "stream_changed": 4
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 4,
+                "strict_paired_preference": 12
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 4,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 12,
+              "stream_changed": 3
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 4,
+                "strict_paired_preference": 12
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 3,
+              "signed_blue_minus_red_equal": 1,
+              "signed_blue_minus_red_increased": 12,
+              "stream_changed": 3
+            }
+          },
+          "stream_changed": 6
+        },
+        "rival": {
+          "all_count_continuations": 0,
+          "carry_changed": 32,
+          "exact_both": 0,
+          "first_failed_boundary": {
+            "directed_margin": 17,
+            "strict_paired_preference": 15
+          },
+          "full_field_both": 0,
+          "hidden_changed": 32,
+          "native_scored": 32,
+          "observed_pkm_changed": 32,
+          "opening_both": 0,
+          "opening_changed": 0,
+          "pairs": 32,
+          "raw_red_negative_blue_positive": 0,
+          "same_count_entry": 0,
+          "shift_changed": 32,
+          "signed_blue_minus_red_decreased": 17,
+          "signed_blue_minus_red_equal": 0,
+          "signed_blue_minus_red_increased": 15,
+          "strata": {
+            "far": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 4
+            },
+            "near": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 0
+            },
+            "prior_agrees_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 2
+            },
+            "prior_blue_conflicts_with_red": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 2
+            },
+            "prior_conflicts_with_truth_at_red_endpoint": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 8,
+                "strict_paired_preference": 8
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 8,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 8,
+              "stream_changed": 2
+            },
+            "prior_red_conflicts_with_blue": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 9,
+                "strict_paired_preference": 7
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 9,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 7,
+              "stream_changed": 2
+            },
+            "requested_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 7,
+                "strict_paired_preference": 9
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 7,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 9,
+              "stream_changed": 1
+            },
+            "rival_first": {
+              "all_count_continuations": 0,
+              "carry_changed": 16,
+              "exact_both": 0,
+              "first_failed_boundary": {
+                "directed_margin": 10,
+                "strict_paired_preference": 6
+              },
+              "full_field_both": 0,
+              "hidden_changed": 16,
+              "native_scored": 16,
+              "observed_pkm_changed": 16,
+              "opening_both": 0,
+              "opening_changed": 0,
+              "pairs": 16,
+              "raw_red_negative_blue_positive": 0,
+              "same_count_entry": 0,
+              "shift_changed": 16,
+              "signed_blue_minus_red_decreased": 10,
+              "signed_blue_minus_red_equal": 0,
+              "signed_blue_minus_red_increased": 6,
+              "stream_changed": 3
+            }
+          },
+          "stream_changed": 4
+        }
+      },
+      "physical_client_parity": {
+        "carry_shift_boundaries": 576,
+        "first_proposal_bos": 0,
+        "invalid_bos": 0,
+        "observer_opening_and_state_rows": 64,
+        "proposals": 512,
+        "rows": 64
+      },
+      "reply": {
+        "exact": 0,
+        "first_failed_writer_decision": {
+          "coarse": 64
+        },
+        "first_wrong_offsets": {
+          "0": 64
+        },
+        "natural_eos": 0,
+        "opening_correct": 0,
+        "preference": {
+          "alternative": 32,
+          "target": 32
+        },
+        "rows": 64
+      },
+      "reply_strata": {
+        "far": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "near": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "prior_agrees": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "prior_conflicts": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "requested_first": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        },
+        "rival_first": {
+          "exact": 0,
+          "first_failed_writer_decision": {
+            "coarse": 32
+          },
+          "first_wrong_offsets": {
+            "0": 32
+          },
+          "natural_eos": 0,
+          "opening_correct": 0,
+          "preference": {
+            "alternative": 16,
+            "target": 16
+          },
+          "rows": 32
+        }
+      }
+    }
+  },
+  "cap": 8,
+  "release_sha256": "253f48e9259a3fe155f1674cf3a86bc948e89c87ea19a461a3101247eae852fc",
+  "roster_sha256": "02624783424482b8ef8e6040a57e3f63347d50fb08e5bea739f9b672e0e305ca",
+  "schema": "uor-r4.4396-grade/1"
+}

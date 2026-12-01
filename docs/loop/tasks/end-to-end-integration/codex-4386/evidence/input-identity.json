@@ -1,0 +1,19 @@
+{
+  "lab": "codex",
+  "checked_at": "2026-11-28T23:44:28Z",
+  "host": "wick",
+  "scope": "file identity only",
+  "checkpoint": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261128-antigravity-gate1-v4-r2/artifacts/v4_d512_l10_reglu4_h8sk32.uorbfy04",
+    "sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+    "bytes": 20395588,
+    "magic": "UORBFY04"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-grounded-reset/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "bytes": 265393,
+    "resolved_path": "/mnt/plexpool/uor-r4-corpus/runs/20261127-codex-visible-answer/panel/inputs/tokenizer.json"
+  },
+  "ordinary_client_qualification": "unmeasured"
+}

@@ -1,0 +1,80 @@
+{
+  "band0": {
+    "blank_display_replies_including_empty": 0,
+    "cap": 28,
+    "content_tokens_histogram": {
+      "26": 2,
+      "32": 28,
+      "7": 2
+    },
+    "empty_raw_replies": 0,
+    "invalid_bos": 0,
+    "invalid_utf8_replies": 0,
+    "natural_eos": 4,
+    "reply_bytes_histogram": {
+      "15": 2,
+      "33": 1,
+      "34": 2,
+      "35": 1,
+      "36": 1,
+      "37": 1,
+      "38": 9,
+      "39": 1,
+      "40": 4,
+      "42": 1,
+      "43": 3,
+      "44": 1,
+      "48": 2,
+      "49": 2,
+      "51": 1
+    },
+    "rows": 32,
+    "unique_raw_replies_including_empty": 19
+  },
+  "band1": {
+    "blank_display_replies_including_empty": 0,
+    "cap": 26,
+    "content_tokens_histogram": {
+      "13": 5,
+      "14": 1,
+      "32": 26
+    },
+    "empty_raw_replies": 0,
+    "invalid_bos": 0,
+    "invalid_utf8_replies": 1,
+    "natural_eos": 6,
+    "reply_bytes_histogram": {
+      "31": 5,
+      "32": 2,
+      "33": 1,
+      "36": 2,
+      "37": 1,
+      "38": 2,
+      "39": 5,
+      "40": 1,
+      "44": 1,
+      "45": 3,
+      "46": 1,
+      "48": 1,
+      "49": 2,
+      "53": 1,
+      "70": 1,
+      "76": 1,
+      "82": 1,
+      "91": 1
+    },
+    "rows": 32,
+    "unique_raw_replies_including_empty": 26
+  },
+  "cohort": "D87 held development",
+  "human_ratings_status": "NOT_RUN",
+  "identical_display_pairs": 0,
+  "identical_raw_pairs": 0,
+  "inputs_sha256": {
+    "band0": "d3ab41c40ecd77d197430a2aa830ea5122c14d801aacee51afd4b34f164ab544",
+    "band1": "e1db6d515249bc4f9252b892f0c1b78e733f67aa312be4ac61cee475cb7cfbbe",
+    "projection": "e9e31fb4c76bb49d75cbf4eed1702053b147ca08ecd3afeb9dfedcb3e9a10d7e",
+    "truth": "9509732b77384926c1598c58e76464100b7a373dfa668531ff7a33efe6734c32"
+  },
+  "rows_per_arm": 32
+}

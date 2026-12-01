@@ -1,0 +1,44 @@
+[
+  {
+    "id": 10,
+    "pair": 8,
+    "side": "B",
+    "opening": 955,
+    "zero": {
+      "offset": 0,
+      "requested": 955,
+      "emitted": 598
+    },
+    "reciprocal": {
+      "offset": 0,
+      "requested": 955,
+      "emitted": 598
+    },
+    "count": {
+      "offset": 1,
+      "requested": 223,
+      "emitted": 2438
+    }
+  },
+  {
+    "id": 5,
+    "pair": 4,
+    "side": "A",
+    "opening": 287,
+    "zero": {
+      "offset": 1,
+      "requested": 457,
+      "emitted": 641
+    },
+    "reciprocal": {
+      "offset": 0,
+      "requested": 287,
+      "emitted": 598
+    },
+    "count": {
+      "offset": 0,
+      "requested": 287,
+      "emitted": 955
+    }
+  }
+]

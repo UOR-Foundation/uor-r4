@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "b107ed5322707142fa4e94cdcc17667137a2f42eeb5d977a410b07a5a3d1d258",
+  "bytes": 56175136,
+  "disposition": "complete",
+  "forced_readback": true,
+  "local_readback": true,
+  "members": 46,
+  "members_sha256": "77c7d92417ce1da57de2ec2f48228732042a73dcd0f2d1c523a0f16b1b53af61",
+  "path": "results/codex/20261129-v4-paired-rank-4390/native-fit-b107ed5322707142fa4e94cdcc17667137a2f42eeb5d977a410b07a5a3d1d258.tar.zst",
+  "repository": "caseyallard/uor-r4-store",
+  "repository_private": true,
+  "revision": "b6944302c5549fbfffe1b5c39e6320f8d39768c8",
+  "schema": "uor-r4.4390-archive-restore/1"
+}

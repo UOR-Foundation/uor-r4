@@ -1,0 +1,72 @@
+{
+  "bar": {
+    "fixed_before_reading": true,
+    "measured_ppm": 22358,
+    "per_mille": 20,
+    "quantity": "prompt_right_model_wrong / reply_targets",
+    "verdict": "AT_OR_ABOVE_BAR"
+  },
+  "dev_tune_mask_sha256": "643fccbbd63f38f4ac61dbedff02d75964c91809d9b277e75a27e5a8fbd30199",
+  "dev_tune_tokens_sha256": "99b714a67415d92e42750577110d9ce405625d93adabbd906739bbfca60d9c78",
+  "lookback": {
+    "prompt_sourced_present": 179414,
+    "prompt_sourced_present_by_matched_length": {
+      "four_tokens": 105465,
+      "three_tokens": 28174,
+      "two_tokens": 45775
+    },
+    "prompt_sourced_right": 116558,
+    "prompt_sourced_right_by_matched_length": {
+      "four_tokens": 79312,
+      "three_tokens": 16618,
+      "two_tokens": 20628
+    },
+    "prompt_sourced_right_ppm": 46212,
+    "read_present": 1528206,
+    "read_present_by_matched_length": {
+      "four_tokens": 930524,
+      "three_tokens": 243966,
+      "two_tokens": 353716
+    },
+    "read_right": 929660,
+    "read_right_by_matched_length": {
+      "four_tokens": 637985,
+      "three_tokens": 132293,
+      "two_tokens": 159382
+    },
+    "read_right_ppm": 368587
+  },
+  "model_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "records": 2670,
+  "reply_bytes": 4882372,
+  "reply_targets": 2522226,
+  "saved_model": {
+    "pick_right": 1010342,
+    "pick_right_ppm": 400576,
+    "reply_micro_bpb": 2065096
+  },
+  "schema": "uor-r4.butterfly-v4.lookback-count/1",
+  "seconds": 295,
+  "split": "dev-tune",
+  "swapped_prompt_control": {
+    "own_first_prompt_present": 179032,
+    "own_first_prompt_right": 116337,
+    "own_first_prompt_right_ppm": 46125,
+    "swapped_first_prompt_present": 24017,
+    "swapped_first_prompt_right": 4012,
+    "swapped_first_prompt_right_ppm": 1591,
+    "swapped_targets": 2522226
+  },
+  "threads": 28,
+  "together": {
+    "model_micro_bpb_spent_where_any_read_right": 485781,
+    "model_micro_bpb_spent_where_prompt_read_right": 74733,
+    "prompt_right_model_right": 60165,
+    "prompt_right_model_wrong": 56393,
+    "prompt_right_model_wrong_ppm": 22358,
+    "prompt_wrong_model_right": 18622,
+    "read_wrong_model_right": 155104,
+    "reply_sourced_right_model_wrong": 334273
+  },
+  "tokens": 3805298
+}

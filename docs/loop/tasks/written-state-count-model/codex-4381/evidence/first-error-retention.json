@@ -1,0 +1,18 @@
+{
+  "compared": 178,
+  "exact": 0,
+  "censored": 0,
+  "by_offset": {
+    "0": 156,
+    "1": 22
+  },
+  "by_kind": {
+    "wrong_id": 178
+  },
+  "by_class": {
+    "lost_after_retention": 178
+  },
+  "after_opening": {
+    "lost_after_retention": 22
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "questions": 2,
+  "trial_replies": 12,
+  "unique_visible_prompt_reply_pairs": 7,
+  "assessor": "agent",
+  "categories": [
+    {
+      "category": "Unusable",
+      "n": 7
+    }
+  ],
+  "claim_flags": [
+    {
+      "flag": "no",
+      "n": 7
+    }
+  ],
+  "ballot_sha256": "a9f9149be94b9d15d8921f192c8ac8ba210ebfbaa96c1663a468b2db11291b77"
+}

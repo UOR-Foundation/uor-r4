@@ -1,0 +1,32 @@
+{
+  "allowed_mutation_bytes": [
+    21177404,
+    21734460
+  ],
+  "batch": {
+    "histories": 24,
+    "ordered_original_ids_le_sha256": "dca3c945dcc1a6f1602eb10a67be2cb28051ddf1a48490bcabb140cc9b99d8f0",
+    "packed_mask_sha256": "91385ed94ab5d0613cf2d2bc292ac2c16cb4c899a47df60a322fdd69f035e552",
+    "padding_tokens": 404,
+    "padding_tokens_with_loss": 0,
+    "prompt_positions_with_loss": 0,
+    "supervised_original_eos_per_sweep": 24,
+    "supervised_original_ids_per_sweep": 108,
+    "tokens_per_lane_max": 151,
+    "unsupervised_prompt_tokens_including_bos": 3112
+  },
+  "blind_sha256": "e247cf8077ddfe4ecb3745a6bec984d8ad4a701118e810fd20a367faff7e21cd",
+  "checkpoint_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "expected_loaded_cubin_sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47",
+  "head_allowed_mutation_bytes": [
+    8396860,
+    16916540
+  ],
+  "labels_sha256": "3d51280152203bd5a0c711ef754e804cdf2ae152da33e6a6dfab6429f56d06a6",
+  "native_checksum_bytes": [
+    21734460,
+    21734468
+  ],
+  "planned_optimizer_steps": 256,
+  "schema": "uor-r4.4409-pkm-preflight/1"
+}

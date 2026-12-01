@@ -1,0 +1,13 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-matched-human-weights-4371/independent-train.tar.zst",
+  "revision": "b8792432cc1bab5c2c27b345787dd624b9907a00",
+  "sha256": "4be2ef9a0f6a85e583630f9626a3352837cac0d75b00e8430fba0d3c6d793d60",
+  "bytes": 769309,
+  "verified_members": 1461,
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-matched-human-weights/independent-custody/verified-9caaou0r/independent-train.tar.zst",
+  "wick_backup_verified": true,
+  "forced_restore_verified": true,
+  "zero_checkpoint_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+  "paired_checkpoint_sha256": "1aaffb4589501cc1b8a58d6a04a6c7eb40a264d73508240d73d9d1ac7c46cc2e"
+}

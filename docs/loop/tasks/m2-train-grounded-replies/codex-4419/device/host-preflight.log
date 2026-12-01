@@ -1,0 +1,7 @@
+Exact GO 7ff34e277045382ff87600d9e5e272f0581750d0ece00ad50edc8a8d13e1ebd1
+Preflight verified 16 blind prompts and 4 crossed cells against sealed fit e9af64fa9d0fe89dcf05312a4aeff8ccd7dff1890d92d246ca5a8978cffe1f07
+Elapsed: 4.649 s
+Refusals: /mnt/plexpool/uor-r4-corpus/runs/private-4419-cross-device-refusals.0JvFdQht
+Self-review: Error: "crossed replay needs an independent FIT for this exact GO"
+Wrong-seed masked parent: Error: "bundle is not the sealed parent for its training seed and arm"
+Exact output root still absent after both controls.

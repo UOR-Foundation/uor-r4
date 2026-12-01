@@ -1,0 +1,37 @@
+{
+  "question_changed_passage_fixed": {
+    "pairs": 48,
+    "both_requested": 0,
+    "one_requested": 44,
+    "both_rival": 0,
+    "lane_outcomes": {
+      "lost_shared_prefix": 8,
+      "requested": 44,
+      "rival": 44
+    },
+    "reference_first_difference_offset": {
+      "0": 38,
+      "1": 2,
+      "2": 2,
+      "3": 4,
+      "4": 2
+    }
+  },
+  "fact_changed_question_fixed": {
+    "pairs": 24,
+    "both_requested": 0,
+    "one_requested": 0,
+    "both_rival": 0,
+    "lane_outcomes": {
+      "lost_shared_prefix": 47,
+      "third_id": 1
+    },
+    "reference_first_difference_offset": {
+      "4": 24
+    }
+  },
+  "unaffected_answer_emission_identical": 21,
+  "correct_first_id_by_id": {
+    "223": 58
+  }
+}

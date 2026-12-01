@@ -1,0 +1,44 @@
+{
+  "cohort_order": [
+    "train_wording",
+    "held_known",
+    "held_fresh"
+  ],
+  "group_counts": [
+    6,
+    4,
+    4
+  ],
+  "exact_four_reply_groups": {
+    "perfect": [
+      6,
+      4,
+      4
+    ],
+    "immediate_eos": [
+      0,
+      0,
+      0
+    ],
+    "opposite_facts": [
+      0,
+      0,
+      0
+    ],
+    "fact_invariant": [
+      0,
+      0,
+      0
+    ],
+    "question_blind": [
+      0,
+      0,
+      0
+    ]
+  },
+  "question_blind_exact_pairs": [
+    6,
+    4,
+    4
+  ]
+}

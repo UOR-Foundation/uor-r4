@@ -1,0 +1,69 @@
+{
+  "names": ["Mara", "Tomas", "Elena", "Jonah", "Priya", "Felix", "Nadia", "Owen", "Lena", "Hugo", "Iris", "Caleb", "Rosa", "Milo", "Ada", "Theo"],
+  "templates": [
+    {
+      "id": "street",
+      "passage": "Last spring {N} moved to a small town by the sea. The cottage stood at the far end of a lane called {V}, a short walk from the harbour, and the gulls woke everyone at dawn.",
+      "q1": "What was the lane called?",
+      "a1": "The lane was called {V}.",
+      "q2": "What woke everyone at dawn?",
+      "a2": "The gulls woke everyone at dawn."
+    },
+    {
+      "id": "cafe",
+      "passage": "Every Saturday {N} meets an old friend for breakfast. They always go to a narrow cafe named {V}, which serves strong coffee and warm bread until noon.",
+      "q1": "What is the cafe named?",
+      "a1": "The cafe is named {V}.",
+      "q2": "Until when does the cafe serve breakfast?",
+      "a2": "It serves breakfast until noon."
+    },
+    {
+      "id": "dog",
+      "passage": "When {N} was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog {V}, and it slept at the foot of the stairs for twelve years.",
+      "q1": "What did they call the dog?",
+      "a1": "They called the dog {V}.",
+      "q2": "Where did the dog sleep?",
+      "a2": "It slept at the foot of the stairs."
+    },
+    {
+      "id": "ship",
+      "passage": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the {V}, and {N} reads it aloud to every visiting class.",
+      "q1": "What was the ship?",
+      "a1": "The ship was the {V}.",
+      "q2": "Who reads the plate aloud?",
+      "a2": "{N} reads it aloud."
+    },
+    {
+      "id": "band",
+      "passage": "In college {N} played drums in a loud and short-lived band. They called themselves {V}, rehearsed in a damp garage, and played exactly three shows before breaking up.",
+      "q1": "What did the band call themselves?",
+      "a1": "They called themselves {V}.",
+      "q2": "How many shows did the band play?",
+      "a2": "They played three shows."
+    },
+    {
+      "id": "village",
+      "passage": "Each summer {N} visits a grandmother who lives high in the mountains. The village is called {V}, the road up is steep and winding, and the only shop closes at four.",
+      "q1": "What is the village called?",
+      "a1": "The village is called {V}.",
+      "q2": "When does the only shop close?",
+      "a2": "The only shop closes at four."
+    },
+    {
+      "id": "recipe",
+      "passage": "On winter evenings {N} cooks a thick stew from an old family recipe. The handwritten card calls it {V}, and the secret is a little honey stirred in at the end.",
+      "q1": "What does the card call the stew?",
+      "a1": "The card calls it {V}.",
+      "q2": "What is the secret of the stew?",
+      "a2": "The secret is a little honey."
+    },
+    {
+      "id": "garden",
+      "passage": "Behind the library there is a quiet walled garden where {N} likes to read at lunch. A painted sign by the gate names it {V}, and a stone bench sits under the apple tree.",
+      "q1": "What does the sign name the garden?",
+      "a1": "The sign names it {V}.",
+      "q2": "Where does the stone bench sit?",
+      "a2": "It sits under the apple tree."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "lab": "codex",
+  "unit": 4386,
+  "decision": "v4-engineering-fixtures",
+  "gpu_uuid": "GPU-f9afc849-5fb5-d7c6-c8d5-3154e9a2bd25",
+  "reviewed_head": "70b252245eb670a6aed7960ebe2c721035e0f9f7",
+  "fit_sha256": "059540a197c9bebc40221cae22cc5456866e79085d7cc271b657eec9c60fec0e",
+  "allowed": "four authored fixture runs only",
+  "runner_sha256": "f7fbf04b3a756a65b2f7e6d6768924a0e6f51e99f836bcd5eeef41444ef1f3a6",
+  "gate_sha256": "ab218921cbb2f15c139c9bc16a753fd0671dfeff0a6957f8be0c6e2056483b85",
+  "verifier_sha256": "cf67f6a485ac2642b8c8261ab6cb7605fe5e352c687212b63d8da12ed45b1411",
+  "client_sha256": "bb3839f32347277a5ce7b19ad015421b94146f4fd531217a84be473b65997241",
+  "replay_sha256": "d0422ccad7b2ccb2def1a458f760ed71b440d5d218f5fc4130f2808b008eb569"
+}

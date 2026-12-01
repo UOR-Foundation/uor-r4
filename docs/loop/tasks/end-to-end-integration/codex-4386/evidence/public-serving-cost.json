@@ -1,0 +1,84 @@
+{
+  "platform": "Wick Linux, AMD Ryzen 9 9950X, taskset -c 29",
+  "semantic_limit": "The first eight original IDs matched the physical oracle. Timing covers committed content steps; each process starts fresh and system page-cache state is uncontrolled.",
+  "samples": [
+    {
+      "case": "history.cap8",
+      "committed": 38,
+      "decode_ns": 36870613,
+      "load_prepare_ns": 38984124,
+      "prefill_ns": 38185061,
+      "prefix_tokens": 39,
+      "steady_alloc_and_realloc_calls": 0,
+      "stop": "eos",
+      "verified_physical_ids": 8,
+      "sample": "history.cap8.1.json",
+      "process": "peak_rss_kib=63968 process_elapsed_s=0.11\n"
+    },
+    {
+      "case": "history.cap8",
+      "committed": 38,
+      "decode_ns": 36858449,
+      "load_prepare_ns": 38915064,
+      "prefill_ns": 38098004,
+      "prefix_tokens": 39,
+      "steady_alloc_and_realloc_calls": 0,
+      "stop": "eos",
+      "verified_physical_ids": 8,
+      "sample": "history.cap8.2.json",
+      "process": "peak_rss_kib=63936 process_elapsed_s=0.11\n"
+    },
+    {
+      "case": "history.cap8",
+      "committed": 38,
+      "decode_ns": 36883558,
+      "load_prepare_ns": 38941794,
+      "prefill_ns": 38089228,
+      "prefix_tokens": 39,
+      "steady_alloc_and_realloc_calls": 0,
+      "stop": "eos",
+      "verified_physical_ids": 8,
+      "sample": "history.cap8.3.json",
+      "process": "peak_rss_kib=63924 process_elapsed_s=0.11\n"
+    },
+    {
+      "case": "single.cap8",
+      "committed": 128,
+      "decode_ns": 124008474,
+      "load_prepare_ns": 41691349,
+      "prefill_ns": 15825859,
+      "prefix_tokens": 16,
+      "steady_alloc_and_realloc_calls": 0,
+      "stop": "cap",
+      "verified_physical_ids": 8,
+      "sample": "single.cap8.1.json",
+      "process": "peak_rss_kib=63876 process_elapsed_s=0.18\n"
+    },
+    {
+      "case": "single.cap8",
+      "committed": 128,
+      "decode_ns": 123836647,
+      "load_prepare_ns": 39064538,
+      "prefill_ns": 15814998,
+      "prefix_tokens": 16,
+      "steady_alloc_and_realloc_calls": 0,
+      "stop": "cap",
+      "verified_physical_ids": 8,
+      "sample": "single.cap8.2.json",
+      "process": "peak_rss_kib=63956 process_elapsed_s=0.18\n"
+    },
+    {
+      "case": "single.cap8",
+      "committed": 128,
+      "decode_ns": 124052358,
+      "load_prepare_ns": 39097291,
+      "prefill_ns": 15767167,
+      "prefix_tokens": 16,
+      "steady_alloc_and_realloc_calls": 0,
+      "stop": "cap",
+      "verified_physical_ids": 8,
+      "sample": "single.cap8.3.json",
+      "process": "peak_rss_kib=63944 process_elapsed_s=0.18\n"
+    }
+  ]
+}

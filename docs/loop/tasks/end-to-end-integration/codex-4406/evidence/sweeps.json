@@ -1,0 +1,42 @@
+{
+  "aligned": {
+    "first_all_winning": 149,
+    "first_all_strict": 153,
+    "first_all_margin": null,
+    "final": {
+      "sweep": 256,
+      "positions": 22,
+      "winning": 22,
+      "strict": 22,
+      "reached_margin": 21,
+      "violations": [
+        3,
+        0
+      ],
+      "clipped_coordinates": [
+        0,
+        0
+      ]
+    }
+  },
+  "swapped": {
+    "first_all_winning": 68,
+    "first_all_strict": 68,
+    "first_all_margin": 72,
+    "final": {
+      "sweep": 256,
+      "positions": 22,
+      "winning": 22,
+      "strict": 22,
+      "reached_margin": 22,
+      "violations": [
+        0,
+        0
+      ],
+      "clipped_coordinates": [
+        0,
+        0
+      ]
+    }
+  }
+}

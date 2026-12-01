@@ -1,0 +1,92 @@
+[
+  {
+    "arm": "aligned",
+    "loss_q15": "1083603",
+    "optimizer_step": 3423,
+    "pair": 1,
+    "release_label_ids": [
+      1,
+      2392
+    ],
+    "row_lengths": [
+      1463,
+      1305
+    ],
+    "supervised": 2
+  },
+  {
+    "arm": "aligned",
+    "loss_q15": "1097209",
+    "optimizer_step": 3424,
+    "pair": 2,
+    "release_label_ids": [
+      1,
+      809
+    ],
+    "row_lengths": [
+      3770,
+      3654
+    ],
+    "supervised": 2
+  },
+  {
+    "arm": "aligned",
+    "loss_q15": "1508871",
+    "optimizer_step": 3425,
+    "pair": 3,
+    "release_label_ids": [
+      1,
+      2771
+    ],
+    "row_lengths": [
+      1449,
+      1247
+    ],
+    "supervised": 2
+  },
+  {
+    "arm": "exchanged",
+    "loss_q15": "1069854",
+    "optimizer_step": 3423,
+    "pair": 1,
+    "release_label_ids": [
+      2392,
+      1
+    ],
+    "row_lengths": [
+      1463,
+      1305
+    ],
+    "supervised": 2
+  },
+  {
+    "arm": "exchanged",
+    "loss_q15": "1123750",
+    "optimizer_step": 3424,
+    "pair": 2,
+    "release_label_ids": [
+      809,
+      1
+    ],
+    "row_lengths": [
+      3770,
+      3654
+    ],
+    "supervised": 2
+  },
+  {
+    "arm": "exchanged",
+    "loss_q15": "1516417",
+    "optimizer_step": 3425,
+    "pair": 3,
+    "release_label_ids": [
+      2771,
+      1
+    ],
+    "row_lengths": [
+      1449,
+      1247
+    ],
+    "supervised": 2
+  }
+]

@@ -1,0 +1,7 @@
+# [codex] Train a question-conditioned read of original passage occurrences
+
+Lab: codex. Item: [end-to-end integration](../../../../roadmap/items/end-to-end-integration.md). Refs #26 and #176.
+
+[codex] Test learned source choice on the opened 4398 controlled fact reversals and genuine human same-passage questions. Keep the saved 4398 correct-fit V4 artifact and native vocabulary writer frozen. First establish from the ordinary encoding whether the original source can supply the target ID. Compare a learned original-address read with correct, partner and absent addresses. Separate source selection from first emitted ID and self-fed exactness through EOS. Do not give answer labels or character offsets to the learned reader. Retain and classify any source/answer token boundary mismatches.
+
+[codex] Existing state is the original UORBFY04 integer weights, carry, shift and original-ID prefix. Add a bounded integer question-to-occurrence score parameterized by trainable native integer weights, with lossless serialization and the same forward score and tie rule in fitting and cold selection. Use only the project geometry and exact addressed memory; no dense multiplication, softmax or float master. Authenticate source action against the current user message and retain the ordinary vocabulary proposal where there is no source action. Physical Wick training and evaluation require independent pre-run review and exact source/build/input pins. Diagnose a failed ceiling before attributing a result to learning. This opened-panel pilot cannot qualify fresh language.

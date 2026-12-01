@@ -1,0 +1,54 @@
+{
+  "pairs": 144,
+  "unresolvable": 9,
+  "by_type": [
+    {
+      "mixed": false,
+      "pairs": 87,
+      "unresolvable": 1
+    },
+    {
+      "mixed": true,
+      "pairs": 57,
+      "unresolvable": 8
+    }
+  ],
+  "cases": [
+    {
+      "a": "56e3bbe839bdeb14003478dd",
+      "b": "5acd2d8207355d001abf3801"
+    },
+    {
+      "a": "56e794a937bdd419002c419f",
+      "b": "5acf5f8077cf76001a684cb1"
+    },
+    {
+      "a": "572e7d44dfa6aa1500f8d02a",
+      "b": "5a8dc8addf8bba001a0f9c10"
+    },
+    {
+      "a": "56deeaae3277331400b4d811",
+      "b": "5acd198007355d001abf34ca"
+    },
+    {
+      "a": "56d1283617492d1400aabac2",
+      "b": "5a8d9051df8bba001a0f9b03"
+    },
+    {
+      "a": "56cd8d0662d2951400fa66b2",
+      "b": "5a8d867bdf8bba001a0f9ad9"
+    },
+    {
+      "a": "56cd8e2362d2951400fa66ff",
+      "b": "5a8d8836df8bba001a0f9af0"
+    },
+    {
+      "a": "56e432a68c00841900fbaf3b",
+      "b": "5acd43ca07355d001abf3b2c"
+    },
+    {
+      "a": "1476064f81c92d0a579fc613fd19d90ca2b8c2e5cd435224fe1c7a7d9bc1807f",
+      "b": "8704678e33d2eb79e05d013a36eb36152a743cda915bf0315798c8064dff4ea1"
+    }
+  ]
+}

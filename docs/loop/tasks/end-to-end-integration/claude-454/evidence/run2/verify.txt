@@ -1,0 +1,17 @@
+artifacts/v4k_d1024_l6_h8sk16_lookback0.uorbfy04: OK
+artifacts/v4k_d1024_l6_h8sk16_lookback1.uorbfy04: OK
+evidence/band0_prefix.log: OK
+evidence/finite.json: OK
+evidence/gate1_audit.json: OK
+evidence/v4k_d1024_l6_h8sk16_lookback0_replay_fixture.json: OK
+evidence/v4k_d1024_l6_h8sk16_lookback0_report.json: OK
+evidence/v4k_d1024_l6_h8sk16_lookback1_replay_fixture.json: OK
+evidence/v4k_d1024_l6_h8sk16_lookback1_report.json: OK
+stages/v4k_d1024_l6_h8sk16_lookback0/stage1.uorbfy04: OK
+stages/v4k_d1024_l6_h8sk16_lookback0/stage2.uorbfy04: OK
+stages/v4k_d1024_l6_h8sk16_lookback0/stage3.uorbfy04: OK
+stages/v4k_d1024_l6_h8sk16_lookback1/stage1.uorbfy04: OK
+stages/v4k_d1024_l6_h8sk16_lookback1/stage2.uorbfy04: OK
+stages/v4k_d1024_l6_h8sk16_lookback1/stage3.uorbfy04: OK
+gpu0.log: OK
+gpu1.log: OK

@@ -1,0 +1,17 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/custody.RSIaDnwD/occurrence.tar.zst",
+    "sha256": "ee7b0f00c4329a734d05af886df3404ffa7ae1d5272dd5af2bea31ff203a687c",
+    "bytes": 2268775,
+    "extraction_verified": true
+  },
+  "parent_archive_unit": 4398,
+  "grade_sha256": "3c4bb0fae48000be4bff7cdabe125e27da0561db8d9f0e712ef114e9a4a72f6d",
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "key": "results/codex/20261129-question-occurrence-4400/summary-0575cddfbd6b0d4329ac7db95d161124d5f1def155df6816397b0713167ea30d.json",
+    "revision": "432eea2670a22cfea06ab276f93bb702bf538027",
+    "sha256": "0575cddfbd6b0d4329ac7db95d161124d5f1def155df6816397b0713167ea30d",
+    "private_readback_verified": true
+  }
+}

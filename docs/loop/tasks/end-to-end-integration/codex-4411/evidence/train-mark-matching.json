@@ -1,0 +1,80 @@
+{
+  "cohort": "TRAIN",
+  "comparison": "distinct lexical positions available for a disjoint sham in one pass",
+  "marked": 142,
+  "unmarked": 416,
+  "marked_opening": 76,
+  "unmarked_opening": 20,
+  "question_only": 94,
+  "fact_only": 46,
+  "both": 2,
+  "maximums": [
+    {
+      "dimensions": [
+        "article",
+        "id",
+        "offset"
+      ],
+      "maximum_disjoint_matches": 0,
+      "unmatched_marks": 142,
+      "groups_with_shortage": 95
+    },
+    {
+      "dimensions": [
+        "article",
+        "id"
+      ],
+      "maximum_disjoint_matches": 16,
+      "unmatched_marks": 126,
+      "groups_with_shortage": 83
+    },
+    {
+      "dimensions": [
+        "article",
+        "offset"
+      ],
+      "maximum_disjoint_matches": 34,
+      "unmatched_marks": 108,
+      "groups_with_shortage": 30
+    },
+    {
+      "dimensions": [
+        "id",
+        "offset"
+      ],
+      "maximum_disjoint_matches": 40,
+      "unmatched_marks": 102,
+      "groups_with_shortage": 27
+    },
+    {
+      "dimensions": [
+        "id"
+      ],
+      "maximum_disjoint_matches": 90,
+      "unmatched_marks": 52,
+      "groups_with_shortage": 17
+    },
+    {
+      "dimensions": [
+        "offset"
+      ],
+      "maximum_disjoint_matches": 70,
+      "unmatched_marks": 72,
+      "groups_with_shortage": 2
+    },
+    {
+      "dimensions": [
+        "article"
+      ],
+      "maximum_disjoint_matches": 142,
+      "unmatched_marks": 0,
+      "groups_with_shortage": 0
+    },
+    {
+      "dimensions": [],
+      "maximum_disjoint_matches": 142,
+      "unmatched_marks": 0,
+      "groups_with_shortage": 0
+    }
+  ]
+}

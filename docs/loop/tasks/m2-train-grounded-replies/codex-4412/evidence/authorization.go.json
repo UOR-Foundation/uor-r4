@@ -1,0 +1,30 @@
+{
+  "schema": "uor-r4.kv-sequential-finite-go/1",
+  "issue": 73,
+  "pr": 226,
+  "decision": "GO",
+  "scope": "synthetic-finite-wick-device",
+  "author": "codex-4412-instrument",
+  "issuer": "codex-4412-top",
+  "registered_commit": "0b93f42bfae61659d58f35710c5a77af977b9150",
+  "order_sha256": "462e9e4cbf5f84de2cb4fdfb92163d2cfb059d61b9624d0bad984b0c18cddbf5",
+  "sheet_sha256": "826b4fce613cd1f9cc3e8a4bcf5dc3b402698ce629c9c417ceb47b50912b289a",
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-synthetic-run-efkwTvJV",
+  "members_sha256": "7896617fd3e3d3e5ad5b1898003e9b34053357bf19efa2f54e3b0bde57894ba8",
+  "gpu_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "observer_sha256": "5563858dbc7502572fc2bfa9ae8961fdb8a78bba8ca10d5f816ff5363dac0e74",
+  "stock": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-kv-omission-aot.VGc3lgec/stock.sm89.cubin",
+    "sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47"
+  },
+  "fixture": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-kv-sequential-finite.gJxe4don/fixture.json",
+    "sha256": "4819d50248b33d681ab60343e75cdd6add0248f5636273b86ea4e95eec6a3553"
+  },
+  "binary": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-kv-sequential-finite.gJxe4don/target-device/release/kv-sequential-driver",
+    "sha256": "e0d027f9d2ee9c2733cd2d528d35356505929a385969e7c1e7307bbf899e7be5"
+  },
+  "source_members_sha256": "0817894f16ebd9318d7e518c4fd7cbee9ea99cc1d89fa458ff6d92fc29f08024",
+  "supersedes_unused_go_sha256": "cb779a13e554e0196eaf5bf69b098acd3964bc9d39a456b047ca5c0142025325"
+}

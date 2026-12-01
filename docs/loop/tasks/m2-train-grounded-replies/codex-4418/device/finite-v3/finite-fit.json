@@ -1,0 +1,13 @@
+{
+  "schema": "uor-r4.4418-source-writer-finite-fit/1",
+  "disposition": "PASS",
+  "reviewer": "codex-audit4417",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release.YlXOXY1J/finite-go.json",
+    "sha256": "33865c485e2fb97c7bc826c98fba543f33240a3c1c22e0fcd391cd34af23aa65"
+  },
+  "stage_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device-v3.mkdHxekE/members.sha256",
+    "sha256": "fe86f27da3330be9464934bff94975a38064fefb19db399908efb1f93b8f4d7f"
+  }
+}

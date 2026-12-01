@@ -1,0 +1,111 @@
+--- butterfly_kernels_v4.cu
++++ butterfly_kernels_v4.cu
+@@ -1128,7 +1128,7 @@
+ // Kernel 1: Exact Carry-Preserving Reversible-Checkpointed `UORBFY04` Fwd+Bwd
+ // Static shared memory: `45.5 KB <= 48 KB` at `MAX_DIM = 1024`.
+ // ---------------------------------------------------------------------------
+-extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
++extern "C" __global__ void bfy_v4_observe_fwd_bwd_kernel(
+     const int16_t* __restrict__ weights,
+     const uint16_t* __restrict__ vocab_perm,
+     const uint16_t* __restrict__ batch_tokens,   // [batch_size * stride_tok]
+@@ -1150,15 +1150,19 @@
+     uint32_t carry_band_nibbles,
+     int32_t* __restrict__ act_workspace,         // [batch_size * (3*layers + 3) * max_seq_len * dim]
+     int32_t* __restrict__ carry_state,           // [batch_size * layers * dim] (in/out persistent!)
+-    int32_t* __restrict__ shift_state,           // [batch_size * layers * 7 * dim] (in/out persistent!)
++    int32_t* __restrict__ shift_state,           // [batch_size * layers * 10 * dim] (in/out persistent!)
+     int32_t* __restrict__ dh_carry_ws,           // [batch_size * layers * dim] (backward scratch)
+-    int32_t* __restrict__ dshift_ws,             // [batch_size * layers * 7 * dim] (backward scratch)
++    int32_t* __restrict__ dshift_ws,             // [batch_size * layers * 10 * dim] (backward scratch)
+     uint32_t max_seq_len,
+     int64_t* __restrict__ grads,                 // same flat length as `weights`
+     uint64_t* __restrict__ out_seq_loss,         // [batch_size]
+-    uint64_t* __restrict__ out_seq_sup           // [batch_size]
++    uint64_t* __restrict__ out_seq_sup,          // [batch_size]
++    int32_t* __restrict__ observed_adjoint,      // [seq_len * 10 * dim]
++    int64_t* __restrict__ observed_parameters    // [seq_len * 3 * (dim + stages*dim/2)]
+ ) {
+     uint32_t b_idx = blockIdx.x;
++    // Parameter snapshots are exclusive to one lane and one block.
++    if (gridDim.x != 1U || layers != 6U) return;
+     uint32_t tid = threadIdx.x;
+     uint32_t bdim = blockDim.x;
+     uint32_t tok_len = batch_lens[b_idx];
+@@ -1561,6 +1565,9 @@
+             const int32_t* init_sh_l = init_shift_gl + (size_t)l * (size_t)SHIFT_HIST_LEN_V4 * dim;
+             int32_t* dh_carry_l = dh_carry_gl + (size_t)l * dim;
+             int32_t* sh_carry_l = dshift_gl + (size_t)l * (size_t)SHIFT_HIST_LEN_V4 * dim;
++            const bool observe = l == 4U;
++            int32_t* adj = observed_adjoint + (size_t)t * 10U * dim;
++            int64_t* params = observed_parameters + (size_t)t * 3U * lo.dob_sz;
+ 
+             for (uint32_t d = tid; d < dim; d += bdim) {
+                 s_x[d] = x_in_slot[d];
+@@ -1853,6 +1860,25 @@
+                 s_tmp_dy[b + 2U] = d_xv.c2; s_tmp_dy[b + 3U] = d_xv.c3;
+                 tangent_pullback_wide_dev(d_kq, kq, s_buf3, s_dx, b);
+ 
++                if (observe) {
++                    const int32_t from_read[4] = {d_hn_out.c0, d_hn_out.c1, d_hn_out.c2, d_hn_out.c3};
++                    const int32_t from_bound[4] = {d_bound.c0, d_bound.c1, d_bound.c2, d_bound.c3};
++                    const int32_t from_rotation[4] = {d_rot.c0, d_rot.c1, d_rot.c2, d_rot.c3};
++                    const int32_t hp_unmasked[4] = {d_hp.c0, d_hp.c1, d_hp.c2, d_hp.c3};
++                    for (uint32_t c = 0; c < 4U; ++c) {
++                        uint32_t d = b + c;
++                        adj[d] = dh_carry_l[d];
++                        adj[dim + d] = from_read[c];
++                        adj[2U * dim + d] = from_bound[c];
++                        adj[3U * dim + d] = s_dx[d];
++                        adj[4U * dim + d] = s_tmp_dy[d];
++                        adj[5U * dim + d] = s_buf7[d];
++                        adj[7U * dim + d] = g;
++                        adj[8U * dim + d] = from_rotation[c];
++                        adj[9U * dim + d] = hp_unmasked[c];
++                    }
++                }
++
+                 if (is_reset_t) {
+                     dh_carry_l[b + 0U] = 0; dh_carry_l[b + 1U] = 0;
+                     dh_carry_l[b + 2U] = 0; dh_carry_l[b + 3U] = 0;
+@@ -1860,14 +1886,31 @@
+                     dh_carry_l[b + 0U] = d_hp.c0; dh_carry_l[b + 1U] = d_hp.c1;
+                     dh_carry_l[b + 2U] = d_hp.c2; dh_carry_l[b + 3U] = d_hp.c3;
+                 }
++                if (observe) {
++                    for (uint32_t c = 0; c < 4U; ++c) {
++                        adj[6U * dim + b + c] = dh_carry_l[b + c];
++                    }
++                }
+             }
+             __syncthreads();
++            if (observe) {
++                for (size_t w = tid; w < 3U * lo.dob_sz; w += bdim) {
++                    params[w] = grads[lo.key_out + w];
++                }
++                __syncthreads();
++            }
+ 
+             // 4. Shared-`b_in` Rotor/K/V/Q backward (exact Rust order: rotor -> key -> value -> query -> attn_b_in!).
+             block_diag_out_backward(s_buf1, s_buf2, s_buf8, weights + lo.rotor_out, grads + lo.rotor_out, s_buf8, true, dim, stages);
+             block_diag_out_backward(s_buf1, s_buf3, s_dx, weights + lo.key_out, grads + lo.key_out, s_buf8, false, dim, stages);
+             block_diag_out_backward(s_buf1, s_buf4, s_tmp_dy, weights + lo.value_out, grads + lo.value_out, s_buf8, false, dim, stages);
+             block_diag_out_backward(s_buf1, s_buf5, s_buf7, weights + lo.query_out, grads + lo.query_out, s_buf8, false, dim, stages);
++            if (observe) {
++                for (size_t w = tid; w < 3U * lo.dob_sz; w += bdim) {
++                    // The stock signed atomic accumulator uses unsigned modular addition.
++                    params[w] = (int64_t)((uint64_t)grads[lo.key_out + w] - (uint64_t)params[w]);
++                }
++            }
+             block_lifting_backward(s_buf1, s_buf8, weights + lo.attn_b_in, grads + lo.attn_b_in, dim, stages);
+             // `s_buf8` now holds `dn1_mix`!
+ 
+@@ -2051,7 +2094,7 @@
+     uint32_t reset_on_bos,
+     uint32_t carry_band_nibbles,
+     int32_t* __restrict__ carry_workspace,       // [num_recs * layers * dim]
+-    int32_t* __restrict__ shift_workspace,       // [num_recs * layers * 7 * dim]
++    int32_t* __restrict__ shift_workspace,       // [num_recs * layers * 10 * dim]
+     uint64_t* __restrict__ out_target_mass_q48,
+     uint16_t* __restrict__ out_greedy_tok
+ ) {

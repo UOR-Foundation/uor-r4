@@ -1,0 +1,5 @@
+# Frozen native release on the Wick 4090
+
+[codex] The original client misses the first content ID on most of the 178 TRAIN rows and finishes none exactly. The next decision for learned geometric weights is whether supplying a correct copy solves the trajectory or exposes a separate stop error. A native stop here warrants testing learned admission and release on unseen examples. A wrong token with CUDA/client agreement warrants examining the frozen completion read. A disagreement returns to state or instrumentation first.
+
+The non-author physical FIT, the independent Rust reconstruction on Wick and its five rejected mutations precede dispatch. The trained paired and zero endpoints and the historical serving runner are frozen. The model sees only prefix tokens. Thirteen repeated-prefix controls test label independence and have no continuation denominator. The shell acquires the exclusive Wick lock, checks the device and performs finite and historical replay before either endpoint. Owner hardware, zero rental spend. Ordinary client serving has its own release.

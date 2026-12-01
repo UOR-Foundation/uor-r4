@@ -1,0 +1,14 @@
+{
+  "schema": "uor-r4.4418-source-writer-fit/1",
+  "disposition": "PASS",
+  "scope": "opened-train-source-writer-fit-only",
+  "reviewer": "codex-audit4417",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release-v5.tz7tCC01/fit-go.json",
+    "sha256": "0bfbf06120768452ab682a925ffde61ef52c5b3567a5fd380d4a8bdef22c8bbd"
+  },
+  "stage_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device-v5.SKJd8z7v/members.sha256",
+    "sha256": "b141d9d643057665a85598aedc3a5abc549fe019926d86be5530045cdcefa3c8"
+  }
+}

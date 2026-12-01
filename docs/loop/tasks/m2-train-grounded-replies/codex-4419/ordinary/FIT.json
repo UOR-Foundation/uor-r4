@@ -1,0 +1,14 @@
+{
+  "schema": "uor-r4.4419-ordinary-writer-fit/1",
+  "verdict": "FIT",
+  "reviewer": "codex-preflight-cross-4419",
+  "scope_sha256": "d8457e54838e57b1403ee33f30d1c3a0867b107d392238e7ebb9cccf61032edf",
+  "reviewed_at_utc": "2026-11-29T23:22:20Z",
+  "checks": [
+    "Full scope file pins and both member manifests verified on Wick, including the 3987940843-byte P4, tokenizer, blind input, wrapper, client binary and restored historical client source closure",
+    "All four from the exact 4418 physical fit. For every pair the prefix mismatch was only byte 72, including exact reader and writer payloads, expected opposite mode and independent SHA-256 trailers. Wrong seeds and parent trailers were distinguished",
+    "The 16 distinct blind rows contain only opaque IDs and literal user messages. The exact ordinary client traces original IDs, route and occurrence, integer carries and slots, raw Q48 scores and stop. Wick jq preserves an untouched signed 64-bit maximum when wrapping a record",
+    "Missing GO refused before a capture root. One serial process, 64 capped invocations, zero training and GPU calls and $0 rental. Wick had 22 GiB available RAM and roughly 40 TiB free ZFS at inspection",
+    "This is prospective fitness for bounded capture. Reuse of the historical diagonals and any article result require the registered detached, source-sensitive parity and identity checks."
+  ]
+}

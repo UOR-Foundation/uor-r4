@@ -1,0 +1,26 @@
+{
+  "schema": "uor-r4.real-kv-fit/2",
+  "scope": "real-wick-device",
+  "disposition": "PASS",
+  "reviewer": "codex-4413-independent-phase-b-fit",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-release.6pvoXlfO/GO.json",
+    "sha256": "b7174e025eaff0ff9cfc3103d4074fce148d100e7a2e5ec74ba07c57f47b731d"
+  },
+  "binary": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-real-kv-fitter-v2.1.FSQonpvR/target/device/release/v4-real-kv-fitter",
+    "sha256": "463b8c022a162b45c07b2a327c01c9b9dd4617385337b9914e6b82641ed46fa9"
+  },
+  "host_verifier": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-real-kv-fitter-v2.1.FSQonpvR/target/host/release/v4-real-kv-fitter",
+    "sha256": "4f8c6761cd28f1b932d80ca0aa2e5358261d01a5b9e45e89df28a6342dbc67c5"
+  },
+  "sources": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-real-kv-fitter-v2.1.FSQonpvR/source-closure.sha256",
+    "sha256": "0edfe44524ac30c708928d8e6cd2184071bab3f08f6908b260b154b0dde07587"
+  },
+  "finite": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-gradient-run-XKK1zs1a/physical-capture.json",
+    "sha256": "631315d426229a58be6009088a1233ee67f1e8a01faca7e700f5838c37f9c98d"
+  }
+}
