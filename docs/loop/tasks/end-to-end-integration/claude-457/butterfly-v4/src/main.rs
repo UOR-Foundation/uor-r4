@@ -1002,6 +1002,9 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         kv: bool,
         /// The read's copy pointer (claude-459); needs `kv`.
         copy: bool,
+        /// The advancing copy (claude-463, mirrored by claude-464); needs `copy`. Its token
+        /// stream repeats a 5-token span so the cursor has a passage to step along.
+        advance: bool,
     }
     let cases = [
         ParityCase {
@@ -1017,6 +1020,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 3,
             kv: false,
             copy: false,
+            advance: false,
         },
         ParityCase {
             name: "v4_d256_l2_reglu4_h8sk8_hb64_carry",
@@ -1031,6 +1035,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 2,
             kv: false,
             copy: false,
+            advance: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape",
@@ -1045,6 +1050,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 2,
             kv: false,
             copy: false,
+            advance: false,
         },
         ParityCase {
             name: "v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape",
@@ -1059,6 +1065,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 2,
             kv: false,
             copy: false,
+            advance: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry",
@@ -1073,6 +1080,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 3,
             kv: false,
             copy: false,
+            advance: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos",
@@ -1087,6 +1095,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 3,
             kv: true,
             copy: false,
+            advance: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape",
@@ -1101,6 +1110,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 2,
             kv: true,
             copy: false,
+            advance: false,
         },
         // The shape of `f0` itself (claude-448 band 0), the model Gate 0 fine-tunes.
         ParityCase {
@@ -1116,6 +1126,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 2,
             kv: true,
             copy: false,
+            advance: false,
         },
         // The read with its copy pointer (claude-459): small, then the shape Gate 0c trains.
         ParityCase {
@@ -1131,6 +1142,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 3,
             kv: true,
             copy: true,
+            advance: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape",
@@ -1145,6 +1157,38 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             carry_chunks: 2,
             kv: true,
             copy: true,
+            advance: false,
+        },
+        // The advancing copy (claude-464): small, then the shape Gate 0e trains.
+        ParityCase {
+            name: "v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x",
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 3,
+            kv: true,
+            copy: true,
+            advance: true,
+        },
+        ParityCase {
+            name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape",
+            dim: 1024,
+            layers: 6,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            sub_keys: 16,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 2,
+            kv: true,
+            copy: true,
+            advance: true,
         },
     ];
 
@@ -1207,6 +1251,9 @@ fn cmd_finite(args: &[String]) -> Res<()> {
                 *w = (((d * 37) % 41) as i16 - 20) * 900;
             }
         }
+        if tc.advance {
+            cpu_model.enable_advancing_copy().map_err(|e| e.to_string())?;
+        }
         let mut cpu_adam =
             uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&cpu_model);
         let batch_n = 4usize;
@@ -1249,6 +1296,13 @@ fn cmd_finite(args: &[String]) -> Res<()> {
                     } else if t == stride - 1 && s == 0 {
                         // Exercise `tgt == 1` (EOS) boost when `sft_eos_shift > 0`!
                         1
+                    } else if tc.advance {
+                        // A repeated 5-token span, so votes come true and the cursor steps.
+                        let k = ((t + s) % 5) as u64;
+                        let r = splitmix64(
+                            0xADC0 + (ci as u64) * 131 + (ch as u64) * 53 + (s as u64) * 19 + k,
+                        );
+                        (2 + (r % (HIER_VOCAB as u64 - 2))) as u16
                     } else {
                         let r = splitmix64(
                             0xBB00
@@ -1287,6 +1341,36 @@ fn cmd_finite(args: &[String]) -> Res<()> {
                     .map_err(|e| e.to_string())?;
                 cpu_loss += u128::from(l);
                 cpu_sup += c;
+            }
+            if tc.advance && ch == 0 {
+                // Liveness (claude-464): the same chunk with the flag off must score differently,
+                // or the cursor never fired and the advance parity below proves nothing.
+                let mut off = cpu_model.clone();
+                if let Some(g) = off.kv.as_mut().and_then(|k| k.copy.as_mut()) {
+                    g.advance = false;
+                }
+                let mut off_grad =
+                    uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Grad::zeros_for(&off);
+                let mut off_loss = 0u128;
+                for (t, m) in &last_seqs {
+                    let mut sess = off.new_session();
+                    let (l, _) = off
+                        .accumulate_sequence_grad_with_state(
+                            t,
+                            m,
+                            &mut sess.carry,
+                            &mut sess.shift_hist,
+                            tc.reset_on_bos,
+                            tc.sft_eos_shift,
+                            &mut off_grad,
+                        )
+                        .map_err(|e| e.to_string())?;
+                    off_loss += u128::from(l);
+                }
+                println!("  [{}] advance liveness: chunk-0 CPU loss {cpu_loss} with the flag, {off_loss} without", tc.name);
+                if off_loss == cpu_loss {
+                    return Err(format!("{}: the cursor never changed the loss; the advance case is vacuous", tc.name));
+                }
             }
             gpu.zero_grads()?;
             let (gpu_loss, gpu_sup) = gpu.accumulate_batch(
@@ -1503,7 +1587,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
     if total_diffs != 0 {
         return Err(format!("Gate 2 V4 finite parity FAILED with {total_diffs} diffs"));
     }
-    println!("Gate 2 V4 finite parity PASSED (0 diffs across all 5 configs including D=1024 & carry streaming)");
+    println!("Gate 2 V4 finite parity PASSED (0 diffs across every config including D=1024, carry streaming and the advancing copy)");
     Ok(())
 }
 

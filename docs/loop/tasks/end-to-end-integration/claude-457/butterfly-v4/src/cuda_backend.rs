@@ -301,6 +301,7 @@ pub mod gpu {
         max_seq * KV_KEY_DIM + max_seq * dim + KV_KEY_DIM + 2 * max_seq + 9 * steps * dim
             + 2 * max_seq * KV_TOP_K + 2 * max_seq + 5 * dim
             + 2 * max_seq + 4 * 64
+            + 2 * max_seq * KV_TOP_K + max_seq + 2 * KV_TOP_K + 1
     }
 
     /// Mirror of `kv_ws64_len` in the kernel source.
@@ -409,16 +410,15 @@ pub mod gpu {
             let d_shift_state = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
             let d_dh_carry_ws = stream.alloc_zeros::<i32>(carry_elems).map_err(|e| e.to_string())?;
             let d_dshift_ws = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
-            // The advancing copy (claude-463) has no CUDA mirror yet: refuse it, never run it
-            // as the plain pointer.
-            if model.kv.as_ref().and_then(|k| k.copy.as_ref()).is_some_and(|g| g.advance) {
-                return Err("the advancing copy (claude-463) has no CUDA mirror yet".to_string());
-            }
-            // 1 = the read (claude-457); 3 = the read with its copy pointer (claude-459).
+            // 1 = the read (claude-457); 3 = the read with its copy pointer (claude-459);
+            // 7 = with the advancing copy (claude-463, mirrored by claude-464).
             let kv_on = match model.kv.as_ref() {
                 None => 0u32,
-                Some(k) if k.copy.is_some() => 3u32,
-                Some(_) => 1u32,
+                Some(k) => match k.copy.as_ref() {
+                    Some(g) if g.advance => 7u32,
+                    Some(_) => 3u32,
+                    None => 1u32,
+                },
             };
             let kv_off = (model.param_count() - model.kv.as_ref().map_or(0, |k| k.param_count())) as u64;
             if kv_on != 0 && adam.kv.is_none() {

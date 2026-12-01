@@ -460,7 +460,7 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
     let copy = model.kv.as_ref().and_then(|k| k.copy.as_ref()).map(|c| {
         let nz = c.w.iter().filter(|&&w| w != 0).count();
         let max = c.w.iter().map(|&w| i32::from(w).abs()).max().unwrap_or(0);
-        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len()})
+        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len(), "advance": c.advance})
     });
     let mean = |s: i64, n: i64| if n == 0 { Value::Null } else { json!(s / n) };
     let gates = json!({
@@ -570,8 +570,9 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     let o_gain_init: i16 = opt_flag(args, "--o-gain-init").and_then(|s| s.parse().ok()).unwrap_or(256);
     let unit = opt_flag(args, "--unit").unwrap_or_else(|| "claude-458".to_owned());
     // `kv-ptr` (claude-459): the read plus the integer copy pointer, its gate bias at the default.
-    if !matches!(arm.as_str(), "kv" | "kv-ptr" | "nokv") {
-        return Err(format!("--arm: expected kv, kv-ptr or nokv, got {arm}"));
+    // `kv-ptr-adv` (claude-464): the same with the advancing copy (claude-463).
+    if !matches!(arm.as_str(), "kv" | "kv-ptr" | "kv-ptr-adv" | "nokv") {
+        return Err(format!("--arm: expected kv, kv-ptr, kv-ptr-adv or nokv, got {arm}"));
     }
     for p in [&out_ckpt, &out_report] {
         if p.exists() {
@@ -589,8 +590,11 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         let kv = model.kv.as_mut().ok_or("enable_kv_read left no read")?;
         kv.o_gain_q12.iter_mut().for_each(|g| *g = o_gain_init);
     }
-    if arm == "kv-ptr" {
+    if arm == "kv-ptr" || arm == "kv-ptr-adv" {
         model.enable_copy_pointer().map_err(|e| e.to_string())?;
+    }
+    if arm == "kv-ptr-adv" {
+        model.enable_advancing_copy().map_err(|e| e.to_string())?;
     }
     let mut adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
 
@@ -667,7 +671,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     let copy = model.kv.as_ref().and_then(|k| k.copy.as_ref()).map(|c| {
         let nz = c.w.iter().filter(|&&w| w != 0).count();
         let max = c.w.iter().map(|&w| i32::from(w).abs()).max().unwrap_or(0);
-        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len()})
+        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len(), "advance": c.advance})
     });
     let report = json!({
         "unit": unit, "what": "gate0b-train", "arm": arm, "data_sha256": data_sha,
