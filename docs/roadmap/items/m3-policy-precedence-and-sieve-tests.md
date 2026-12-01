@@ -17,7 +17,7 @@ Removes ambiguity in memory behaviour before M3 qualification. Two choices in th
 
 ## What is missing
 
-No explicit unit tests assert the documented precedence of `OpPolicy::UnlessQuery` versus `OpPolicy::TableStatements` when the table and op-model disagree (`relation_compiler.rs`). In `stack_grounded_session.rs`, a query that resolves to a relation id and misses the store returns `StoreRead::Absent` ("Memory: none.") without consulting the conversation log sieve, which runs only on `MemoryEffect::Unresolved`. The intended coupling is undocumented and untested (UOR-Foundation/uor-r4#1738).
+No explicit unit tests assert the documented precedence of `OpPolicy::UnlessQuery` versus `OpPolicy::TableStatements` when the table and op-model disagree (`relation_compiler.rs`). In `stack_grounded_session.rs`, a query that resolves to a relation id and misses the store returns `StoreRead::Absent` ("Memory: none.") without consulting the conversation log sieve, which runs only on `MemoryEffect::Unresolved`. The intended coupling is undocumented and untested (#1738).
 
 ## Done when
 
@@ -40,6 +40,6 @@ Unit tests for both precedences and a documented, tested store-miss and sieve be
 
 ## Sources
 
-- issue#2031 (folds UOR-Foundation/uor-r4#1738)
+- issue#2031 (folds #1738)
 - `crates/uor-r4-training/src/relation_compiler.rs` (`OpPolicy`, line 1071; `action`, lines 2219–2300)
 - `crates/uor-r4-training/src/stack_grounded_session.rs` (`apply_action` and `emitter_suffix`, lines 650–760)

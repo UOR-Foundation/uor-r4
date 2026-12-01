@@ -424,11 +424,11 @@ mod tests {
             r.text,
             "[u](https://github.com/UOR-Foundation/uor-r4/blob/main/archive/history/x.md?plain=1#L3)\n"
         );
-        let src = "[u](https://github.com/R4-Laboratories/uor-r4/tree/main/docs/history/)\n";
+        let src = "[u](https://github.com/UOR-Foundation/uor-r4/tree/main/docs/history/)\n";
         let r = relink_text("docs/mechanisms/a.md", src, &m);
         assert_eq!(
             r.text,
-            "[u](https://github.com/R4-Laboratories/uor-r4/tree/main/archive/history/)\n"
+            "[u](https://github.com/UOR-Foundation/uor-r4/tree/main/archive/history/)\n"
         );
     }
 

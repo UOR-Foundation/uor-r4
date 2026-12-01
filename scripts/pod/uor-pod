@@ -56,8 +56,8 @@ set -euo pipefail
 UOR_POD_CONFIG=${UOR_POD_CONFIG:-$HOME/.config/uor-pod/config}
 # shellcheck disable=SC1090  # the user's own config file
 if [ -f "$UOR_POD_CONFIG" ]; then . "$UOR_POD_CONFIG"; echo "uor-pod: config $UOR_POD_CONFIG loaded" >&2; fi
-REPO_SLUG=${UOR_POD_REPO_SLUG:-R4-Laboratories/uor-r4}
-DEFAULT_REPO_URL=https://github.com/R4-Laboratories/uor-r4.git
+REPO_SLUG=${UOR_POD_REPO_SLUG:-UOR-Foundation/uor-r4}
+DEFAULT_REPO_URL=https://github.com/UOR-Foundation/uor-r4.git
 REPO_URL=${UOR_POD_REPO_URL:-https://github.com/$REPO_SLUG.git}
 STATE=${UOR_POD_STATE:-$HOME/.local/share/uor-r4/compute}
 DRY=${UOR_POD_DRY_RUN:-0}

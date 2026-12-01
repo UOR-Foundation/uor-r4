@@ -16,7 +16,7 @@ Drift on code paths outside PR checks can hide broken diagnostics.
 
 ## What is missing
 
-PR UOR-Foundation/uor-r4#3424 handled earlier lint findings. PR UOR-Foundation/uor-r4#4059 addresses a subset of the next 23, leaving the training.rs source-pin lint and kn_score_cuda.rs outside its scope. K16 timing and a decision about PR check coverage remain distinct parts of the original report. [PR 3424](https://github.com/UOR-Foundation/uor-r4/pull/3424) · [PR 4059](https://github.com/UOR-Foundation/uor-r4/pull/4059) · [Issue 3168](https://github.com/UOR-Foundation/uor-r4/issues/3168#issuecomment-6953591450)
+PR #3424 handled earlier lint findings. PR #4059 addresses a subset of the next 23, leaving the training.rs source-pin lint and kn_score_cuda.rs outside its scope. K16 timing and a decision about PR check coverage remain distinct parts of the original report. [PR 3424](https://github.com/UOR-Foundation/uor-r4/pull/3424) · [PR 4059](https://github.com/UOR-Foundation/uor-r4/pull/4059) · [Issue 3168](https://github.com/UOR-Foundation/uor-r4/issues/3168#issuecomment-6953591450)
 
 ## Done when
 
@@ -37,7 +37,7 @@ The project's evidence and contribution rules apply. [Charter](../../../CHARTER.
 <details>
 <summary>Original report from 2026-10-24</summary>
 
-[claude] Found while finishing UOR-Foundation/uor-r4#3111 (tracked from UOR-Foundation/uor-r4#3165). Not fixed there, because both are outside its scope and older than it.
+[claude] Found while finishing #3111 (tracked from #3165). Not fixed there, because both are outside its scope and older than it.
 
 **1. Native clippy never gates a PR, and `uor-r4-discrete` has drifted.**
 - **The PR job doesn't run clippy.** On PRs, CI's `fmt / clippy / tests / no_std / κ` job reports "Ruleset transport only; no formatting, Clippy, native tests, no_std, kappa or architecture-policy checks ran" (`.github/workflows/ci.yml:216`). So lint drift builds up on main.
@@ -46,11 +46,11 @@ The project's evidence and contribution rules apply. [Charter](../../../CHARTER.
   - `src/normalization_mechanism.rs:917`: `needless_range_loop`, plus a `type_complexity`;
   - `src/training.rs:1969`, in the lib-test target.
 - **Without features.** Workspace clippy also fails in `crates/uor-r4-source-interface/src/lib.rs:383,397,416` (`write_literal`).
-- **What UOR-Foundation/uor-r4#3111 adds.** Two `too_many_arguments` errors: `device.rs` `make_binding` and `Device::new_with_position`, each with 8 parameters. A config struct would fix both.
+- **What #3111 adds.** Two `too_many_arguments` errors: `device.rs` `make_binding` and `Device::new_with_position`, each with 8 parameters. A config struct would fix both.
 
 **2. `docs/labs/k16-timing-2026-10-15/instrument` no longer builds with `--features cuda`.**
 - Its `include_str!` paths point at folders that have since moved to the archive: `propose-subphase-diagnostic-2026-10-16/diagnostic-pin.json` and `admission-redirect-packet-2026-10-15/configs/k16-A-seed1.json`.
-- Its `Snapshot` literal is missing `normalization_mode`, and after UOR-Foundation/uor-r4#3111 also `position`.
+- Its `Snapshot` literal is missing `normalization_mode`, and after #3111 also `position`.
 - `scripts/pod/uor-cuda-check-remote` still lists this instrument as an admitted compile gate.
 
 **Done when.**

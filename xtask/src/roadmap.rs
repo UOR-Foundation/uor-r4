@@ -563,9 +563,8 @@ fn item_link(item: &Item) -> String {
 }
 
 /// The repository whose issue numbers `docs/roadmap/issues.json` (and the M1..M8
-/// tracker issues) hold. Until 28 Nov 2026 that was [`crate::github::LEGACY_REPO`];
-/// that day the tracker, the M1..M8 issues and every roadmap item's issue were
-/// copied to the new home, whose numbers restart, and `issues.json` was renumbered.
+/// tracker issues) hold: the repository's own home. From 28 Nov to 1 Dec 2026 they
+/// were copies on [`crate::github::LEGACY_REPO`], numbered from #24.
 pub(crate) const ISSUES_REPO: &str = crate::github::GITHUB_REPO;
 
 fn issue_cell(id: &str, issues: Option<&BTreeMap<String, u64>>) -> String {
@@ -1046,7 +1045,7 @@ mod tests {
         assert_eq!(first, fs::read_to_string(&readme).unwrap());
         render_to(&items_dir, &issues, &readme, true).unwrap();
 
-        assert!(first.contains("[#7](https://github.com/R4-Laboratories/uor-r4/issues/7)"));
+        assert!(first.contains("[#7](https://github.com/UOR-Foundation/uor-r4/issues/7)"));
         assert!(first.contains("| [Do b-two](items/b-two.md) | M1 | not yet synced |"));
         assert!(first.contains("  n_a_one --> n_c_three"));
 

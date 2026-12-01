@@ -13,15 +13,15 @@ scope: [docs/labs/m1-d11-artifact-scorer/**, docs/harness/prep/m1-d11-artifact-s
 
 ## Why it matters
 
-The M1 bar is read "through the D11 export, on each of two seeds … on the same DEV panel, with tokens/s reported" (CHARTER §4.8). PLAN.md step 6 (`m1-export-gap-and-toks`, #59) measures exactly that, and the M1 close (step 8) rests on it.
+The M1 bar is read "through the D11 export, on each of two seeds … on the same DEV panel, with tokens/s reported" (CHARTER §4.8). PLAN.md step 6 (`m1-export-gap-and-toks`, #2839) measures exactly that, and the M1 close (step 8) rests on it.
 
-CHARTER §3.6 makes "panel scoring, qualification and milestone evaluation of an exported artifact" GPU research compute. Only product serving, and timing it, runs on the laptop. Step 6 is held until step 4 (BVG-K Stage T, #56) saves its models. When they land, its run needs three tools that do not exist on `main`. This item builds them, so that step 6 starts the moment step 4 is done.
+CHARTER §3.6 makes "panel scoring, qualification and milestone evaluation of an exported artifact" GPU research compute. Only product serving, and timing it, runs on the laptop. Step 6 is held until step 4 (BVG-K Stage T, #2836) saves its models. When they land, its run needs three tools that do not exist on `main`. This item builds them, so that step 6 starts the moment step 4 is done.
 
 ## What is missing
 
 1. **An exporter CLI.**
    - `export_d11(&Snapshot) -> Result<Vec<u8>>` (`crates/uor-r4-discrete/src/d11_export.rs:227`) is a library function with no caller.
-   - The step-6 sheet (`docs/harness/prep/m1-export-gap-and-toks-DRAFT-2026-10-23.md:32, :81`) names a `discrete-stack export-d11` subcommand and `export_d11_to_path`. Neither is on `main`, and the "UOR-Foundation/uor-r4#2998" it cites is a different PR.
+   - The step-6 sheet (`docs/harness/prep/m1-export-gap-and-toks-DRAFT-2026-10-23.md:32, :81`) names a `discrete-stack export-d11` subcommand and `export_d11_to_path`. Neither is on `main`, and the "#2998" it cites is a different PR.
 2. **A GPU panel scorer for an exported artifact.**
    - `crates/uor-r4-integer` has no `.cu` file and no `build.rs`.
    - Its clean-room evaluator, `IntegerDiscreteModel::evaluate_prefix` (`crates/uor-r4-integer/src/discrete_d11.rs:1165`), scores one prefix on the host.
@@ -37,11 +37,11 @@ All three are built as a detached instrument in `docs/labs/m1-d11-artifact-score
   - A finite test shows the CUDA results bit-identical to `evaluate_prefix` on fixtures, and fails when the port is set aside.
   - A GPU qualification on one RTX 5090 shows parity on a real exported checkpoint. The A8 FrozenZero `continuation-05248.json`, inside `results/antigravity/a8-full-dose-rerun-2026-10-25/a8-full-dose-rerun-20261025.tar.gz` (store, with its `SHA256SUMS`), qualifies the instrument only, and is never step 6's reported measurement.
 - **`toks`** times `IntegerDiscreteModel` serving on the laptop by the step-6 protocol, and records the hardware.
-- **A note on #59** maps each tool line in the step-6 sheet to the instrument command that replaces it. Those lines are `:32` (the exporter "merged in UOR-Foundation/uor-r4#2998"), `:81` (`discrete-stack export-d11`) and `:82` (the `eval-corpus`/`IntegerDiscreteModel` comparison). This item does not edit that sheet.
+- **A note on #2839** maps each tool line in the step-6 sheet to the instrument command that replaces it. Those lines are `:32` (the exporter "merged in #2998"), `:81` (`discrete-stack export-d11`) and `:82` (the `eval-corpus`/`IntegerDiscreteModel` comparison). This item does not edit that sheet.
 
 ## How to start
 
-1. Read the step-6 sheet (`docs/harness/prep/m1-export-gap-and-toks-DRAFT-2026-10-23.md`), its task folders (`docs/loop/tasks/m1-export-gap-and-toks/`) and #59. This item serves that sheet and does not change it.
+1. Read the step-6 sheet (`docs/harness/prep/m1-export-gap-and-toks-DRAFT-2026-10-23.md`), its task folders (`docs/loop/tasks/m1-export-gap-and-toks/`) and #2839. This item serves that sheet and does not change it.
 2. Read `crates/uor-r4-integer/src/discrete_d11.rs`: `evaluate_prefix` at 1165 and the read modes it dispatches. Then read `crates/uor-r4-discrete/src/d11_export.rs` and the round-trip tests from `m1-d11-exporter-discrete`.
 3. Read the detached-instrument precedents, `docs/labs/m1-w2-code-utilization/instrument/` and `docs/labs/r-prime-zeta-vs-nulls/instrument/`. Neither builds CUDA: they set the precedent for detaching only. The ahead-of-time nvcc PTX build to follow is `crates/uor-r4-discrete/build.rs`.
 4. Type-check the CUDA on the Mac with a stub nvcc (the run file, part 4 A.5). Run the finite parity and the GPU qualification on a leased pod under a D67 pre-run review.

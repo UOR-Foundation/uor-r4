@@ -18,7 +18,7 @@ Stage 2, 'pick the learning law': the first learning-law candidate that stays wh
 
 **Run outcome: complete; the Stage 2 writer bar was not met.** Stage T ran on 25 October with D67/D68 PASS and all five Step 0 controls passing. On `T16_fz`, BVG-K raised full-DEV admission to 5,009 of 14,287 with G-Adm and 256/256 G-Occ PASS; checkpoint-restricted tables reached `T_restr(A_W) = 2,140` and `G_restr(A_W) = 3,084`. The writer scored 455 on `T16_fz` and 371 on `T16_rel`, below unigram 1,226, so `stage2_bar_met_two_seeds = false`. The registered result is `DIAGNOSTIC_STOP_CONSECUTIVE_REJECTIONS`, `mechanism_negative = false`, not a Stage 2 pass or an M1 close by itself ([Stage T record](../../labs/m1-bvg-k-stage-t-training/README.md)).
 
-**Original pre-run status, retained only as history:** Stage T waited on #54, seed-2 configs, block evidence, Step 0 controls and checkpoint-restricted W2 tables. Those instruments and the two-seed runs are now complete; their exact limitations remain in the sealed record.
+**Original pre-run status, retained only as history:** Stage T waited on #2834, seed-2 configs, block evidence, Step 0 controls and checkpoint-restricted W2 tables. Those instruments and the two-seed runs are now complete; their exact limitations remain in the sealed record.
 
 ## Done when
 

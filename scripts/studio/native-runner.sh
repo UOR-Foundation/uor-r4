@@ -2,7 +2,7 @@
 set -euo pipefail
 
 RELEASE_TAG='studio-native-runner-v0.1.0'
-RELEASE_ROOT="https://github.com/R4-Laboratories/uor-r4/releases/download/${RELEASE_TAG}"
+RELEASE_ROOT="https://github.com/UOR-Foundation/uor-r4/releases/download/${RELEASE_TAG}"
 RUNNER_HOME="${UOR_RUNNER_HOME:-${HOME}/.cache/uor-r4-studio/${RELEASE_TAG}}"
 BINARY_NAME='uor-chat-arm64-apple-darwin'
 STUDIO_ARCHIVE_NAME='studio-local.tar.gz'

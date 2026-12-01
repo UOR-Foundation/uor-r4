@@ -15,7 +15,7 @@ scope: [xtask/src/book_stage.rs, xtask/src/book_fresh.rs, xtask/src/main.rs, boo
 
 The owner, Casey, 14 Nov 2026, in claude's chat: "yes extend the current mechanism and modernize it". That answered claude's finding that a separate LLM-written docs wiki cannot live in `docs/`: `docs/` is the source of the mdBook site, and CHARTER.md is the only rule book. Asked how much to take on, Casey chose "All of it (Recommended)": freshness tracking, a per-page banner and the toolchain upgrade. That answer is the owner approval for the `.github/workflows/docs-site.yml` edit, since `.github/**` is an owner path (`docs/harness/owner-paths.json`).
 
-The book has 104 pages (`docs/SUMMARY.md`). Nothing records when a page was last read against the code it describes, so a page goes stale and nobody sees it. `docs-status-refresh` (#185) refreshes the pages' content by hand; it does not cover the staging tool, `book.toml` or the workflow, and it leaves no record a later reader or tool can check.
+The book has 104 pages (`docs/SUMMARY.md`). Nothing records when a page was last read against the code it describes, so a page goes stale and nobody sees it. `docs-status-refresh` (#3380) refreshes the pages' content by hand; it does not cover the staging tool, `book.toml` or the workflow, and it leaves no record a later reader or tool can check.
 
 ## What is missing
 
@@ -44,7 +44,7 @@ The book has 104 pages (`docs/SUMMARY.md`). Nothing records when a page was last
 ## Rules that apply
 
 - **Owner paths.** The workflow edit is approved by Casey's answer quoted above, and only for the toolchain versions and cache key. `CHARTER.md` and `docs/rules/changes.md` are owner paths: they get no record line, and `book-fresh` lists them as unrecorded.
-- **Other open orders.** PR UOR-Foundation/uor-r4#3969 (claude-375) edits `docs/mechanisms/README.md`, `exact-memory.md`, `flock-read.md`, `route-read.md` and `docs/model/pipeline-map.md`; this item leaves those five pages unrecorded until it merges.
+- **Other open orders.** PR #3969 (claude-375) edits `docs/mechanisms/README.md`, `exact-memory.md`, `flock-read.md`, `route-read.md` and `docs/model/pipeline-map.md`; this item leaves those five pages unrecorded until it merges.
 - **Advisory, never a gate (D76).** `book-fresh` exits 0 whatever it finds; the banner reports, it does not block a build.
 - **Honest records.** `checked` names a commit the page was read against; a page with a claim its sources contradict is left unchecked and the claim listed.
 - **Rust only** (§3.11): the tool is in `xtask`; no scripts.
@@ -53,6 +53,6 @@ The book has 104 pages (`docs/SUMMARY.md`). Nothing records when a page was last
 
 - Casey's words of 14 Nov 2026, quoted above.
 - `docs/SUMMARY.md`, `xtask/src/book_stage.rs`, `xtask/src/book_check.rs`, `book.toml`, `.github/workflows/docs-site.yml`.
-- `docs/roadmap/items/docs-status-refresh.md` (#185). Its scope shares most of the book pages, for their content; this item adds the one record line at the top of each page, and edits a page's text only to correct a claim its sources contradict before the page is checked (claude-379).
+- `docs/roadmap/items/docs-status-refresh.md` (#3380). Its scope shares most of the book pages, for their content; this item adds the one record line at the top of each page, and edits a page's text only to correct a claim its sources contradict before the page is checked (claude-379).
 - `docs/roadmap/items/m7-studio-live-model-sources.md` names a separate, still unapplied proposal to automate the Studio publish in `docs-site.yml`. This item does not take it on: its workflow edit is the toolchain versions and cache key only.
 - mdBook's `CHANGELOG.md`, the 0.5 migration guide.

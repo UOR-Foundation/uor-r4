@@ -13,7 +13,7 @@ scope: [crates/uor-r4-integer/**, web/**, docs/products/**, docs/harness/prep/m7
 
 ## Why it matters
 
-This is the closing bar of M7 (issue #31): the same model must give the same tokens whether it is called from Rust, from the `uor-chat` command line or from a browser worker. It also tests that a session saved in one process restores identically in a fresh one. It sits at the end of the serving path, after the model is exported to `UORLUT01` and before the alpha release package (M8). See [serving and export](../../model/serving-and-export.md).
+This is the closing bar of M7 (issue #2035): the same model must give the same tokens whether it is called from Rust, from the `uor-chat` command line or from a browser worker. It also tests that a session saved in one process restores identically in a fresh one. It sits at the end of the serving path, after the model is exported to `UORLUT01` and before the alpha release package (M8). See [serving and export](../../model/serving-and-export.md).
 
 ## What is missing
 

@@ -18,7 +18,7 @@ The owner asked to inspect LexLean-R4's repository and hosted model, use it as t
 
 ## What is missing
 
-**Completed on main.** The published browser and packaged Tauri clients share the bounded decimal tool. The merged-source and Pages receipt records the checks and artifact identities. The broader LexLean MVM workbench is tracked separately in #164. [Verification and publication](https://github.com/UOR-Foundation/uor-r4/pull/3797#issuecomment-6705531059)
+**Completed on main.** The published browser and packaged Tauri clients share the bounded decimal tool. The merged-source and Pages receipt records the checks and artifact identities. The broader LexLean MVM workbench is tracked separately in #3939. [Verification and publication](https://github.com/UOR-Foundation/uor-r4/pull/3797#issuecomment-6705531059)
 
 **At registration**
 

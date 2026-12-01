@@ -198,15 +198,15 @@ fn line_page(line: &str, recs: &[&Record], exists: &dyn Fn(&str) -> bool) -> Str
             escape_cell(&r.one_line)
         ));
         if has_prs {
-            // The catalog's PR numbers are the legacy repository's: its records predate
-            // the move, and the new repository's PRs reuse the same numbers.
+            // The catalog's PR numbers are UOR-Foundation's: its records predate the
+            // 28 Nov 2026 move to the mirror, whose PR numbers restart.
             let prs: Vec<String> = r
                 .prs
                 .iter()
                 .map(|n| {
                     format!(
                         "[#{n}](https://github.com/{}/pull/{n})",
-                        crate::github::LEGACY_REPO
+                        crate::github::GITHUB_REPO
                     )
                 })
                 .collect();

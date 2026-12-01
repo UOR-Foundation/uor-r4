@@ -16,7 +16,7 @@ An offline assignment objective needs workload co-access and cell distances befo
 
 ## What is missing
 
-The owner ratified D38’s residency/sparsity split in October. The D5-b assignment instrument still lacks a workload co-access matrix and an objective that uses its distance term. The D5-a residency measurement belongs to #84. [Issue 2657](https://github.com/UOR-Foundation/uor-r4/issues/2657#issuecomment-6301040345) · [PR 2671](https://github.com/UOR-Foundation/uor-r4/pull/2671)
+The owner ratified D38’s residency/sparsity split in October. The D5-b assignment instrument still lacks a workload co-access matrix and an objective that uses its distance term. The D5-a residency measurement belongs to #2862. [Issue 2657](https://github.com/UOR-Foundation/uor-r4/issues/2657#issuecomment-6301040345) · [PR 2671](https://github.com/UOR-Foundation/uor-r4/pull/2671)
 
 ## Done when
 
@@ -48,7 +48,7 @@ Their own first-principles review (2026-09-25) states the floor as *bytes of par
 
 ## The D5-b formulation (design memo, not run)
 
-One-hot QUBO assigning memory keys to fixed H4/E8 codebook cells, minimizing co-access-weighted collisions (`ops/D5B_ADDRESS_ASSIGNMENT_MEMO.md` in PR UOR-Foundation/uor-r4#2654). Solver is classical simulated annealing; **no quantum device expedites this today** (D-Wave left Braket 2022; a 108-qubit QPU cannot hold one 289-variable subproblem).
+One-hot QUBO assigning memory keys to fixed H4/E8 codebook cells, minimizing co-access-weighted collisions (`ops/D5B_ADDRESS_ASSIGNMENT_MEMO.md` in PR #2654). Solver is classical simulated annealing; **no quantum device expedites this today** (D-Wave left Braket 2022; a 108-qubit QPU cannot hold one 289-variable subproblem).
 
 ## Cost
 

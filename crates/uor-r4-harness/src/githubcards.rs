@@ -1072,14 +1072,14 @@ mod live_chain_tests {
         };
         let now =
             crate::multilabrules::parse_claimed_at(&crate::receipt::now_rfc3339()).expect("now");
-        let snap = github_issues(&paths, &[25], true, now, true);
+        let snap = github_issues(&paths, &[2029], true, now, true);
         assert!(
             snap.available,
-            "gh is reachable and 25 exists: {}",
+            "gh is reachable and 2029 exists: {}",
             snap.reason
         );
-        let item = snap.issues.get("25").expect("the issue is present");
-        assert_eq!(item.get("number").and_then(Value::as_i64), Some(25));
+        let item = snap.issues.get("2029").expect("the issue is present");
+        assert_eq!(item.get("number").and_then(Value::as_i64), Some(2029));
         assert!(!item
             .get("title")
             .and_then(Value::as_str)

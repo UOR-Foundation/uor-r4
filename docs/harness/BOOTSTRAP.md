@@ -222,7 +222,7 @@ not held in a session. Four places, in order of authority:
 1. **`docs/integration/DECISIONS.md`** — the canonical decision register (`D1`…`D27`). A decision
    that binds the project belongs here, by its own number.
 2. **The milestone issue on GitHub** — the working authority the labs actually read each session.
-   `#24` is the tracker; `#25`–`#32` are the milestones.
+   `#2028` is the tracker; `#2029`–`#2036` are the milestones.
 3. **`docs/integration/current-state.md`** — what changed, newest first, with a **Next:** line.
 4. **`docs/labs/<topic>-<date>/README.md`** — the dated record for a unit of work.
 

@@ -20,9 +20,9 @@ This is the CPU form of direct token-to-vector training. It matters only if the 
 
 This component item is complete:
 
-- UOR-Foundation/uor-r4#3518 added exact tied-token-table rank-margin updates with full-forward acceptance, Hamming refresh, admission guard and deterministic checkpoint/resume.
-- UOR-Foundation/uor-r4#3522 added exact BVG-K counterfactual groups for normalization gains, convolution/gate biases, decay offsets and all six FBS route tables.
-- UOR-Foundation/uor-r4#3523 added matched panel evaluation, exact CPU-versus-serving query/token/kept-cell gaps, checkpoint/resume panel identity and a gate that refuses target-admission or export loss.
+- #3518 added exact tied-token-table rank-margin updates with full-forward acceptance, Hamming refresh, admission guard and deterministic checkpoint/resume.
+- #3522 added exact BVG-K counterfactual groups for normalization gains, convolution/gate biases, decay offsets and all six FBS route tables.
+- #3523 added matched panel evaluation, exact CPU-versus-serving query/token/kept-cell gaps, checkpoint/resume panel identity and a gate that refuses target-admission or export loss.
 - The raw-FBS unit adds exact unsnapped Hamilton-gate/transition parity, Hamming and exact-memory composition, and both public dual-c131 trained seeds over 192 positions with finite rank-margin/panel controls.
 - deepseek-5 adds strict canonical `UORT`/mask ingestion, document-disjoint causal samples, full-context validation, interval/final checkpointing and an explicit bounded corpus-driver CLI over the public trained artifacts.
 - deepseek-6 emits the final trained `UORLUT01` artifact beside the checkpoint, reloads it through the serving parser, and binds its bytes and hash to the trainer and resumed checkpoint.

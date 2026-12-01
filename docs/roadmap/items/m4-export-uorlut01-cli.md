@@ -13,7 +13,7 @@ scope: [crates/uor-r4-integer/**, crates/uor-r4-discrete/**, crates/uor-r4-lut/*
 
 ## Why it matters
 
-M4 (issue #28) is the step that turns the selected M1-to-M3 work into one accepted served artifact, which M5 to M8 all depend on. The integer serving engine and `uor-chat` exist, and the discrete M1 pair already proves table-native UORLUT01 export and D11 serving at its declared scope. That does not qualify M4's selected model, quality, CLI, session and full audit path. Background: [serving and export](../../model/serving-and-export.md).
+M4 (issue #2032) is the step that turns the selected M1-to-M3 work into one accepted served artifact, which M5 to M8 all depend on. The integer serving engine and `uor-chat` exist, and the discrete M1 pair already proves table-native UORLUT01 export and D11 serving at its declared scope. That does not qualify M4's selected model, quality, CLI, session and full audit path. Background: [serving and export](../../model/serving-and-export.md).
 
 ## What is missing
 

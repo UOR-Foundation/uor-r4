@@ -16,7 +16,7 @@ Qualifies the version of A8 that protects reach before any full-dose rerun; the 
 
 ## What is missing
 
-**Outcome: complete at the finite-qualification scope.** The admission-preserving controller and qualification producer are on main (UOR-Foundation/uor-r4#2782, UOR-Foundation/uor-r4#2783). Real CUDA qualification passed all `5/5` stage checks on both Relation and FrozenZero, with restoration and timing recorded under D67 and the sheet-bound source `fd409fcdf`. The timing projection triggered the registered instrument-class gate-cost stop and required the full-dose replan; it was not a mechanism negative. The subsequent full-dose diagnostic run is recorded separately, and the next admission-preserving rerun is **NOT_RUN**.
+**Outcome: complete at the finite-qualification scope.** The admission-preserving controller and qualification producer are on main (#2782, #2783). Real CUDA qualification passed all `5/5` stage checks on both Relation and FrozenZero, with restoration and timing recorded under D67 and the sheet-bound source `fd409fcdf`. The timing projection triggered the registered instrument-class gate-cost stop and required the full-dose replan; it was not a mechanism negative. The subsequent full-dose diagnostic run is recorded separately, and the next admission-preserving rerun is **NOT_RUN**.
 
 ## Done when
 

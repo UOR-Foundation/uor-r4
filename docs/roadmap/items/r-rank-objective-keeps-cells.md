@@ -19,7 +19,7 @@ Gives a way to raise reach without collapsing into a few cells.
 
 The registered route after the K16-R run, which collapsed to 19 or 20 occupied cells, has not been tried. A rank objective must hold occupancy above the G-Occ floor while still ranking.
 
-**Preparation done; released now that `#2836` is `done` (`antigravity-95`).** `antigravity-67` (UOR-Foundation/uor-r4#3212) pre-registered `R_occ` (`FixedGridRankHingeV1` `s[11]=2` and `OccupiedCellRankCrowdHingeV1` `s[11]=3` in `docs/harness/prep/r-rank-objective-keeps-cells-2026-10-25.md`, `TEST FITNESS: FIT`) and held the item until `m1-bvg-k-stage-t-training` (`#2836`) completed and `crates/uor-r4-discrete/**` was added to its scope. With `#2836` (`#3239`) `done` and `crates/uor-r4-discrete/**` free, this item is `ready` to wire `s[11]=2/3` and run after a D67 pre-run review.
+**Preparation done; released now that `#2836` is `done` (`antigravity-95`).** `antigravity-67` (#3212) pre-registered `R_occ` (`FixedGridRankHingeV1` `s[11]=2` and `OccupiedCellRankCrowdHingeV1` `s[11]=3` in `docs/harness/prep/r-rank-objective-keeps-cells-2026-10-25.md`, `TEST FITNESS: FIT`) and held the item until `m1-bvg-k-stage-t-training` (`#2836`) completed and `crates/uor-r4-discrete/**` was added to its scope. With `#2836` (`#3239`) `done` and `crates/uor-r4-discrete/**` free, this item is `ready` to wire `s[11]=2/3` and run after a D67 pre-run review.
 
 ## Done when
 

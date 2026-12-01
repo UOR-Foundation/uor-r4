@@ -44,10 +44,7 @@ r!(
     count_segment_re,
     r"(?i)^count\b\s*[:\-]?\s*(?:\d+\s*)?(?:/\s*\d+)?\s*\.?$"
 );
-// One to six digits: the Python original took three to six, which fit UOR-Foundation/uor-r4's
-// four-digit issues, but on R4-Laboratories/uor-r4 (since 28 Nov 2026) the tracker is #24 and the
-// milestones are #25-#32, which a three-digit floor never matches.
-r!(issue_re, r"#(\d{1,6})\b");
+r!(issue_re, r"#(\d{3,6})\b");
 r!(
     box_re,
     r"(?m)^\s*[-*+]\s*\[(?P<state>[ xX]?)\]\s*(?P<label>.+?)\s*$"
@@ -71,12 +68,7 @@ r!(
     r"(?i)\b(trained|training run|fine-?tuned|fit|fits|evaluated|evaluation|scored|ran|run|runs|steps|seeds)\b"
 );
 r!(number_re, r"\d");
-// After `#`, one to six digits (R4-Laboratories/uor-r4's issues are two-digit since 28 Nov 2026);
-// without `#`, three to six as in the Python original, so "Fixes 2 bugs" is still not a link.
-r!(
-    refs_re,
-    r"(?i)\b(References|Closes|Fixes)\s*(?:#(\d{1,6})|(\d{3,6}))"
-);
+r!(refs_re, r"(?i)\b(References|Closes|Fixes)\s*#?(\d{3,6})");
 r!(pivot_re, r"(?i)pivot\s*(?:card|recorded|posted|point|line)");
 r!(
     current_state_words_re,
@@ -167,21 +159,17 @@ fn phrase(key: &str) -> String {
         .to_string()
 }
 
-/// The first milestone issue: M1 is R4-Laboratories/uor-r4#25. The milestones were
-/// UOR-Foundation/uor-r4#2029-#2036 until 28 Nov 2026, when the loop issues were copied to the new
-/// home as #24 (the tracker) and #25-#32 (M1-M8). `docs/harness/milestones.json` holds the same
-/// numbers, and a test holds the two together.
-const MILESTONE_LOW: i64 = 25;
-/// **The last milestone issue, INCLUSIVE** (M8, #32), so the exclusive end is 33.
+const MILESTONE_LOW: i64 = 2029;
+/// **The last milestone issue, INCLUSIVE.**
 ///
-/// Python's set was `range(2029, 2037)`, which contains 2036. The first version of this file wrote
+/// Python's set is `range(2029, 2037)`, which contains 2036. The first version of this file wrote
 /// `(MILESTONE_LOW..MILESTONE_HIGH)` with `HIGH = 2036`, and **a half-open Rust range ends one
-/// short - so #2036, then the NEWEST milestone, was silently dropped.**
+/// short - so #2036, the NEWEST milestone, was silently dropped.**
 ///
-/// **No fixture caught it, because none of the five captured bodies cited #2036.** The fixtures
+/// **No fixture caught it, because none of the five captured bodies cites #2036.** The fixtures
 /// record what the parser RETURNS; they do not enumerate what it could be asked. **That is the limit
-/// of a behaviour capture**, and it is why a case citing the last milestone (now #32) exists.
-const MILESTONE_HIGH: i64 = 33;
+/// of a behaviour capture**, and it is why a case citing #2036 now exists.
+const MILESTONE_HIGH: i64 = 2037;
 
 /// `util.truncate` — collapse whitespace, cut at `limit`, ellipsis when cut.
 pub fn truncate(text: &str, limit: usize) -> String {
@@ -595,11 +583,7 @@ pub fn parse_pr_body(body: &str) -> Fields {
             .get(1)
             .map(|g| g.as_str().to_lowercase())
             .unwrap_or_default();
-        if let Some(num) = c
-            .get(2)
-            .or_else(|| c.get(3))
-            .and_then(|g| g.as_str().parse::<i64>().ok())
-        {
+        if let Some(num) = c.get(2).and_then(|g| g.as_str().parse::<i64>().ok()) {
             if kind == "references" {
                 f.references.push(num);
             } else {
@@ -743,25 +727,12 @@ mod tests {
         }
     }
 
-    /// **The parser's milestone range, the tracker constant and the registry name the same issues.**
-    /// They were separate hard-coded copies of #2028-#2036 and had to move together when the loop
-    /// issues were copied to R4-Laboratories/uor-r4 on 28 Nov 2026; this holds them together.
-    #[test]
-    fn the_milestone_range_and_the_tracker_match_the_registry() {
-        let paths = crate::state::StatePaths::resolve(repo(), None, Some("/nonexistent-live"));
-        let regs = crate::registries::Registries::load(&paths).expect("the registry loads");
-        let mut issues: Vec<i64> = regs.milestones.iter().map(|m| m.issue).collect();
-        issues.sort_unstable();
-        assert_eq!(issues, (MILESTONE_LOW..MILESTONE_HIGH).collect::<Vec<_>>());
-        assert_eq!(regs.tracker_issue(), Some(crate::TRACKER_ISSUE as i64));
-    }
-
     /// **The port against captured behaviour.** Every field of every case, compared to what Python
     /// produced - so a difference is reported as a named field rather than as a wall of text.
     #[test]
     fn every_field_of_every_case_matches_python() {
         let cases = prlintfixtures::load(&repo());
-        assert_eq!(cases.len(), 6, "the fixtures must be present - six, the sixth added for the last-milestone boundary (#2036 then, #32 now) the first five missed");
+        assert_eq!(cases.len(), 6, "the fixtures must be present - six, the sixth added for the #2036 boundary the first five missed");
         let mut problems = Vec::new();
         for case in &cases {
             let got = parse_pr_body(&case.body).to_json();

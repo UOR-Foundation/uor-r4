@@ -23,7 +23,7 @@ The object store (D19) keeps bytes exactly in a hashed tree and has a client con
 
 ## Done when
 
-A consumer reads and writes through the object store on the model path, and the durable-memory bars run with recorded results. The M3 bar in [`docs/integration/project-track.md`](../../integration/project-track.md) is: on the selected M1/M2 artifact, `m3-memory` passes provenance, contradiction and correction, abstention on unstated or retracted facts, explicit reset and process restart. Saved and restored sessions must continue identically token-for-token (`IntegerStackSession` + `UR4SESS1`), and non-memory prose must not silently overwrite stored facts (UOR-Foundation/uor-r4#1718).
+A consumer reads and writes through the object store on the model path, and the durable-memory bars run with recorded results. The M3 bar in [`docs/integration/project-track.md`](../../integration/project-track.md) is: on the selected M1/M2 artifact, `m3-memory` passes provenance, contradiction and correction, abstention on unstated or retracted facts, explicit reset and process restart. Saved and restored sessions must continue identically token-for-token (`IntegerStackSession` + `UR4SESS1`), and non-memory prose must not silently overwrite stored facts (#1718).
 
 **Current status:** the consumer and host controls pass; the selected-model run has not happened. The six thresholds are registered in the consumer record. **Original item-start status, retained only as history:** the thresholds were unregistered, M1 was unmet and M2 was held.
 

@@ -15,9 +15,8 @@ not presented as containing those later paragraphs.
 One native Rust autoregressive geometric language model with exact addressed memory, useful for
 conversation, memory, coding and reasoning, served integer-only (D11) on a consumer laptop.
 **Pre-alpha: 1 of 8 milestones is complete (M1, 30 Oct 2026); no model holds a useful conversation.**
-M1–M8 are issues [#25](https://github.com/R4-Laboratories/uor-r4/issues/25)–[#32](https://github.com/R4-Laboratories/uor-r4/issues/32);
-#24 is the roadmap tracker. They are the 28 Nov 2026 copies of UOR-Foundation/uor-r4 #2029–#2036
-and #2028, which records from before then cite.
+M1–M8 are issues [#2029](https://github.com/UOR-Foundation/uor-r4/issues/2029)–[#2036](https://github.com/UOR-Foundation/uor-r4/issues/2036);
+#2028 is the roadmap tracker.
 
 ## Current state: M1 closed, generation open
 
@@ -34,7 +33,7 @@ composition is Flock `FrozenZeroV1`, a discrete Hamilton gate, discrete quaterni
 | (e) Fresh V2 transfer | 7,215 / 7,228 against unigram 1,279 and T2 6,582, band 82 |
 | (f) held-out phrasing | p-f 7,850 / 7,872 against unigram 1,409 and T2 7,375, band 81; separate Apple M1 remeasurement 10,876 / 10,566 tok/s |
 
-The older close grade covers (a)–(e); claude-211's panel score supplies (f), and #25 is closed.
+The older close grade covers (a)–(e); claude-211's panel score supplies (f), and #2029 is closed.
 The limit is explicit: 62.5% of p-f's reference replies are verbatim TRAIN replies. M1 reads new
 prompt phrasings into known reply kinds, not new reply kinds or useful conversation
 ([M1 close](../labs/m1-close-saved-model/README.md), [Fresh V2](../labs/m1-fresh-panel-transfer/README.md), [bar-f report](../loop/tasks/m1-heldout-phrasing-transfer/claude-211/REPORT.md)).
@@ -63,7 +62,7 @@ must run in integer serving and one joined model must be scored on fresh prompts
 
 ## Milestones M1–M8 — definitions of done
 
-### M1 `#25` — language base: complete
+### M1 `#2029` — language base: complete
 
 **Original D39 acceptance text, preserved at item start rather than rewritten:** one saved discrete rung-0 artifact passes:
 
@@ -77,33 +76,33 @@ The 116/232 reply bar is **BLOCKED under R14** (no instrument) and is **not a cl
 
 **Dated close outcome:** D83 and [decision log 6515151261](https://github.com/UOR-Foundation/uor-r4/issues/2029#issuecomment-6515151261) record the pre-existing D68 whole-project lab decision closing M1 on 30 October 2026. The original acceptance text is retained as history; this PR writes no new acceptance bar.
 
-### M2 `#26` — grounded reply from exact memory: in progress
+### M2 `#2030` — grounded reply from exact memory: in progress
 
 **Original M2 acceptance text, preserved at item start:** ≥ **256 / 512** complete correct replies on the `m2-reply512` development panel **and** ≥ **40%** on a genuinely fresh held-out panel (D22), using **one** unified geometric model path — no softmax/sigmoid/tanh (D23/D25), no matmul (D25), GPU-only model compute (D24); learned relation/action/span extraction and emission through the shared geometric carrier, with no hand-coded phrase tables or external teachers (D28); and a clean export to D11 integer serving with the export gap reported (D37). The old 437/512 seen-row score followed by 0/128 on fresh data is a panel-fitting lesson, not qualified current progress.
 
-### M3 `#27` — durable conversation memory: in progress
+### M3 `#2031` — durable conversation memory: in progress
 
 **Original M3 acceptance text, preserved at item start:** on the selected M1/M2 artifact, `m3-memory` passes **provenance**, **contradiction and correction**, **abstention** on unstated or retracted facts, **explicit reset** and **process restart**; saved and restored sessions continue identically token-for-token (`IntegerStackSession` + `UR4SESS1`); and non-memory conversational prose does not silently overwrite stored facts (`#1718`). The on-model run remains open; host controls and the true-address 80/80 oracle are not learned address formation or M3 completion.
 
-### M4 `#28` — one served model through D11 and a CLI: not complete; accepted model path not started
+### M4 `#2032` — one served model through D11 and a CLI: not complete; accepted model path not started
 
 **Original M4 acceptance text, preserved at item start:** both the native binary (`uor-chat` / `uor-r4-stack`) and the WASM serving binary pass the D11 static call-graph audits with **0** float, **0** softmax/squashing, **0** matmul and **0** hardware `mul`/`div`; the chosen M1/M2 model exports to `UORLUT01` and reports its training-to-D11 export gap, meets the **≤ 0.90 BPB** held-out bar plus the M1/M2/M3 reply and memory bars through `uor-chat`; and saving a live session then restoring it in a fresh process or WASM worker produces bit-identical continuation tokens. D80/D81 later allow and count integer multiply/divide. `PRLL` is built and registered, but GPU held-out scoring and the accepted full path remain open; engine audits alone do not close M4.
 
-### M5 `#29` — laptop cost (D5): not started
+### M5 `#2033` — laptop cost (D5): not started
 
 **Original M5 acceptance text, preserved at item start:** full-path latency (`ms/tok`), peak RSS (`MB`), energy (`mJ/tok`) and `weights_per_token` / total parameter ratio measured and reproducible on the accepted M4 `D11` artifact across ingestion, routing, memory lookup and token emission; D5-a residency and D5-b selected access reported as the separate halves D38 made them; no hidden host/CPU float fallback (D24) and no uncounted daemon or service overhead.
 
-### M6 `#30` — reasoning and coding on the same model: not started
+### M6 `#2034` — reasoning and coding on the same model: not started
 
 **Original M6 acceptance text, preserved at item start:** the served M4 model passes the frozen `m6-reasoning` panel of unseen multi-step compositions, altered constraints and executable coding tasks checked by deterministic compile/test oracles (D28); and a causal intermediate-state ablation shows the result depends on the model's geometric state transport and addressed memory rather than on memorized templates.
 
-### M7 `#31` — distribution: runtime delivered, accepted model open
+### M7 `#2035` — distribution: runtime delivered, accepted model open
 
 **Original M7 acceptance text, preserved at item start:** the qualified M4 `UORLUT01` artifact produces bit-identical token completions and session snapshots across the Rust library, the `uor-chat` CLI and the browser `serving-wasm` worker; the compiled `.wasm` passes `scripts/audit_zero_matmul_wasm.py --serving --call-graph --tap` (7/7, `mul=div=float=0`); and Pages Studio runs entirely client-side in a Web Worker with truthful capability reporting and zero remote model calls.
 
 Current behavior is local by default, with only an explicit user-configured web API sending prompts to the chosen endpoint; current audits allow and count integer multiply/divide under D80/D81. Those are status/evidence updates, not a new acceptance condition. Existing synthetic-stand-in parity is an instrument result, not M7 completion.
 
-### M8 `#32` — alpha release: not started
+### M8 `#2036` — alpha release: not started
 
 **Original M8 acceptance text, preserved at item start:** one versioned, checksum-pinned `UORLUT01` artifact meets the frozen acceptance bars of **M1–M7**; reproducible installation, release notes binding the exact measured scores and known limitations, and independent verification on consumer hardware. M1 alone is not an alpha release.
 

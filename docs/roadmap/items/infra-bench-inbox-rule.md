@@ -12,7 +12,7 @@ scope: [AGENTS.md]
 
 ## Why it matters
 
-Casey watches the project on the bench, a local page fed by `uor-harness loop board --bench` (claude-25, UOR-Foundation/uor-r4#2942). Its message box appends messages to `local/bench/INBOX.md` in **the main checkout**, the folder above `git rev-parse --git-common-dir`, not in a lab's worktree, since `local/` belongs to each checkout. Until `AGENTS.md` names that file, no lab reads it, so a message from the bench reaches nobody.
+Casey watches the project on the bench, a local page fed by `uor-harness loop board --bench` (claude-25, #2942). Its message box appends messages to `local/bench/INBOX.md` in **the main checkout**, the folder above `git rev-parse --git-common-dir`, not in a lab's worktree, since `local/` belongs to each checkout. Until `AGENTS.md` names that file, no lab reads it, so a message from the bench reaches nobody.
 
 ## What is missing
 
