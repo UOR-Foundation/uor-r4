@@ -1,0 +1,1572 @@
+[
+  {
+    "id": 0,
+    "group": "fit_synthetic",
+    "gold": 53,
+    "pick": null,
+    "offsets_from_anchor": [
+      1,
+      -10
+    ],
+    "anchors": {
+      "ends": [
+        52,
+        63
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        40,
+        55
+      ],
+      [
+        68,
+        83
+      ]
+    ]
+  },
+  {
+    "id": 1,
+    "group": "fit_synthetic",
+    "gold": 64,
+    "pick": 64,
+    "offsets_from_anchor": [
+      6
+    ],
+    "anchors": {
+      "ends": [
+        58
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        60,
+        66
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "group": "fit_squad_train",
+    "gold": 17,
+    "pick": 39,
+    "offsets_from_anchor": [
+      -16
+    ],
+    "anchors": {
+      "ends": [
+        33
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        58,
+        77
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "group": "fit_squad_train",
+    "gold": 39,
+    "pick": null,
+    "offsets_from_anchor": [
+      25,
+      -13
+    ],
+    "anchors": {
+      "ends": [
+        14,
+        52
+      ],
+      "length": 8,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        6,
+        28
+      ],
+      [
+        109,
+        131
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "group": "fit_synthetic",
+    "gold": 53,
+    "pick": null,
+    "offsets_from_anchor": [
+      1,
+      -10
+    ],
+    "anchors": {
+      "ends": [
+        52,
+        63
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        40,
+        55
+      ],
+      [
+        68,
+        83
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "group": "fit_synthetic",
+    "gold": 64,
+    "pick": 64,
+    "offsets_from_anchor": [
+      6
+    ],
+    "anchors": {
+      "ends": [
+        58
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        60,
+        66
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "group": "fit_squad_train",
+    "gold": 20,
+    "pick": 18,
+    "offsets_from_anchor": [
+      8
+    ],
+    "anchors": {
+      "ends": [
+        12
+      ],
+      "length": 5,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        7,
+        19
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "group": "fit_squad_train",
+    "gold": 32,
+    "pick": 48,
+    "offsets_from_anchor": [
+      -10
+    ],
+    "anchors": {
+      "ends": [
+        42
+      ],
+      "length": 7,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        78,
+        98
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "group": "fit_synthetic",
+    "gold": 64,
+    "pick": null,
+    "offsets_from_anchor": [
+      11,
+      1
+    ],
+    "anchors": {
+      "ends": [
+        53,
+        63
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        41,
+        56
+      ],
+      [
+        69,
+        84
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "group": "fit_synthetic",
+    "gold": 54,
+    "pick": 54,
+    "offsets_from_anchor": [
+      6
+    ],
+    "anchors": {
+      "ends": [
+        48
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        33,
+        39
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "group": "fit_squad_train",
+    "gold": 141,
+    "pick": null,
+    "offsets_from_anchor": [
+      122,
+      114,
+      81,
+      12
+    ],
+    "anchors": {
+      "ends": [
+        19,
+        27,
+        60,
+        129
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        42,
+        52
+      ],
+      [
+        65,
+        70
+      ],
+      [
+        154,
+        164
+      ],
+      [
+        325,
+        330
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "group": "fit_squad_train",
+    "gold": 41,
+    "pick": null,
+    "offsets_from_anchor": [
+      22,
+      -19
+    ],
+    "anchors": {
+      "ends": [
+        19,
+        60
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        42,
+        52
+      ],
+      [
+        154,
+        164
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "group": "fit_synthetic",
+    "gold": 64,
+    "pick": null,
+    "offsets_from_anchor": [
+      11,
+      1
+    ],
+    "anchors": {
+      "ends": [
+        53,
+        63
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        41,
+        56
+      ],
+      [
+        69,
+        84
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "group": "fit_synthetic",
+    "gold": 54,
+    "pick": 54,
+    "offsets_from_anchor": [
+      6
+    ],
+    "anchors": {
+      "ends": [
+        48
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        33,
+        39
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "group": "fit_squad_train",
+    "gold": 18,
+    "pick": 72,
+    "offsets_from_anchor": [
+      -48
+    ],
+    "anchors": {
+      "ends": [
+        66
+      ],
+      "length": 6,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        151,
+        165
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "group": "fit_squad_train",
+    "gold": 118,
+    "pick": 120,
+    "offsets_from_anchor": [
+      4
+    ],
+    "anchors": {
+      "ends": [
+        114
+      ],
+      "length": 11,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        261,
+        293
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "group": "fit_synthetic",
+    "gold": 53,
+    "pick": null,
+    "offsets_from_anchor": [
+      1,
+      -10
+    ],
+    "anchors": {
+      "ends": [
+        52,
+        63
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        40,
+        55
+      ],
+      [
+        69,
+        84
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "group": "fit_synthetic",
+    "gold": 64,
+    "pick": 64,
+    "offsets_from_anchor": [
+      6
+    ],
+    "anchors": {
+      "ends": [
+        58
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        61,
+        67
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "group": "fit_squad_train",
+    "gold": 30,
+    "pick": 46,
+    "offsets_from_anchor": [
+      -10
+    ],
+    "anchors": {
+      "ends": [
+        40
+      ],
+      "length": 3,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        110,
+        117
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "group": "fit_squad_train",
+    "gold": 86,
+    "pick": null,
+    "offsets_from_anchor": [
+      23,
+      2
+    ],
+    "anchors": {
+      "ends": [
+        63,
+        84
+      ],
+      "length": 5,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        148,
+        153
+      ],
+      [
+        190,
+        199
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "group": "fit_synthetic",
+    "gold": 53,
+    "pick": null,
+    "offsets_from_anchor": [
+      1,
+      -10
+    ],
+    "anchors": {
+      "ends": [
+        52,
+        63
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        40,
+        55
+      ],
+      [
+        69,
+        84
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "group": "fit_synthetic",
+    "gold": 64,
+    "pick": 64,
+    "offsets_from_anchor": [
+      6
+    ],
+    "anchors": {
+      "ends": [
+        58
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        61,
+        67
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "group": "fit_squad_train",
+    "gold": 49,
+    "pick": null,
+    "offsets_from_anchor": [
+      -11,
+      -33
+    ],
+    "anchors": {
+      "ends": [
+        60,
+        82
+      ],
+      "length": 2,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        155,
+        159
+      ],
+      [
+        214,
+        223
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "group": "fit_squad_train",
+    "gold": 65,
+    "pick": 142,
+    "offsets_from_anchor": [
+      -76
+    ],
+    "anchors": {
+      "ends": [
+        141
+      ],
+      "length": 13,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        344,
+        378
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "group": "fit_synthetic",
+    "gold": 64,
+    "pick": null,
+    "offsets_from_anchor": [
+      11,
+      1
+    ],
+    "anchors": {
+      "ends": [
+        53,
+        63
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        41,
+        56
+      ],
+      [
+        68,
+        83
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "group": "fit_synthetic",
+    "gold": 54,
+    "pick": 54,
+    "offsets_from_anchor": [
+      6
+    ],
+    "anchors": {
+      "ends": [
+        48
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        33,
+        39
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "group": "fit_squad_train",
+    "gold": 68,
+    "pick": null,
+    "offsets_from_anchor": [
+      59,
+      14
+    ],
+    "anchors": {
+      "ends": [
+        9,
+        54
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        9,
+        17
+      ],
+      [
+        157,
+        165
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "group": "fit_squad_train",
+    "gold": 88,
+    "pick": null,
+    "offsets_from_anchor": [
+      79,
+      34
+    ],
+    "anchors": {
+      "ends": [
+        9,
+        54
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        9,
+        17
+      ],
+      [
+        157,
+        165
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "group": "fit_synthetic",
+    "gold": 64,
+    "pick": null,
+    "offsets_from_anchor": [
+      11,
+      1
+    ],
+    "anchors": {
+      "ends": [
+        53,
+        63
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        41,
+        56
+      ],
+      [
+        68,
+        83
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "group": "fit_synthetic",
+    "gold": 54,
+    "pick": 54,
+    "offsets_from_anchor": [
+      6
+    ],
+    "anchors": {
+      "ends": [
+        48
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        33,
+        39
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "group": "fit_squad_train",
+    "gold": 68,
+    "pick": null,
+    "offsets_from_anchor": [
+      60,
+      28
+    ],
+    "anchors": {
+      "ends": [
+        8,
+        40
+      ],
+      "length": 4,
+      "multiplicity": 2
+    },
+    "anchor_spans": [
+      [
+        1,
+        11
+      ],
+      [
+        68,
+        78
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "group": "fit_squad_train",
+    "gold": 137,
+    "pick": null,
+    "offsets_from_anchor": [
+      38,
+      6
+    ],
+    "anchors": {
+      "ends": [
+        99,
+        131
+      ],
+      "length": 6,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        213,
+        223
+      ],
+      [
+        262,
+        271
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "group": "development_synthetic",
+    "gold": 52,
+    "pick": 56,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        50
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        65,
+        74
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "group": "development_synthetic",
+    "gold": 66,
+    "pick": 70,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        64
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        102,
+        110
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "group": "development_squad_train",
+    "gold": 131,
+    "pick": 119,
+    "offsets_from_anchor": [
+      18
+    ],
+    "anchors": {
+      "ends": [
+        113
+      ],
+      "length": 8,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        231,
+        246
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "group": "development_squad_train",
+    "gold": 139,
+    "pick": 119,
+    "offsets_from_anchor": [
+      26
+    ],
+    "anchors": {
+      "ends": [
+        113
+      ],
+      "length": 8,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        231,
+        246
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "group": "development_synthetic",
+    "gold": 52,
+    "pick": 56,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        50
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        65,
+        74
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "group": "development_synthetic",
+    "gold": 66,
+    "pick": 70,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        64
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        102,
+        110
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "group": "development_squad_train",
+    "gold": 36,
+    "pick": 39,
+    "offsets_from_anchor": [
+      3
+    ],
+    "anchors": {
+      "ends": [
+        33
+      ],
+      "length": 7,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        69,
+        87
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "group": "development_squad_train",
+    "gold": 55,
+    "pick": 83,
+    "offsets_from_anchor": [
+      -22
+    ],
+    "anchors": {
+      "ends": [
+        77
+      ],
+      "length": 12,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        174,
+        200
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "group": "development_synthetic",
+    "gold": 66,
+    "pick": 70,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        64
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        102,
+        111
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "group": "development_synthetic",
+    "gold": 52,
+    "pick": 56,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        50
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        65,
+        73
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "group": "development_squad_train",
+    "gold": 98,
+    "pick": 97,
+    "offsets_from_anchor": [
+      7
+    ],
+    "anchors": {
+      "ends": [
+        91
+      ],
+      "length": 7,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        230,
+        248
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "group": "development_squad_train",
+    "gold": 107,
+    "pick": 110,
+    "offsets_from_anchor": [
+      3
+    ],
+    "anchors": {
+      "ends": [
+        104
+      ],
+      "length": 7,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        265,
+        281
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "group": "development_synthetic",
+    "gold": 66,
+    "pick": 70,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        64
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        102,
+        111
+      ]
+    ]
+  },
+  {
+    "id": 45,
+    "group": "development_synthetic",
+    "gold": 52,
+    "pick": 56,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        50
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        65,
+        73
+      ]
+    ]
+  },
+  {
+    "id": 46,
+    "group": "development_squad_train",
+    "gold": 24,
+    "pick": null,
+    "offsets_from_anchor": [
+      11,
+      3
+    ],
+    "anchors": {
+      "ends": [
+        13,
+        21
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        13,
+        28
+      ],
+      [
+        45,
+        56
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "group": "development_squad_train",
+    "gold": 34,
+    "pick": 28,
+    "offsets_from_anchor": [
+      12
+    ],
+    "anchors": {
+      "ends": [
+        22
+      ],
+      "length": 6,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        37,
+        64
+      ]
+    ]
+  },
+  {
+    "id": 48,
+    "group": "development_synthetic",
+    "gold": 52,
+    "pick": 56,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        50
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        65,
+        74
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "group": "development_synthetic",
+    "gold": 66,
+    "pick": 70,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        64
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        103,
+        111
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "group": "development_squad_train",
+    "gold": 35,
+    "pick": 25,
+    "offsets_from_anchor": [
+      16
+    ],
+    "anchors": {
+      "ends": [
+        19
+      ],
+      "length": 13,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        5,
+        33
+      ]
+    ]
+  },
+  {
+    "id": 51,
+    "group": "development_squad_train",
+    "gold": 106,
+    "pick": null,
+    "offsets_from_anchor": [
+      45,
+      3
+    ],
+    "anchors": {
+      "ends": [
+        61,
+        103
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        129,
+        137
+      ],
+      [
+        246,
+        256
+      ]
+    ]
+  },
+  {
+    "id": 52,
+    "group": "development_synthetic",
+    "gold": 52,
+    "pick": 56,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        50
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        65,
+        74
+      ]
+    ]
+  },
+  {
+    "id": 53,
+    "group": "development_synthetic",
+    "gold": 66,
+    "pick": 70,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        64
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        103,
+        111
+      ]
+    ]
+  },
+  {
+    "id": 54,
+    "group": "development_squad_train",
+    "gold": 21,
+    "pick": 43,
+    "offsets_from_anchor": [
+      -16
+    ],
+    "anchors": {
+      "ends": [
+        37
+      ],
+      "length": 7,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        84,
+        100
+      ]
+    ]
+  },
+  {
+    "id": 55,
+    "group": "development_squad_train",
+    "gold": 56,
+    "pick": 67,
+    "offsets_from_anchor": [
+      -10
+    ],
+    "anchors": {
+      "ends": [
+        66
+      ],
+      "length": 6,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        185,
+        206
+      ]
+    ]
+  },
+  {
+    "id": 56,
+    "group": "development_synthetic",
+    "gold": 66,
+    "pick": 70,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        64
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        101,
+        110
+      ]
+    ]
+  },
+  {
+    "id": 57,
+    "group": "development_synthetic",
+    "gold": 52,
+    "pick": 56,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        50
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        65,
+        73
+      ]
+    ]
+  },
+  {
+    "id": 58,
+    "group": "development_squad_train",
+    "gold": 27,
+    "pick": null,
+    "offsets_from_anchor": [
+      4,
+      2,
+      -1,
+      -2,
+      -51,
+      -63,
+      -67
+    ],
+    "anchors": {
+      "ends": [
+        23,
+        25,
+        28,
+        29,
+        78,
+        90,
+        94
+      ],
+      "length": 1,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        41,
+        48
+      ],
+      [
+        51,
+        55
+      ],
+      [
+        62,
+        68
+      ],
+      [
+        68,
+        75
+      ],
+      [
+        218,
+        220
+      ],
+      [
+        248,
+        250
+      ],
+      [
+        261,
+        264
+      ]
+    ]
+  },
+  {
+    "id": 59,
+    "group": "development_squad_train",
+    "gold": 96,
+    "pick": 98,
+    "offsets_from_anchor": [
+      4
+    ],
+    "anchors": {
+      "ends": [
+        92
+      ],
+      "length": 5,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        244,
+        258
+      ]
+    ]
+  },
+  {
+    "id": 60,
+    "group": "development_synthetic",
+    "gold": 66,
+    "pick": 70,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        64
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        101,
+        110
+      ]
+    ]
+  },
+  {
+    "id": 61,
+    "group": "development_synthetic",
+    "gold": 52,
+    "pick": 56,
+    "offsets_from_anchor": [
+      2
+    ],
+    "anchors": {
+      "ends": [
+        50
+      ],
+      "length": 4,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        65,
+        73
+      ]
+    ]
+  },
+  {
+    "id": 62,
+    "group": "development_squad_train",
+    "gold": 96,
+    "pick": 101,
+    "offsets_from_anchor": [
+      1
+    ],
+    "anchors": {
+      "ends": [
+        95
+      ],
+      "length": 10,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        200,
+        230
+      ]
+    ]
+  },
+  {
+    "id": 63,
+    "group": "development_squad_train",
+    "gold": 111,
+    "pick": 115,
+    "offsets_from_anchor": [
+      1
+    ],
+    "anchors": {
+      "ends": [
+        110
+      ],
+      "length": 8,
+      "multiplicity": 1
+    },
+    "anchor_spans": [
+      [
+        259,
+        280
+      ]
+    ]
+  }
+]

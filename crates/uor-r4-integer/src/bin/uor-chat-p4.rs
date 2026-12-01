@@ -22,6 +22,9 @@ use uor_r4_integer::{
 };
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 
+#[path = "uor_chat/exact_suffix.rs"]
+mod exact_suffix;
+
 const USAGE: &str = "Usage: uor-chat --discrete P4 (--prompt-ids CSV | --tokenizer JSON (--messages FILE | --say TEXT)) [--protocol 2] [--max-tokens N] [--p1-trace] [--p4-lexical FILE] [--read-mode enabled|no_read]";
 
 enum Input {
@@ -265,6 +268,9 @@ fn run(args: Args) -> Result<()> {
 }
 
 pub(super) fn main() {
+    if exact_suffix::try_main() {
+        return;
+    }
     if let Err(error) = parse().and_then(|args| args.map(run).transpose()) {
         eprintln!("uor-chat: {error}");
         process::exit(1);

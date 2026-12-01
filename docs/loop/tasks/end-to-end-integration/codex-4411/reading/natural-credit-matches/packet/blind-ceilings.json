@@ -1,0 +1,50 @@
+{
+  "schema": "native-credit-null-ceilings/1",
+  "unique_replies": 12,
+  "articles": 2,
+  "supervised_ids": 72,
+  "ceilings": [
+    {
+      "feature": "one_answer",
+      "distinct_keys": 1,
+      "full_replies": 2,
+      "teacher_forced_ids": 60,
+      "articles_individually_consistent": 0
+    },
+    {
+      "feature": "article",
+      "distinct_keys": 2,
+      "full_replies": 4,
+      "teacher_forced_ids": 63,
+      "articles_individually_consistent": 0
+    },
+    {
+      "feature": "unasked_edition",
+      "distinct_keys": 6,
+      "full_replies": 6,
+      "teacher_forced_ids": 66,
+      "articles_individually_consistent": 0
+    },
+    {
+      "feature": "unedited_question",
+      "distinct_keys": 4,
+      "full_replies": 8,
+      "teacher_forced_ids": 68,
+      "articles_individually_consistent": 0
+    },
+    {
+      "feature": "last_64",
+      "distinct_keys": 4,
+      "full_replies": 8,
+      "teacher_forced_ids": 68,
+      "articles_individually_consistent": 0
+    },
+    {
+      "feature": "article_edition_question",
+      "distinct_keys": 12,
+      "full_replies": 12,
+      "teacher_forced_ids": 72,
+      "articles_individually_consistent": 2
+    }
+  ]
+}

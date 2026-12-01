@@ -1,0 +1,12 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-4382-source-address/source-inventory.tar.zst",
+  "revision": "66b4cf21f18ee64071b26fd0956b418b71fcbf07",
+  "archive_sha256": "c6d0aac5882df7f0188dfc235706eec697fcfeaaa0938640212db34950baf645",
+  "members_sha256": "7e1e7ec341fa9ac3cf74ae751d78d37b3a49835dfe375bd94b0e885e036a21fe",
+  "members": 209,
+  "archive_bytes": 2699757,
+  "wick_root": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4382.rebuild-Fs0KSljd/custody",
+  "forced_download_byte_comparison": true,
+  "reextracted_all_members_verified": true
+}

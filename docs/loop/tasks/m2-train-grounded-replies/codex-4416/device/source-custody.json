@@ -1,0 +1,19 @@
+{
+  "schema": "uor-r4.4416-source-only-custody/1",
+  "disposition": "PASS",
+  "archive_root": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-custody.chuetFhW",
+  "restore_root": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-restore.s2TaxhUo",
+  "archive_sha256": "22809e1d565adee6af25a18fc767457a9bf454e897c2e5bd3a07996339d1af3f",
+  "archive_bytes": 5604092,
+  "content_manifest_sha256": "6a44352c88d02e0dfcccfecb6ecab619d787dbc94c3ae077d5a32d1089db50cb",
+  "readbacks_manifest_sha256": "1c00bddb0b1a0cf361fe97e6532172cdab42a411ed0c20b66f0371e434715e26",
+  "archived_members": 993,
+  "original_vs_restored_cmp": 993,
+  "original_only_readbacks": 49,
+  "runner_verified_members": 475,
+  "reconstructed_client_files": 439,
+  "source_replay": "exact patch without fuzz, matches original ordinary source and runner oracle",
+  "packet_and_intake_raw_inputs_archived": false,
+  "model_or_device_calls": false,
+  "claim": "previously sealed source and build custody plus detached original data reads"
+}

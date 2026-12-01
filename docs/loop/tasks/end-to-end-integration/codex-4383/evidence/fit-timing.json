@@ -1,0 +1,29 @@
+{
+  "fit_elapsed_s": 5.02,
+  "fit_peak_host_kib": 444212,
+  "score_elapsed_s": {
+    "frozen": 1.52,
+    "aligned": 1.51,
+    "exchanged": 1.52
+  },
+  "paired_train_update_calls": [
+    {
+      "arm": "aligned",
+      "updates": 492,
+      "device_call_ns": 840470454,
+      "portable_call_ns": 1020232310
+    },
+    {
+      "arm": "exchanged",
+      "updates": 492,
+      "device_call_ns": 832352891,
+      "portable_call_ns": 1020249706
+    }
+  ],
+  "gpu": "RTX 4090 SM89",
+  "lease_uptime_s": 96,
+  "price_usd_per_hour": 0.869,
+  "estimated_compute_usd": 0.023173333333333334,
+  "physical_multiwindow_tests": 1,
+  "cold_replay_scores": 861
+}

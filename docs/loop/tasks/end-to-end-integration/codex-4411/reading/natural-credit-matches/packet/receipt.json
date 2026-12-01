@@ -1,0 +1,96 @@
+{
+  "exact_position_time_opportunities_per_arm": 384,
+  "inputs": {
+    "candidates_sha256": "971820aa634ca3bb97858ecdd39ec10881e51dc7a9704f2952cb9951fd4a0cbd",
+    "reconcile_sha256": "6b33890c45fa8beef0c9c22a9e9eb67e83a1ebb591965c0cdf5b23938ec0eee6",
+    "released_projection_sha256": "3755e47496c5eb59d092c19b4e2cba9950772adef53626673ccdc36a2f74e6d5",
+    "released_train_sha256": "b64ccfdf68a2440b86908b7f6de7fa2218f953a5a5f61a1f1669fb59f80254a0",
+    "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "literal_role_protocol": "blake3:4c9778ead027688600d2211e50cbfae98ac15f932a0827c01ec2389c521fef27",
+  "pairs": [
+    {
+      "eos_input_t": 211,
+      "eos_token_t": 212,
+      "next_id_input_t": [
+        206,
+        207,
+        208,
+        209,
+        210,
+        211
+      ],
+      "pair_id": "12c00d390693a1f41215a3c8995cf057fdc446ebe04cd1d32f3a8a65027bc9ba",
+      "prompt_ids": 207,
+      "question_ids": 17,
+      "same_question_final_64_equalities": 4,
+      "source_kv_t": [
+        [
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          115,
+          116,
+          117,
+          118
+        ]
+      ],
+      "source_start_gap": 109,
+      "target_ids_including_eos": 6,
+      "unique_rows": 6
+    },
+    {
+      "eos_input_t": 298,
+      "eos_token_t": 299,
+      "next_id_input_t": [
+        293,
+        294,
+        295,
+        296,
+        297,
+        298
+      ],
+      "pair_id": "0971efa554486337e5d61f4a45d8bb161ce017df22f907a94cbb660ce0ff4196",
+      "prompt_ids": 294,
+      "question_ids": 16,
+      "same_question_final_64_equalities": 4,
+      "source_kv_t": [
+        [
+          6,
+          7,
+          8,
+          9
+        ],
+        [
+          77,
+          78,
+          79,
+          80
+        ]
+      ],
+      "source_start_gap": 71,
+      "target_ids_including_eos": 6,
+      "unique_rows": 6
+    }
+  ],
+  "schema": "uor-r4.4411-natural-credit-packet/1",
+  "source_passage_or_question_or_prompt_overlap_with_released_train": 0,
+  "synthetic_controls": {
+    "missing_eos_refused": true,
+    "unmasked_eos_refused": true,
+    "wrong_loss_input_time_refused": true,
+    "wrong_source_position_refused": true
+  },
+  "treatment_blocks": 4,
+  "treatment_eos": 16,
+  "treatment_lane_references": 16,
+  "treatment_projection_sha256": "8f684c26a5908b02dac5cfc666938a3f84b0103a016c7b5f9560cc8b0fb945d0",
+  "treatment_supervised_ids": 96,
+  "unique_eos": 12,
+  "unique_histories_sha256": "e940567a2f62a62b0e0b461db5cf4cb6e8e27e522250c641557660db4d4f24e0",
+  "unique_ordinary_histories": 12,
+  "unique_supervised_ids": 72
+}

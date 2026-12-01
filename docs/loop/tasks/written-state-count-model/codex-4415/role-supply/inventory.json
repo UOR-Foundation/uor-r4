@@ -1,0 +1,78 @@
+{
+  "schema": "uor-r4.role-assertion-train-inventory/1",
+  "origin_main": "cfcdfebd944ab6bf864299d6ff947d532acf72dd",
+  "access": "Main docs, opaque checksums and retained Wick aggregate metadata only for this inventory",
+  "held_or_release_test_content_opened": false,
+  "training_or_model_called": false,
+  "axes": {
+    "request_role": ["requested", "explicitly_excluded", "unspecified_strict_incidental"],
+    "source_stance": ["asserted", "denied", "interrogative_mention", "quoted_without_endorsement", "absent"],
+    "separate_labels": ["truth_or_licensing", "NoRead", "reason_for_no_read", "ordinary_answer_policy", "original_site", "natural_eos"],
+    "confirmed_genuine_joint_role_by_stance_packets": 0,
+    "interpretation": "Coverage of this finite inventory. Unlabelled statuses are missing evidence, including literal source denial, interrogative or unendorsed quotation in a confirmed natural matched group. An impossible question, false premise, rival answer or quoted text is insufficient by itself to establish stance or a request role."
+  },
+  "evidence": [
+    {
+      "unit": 4338,
+      "kind": "genuine published SQuAD questions and unchanged source passages, with reviewed truth; ordinary native address eligibility",
+      "source": "docs/loop/tasks/written-state-count-model/codex-4338/REPORT.md:7",
+      "ordinary_admitted_train": {"reciprocal_two_answer_pairs":87,"supported_vs_unanswered_pairs":60,"all_rows":294,"source_rows":234,"no_read_rows":60},
+      "initial_impossible_review": {"reviewed":130,"genuinely_unanswered":92,"false_premise_with_grounds_for_correction":14,"answerable":7,"ambiguous":17},
+      "matched_train": {"rows":264,"reciprocal_pairs":72,"source_vs_missing_pairs":60,"source":204,"no_read":60,"query_changes_on_fixed_passage":true},
+      "limitation": "Positive extract or NoRead, not stance/role factorial and no vetted corrective full target; already exposed. Generally single semantic reading per side at this stage.",
+      "wick": {"relative":"20261127-codex-natural-reciprocal/matched-v1/SEALED.sha256","sha256":"ffd24cf73b009a3a38d70ea95b8e9f0db2b1dbbb19cdb1ee2062b7d0c24a8c7d","archive_sha256":"da9ce2e8cc926d51643f3b4b019d3dfa57dcf63949c34d08bb38f8a6d91ae89c"}
+    },
+    {
+      "unit": 4329,
+      "kind":"genuine donor user turns and visible replies, semantically screened already-opened TRAIN subset",
+      "source":"docs/loop/tasks/written-state-count-model/codex-4329/semantic/README.md:50",
+      "counts":{"population":4345,"screened_distinct":636,"verified_nonwhitespace_source_openings":39,"same_numeric_request_template":38,"semantic_no_read":3,"reachable_no_read":2,"independently_reviewed_enriched_rows":24},
+      "limitation":"Opening onset evidence, not 39 full exact replies. One inaccessible NoRead. Transcription of a quotation is not affirmation, and a prior aggregate supplies no role/stance cross.",
+      "wick":{"relative":"20261127-codex-whole-turn-census/archive-v1/whole-turn-supervision.tar.zst","sha256":"8bfe82fcd3839afb78be3e3636c7ae03d1336bd756b3e061a6c7c0b062a0fddf"}
+    },
+    {
+      "units":[4411,4414],
+      "kind":"genuine unchanged human questions and original passages, with independently reviewed constructed digit substitutions",
+      "source":"docs/loop/tasks/m2-train-grounded-replies/codex-4414/PRECHECK.md:15",
+      "train_4411":{"groups":24,"histories":96,"one_edit_per_group":true},
+      "opened_train_4414":{"groups":2,"histories":12,"human_questions":4,"changed_pairs":4,"invariant_pairs":4,"two_independent_edits_per_group":true},
+      "shortcut_ceilings_4414":{"question_only_rows":8,"question_only_changed_pairs":0,"passage_only_rows":6,"passage_only_complete_groups":0,"full_prompt_lookup_rows":12},
+      "same_paragraph_unsupported_review":{"authentic_impossible_questions":5,"questions_matching_either_fact":0,"plausible_answer_site_overlaps":0},
+      "limitation":"Affirmative extractive answers only. Active place and native byte choices have been exposed and cannot qualify fresh transfer.",
+      "wick":[{"relative":"codex-4411-supply.ZvBSyBP4/TRAIN-SEALED-v1/members.sha256","sha256":"8094bd760c89db9a423fa0d9c3298f01f09483eb52ad3319e0fe9e75293879fc"},
+              {"relative":"codex-4414-p4-ordinary.AAONqtrM/packet-v1/members.sha256","sha256":"929eb633929098c503c72dbc17b71754e0a2a2f7b926369c45e434392aecaf82"},
+              {"relative":"codex-4411-natural-credit.nbwttXcj/unsupported-verified-v1/members.sha256","sha256":"9f4116f9bded5f2603263bbe1bdc8adc1c25ed8d6c943200f64bf171d26f1ef8"}]
+    },
+    {
+      "unit":4389,
+      "kind":"genuine original QuAC TRAIN causal conversations with unchanged question and different correct opening",
+      "source":"docs/loop/tasks/written-state-count-model/codex-4389/README.md:3",
+      "counts":{"pairs":89,"ordinary_prefixes":178},
+      "limitation":"Passage and earlier assistant dialogue both differ. No labelled negative denominator and only different answer openings required by the paired declaration. This is historical TRAIN, unrelated to the current release test."
+    },
+    {
+      "units":[4392,4393,4394],
+      "kind":"deterministic constructed synthetic TRAIN mined from historical vocabulary and templates",
+      "source":"docs/loop/tasks/written-state-count-model/codex-4392/REPORT.md:11",
+      "counts":{"rows":3648,"factorial_rows":3072,"factorial_rows_per_cell":256,"ambiguity":64,"conflict":256,"corrective":256,"single_licensed_source":512,"no_licensed_source":3136,"verified_original_mention_ranges":7296,"max_positive_source_tokens":3,"indexed_matched_pairs":8544,"different_licensed_first_IDs":256,"requested_direct_vs_denied_quoted_or_missing_pairs":768},
+      "covered_role_labels":["requested","excluded","strict_incidental"],
+      "covered_factorial_stance_labels":["direct","denied","unendorsed_hypothetical_quote","missing"],
+      "limitation":"No dedicated interrogative stance. Detached empty source leaves the assistant answer unspecified. The source-only score never substitutes for a useful ordinary response.",
+      "wick":{"relative":"codex-4392-role-assertions.AwzItIB8/panel-dev.xIOGZJiC/fixture-v3/receipt.json","sha256":"6dd163da0e6416a1fc82502eccc6e1c2137a860ece31a546371a65e6f84f388b"}
+    },
+    {
+      "units":[4328,4323],
+      "kind":"constructed language-like diagnostic controls",
+      "sources":["docs/loop/tasks/written-state-count-model/codex-4328/evidence/grade.md:35","docs/loop/tasks/written-state-count-model/codex-4323/panel/README.md:13"],
+      "counts":{"authored_development_question_or_hypothetical_combined":4,"authored_development_negated":4,"template_train_operative_directive_pairs":256,"train_opposed_clause_pairs":224},
+      "limitation":"Question and hypothetical are pooled in the old development receipt and are not separate verified natural TRAIN labels. The TRAIN quote axis selects an operative directive, not an asserted fact.",
+      "wick":{"relative":"20261127-codex-scope-trace/panel-v1/train/SHA256SUMS","sha256":"9ee087a117e91bc9fe6ed87ec073565a0c2db2bd13d2bf4e7fd34638ba4d90ae"}
+    }
+  ],
+  "decision": {
+    "usable_existing_diagnostics":["4338 actual fixed-passage target and missing-fact question swaps","4414 already exposed joint question and fact input ceiling","4392 constructed role and source-stance contrasts with independent ranges"],
+    "minimal_data_fix":"Keep authentic passage and two separately answerable human questions as anchor. Construct only verified, separately marked one-source edits with fixed rival and scope, including explicit denial, interrogative mention and unendorsed quote. Keep query roles orthogonal and the all-original anchor unchanged. Label roles and assertion status separately. Distinguish NoRead from a visible response and commission independently verified ordinary corrective/source-insufficiency responses where entailed. Use group-disjoint article and wording families, blind grader/reader custody, and no opened evaluation for selection.",
+    "strong_controls":["fixed question with relevant edit", "fixed question with irrelevant edit", "fixed facts with changed requested source", "swapped-target training with matched exposure", "frozen comparator", "source and question only ceilings", "full prompt lookup ceiling"],
+    "per_group_scores":["both own selected source addresses", "irrelevant-source invariance", "licensed factual response versus true unsupported answer", "explicit correction and natural EOS", "no unsupported copying", "first wrong id", "useful non-copy composition judged against adjudicated propositions"]
+  }
+}

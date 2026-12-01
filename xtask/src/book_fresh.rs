@@ -391,7 +391,7 @@ pub fn banner(a: &Assessment) -> String {
             .unwrap_or_default();
         format!(
             "Checked against its sources at <a href=\"{}/commit/{c}\"><code>{}</code></a>{date}",
-            crate::book_stage::REPO_URL,
+            crate::github::repo_url(),
             &c[..9]
         )
     };

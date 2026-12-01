@@ -1,0 +1,33 @@
+{
+  "bytes": 97806,
+  "max_answer_tokens": 256,
+  "model_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "own_prompt": {
+    "micro_bpb": 2017882,
+    "micro_bpb_spent_where_prompt_read_right": 172010,
+    "micro_bpb_spent_where_read_right": 364437,
+    "prompt_read_present": 8520,
+    "prompt_read_right": 5462,
+    "read_present": 23800,
+    "read_right": 14022
+  },
+  "records": 256,
+  "schema": "uor-r4.butterfly-v4.lookback-e1/1",
+  "seconds": 27,
+  "split": "dev-tune",
+  "swapped_prompt": {
+    "micro_bpb": 2026608,
+    "micro_bpb_spent_where_prompt_read_right": 1970,
+    "micro_bpb_spent_where_read_right": 202838,
+    "prompt_read_present": 1079,
+    "prompt_read_right": 188,
+    "read_present": 17426,
+    "read_right": 9211
+  },
+  "targets": 51490,
+  "true_over_shuffled_micro_bpb": {
+    "perfect_copier_any_read": 170326,
+    "perfect_copier_prompt_reads_only": 178766,
+    "saved_model_now": 8726
+  }
+}

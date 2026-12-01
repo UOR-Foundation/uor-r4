@@ -1,0 +1,836 @@
+{
+  "schema": "uor-r4.4414-probe-summary/1",
+  "input_sha256": "f27588d42e1600a4c2f8973a24207a99cd6882efde967d803b61041d4aa07bbb",
+  "arm_totals": {
+    "frozen": {
+      "equal_contrast_edited_lanes": 0,
+      "equal_contrast_edited_lanes_infeasible_for_any_i16": 0,
+      "greedy_correct_pairs": 3,
+      "greedy_correct_pairs_plus_unaffected": 3,
+      "lanes": 4,
+      "strict_pairs": 4,
+      "strict_pairs_plus_unaffected": 4,
+      "third_winners": 3
+    },
+    "geometry-441400": {
+      "equal_contrast_edited_lanes": 0,
+      "equal_contrast_edited_lanes_infeasible_for_any_i16": 0,
+      "greedy_correct_pairs": 3,
+      "greedy_correct_pairs_plus_unaffected": 3,
+      "lanes": 4,
+      "strict_pairs": 3,
+      "strict_pairs_plus_unaffected": 3,
+      "third_winners": 2
+    },
+    "geometry-441401": {
+      "equal_contrast_edited_lanes": 0,
+      "equal_contrast_edited_lanes_infeasible_for_any_i16": 0,
+      "greedy_correct_pairs": 2,
+      "greedy_correct_pairs_plus_unaffected": 2,
+      "lanes": 4,
+      "strict_pairs": 4,
+      "strict_pairs_plus_unaffected": 3,
+      "third_winners": 5
+    },
+    "ordered-441400": {
+      "equal_contrast_edited_lanes": 0,
+      "equal_contrast_edited_lanes_infeasible_for_any_i16": 0,
+      "greedy_correct_pairs": 2,
+      "greedy_correct_pairs_plus_unaffected": 2,
+      "lanes": 4,
+      "strict_pairs": 4,
+      "strict_pairs_plus_unaffected": 4,
+      "third_winners": 3
+    },
+    "ordered-441401": {
+      "equal_contrast_edited_lanes": 0,
+      "equal_contrast_edited_lanes_infeasible_for_any_i16": 0,
+      "greedy_correct_pairs": 2,
+      "greedy_correct_pairs_plus_unaffected": 2,
+      "lanes": 4,
+      "strict_pairs": 4,
+      "strict_pairs_plus_unaffected": 4,
+      "third_winners": 3
+    },
+    "zero": {
+      "equal_contrast_edited_lanes": 0,
+      "equal_contrast_edited_lanes_infeasible_for_any_i16": 0,
+      "greedy_correct_pairs": 3,
+      "greedy_correct_pairs_plus_unaffected": 3,
+      "lanes": 4,
+      "strict_pairs": 4,
+      "strict_pairs_plus_unaffected": 4,
+      "third_winners": 3
+    }
+  },
+  "lanes": [
+    {
+      "arm": "frozen",
+      "lane": 0,
+      "candidate_ids_a_b": [
+        26,
+        27
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 124677088569852
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 27,
+          "greedy_id": 27,
+          "own_minus_rival_q48": 136931606683850
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 124677088569852
+        }
+      ]
+    },
+    {
+      "arm": "frozen",
+      "lane": 1,
+      "candidate_ids_a_b": [
+        22,
+        23
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 128846465173466
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 23,
+          "greedy_id": 23,
+          "own_minus_rival_q48": 126744296894760
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 128846465173466
+        }
+      ]
+    },
+    {
+      "arm": "frozen",
+      "lane": 2,
+      "candidate_ids_a_b": [
+        21,
+        22
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 3,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 21,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 30062161252423
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 36568064093735
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 21,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 30062161252423
+        }
+      ]
+    },
+    {
+      "arm": "frozen",
+      "lane": 3,
+      "candidate_ids_a_b": [
+        25,
+        26
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 106025361315410
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 102387960834644
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 106025361315410
+        }
+      ]
+    },
+    {
+      "arm": "zero",
+      "lane": 0,
+      "candidate_ids_a_b": [
+        26,
+        27
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 124677088569852
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 27,
+          "greedy_id": 27,
+          "own_minus_rival_q48": 136931606683850
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 124677088569852
+        }
+      ]
+    },
+    {
+      "arm": "zero",
+      "lane": 1,
+      "candidate_ids_a_b": [
+        22,
+        23
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 128846465173466
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 23,
+          "greedy_id": 23,
+          "own_minus_rival_q48": 126744296894760
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 128846465173466
+        }
+      ]
+    },
+    {
+      "arm": "zero",
+      "lane": 2,
+      "candidate_ids_a_b": [
+        21,
+        22
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 3,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 21,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 30062161252423
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 36568064093735
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 21,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 30062161252423
+        }
+      ]
+    },
+    {
+      "arm": "zero",
+      "lane": 3,
+      "candidate_ids_a_b": [
+        25,
+        26
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 106025361315410
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 102387960834644
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 106025361315410
+        }
+      ]
+    },
+    {
+      "arm": "geometry-441400",
+      "lane": 0,
+      "candidate_ids_a_b": [
+        26,
+        27
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 98391888718332
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 27,
+          "greedy_id": 27,
+          "own_minus_rival_q48": 93329098694858
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 127086565222908
+        }
+      ]
+    },
+    {
+      "arm": "geometry-441400",
+      "lane": 1,
+      "candidate_ids_a_b": [
+        22,
+        23
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 135808607160282
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 23,
+          "greedy_id": 23,
+          "own_minus_rival_q48": 121178019279144
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 135808607160282
+        }
+      ]
+    },
+    {
+      "arm": "geometry-441400",
+      "lane": 2,
+      "candidate_ids_a_b": [
+        21,
+        22
+      ],
+      "strict_pair": false,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 2,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 21,
+          "greedy_id": 1120,
+          "own_minus_rival_q48": -5289714560953
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 63282760674855
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 21,
+          "greedy_id": 26,
+          "own_minus_rival_q48": -35062427856825
+        }
+      ]
+    },
+    {
+      "arm": "geometry-441400",
+      "lane": 3,
+      "candidate_ids_a_b": [
+        25,
+        26
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 131713560712786
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 75935257258580
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 145023664363090
+        }
+      ]
+    },
+    {
+      "arm": "ordered-441400",
+      "lane": 0,
+      "candidate_ids_a_b": [
+        26,
+        27
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 183715709020668
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 27,
+          "greedy_id": 27,
+          "own_minus_rival_q48": 63947227422922
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 178544568396284
+        }
+      ]
+    },
+    {
+      "arm": "ordered-441400",
+      "lane": 1,
+      "candidate_ids_a_b": [
+        22,
+        23
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 1,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 157150299654106
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 23,
+          "greedy_id": 711,
+          "own_minus_rival_q48": 73460932620584
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 168128236062682
+        }
+      ]
+    },
+    {
+      "arm": "ordered-441400",
+      "lane": 2,
+      "candidate_ids_a_b": [
+        21,
+        22
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 2,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 21,
+          "greedy_id": 21,
+          "own_minus_rival_q48": 84625425780807
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 18,
+          "own_minus_rival_q48": 6232710082087
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 21,
+          "greedy_id": 1921,
+          "own_minus_rival_q48": 42693660069959
+        }
+      ]
+    },
+    {
+      "arm": "ordered-441400",
+      "lane": 3,
+      "candidate_ids_a_b": [
+        25,
+        26
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 83455308174930
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 113846933580372
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 85903439533650
+        }
+      ]
+    },
+    {
+      "arm": "geometry-441401",
+      "lane": 0,
+      "candidate_ids_a_b": [
+        26,
+        27
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 2,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 26,
+          "greedy_id": 3075,
+          "own_minus_rival_q48": 105792117369340
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 27,
+          "greedy_id": 3069,
+          "own_minus_rival_q48": 78021835251914
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 138562717837820
+        }
+      ]
+    },
+    {
+      "arm": "geometry-441401",
+      "lane": 1,
+      "candidate_ids_a_b": [
+        22,
+        23
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 130113480525786
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 23,
+          "greedy_id": 23,
+          "own_minus_rival_q48": 138353593495848
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 130113480525786
+        }
+      ]
+    },
+    {
+      "arm": "geometry-441401",
+      "lane": 2,
+      "candidate_ids_a_b": [
+        21,
+        22
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 3,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 21,
+          "greedy_id": 3579,
+          "own_minus_rival_q48": 779074228295
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 2930,
+          "own_minus_rival_q48": 49178088074791
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 21,
+          "greedy_id": 26,
+          "own_minus_rival_q48": -20382229639097
+        }
+      ]
+    },
+    {
+      "arm": "geometry-441401",
+      "lane": 3,
+      "candidate_ids_a_b": [
+        25,
+        26
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 103182092965458
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 84400637798996
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 127126535640658
+        }
+      ]
+    },
+    {
+      "arm": "ordered-441401",
+      "lane": 0,
+      "candidate_ids_a_b": [
+        26,
+        27
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 177999107549692
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 27,
+          "greedy_id": 27,
+          "own_minus_rival_q48": 74628811088074
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 170766382623228
+        }
+      ]
+    },
+    {
+      "arm": "ordered-441401",
+      "lane": 1,
+      "candidate_ids_a_b": [
+        22,
+        23
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 1,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 167415271491546
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 23,
+          "greedy_id": 711,
+          "own_minus_rival_q48": 68865317613864
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 22,
+          "own_minus_rival_q48": 179823432009690
+        }
+      ]
+    },
+    {
+      "arm": "ordered-441401",
+      "lane": 2,
+      "candidate_ids_a_b": [
+        21,
+        22
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": false,
+      "greedy_correct_pair_plus_unaffected": false,
+      "third_winners": 2,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 21,
+          "greedy_id": 21,
+          "own_minus_rival_q48": 74867260084295
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 22,
+          "greedy_id": 2625,
+          "own_minus_rival_q48": 30056893672999
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 21,
+          "greedy_id": 1632,
+          "own_minus_rival_q48": 38269843755079
+        }
+      ]
+    },
+    {
+      "arm": "ordered-441401",
+      "lane": 3,
+      "candidate_ids_a_b": [
+        25,
+        26
+      ],
+      "strict_pair": true,
+      "greedy_correct_pair": true,
+      "greedy_correct_pair_plus_unaffected": true,
+      "third_winners": 0,
+      "contexts": [
+        {
+          "role": "original",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 87672966059602
+        },
+        {
+          "role": "asked_fact_edited",
+          "expected_id": 26,
+          "greedy_id": 26,
+          "own_minus_rival_q48": 114602847824468
+        },
+        {
+          "role": "other_fact_edited",
+          "expected_id": 25,
+          "greedy_id": 25,
+          "own_minus_rival_q48": 96297260389970
+        }
+      ]
+    }
+  ]
+}

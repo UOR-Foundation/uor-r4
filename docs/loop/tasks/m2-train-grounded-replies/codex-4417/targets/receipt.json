@@ -1,0 +1,38 @@
+{
+  "schema": "uor-r4.p4-full-reply-admission-receipt/1",
+  "lab": "codex",
+  "scope": "tokenizer and detached original-address admission on opened TRAIN",
+  "wick_stage": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-target-admission.QseX5tlg",
+  "toolchain": {
+    "rustc": "1.93.1 (01f6ddf75 2026-02-11)",
+    "cargo": "1.93.1 (083ac5135 2025-12-15)"
+  },
+  "input_checksum_count": 14,
+  "tokenizer_source_checksum_count": 4,
+  "host_tests_passed": 2,
+  "ordinary_profile": "uor-r4.literal-role-dialogue/2",
+  "vocabulary": 4096,
+  "context_limit_ids": 2048,
+  "proposal_count": 38,
+  "model_calls": 0,
+  "gpu_calls": 0,
+  "fresh_rows": 0,
+  "fresh_rebuild": {
+    "wick_stage": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-target-admission.cBiAzNrq",
+    "checked_members_manifest_sha256": "9ef3481e7bfc83678e6be7f05e07d5f57ffd3c7f5246eded1ddc9c825b81879e",
+    "byte_identical": [
+      "target/release/p4-full-reply-admission",
+      "proposed.targets.jsonl",
+      "aggregate.json"
+    ]
+  },
+  "sha256": {
+    "inputs.sha256": "882da026988629c921f1f1fbaf805238dbdd283bc6eb0d007cca7242d00f7c31",
+    "tokenizer-source.sha256": "888eae96e354187b4a61635210a1b403f10a93248d17a9575e244e4186acd050",
+    "src/main.rs": "95a004c8cd76b129ed85dc4b326ddad47da2161d735cc2ca6719cad11cb46a51",
+    "target/release/p4-full-reply-admission": "e8c77c3c4d3598e75159c844a3f23cbd3b0760befff509eb05c9436c5112f4a8",
+    "proposed.targets.jsonl": "1e8834f884416e39b8412657ea5b21c7f0cb71a9af35fb780fa01f4409c51090",
+    "aggregate.json": "221359977668b9522f3c4f5cdca4ff37e063222bcfda43a24acb15540507e304",
+    "members.sha256": "9d8f1ad6d7f238077dcc0abe309dc447e00d6b9f112e32db952aa6695602685f"
+  }
+}

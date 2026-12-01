@@ -1,0 +1,58 @@
+{
+  "schema": "uor-r4.gate1-v4-cpu-bench-host/1",
+  "command": "butterfly-v4 bench-cpu --context 2048 --gen 128 --runs 7 with a replay fixture, one process per model, under /usr/bin/time -l",
+  "host": "Apple M1 laptop; the decode loop is single-threaded",
+  "definitions": {
+    "instructions_retired": "whole bench process: open, prepare, 7 prefills and 7 decodes",
+    "load": "sysctl vm.loadavg read just before and just after the process",
+    "source": "where the reading was taken from"
+  },
+  "readings": [
+    {
+      "head": "ac6514a3816b8c861b83b8985da61a836c644930",
+      "change": "exact fast ReGLU",
+      "model": "v4_d1024_l6_reglu4_h8sk16",
+      "median_decode_tok_per_sec": 1887,
+      "real_ms": 8660,
+      "user_ms": 8340,
+      "involuntary_context_switches": 1506,
+      "instructions_retired": 129370782635,
+      "cycles_elapsed": 25887987047,
+      "load_before": "5.51 7.75 12.09",
+      "load_after": "5.12 7.59 11.99",
+      "source": "m1_bench_v4_opt_d1024_l6.time.txt beside this file"
+    },
+    {
+      "head": "ac6514a3816b8c861b83b8985da61a836c644930",
+      "change": "exact fast ReGLU",
+      "model": "v4_d512_l10_reglu4_h8sk32",
+      "median_decode_tok_per_sec": 2322,
+      "real_ms": 6750,
+      "user_ms": 6690,
+      "involuntary_context_switches": 694,
+      "instructions_retired": 106056359516,
+      "cycles_elapsed": 21003453646,
+      "load_before": "5.12 7.59 11.99",
+      "load_after": "4.79 7.48 11.92",
+      "source": "m1_bench_v4_opt_d512_l10.time.txt beside this file"
+    },
+    {
+      "head": "816b721df48216a183dee9da45ec7e5f6c65c19e",
+      "change": "fast path as handed over",
+      "model": "v4_d1024_l6_reglu4_h8sk16",
+      "median_decode_tok_per_sec": 1923,
+      "instructions_retired": 128364251627,
+      "cycles_elapsed": 25714008145,
+      "source": "terminal output of that run; its raw file was overwritten by the re-bench, and the bench JSON of that run is in git history at this head"
+    },
+    {
+      "head": "816b721df48216a183dee9da45ec7e5f6c65c19e",
+      "change": "fast path as handed over",
+      "model": "v4_d512_l10_reglu4_h8sk32",
+      "median_decode_tok_per_sec": 2353,
+      "instructions_retired": 105156845358,
+      "cycles_elapsed": 20775168521,
+      "source": "terminal output of that run; its raw file was overwritten by the re-bench, and the bench JSON of that run is in git history at this head"
+    }
+  ]
+}

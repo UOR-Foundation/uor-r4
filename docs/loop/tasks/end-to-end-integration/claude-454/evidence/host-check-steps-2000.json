@@ -1,0 +1,44 @@
+{
+  "chance_right_of_scored": 4,
+  "config": {
+    "batch": 16,
+    "dim": 64,
+    "layers": 2,
+    "lr_q8": 8192,
+    "pkm_heads": 4,
+    "pkm_sub_keys": 4,
+    "reglu_branches": 2,
+    "seed": 20261130,
+    "steps": 2000
+  },
+  "no_table_arm_right": 4,
+  "reading": "READ_USED",
+  "schema": "uor-r4.butterfly-v4.lookback-host-check/1",
+  "seconds": 237,
+  "toy": {
+    "filler_kinds": 32,
+    "fillers": 40,
+    "key": [
+      10,
+      11
+    ],
+    "tokens": 47,
+    "values": 64
+  },
+  "with_table": {
+    "lookback_table": true,
+    "loss_first_step": 34886580,
+    "loss_last_step": 27175,
+    "right": 256,
+    "scored": 256
+  },
+  "with_table_then_zeroed_right": 4,
+  "with_table_values_nonzero": 9259,
+  "without_table": {
+    "lookback_table": false,
+    "loss_first_step": 34886580,
+    "loss_last_step": 5865951,
+    "right": 4,
+    "scored": 256
+  }
+}

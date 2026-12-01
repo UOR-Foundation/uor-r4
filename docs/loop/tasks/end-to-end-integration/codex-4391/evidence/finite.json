@@ -1,0 +1,134 @@
+{
+  "schema": "uor-r4.4391-finite/1",
+  "compute_cap": "8.9",
+  "fit_sha256": "bdb1a0063a7b7424a1318099590f767e240bb7192522b3c80bc1ef61cc04612e",
+  "go_sha256": "0fe39a381d1310fa1bb55480575395f1538af159271238bd47c1d3a8eccbe6db",
+  "executable_sha256": "d32521cef8f2c2027cea333801b2bdc950f1b7b4e5370db1eaf2afa0c6b44c80",
+  "receipt_sha256": "c90986897ed563fd59366c0c60a54a445f816cb8ab090b6dcdfebf84e4081b1e",
+  "evidence": {
+    "schema": "uor-r4.4391-physical-finite/1",
+    "margin_q15": 256,
+    "gain_q15": 32768,
+    "multi_step_optimizer": {
+      "consecutive_integer_updates": true,
+      "oracle_scope": "bit-exact coarse and fine parameter words and moments using downloaded CUDA gradients and the typed V4 integer optimizer"
+    },
+    "same_cell_staging": {
+      "full_fine_gradient_match": true,
+      "carry_shift_replay_match": true
+    },
+    "warm_stage_isolation": {
+      "carry_unchanged_immediately_after_staging": true,
+      "gradients_unchanged_immediately_after_staging": true,
+      "nonzero_starting_carry_shift_and_gradients": true,
+      "reset_on_bos": false,
+      "shift_unchanged_immediately_after_staging": true
+    },
+    "optimizer_and_replay": {
+      "stock_gradient_match": true,
+      "full_head_gradient_match": true,
+      "cold_writer_match": true,
+      "carry_shift_replay_match": true,
+      "masked_gradient_zero": true,
+      "ordinary_opening_gradient_differs": true,
+      "changed_weights": 67,
+      "registered_optimizer": {
+        "epsilon": 1,
+        "lr_q8": 128,
+        "rounding_key": 4390
+      },
+      "sides": [
+        {
+          "coarse_fine_margin_after": [
+            -149,
+            -149
+          ],
+          "coarse_fine_margin_before": [
+            -159,
+            -159
+          ],
+          "input_id": 11,
+          "movement": [
+            {
+              "head": "fine",
+              "rival_gradient": 22886,
+              "rival_moment": 2860,
+              "rival_weights": [
+                65,
+                64
+              ],
+              "target_gradient": -22886,
+              "target_moment": -2860,
+              "target_weights": [
+                0,
+                1
+              ]
+            },
+            {
+              "head": "coarse",
+              "rival_gradient": 11443,
+              "rival_moment": 1430,
+              "rival_weights": [
+                65,
+                64
+              ],
+              "target_gradient": -22886,
+              "target_moment": -2860,
+              "target_weights": [
+                0,
+                1
+              ]
+            }
+          ],
+          "native_first_id": 320,
+          "target_id": 21
+        },
+        {
+          "coarse_fine_margin_after": [
+            -149,
+            -150
+          ],
+          "coarse_fine_margin_before": [
+            -159,
+            -159
+          ],
+          "input_id": 12,
+          "movement": [
+            {
+              "head": "fine",
+              "rival_gradient": 22886,
+              "rival_moment": 2860,
+              "rival_weights": [
+                65,
+                64
+              ],
+              "target_gradient": -22886,
+              "target_moment": -2860,
+              "target_weights": [
+                0,
+                0
+              ]
+            },
+            {
+              "head": "coarse",
+              "rival_gradient": 22886,
+              "rival_moment": 2860,
+              "rival_weights": [
+                65,
+                64
+              ],
+              "target_gradient": -22886,
+              "target_moment": -2860,
+              "target_weights": [
+                0,
+                1
+              ]
+            }
+          ],
+          "native_first_id": 384,
+          "target_id": 22
+        }
+      ]
+    }
+  }
+}

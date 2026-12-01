@@ -1,0 +1,90 @@
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.154
+   Compiling arrayref v0.3.9 (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device.aDmD7SZs/third_party/arrayref)
+   Compiling constant_time_eq v0.3.1
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling arrayvec v0.7.8
+   Compiling hex v0.4.3
+   Compiling cc v1.11.3
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling blake3 v1.5.0
+   Compiling sha2 v0.10.9
+   Compiling uor-lexical-fit v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device.aDmD7SZs/docs/loop/tasks/written-state-count-model/codex-4353/runner)
+   Compiling uor-r4-count-runtime v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device.aDmD7SZs/crates/uor-r4-discrete/count-runtime)
+   Compiling uor-r4-frequency-control v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device.aDmD7SZs/crates/uor-r4-frequency-control)
+   Compiling serde_derive v1.0.229
+   Compiling uor-r4-tokenizer v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device.aDmD7SZs/crates/uor-r4-tokenizer)
+   Compiling uor-r4-integer v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device.aDmD7SZs/crates/uor-r4-integer)
+warning: function `orbit_snap` is never used
+    --> /mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device.aDmD7SZs/crates/uor-r4-integer/src/discrete_d11.rs:1852:15
+     |
+1852 | pub(crate) fn orbit_snap(block: &[i32; 8], n: usize) -> usize {
+     |               ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `fbs_binder_summary` is never used
+    --> /mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device.aDmD7SZs/crates/uor-r4-integer/src/discrete_d11.rs:1899:15
+     |
+1899 | pub(crate) fn fbs_binder_summary(length: usize) -> Result<(usize, usize, u32)> {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: `uor-r4-integer` (lib) generated 2 warnings
+warning: fields `fit_json`, `a1s_weights`, and `s6_weights` are never read
+  --> src/p4_cuda.rs:11:9
+   |
+10 | pub struct RawP4Sections<'a> {
+   |            ------------- fields in this struct
+11 |     pub fit_json: &'a [u8],
+   |         ^^^^^^^^
+12 |     pub a1s_weights: &'a [u8],
+   |         ^^^^^^^^^^^
+...
+17 |     pub s6_weights: &'a [u8],
+   |         ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `expand_a1s_to_s6_weights` is never used
+   --> src/p4_cuda.rs:302:8
+    |
+302 | pub fn expand_a1s_to_s6_weights(a1s_weights: &[u64]) -> Result<Vec<u64>> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `GpuBarAOutputs` is never constructed
+   --> src/p4_cuda.rs:347:12
+    |
+347 | pub struct GpuBarAOutputs {
+    |            ^^^^^^^^^^^^^^
+
+warning: `uor-lexical-fit` (bin "uor-lexical-fit" test) generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 18.33s
+     Running unittests src/main.rs (/tmp/uor-4418-device-final6/release/deps/uor_lexical_fit-a60131e99e5c5c3f)
+
+running 7 tests
+test source_device::tests::pack_preserves_causal_positions_repeated_ids_and_the_sentinel ... ok
+test cuda_driver::tests::refuses_extra_kernel_and_wrong_launch_shape ... ok
+test writer_packet::tests::a_truth_pin_cannot_be_used_as_an_internal_input_pin ... ok
+test writer_packet::tests::wire_types_reject_unknown_fields_and_bad_terminals ... ok
+test writer_trial::tests::parses_the_exact_saved_v5_finite_receipt_and_rejects_schema_drift ... ok
+test cuda_driver::tests::accepts_only_pinned_sm89_executable_cuda_elf ... ok
+test writer_packet::tests::frozen_orders_are_deterministic_complete_and_seeded ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

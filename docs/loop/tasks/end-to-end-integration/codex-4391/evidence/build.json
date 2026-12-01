@@ -1,0 +1,14 @@
+{
+  "schema": "uor-r4.4391-build/1",
+  "trainer_sha256": "d32521cef8f2c2027cea333801b2bdc950f1b7b4e5370db1eaf2afa0c6b44c80",
+  "trainer_cubin_sha256": "7c8313d69b3cd71a83b2475dfb2a4cb0ec4a3a133d806d7f6ac787d7e138bdeb",
+  "eval_sha256": "629ca4639d00e3ba2aeed1439a609cb313b435f696b37fdef3e1d588f0231a9c",
+  "plan_sha256": "7dceb135d24a16330cba3f7563f3cb9d1dd7d0322bc7a11c205a13d12d5735ba",
+  "projection_sha256": "d50520f49e41340a29f7ee726b2cb95f815f9f26bc2b2f60ff50868b3c65dec3",
+  "ordinary_cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5",
+  "stage_archive_sha256": "c7998ec0a568d5088d0dc9ce359aa466404b2fbdee53758cb4b3468a834f65ba",
+  "input_archive_sha256": "5d05db1470e7e01a494a9666753aebc7dec637b2a86204e5c3c6a7948695fc4d",
+  "host_tests": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  "aot_sm89": true,
+  "training_or_inference_dispatched": false
+}

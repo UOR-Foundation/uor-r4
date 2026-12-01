@@ -26,6 +26,7 @@ mod figures;
 mod figures_charts;
 mod figures_math;
 mod gate;
+mod github;
 mod gnaf_conformance;
 mod gnaf_firewall;
 mod gnaf_manifest;

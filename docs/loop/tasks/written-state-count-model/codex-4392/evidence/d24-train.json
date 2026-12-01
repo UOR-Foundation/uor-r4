@@ -1,0 +1,20 @@
+{
+  "same_train_census": true,
+  "prompts_per_seed": 1024,
+  "occurrences_per_seed": 2048,
+  "ordering": [
+    "unspecified",
+    "requested",
+    "excluded"
+  ],
+  "absent": [
+    192,
+    192,
+    128
+  ],
+  "asserted": [
+    576,
+    576,
+    384
+  ]
+}

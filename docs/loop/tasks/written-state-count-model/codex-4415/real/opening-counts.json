@@ -1,0 +1,303 @@
+{
+  "rows": [
+    {
+      "row": 0,
+      "elected_id": 1092,
+      "gold": [
+        96,
+        96,
+        8,
+        0
+      ],
+      "elected": [
+        168,
+        96,
+        8,
+        0
+      ],
+      "delta": [
+        -72,
+        0,
+        0,
+        0
+      ],
+      "gold_sum": 200,
+      "elected_sum": 272
+    },
+    {
+      "row": 1,
+      "elected_id": 1092,
+      "gold": [
+        96,
+        96,
+        8,
+        0
+      ],
+      "elected": [
+        168,
+        96,
+        24,
+        0
+      ],
+      "delta": [
+        -72,
+        0,
+        -16,
+        0
+      ],
+      "gold_sum": 200,
+      "elected_sum": 288
+    },
+    {
+      "row": 2,
+      "elected_id": 1092,
+      "gold": [
+        96,
+        96,
+        16,
+        0
+      ],
+      "elected": [
+        168,
+        96,
+        16,
+        0
+      ],
+      "delta": [
+        -72,
+        0,
+        0,
+        0
+      ],
+      "gold_sum": 208,
+      "elected_sum": 280
+    },
+    {
+      "row": 3,
+      "elected_id": 1985,
+      "gold": [
+        96,
+        96,
+        8,
+        0
+      ],
+      "elected": [
+        168,
+        56,
+        56,
+        0
+      ],
+      "delta": [
+        -72,
+        40,
+        -48,
+        0
+      ],
+      "gold_sum": 200,
+      "elected_sum": 280
+    },
+    {
+      "row": 4,
+      "elected_id": 1092,
+      "gold": [
+        96,
+        96,
+        56,
+        0
+      ],
+      "elected": [
+        168,
+        96,
+        32,
+        0
+      ],
+      "delta": [
+        -72,
+        0,
+        24,
+        0
+      ],
+      "gold_sum": 248,
+      "elected_sum": 296
+    },
+    {
+      "row": 5,
+      "elected_id": 1449,
+      "gold": [
+        96,
+        96,
+        8,
+        0
+      ],
+      "elected": [
+        168,
+        96,
+        16,
+        0
+      ],
+      "delta": [
+        -72,
+        0,
+        -8,
+        0
+      ],
+      "gold_sum": 200,
+      "elected_sum": 280
+    },
+    {
+      "row": 6,
+      "elected_id": 1449,
+      "gold": [
+        96,
+        96,
+        24,
+        16
+      ],
+      "elected": [
+        168,
+        96,
+        24,
+        0
+      ],
+      "delta": [
+        -72,
+        0,
+        0,
+        16
+      ],
+      "gold_sum": 232,
+      "elected_sum": 288
+    },
+    {
+      "row": 7,
+      "elected_id": 1092,
+      "gold": [
+        96,
+        96,
+        56,
+        16
+      ],
+      "elected": [
+        168,
+        96,
+        8,
+        16
+      ],
+      "delta": [
+        -72,
+        0,
+        48,
+        0
+      ],
+      "gold_sum": 264,
+      "elected_sum": 288
+    },
+    {
+      "row": 8,
+      "elected_id": 1449,
+      "gold": [
+        96,
+        96,
+        24,
+        16
+      ],
+      "elected": [
+        168,
+        96,
+        24,
+        8
+      ],
+      "delta": [
+        -72,
+        0,
+        0,
+        8
+      ],
+      "gold_sum": 232,
+      "elected_sum": 296
+    },
+    {
+      "row": 9,
+      "elected_id": 1092,
+      "gold": [
+        96,
+        96,
+        56,
+        8
+      ],
+      "elected": [
+        168,
+        96,
+        8,
+        0
+      ],
+      "delta": [
+        -72,
+        0,
+        48,
+        8
+      ],
+      "gold_sum": 256,
+      "elected_sum": 272
+    },
+    {
+      "row": 10,
+      "elected_id": 1449,
+      "gold": [
+        96,
+        96,
+        24,
+        8
+      ],
+      "elected": [
+        168,
+        96,
+        24,
+        8
+      ],
+      "delta": [
+        -72,
+        0,
+        0,
+        0
+      ],
+      "gold_sum": 224,
+      "elected_sum": 296
+    },
+    {
+      "row": 11,
+      "elected_id": 1092,
+      "gold": [
+        96,
+        96,
+        56,
+        8
+      ],
+      "elected": [
+        168,
+        96,
+        8,
+        0
+      ],
+      "delta": [
+        -72,
+        0,
+        48,
+        8
+      ],
+      "gold_sum": 256,
+      "elected_sum": 272
+    }
+  ],
+  "margin_type": "gold minus elected in learned count units",
+  "bounds": {
+    "min": 16,
+    "max": 88
+  },
+  "strict_gold_losses": 12,
+  "equal_count_ties": 0,
+  "short_banks_for_gold": 0,
+  "short_banks_for_elected": 12,
+  "long_banks_for_gold": 6,
+  "long_banks_for_elected": 3
+}

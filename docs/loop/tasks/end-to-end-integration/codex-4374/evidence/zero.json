@@ -1,0 +1,827 @@
+{
+  "endpoint": "zero",
+  "rows": 16,
+  "native_release_parity": 16,
+  "native_first_free_match": 8,
+  "native_exact_through_eos": 8,
+  "by_instruction": [
+    {
+      "instruction": "continue",
+      "rows": 8,
+      "native_first_free_match": 0,
+      "native_exact_through_eos": 0
+    },
+    {
+      "instruction": "stop",
+      "rows": 8,
+      "native_first_free_match": 8,
+      "native_exact_through_eos": 8
+    }
+  ],
+  "scripted_reference_correct_first_free": 16,
+  "scripted_reference_swapped_first_free": 0,
+  "scripted_reference_correct_exact": 16,
+  "scripted_reference_swapped_exact": 0,
+  "native_release_flips": 0,
+  "pairs_with_distinct_state_words_before": 8,
+  "pairs_with_distinct_state_words_after": 8,
+  "pairs_with_distinct_token_counts": 8,
+  "native_pairs_both_first_free_match": 0,
+  "native_pairs_both_exact_through_eos": 0,
+  "pairs": [
+    {
+      "pair": 1,
+      "stop_id": 1,
+      "continue_id": 1,
+      "release_flip": false,
+      "before_state_words_differ": true,
+      "after_state_words_differ": true,
+      "before_token_count_differs": true,
+      "both_first_free_match": false,
+      "both_exact_through_eos": false
+    },
+    {
+      "pair": 2,
+      "stop_id": 1,
+      "continue_id": 1,
+      "release_flip": false,
+      "before_state_words_differ": true,
+      "after_state_words_differ": true,
+      "before_token_count_differs": true,
+      "both_first_free_match": false,
+      "both_exact_through_eos": false
+    },
+    {
+      "pair": 3,
+      "stop_id": 1,
+      "continue_id": 1,
+      "release_flip": false,
+      "before_state_words_differ": true,
+      "after_state_words_differ": true,
+      "before_token_count_differs": true,
+      "both_first_free_match": false,
+      "both_exact_through_eos": false
+    },
+    {
+      "pair": 4,
+      "stop_id": 1,
+      "continue_id": 1,
+      "release_flip": false,
+      "before_state_words_differ": true,
+      "after_state_words_differ": true,
+      "before_token_count_differs": true,
+      "both_first_free_match": false,
+      "both_exact_through_eos": false
+    },
+    {
+      "pair": 5,
+      "stop_id": 1,
+      "continue_id": 1,
+      "release_flip": false,
+      "before_state_words_differ": true,
+      "after_state_words_differ": true,
+      "before_token_count_differs": true,
+      "both_first_free_match": false,
+      "both_exact_through_eos": false
+    },
+    {
+      "pair": 6,
+      "stop_id": 1,
+      "continue_id": 1,
+      "release_flip": false,
+      "before_state_words_differ": true,
+      "after_state_words_differ": true,
+      "before_token_count_differs": true,
+      "both_first_free_match": false,
+      "both_exact_through_eos": false
+    },
+    {
+      "pair": 7,
+      "stop_id": 1,
+      "continue_id": 1,
+      "release_flip": false,
+      "before_state_words_differ": true,
+      "after_state_words_differ": true,
+      "before_token_count_differs": true,
+      "both_first_free_match": false,
+      "both_exact_through_eos": false
+    },
+    {
+      "pair": 8,
+      "stop_id": 1,
+      "continue_id": 1,
+      "release_flip": false,
+      "before_state_words_differ": true,
+      "after_state_words_differ": true,
+      "before_token_count_differs": true,
+      "both_first_free_match": false,
+      "both_exact_through_eos": false
+    }
+  ],
+  "per_row": [
+    {
+      "condition": "stop",
+      "id": 1,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": true,
+        "expected_release_id": 1,
+        "first_free_match": true,
+        "first_wrong": null,
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 1,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 63,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 1
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 439,
+            "expected_id": 1,
+            "offset": 12
+          },
+          "release_id": 439
+        }
+      },
+      "state_after_release_feedback_sha256": "47ecd1b497936a251e2ed9a1c678c724c512b6458e3582d243f5851b629ba237",
+      "state_after_words_sha256": "238c385b62755b6daca283f04a27bf9c409529661448f91861a799aaa0fde438",
+      "state_before_release_feedback_sha256": "8f678fe1512e62af40703036096547b523af7058818fc3317a4c32045a9d57cd",
+      "state_before_words_sha256": "acb2fc99ce4c871f54c6e29fe4d31059977ea6ce6681c9c13398e4886a3c934d",
+      "tokens_seen_after": 63,
+      "tokens_seen_before": 62
+    },
+    {
+      "condition": "continue",
+      "id": 2,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": false,
+        "expected_release_id": 439,
+        "first_free_match": false,
+        "first_wrong": {
+          "actual_id": 1,
+          "expected_id": 439,
+          "offset": 12
+        },
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 1,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 69,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 439
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 1,
+            "expected_id": 439,
+            "offset": 12
+          },
+          "release_id": 1
+        }
+      },
+      "state_after_release_feedback_sha256": "b84fd42fcaf966e969b1e1986d5d8d936301e6ab88502c3c93c651880c6c71ca",
+      "state_after_words_sha256": "f3fbbad5f894f75784fe3d4be0b78fbf108958099510ecadcd4626b662245528",
+      "state_before_release_feedback_sha256": "473920e6eb35b875064600575c254ad8c3bebfb043d228a19dc0560c442ad7ea",
+      "state_before_words_sha256": "b628727c34458ce5f699877fd4c668a7cb183c8ad3df841af3b3d8f473ecf183",
+      "tokens_seen_after": 69,
+      "tokens_seen_before": 68
+    },
+    {
+      "condition": "stop",
+      "id": 3,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": true,
+        "expected_release_id": 1,
+        "first_free_match": true,
+        "first_wrong": null,
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 2,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 63,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 1
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 439,
+            "expected_id": 1,
+            "offset": 12
+          },
+          "release_id": 439
+        }
+      },
+      "state_after_release_feedback_sha256": "230ab7d8efd97edf73141d20451d199ab89639d1c740fd6fe6b24126f004adad",
+      "state_after_words_sha256": "2aa329e2691d6b32ac62ef7dda6a44ae882df1fa6b547c19e7ed60ed59fc7daa",
+      "state_before_release_feedback_sha256": "e4f032681c2cf29c86cdc83247036d36aa8081db4c62b49b8811a6ec1916f74e",
+      "state_before_words_sha256": "e13557f91280d575accc507bc7f1de57b629b38f6de52a28dc4b3d04aeb7b93c",
+      "tokens_seen_after": 63,
+      "tokens_seen_before": 62
+    },
+    {
+      "condition": "continue",
+      "id": 4,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": false,
+        "expected_release_id": 439,
+        "first_free_match": false,
+        "first_wrong": {
+          "actual_id": 1,
+          "expected_id": 439,
+          "offset": 12
+        },
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 2,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 72,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 439
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 1,
+            "expected_id": 439,
+            "offset": 12
+          },
+          "release_id": 1
+        }
+      },
+      "state_after_release_feedback_sha256": "b7fda0d528fe171518eeb1eafa90f4d2078519d0442734bca5aa5a5f0e153ad3",
+      "state_after_words_sha256": "b65621fb336a57c2b6e92e869061b5c5982f2cf00472e51e19b990bf9be09fa6",
+      "state_before_release_feedback_sha256": "a8f7473ca318d55a1ace88d02f40b06f733d45b7081b513ffcb38177594708a1",
+      "state_before_words_sha256": "34abcd83cb26b693b80fcd8c52c55f494d8a570714e5b6c3a558f3655ec9ed4e",
+      "tokens_seen_after": 72,
+      "tokens_seen_before": 71
+    },
+    {
+      "condition": "stop",
+      "id": 5,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": true,
+        "expected_release_id": 1,
+        "first_free_match": true,
+        "first_wrong": null,
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 3,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 63,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 1
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 439,
+            "expected_id": 1,
+            "offset": 12
+          },
+          "release_id": 439
+        }
+      },
+      "state_after_release_feedback_sha256": "656e4ae7ef695ffb2fe9476def19345ae5fdabc5b9f2e721708235759a438905",
+      "state_after_words_sha256": "c4a85975228ebb538d2bba2cc7bd11e1fe33d302200fa38d5f049161f6353887",
+      "state_before_release_feedback_sha256": "78354f50a6e5159543cb70848d6c7efd5de4c9588c53d48c5e4d97b877aee8a8",
+      "state_before_words_sha256": "fe9b104bec00e8d9c5905b3dd30b595fa4754e3b8914d18a90b027a9ba1a85b5",
+      "tokens_seen_after": 63,
+      "tokens_seen_before": 62
+    },
+    {
+      "condition": "continue",
+      "id": 6,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": false,
+        "expected_release_id": 439,
+        "first_free_match": false,
+        "first_wrong": {
+          "actual_id": 1,
+          "expected_id": 439,
+          "offset": 12
+        },
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 3,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 69,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 439
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 1,
+            "expected_id": 439,
+            "offset": 12
+          },
+          "release_id": 1
+        }
+      },
+      "state_after_release_feedback_sha256": "0d83d3b792e314c77e68a5048ac5e3ef5be769f9422b5e7adbb7be8de1739783",
+      "state_after_words_sha256": "508920458689385a75c3efbb64d83471b4bfe7e711d31f228c3659761b8f17a4",
+      "state_before_release_feedback_sha256": "dca173cc27d3ca84bfb3d6a191de49d87045ba1d2b00e11323ba9ea8b31c8e05",
+      "state_before_words_sha256": "6f87cd5a6935c88964d27ff8836fd73949e33e9cf8fd3518d7a039258a39f6c4",
+      "tokens_seen_after": 69,
+      "tokens_seen_before": 68
+    },
+    {
+      "condition": "stop",
+      "id": 7,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": true,
+        "expected_release_id": 1,
+        "first_free_match": true,
+        "first_wrong": null,
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 4,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 63,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 1
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 439,
+            "expected_id": 1,
+            "offset": 12
+          },
+          "release_id": 439
+        }
+      },
+      "state_after_release_feedback_sha256": "ddfa4a4dd3d2e942ee5f95b5cdac3ed2a8fa08a63bd0cadc12f314c51dba45e9",
+      "state_after_words_sha256": "f8d07599601cfcec3ab2034814f4d749c6e2685c5a387903e1aa7299ac023064",
+      "state_before_release_feedback_sha256": "453498971f93048482777b7d9869c13ca1302fffb2f7961b5d7a57eb0497faf6",
+      "state_before_words_sha256": "3e8f829617e2ce124712f78457b45b5465495b28e925b3e952a5650a6b650eb9",
+      "tokens_seen_after": 63,
+      "tokens_seen_before": 62
+    },
+    {
+      "condition": "continue",
+      "id": 8,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": false,
+        "expected_release_id": 439,
+        "first_free_match": false,
+        "first_wrong": {
+          "actual_id": 1,
+          "expected_id": 439,
+          "offset": 12
+        },
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 4,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 72,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 439
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 1,
+            "expected_id": 439,
+            "offset": 12
+          },
+          "release_id": 1
+        }
+      },
+      "state_after_release_feedback_sha256": "95917bf8bf7988fcab7d73ba6c11b1cb06df9bc82fc68ec7534fb9923d8230f2",
+      "state_after_words_sha256": "3365af7b25fbba85fb8cfaca509824da6defef2a7a66489abf4b6550635f7e33",
+      "state_before_release_feedback_sha256": "381f7a1404021fe3009abe4f22a8ecf2e5ab13d1b557307f4b570b33180e4bdc",
+      "state_before_words_sha256": "a78d38cc49cb04c341361a1cacd57a97dc4c1c9808859faaa6d6118118ec3b19",
+      "tokens_seen_after": 72,
+      "tokens_seen_before": 71
+    },
+    {
+      "condition": "stop",
+      "id": 9,
+      "native": {
+        "emitted_count": 14,
+        "exact_through_eos": true,
+        "expected_release_id": 1,
+        "first_free_match": true,
+        "first_wrong": null,
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 5,
+      "release_offset": 13,
+      "release_parity": true,
+      "release_position": 70,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 1
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 598,
+            "expected_id": 1,
+            "offset": 13
+          },
+          "release_id": 598
+        }
+      },
+      "state_after_release_feedback_sha256": "20ed1c9b07d269d67b736421b7b344b17334a613d1fe38a9475f5620038877b9",
+      "state_after_words_sha256": "f9f62c97d7f78c2271561b8baf6e3780a2efc4f4b28d3ee4aa66c1cc509666da",
+      "state_before_release_feedback_sha256": "84e72e9af23caea4a2d6eb01f3f2885bc7f35832a37752bb5d755a0cfb204799",
+      "state_before_words_sha256": "a05924b530ca48067c4e734c2f294e407b6f04e0f52220aaf3058caf82aae00c",
+      "tokens_seen_after": 70,
+      "tokens_seen_before": 69
+    },
+    {
+      "condition": "continue",
+      "id": 10,
+      "native": {
+        "emitted_count": 14,
+        "exact_through_eos": false,
+        "expected_release_id": 598,
+        "first_free_match": false,
+        "first_wrong": {
+          "actual_id": 1,
+          "expected_id": 598,
+          "offset": 13
+        },
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 5,
+      "release_offset": 13,
+      "release_parity": true,
+      "release_position": 76,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 598
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 1,
+            "expected_id": 598,
+            "offset": 13
+          },
+          "release_id": 1
+        }
+      },
+      "state_after_release_feedback_sha256": "0e814231ad386c28642ac9a2a7e8598c74956c43ac8b9df5db306b24d04e2dc2",
+      "state_after_words_sha256": "3203b90ae9d7cf91759c8b88cd5880151f16d551ecbcef201635f9970827c476",
+      "state_before_release_feedback_sha256": "67750dbb3f90860607e746ccf4ccadab018062d39769fe2fa496104fb5201d97",
+      "state_before_words_sha256": "7276a93299d141ea84d65b5eb1855ca6405eaa3c1d411e53a18b91db68d60d4e",
+      "tokens_seen_after": 76,
+      "tokens_seen_before": 75
+    },
+    {
+      "condition": "stop",
+      "id": 11,
+      "native": {
+        "emitted_count": 14,
+        "exact_through_eos": true,
+        "expected_release_id": 1,
+        "first_free_match": true,
+        "first_wrong": null,
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 6,
+      "release_offset": 13,
+      "release_parity": true,
+      "release_position": 70,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 1
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 598,
+            "expected_id": 1,
+            "offset": 13
+          },
+          "release_id": 598
+        }
+      },
+      "state_after_release_feedback_sha256": "6ac9a30d4688c1f7082aef1efd9b45386c4d8f4912a814d9683583e91de4d97b",
+      "state_after_words_sha256": "deafb3af449cdfecd1089a8cee72471d1f172990d58adda5654705f17f7c588e",
+      "state_before_release_feedback_sha256": "08b072b6c707b50566c66e4a37ccc650d65039d8806e3e7f81e90576f87c21eb",
+      "state_before_words_sha256": "178e32d984d171dffe7e990f7039547a61f2011b9dc5ea1e88dcd6ac713033d0",
+      "tokens_seen_after": 70,
+      "tokens_seen_before": 69
+    },
+    {
+      "condition": "continue",
+      "id": 12,
+      "native": {
+        "emitted_count": 14,
+        "exact_through_eos": false,
+        "expected_release_id": 598,
+        "first_free_match": false,
+        "first_wrong": {
+          "actual_id": 1,
+          "expected_id": 598,
+          "offset": 13
+        },
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 6,
+      "release_offset": 13,
+      "release_parity": true,
+      "release_position": 79,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 598
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 1,
+            "expected_id": 598,
+            "offset": 13
+          },
+          "release_id": 1
+        }
+      },
+      "state_after_release_feedback_sha256": "d1fbd7529ee89c43f72c06301a98d467c16fb2816163e7bcf44b1fd97f57e3ec",
+      "state_after_words_sha256": "02fd6a4ee7b97b61eb06369111452c6c36f539c8486c314699df0ebf61cc4741",
+      "state_before_release_feedback_sha256": "de880c42de37699cb961a64cfd0c9c7281e8a13ee8b783c36937075c5eaa3375",
+      "state_before_words_sha256": "ee5777f5fbeab63718416f002ee8ab731421c62dab066bef592ee6f342f368b8",
+      "tokens_seen_after": 79,
+      "tokens_seen_before": 78
+    },
+    {
+      "condition": "stop",
+      "id": 13,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": true,
+        "expected_release_id": 1,
+        "first_free_match": true,
+        "first_wrong": null,
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 7,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 65,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 1
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 841,
+            "expected_id": 1,
+            "offset": 12
+          },
+          "release_id": 841
+        }
+      },
+      "state_after_release_feedback_sha256": "948381424b5b5837d368cbafdf5602b61ab55305c034534a2e66c5237f5cb3d8",
+      "state_after_words_sha256": "b83b2e70a73fc9a20df08a0607d727f4ee8ca08f51c2d7d697f2fb6fbc2705b1",
+      "state_before_release_feedback_sha256": "2e97a72074ced1968c435ed61112e0d4d4486c0c328f0c684d904322feb42f82",
+      "state_before_words_sha256": "9eeac2511ac3f0f5f9b0b887b26adc906bf1474c9cabf2cbd078b59d2a0afaac",
+      "tokens_seen_after": 65,
+      "tokens_seen_before": 64
+    },
+    {
+      "condition": "continue",
+      "id": 14,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": false,
+        "expected_release_id": 841,
+        "first_free_match": false,
+        "first_wrong": {
+          "actual_id": 1,
+          "expected_id": 841,
+          "offset": 12
+        },
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 7,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 71,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 841
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 1,
+            "expected_id": 841,
+            "offset": 12
+          },
+          "release_id": 1
+        }
+      },
+      "state_after_release_feedback_sha256": "6a56e811cf1692e857dd1491d5974c41af9003611f6fbc550465fcfc8ada76fb",
+      "state_after_words_sha256": "92fe7d688fbd672ed2c9066fa55dc10856db4f89ca7f822067cdbe835f4a1f4c",
+      "state_before_release_feedback_sha256": "30c0a1c3f97e51c9b5a9b24f8a46959de202012deb7164c59a2803bd5ebb4bcf",
+      "state_before_words_sha256": "dbcc38f993fb2d9485975b0e8444a8b6c7953dec662f2fe14d58daae3a076615",
+      "tokens_seen_after": 71,
+      "tokens_seen_before": 70
+    },
+    {
+      "condition": "stop",
+      "id": 15,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": true,
+        "expected_release_id": 1,
+        "first_free_match": true,
+        "first_wrong": null,
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 8,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 65,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 1
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 841,
+            "expected_id": 1,
+            "offset": 12
+          },
+          "release_id": 841
+        }
+      },
+      "state_after_release_feedback_sha256": "fe02c2b2e4fd85ca112510b983552e60a4d337d2faf38ddaef96fa66016e9e27",
+      "state_after_words_sha256": "60e7e5877b5cb3ad6c7d0ecae812e58b135e3c8b36591eb923675fa171f57e82",
+      "state_before_release_feedback_sha256": "800de88b47f74dc2d213621c2957d390c03f94230cdf021325aefde2ef9f270a",
+      "state_before_words_sha256": "b38eebb5492a847d547440c2d4282418855dd1e1be30f7b594766d65c19a3703",
+      "tokens_seen_after": 65,
+      "tokens_seen_before": 64
+    },
+    {
+      "condition": "continue",
+      "id": 16,
+      "native": {
+        "emitted_count": 13,
+        "exact_through_eos": false,
+        "expected_release_id": 841,
+        "first_free_match": false,
+        "first_wrong": {
+          "actual_id": 1,
+          "expected_id": 841,
+          "offset": 12
+        },
+        "release_id": 1,
+        "stop": "eos"
+      },
+      "pair": 8,
+      "release_offset": 12,
+      "release_parity": true,
+      "release_position": 74,
+      "scripted_reference": {
+        "correct": {
+          "exact_with_eos_marker": true,
+          "first_free_match": true,
+          "first_wrong": null,
+          "release_id": 841
+        },
+        "execution": "comparison_only",
+        "swapped": {
+          "exact_with_eos_marker": false,
+          "first_free_match": false,
+          "first_wrong": {
+            "actual_id": 1,
+            "expected_id": 841,
+            "offset": 12
+          },
+          "release_id": 1
+        }
+      },
+      "state_after_release_feedback_sha256": "4f148db898452ab41a4feab7c70a7e947d9de34a75b4fdc11617f53f228a7f52",
+      "state_after_words_sha256": "dc6928f4a5dc920f8da3e7969b02a367a375458b07fe6a217d79ede9847ba74d",
+      "state_before_release_feedback_sha256": "6a8dd4f882acf8b388ca5866f5301e79ec8c824a71c274d32a8f12e4344461cd",
+      "state_before_words_sha256": "02b985ece485313ae3f61d6264b895df7b83cbb2e7f23fd0ab8bdb1239cff018",
+      "tokens_seen_after": 74,
+      "tokens_seen_before": 73
+    }
+  ]
+}

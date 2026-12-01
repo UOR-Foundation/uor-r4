@@ -1,0 +1,497 @@
+{
+  "schema": "uor-r4.4411-squad-supply-staging/1",
+  "source_sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "history_registry_sha256": "facdceb8109aa29a7569f1378a414aadb47a625aa074f94558acbacaaa4bc3d7",
+  "historical_axes": [
+    "article",
+    "question_id",
+    "question_text",
+    "passage_sha256",
+    "window_16_words"
+  ],
+  "historical_counts": [
+    57,
+    1906,
+    1673,
+    555,
+    153869
+  ],
+  "counts": {
+    "eligible_pairs": 8257,
+    "historical_articles_excluded": 86,
+    "source_articles": 442,
+    "year_edit_pairs_examined": 9678
+  },
+  "history": [
+    {
+      "added": [
+        25,
+        260,
+        260,
+        130,
+        0
+      ],
+      "bytes": 317693,
+      "family": "4329-fit",
+      "kind": "identity",
+      "sha256": "5a37a98929535b0a829c7b4bb50146fc7dece1650a652d947dbc2f83456cbe88"
+    },
+    {
+      "added": [
+        29,
+        400,
+        400,
+        200,
+        0
+      ],
+      "bytes": 487418,
+      "family": "4329-reserve",
+      "kind": "identity",
+      "sha256": "57793063de27562f98dc73154196dcc5e80c72b331d2dbb78ec489fb00906e7a"
+    },
+    {
+      "added": [
+        3,
+        50,
+        50,
+        25,
+        0
+      ],
+      "bytes": 60007,
+      "family": "4329-dev",
+      "kind": "identity",
+      "sha256": "138f8f469db26a70dca57aaf22b2c3d29a0be45d6e8bb9a14016dd9fea8b2dbf"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 4318,
+      "family": "4383-articles",
+      "kind": "identity",
+      "sha256": "6a5fc9aea656f8750766760c1c752d97d51c2e43a529dce52d7178ec4530ea6f"
+    },
+    {
+      "added": [
+        0,
+        572,
+        0,
+        0,
+        0
+      ],
+      "bytes": 703885,
+      "family": "4383-questions",
+      "kind": "identity",
+      "sha256": "c3bb6a0d086fcbbee8168a6ad754263b59b5facf22b46ecac485537bb563dec7"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        5753
+      ],
+      "bytes": 125873,
+      "family": "4383-prompts",
+      "kind": "text",
+      "sha256": "3e867f85e9fd569862fa663cc6dba640b321f8734d996f41061565df846f326e"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 86263,
+      "family": "4402-squad-truth",
+      "kind": "identity",
+      "sha256": "fdc1ef40d8390f7d7de244f0eed5376ebf93cd548dfc22431b88dc8ce8761e21"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 150894,
+      "family": "4402-squad-prompts",
+      "kind": "text",
+      "sha256": "32e23b0abef62706752d19f3affc2565922ab1bc1de8e863c1dc95eac1b8c360"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        2252
+      ],
+      "bytes": 62658,
+      "family": "4402-donor-prompts",
+      "kind": "text",
+      "sha256": "62fc38a08b94cd912fe25afbf3ef78691f40cf7f52c2d0a46a73398b5f3125ff"
+    },
+    {
+      "added": [
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      "bytes": 3558,
+      "family": "4404-crossover-keys",
+      "kind": "identity",
+      "sha256": "c9ff17da79b96507b869392dd149c9222cd4c14296efe4ab5e8f232b47ed8097"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        54
+      ],
+      "bytes": 15546,
+      "family": "4404-crossover",
+      "kind": "text",
+      "sha256": "7a1bb25926c7e6b4fca04bdadc7e0c83b70e418c223d5378c4b807afa12745c6"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "bytes": 1742,
+      "family": "4407-editorial",
+      "kind": "text",
+      "sha256": "fdf550806d80059cfcc203bf9b3570f113bab35fad07d95957825a826d1268e4"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        83
+      ],
+      "bytes": 2906,
+      "family": "4408-editorial",
+      "kind": "text",
+      "sha256": "f71cc561094f542b3da36a50ba14f3be00e3e363d64c42b5a9ec26c9ff284d75"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        93
+      ],
+      "bytes": 2626,
+      "family": "4409-editorial",
+      "kind": "text",
+      "sha256": "bb50f0fdaf4e44448af1c66f5757283fe04dd4ea37bb48383a71e4d79831c67e"
+    },
+    {
+      "added": [
+        0,
+        424,
+        0,
+        0,
+        0
+      ],
+      "bytes": 276486,
+      "family": "4312-factual-preview",
+      "kind": "text",
+      "sha256": "021f4c1fe8e10884ecaa3cb3b67ed290356fb520595cc87a5c5f7b601e70d9f9"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        604
+      ],
+      "bytes": 13595,
+      "family": "4313-retained-preview",
+      "kind": "text",
+      "sha256": "a2220b5cba5d19c1c3861960f62a109c18f45109f0c990b628ad2bdc40eedac7"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        53
+      ],
+      "bytes": 10768,
+      "family": "4314-derived-preview",
+      "kind": "text",
+      "sha256": "de5a7dcd1b7185c2df230577e542a5cad86e5828b3df371a5dbd559345381e01"
+    },
+    {
+      "added": [
+        0,
+        0,
+        933,
+        0,
+        17950
+      ],
+      "bytes": 547848,
+      "family": "4315-derived-preview",
+      "kind": "text",
+      "sha256": "f6fa34deda5c4ef8b540d105f4305d8c79cdf985c079fd0a359760f9ee4f9385"
+    },
+    {
+      "added": [
+        0,
+        200,
+        0,
+        200,
+        0
+      ],
+      "bytes": 441641,
+      "family": "4352-first",
+      "kind": "identity",
+      "sha256": "483bf82f99e7ba454986726abc98b9bdee66b0df230b6a2c089a862dd364feee"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 441641,
+      "family": "4352-second",
+      "kind": "identity",
+      "sha256": "483bf82f99e7ba454986726abc98b9bdee66b0df230b6a2c089a862dd364feee"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 29571,
+      "family": "4360-source-keys",
+      "kind": "identity",
+      "sha256": "d6dd93ab4cbacf4eb6ea6fdaf42e5264dda4a325b78c14f2fcf038c9485adfb7"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        1596
+      ],
+      "bytes": 38438,
+      "family": "4363-coqa-strict",
+      "kind": "text",
+      "sha256": "8d6f770bd4ad4a55440d2962759c373523a02c7985bb1bbab8e294adf1a9484a"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        37547
+      ],
+      "bytes": 916332,
+      "family": "4363-coqa-target",
+      "kind": "text",
+      "sha256": "634c44914e3a6316a0cf3146bb64340220da3a4aebb85d632e0c0614772cb411"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        73913
+      ],
+      "bytes": 1606689,
+      "family": "4363-quac-released",
+      "kind": "text",
+      "sha256": "a268cd3fed9f327b3f7c1a105a3341b0a08513d1328ab72d5e3ec44d0896bbd7"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 546763,
+      "family": "4372-quac-released",
+      "kind": "text",
+      "sha256": "23ee79414e0b8dca87cd3c81df8e71e2d5077973908f2ee77afac4b8cfffc92c"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        2581
+      ],
+      "bytes": 104156,
+      "family": "4329-fit-prompts",
+      "kind": "text",
+      "sha256": "c248dcc6b924561180488bfb03a5e086038cae25c1e44a1b6bb39787f7ee8ab9"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        9317
+      ],
+      "bytes": 156600,
+      "family": "4329-reserve-prompts",
+      "kind": "text",
+      "sha256": "18aa8bd22906387705d73761dea2482802dfcb49978721b675d8f6a5588f8341"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        1227
+      ],
+      "bytes": 19575,
+      "family": "4329-dev-prompts",
+      "kind": "text",
+      "sha256": "a0639001d100f3c5a79545f0267c04e44981676ea847dcfd6d4a55d4efd95149"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 75128,
+      "family": "4332-natural",
+      "kind": "text",
+      "sha256": "fef15cfaa74c3df564f3979291fb3e22896fad0b4829e24e6a1395b71ae16694"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 76105,
+      "family": "4398-fit",
+      "kind": "text",
+      "sha256": "eb0509c17c12d4183d647070ee7da4444e66c55cddd0495fc07371e8b8389d9d"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bytes": 74958,
+      "family": "4398-dev",
+      "kind": "text",
+      "sha256": "59ee46fbc35a6f7102876cf3f56d19348d8981f56a214c2fae78755c0e04524c"
+    },
+    {
+      "added": [
+        0,
+        0,
+        25,
+        0,
+        0
+      ],
+      "bytes": 29594,
+      "family": "4398-truth",
+      "kind": "identity",
+      "sha256": "31668f0d00cde23891d0344d1202e34525c1a44bb9ac07cf74187fc200c11741"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        296
+      ],
+      "bytes": 149810,
+      "family": "4407-ordinary-dev",
+      "kind": "text",
+      "sha256": "4285e72459902edbec58823a49aa7a93b406d8aa97a1f4634ffb127d9c2c8162"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        323
+      ],
+      "bytes": 199978,
+      "family": "4408-ordinary-dev",
+      "kind": "text",
+      "sha256": "c1ad4142dbb68301d455610579f529b88ffab78379acc4ee7faff7ced104ce00"
+    },
+    {
+      "added": [
+        0,
+        0,
+        0,
+        0,
+        217
+      ],
+      "bytes": 193790,
+      "family": "4409-ordinary-dev",
+      "kind": "text",
+      "sha256": "8e55d44a0d1e5e11c59607da9b82a07f6a1539a351d8a6337521fdf6531c9df5"
+    }
+  ],
+  "editorial_veto_count": 37,
+  "editorial_sha256": "cdd461645ab0faf6a41e32fe08e3d5d32d587554b03f71876229ca5cf004d8c2",
+  "train_confirmed": 24,
+  "transfer_confirmed": 50,
+  "train_articles_by_edited_position": [
+    12,
+    12
+  ],
+  "transfer_articles_by_edited_position": [
+    25,
+    25
+  ],
+  "train_sha256": "b64ccfdf68a2440b86908b7f6de7fa2218f953a5a5f61a1f1669fb59f80254a0",
+  "complete_mechanical_roster": true
+}

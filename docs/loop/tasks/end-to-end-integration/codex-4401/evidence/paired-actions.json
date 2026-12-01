@@ -1,0 +1,590 @@
+[
+  {
+    "tape": "exchanged-dev-supplied",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 32,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "exchanged-dev-unassisted",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 15,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 13,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 2,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 8,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 7,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "exchanged-fit-supplied",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 32,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "exchanged-fit-unassisted",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 2,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 2,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 2,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "frozen-dev-supplied",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 32,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "frozen-dev-unassisted",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 0,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "frozen-fit-supplied",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 32,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "frozen-fit-unassisted",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 0,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 0,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "true-dev-supplied",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 32,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "true-dev-unassisted",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 7,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 6,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 1,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 3,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 4,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "true-fit-supplied",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 32,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 16,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  },
+  {
+    "tape": "true-fit-unassisted",
+    "all": {
+      "pairs": 32,
+      "pairs_with_both_openings": 14,
+      "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+      "requested_stop_and_exact_successor_given_both_openings": 0
+    },
+    "by_color": [
+      {
+        "color": "blue",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 13,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "color": "red",
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 1,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ],
+    "by_assignment": [
+      {
+        "assignment": 0,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 8,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      },
+      {
+        "assignment": 1,
+        "counts": {
+          "pairs": 16,
+          "pairs_with_both_openings": 6,
+          "requested_stop_and_any_valid_continuation_given_both_openings": 0,
+          "requested_stop_and_exact_successor_given_both_openings": 0
+        }
+      }
+    ]
+  }
+]

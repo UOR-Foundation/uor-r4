@@ -43,6 +43,8 @@ pub struct LexicalHead {
 #[derive(Debug, Serialize)]
 pub struct LexicalChoice {
     pub carry_code: Option<u16>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effective_carry_code: Option<u16>,
     pub token: u16,
     pub prior_q48: u64,
     pub score_q48: i64,
@@ -53,6 +55,14 @@ pub struct LexicalChoice {
 }
 
 impl LexicalHead {
+    /// Construct from the signed writer words in a verified combined artifact.
+    pub fn from_snapped_words(words: [i16; WEIGHT_WORDS]) -> Self {
+        Self {
+            weights: Weights::from_words(words),
+            addressing: Addressing::Geometry(P4LexicalCarry::Snapped),
+        }
+    }
+
     /// Bind the same signed word layout to a P4 state and explicit address operator.
     pub fn encode_bound(
         state: [u8; 32],
@@ -189,6 +199,34 @@ impl LexicalHead {
         prefix: &[u16],
         priors: &[u64],
     ) -> Result<LexicalChoice> {
+        self.elect(trunk, prefix, priors, None, false)
+    }
+
+    /// Elect over the full vocabulary after optionally transporting the reply carry.
+    /// The caller authenticates the source position and computes its inclusive carry once.
+    pub fn commit_source_conditioned(
+        &self,
+        trunk: &IntegerDiscreteModel,
+        prefix: &[u16],
+        priors: &[u64],
+        source_carry: Option<u16>,
+    ) -> Result<LexicalChoice> {
+        if self.addressing != Addressing::Geometry(P4LexicalCarry::Snapped) {
+            return Err(invalid(
+                "source conditioning requires the snapped lexical head",
+            ));
+        }
+        self.elect(trunk, prefix, priors, source_carry, true)
+    }
+
+    fn elect(
+        &self,
+        trunk: &IntegerDiscreteModel,
+        prefix: &[u16],
+        priors: &[u64],
+        source_carry: Option<u16>,
+        trace_effective: bool,
+    ) -> Result<LexicalChoice> {
         if prefix.is_empty()
             || prefix.len() > 2048
             || priors.len() != trunk.codebook_roots.len()
@@ -218,7 +256,13 @@ impl LexicalHead {
                 (None, Some(OrderedPrefix::new(prefix)?))
             }
         };
-        let carry = carry_code.map(Carry::from_packed);
+        let effective = match (source_carry, carry_code) {
+            (Some(source), Some(current)) => {
+                Some(super::lexical::source_transport_carry(source, current))
+            }
+            _ => carry_code,
+        };
+        let carry = effective.map(Carry::from_packed);
         let addresses = |id: usize| -> Result<([u16; 4], Option<u16>)> {
             if let Some(ordered) = &ordered_prefix {
                 let slots = if self.addressing == Addressing::MatchedOrdered {
@@ -254,6 +298,7 @@ impl LexicalHead {
         let (addresses, extra_address) = addresses(token)?;
         Ok(LexicalChoice {
             carry_code,
+            effective_carry_code: if trace_effective { effective } else { None },
             token: token as u16,
             prior_q48: priors[token],
             score_q48: best,

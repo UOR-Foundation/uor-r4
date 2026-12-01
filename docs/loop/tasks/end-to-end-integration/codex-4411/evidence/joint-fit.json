@@ -1,0 +1,20 @@
+{
+  "allowed_words": 18432,
+  "arm": "joint",
+  "artifact_bytes": 21734468,
+  "changed_key_value_query_diag_shear": [
+    1022,
+    4096,
+    1024,
+    5118,
+    1022,
+    4096
+  ],
+  "checkpoint_sha256": "e77f2011e4d991eeb399dcd70694e585940aff61ae0b044727a032b5efe528c9",
+  "finite": false,
+  "finite_original_id_comparisons": null,
+  "parent_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "protected_bytes_and_moments_verified": true,
+  "steps": 768,
+  "supervised_ids": 20928
+}

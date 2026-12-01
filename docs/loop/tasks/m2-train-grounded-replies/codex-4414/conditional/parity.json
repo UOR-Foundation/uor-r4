@@ -1,0 +1,14 @@
+{
+  "device_members_sha256": "ff00c9261e823182d67dd445f81739b4f7963de1ef834e667e18e9af44a53f3b",
+  "fit_sha256": "ec2433322b0060cab7a58ccdeeea65931db75de0535f6a0629dae345ee4b4bd9",
+  "go_sha256": "54877c4b978720b966bbba6dd8b487aa7be639ce88e6c5d74eefd88307df477e",
+  "observations": 72,
+  "ordinary_free_generation": false,
+  "p4_sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776",
+  "p4_state_sha256": "368033364f68ec16523735adf71b036b56902c5a9e9a816e6146a85a2874e778",
+  "packet_sha256": "dd8b3295894912ac66e4fb0073457e6cdab4ba33f1416f1e14128624908f8299",
+  "physically_cross_checked": true,
+  "schema": "uor-r4.4414-p4-independent-candidate-host/1",
+  "scope": "conditional-oracle-prefix-only",
+  "shared_response_ids": 4
+}

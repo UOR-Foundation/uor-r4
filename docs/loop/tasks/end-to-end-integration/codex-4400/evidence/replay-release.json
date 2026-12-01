@@ -1,0 +1,49 @@
+{
+  "schema": "uor-r4.4400-copy-release/1",
+  "client": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/writer-bin/v4-copy-release-client",
+    "sha256": "535b97ef00f826b7a6d7eadae9803e4b9ac3ee49a28271d47e58d7655202f579"
+  },
+  "chat": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/writer-byte-boundary/bin/uor-chat",
+    "sha256": "5c6ea7a4f7213a278ff2160bd748365a2154a9794f98b6718830a89aa172ee8f"
+  },
+  "checkpoint": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4398-fit.WLhbTp7V/fit/true/model.uorbfy04",
+    "sha256": "2189f4baf2bb03d8ec7f36aff449bfb51606ea3ce81ea0504c687bdc0f876820"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "cubin": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/ordinary.sm89.cubin",
+    "sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5"
+  },
+  "stock_capture": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4398-fit.WLhbTp7V/cold.dioVAsre/ordinary/true/capture.json",
+    "sha256": "d1e4492d2e004bf1e742e34dc17821b594be38d10700e4a08f4723b11d5de7c0"
+  },
+  "blind": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/panel/blind.jsonl",
+    "sha256": "da4d9a70d20fa510cb06e11c0e0f02f728e64dea6dd1faae4ac181fceb0585d8"
+  },
+  "grade": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/panel/grade.jsonl",
+    "sha256": "d86911fc20e03e20e5119bcd37a812d67ae066a7efc6b56cf326bbff38b32703"
+  },
+  "aligned": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/learn/results/select-correct.jsonl",
+    "sha256": "ecdf1b9c05d275ea821e60cd259aa79821ddf9e3b83a7c82ecbe3b7e90ac3f44"
+  },
+  "exchanged": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/learn/results/select-exchanged.jsonl",
+    "sha256": "82b79e6ed437c631992272f8355a9337684b742ae84427c9335fd911a57f5054"
+  },
+  "frozen": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/learn/results/select-no-update.jsonl",
+    "sha256": "ffa901248f9937213ec1c56b72536d6222311bba45089bca3df04b6173f18a23"
+  },
+  "messages_dir": "/mnt/plexpool/uor-r4-corpus/runs/codex-4398-fit.WLhbTp7V/panel/client",
+  "gpu_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41"
+}

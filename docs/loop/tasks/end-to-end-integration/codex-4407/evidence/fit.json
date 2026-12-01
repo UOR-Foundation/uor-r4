@@ -1,0 +1,30 @@
+[
+  {
+    "arm": "repeated",
+    "parent_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+    "checkpoint_sha256": "4f3059d95d71c5462293ab1cec9e33e03d4629a2581467e93bbb0615aaa042c5",
+    "cubin_sha256": "fa3afe5329aef1775171933676ecedcce1cf2fc28d579920b5793832863176eb",
+    "margin_q15": 8,
+    "sweeps": 256,
+    "positions": 54,
+    "strict_fit_positions_final": 54,
+    "strict_fit_positions_best": 54,
+    "coarse_changed_words": 8969,
+    "fine_changed_words": 23669,
+    "only_readout_words_changed": true
+  },
+  {
+    "arm": "diverse",
+    "parent_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+    "checkpoint_sha256": "928c8daa726eba39f9e44a32f37d9b2f37c168ef3fe8a2ad506aed3e81d942c3",
+    "cubin_sha256": "fa3afe5329aef1775171933676ecedcce1cf2fc28d579920b5793832863176eb",
+    "margin_q15": 8,
+    "sweeps": 256,
+    "positions": 54,
+    "strict_fit_positions_final": 51,
+    "strict_fit_positions_best": 52,
+    "coarse_changed_words": 9083,
+    "fine_changed_words": 26344,
+    "only_readout_words_changed": true
+  }
+]

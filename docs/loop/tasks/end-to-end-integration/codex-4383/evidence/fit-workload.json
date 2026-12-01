@@ -1,0 +1,14 @@
+{
+  "fit_schedule_sha256": "f6ae3c674b0c5af5730c4e856609aee21740028ccf4ce4c58b64f80bc5a7527f",
+  "ordinary_role_file_sha256": "3e867f85e9fd569862fa663cc6dba640b321f8734d996f41061565df846f326e",
+  "matched_pairs": 123,
+  "matched_questions": 246,
+  "matched_same_opening_id_pairs": 4,
+  "scored_questions": 287,
+  "tokens_in_ordinary_prefixes": 40494,
+  "largest_prefix_ids": 222,
+  "candidate_and_query_rows": 37911,
+  "carry_bytes_packed_i32": 77641728,
+  "planned_update_attempts_all_arms": 984,
+  "observed_model_evaluations": 0
+}

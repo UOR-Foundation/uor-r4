@@ -1,0 +1,18 @@
+{
+  "question_swap_pairs": 371,
+  "distinct_raw_question_carries": 371,
+  "trained_vs_frozen": [
+    {
+      "arm": "aligned",
+      "changed": 197,
+      "recovered": 4,
+      "lost": 1
+    },
+    {
+      "arm": "exchanged",
+      "changed": 198,
+      "recovered": 3,
+      "lost": 1
+    }
+  ]
+}

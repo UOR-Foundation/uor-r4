@@ -1,0 +1,61 @@
+--- grade.rs
++++ grade.rs
+@@ -128,21 +128,7 @@
+             h.update(word.to_le_bytes());
+         }
+         let feature_hash = hex::encode(h.finalize());
+-        let rival = r["wrong_occurrence"]["absolute_index"]
+-            .as_u64()
+-            .map(|x| x as usize);
+-        if let Some(j) = rival {
+-            assert_ne!(j, end);
+-            assert_eq!(prompt[j], next_src);
+-        }
+-        let mut modes = vec!["native", "aligned", "disabled"];
+-        if panel == "natural" && split != "train" {
+-            modes.push("exchanged");
+-        }
+-        if panel == "natural" && rival.is_some() {
+-            modes.push("wrong");
+-        }
+-        for mode in modes {
++        for mode in ["native", "aligned", "exchanged"] {
+             let rowdir = out.join(mode).join(format!("{id:04}"));
+             let trace = object(&rowdir.join("trace.json"));
+             let actual = ids(&trace["emitted"]);
+@@ -163,6 +149,7 @@
+             let mut emitted = proposal;
+             let mut effective = "native";
+             let mut elected = None;
++            let mut distances = None;
+             let mut authenticated = false;
+             if mode == "native" {
+                 assert!(trace["release_action"].is_null());
+@@ -183,14 +170,12 @@
+                 assert_eq!(decision["carry_i32le_sha256"], feature_hash);
+                 assert_eq!(decision["position"], prefix.len());
+                 assert_eq!(decision["native_id"], proposal);
++                distances =
++                    Some(json!({"eos":de,"advance":da,"advance_margin":(de as i64)-(da as i64)}));
+                 let name = ["eos", "advance", "abstain"][act];
+                 elected = Some(name);
+-                let claim = match mode {
+-                    "disabled" => None,
+-                    "wrong" => rival,
+-                    _ => Some(end),
+-                };
+-                authenticated = claim == Some(end);
++                let claim = Some(end);
++                authenticated = true;
+                 assert_eq!(decision["elected_action"], name);
+                 assert_eq!(decision["source_authenticated"], authenticated);
+                 assert_eq!(decision["claimed_source_index"], json!(claim));
+@@ -247,7 +232,7 @@
+             assert_eq!(fs::read(rowdir.join("response.bytes")).unwrap(), stdout);
+             let offset = (0..actual.len().max(exp.len())).find(|&j| actual.get(j) != exp.get(j));
+             grades.push(json!({"id":id,"pair":pair,"panel":panel,"partition":split,"condition":r["condition"],"arm":mode,
+-              "elected":elected,"effective":effective,"authenticated":authenticated,"successor":next_src,"source_end":end,
++              "distances":distances,"elected":elected,"effective":effective,"authenticated":authenticated,"successor":next_src,"source_end":end,
+               "native":proposal,"emitted":actual[n],"expected":exp[n],"first_correct":actual[n]==exp[n],"exact":cause=="eos" && actual==exp,
+               "first_wrong":offset.map(|j|json!({"offset":j,"actual":actual.get(j),"expected":exp.get(j)})),"release_offset":n,"stop":cause}));
+         }

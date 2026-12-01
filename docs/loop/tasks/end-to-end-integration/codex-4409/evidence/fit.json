@@ -1,0 +1,101 @@
+{
+  "schema": "uor-r4.4409-fit-summary/1",
+  "arms": [
+    {
+      "arm": "pkm",
+      "weights": {
+        "arm": "pkm",
+        "bytes": 21734468,
+        "coarse": {
+          "rows": 0,
+          "words": 0
+        },
+        "fine": {
+          "rows": 0,
+          "words": 0
+        },
+        "key_a": {
+          "rows": 96,
+          "words": 6128
+        },
+        "key_b": {
+          "rows": 102,
+          "words": 6506
+        },
+        "last_layer": 5,
+        "only_authorized_bytes_changed": true,
+        "parent_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+        "sha256": "7e61afc92333d605c97189405c55f22855fb88cf24871cebc9c5ab4630890b1f",
+        "values": {
+          "rows": 472,
+          "words": 56446
+        }
+      },
+      "supervised_ids": 27648,
+      "steps": 256,
+      "pre_update_loss": {
+        "first": 18349878,
+        "last": 15853029,
+        "best": 15853029
+      },
+      "first_step_words": [
+        4033,
+        4418,
+        31477
+      ],
+      "last_step_words": [
+        3000,
+        2612,
+        24560
+      ],
+      "all_steps_changed_every_bank": true
+    },
+    {
+      "arm": "head",
+      "weights": {
+        "arm": "head",
+        "bytes": 21734468,
+        "coarse": {
+          "rows": 64,
+          "words": 64856
+        },
+        "fine": {
+          "rows": 448,
+          "words": 454460
+        },
+        "key_a": {
+          "rows": 0,
+          "words": 0
+        },
+        "key_b": {
+          "rows": 0,
+          "words": 0
+        },
+        "last_layer": 5,
+        "only_authorized_bytes_changed": true,
+        "parent_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+        "sha256": "f3cf8b129024b2bcfca5ecbea0bc57c7d764f150e7b0daf81e6fd4ceb26c2d25",
+        "values": {
+          "rows": 0,
+          "words": 0
+        }
+      },
+      "supervised_ids": 27648,
+      "steps": 256,
+      "pre_update_loss": {
+        "first": 18349878,
+        "last": 1455625,
+        "best": 1455625
+      },
+      "first_step_words": [
+        445891,
+        64134
+      ],
+      "last_step_words": [
+        136973,
+        28989
+      ],
+      "all_steps_changed_every_bank": true
+    }
+  ]
+}

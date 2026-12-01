@@ -1,0 +1,5 @@
+/mnt/plexpool/uor-r4-corpus/runs/codex-4388-count-fit.k6ljUxeu/path-regression.lEt8GXHF/tokenizer.json: OK
+/mnt/plexpool/uor-r4-corpus/runs/codex-4388-count-fit.k6ljUxeu/path-regression.lEt8GXHF/tape.json: OK
+EXPECTED REFUSAL invalid file: linked-tokenizer.json
+EXPECTED REFUSAL invalid file: linked-tape.json
+nested cwd resolved both relative paths; both direct symlinks refused

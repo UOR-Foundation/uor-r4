@@ -1,0 +1,22 @@
+[gate0-replay gpu] positions=9610 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=9485aacfe336846284fc567d261f6d48dd1edbf483ae1989e168e8732e0128f9 split=W fact=8/64 copied=8/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=126/128 g_fact=17198 g_frame=15331 fact_mass=27842 digest=a5042fb2664a086a44414ef4b871cfcb7108605235d089c95b13fc812cd5b6a3 decode_tok/s=771.2
+[W] digest, fact_hits, value_copied equal claude-464's: ["a5042fb2664a086a44414ef4b871cfcb7108605235d089c95b13fc812cd5b6a3",8,8]; gpu diffs 0
+[gate0-replay gpu] positions=9036 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=9485aacfe336846284fc567d261f6d48dd1edbf483ae1989e168e8732e0128f9 split=M fact=33/64 copied=36/64 pairs=10/32 partner=64/64 partner_pairs=32/32 eos=126/128 g_fact=17220 g_frame=15274 fact_mass=27143 digest=d5f235c7ff1e1a6ac116e13c70000cbaf5693fbd31a46ec6cd468adce6bf53e3 decode_tok/s=776.2
+[M] digest, fact_hits, value_copied equal claude-464's: ["d5f235c7ff1e1a6ac116e13c70000cbaf5693fbd31a46ec6cd468adce6bf53e3",33,36]; gpu diffs 0
+[gate0-replay gpu] positions=11478 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=9485aacfe336846284fc567d261f6d48dd1edbf483ae1989e168e8732e0128f9 split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=125/128 g_fact=null g_frame=15297 fact_mass=null digest=8b675b8c66d6e85a95e0bcf88a8ad20999cf5e1c3fc1c70280151e99b2bc611c decode_tok/s=774.9
+[P] digest, fact_hits, value_copied equal claude-464's: ["8b675b8c66d6e85a95e0bcf88a8ad20999cf5e1c3fc1c70280151e99b2bc611c",0,0]; gpu diffs 0
+[gate0-replay gpu] positions=11478 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=9485aacfe336846284fc567d261f6d48dd1edbf483ae1989e168e8732e0128f9 split=Q fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=15090 fact_mass=null digest=abf2eef34069040574a504faead4cdf90f0bac8a7298582eee2d8f2824ec7c83 decode_tok/s=775.9
+[Q] digest, fact_hits, value_copied equal claude-464's: ["abf2eef34069040574a504faead4cdf90f0bac8a7298582eee2d8f2824ec7c83",0,0]; gpu diffs 0
+{
+  "w_boundary_stops": 17,
+  "a_empty": 0,
+  "a_off": 0,
+  "b_on_next": 17,
+  "b_gate_open": 17,
+  "w_cursor_live_steps": 571,
+  "reading": "B",
+  "b_sub": "gate open, head wins"
+}

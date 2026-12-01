@@ -1,0 +1,14 @@
+{
+  "schema": "uor-r4.p4-source-entry-proposal/1",
+  "rows": 3648,
+  "candidates": 245376,
+  "content_candidates": 245376,
+  "formatting_candidates": 0,
+  "no_source_options": 3648,
+  "min_prefix_tokens": 51,
+  "max_prefix_tokens": 110,
+  "max_context": 2048,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "input_sha256": "5350b1ac7c4d37c2133a69260b070dc248ef181937c6f727987b84c1d44ecddb",
+  "proposal_sha256": "c80e32c48e3fb733ac2f160aac8f08cd63d59ef5fa41697c2ed67a38e13b73ba"
+}

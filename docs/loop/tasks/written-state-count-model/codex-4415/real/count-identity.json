@@ -1,0 +1,28 @@
+{
+  "distinct_supervised_ids": [
+    1,
+    18,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    223
+  ],
+  "distinct_count_first_openings": [
+    1092,
+    1449,
+    1985
+  ],
+  "unseen_opening_ids": [
+    1092,
+    1449,
+    1985
+  ],
+  "opening_instances_with_no_training_vote": 12,
+  "occupied_count_words": 107,
+  "hypothetical_sparse_payload_bytes": 345,
+  "hypothetical_layout": "Two u16 lengths; sorted (u8 slot,u16 count) entries; sorted u16 target IDs. Excludes the existing 72-byte binding/format/checksum envelope. Byte accounting only."
+}

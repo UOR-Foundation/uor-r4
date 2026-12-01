@@ -1,0 +1,48 @@
+{
+  "schema": "uor-r4.4416-source-entry-go/1",
+  "scope": "opened-4338-article-disjoint-train-only",
+  "decision": "GO",
+  "author": "codex-gpu_link_4416",
+  "issued_by": "codex-top-session",
+  "order": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-source-entry-cuda.lKr5fERr/TRAIN-ORDER.md",
+    "sha256": "7fd9f9b306b122b072be8fc326abdc35fd2e8f138a93afc06d15a6679b30adda"
+  },
+  "sheet": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-source-entry-cuda.lKr5fERr/TRAIN-SHEET.md",
+    "sha256": "e7aad10d7513f14ad1280e86817a7111cb57955fa2d3ed2064a39056a8fc01e9"
+  },
+  "members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-source-entry-cuda.lKr5fERr/members.sha256",
+    "sha256": "87828ec0ecf70643a52738aaec0aaa0c771954b2a29972e909151a20dbcde9a7"
+  },
+  "cubin_sha256": "813bf25bd0b453a4e7e7525130b3b99c1192cd444dbc949fdec65bbc8825aef2",
+  "gpu_uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41",
+  "inputs": {
+    "artifact": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+      "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+    },
+    "tokenizer": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-lexical-transfer/portable/inputs/tokenizer.json",
+      "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+    },
+    "packet_members": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-p4-source-entry-packet.eYbbtkkn/PACKET.sha256",
+      "sha256": "2fc58feab3d192816626eebb83131c715e7c699e8d0b4ecc4721631cee7befd0"
+    },
+    "fit_blind": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-p4-source-entry-packet.eYbbtkkn/packet/fit.input.jsonl",
+      "sha256": "bf88f65d315c08b59430890cf830cc11d05f16790fcd5c67ebe28be3e3c5bdbf"
+    },
+    "fit_truth": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-p4-source-entry-packet.eYbbtkkn/packet/fit.truth.jsonl",
+      "sha256": "5cab62ebc29c1428d71dc6767ed9e3b82ada11b181fd01dbb5ba0660b24d010f"
+    }
+  },
+  "finite_pass": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-entry-finite-run-1mfj7MRZ/members.sha256",
+    "sha256": "c29f17139f5beada8c4da2257f469468b1a78e75196e5eff3854d1806de54eed"
+  },
+  "output": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-entry-train-run-9QZKjAN3"
+}

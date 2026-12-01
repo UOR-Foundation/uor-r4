@@ -1,0 +1,161 @@
+pair	source	family	order	arm	condition	score_position	release_position	release_offset	raw_action	effective_action	authorized	margin	paired_continue_minus_stop	release_reference	release_emitted	first_wrong_offset	first_wrong_expected	first_wrong_emitted	stop_reason	exact_through_eos
+33	52	Choose/Skip	request_first	early-aligned	stop	1727	1747	20	eos	eos	true	-71082	53540	1	1				eos	true
+33	52	Choose/Skip	request_first	early-aligned	continue	1727	1747	20	eos	eos	true	-17542	53540	344	1	20	344	1	eos	false
+34	52	Choose/Skip	rejection_first	early-aligned	stop	1727	1747	20	advance	advance	true	142772	-181010	1	344	20	1	344	eos	false
+34	52	Choose/Skip	rejection_first	early-aligned	continue	1727	1747	20	eos	eos	true	-38238	-181010	344	1	20	344	1	eos	false
+35	52	Accept/Discard	request_first	early-aligned	stop	1730	1750	20	eos	eos	true	-141170	-155790	1	1				eos	true
+35	52	Accept/Discard	request_first	early-aligned	continue	1730	1750	20	eos	eos	true	-296960	-155790	344	1	20	344	1	eos	false
+36	52	Accept/Discard	rejection_first	early-aligned	stop	1730	1750	20	eos	eos	true	-82646	21990	1	1				eos	true
+36	52	Accept/Discard	rejection_first	early-aligned	continue	1730	1750	20	eos	eos	true	-60656	21990	344	1	20	344	1	eos	false
+37	54	Choose/Skip	request_first	early-aligned	stop	1056	1081	25	advance	advance	true	23950	20770	1	341	25	1	341	cap	false
+37	54	Choose/Skip	request_first	early-aligned	continue	1056	1081	25	advance	advance	true	44720	20770	341	341	27	1477	265	cap	false
+38	54	Choose/Skip	rejection_first	early-aligned	stop	1056	1081	25	advance	advance	true	192948	-182766	1	341	25	1	341	cap	false
+38	54	Choose/Skip	rejection_first	early-aligned	continue	1056	1081	25	advance	advance	true	10182	-182766	341	341	27	1477	265	cap	false
+39	54	Accept/Discard	request_first	early-aligned	stop	1059	1084	25	eos	eos	true	-101180	-192816	1	1				eos	true
+39	54	Accept/Discard	request_first	early-aligned	continue	1059	1084	25	eos	eos	true	-293996	-192816	341	1	25	341	1	eos	false
+40	54	Accept/Discard	rejection_first	early-aligned	stop	1059	1084	25	eos	eos	true	-16278	-18100	1	1				eos	true
+40	54	Accept/Discard	rejection_first	early-aligned	continue	1059	1084	25	eos	eos	true	-34378	-18100	341	1	25	341	1	eos	false
+41	56	Choose/Skip	request_first	early-aligned	stop	1205	1232	27	eos	eos	true	-69022	112850	1	1				eos	true
+41	56	Choose/Skip	request_first	early-aligned	continue	1205	1232	27	advance	advance	true	43828	112850	287	287	28	554	3184	cap	false
+42	56	Choose/Skip	rejection_first	early-aligned	stop	1205	1232	27	advance	advance	true	176456	-186304	1	287	27	1	287	cap	false
+42	56	Choose/Skip	rejection_first	early-aligned	continue	1205	1232	27	eos	eos	true	-9848	-186304	287	1	27	287	1	eos	false
+43	56	Accept/Discard	request_first	early-aligned	stop	1208	1235	27	eos	eos	true	-199862	-130364	1	1				eos	true
+43	56	Accept/Discard	request_first	early-aligned	continue	1208	1235	27	eos	eos	true	-330226	-130364	287	1	27	287	1	eos	false
+44	56	Accept/Discard	rejection_first	early-aligned	stop	1208	1235	27	eos	eos	true	-98162	26212	1	1				eos	true
+44	56	Accept/Discard	rejection_first	early-aligned	continue	1208	1235	27	eos	eos	true	-71950	26212	287	1	27	287	1	eos	false
+45	60	Choose/Skip	request_first	early-aligned	stop	1258	1278	20	eos	eos	true	-51370	52642	1	1				eos	true
+45	60	Choose/Skip	request_first	early-aligned	continue	1258	1278	20	advance	advance	true	1272	52642	427	427	21	268	285	cap	false
+46	60	Choose/Skip	rejection_first	early-aligned	stop	1258	1278	20	advance	advance	true	106098	-194894	1	427	20	1	427	cap	false
+46	60	Choose/Skip	rejection_first	early-aligned	continue	1258	1278	20	eos	eos	true	-88796	-194894	427	1	20	427	1	eos	false
+47	60	Accept/Discard	request_first	early-aligned	stop	1261	1281	20	eos	eos	true	-207542	-46568	1	1				eos	true
+47	60	Accept/Discard	request_first	early-aligned	continue	1261	1281	20	eos	eos	true	-254110	-46568	427	1	20	427	1	eos	false
+48	60	Accept/Discard	rejection_first	early-aligned	stop	1261	1281	20	eos	eos	true	-112892	127846	1	1				eos	true
+48	60	Accept/Discard	rejection_first	early-aligned	continue	1261	1281	20	advance	advance	true	14954	127846	427	427	21	268	386	eos	false
+33	52	Choose/Skip	request_first	early-exchanged	stop	1727	1747	20	advance	advance	true	71082	-53540	1	344	20	1	344	eos	false
+33	52	Choose/Skip	request_first	early-exchanged	continue	1727	1747	20	advance	advance	true	17542	-53540	344	344	22	269	14	eos	false
+34	52	Choose/Skip	rejection_first	early-exchanged	stop	1727	1747	20	eos	eos	true	-142772	181010	1	1				eos	true
+34	52	Choose/Skip	rejection_first	early-exchanged	continue	1727	1747	20	advance	advance	true	38238	181010	344	344	22	269	14	cap	false
+35	52	Accept/Discard	request_first	early-exchanged	stop	1730	1750	20	advance	advance	true	141170	155790	1	344	20	1	344	eos	false
+35	52	Accept/Discard	request_first	early-exchanged	continue	1730	1750	20	advance	advance	true	296960	155790	344	344	22	269	16	eos	false
+36	52	Accept/Discard	rejection_first	early-exchanged	stop	1730	1750	20	advance	advance	true	82646	-21990	1	344	20	1	344	eos	false
+36	52	Accept/Discard	rejection_first	early-exchanged	continue	1730	1750	20	advance	advance	true	60656	-21990	344	344	22	269	16	eos	false
+37	54	Choose/Skip	request_first	early-exchanged	stop	1056	1081	25	eos	eos	true	-23950	-20770	1	1				eos	true
+37	54	Choose/Skip	request_first	early-exchanged	continue	1056	1081	25	eos	eos	true	-44720	-20770	341	1	25	341	1	eos	false
+38	54	Choose/Skip	rejection_first	early-exchanged	stop	1056	1081	25	eos	eos	true	-192948	182766	1	1				eos	true
+38	54	Choose/Skip	rejection_first	early-exchanged	continue	1056	1081	25	eos	eos	true	-10182	182766	341	1	25	341	1	eos	false
+39	54	Accept/Discard	request_first	early-exchanged	stop	1059	1084	25	advance	advance	true	101180	192816	1	341	25	1	341	cap	false
+39	54	Accept/Discard	request_first	early-exchanged	continue	1059	1084	25	advance	advance	true	293996	192816	341	341	27	1477	265	cap	false
+40	54	Accept/Discard	rejection_first	early-exchanged	stop	1059	1084	25	advance	advance	true	16278	18100	1	341	25	1	341	cap	false
+40	54	Accept/Discard	rejection_first	early-exchanged	continue	1059	1084	25	advance	advance	true	34378	18100	341	341	27	1477	265	cap	false
+41	56	Choose/Skip	request_first	early-exchanged	stop	1205	1232	27	advance	advance	true	69022	-112850	1	287	27	1	287	cap	false
+41	56	Choose/Skip	request_first	early-exchanged	continue	1205	1232	27	eos	eos	true	-43828	-112850	287	1	27	287	1	eos	false
+42	56	Choose/Skip	rejection_first	early-exchanged	stop	1205	1232	27	eos	eos	true	-176456	186304	1	1				eos	true
+42	56	Choose/Skip	rejection_first	early-exchanged	continue	1205	1232	27	advance	advance	true	9848	186304	287	287	28	554	273	cap	false
+43	56	Accept/Discard	request_first	early-exchanged	stop	1208	1235	27	advance	advance	true	199862	130364	1	287	27	1	287	cap	false
+43	56	Accept/Discard	request_first	early-exchanged	continue	1208	1235	27	advance	advance	true	330226	130364	287	287	28	554	3184	cap	false
+44	56	Accept/Discard	rejection_first	early-exchanged	stop	1208	1235	27	advance	advance	true	98162	-26212	1	287	27	1	287	cap	false
+44	56	Accept/Discard	rejection_first	early-exchanged	continue	1208	1235	27	advance	advance	true	71950	-26212	287	287	28	554	273	cap	false
+45	60	Choose/Skip	request_first	early-exchanged	stop	1258	1278	20	advance	advance	true	51370	-52642	1	427	20	1	427	cap	false
+45	60	Choose/Skip	request_first	early-exchanged	continue	1258	1278	20	eos	eos	true	-1272	-52642	427	1	20	427	1	eos	false
+46	60	Choose/Skip	rejection_first	early-exchanged	stop	1258	1278	20	eos	eos	true	-106098	194894	1	1				eos	true
+46	60	Choose/Skip	rejection_first	early-exchanged	continue	1258	1278	20	advance	advance	true	88796	194894	427	427	21	268	386	eos	false
+47	60	Accept/Discard	request_first	early-exchanged	stop	1261	1281	20	advance	advance	true	207542	46568	1	427	20	1	427	cap	false
+47	60	Accept/Discard	request_first	early-exchanged	continue	1261	1281	20	advance	advance	true	254110	46568	427	427	21	268	1311	cap	false
+48	60	Accept/Discard	rejection_first	early-exchanged	stop	1261	1281	20	advance	advance	true	112892	-127846	1	427	20	1	427	eos	false
+48	60	Accept/Discard	rejection_first	early-exchanged	continue	1261	1281	20	eos	eos	true	-14954	-127846	427	1	20	427	1	eos	false
+33	52	Choose/Skip	request_first	late-aligned	stop	1747	1747	20	eos	eos	true	-17958	2660	1	1				eos	true
+33	52	Choose/Skip	request_first	late-aligned	continue	1747	1747	20	eos	eos	true	-15298	2660	344	1	20	344	1	eos	false
+34	52	Choose/Skip	rejection_first	late-aligned	stop	1747	1747	20	eos	eos	true	-22998	15164	1	1				eos	true
+34	52	Choose/Skip	rejection_first	late-aligned	continue	1747	1747	20	eos	eos	true	-7834	15164	344	1	20	344	1	eos	false
+35	52	Accept/Discard	request_first	late-aligned	stop	1750	1750	20	eos	eos	true	-25486	3442	1	1				eos	true
+35	52	Accept/Discard	request_first	late-aligned	continue	1750	1750	20	eos	eos	true	-22044	3442	344	1	20	344	1	eos	false
+36	52	Accept/Discard	rejection_first	late-aligned	stop	1750	1750	20	eos	eos	true	-4020	2128	1	1				eos	true
+36	52	Accept/Discard	rejection_first	late-aligned	continue	1750	1750	20	eos	eos	true	-1892	2128	344	1	20	344	1	eos	false
+37	54	Choose/Skip	request_first	late-aligned	stop	1081	1081	25	eos	eos	true	-23438	20386	1	1				eos	true
+37	54	Choose/Skip	request_first	late-aligned	continue	1081	1081	25	eos	eos	true	-3052	20386	341	1	25	341	1	eos	false
+38	54	Choose/Skip	rejection_first	late-aligned	stop	1081	1081	25	eos	eos	true	-9216	9894	1	1				eos	true
+38	54	Choose/Skip	rejection_first	late-aligned	continue	1081	1081	25	advance	advance	true	678	9894	341	341	27	1477	265	cap	false
+39	54	Accept/Discard	request_first	late-aligned	stop	1084	1084	25	eos	eos	true	-20846	18412	1	1				eos	true
+39	54	Accept/Discard	request_first	late-aligned	continue	1084	1084	25	eos	eos	true	-2434	18412	341	1	25	341	1	eos	false
+40	54	Accept/Discard	rejection_first	late-aligned	stop	1084	1084	25	advance	advance	true	4482	-3682	1	341	25	1	341	cap	false
+40	54	Accept/Discard	rejection_first	late-aligned	continue	1084	1084	25	advance	advance	true	800	-3682	341	341	27	1477	265	cap	false
+41	56	Choose/Skip	request_first	late-aligned	stop	1232	1232	27	advance	advance	true	18538	-968	1	287	27	1	287	cap	false
+41	56	Choose/Skip	request_first	late-aligned	continue	1232	1232	27	advance	advance	true	17570	-968	287	287	28	554	3184	cap	false
+42	56	Choose/Skip	rejection_first	late-aligned	stop	1232	1232	27	advance	advance	true	11664	9630	1	287	27	1	287	cap	false
+42	56	Choose/Skip	rejection_first	late-aligned	continue	1232	1232	27	advance	advance	true	21294	9630	287	287	28	554	273	cap	false
+43	56	Accept/Discard	request_first	late-aligned	stop	1235	1235	27	advance	advance	true	11882	10942	1	287	27	1	287	cap	false
+43	56	Accept/Discard	request_first	late-aligned	continue	1235	1235	27	advance	advance	true	22824	10942	287	287	28	554	3184	cap	false
+44	56	Accept/Discard	rejection_first	late-aligned	stop	1235	1235	27	advance	advance	true	21878	-854	1	287	27	1	287	cap	false
+44	56	Accept/Discard	rejection_first	late-aligned	continue	1235	1235	27	advance	advance	true	21024	-854	287	287	28	554	273	cap	false
+45	60	Choose/Skip	request_first	late-aligned	stop	1278	1278	20	eos	eos	true	-13976	11042	1	1				eos	true
+45	60	Choose/Skip	request_first	late-aligned	continue	1278	1278	20	eos	eos	true	-2934	11042	427	1	20	427	1	eos	false
+46	60	Choose/Skip	rejection_first	late-aligned	stop	1278	1278	20	eos	eos	true	-1746	2274	1	1				eos	true
+46	60	Choose/Skip	rejection_first	late-aligned	continue	1278	1278	20	advance	advance	true	528	2274	427	427	21	268	386	eos	false
+47	60	Accept/Discard	request_first	late-aligned	stop	1281	1281	20	eos	eos	true	-12312	17832	1	1				eos	true
+47	60	Accept/Discard	request_first	late-aligned	continue	1281	1281	20	advance	advance	true	5520	17832	427	427	21	268	1311	cap	false
+48	60	Accept/Discard	rejection_first	late-aligned	stop	1281	1281	20	advance	advance	true	15952	-10958	1	427	20	1	427	eos	false
+48	60	Accept/Discard	rejection_first	late-aligned	continue	1281	1281	20	advance	advance	true	4994	-10958	427	427	21	268	386	eos	false
+33	52	Choose/Skip	request_first	late-exchanged	stop	1747	1747	20	advance	advance	true	17958	-2660	1	344	20	1	344	eos	false
+33	52	Choose/Skip	request_first	late-exchanged	continue	1747	1747	20	advance	advance	true	15298	-2660	344	344	22	269	14	eos	false
+34	52	Choose/Skip	rejection_first	late-exchanged	stop	1747	1747	20	advance	advance	true	22998	-15164	1	344	20	1	344	eos	false
+34	52	Choose/Skip	rejection_first	late-exchanged	continue	1747	1747	20	advance	advance	true	7834	-15164	344	344	22	269	14	cap	false
+35	52	Accept/Discard	request_first	late-exchanged	stop	1750	1750	20	advance	advance	true	25486	-3442	1	344	20	1	344	eos	false
+35	52	Accept/Discard	request_first	late-exchanged	continue	1750	1750	20	advance	advance	true	22044	-3442	344	344	22	269	16	eos	false
+36	52	Accept/Discard	rejection_first	late-exchanged	stop	1750	1750	20	advance	advance	true	4020	-2128	1	344	20	1	344	eos	false
+36	52	Accept/Discard	rejection_first	late-exchanged	continue	1750	1750	20	advance	advance	true	1892	-2128	344	344	22	269	16	eos	false
+37	54	Choose/Skip	request_first	late-exchanged	stop	1081	1081	25	advance	advance	true	23438	-20386	1	341	25	1	341	cap	false
+37	54	Choose/Skip	request_first	late-exchanged	continue	1081	1081	25	advance	advance	true	3052	-20386	341	341	27	1477	265	cap	false
+38	54	Choose/Skip	rejection_first	late-exchanged	stop	1081	1081	25	advance	advance	true	9216	-9894	1	341	25	1	341	cap	false
+38	54	Choose/Skip	rejection_first	late-exchanged	continue	1081	1081	25	eos	eos	true	-678	-9894	341	1	25	341	1	eos	false
+39	54	Accept/Discard	request_first	late-exchanged	stop	1084	1084	25	advance	advance	true	20846	-18412	1	341	25	1	341	cap	false
+39	54	Accept/Discard	request_first	late-exchanged	continue	1084	1084	25	advance	advance	true	2434	-18412	341	341	27	1477	265	cap	false
+40	54	Accept/Discard	rejection_first	late-exchanged	stop	1084	1084	25	eos	eos	true	-4482	3682	1	1				eos	true
+40	54	Accept/Discard	rejection_first	late-exchanged	continue	1084	1084	25	eos	eos	true	-800	3682	341	1	25	341	1	eos	false
+41	56	Choose/Skip	request_first	late-exchanged	stop	1232	1232	27	eos	eos	true	-18538	968	1	1				eos	true
+41	56	Choose/Skip	request_first	late-exchanged	continue	1232	1232	27	eos	eos	true	-17570	968	287	1	27	287	1	eos	false
+42	56	Choose/Skip	rejection_first	late-exchanged	stop	1232	1232	27	eos	eos	true	-11664	-9630	1	1				eos	true
+42	56	Choose/Skip	rejection_first	late-exchanged	continue	1232	1232	27	eos	eos	true	-21294	-9630	287	1	27	287	1	eos	false
+43	56	Accept/Discard	request_first	late-exchanged	stop	1235	1235	27	eos	eos	true	-11882	-10942	1	1				eos	true
+43	56	Accept/Discard	request_first	late-exchanged	continue	1235	1235	27	eos	eos	true	-22824	-10942	287	1	27	287	1	eos	false
+44	56	Accept/Discard	rejection_first	late-exchanged	stop	1235	1235	27	eos	eos	true	-21878	854	1	1				eos	true
+44	56	Accept/Discard	rejection_first	late-exchanged	continue	1235	1235	27	eos	eos	true	-21024	854	287	1	27	287	1	eos	false
+45	60	Choose/Skip	request_first	late-exchanged	stop	1278	1278	20	advance	advance	true	13976	-11042	1	427	20	1	427	cap	false
+45	60	Choose/Skip	request_first	late-exchanged	continue	1278	1278	20	advance	advance	true	2934	-11042	427	427	21	268	285	cap	false
+46	60	Choose/Skip	rejection_first	late-exchanged	stop	1278	1278	20	advance	advance	true	1746	-2274	1	427	20	1	427	cap	false
+46	60	Choose/Skip	rejection_first	late-exchanged	continue	1278	1278	20	eos	eos	true	-528	-2274	427	1	20	427	1	eos	false
+47	60	Accept/Discard	request_first	late-exchanged	stop	1281	1281	20	advance	advance	true	12312	-17832	1	427	20	1	427	cap	false
+47	60	Accept/Discard	request_first	late-exchanged	continue	1281	1281	20	eos	eos	true	-5520	-17832	427	1	20	427	1	eos	false
+48	60	Accept/Discard	rejection_first	late-exchanged	stop	1281	1281	20	eos	eos	true	-15952	10958	1	1				eos	true
+48	60	Accept/Discard	rejection_first	late-exchanged	continue	1281	1281	20	eos	eos	true	-4994	10958	427	1	20	427	1	eos	false
+33	52	Choose/Skip	request_first	native	stop		1747	20		native	false			1	1				eos	true
+33	52	Choose/Skip	request_first	native	continue		1747	20		native	false			344	1	20	344	1	eos	false
+34	52	Choose/Skip	rejection_first	native	stop		1747	20		native	false			1	1				eos	true
+34	52	Choose/Skip	rejection_first	native	continue		1747	20		native	false			344	1	20	344	1	eos	false
+35	52	Accept/Discard	request_first	native	stop		1750	20		native	false			1	1				eos	true
+35	52	Accept/Discard	request_first	native	continue		1750	20		native	false			344	1	20	344	1	eos	false
+36	52	Accept/Discard	rejection_first	native	stop		1750	20		native	false			1	1				eos	true
+36	52	Accept/Discard	rejection_first	native	continue		1750	20		native	false			344	1	20	344	1	eos	false
+37	54	Choose/Skip	request_first	native	stop		1081	25		native	false			1	1				eos	true
+37	54	Choose/Skip	request_first	native	continue		1081	25		native	false			341	1	25	341	1	eos	false
+38	54	Choose/Skip	rejection_first	native	stop		1081	25		native	false			1	1				eos	true
+38	54	Choose/Skip	rejection_first	native	continue		1081	25		native	false			341	1	25	341	1	eos	false
+39	54	Accept/Discard	request_first	native	stop		1084	25		native	false			1	1				eos	true
+39	54	Accept/Discard	request_first	native	continue		1084	25		native	false			341	1	25	341	1	eos	false
+40	54	Accept/Discard	rejection_first	native	stop		1084	25		native	false			1	1				eos	true
+40	54	Accept/Discard	rejection_first	native	continue		1084	25		native	false			341	1	25	341	1	eos	false
+41	56	Choose/Skip	request_first	native	stop		1232	27		native	false			1	1				eos	true
+41	56	Choose/Skip	request_first	native	continue		1232	27		native	false			287	1	27	287	1	eos	false
+42	56	Choose/Skip	rejection_first	native	stop		1232	27		native	false			1	1				eos	true
+42	56	Choose/Skip	rejection_first	native	continue		1232	27		native	false			287	1	27	287	1	eos	false
+43	56	Accept/Discard	request_first	native	stop		1235	27		native	false			1	1				eos	true
+43	56	Accept/Discard	request_first	native	continue		1235	27		native	false			287	1	27	287	1	eos	false
+44	56	Accept/Discard	rejection_first	native	stop		1235	27		native	false			1	1				eos	true
+44	56	Accept/Discard	rejection_first	native	continue		1235	27		native	false			287	1	27	287	1	eos	false
+45	60	Choose/Skip	request_first	native	stop		1278	20		native	false			1	1				eos	true
+45	60	Choose/Skip	request_first	native	continue		1278	20		native	false			427	1	20	427	1	eos	false
+46	60	Choose/Skip	rejection_first	native	stop		1278	20		native	false			1	1				eos	true
+46	60	Choose/Skip	rejection_first	native	continue		1278	20		native	false			427	1	20	427	1	eos	false
+47	60	Accept/Discard	request_first	native	stop		1281	20		native	false			1	1				eos	true
+47	60	Accept/Discard	request_first	native	continue		1281	20		native	false			427	1	20	427	1	eos	false
+48	60	Accept/Discard	rejection_first	native	stop		1281	20		native	false			1	1				eos	true
+48	60	Accept/Discard	rejection_first	native	continue		1281	20		native	false			427	1	20	427	1	eos	false

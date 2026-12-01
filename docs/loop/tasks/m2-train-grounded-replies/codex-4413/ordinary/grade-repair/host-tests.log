@@ -1,0 +1,40 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling version_check v0.9.5
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling find-msvc-tools v0.1.16
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling arrayref v0.3.9
+   Compiling constant_time_eq v0.3.1
+   Compiling arrayvec v0.7.9
+   Compiling cpufeatures v0.2.17
+   Compiling cc v1.12.0
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling blake3 v1.5.0
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.229
+   Compiling uor-r4-tokenizer v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-73-single-source-grade-observer-fix.4mOtZnRc/uor-r4-tokenizer)
+   Compiling v4-natural-credit-ordinary-reader v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-73-single-source-grade-observer-fix.4mOtZnRc)
+    Finished `release` profile [optimized] target(s) in 4.95s
+     Running unittests src/main.rs (target/release/deps/v4_natural_credit_ordinary_reader-a1ab79ac21f56443)
+
+running 4 tests
+test linear::tests::sealed_physical_replay_carries_exact_observer_bytes ... ignored, requires sealed Wick replay metadata
+test linear::tests::decisions_keep_inert_counts_and_reject_null_mismatch ... ok
+test linear::tests::observer_identity_requires_the_pinned_bytes_or_digest ... ok
+test linear::tests::ordinary_join_rejects_wrong_trace_bytes_or_row ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

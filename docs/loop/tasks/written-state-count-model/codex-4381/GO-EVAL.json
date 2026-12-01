@@ -1,0 +1,15 @@
+{
+  "schema": "uor-r4.4381-eval-release/1",
+  "unit": 4381,
+  "lab": "codex",
+  "decision": "run-released-train-only",
+  "v3_gpu_evidence": "fresh-wick",
+  "fit_path": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4381.S8wPvQz0/FIT-EVAL.md",
+  "fit_sha256": "05fd0797874e4deda5e14648a1442fd9637e497150aa514c675cd6d2eea742f6",
+  "full_fit_members_sha256": "50bb4d3e4589371054abe2e28c23498449278fa4155943fd79a2b3d0eca93145",
+  "table_sha256": "2ac9f2d3edae516fcb6d1b9ba75afb1fa54fe78d45dcbfbd02dfcb1e0d758627",
+  "manifest_sha256": "bce7adf977d9f22081a370d205ec27c04f238a5b5767ad003526098471127de9",
+  "scorer_sha256": "8b9da8946608d33d2e5c3dcf00469108379680d580e5973edd163fef7cc41601",
+  "driver_sha256": "039e0e07a12ebbef95b5e215c30c46bf8581676d0d51096de55f427cfe6f2ba1",
+  "ordinary_count_sha256": "f8050e288c6b3f5df34b12d3ce97d3f3167090a1b707f88d2c0df7001e74bc98"
+}

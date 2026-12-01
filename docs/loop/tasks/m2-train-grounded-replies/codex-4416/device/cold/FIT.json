@@ -1,0 +1,14 @@
+{
+  "schema": "uor-r4.4416-source-entry-fit/1",
+  "scope": "opened-4338-and-historical-controls-source-cold-read-only",
+  "disposition": "PASS",
+  "reviewer": "codex-fit4416",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-cold-release.7CyOuIgW/GO.json",
+    "sha256": "7e0177b2f1768a523ed006271b64c8e9632ab0050f7de40e17ca1117603e0335"
+  },
+  "members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-source-entry-cuda.lKr5fERr/members.sha256",
+    "sha256": "87828ec0ecf70643a52738aaec0aaa0c771954b2a29972e909151a20dbcde9a7"
+  }
+}

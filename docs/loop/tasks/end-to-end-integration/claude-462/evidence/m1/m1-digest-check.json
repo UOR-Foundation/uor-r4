@@ -1,0 +1,15 @@
+{
+  "unit": "claude-462",
+  "what": "m1-digest-check",
+  "checkpoint_sha256": "edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf",
+  "Q": {
+    "m1": "32af7fa1d1079b7bd4505a3a3325192671a33c81423c1c03dc7e3065c6b8608d",
+    "wick": "32af7fa1d1079b7bd4505a3a3325192671a33c81423c1c03dc7e3065c6b8608d",
+    "equal": true
+  },
+  "M": {
+    "m1": "9923a87c8855505d7ec5b4abd6631235d10b05b0bcd986194c8ef9340c4ae0c4",
+    "wick": "9923a87c8855505d7ec5b4abd6631235d10b05b0bcd986194c8ef9340c4ae0c4",
+    "equal": true
+  }
+}

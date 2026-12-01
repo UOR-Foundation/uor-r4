@@ -1,0 +1,46 @@
+{
+  "schema": "uor-r4.73-kv-gradient-finite-fit/1",
+  "issue": 73,
+  "scope": "synthetic-kv-gradient-wick",
+  "disposition": "PASS",
+  "reviewer": "codex-4413-independent-phase-a-fit",
+  "registration_members_sha256": "95ff39930be35fb5e3fab83179c111ab73e69b737ba058ff09323af9d15bef40",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-gradient-release.XKK1zs1a/GO.json",
+    "sha256": "fa449079d5af15d095fd97e2c0e68d77e1acd6f99adbf78be73d14b5e504f758"
+  },
+  "driver": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-kv-omission-aot.VGc3lgec/driver/target/release/v4-kv-omission-qualifier",
+    "sha256": "f62d025ed05c934b3eb8394dcab42b11caf497dca341f032e3632086c48a8c53"
+  },
+  "review": {
+    "kind": "fresh-context non-author D67/FIT",
+    "phase": "A synthetic backward qualification only",
+    "registered_commit": "99854312f4fa0fe78b3f8f8d8b33193bf2dcffb3",
+    "chain": "4411 changed-fact miss and 4412 continuous-state observer -> synthetic source-time K/V gradient qualification -> separately reviewed phase-B fit eligibility",
+    "pass_consequence": "permits only consideration of a separate phase-B real-fit GO/FIT after the other registered prerequisites are verified",
+    "fail_consequence": "blocks phase B and returns the physical backward instrument for repair and fresh qualification",
+    "lease": "Wick shared GPU-0 flock, exact UUID/SM89 and empty-compute-process refusal; zero paid spend; availability is checked only at dispatch",
+    "limitations": [
+      "no device execution, training, real or held data, real-fit release, ordinary scoring, milestone, transfer, useful-reply, throughput, or energy claim",
+      "phase A validates exact gradient redirection and one-step stock optimizer parity on an internally constructed synthetic fixture; it does not require later real treatments to produce distinct rounded weights or replies",
+      "the driver embeds stock, observer, and omission cubins and accepts no checkpoint, corpus, mask, or other data path"
+    ]
+  },
+  "checks": {
+    "go_sha256": "fa449079d5af15d095fd97e2c0e68d77e1acd6f99adbf78be73d14b5e504f758",
+    "order_sha256": "1d85580e7ed92c628fb94d2c0741e3f39c6be868bd672b700f8ff9cd5e5a6c47",
+    "sheet_sha256": "bd481eb27f7c8304f7a95321f12c183277d2e9ee323e562073999fe020995ff7",
+    "qualifier_members_sha256": "bea418c2fd34c58969aec97202a743c082354ca7188885bcbcae5f8e680590a0",
+    "registration_members_sha256": "95ff39930be35fb5e3fab83179c111ab73e69b737ba058ff09323af9d15bef40",
+    "driver_sources_sha256": "3f0c4fb6414363237a4733893821be83f31d11a5a5bb9204973f74c059a6b7a5",
+    "omission_patch_sha256": "cc89c78bac1be27c450555204800988ec13b2134f2bdf522ae23c3ec7915266f",
+    "stock_cubin_sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47",
+    "observer_cubin_sha256": "169e40d4b6389c89b6976701ed57c213b79119747931d31f1245eb16624df071",
+    "omission_cubin_sha256": "c650119d7b634992d6431d5f07d966c9d55ba49c2ea1684552a5a28eb1174e04",
+    "native_space_contract": "PASS: 1 rule, 0 failed",
+    "stage_manifests": "PASS: qualifier and registration members verified",
+    "host_controls": "PASS: exact driver host receipt; seven corruption/refusal controls; unsuccessful capture and overwrite refused; prospective decisions checked",
+    "output_fresh": true
+  }
+}

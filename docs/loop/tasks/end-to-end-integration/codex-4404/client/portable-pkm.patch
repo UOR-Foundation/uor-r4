@@ -1,0 +1,27 @@
+--- a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
++++ b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+@@ -3104,6 +3104,16 @@
+     /// Zero-allocation incremental step returning the greedy output token id.
+     /// Bit-identical to `ButterflyV4Model::step()`.
+     pub fn step_greedy(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
++        self.step_greedy_with_pkm_observer(token, s, |_, _, _| {})
++    }
++
++    /// Observe the four selected value-row slots on an otherwise stock step.
++    pub fn step_greedy_with_pkm_observer(
++        &self,
++        token: u16,
++        s: &mut ButterflyV4FastSession,
++        mut observe: impl FnMut(usize, usize, [usize; PKM_TOP_K]),
++    ) -> Result<u16> {
+         if usize::from(token) >= self.cfg.vocab {
+             return Err(invalid("token id out of vocab"));
+         }
+@@ -3243,6 +3253,7 @@
+                         sum_pos += p;
+                     }
+                 }
++                observe(l_idx, mh, slots);
+                 let denom = sum_pos.max(1);
+                 let v_base = mh * sk * sk * hd;
+                 let dst_slice = &mut s.pkm_out[h_off..h_off + hd];

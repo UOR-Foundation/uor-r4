@@ -1,0 +1,1381 @@
+{
+  "schema": "uor-r4.4406-answer-fit-grade/1",
+  "cap": 32,
+  "summaries": [
+    {
+      "arm": "frozen",
+      "assignment": "original",
+      "cohort": "fit",
+      "emission_changed_from_frozen": 0,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "unchanged_first_wrong": 4
+      },
+      "natural_eos": 0,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "frozen",
+      "assignment": "exchanged",
+      "cohort": "fit",
+      "emission_changed_from_frozen": 0,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "unchanged_first_wrong": 4
+      },
+      "natural_eos": 0,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "frozen",
+      "assignment": "original",
+      "cohort": "paraphrase",
+      "emission_changed_from_frozen": 0,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "unchanged_first_wrong": 4
+      },
+      "natural_eos": 0,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "frozen",
+      "assignment": "exchanged",
+      "cohort": "paraphrase",
+      "emission_changed_from_frozen": 0,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "unchanged_first_wrong": 4
+      },
+      "natural_eos": 0,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "frozen",
+      "assignment": "original",
+      "cohort": "separate_passage",
+      "emission_changed_from_frozen": 0,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "unchanged_first_wrong": 32
+      },
+      "natural_eos": 2,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "frozen",
+      "assignment": "exchanged",
+      "cohort": "separate_passage",
+      "emission_changed_from_frozen": 0,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "unchanged_first_wrong": 32
+      },
+      "natural_eos": 2,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "frozen",
+      "assignment": "original",
+      "cohort": "guard",
+      "emission_changed_from_frozen": 0,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "unchanged_first_wrong": 32
+      },
+      "natural_eos": 6,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "frozen",
+      "assignment": "exchanged",
+      "cohort": "guard",
+      "emission_changed_from_frozen": 0,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "unchanged_first_wrong": 32
+      },
+      "natural_eos": 6,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "aligned",
+      "assignment": "original",
+      "cohort": "fit",
+      "emission_changed_from_frozen": 4,
+      "exact_pairs_through_eos": 2,
+      "exact_replies_through_eos": 4,
+      "first_wrong_movement": {
+        "repaired_to_exact": 4
+      },
+      "natural_eos": 4,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "aligned",
+      "assignment": "exchanged",
+      "cohort": "fit",
+      "emission_changed_from_frozen": 4,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "same_index_changed_id": 4
+      },
+      "natural_eos": 4,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "aligned",
+      "assignment": "original",
+      "cohort": "paraphrase",
+      "emission_changed_from_frozen": 4,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "same_index_changed_id": 3,
+        "unchanged_first_wrong": 1
+      },
+      "natural_eos": 1,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "aligned",
+      "assignment": "exchanged",
+      "cohort": "paraphrase",
+      "emission_changed_from_frozen": 4,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "same_index_changed_id": 3,
+        "unchanged_first_wrong": 1
+      },
+      "natural_eos": 1,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "aligned",
+      "assignment": "original",
+      "cohort": "separate_passage",
+      "emission_changed_from_frozen": 32,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "earlier": 5,
+        "later": 2,
+        "same_index_changed_id": 24,
+        "unchanged_first_wrong": 1
+      },
+      "natural_eos": 15,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "aligned",
+      "assignment": "exchanged",
+      "cohort": "separate_passage",
+      "emission_changed_from_frozen": 32,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "earlier": 5,
+        "same_index_changed_id": 26,
+        "unchanged_first_wrong": 1
+      },
+      "natural_eos": 15,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "aligned",
+      "assignment": "original",
+      "cohort": "guard",
+      "emission_changed_from_frozen": 32,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "earlier": 2,
+        "later": 3,
+        "same_index_changed_id": 23,
+        "unchanged_first_wrong": 4
+      },
+      "natural_eos": 15,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "aligned",
+      "assignment": "exchanged",
+      "cohort": "guard",
+      "emission_changed_from_frozen": 32,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "earlier": 3,
+        "later": 3,
+        "same_index_changed_id": 22,
+        "unchanged_first_wrong": 4
+      },
+      "natural_eos": 15,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "swapped",
+      "assignment": "original",
+      "cohort": "fit",
+      "emission_changed_from_frozen": 4,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "same_index_changed_id": 4
+      },
+      "natural_eos": 4,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "swapped",
+      "assignment": "exchanged",
+      "cohort": "fit",
+      "emission_changed_from_frozen": 4,
+      "exact_pairs_through_eos": 2,
+      "exact_replies_through_eos": 4,
+      "first_wrong_movement": {
+        "repaired_to_exact": 4
+      },
+      "natural_eos": 4,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "swapped",
+      "assignment": "original",
+      "cohort": "paraphrase",
+      "emission_changed_from_frozen": 4,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "same_index_changed_id": 4
+      },
+      "natural_eos": 0,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "swapped",
+      "assignment": "exchanged",
+      "cohort": "paraphrase",
+      "emission_changed_from_frozen": 4,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "same_index_changed_id": 4
+      },
+      "natural_eos": 0,
+      "pairs": 2,
+      "replies": 4
+    },
+    {
+      "arm": "swapped",
+      "assignment": "original",
+      "cohort": "separate_passage",
+      "emission_changed_from_frozen": 32,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "earlier": 4,
+        "same_index_changed_id": 26,
+        "unchanged_first_wrong": 2
+      },
+      "natural_eos": 7,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "swapped",
+      "assignment": "exchanged",
+      "cohort": "separate_passage",
+      "emission_changed_from_frozen": 32,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "earlier": 4,
+        "same_index_changed_id": 25,
+        "unchanged_first_wrong": 3
+      },
+      "natural_eos": 7,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "swapped",
+      "assignment": "original",
+      "cohort": "guard",
+      "emission_changed_from_frozen": 32,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "earlier": 2,
+        "later": 3,
+        "same_index_changed_id": 25,
+        "unchanged_first_wrong": 2
+      },
+      "natural_eos": 11,
+      "pairs": 16,
+      "replies": 32
+    },
+    {
+      "arm": "swapped",
+      "assignment": "exchanged",
+      "cohort": "guard",
+      "emission_changed_from_frozen": 32,
+      "exact_pairs_through_eos": 0,
+      "exact_replies_through_eos": 0,
+      "first_wrong_movement": {
+        "earlier": 3,
+        "later": 4,
+        "same_index_changed_id": 23,
+        "unchanged_first_wrong": 2
+      },
+      "natural_eos": 11,
+      "pairs": 16,
+      "replies": 32
+    }
+  ],
+  "fit_rows": [
+    {
+      "arm": "frozen",
+      "cohort": "fit",
+      "id": 0,
+      "pair": 2,
+      "stop": "cap",
+      "emission_changed_from_frozen": false,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen",
+      "cohort": "fit",
+      "id": 1,
+      "pair": 2,
+      "stop": "cap",
+      "emission_changed_from_frozen": false,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen",
+      "cohort": "fit",
+      "id": 2,
+      "pair": 4,
+      "stop": "cap",
+      "emission_changed_from_frozen": false,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 287
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 287
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 287
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 287
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen",
+      "cohort": "fit",
+      "id": 3,
+      "pair": 4,
+      "stop": "cap",
+      "emission_changed_from_frozen": false,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen",
+      "cohort": "paraphrase",
+      "id": 4,
+      "pair": 2,
+      "stop": "cap",
+      "emission_changed_from_frozen": false,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen",
+      "cohort": "paraphrase",
+      "id": 5,
+      "pair": 2,
+      "stop": "cap",
+      "emission_changed_from_frozen": false,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen",
+      "cohort": "paraphrase",
+      "id": 6,
+      "pair": 4,
+      "stop": "cap",
+      "emission_changed_from_frozen": false,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen",
+      "cohort": "paraphrase",
+      "id": 7,
+      "pair": 4,
+      "stop": "cap",
+      "emission_changed_from_frozen": false,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 287
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 287
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 287
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 287
+          }
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "cohort": "fit",
+      "id": 0,
+      "pair": 2,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 595
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": true,
+          "first_wrong": null,
+          "first_wrong_movement": "repaired_to_exact",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "cohort": "fit",
+      "id": 1,
+      "pair": 2,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 283
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": true,
+          "first_wrong": null,
+          "first_wrong_movement": "repaired_to_exact",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "cohort": "fit",
+      "id": 2,
+      "pair": 4,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 470
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 287
+          }
+        },
+        "original": {
+          "exact_through_eos": true,
+          "first_wrong": null,
+          "first_wrong_movement": "repaired_to_exact",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 287
+          }
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "cohort": "fit",
+      "id": 3,
+      "pair": 4,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 1823
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": true,
+          "first_wrong": null,
+          "first_wrong_movement": "repaired_to_exact",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "cohort": "paraphrase",
+      "id": 4,
+      "pair": 2,
+      "stop": "cap",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 318
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 318
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "cohort": "paraphrase",
+      "id": 5,
+      "pair": 2,
+      "stop": "cap",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          },
+          "first_wrong_movement": "unchanged_first_wrong",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "cohort": "paraphrase",
+      "id": 6,
+      "pair": 4,
+      "stop": "cap",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 3184
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 3184
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "cohort": "paraphrase",
+      "id": 7,
+      "pair": 4,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 318
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 287
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 318
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 287
+          }
+        }
+      }
+    },
+    {
+      "arm": "swapped",
+      "cohort": "fit",
+      "id": 0,
+      "pair": 2,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": true,
+          "first_wrong": null,
+          "first_wrong_movement": "repaired_to_exact",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 283
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "swapped",
+      "cohort": "fit",
+      "id": 1,
+      "pair": 2,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": true,
+          "first_wrong": null,
+          "first_wrong_movement": "repaired_to_exact",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 595
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "swapped",
+      "cohort": "fit",
+      "id": 2,
+      "pair": 4,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": true,
+          "first_wrong": null,
+          "first_wrong_movement": "repaired_to_exact",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 287
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 1823
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 287
+          }
+        }
+      }
+    },
+    {
+      "arm": "swapped",
+      "cohort": "fit",
+      "id": 3,
+      "pair": 4,
+      "stop": "eos",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": true,
+          "first_wrong": null,
+          "first_wrong_movement": "repaired_to_exact",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 470
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "swapped",
+      "cohort": "paraphrase",
+      "id": 4,
+      "pair": 2,
+      "stop": "cap",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 318
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 318
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "swapped",
+      "cohort": "paraphrase",
+      "id": 5,
+      "pair": 2,
+      "stop": "cap",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 1399
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 595,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 1399
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 283,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "swapped",
+      "cohort": "paraphrase",
+      "id": 6,
+      "pair": 4,
+      "stop": "cap",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 3184
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 223
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 3184
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 223
+          }
+        }
+      }
+    },
+    {
+      "arm": "swapped",
+      "cohort": "paraphrase",
+      "id": 7,
+      "pair": 4,
+      "stop": "cap",
+      "emission_changed_from_frozen": true,
+      "assignments": {
+        "exchanged": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 318
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 470,
+            "index": 0,
+            "observed": 287
+          }
+        },
+        "original": {
+          "exact_through_eos": false,
+          "first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 318
+          },
+          "first_wrong_movement": "same_index_changed_id",
+          "frozen_first_wrong": {
+            "expected": 1823,
+            "index": 0,
+            "observed": 287
+          }
+        }
+      }
+    }
+  ],
+  "fit_pairs": [
+    {
+      "arm": "frozen",
+      "cohort": "fit",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        0,
+        1
+      ],
+      "original_exact_through_eos": false,
+      "pair": 2
+    },
+    {
+      "arm": "frozen",
+      "cohort": "fit",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        2,
+        3
+      ],
+      "original_exact_through_eos": false,
+      "pair": 4
+    },
+    {
+      "arm": "frozen",
+      "cohort": "paraphrase",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        4,
+        5
+      ],
+      "original_exact_through_eos": false,
+      "pair": 2
+    },
+    {
+      "arm": "frozen",
+      "cohort": "paraphrase",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        6,
+        7
+      ],
+      "original_exact_through_eos": false,
+      "pair": 4
+    },
+    {
+      "arm": "aligned",
+      "cohort": "fit",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        0,
+        1
+      ],
+      "original_exact_through_eos": true,
+      "pair": 2
+    },
+    {
+      "arm": "aligned",
+      "cohort": "fit",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        2,
+        3
+      ],
+      "original_exact_through_eos": true,
+      "pair": 4
+    },
+    {
+      "arm": "aligned",
+      "cohort": "paraphrase",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        4,
+        5
+      ],
+      "original_exact_through_eos": false,
+      "pair": 2
+    },
+    {
+      "arm": "aligned",
+      "cohort": "paraphrase",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        6,
+        7
+      ],
+      "original_exact_through_eos": false,
+      "pair": 4
+    },
+    {
+      "arm": "swapped",
+      "cohort": "fit",
+      "exchanged_exact_through_eos": true,
+      "ids": [
+        0,
+        1
+      ],
+      "original_exact_through_eos": false,
+      "pair": 2
+    },
+    {
+      "arm": "swapped",
+      "cohort": "fit",
+      "exchanged_exact_through_eos": true,
+      "ids": [
+        2,
+        3
+      ],
+      "original_exact_through_eos": false,
+      "pair": 4
+    },
+    {
+      "arm": "swapped",
+      "cohort": "paraphrase",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        4,
+        5
+      ],
+      "original_exact_through_eos": false,
+      "pair": 2
+    },
+    {
+      "arm": "swapped",
+      "cohort": "paraphrase",
+      "exchanged_exact_through_eos": false,
+      "ids": [
+        6,
+        7
+      ],
+      "original_exact_through_eos": false,
+      "pair": 4
+    }
+  ]
+}

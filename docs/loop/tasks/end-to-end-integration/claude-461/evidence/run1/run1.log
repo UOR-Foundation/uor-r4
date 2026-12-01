@@ -1,0 +1,56 @@
+=== panel kv-ptr 2026-11-30T18:46:56Z
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[gate0-replay gpu] positions=42596 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=0ee403361322fc71b691108c399a341471f62dc4496dde88207c9e69337b15b4
+=== M kv-ptr 2026-11-30T18:47:54Z
+[gate0-replay gpu] positions=8700 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e split=M fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=24658 g_frame=20935 fact_mass=31879 digest=bea3afe34aa9530455197c183aff138816d244c1ff2f5dccd946794ea34f8326 decode_tok/s=767.4
+[score kv-ptr M] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e
+=== W kv-ptr 2026-11-30T18:48:29Z
+[gate0-replay gpu] positions=9104 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e split=W fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=24806 g_frame=20921 fact_mass=32768 digest=20c615db983580064de949b08110069af516d6c2db0850f2c7ac968b2786ddcd decode_tok/s=764.7
+[score kv-ptr W] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e
+=== P kv-ptr 2026-11-30T18:49:06Z
+[gate0-replay gpu] positions=10775 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e split=P fact=0/64 copied=3/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=21026 fact_mass=null digest=b271c3f1ac866eadcb51ea64f7386d320ae7ed3ffc7348c0291aea8f331a54a9 decode_tok/s=761.2
+[score kv-ptr P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e
+=== panel nokv 2026-11-30T18:49:49Z
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[gate0-replay gpu] positions=42080 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[fresh256-replay] digest=be8f30e87c04b17be87537524db885b5ec8d9e4fe24953f4c656be887dddaee0
+=== M nokv 2026-11-30T18:50:40Z
+[gate0-replay gpu] positions=8604 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af split=M fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=7c385e9b105ec46bc1099abd54cd5c049368910e41bb13f35fda5d5714e20a14 decode_tok/s=850.1
+[score nokv M] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af
+=== W nokv 2026-11-30T18:51:12Z
+[gate0-replay gpu] positions=9064 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af split=W fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=1b70f82e7f5d668bd28623e4b417e7d35890b03474f7f10f0fd4d22fb45099fb decode_tok/s=849.9
+[score nokv W] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af
+=== P nokv 2026-11-30T18:51:46Z
+[gate0-replay gpu] positions=10932 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=6315cde55c36acae752eae20cc10c3a29fcd5f79c3fe56d66f6d08a08c8da282 decode_tok/s=832.0
+[score nokv P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af
+=== panel kv-ptr-ablated 2026-11-30T18:52:25Z
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[gate0-replay gpu] positions=42630 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[fresh256-replay] digest=ce417a1b3d5076cd3869549a3428aefacf15b68a7ca931d3b0bd2e4ecf587ab6
+=== M kv-ptr-ablated 2026-11-30T18:53:24Z
+[gate0-replay gpu] positions=8570 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5 split=M fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=32723 digest=20e2a2cdae3cc38c976c90d33b0450dbd474280865aef2291237e26075c77d3c decode_tok/s=765.0
+[score kv-ptr-ablated M] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5
+=== W kv-ptr-ablated 2026-11-30T18:53:59Z
+[gate0-replay gpu] positions=9036 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5 split=W fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=32768 digest=cb2a7a444980c692c83ab7b8b0bb8007641747f1eeb30eff3de7df01d3f92a11 decode_tok/s=763.0
+[score kv-ptr-ablated W] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5
+=== P kv-ptr-ablated 2026-11-30T18:54:35Z
+[gate0-replay gpu] positions=11070 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5 split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=c78ec8abb6d46c574832d9f1b0e14fc12192c264d208d42294dd4fb679c52f19 decode_tok/s=761.8
+[score kv-ptr-ablated P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5
+=== panel client kv-ptr 2026-11-30T18:55:18Z
+[panel-client] replies=256 errors=256 checkpoint=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e

@@ -1,0 +1,754 @@
+diff --git a/crates/uor-r4-integer/Cargo.toml b/crates/uor-r4-integer/Cargo.toml
+index e97c18a..16331f3 100644
+--- a/crates/uor-r4-integer/Cargo.toml
++++ b/crates/uor-r4-integer/Cargo.toml
+@@ -28,6 +28,7 @@ p4-only-client = ["chat-client", "dep:uor-r4-count-runtime"]
+ p4-ordinary-only = ["p4-only-client"]
+ p4-frequency-client = ["p4-ordinary-only", "dep:uor-r4-frequency-control"]
+ p4-source-entry-client = ["p4-frequency-client"]
++p4-source-writer-client = ["p4-source-entry-client"]
+ # Read-only replay for the frozen post-period experiment.
+ postperiod-diagnostic = []
+ # Cold replay of the two frozen source-choice releases.
+diff --git a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+index 96d2373..8e84a46 100644
+--- a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
++++ b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+@@ -32,6 +32,10 @@ use frequency::{FrequencyMode, LoadedFrequency};
+ #[path = "uor_chat/p4_source_entry.rs"]
+ mod source_entry;
+ 
++#[cfg(feature = "p4-source-writer-client")]
++#[path = "uor_chat/p4_source_writer.rs"]
++mod source_writer;
++
+ #[cfg(not(feature = "p4-ordinary-only"))]
+ #[path = "uor_chat/exact_suffix.rs"]
+ mod exact_suffix;
+@@ -46,6 +50,10 @@ const FREQUENCY_USAGE: &str =
+ const SOURCE_ENTRY_USAGE: &str =
+     "Source entry (protocol 2 --messages only): --p4-source-entry FILE";
+ 
++#[cfg(feature = "p4-source-writer-client")]
++const SOURCE_WRITER_USAGE: &str =
++    "Source-conditioned writer (protocol 2 --messages only): --p4-source-writer FILE";
++
+ enum Input {
+     Messages(PathBuf),
+     Say(String),
+@@ -61,6 +69,8 @@ struct Args {
+     frequency: Option<(PathBuf, FrequencyMode)>,
+     #[cfg(feature = "p4-source-entry-client")]
+     source_entry: Option<PathBuf>,
++    #[cfg(feature = "p4-source-writer-client")]
++    source_writer: Option<PathBuf>,
+     protocol: u8,
+     cap: usize,
+     trace: bool,
+@@ -86,6 +96,8 @@ fn parse() -> Result<Option<Args>> {
+     let (mut count_file, mut count_mode) = (None, None);
+     #[cfg(feature = "p4-source-entry-client")]
+     let mut source_entry = None;
++    #[cfg(feature = "p4-source-writer-client")]
++    let mut source_writer = None;
+     let (mut cap, mut protocol, mut trace, mut read) = (128, 2, false, true);
+     while let Some(flag) = parts.next() {
+         if flag == "--help" || flag == "-h" {
+@@ -94,6 +106,8 @@ fn parse() -> Result<Option<Args>> {
+             println!("{FREQUENCY_USAGE}");
+             #[cfg(feature = "p4-source-entry-client")]
+             println!("{SOURCE_ENTRY_USAGE}");
++            #[cfg(feature = "p4-source-writer-client")]
++            println!("{SOURCE_WRITER_USAGE}");
+             return Ok(None);
+         }
+         if flag == "--version" || flag == "-V" {
+@@ -129,6 +143,12 @@ fn parse() -> Result<Option<Args>> {
+                     return Err(invalid("duplicate --p4-source-entry"));
+                 }
+             }
++            #[cfg(feature = "p4-source-writer-client")]
++            "--p4-source-writer" => {
++                if source_writer.replace(PathBuf::from(value)).is_some() {
++                    return Err(invalid("duplicate --p4-source-writer"));
++                }
++            }
+             "--messages" => input_once(&mut input, Input::Messages(value.into()))?,
+             "--say" => input_once(&mut input, Input::Say(value))?,
+             "--prompt-ids" => {
+@@ -192,6 +212,18 @@ fn parse() -> Result<Option<Args>> {
+             "P4 source entry requires --messages and enabled P4 reads, and is exclusive with lexical and frequency attachments",
+         ));
+     }
++    #[cfg(feature = "p4-source-writer-client")]
++    if source_writer.is_some()
++        && (!matches!(input, Input::Messages(_))
++            || !read
++            || lexical.is_some()
++            || frequency.is_some()
++            || source_entry.is_some())
++    {
++        return Err(invalid(
++            "P4 source writer requires --messages and enabled P4 reads, and is exclusive with other attachments",
++        ));
++    }
+     Ok(Some(Args {
+         artifact,
+         input,
+@@ -201,6 +233,8 @@ fn parse() -> Result<Option<Args>> {
+         frequency,
+         #[cfg(feature = "p4-source-entry-client")]
+         source_entry,
++        #[cfg(feature = "p4-source-writer-client")]
++        source_writer,
+         protocol,
+         cap,
+         trace,
+@@ -251,7 +285,11 @@ fn run(args: Args) -> Result<()> {
+                         .take((MAX_MESSAGE_BYTES + 1) as u64)
+                         .read_to_end(&mut bytes)?;
+                     #[cfg(feature = "p4-source-entry-client")]
+-                    if args.source_entry.is_some() {
++                    let record_user = args.source_entry.is_some();
++                    #[cfg(feature = "p4-source-writer-client")]
++                    let record_user = record_user || args.source_writer.is_some();
++                    #[cfg(feature = "p4-source-entry-client")]
++                    if record_user {
+                         let (tokens, user) =
+                             uor_r4_integer::ordinary_p4::encode_discrete_messages_with_source(
+                                 &bytes, &encoder, &protocol,
+@@ -317,8 +355,9 @@ fn run(args: Args) -> Result<()> {
+             let (_, _, tokenizer_sha256) = text
+                 .as_ref()
+                 .ok_or_else(|| invalid("missing P4 source-entry tokenizer identity"))?;
+-            let user =
+-                user_range.ok_or_else(|| invalid("missing P4 source-entry current user range"))?;
++            let user = user_range
++                .clone()
++                .ok_or_else(|| invalid("missing P4 source-entry current user range"))?;
+             source_entry::SourceOpening::prepare(
+                 File::open(path)?,
+                 &state,
+@@ -329,6 +368,31 @@ fn run(args: Args) -> Result<()> {
+             )
+         })
+         .transpose()?;
++    #[cfg(feature = "p4-source-writer-client")]
++    let source_writer = args
++        .source_writer
++        .as_ref()
++        .map(|path| {
++            let state = engine
++                .inner
++                .state_sha256()
++                .ok_or_else(|| invalid("P4 state has no identity"))?;
++            let (_, _, tokenizer_sha256) = text
++                .as_ref()
++                .ok_or_else(|| invalid("missing P4 source writer tokenizer identity"))?;
++            let user =
++                user_range.ok_or_else(|| invalid("missing P4 source writer current user range"))?;
++            source_writer::SourceWriter::prepare(
++                File::open(path)?,
++                &state,
++                tokenizer_sha256,
++                &model,
++                &ids,
++                user,
++                &engine.inner.codes,
++            )
++        })
++        .transpose()?;
+     session
+         .sync_prompt(&ids)
+         .map_err(|err| IntegerError::Invalid(err.to_string()))?;
+@@ -362,6 +426,17 @@ fn run(args: Args) -> Result<()> {
+             }
+             _ => (id, observation),
+         };
++        #[cfg(feature = "p4-source-writer-client")]
++        let (id, observation) = match &source_writer {
++            Some(writer) => writer.commit(
++                &model,
++                session.history(),
++                session.last_scores_q48(),
++                id,
++                observation,
++            )?,
++            None => (id, observation),
++        };
+         generated.push(u32::from(id));
+         if let Some(observation) = observation {
+             trace.push(observation);
+@@ -410,6 +485,11 @@ fn run(args: Args) -> Result<()> {
+         record["p4_source_entry_sha256"] = opening.digest.into();
+         record["p4_source_entry_bytes"] = uor_r4_integer::p4_source_entry::BOUND_BYTES.into();
+     }
++    #[cfg(feature = "p4-source-writer-client")]
++    if let Some(writer) = source_writer {
++        record["decoding"] = "greedy P4 with a native source-conditioned lexical writer".into();
++        record["p4_source_writer"] = writer.record();
++    }
+     if let Some((tokenizer, protocol, digest)) = text {
+         let visible = generated.strip_suffix(&[protocol.eos_id]);
+         record["schema"] = "uor-r4.uor-chat-discrete-text/1".into();
+diff --git a/crates/uor-r4-integer/src/bin/uor_chat/p4_source_writer.rs b/crates/uor-r4-integer/src/bin/uor_chat/p4_source_writer.rs
+new file mode 100644
+index 0000000..2bddfae
+--- /dev/null
++++ b/crates/uor-r4-integer/src/bin/uor_chat/p4_source_writer.rs
+@@ -0,0 +1,194 @@
++use serde_json::{json, Value};
++use sha2::{Digest, Sha256};
++use std::{io::Read, ops::Range};
++use uor_r4_integer::{
++    discrete_d11::{
++        native_occurrence::lexical_commit::{LexicalChoice, LexicalHead},
++        IntegerDiscreteModel,
++    },
++    p4_source_writer::{select, Bundle, Mode, Route, Selection, BOUND_BYTES},
++    IntegerError, Result,
++};
++
++pub(super) struct SourceWriter {
++    head: LexicalHead,
++    selection: Selection,
++    mode: Mode,
++    digest: String,
++}
++
++impl SourceWriter {
++    pub(super) fn prepare(
++        reader: impl Read,
++        state_sha256: &[u8; 32],
++        tokenizer_sha256: &str,
++        trunk: &IntegerDiscreteModel,
++        prompt: &[u16],
++        user: Range<usize>,
++        codes: &[[u16; 4]],
++    ) -> Result<Self> {
++        let mut bytes = Vec::with_capacity(BOUND_BYTES + 1);
++        reader
++            .take((BOUND_BYTES + 1) as u64)
++            .read_to_end(&mut bytes)?;
++        let mut tokenizer_id = [0; 32];
++        hex::decode_to_slice(tokenizer_sha256, &mut tokenizer_id)
++            .map_err(|_| invalid("invalid tokenizer identity"))?;
++        let bundle = Bundle::decode_bound(&bytes, state_sha256, &tokenizer_id)?;
++        let selection = select(trunk, bundle.reader(), prompt, user, codes)?;
++        Ok(Self {
++            head: LexicalHead::from_snapped_words(*bundle.writer_words()),
++            selection,
++            mode: bundle.mode(),
++            digest: hex::encode(Sha256::digest(&bytes)),
++        })
++    }
++
++    pub(super) fn commit(
++        &self,
++        trunk: &IntegerDiscreteModel,
++        history: &[u16],
++        prior: &[u64],
++        prior_id: u16,
++        mut trace: Option<Value>,
++    ) -> Result<(u16, Option<Value>)> {
++        let applied_carry = self.selection.route.applied_carry(self.mode);
++        let choice = self
++            .head
++            .commit_source_conditioned(trunk, history, prior, applied_carry)?;
++        if let Some(step) = trace.as_mut() {
++            trace_step(
++                step,
++                prior_id,
++                history,
++                &choice,
++                self.selection.route,
++                self.mode,
++            )?;
++        }
++        Ok((choice.token, trace))
++    }
++
++    pub(super) fn record(&self) -> Value {
++        json!({
++            "sha256": self.digest,
++            "bytes": BOUND_BYTES,
++            "mode": self.mode.label(),
++            "route": route_record(self.selection.route),
++            "election": {
++                "best_score": self.selection.election.best_score,
++                "best_index": self.selection.election.best_index,
++                "top_ties": self.selection.election.top_ties,
++                "no_source_score": self.selection.no_source_score,
++                "candidate_count": self.selection.candidates,
++            },
++        })
++    }
++}
++
++fn route_record(route: Route) -> Value {
++    let address = route.address().map(|address| {
++        json!({
++            "position": address.position,
++            "token_id": address.token_id,
++            "same_id_ordinal": address.same_id_ordinal,
++        })
++    });
++    json!({
++        "kind": route.label(),
++        "address": address,
++        "source_carry_code": route.carry(),
++    })
++}
++
++fn trace_step(
++    step: &mut Value,
++    prior_id: u16,
++    history: &[u16],
++    choice: &LexicalChoice,
++    route: Route,
++    mode: Mode,
++) -> Result<()> {
++    if step["token"].as_u64() != Some(u64::from(prior_id)) {
++        return Err(invalid("trace disagrees with prior winner"));
++    }
++    step["prior_winner"] = json!({
++        "token": prior_id,
++        "mass_q48": step["mass_q48"],
++        "top_ties": step["top_ties"],
++    });
++    step["token"] = choice.token.into();
++    step["mass_q48"] = choice.prior_q48.into();
++    step["top_ties"] = choice.top_ties.into();
++    step["lexical"] = serde_json::to_value(choice)?;
++    step["source_writer"] = json!({
++        "route": route_record(route),
++        "applied_source_carry_code": route.applied_carry(mode),
++        "current_carry_code": choice.carry_code,
++        "effective_carry_code": choice.effective_carry_code,
++        "input_tail_token_id": history.last(),
++        "input_token_count": history.len(),
++        "lexical_addresses": choice.addresses,
++        "score_q48": choice.score_q48,
++    });
++    Ok(())
++}
++
++fn invalid(message: &str) -> IntegerError {
++    IntegerError::Invalid(format!("P4 source writer: {message}"))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use uor_r4_integer::p4_source_entry::OriginalAddress;
++
++    #[test]
++    fn projected_trace_keeps_prior_and_commits_writer_id_even_when_source_differs() {
++        let choice = LexicalChoice {
++            carry_code: Some(0xface),
++            effective_carry_code: Some(0xacce),
++            token: 60,
++            prior_q48: 5,
++            score_q48: 1 << 32,
++            top_ties: 1,
++            addresses: [1, 65, 129, 193],
++            extra_address: None,
++        };
++        let route = Route::Source {
++            address: OriginalAddress {
++                position: 1,
++                token_id: 43,
++                same_id_ordinal: 0,
++            },
++            carry: 0x4321,
++        };
++        let mut step = json!({"token":9, "mass_q48":25, "top_ties":2, "context_tokens":4});
++        trace_step(
++            &mut step,
++            9,
++            &[0, 43, 28, 90],
++            &choice,
++            route,
++            Mode::Exposed,
++        )
++        .unwrap();
++        assert_eq!(step["token"], 60);
++        assert_eq!(
++            step["prior_winner"],
++            json!({"token":9, "mass_q48":25, "top_ties":2})
++        );
++        assert_eq!(step["source_writer"]["route"]["address"]["token_id"], 43);
++        assert_eq!(step["source_writer"]["route"]["source_carry_code"], 0x4321);
++        assert_eq!(step["source_writer"]["applied_source_carry_code"], 0x4321);
++        assert_eq!(step["source_writer"]["input_tail_token_id"], 90);
++        assert_eq!(step["source_writer"]["input_token_count"], 4);
++        assert_eq!(step["source_writer"]["current_carry_code"], 0xface);
++        assert_eq!(step["source_writer"]["effective_carry_code"], 0xacce);
++        assert_eq!(
++            step["source_writer"]["lexical_addresses"],
++            json!([1, 65, 129, 193])
++        );
++        assert_eq!(step["context_tokens"], 4);
++    }
++}
+diff --git a/crates/uor-r4-integer/src/native_geometry.rs b/crates/uor-r4-integer/src/native_geometry.rs
+index 08eb2cb..b5147b1 100644
+--- a/crates/uor-r4-integer/src/native_geometry.rs
++++ b/crates/uor-r4-integer/src/native_geometry.rs
+@@ -38,6 +38,8 @@ pub mod all_starts;
+ pub mod ordinary_p4;
+ #[cfg(feature = "p4-source-entry-client")]
+ pub mod p4_source_entry;
++#[cfg(feature = "p4-source-writer-client")]
++pub mod p4_source_writer;
+ #[cfg(all(feature = "butterfly-v3-client", not(feature = "serving-wasm")))]
+ pub mod geometric_source_emission_view;
+ 
+diff --git a/crates/uor-r4-integer/src/p4_source_writer.rs b/crates/uor-r4-integer/src/p4_source_writer.rs
+new file mode 100644
+index 0000000..46c97c5
+--- /dev/null
++++ b/crates/uor-r4-integer/src/p4_source_writer.rs
+@@ -0,0 +1,342 @@
++#![forbid(unsafe_code)]
++
++//! Lossless native writer attachment and verified original-address route.
++
++use crate::{
++    discrete_d11::{IntegerDiscreteModel, P4LexicalCarry},
++    p4_source_entry::{
++        Decision, Deck, Election, Head, OriginalAddress, WEIGHT_WORDS as READER_WORDS,
++    },
++    IntegerError, Result,
++};
++use sha2::{Digest, Sha256};
++use std::ops::Range;
++
++pub const MAGIC: &[u8; 8] = b"UORPW001";
++pub const WRITER_WORDS: usize = 256;
++const READER_START: usize = 80;
++const WRITER_START: usize = READER_START + READER_WORDS * 2;
++const PAYLOAD_END: usize = WRITER_START + WRITER_WORDS * 2;
++pub const BOUND_BYTES: usize = PAYLOAD_END + 32;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++#[repr(u8)]
++pub enum Mode {
++    Masked = 0,
++    Exposed = 1,
++}
++
++impl Mode {
++    pub const fn label(self) -> &'static str {
++        match self {
++            Self::Masked => "masked",
++            Self::Exposed => "exposed",
++        }
++    }
++
++    fn decode(byte: u8) -> Result<Self> {
++        match byte {
++            0 => Ok(Self::Masked),
++            1 => Ok(Self::Exposed),
++            _ => Err(invalid("unknown mode")),
++        }
++    }
++}
++
++#[derive(Debug, Eq, PartialEq)]
++pub struct Bundle {
++    reader: Head,
++    writer_words: [i16; WRITER_WORDS],
++    mode: Mode,
++}
++
++impl Bundle {
++    pub fn new(reader: Head, writer_words: [i16; WRITER_WORDS], mode: Mode) -> Self {
++        Self {
++            reader,
++            writer_words,
++            mode,
++        }
++    }
++
++    pub fn reader(&self) -> &Head {
++        &self.reader
++    }
++
++    pub fn writer_words(&self) -> &[i16; WRITER_WORDS] {
++        &self.writer_words
++    }
++
++    pub const fn mode(&self) -> Mode {
++        self.mode
++    }
++
++    pub fn encode_bound(&self, state: &[u8; 32], tokenizer: &[u8; 32]) -> Vec<u8> {
++        let mut bytes = Vec::with_capacity(BOUND_BYTES);
++        bytes.extend(MAGIC);
++        bytes.extend(state);
++        bytes.extend(tokenizer);
++        bytes.push(self.mode as u8);
++        bytes.extend([0; 7]);
++        for &word in self.reader.words().iter().chain(self.writer_words.iter()) {
++            bytes.extend(word.to_le_bytes());
++        }
++        let digest = Sha256::digest(&bytes);
++        bytes.extend(digest);
++        bytes
++    }
++
++    pub fn decode_bound(bytes: &[u8], state: &[u8; 32], tokenizer: &[u8; 32]) -> Result<Self> {
++        if bytes.len() != BOUND_BYTES {
++            return Err(invalid("bound length differs"));
++        }
++        if &bytes[..8] != MAGIC || bytes[73..READER_START] != [0; 7] {
++            return Err(invalid("unknown format or nonzero reserved bytes"));
++        }
++        if &bytes[8..40] != state {
++            return Err(invalid("P4 state identity differs"));
++        }
++        if &bytes[40..72] != tokenizer {
++            return Err(invalid("tokenizer identity differs"));
++        }
++        if Sha256::digest(&bytes[..PAYLOAD_END])[..] != bytes[PAYLOAD_END..] {
++            return Err(invalid("bundle checksum differs"));
++        }
++        let mode = Mode::decode(bytes[72])?;
++        let mut reader = Box::new([0; READER_WORDS]);
++        let mut writer = [0; WRITER_WORDS];
++        for (word, pair) in reader
++            .iter_mut()
++            .chain(writer.iter_mut())
++            .zip(bytes[READER_START..PAYLOAD_END].chunks_exact(2))
++        {
++            *word = i16::from_le_bytes([pair[0], pair[1]]);
++        }
++        Ok(Self::new(Head::from_words(reader), writer, mode))
++    }
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum Route {
++    Inconclusive,
++    Source {
++        address: OriginalAddress,
++        carry: u16,
++    },
++    NoSource,
++}
++
++impl Route {
++    pub const fn label(self) -> &'static str {
++        match self {
++            Self::Inconclusive => "inconclusive",
++            Self::Source { .. } => "source",
++            Self::NoSource => "no_source",
++        }
++    }
++
++    pub const fn code(self) -> u8 {
++        match self {
++            Self::Inconclusive => 0,
++            Self::Source { .. } => 1,
++            Self::NoSource => 2,
++        }
++    }
++
++    pub const fn address(self) -> Option<OriginalAddress> {
++        match self {
++            Self::Source { address, .. } => Some(address),
++            Self::Inconclusive | Self::NoSource => None,
++        }
++    }
++
++    pub const fn carry(self) -> Option<u16> {
++        match self {
++            Self::Source { carry, .. } => Some(carry),
++            Self::Inconclusive | Self::NoSource => None,
++        }
++    }
++
++    pub const fn applied_carry(self, mode: Mode) -> Option<u16> {
++        match mode {
++            Mode::Exposed => self.carry(),
++            Mode::Masked => None,
++        }
++    }
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct Selection {
++    pub route: Route,
++    pub election: Election,
++    pub no_source_score: i32,
++    pub candidates: usize,
++}
++
++pub fn select(
++    trunk: &IntegerDiscreteModel,
++    reader: &Head,
++    prefix: &[u16],
++    user: Range<usize>,
++    codes: &[[u16; 4]],
++) -> Result<Selection> {
++    select_with(reader, prefix, user, codes, |source_prefix| {
++        trunk.p4_lexical_carry(source_prefix, P4LexicalCarry::Snapped)
++    })
++}
++
++fn select_with(
++    reader: &Head,
++    prefix: &[u16],
++    user: Range<usize>,
++    codes: &[[u16; 4]],
++    snapped_carry: impl FnOnce(&[u16]) -> Result<u16>,
++) -> Result<Selection> {
++    let deck = Deck::new(prefix, user.clone(), codes).map_err(|err| invalid(err.to_string()))?;
++    let election = reader
++        .choose(deck.slots())
++        .map_err(|err| invalid(err.to_string()))?;
++    let no_source = deck
++        .slots()
++        .last()
++        .ok_or_else(|| invalid("missing no-source row"))?;
++    let no_source_score = reader
++        .score(no_source)
++        .map_err(|err| invalid(err.to_string()))?;
++    let route = match election.decision {
++        Decision::Prior => Route::Inconclusive,
++        Decision::NoSource => Route::NoSource,
++        Decision::Source => {
++            let address = *deck
++                .addresses()
++                .get(usize::from(election.best_index))
++                .ok_or_else(|| invalid("source winner lies outside the original user span"))?;
++            let source_prefix = checked_source_prefix(prefix, user, address)?;
++            Route::Source {
++                address,
++                carry: snapped_carry(source_prefix)?,
++            }
++        }
++    };
++    Ok(Selection {
++        route,
++        election,
++        no_source_score,
++        candidates: deck.slots().len(),
++    })
++}
++
++fn checked_source_prefix(
++    prefix: &[u16],
++    user: Range<usize>,
++    address: OriginalAddress,
++) -> Result<&[u16]> {
++    let position = usize::from(address.position);
++    if !user.contains(&position)
++        || user.end > prefix.len()
++        || prefix[position] != address.token_id
++        || prefix[user.start..position]
++            .iter()
++            .filter(|&&id| id == address.token_id)
++            .count()
++            != usize::from(address.same_id_ordinal)
++    {
++        return Err(invalid(
++            "source address is not an exact current-user occurrence",
++        ));
++    }
++    Ok(&prefix[..=position])
++}
++
++fn invalid(message: impl std::fmt::Display) -> IntegerError {
++    IntegerError::Invalid(format!("P4 source writer: {message}"))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn raw_bound_bundle_round_trips_signed_words_and_rejects_corruption() {
++        let state = [12; 32];
++        let tokenizer = [21; 32];
++        let mut reader = Box::new([0; READER_WORDS]);
++        reader[0] = i16::MIN;
++        reader[READER_WORDS - 1] = 21;
++        let mut writer = [0; WRITER_WORDS];
++        writer[0] = -42;
++        writer[WRITER_WORDS - 1] = i16::MAX;
++        let bundle = Bundle::new(Head::from_words(reader), writer, Mode::Exposed);
++        let encoded = bundle.encode_bound(&state, &tokenizer);
++        assert_eq!(encoded.len(), 66_160);
++        assert_eq!(&encoded[80..82], &i16::MIN.to_le_bytes());
++        assert_eq!(&encoded[65_616..65_618], &(-42i16).to_le_bytes());
++        assert_eq!(
++            Bundle::decode_bound(&encoded, &state, &tokenizer).unwrap(),
++            bundle
++        );
++        assert!(Bundle::decode_bound(&encoded, &tokenizer, &tokenizer).is_err());
++        assert!(Bundle::decode_bound(&encoded, &state, &state).is_err());
++        assert!(Bundle::decode_bound(&encoded[..encoded.len() - 1], &state, &tokenizer).is_err());
++        let mut corrupt = encoded;
++        corrupt[80] ^= 1;
++        assert!(Bundle::decode_bound(&corrupt, &state, &tokenizer).is_err());
++        corrupt[80] ^= 1;
++        corrupt[72] = 2;
++        let digest = Sha256::digest(&corrupt[..PAYLOAD_END]);
++        corrupt[PAYLOAD_END..].copy_from_slice(&digest);
++        assert!(Bundle::decode_bound(&corrupt, &state, &tokenizer).is_err());
++    }
++
++    #[test]
++    fn verified_source_includes_selected_token_and_mask_retains_route() {
++        let codes = [[0; 4]; 4096];
++        let prefix = [0, 43, 44];
++        let user = 1..2;
++        let deck = Deck::new(&prefix, user.clone(), &codes).unwrap();
++        let mut reader = Head::zero();
++        let neutral = select_with(&reader, &prefix, user.clone(), &codes, |_| {
++            panic!("no source carry")
++        })
++        .unwrap();
++        assert_eq!(neutral.route, Route::Inconclusive);
++        reader.learn(deck.slots(), 1).unwrap();
++        let no_source = select_with(&reader, &prefix, user.clone(), &codes, |_| {
++            panic!("no source carry")
++        })
++        .unwrap();
++        assert_eq!(no_source.route, Route::NoSource);
++        let mut reader = Head::zero();
++        reader.learn(deck.slots(), 0).unwrap();
++        let route = select_with(&reader, &prefix, user, &codes, |original| {
++            assert_eq!(original, [0, 43]);
++            Ok(0x2345)
++        })
++        .unwrap()
++        .route;
++        assert_eq!(route.address().unwrap().position, 1);
++        assert_eq!(route.applied_carry(Mode::Masked), None);
++        assert_eq!(route.applied_carry(Mode::Exposed), Some(0x2345));
++        assert_eq!(route.carry(), Some(0x2345));
++    }
++
++    #[test]
++    fn source_address_checks_original_range_id_and_ordinal() {
++        let prefix = [0, 43, 44, 43, 45];
++        let mut address = OriginalAddress {
++            position: 3,
++            token_id: 43,
++            same_id_ordinal: 1,
++        };
++        assert_eq!(
++            checked_source_prefix(&prefix, 1..4, address).unwrap(),
++            [0, 43, 44, 43]
++        );
++        assert!(checked_source_prefix(&prefix, 1..3, address).is_err());
++        address.same_id_ordinal = 0;
++        assert!(checked_source_prefix(&prefix, 1..4, address).is_err());
++        address.same_id_ordinal = 1;
++        address.token_id = 44;
++        assert!(checked_source_prefix(&prefix, 1..4, address).is_err());
++    }
++}

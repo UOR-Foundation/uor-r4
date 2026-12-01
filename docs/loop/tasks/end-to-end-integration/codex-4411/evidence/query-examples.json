@@ -1,0 +1,81 @@
+{
+  "capture_sha256": "8a9c95ee6c186c2f79b2918dd91c9fb8aadebf580dc564c35836d6cd96df1a80",
+  "frequent": [
+    {
+      "count": 17,
+      "answer_bytes": [
+        32,
+        49,
+        56,
+        55,
+        48
+      ]
+    },
+    {
+      "count": 12,
+      "answer_bytes": [
+        32,
+        49,
+        56,
+        55,
+        51
+      ]
+    },
+    {
+      "count": 8,
+      "answer_bytes": [
+        32,
+        49,
+        56,
+        57,
+        49
+      ]
+    }
+  ],
+  "previously_reached_edit": [
+    {
+      "id": 40,
+      "reference": "1870",
+      "frozen": {
+        "offset": 1,
+        "expected_original_id": 19,
+        "emitted_original_id": 5,
+        "stop": "cap"
+      },
+      "write": {
+        "offset": 4,
+        "expected_original_id": 18,
+        "emitted_original_id": 21,
+        "stop": "cap"
+      },
+      "query": {
+        "offset": 3,
+        "expected_original_id": 25,
+        "emitted_original_id": 27,
+        "stop": "cap"
+      }
+    },
+    {
+      "id": 42,
+      "reference": "1871",
+      "frozen": {
+        "offset": 3,
+        "expected_original_id": 25,
+        "emitted_original_id": 16,
+        "stop": "cap"
+      },
+      "write": {
+        "offset": 4,
+        "expected_original_id": 19,
+        "emitted_original_id": 18,
+        "stop": "eos"
+      },
+      "query": {
+        "offset": 3,
+        "expected_original_id": 25,
+        "emitted_original_id": 27,
+        "stop": "cap"
+      }
+    }
+  ]
+}

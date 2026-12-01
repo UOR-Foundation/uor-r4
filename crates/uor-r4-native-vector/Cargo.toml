@@ -13,3 +13,9 @@ path = "src/lib.rs"
 # serving requests the Q31 operators with default features disabled.
 default = ["butterfly-research"]
 butterfly-research = []
+
+[dev-dependencies]
+hex = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"

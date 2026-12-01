@@ -1,0 +1,54 @@
+[
+  {
+    "recorded_rival": {
+      "different_id_can_complete_same_bytes": 1,
+      "different_id_cannot_complete_same_bytes": 140,
+      "same_original_id": 0
+    },
+    "tape": "441600-exposed-teacher.jsonl",
+    "winner": {
+      "different_id_can_complete_same_bytes": 1,
+      "different_id_cannot_complete_same_bytes": 83,
+      "same_original_id": 57
+    }
+  },
+  {
+    "recorded_rival": {
+      "different_id_can_complete_same_bytes": 2,
+      "different_id_cannot_complete_same_bytes": 139,
+      "same_original_id": 0
+    },
+    "tape": "441600-masked-teacher.jsonl",
+    "winner": {
+      "different_id_can_complete_same_bytes": 2,
+      "different_id_cannot_complete_same_bytes": 72,
+      "same_original_id": 67
+    }
+  },
+  {
+    "recorded_rival": {
+      "different_id_can_complete_same_bytes": 1,
+      "different_id_cannot_complete_same_bytes": 140,
+      "same_original_id": 0
+    },
+    "tape": "441601-exposed-teacher.jsonl",
+    "winner": {
+      "different_id_can_complete_same_bytes": 1,
+      "different_id_cannot_complete_same_bytes": 73,
+      "same_original_id": 67
+    }
+  },
+  {
+    "recorded_rival": {
+      "different_id_can_complete_same_bytes": 1,
+      "different_id_cannot_complete_same_bytes": 140,
+      "same_original_id": 0
+    },
+    "tape": "441601-masked-teacher.jsonl",
+    "winner": {
+      "different_id_can_complete_same_bytes": 1,
+      "different_id_cannot_complete_same_bytes": 70,
+      "same_original_id": 70
+    }
+  }
+]

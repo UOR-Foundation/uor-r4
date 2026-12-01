@@ -1,0 +1,56 @@
+{
+  "schema": "uor-endpoint-prompt-sensitivity/1",
+  "split": "train",
+  "zero": {
+    "all": {
+      "pairs": 89,
+      "distinct_first_pairs": 29,
+      "distinct_complete_id_sequences_pairs": 87,
+      "distinct_first_ids": 5,
+      "both_original_first_ids": 0,
+      "both_exact_eos": 0
+    },
+    "dominant": {
+      "pairs": 73,
+      "distinct_first_pairs": 25,
+      "distinct_complete_id_sequences_pairs": 72,
+      "distinct_first_ids": 2,
+      "both_original_first_ids": 0,
+      "both_exact_eos": 0
+    },
+    "other": {
+      "pairs": 16,
+      "distinct_first_pairs": 4,
+      "distinct_complete_id_sequences_pairs": 15,
+      "distinct_first_ids": 4,
+      "both_original_first_ids": 0,
+      "both_exact_eos": 0
+    }
+  },
+  "paired": {
+    "all": {
+      "pairs": 89,
+      "distinct_first_pairs": 48,
+      "distinct_complete_id_sequences_pairs": 85,
+      "distinct_first_ids": 5,
+      "both_original_first_ids": 0,
+      "both_exact_eos": 0
+    },
+    "dominant": {
+      "pairs": 73,
+      "distinct_first_pairs": 42,
+      "distinct_complete_id_sequences_pairs": 70,
+      "distinct_first_ids": 2,
+      "both_original_first_ids": 0,
+      "both_exact_eos": 0
+    },
+    "other": {
+      "pairs": 16,
+      "distinct_first_pairs": 6,
+      "distinct_complete_id_sequences_pairs": 15,
+      "distinct_first_ids": 5,
+      "both_original_first_ids": 0,
+      "both_exact_eos": 0
+    }
+  }
+}

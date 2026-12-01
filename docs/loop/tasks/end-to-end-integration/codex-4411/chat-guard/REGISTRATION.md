@@ -1,0 +1,11 @@
+# [codex] Sealed open-ended human conversation guard
+
+Companion to the [4411 sheet](../SHEET.md). Keep this packet sealed until the existing article-level transfer criterion qualifies and the lab authorizes a separate ordinary inference and human-rating release. This preparation changes no 4411 decision criterion. No model output enters selection.
+
+Use 32 distinct OASST2 trees from the pinned English conversation source. Select 16 single user turns and 16 conversations with one or two genuine previous assistant turns. Keep all admitted messages verbatim. Each included message and a recorded assistant child of the final user message must pass the archive's reviewed, human and undeleted checks. The child proves a human-turn continuation was available and stays out of the prompt and ratings. A fixed request-phrase filter selects requests asking for explanations, practical help, elaboration, comparison or creation. Screen reserved tree buckets, known prior tree/message IDs, exact normalized user text, shared 16-word text windows and exact D87 prompt bank and follow-up matches. Select by a fixed SHA-256 order with no shared trees or normalized user turns across strata. Record missing historical sources and any unresolved exposure.
+
+Use ordinary literal-role V4 encoding, a prompt cap of 384 IDs, and 128 generated IDs per answer including any native EOS. An editorial pass on the fixed draft removes clearly determinate trivia, incomplete standalone prompts, assent-only turns or requests requiring an absent artifact. Preserve each exclusion before drawing a replacement in the original hash order. Human ratings follow the sealed [rubric](RUBRIC.md) and remain uncollected at preparation.
+
+## Eligibility amendment before generation
+
+The first fixed draw had only 19 mechanically eligible history trees. The editorial vetoes and cross-stratum distinctness left the replacement draw underfilled. Preserve the first draw, confirmations and vetoes. For unused history trees, also admit a substantive follow-up of four or five words, or a direct request beginning with forms such as “could you” and “tell me”. Keep the first rules ahead of this fallback in hash selection. Apply the same editorial screen and original caps.

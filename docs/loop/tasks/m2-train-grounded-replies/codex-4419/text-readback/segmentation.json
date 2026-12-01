@@ -1,0 +1,15 @@
+{
+  "paired_segmentation_witness": {
+    "equivalent": [
+      1000,
+      85
+    ],
+    "full_visible_reply_and_terminal_eos_equal": true,
+    "offset": 9,
+    "reference": [
+      68,
+      382
+    ],
+    "shared_bytes": "bes"
+  }
+}

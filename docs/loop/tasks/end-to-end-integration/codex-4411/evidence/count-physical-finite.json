@@ -1,0 +1,19 @@
+{
+  "schema": "uor-r4.4411-count-finite/2",
+  "qualified": true,
+  "go_sha256": "3290bef274baf159dd431e567689bd87dca0cf7f3e35f654a1820d0572efc7e9",
+  "fit_sha256": "d7f10565b8bf4c8f0b938bfdfe8699f29fadbd06484cc45bcc501e01ea281d15",
+  "device_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "shard_sha256": "d8a94bbe5c2f8de54007f2b4c3b566e33e087da18c8bb0e13d41ae3c4f76484e",
+  "merge_sha256": "36d164ae34ef04870f205d6f629613267f7a355b1c664dc8529f3b18437eb579",
+  "cuda_replay_sha256": "accd156723b15fe600231a89035f151cf26126fb521ac82d00dc35d615770e4d",
+  "numeric_sha256": "b44546a442596b7c1473cc4769f9bc3cec63c8c49eaeaaca78be833a2cde8ef2",
+  "tool_sha256": "c1cc2e0eb85c8ffb133efaf6cf25509ccdd4587597d1165baa816805a03bdeae",
+  "exact_table_bytes": 21734384,
+  "distinct_shards_sum": true,
+  "same_input_refused": true,
+  "distinct_delta_promotes_loser": true,
+  "same_mass_wrong_successor_refused": true,
+  "new_context_and_lower_id_tie_verified": true,
+  "stock_cpu_cuda_traces_equal": 10
+}

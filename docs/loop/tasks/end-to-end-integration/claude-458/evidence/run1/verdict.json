@@ -1,0 +1,16 @@
+{
+  "kv_fact": 0,
+  "kv_pairs": 0,
+  "nokv_fact": 0,
+  "kv_ablated_fact": 0,
+  "rule_kv_facts": false,
+  "rule_kv_pairs": false,
+  "rule_nokv_below": false,
+  "rule_ablated_at_nokv": true,
+  "replay_diffs_wick": 0,
+  "m1_digest": "e06fbf17210edc0465f3ecc9551b45c3f9ca2115b6076f153901d5cb4b82be21",
+  "wick_verdict": "FAIL",
+  "m1_digest_equals_wick": true,
+  "m1_source": "kv-replay-m1.json (M1, one thread, same data and tokenizer)",
+  "rule_ablated_at_nokv_note": "trivially true at 0 = 0; not evidence of the read effect"
+}

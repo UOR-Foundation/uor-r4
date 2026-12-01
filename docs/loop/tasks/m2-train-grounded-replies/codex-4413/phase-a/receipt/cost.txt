@@ -1,0 +1,3 @@
+elapsed_seconds=5.03
+peak_host_rss_kib=1018556
+child_exit=0

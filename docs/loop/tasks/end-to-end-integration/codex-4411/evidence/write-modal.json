@@ -1,0 +1,35 @@
+{
+  "arm": "write",
+  "cohort": "TRAIN",
+  "capture_sha256": "ea3b55bc642d404c9c0498443802ae1c72aa856dfdc7ffdbe4669c3ddd93bf60",
+  "frequent": [
+    {
+      "answer": "1873",
+      "emitted_through_eos": 53,
+      "expected_in_roster": 2,
+      "correct_exact": 2
+    },
+    {
+      "answer": "1875",
+      "emitted_through_eos": 20,
+      "expected_in_roster": 0,
+      "correct_exact": 0
+    }
+  ],
+  "exact_rows": [
+    {
+      "id": 17,
+      "group": "32d7442e645dd8ff2f24824cedc03eeab6a8e10a816f996ddee682c8d2fec2a5",
+      "edited_question": false,
+      "version": 0,
+      "target": "1873"
+    },
+    {
+      "id": 19,
+      "group": "32d7442e645dd8ff2f24824cedc03eeab6a8e10a816f996ddee682c8d2fec2a5",
+      "edited_question": false,
+      "version": 1,
+      "target": "1873"
+    }
+  ]
+}

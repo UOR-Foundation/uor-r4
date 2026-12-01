@@ -1,0 +1,53 @@
+{
+  "categories": {
+    "direct": 38,
+    "preceding_literal_space": 56,
+    "separate_leading_space": 2
+  },
+  "exceptions": [
+    {
+      "annotated_previous_token_id": 10,
+      "annotated_source_token_range": [
+        17,
+        21
+      ],
+      "answer_unchanged_under_edit": false,
+      "contiguous_bare_source_id_occurrence_count_in_current_user": 1,
+      "contiguous_exact_lexical_target_id_locations_in_current_user": [],
+      "group_id": "10a397a1948f25f670e8c4f0c073c19d973135c6831d928f3c99a49a17fa6d01",
+      "lexical_target_ids_sha256": "4ace61775b481043d59dd14f32bbb8f212432973b0d54c12f63f7d0ade6895c4",
+      "literal_space_plus_answer_byte_occurrence_count_in_passage": 0,
+      "literal_space_plus_answer_byte_occurrence_count_in_user": 0,
+      "previous_source_char_codepoint": 40,
+      "previous_token_is_punctuation_only": true,
+      "row": 8,
+      "slot": 0,
+      "source_ids_sha256": "36fc459d42c760cb6801905f7bbdaa6562dc25c8e5b2e36b6042a9b503537745",
+      "source_tokens_decode_to_bare_answer": true,
+      "version": 0
+    },
+    {
+      "annotated_previous_token_id": 10,
+      "annotated_source_token_range": [
+        17,
+        21
+      ],
+      "answer_unchanged_under_edit": false,
+      "contiguous_bare_source_id_occurrence_count_in_current_user": 1,
+      "contiguous_exact_lexical_target_id_locations_in_current_user": [],
+      "group_id": "10a397a1948f25f670e8c4f0c073c19d973135c6831d928f3c99a49a17fa6d01",
+      "lexical_target_ids_sha256": "9955e02de76bbf2993da3610afdeb3e85fffc487d1e64923e47f16b104786e0b",
+      "literal_space_plus_answer_byte_occurrence_count_in_passage": 0,
+      "literal_space_plus_answer_byte_occurrence_count_in_user": 0,
+      "previous_source_char_codepoint": 40,
+      "previous_token_is_punctuation_only": true,
+      "row": 10,
+      "slot": 0,
+      "source_ids_sha256": "730882ac43435d48071bf82c220397e8417d500da94204ec620b79b178bacbf7",
+      "source_tokens_decode_to_bare_answer": true,
+      "version": 1
+    }
+  ],
+  "train_rows": 96,
+  "verified_from_sealed_raw_source_and_stock_native_dialogue_tokenizer": true
+}

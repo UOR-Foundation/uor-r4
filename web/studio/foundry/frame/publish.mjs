@@ -16,9 +16,11 @@
 //   <out>/current.json               the pointer: { spec, sha256, module, source }
 //   <out>/backdrops/<id>.jpg         the immersive photos, and <id>-thumb.jpg
 //
-// try-page.yml runs it on every push to main into the template's Pages site,
-// so the frame at https://uor-foundation.github.io/template/frame/ is always
-// main's, and every Prism app picks it up on its next load.
+// The template's Pages site serves its output at
+// https://r4-laboratories.github.io/template/frame/, and every Prism app picks
+// it up on its next load. Since the move to R4-Laboratories (28 Nov 2026) it is
+// published from this vendored copy in R4-Laboratories/uor-r4, which the pointer
+// names as its source (web/studio/README.md, "The frame host").
 //   node frame/publish.mjs <out-dir> [<source commit>]
 // PRISM_FRAME_HOST=<url> publishes for a frame served there instead (a test).
 import { createHash } from "node:crypto";
@@ -32,7 +34,7 @@ const [out = "frame-out", commit = process.env.GITHUB_SHA ?? null] = process.arg
 const read = (path) => readFile(join(root, path), "utf8");
 const minify = (text) => text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^[ \t]+/gm, "").replace(/\n{2,}/g, "\n").trim();
 const named = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const PUBLISHED_HOST = "https://uor-foundation.github.io/template/frame/";
+const PUBLISHED_HOST = "https://r4-laboratories.github.io/template/frame/";
 const host = process.env.PRISM_FRAME_HOST ?? PUBLISHED_HOST;
 const at = (text) => text.split(JSON.stringify(PUBLISHED_HOST)).join(JSON.stringify(host));
 const bake = (text, mark, value, file) => {
@@ -84,6 +86,6 @@ for (const [, id] of themeSource.matchAll(/\bid: "([\w-]+)",\s*\n\s*image: "http
   photos++;
 }
 if (!photos) throw new Error("frame/panels.mjs names no built-in photo");
-const pointer = { spec: "prism/frame/1", sha256, module: `${sha256}/prism-frame.mjs`, source: { repository: "UOR-Foundation/template", commit } };
+const pointer = { spec: "prism/frame/1", sha256, module: `${sha256}/prism-frame.mjs`, source: { repository: "R4-Laboratories/uor-r4", commit } };
 await writeFile(join(out, "current.json"), JSON.stringify(pointer, null, 2) + "\n");
 console.log(`frame: ${sha256} (${bytes.length} bytes), panels ${themeSha} (${themeBytes.length} bytes), prism id ${prismSha} (${prismBytes.length} bytes), ${photos} photos -> ${out}/current.json`);

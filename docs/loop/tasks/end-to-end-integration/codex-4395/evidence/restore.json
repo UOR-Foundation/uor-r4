@@ -1,0 +1,17 @@
+{
+  "wick_zfs": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/custody.8RphmqYm/full.tar.zst",
+    "sha256": "bd5432c030be43ac2b7bf147330c7a5a53862d55d924df96472a5cdeea29cbf0",
+    "bytes": 148788079,
+    "reread_all_fit_and_capture_members": true
+  },
+  "hub_aggregate": {
+    "revision": "0d325f1e7d7c8233aff8d04ec053507f92a6f056",
+    "path": "results/codex/20261129-native-full-reply-4395/aggregate-b1302edcd53b3a65d15b8cf8fa519dd011cfee7c5cd2a5148f4e2836cd8bd37f.json",
+    "sha256": "b1302edcd53b3a65d15b8cf8fa519dd011cfee7c5cd2a5148f4e2836cd8bd37f",
+    "repository": "caseyallard/uor-r4-store",
+    "repo_type": "dataset",
+    "private": true,
+    "forced_readback": true
+  }
+}

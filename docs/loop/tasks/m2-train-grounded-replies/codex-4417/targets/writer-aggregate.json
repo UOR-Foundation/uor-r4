@@ -1,0 +1,110 @@
+{
+  "by_split_and_support": [
+    {
+      "counts": {
+        "complete_ordinary_round_trips": 18,
+        "max_prefix_ids": 172,
+        "max_target_ids": 28,
+        "novel_alphanumeric_id_rows": 18,
+        "novel_id_rows": 18,
+        "rows": 18,
+        "target_length_histogram": {
+          "14": 2,
+          "17": 2,
+          "18": 4,
+          "19": 2,
+          "20": 2,
+          "21": 2,
+          "26": 2,
+          "28": 2
+        },
+        "target_positions_including_eos": 362,
+        "within_cap": 18
+      },
+      "split": "fit",
+      "supported": false
+    },
+    {
+      "counts": {
+        "complete_ordinary_round_trips": 18,
+        "max_prefix_ids": 171,
+        "max_target_ids": 24,
+        "novel_alphanumeric_id_rows": 16,
+        "novel_id_rows": 18,
+        "rows": 18,
+        "target_length_histogram": {
+          "11": 3,
+          "12": 1,
+          "13": 2,
+          "14": 3,
+          "15": 1,
+          "17": 1,
+          "22": 2,
+          "23": 1,
+          "24": 4
+        },
+        "target_positions_including_eos": 308,
+        "within_cap": 18
+      },
+      "split": "fit",
+      "supported": true
+    },
+    {
+      "counts": {
+        "complete_ordinary_round_trips": 4,
+        "max_prefix_ids": 105,
+        "max_target_ids": 20,
+        "novel_alphanumeric_id_rows": 4,
+        "novel_id_rows": 4,
+        "rows": 4,
+        "target_length_histogram": {
+          "17": 2,
+          "20": 2
+        },
+        "target_positions_including_eos": 74,
+        "within_cap": 4
+      },
+      "split": "internal",
+      "supported": false
+    },
+    {
+      "counts": {
+        "complete_ordinary_round_trips": 4,
+        "max_prefix_ids": 106,
+        "max_target_ids": 15,
+        "novel_alphanumeric_id_rows": 4,
+        "novel_id_rows": 4,
+        "rows": 4,
+        "target_length_histogram": {
+          "11": 1,
+          "13": 1,
+          "15": 1,
+          "8": 1
+        },
+        "target_positions_including_eos": 47,
+        "within_cap": 4
+      },
+      "split": "internal",
+      "supported": true
+    }
+  ],
+  "cap_including_eos": 32,
+  "exact_pinned_prefixes": 44,
+  "fresh_rows": 0,
+  "gpu_calls": 0,
+  "model_calls": 0,
+  "negative_exact_reply_invariances": 11,
+  "positive_reply_changes": 11,
+  "protocol": "uor-r4.literal-role-dialogue/2",
+  "rows_per_split": {
+    "fit": 36,
+    "internal": 8
+  },
+  "schema": "uor-r4.p4-full-reply-writer-admission/1",
+  "semantic_review_in_this_verifier": false,
+  "sole_terminal_eos": 44,
+  "whole_article_pairs": {
+    "fit": 9,
+    "internal": 2
+  }
+}

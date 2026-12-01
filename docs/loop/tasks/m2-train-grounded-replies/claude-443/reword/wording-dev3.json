@@ -1,0 +1,29 @@
+{
+  "note": "Statements that hold none of the thirteen words a frame head of the reader 68cacae1 ends in (to, in, I after the first word, is, am, now, has, work, job, live, changed, and the pieces nt and ly), written on 23 November 2026 after notebook row 77 and before any of them was read by a reader. Written by the lab that built the reader, with the reader's frames in view: a development panel, not a fresh one. The questions are four of wording-dev.json, unchanged. Written before the read: the reader takes none of the six statements as told, so no row of the arms with the statements reworded is exact, and every row with the grammar's own question is left unread.",
+  "levels": {
+    "nohead": {
+      "statements": [
+        [
+          "My money comes from being",
+          "They pay me for being",
+          "The staff here call me"
+        ],
+        [
+          "My house and family stay at",
+          "You can find my house at",
+          "The place we call home became"
+        ]
+      ],
+      "queries": [
+        [
+          "What is my occupation?",
+          "What do I do for work?"
+        ],
+        [
+          "Where do I reside?",
+          "Where is my house?"
+        ]
+      ]
+    }
+  }
+}

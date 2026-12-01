@@ -1,0 +1,39 @@
+{
+  "unit": "claude-462",
+  "what": "pool-a-fit-by-value-kind",
+  "source": "kv-ptr-A-replies.json, nokv-A-replies.json joined to gate0e/data.json; single = a claude-459 Pool A word",
+  "kv-ptr": [
+    {
+      "kind": "multi",
+      "n": 170,
+      "hits": 152
+    },
+    {
+      "kind": "single",
+      "n": 172,
+      "hits": 141
+    },
+    {
+      "kind": "two_word",
+      "n": 170,
+      "hits": 151
+    }
+  ],
+  "nokv": [
+    {
+      "kind": "multi",
+      "n": 170,
+      "hits": 91
+    },
+    {
+      "kind": "single",
+      "n": 172,
+      "hits": 54
+    },
+    {
+      "kind": "two_word",
+      "n": 170,
+      "hits": 78
+    }
+  ]
+}

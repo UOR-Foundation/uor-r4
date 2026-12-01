@@ -1,0 +1,207 @@
+{
+  "schema": "uor-r4.73-diagnostic-first-error-movement/1",
+  "scope": "diagnostic-only",
+  "grade_sha256": "957aca2db3e1bc8e615c144366f7487921aa7fd9a614c89a09705b7cee413cde",
+  "physical_replay_members_sha256": "13c781a390f8e4d64fe8f254f039fa09d6f5e32c6adafcb6f560f66a9641bbb0",
+  "checkpoint_aliases": [
+    [
+      "stock-unmasked",
+      "zero-redirection"
+    ]
+  ],
+  "full_native_parity_qualified": false,
+  "arms": [
+    {
+      "arm": "frozen",
+      "exact": 0,
+      "articles_6_of_6": 0,
+      "terminal": {
+        "cap": 6,
+        "eos": 6,
+        "invalid_bos": 0
+      },
+      "reference_roles_exact": {
+        "edited_asked": 0,
+        "edited_unaffected": 0,
+        "original": 0
+      },
+      "affected_original_exact": 0,
+      "affected_edited_exact": 0,
+      "affected_exact_edit_flip": 0,
+      "affected_raw_edit_changed": 2,
+      "affected_repeated_prior_reference": 0,
+      "unaffected_raw_invariance": 2,
+      "unaffected_exact_invariance": 0,
+      "first_wrong_0based_offset": {
+        "0": 9,
+        "2": 3
+      },
+      "first_wrong_expected_original_id": {
+        "223": 9,
+        "26": 3
+      },
+      "first_wrong_emitted_original_id": {
+        "1155": 5,
+        "25": 3,
+        "3184": 1,
+        "534": 3
+      },
+      "movement_vs_stock": {
+        "earlier_first_wrong": 9,
+        "same_offset_same_id": 3
+      }
+    },
+    {
+      "arm": "stock-unmasked",
+      "exact": 0,
+      "articles_6_of_6": 0,
+      "terminal": {
+        "cap": 3,
+        "eos": 9,
+        "invalid_bos": 0
+      },
+      "reference_roles_exact": {
+        "edited_asked": 0,
+        "edited_unaffected": 0,
+        "original": 0
+      },
+      "affected_original_exact": 0,
+      "affected_edited_exact": 0,
+      "affected_exact_edit_flip": 0,
+      "affected_raw_edit_changed": 1,
+      "affected_repeated_prior_reference": 0,
+      "unaffected_raw_invariance": 3,
+      "unaffected_exact_invariance": 0,
+      "first_wrong_0based_offset": {
+        "2": 6,
+        "3": 6
+      },
+      "first_wrong_expected_original_id": {
+        "23": 6,
+        "26": 3,
+        "27": 3
+      },
+      "first_wrong_emitted_original_id": {
+        "25": 9,
+        "26": 3
+      },
+      "movement_vs_stock": {
+        "same_offset_same_id": 12
+      }
+    },
+    {
+      "arm": "zero-redirection",
+      "exact": 0,
+      "articles_6_of_6": 0,
+      "terminal": {
+        "cap": 3,
+        "eos": 9,
+        "invalid_bos": 0
+      },
+      "reference_roles_exact": {
+        "edited_asked": 0,
+        "edited_unaffected": 0,
+        "original": 0
+      },
+      "affected_original_exact": 0,
+      "affected_edited_exact": 0,
+      "affected_exact_edit_flip": 0,
+      "affected_raw_edit_changed": 1,
+      "affected_repeated_prior_reference": 0,
+      "unaffected_raw_invariance": 3,
+      "unaffected_exact_invariance": 0,
+      "first_wrong_0based_offset": {
+        "2": 6,
+        "3": 6
+      },
+      "first_wrong_expected_original_id": {
+        "23": 6,
+        "26": 3,
+        "27": 3
+      },
+      "first_wrong_emitted_original_id": {
+        "25": 9,
+        "26": 3
+      },
+      "movement_vs_stock": {
+        "same_offset_same_id": 12
+      }
+    },
+    {
+      "arm": "omit-asked",
+      "exact": 0,
+      "articles_6_of_6": 0,
+      "terminal": {
+        "cap": 3,
+        "eos": 9,
+        "invalid_bos": 0
+      },
+      "reference_roles_exact": {
+        "edited_asked": 0,
+        "edited_unaffected": 0,
+        "original": 0
+      },
+      "affected_original_exact": 0,
+      "affected_edited_exact": 0,
+      "affected_exact_edit_flip": 0,
+      "affected_raw_edit_changed": 0,
+      "affected_repeated_prior_reference": 0,
+      "unaffected_raw_invariance": 3,
+      "unaffected_exact_invariance": 0,
+      "first_wrong_0based_offset": {
+        "2": 6,
+        "3": 6
+      },
+      "first_wrong_expected_original_id": {
+        "23": 6,
+        "26": 3,
+        "27": 3
+      },
+      "first_wrong_emitted_original_id": {
+        "25": 9,
+        "26": 3
+      },
+      "movement_vs_stock": {
+        "same_offset_same_id": 12
+      }
+    },
+    {
+      "arm": "omit-rival",
+      "exact": 0,
+      "articles_6_of_6": 0,
+      "terminal": {
+        "cap": 3,
+        "eos": 9,
+        "invalid_bos": 0
+      },
+      "reference_roles_exact": {
+        "edited_asked": 0,
+        "edited_unaffected": 0,
+        "original": 0
+      },
+      "affected_original_exact": 0,
+      "affected_edited_exact": 0,
+      "affected_exact_edit_flip": 0,
+      "affected_raw_edit_changed": 1,
+      "affected_repeated_prior_reference": 0,
+      "unaffected_raw_invariance": 3,
+      "unaffected_exact_invariance": 0,
+      "first_wrong_0based_offset": {
+        "2": 6,
+        "3": 6
+      },
+      "first_wrong_expected_original_id": {
+        "23": 6,
+        "26": 3,
+        "27": 3
+      },
+      "first_wrong_emitted_original_id": {
+        "25": 9,
+        "26": 3
+      },
+      "movement_vs_stock": {
+        "same_offset_same_id": 12
+      }
+    }
+  ]
+}

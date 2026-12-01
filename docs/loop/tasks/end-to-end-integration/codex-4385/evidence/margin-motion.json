@@ -1,0 +1,132 @@
+{
+  "aligned": {
+    "all": {
+      "pairs": 371,
+      "toward": 195,
+      "away": 175,
+      "unchanged": 1,
+      "toward_but_fixed_at_one_answer": 181,
+      "strict_both_own": 14
+    },
+    "matched_training": {
+      "pairs": 123,
+      "toward": 67,
+      "away": 56,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 59,
+      "strict_both_own": 8
+    },
+    "outside_matching": {
+      "pairs": 248,
+      "toward": 128,
+      "away": 119,
+      "unchanged": 1,
+      "toward_but_fixed_at_one_answer": 122,
+      "strict_both_own": 6
+    }
+  },
+  "exchanged": {
+    "all": {
+      "pairs": 371,
+      "toward": 184,
+      "away": 187,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 172,
+      "strict_both_own": 12
+    },
+    "matched_training": {
+      "pairs": 123,
+      "toward": 62,
+      "away": 61,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 55,
+      "strict_both_own": 7
+    },
+    "outside_matching": {
+      "pairs": 248,
+      "toward": 122,
+      "away": 126,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 117,
+      "strict_both_own": 5
+    }
+  },
+  "frozen": {
+    "all": {
+      "pairs": 371,
+      "toward": 192,
+      "away": 178,
+      "unchanged": 1,
+      "toward_but_fixed_at_one_answer": 173,
+      "strict_both_own": 19
+    },
+    "matched_training": {
+      "pairs": 123,
+      "toward": 66,
+      "away": 57,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 58,
+      "strict_both_own": 8
+    },
+    "outside_matching": {
+      "pairs": 248,
+      "toward": 126,
+      "away": 121,
+      "unchanged": 1,
+      "toward_but_fixed_at_one_answer": 115,
+      "strict_both_own": 11
+    }
+  },
+  "partner_aligned": {
+    "all": {
+      "pairs": 371,
+      "toward": 195,
+      "away": 176,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 176,
+      "strict_both_own": 19
+    },
+    "matched_training": {
+      "pairs": 123,
+      "toward": 70,
+      "away": 53,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 62,
+      "strict_both_own": 8
+    },
+    "outside_matching": {
+      "pairs": 248,
+      "toward": 125,
+      "away": 123,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 114,
+      "strict_both_own": 11
+    }
+  },
+  "partner_exchanged": {
+    "all": {
+      "pairs": 371,
+      "toward": 186,
+      "away": 184,
+      "unchanged": 1,
+      "toward_but_fixed_at_one_answer": 168,
+      "strict_both_own": 18
+    },
+    "matched_training": {
+      "pairs": 123,
+      "toward": 67,
+      "away": 56,
+      "unchanged": 0,
+      "toward_but_fixed_at_one_answer": 59,
+      "strict_both_own": 8
+    },
+    "outside_matching": {
+      "pairs": 248,
+      "toward": 119,
+      "away": 128,
+      "unchanged": 1,
+      "toward_but_fixed_at_one_answer": 109,
+      "strict_both_own": 10
+    }
+  }
+}

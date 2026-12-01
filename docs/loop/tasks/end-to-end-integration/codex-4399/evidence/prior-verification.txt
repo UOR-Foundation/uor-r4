@@ -1,0 +1,8 @@
+captures.sha256: OK
+eval-go.json: OK
+/mnt/plexpool/uor-r4-corpus/runs/codex-4398-fit.WLhbTp7V/custody.GRdSy6HD/record.tar.zst: OK
+e501ac70716dadcc13e82fe0668be642b321724a24a417cba0bbac167b0555e1  /mnt/plexpool/uor-r4-corpus/runs/codex-4398-fit.WLhbTp7V/client-target/release/v4-determinate-client
+a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377  /mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/tokenizer.json
+1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5  /mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/ordinary.sm89.cubin
+510245cf2612956ee0e7bf7465628ab343e8610ce4623d0bf719b598f8a1652e  /mnt/plexpool/uor-r4-corpus/runs/codex-4399-scores.fme2GoZi/prior-grade.json
+5487afdc16ab212d13ec65752742a0fa560f4d44fb782962c2757fc02b0453b0  /mnt/plexpool/uor-r4-corpus/runs/codex-4399-scores.fme2GoZi/prior-parity.json

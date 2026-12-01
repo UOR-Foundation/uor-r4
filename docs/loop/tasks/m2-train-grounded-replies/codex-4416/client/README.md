@@ -1,0 +1,9 @@
+# [codex] Source-entry compiled path
+
+[codex] The opt-in ordinary client takes an additional `--p4-source-entry FILE` with a protocol-2 user message. Its opening election scores every original user position plus NoSource using the same signed sparse table as the fitter. A positive unique source win emits exactly the original occurrence's token. A unique positive NoSource row and an inconclusive election both defer to the frozen language prior, while the trace distinguishes them. All subsequent tokens follow the normal self-fed writer. The current experiment handles a single user turn.
+
+[codex] The attachment takes 65,640 bytes. It contains 32,768 signed i16 words plus state/tokenizer bindings, format and checksum. This size differs from the earlier 584-byte count comparison. Compare the aligned and exchanged fits at matched deployed bytes within this unit. No comparison to a 584-byte head at equal size follows.
+
+[codex] Use [restore.sh](restore.sh) from this repo. The script reconstructs the 437-file baseline, applies the [five-file patch](p4-source-entry.patch), and checks every one of the 439 resulting source files. The Wick source stage is `private-4416-source-operator.5XKluO5W` in the corpus runs directory. Its restored ordinary binary is `release-target/release/uor-chat`. [Source and binary hashes](SOURCE-AND-BINARY.sha256)
+
+[codex] The initial update skipped a gold candidate that outranked its rival at score zero. The ordinary election defers to the prior at zero. The corrected update raises active gold slots in that case. The finite Rust test exercises an actual floor-only update, the change to the ordinary decision and a rival-only slot. Six scorer tests, four ordinary client tests and four option-refusal cases passed. [Scorer tests](zero-floor-host-tests.log) · [Client tests](final-client-tests.log) · [CLI checks](cli-refusals.log)

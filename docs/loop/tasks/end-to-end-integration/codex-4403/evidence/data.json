@@ -1,0 +1,34 @@
+{
+  "development": {
+    "d87": {
+      "candidate_lengths_valid": 3,
+      "layout_false_positive": 3,
+      "rows": 32
+    },
+    "squad": {
+      "all_lexical_ids_compatible": 32,
+      "exact_layout": 24,
+      "layout": 28,
+      "opening_id_compatible": 32,
+      "paired_supervision": 24,
+      "rows": 32,
+      "span_has_original_token_boundaries": 32
+    }
+  },
+  "fit": {
+    "d87": {
+      "candidate_lengths_valid": 1,
+      "layout_false_positive": 1,
+      "rows": 32
+    },
+    "squad": {
+      "all_lexical_ids_compatible": 32,
+      "exact_layout": 30,
+      "layout": 30,
+      "opening_id_compatible": 32,
+      "paired_supervision": 30,
+      "rows": 32,
+      "span_has_original_token_boundaries": 32
+    }
+  }
+}

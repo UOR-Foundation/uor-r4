@@ -1,0 +1,5 @@
+# uor-pod job by=codex/4418-writer-sm89 pod=vast-63229579 gpu=0 queued 2026-11-29T22:31:20Z
+# cmd: env -u LD_PRELOAD -u LD_LIBRARY_PATH '/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device-v4.EhTbkz6r/uor-source-writer-device' released-writer-finite '/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release-v4.Vovz4uYi/finite-go.json' '3c70bc08d7907e03132ca26182c600a3bc3ddfbad7c31e6f4634273199120995' '/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release-v4.Vovz4uYi/finite-fit.json' '5c62a98d142eecf518d582a4f7b63e61e9337bc43d67858985b8dbdacaeb7e8e'
+# start 2026-11-29T22:31:20Z (holding /root/gpu0.lock)
+Error: DriverError("unknown kernel for sealed cubin", -1)
+# exit=1 end=2026-11-29T22:31:47Z
