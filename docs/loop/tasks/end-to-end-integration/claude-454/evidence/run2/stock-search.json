@@ -1,0 +1,411 @@
+{
+  "check": "I11 of docs/loop/tasks/end-to-end-integration/claude-454/SHEET.md",
+  "decoded_bytes": 26012604,
+  "i11": "PASS",
+  "inputs": {
+    "m2_inputs": {
+      "cases": 256,
+      "distinct_told_values": 26,
+      "path": "/home/callard/work/claude/c454/inputs/m2-fresh256/inputs.json",
+      "sha256": "1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a",
+      "source_segments": 512
+    },
+    "offpanel_values": {
+      "path": "/home/callard/work/claude/c454/out/stock-values.tsv",
+      "sha256": "58462f61ee3ca96b0eb5b56d2202db0cdacbb733b6719621c04a43b463a0bd86",
+      "values": 16
+    },
+    "slice_tokens": {
+      "path": "/mnt/plexpool/uor-r4-corpus/inputs/20261130-claude-recall-slice/tokens.u16",
+      "sha256": "b6a2fbce62b89293ab8bf707689c6ef4f3a8ce13f96f88a46feb8026595f7ebb",
+      "tokens": 10157943
+    },
+    "tokenizer": {
+      "path": "/home/callard/work/claude/c454/../c453/chat/tokenizer.json",
+      "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+    }
+  },
+  "m2": [
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-00",
+      "source_segments": 16,
+      "value": "a brass bell stands along the high cliff"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-01",
+      "source_segments": 16,
+      "value": "a carved violin gleams under the stone bridge"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-02",
+      "source_segments": 16,
+      "value": "a flint wheel turns below the arched gate"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-03",
+      "source_segments": 16,
+      "value": "a slate mirror leans around the steep ledge"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-04",
+      "source_segments": 32,
+      "value": "agile marten around coppice"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-05",
+      "source_segments": 16,
+      "value": "alabaster cloister"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-06",
+      "source_segments": 32,
+      "value": "basalt loggia"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-07",
+      "source_segments": 16,
+      "value": "bold osprey by cliffside"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-08",
+      "source_segments": 16,
+      "value": "brisk otter beside millrace"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-09",
+      "source_segments": 32,
+      "value": "calm heron near marshland"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-10",
+      "source_segments": 16,
+      "value": "dolomite veranda"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-11",
+      "source_segments": 32,
+      "value": "feldspar gallery"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-12",
+      "source_segments": 16,
+      "value": "fleet swallow under viaduct"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-13",
+      "source_segments": 16,
+      "value": "keen plover along dikeway"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-14",
+      "source_segments": 16,
+      "value": "lone curlew across moorland"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-15",
+      "source_segments": 32,
+      "value": "malachite rotunda"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-16",
+      "source_segments": 16,
+      "value": "porphyry belvedere"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-17",
+      "source_segments": 16,
+      "value": "quartzite promenade"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-18",
+      "source_segments": 16,
+      "value": "steady kestrel above fenland"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-19",
+      "source_segments": 16,
+      "value": "stout badger within thicket"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-20",
+      "source_segments": 16,
+      "value": "swift falcon over headland"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-21",
+      "source_segments": 32,
+      "value": "syenite annex"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-22",
+      "source_segments": 16,
+      "value": "the bronze kettle waits near a cobble seawall"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-23",
+      "source_segments": 16,
+      "value": "the iron anchor hangs within a dry cabin"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-24",
+      "source_segments": 16,
+      "value": "the nickel whistle points over a wide marsh"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-25",
+      "source_segments": 16,
+      "value": "the steel pendulum swings outside a brick foundry"
+    }
+  ],
+  "m2_values_hit": 0,
+  "offpanel": [
+    {
+      "first_excerpt": "|><|bos|>User: Please remember: shestlemzeet is 2511, brodbrist is fentaim, hailgund is sousshoshous",
+      "first_offset": 12417832,
+      "hits": 1,
+      "hits_with_ascii_case_folded": 1,
+      "id": "01a",
+      "value": "2511"
+    },
+    {
+      "first_excerpt": ".<|eos|> User: Sorry, my lucky number is really 1997. Assistant: Okay, I'll remember that.<|eos|> Us",
+      "first_offset": 1162760,
+      "hits": 10,
+      "hits_with_ascii_case_folded": 10,
+      "id": "01b",
+      "value": "1997"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "02a",
+      "value": "16000"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "02b",
+      "value": "It's 2511."
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "03a",
+      "value": "Nice, I'll remember that."
+    },
+    {
+      "first_excerpt": "s|>User: My favorite color is green. Assistant: Got it, you love green.<|eos|> User: I changed my mind, I like orange b",
+      "first_offset": 47242,
+      "hits": 168,
+      "hits_with_ascii_case_folded": 168,
+      "id": "03b",
+      "value": "Got it, you love green."
+    },
+    {
+      "first_excerpt": "lul.<|eos|> User: What do I work as? Assistant: I don't know. You haven't told me yet.<|eos|><|bos|>User: Hello there, friend. Assista",
+      "first_offset": 16630,
+      "hits": 2002,
+      "hits_with_ascii_case_folded": 2002,
+      "id": "04a",
+      "value": "I don't know. You haven't told me yet."
+    },
+    {
+      "first_excerpt": "you later!<|eos|> User: Who are you? Assistant: I'm a helpful assistant that runs on your computer.<|eos|> User: I just got a new watch! Assistant:",
+      "first_offset": 10700,
+      "hits": 3768,
+      "hits_with_ascii_case_folded": 3768,
+      "id": "04b",
+      "value": "I'm a helpful assistant that runs on your computer."
+    },
+    {
+      "first_excerpt": "tter soon.<|eos|> User: Who are you? Assistant: I am a small assistant. I can chat, remember what you tell me, and follow simple instructions.<|eos|> User: Can you fix it? Assistant: Sure! W",
+      "first_offset": 1383,
+      "hits": 6565,
+      "hits_with_ascii_case_folded": 6565,
+      "id": "05a",
+      "value": "I am a small assistant. I can chat, remember what you tell me, and follow simple instructions."
+    },
+    {
+      "first_excerpt": " User: What is the day after Sunday? Assistant: The day after Sunday is Monday.<|eos|> User: What is noukbond? Assistant: That'",
+      "first_offset": 49376,
+      "hits": 556,
+      "hits_with_ascii_case_folded": 556,
+      "id": "05b",
+      "value": "The day after Sunday is Monday."
+    },
+    {
+      "first_excerpt": " troukvufaist, trundrondtirk is 482. Assistant: Noted.<|eos|> User: Today I am calm. Assistant: I'm gl",
+      "first_offset": 856,
+      "hits": 5163,
+      "hits_with_ascii_case_folded": 5163,
+      "id": "06a",
+      "value": "Noted."
+    },
+    {
+      "first_excerpt": "is Sunday.<|eos|> User: How are you? Assistant: I'm good, thanks for asking.<|eos|> User: Thanks for the help. Assistant: Yo",
+      "first_offset": 3662,
+      "hits": 2700,
+      "hits_with_ascii_case_folded": 2700,
+      "id": "06b",
+      "value": "I'm good, thanks for asking."
+    },
+    {
+      "first_excerpt": "eos|> User: Can you help me with it? Assistant: Could you tell me more about what you mean?<|eos|> User: What colour is a strawberry? Assis",
+      "first_offset": 7517,
+      "hits": 2729,
+      "hits_with_ascii_case_folded": 2729,
+      "id": "07a",
+      "value": "Could you tell me more about what you mean?"
+    },
+    {
+      "first_excerpt": "g.<|eos|> User: Thanks for the help. Assistant: You're welcome!<|eos|> User: I finally have a kite. Assistant: ",
+      "first_offset": 3736,
+      "hits": 4863,
+      "hits_with_ascii_case_folded": 4863,
+      "id": "07b",
+      "value": "You're welcome!"
+    },
+    {
+      "first_excerpt": "<|eos|> User: What is my dog's name? Assistant: Your dog's name is Kloudlukfoust.<|eos|><|bos|>User: Greetings! As",
+      "first_offset": 9973,
+      "hits": 1220,
+      "hits_with_ascii_case_folded": 1220,
+      "id": "08a",
+      "value": "Your dog's name is"
+    },
+    {
+      "first_excerpt": "kfoust is a lovely name for a dog.<|eos|> User: What is my dog's name? Assistant: Your dog's name is Kloudlukfoust.<|e",
+      "first_offset": 9939,
+      "hits": 1049,
+      "hits_with_ascii_case_folded": 1049,
+      "id": "08b",
+      "value": "What is my dog's name?"
+    }
+  ],
+  "offpanel_numbers_dropped": [
+    "01",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08"
+  ],
+  "rule": "case-sensitive byte match of each value string in the slice's decoded bytes; a hit on an m2-fresh256 value fails I11, a hit on an off-panel value drops that number's two conversations",
+  "schema": "uor-r4.claude-454.slice-search/1",
+  "self_check": {
+    "found": true,
+    "piece_bytes": 24,
+    "piece_offset": 13006302
+  }
+}

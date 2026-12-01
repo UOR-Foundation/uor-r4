@@ -32,7 +32,7 @@ In [claude-169](../../loop/tasks/fbs-serving-kernels/claude-169/REPORT.md)'s pro
 - **Faster on the unsnapped contract:** `raw_both` decode rose from 4,176 / 4,195 to 4,491 / 4,504 tok/s, and the step fell from 238.9 / 238.5 to 222.6 / 221.9 µs, alternating against the sealed base. Snapped is unchanged, within noise.
 - **The serving audit** is FULL PASS.
 
-The candidates below are open, and are named for a follow-up item on #2028.
+The candidates below are open, and are named for a follow-up item on #24.
 
 **State on 29 Oct 2026 (claude-185).** Done-when 1 is met: the map's gap 3 and R3 record exact structured kernels and today's speeds.
 

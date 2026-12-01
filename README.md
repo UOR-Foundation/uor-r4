@@ -10,12 +10,12 @@
 
 [Try the predictor](#try-the-m1-predictor) · [Current evidence](#where-we-are) · [Research direction](#current-research-direction) · [Model design](#how-it-works) · [Roadmap](#where-were-going) · [Contribute](#contribute)
 
-[![CI](https://github.com/UOR-Foundation/uor-r4/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/uor-r4/actions/workflows/ci.yml) [![Research stage: pre-alpha](https://img.shields.io/badge/research-pre--alpha-718096)](#where-we-are) [![License: MIT](https://img.shields.io/badge/license-MIT-718096)](LICENSE)
+[![CI](https://github.com/R4-Laboratories/uor-r4/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/R4-Laboratories/uor-r4/actions/workflows/ci.yml) [![Research stage: pre-alpha](https://img.shields.io/badge/research-pre--alpha-718096)](#where-we-are) [![License: MIT](https://img.shields.io/badge/license-MIT-718096)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24636488.svg)](https://doi.org/10.5281/zenodo.24636488)
 
 
-[Research book](https://uor-foundation.github.io/uor-r4/) · [Studio](https://uor-foundation.github.io/uor-r4/studio/) · [M1 model files](https://huggingface.co/caseyallard/uor-r4-m1-model) · [Roadmap and open work](https://github.com/UOR-Foundation/uor-r4/issues/2028)
+[Research book](https://r4-laboratories.github.io/uor-r4/) · [Studio](https://r4-laboratories.github.io/uor-r4/studio/) · [M1 model files](https://huggingface.co/caseyallard/uor-r4-m1-model) · [Roadmap and open work](https://github.com/R4-Laboratories/uor-r4/blob/main/ROADMAP.md)
 
-[![The public Studio’s Models view. Models is selected in the left rail, and the Load M1 next-token predictor (seed 1) button appears under Published models.](docs/figures/start/m1-studio-models.png)](https://uor-foundation.github.io/uor-r4/studio/)
+[![The public Studio’s Models view. Models is selected in the left rail, and the Load M1 next-token predictor (seed 1) button appears under Published models.](docs/figures/start/m1-studio-models.png)](https://r4-laboratories.github.io/uor-r4/studio/)
 
 *Open Studio and select **Models** in the sidebar. Under **Published models**, the seed-1 button loads the same integer model you can run from the command line. The other controls on this screen let you supply your own file or configure a provider.*
 
@@ -34,7 +34,7 @@ Here we can test competing designs, retain a negative and change direction withi
 
 ### Load and identify the model
 
-In Studio, choose **Load M1 next-token predictor (seed 1)**. The first load downloads the 86,536,132-byte model and its 265,393-byte tokenizer. Studio checks both hashes. Once loading finishes, the Models panel identifies the resident file and the operation it supports. [Public Studio](https://uor-foundation.github.io/uor-r4/studio/) · [Release files](https://huggingface.co/caseyallard/uor-r4-m1-model/tree/1fec0d4c42d4d5929a0cf08b1a0f17291d1dbc55)
+In Studio, choose **Load M1 next-token predictor (seed 1)**. The first load downloads the 86,536,132-byte model and its 265,393-byte tokenizer. Studio checks both hashes. Once loading finishes, the Models panel identifies the resident file and the operation it supports. [Public Studio](https://r4-laboratories.github.io/uor-r4/studio/) · [Release files](https://huggingface.co/caseyallard/uor-r4-m1-model/tree/1fec0d4c42d4d5929a0cf08b1a0f17291d1dbc55)
 
 ![Studio’s resident artifact record shows the seed-1 .d11 file, its verified SHA-256, the integer engine and the capability “Next-token prediction only”.](docs/figures/start/m1-studio-artifact.png)
 
@@ -95,7 +95,7 @@ median of about **10,900 / 10,600 tokens per second on an Apple M1 laptop**.
 **What this does not show.** These panels come from a templated conversation corpus, and 62.5% of
 the held-out panel's reference replies also appear verbatim in training. M1 shows a model reading
 new prompts into known kinds of reply. It does not show a model inventing new replies or carrying a
-conversation. The evidence: [M1 issue](https://github.com/UOR-Foundation/uor-r4/issues/2029) and
+conversation. The evidence: [M1 issue](https://github.com/R4-Laboratories/uor-r4/issues/25) and
 [M1 close](docs/labs/m1-close-saved-model/README.md).
 
 ### Earlier experiments on human text and conversation (6–14 November)
@@ -148,7 +148,7 @@ None ships today. A trained integer artifact exists; an integrated, qualified pr
 
 M2 asks for complete correct replies grounded in exact memory; M3 then qualifies durable memory.
 After that come one served model (M4), laptop cost (M5), reasoning and coding (M6), browser/API
-distribution (M7) and an alpha release (M8). The current written-state experiment tests whether geometric reads add predictive value beyond counts. Grounded replies still have to pass controls for memory and speaker roles ([#3407](https://github.com/UOR-Foundation/uor-r4/issues/3407)). This is a plan, not a promise: [where we're going](docs/start/where-were-going.md) and [PLAN.md](PLAN.md).
+distribution (M7) and an alpha release (M8). The current written-state experiment tests whether geometric reads add predictive value beyond counts. Grounded replies still have to pass controls for memory and speaker roles ([#95](https://github.com/R4-Laboratories/uor-r4/issues/95)). This is a plan, not a promise: [where we're going](docs/start/where-were-going.md) and [PLAN.md](PLAN.md).
 
 ## How it works
 

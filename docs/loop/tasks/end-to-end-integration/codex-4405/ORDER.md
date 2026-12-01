@@ -1,0 +1,5 @@
+# [codex] Which native state carries the edited fact through an identical suffix?
+
+Lab: codex. Item: [end-to-end integration](../../../../roadmap/items/end-to-end-integration.md). Refs #26 and #176.
+
+[codex] Use the sealed 4404 equal-length, fixed-question year interventions and both native checkpoints. Compare the identities and both reciprocal directions of carry alone, shift history alone and the complete persistent state. The common suffix following the last changed input ID must be identical. Full exchange followed by an identical suffix is an exact implementation control: a deterministic forward must reproduce the donor. Use component exchanges and a same-state sham as the discriminating comparisons. Score the actual output competition at the first divergent answer ID, as well as the ordinary self-fed answer and EOS when available. Separate direction, mediated effects and usable answer recovery. No tuning on this previously opened panel. Keep custody on Wick. Use a non-author FIT and the shared GPU lock before model compute. No new rental, production or training setting changes.

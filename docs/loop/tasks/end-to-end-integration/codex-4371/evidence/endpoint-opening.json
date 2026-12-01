@@ -1,0 +1,164 @@
+{
+  "zero": {
+    "schema": "uor-matched-human-opening-contrast/1",
+    "all": {
+      "pairs": 89,
+      "positive_source_interaction": 51,
+      "sum_satisfies_training_margin": 31,
+      "sum_satisfied_with_losing_side": 29,
+      "sum_satisfied_with_tied_worst_side": 0,
+      "both_strictly_beat_partner": 2,
+      "both_meet_individual_margin": 1,
+      "both_fine_winners_if_gold_groups_supplied": 14,
+      "pair_specific_coarse_offsets_can_recover_both_first_ids": 7,
+      "both_groups_elected": 0,
+      "both_first_ids_emitted": 0,
+      "both_groups_elected_but_missing_a_fine_win": 0,
+      "median_interaction_q15": {
+        "lower": 69,
+        "upper": 69
+      },
+      "median_absolute_twice_bias_q15": {
+        "lower": 14728,
+        "upper": 14728
+      },
+      "median_weaker_gap_q15": {
+        "lower": -7270,
+        "upper": -7270
+      }
+    },
+    "largest_family": {
+      "pairs": 73,
+      "positive_source_interaction": 38,
+      "sum_satisfies_training_margin": 22,
+      "sum_satisfied_with_losing_side": 20,
+      "sum_satisfied_with_tied_worst_side": 0,
+      "both_strictly_beat_partner": 2,
+      "both_meet_individual_margin": 1,
+      "both_fine_winners_if_gold_groups_supplied": 14,
+      "pair_specific_coarse_offsets_can_recover_both_first_ids": 7,
+      "both_groups_elected": 0,
+      "both_first_ids_emitted": 0,
+      "both_groups_elected_but_missing_a_fine_win": 0,
+      "median_interaction_q15": {
+        "lower": 17,
+        "upper": 17
+      },
+      "median_absolute_twice_bias_q15": {
+        "lower": 14728,
+        "upper": 14728
+      },
+      "median_weaker_gap_q15": {
+        "lower": -7270,
+        "upper": -7270
+      }
+    },
+    "other_families": {
+      "pairs": 16,
+      "positive_source_interaction": 13,
+      "sum_satisfies_training_margin": 9,
+      "sum_satisfied_with_losing_side": 9,
+      "sum_satisfied_with_tied_worst_side": 0,
+      "both_strictly_beat_partner": 0,
+      "both_meet_individual_margin": 0,
+      "both_fine_winners_if_gold_groups_supplied": 0,
+      "pair_specific_coarse_offsets_can_recover_both_first_ids": 0,
+      "both_groups_elected": 0,
+      "both_first_ids_emitted": 0,
+      "both_groups_elected_but_missing_a_fine_win": 0,
+      "median_interaction_q15": {
+        "lower": 258,
+        "upper": 314
+      },
+      "median_absolute_twice_bias_q15": {
+        "lower": 10733,
+        "upper": 35202
+      },
+      "median_weaker_gap_q15": {
+        "lower": -17897,
+        "upper": -4929
+      }
+    }
+  },
+  "paired": {
+    "schema": "uor-matched-human-opening-contrast/1",
+    "all": {
+      "pairs": 89,
+      "positive_source_interaction": 64,
+      "sum_satisfies_training_margin": 35,
+      "sum_satisfied_with_losing_side": 34,
+      "sum_satisfied_with_tied_worst_side": 0,
+      "both_strictly_beat_partner": 1,
+      "both_meet_individual_margin": 0,
+      "both_fine_winners_if_gold_groups_supplied": 12,
+      "pair_specific_coarse_offsets_can_recover_both_first_ids": 8,
+      "both_groups_elected": 0,
+      "both_first_ids_emitted": 0,
+      "both_groups_elected_but_missing_a_fine_win": 0,
+      "median_interaction_q15": {
+        "lower": 175,
+        "upper": 175
+      },
+      "median_absolute_twice_bias_q15": {
+        "lower": 14838,
+        "upper": 14838
+      },
+      "median_weaker_gap_q15": {
+        "lower": -7054,
+        "upper": -7054
+      }
+    },
+    "largest_family": {
+      "pairs": 73,
+      "positive_source_interaction": 53,
+      "sum_satisfies_training_margin": 28,
+      "sum_satisfied_with_losing_side": 27,
+      "sum_satisfied_with_tied_worst_side": 0,
+      "both_strictly_beat_partner": 1,
+      "both_meet_individual_margin": 0,
+      "both_fine_winners_if_gold_groups_supplied": 12,
+      "pair_specific_coarse_offsets_can_recover_both_first_ids": 8,
+      "both_groups_elected": 0,
+      "both_first_ids_emitted": 0,
+      "both_groups_elected_but_missing_a_fine_win": 0,
+      "median_interaction_q15": {
+        "lower": 139,
+        "upper": 139
+      },
+      "median_absolute_twice_bias_q15": {
+        "lower": 14838,
+        "upper": 14838
+      },
+      "median_weaker_gap_q15": {
+        "lower": -7054,
+        "upper": -7054
+      }
+    },
+    "other_families": {
+      "pairs": 16,
+      "positive_source_interaction": 11,
+      "sum_satisfies_training_margin": 7,
+      "sum_satisfied_with_losing_side": 7,
+      "sum_satisfied_with_tied_worst_side": 0,
+      "both_strictly_beat_partner": 0,
+      "both_meet_individual_margin": 0,
+      "both_fine_winners_if_gold_groups_supplied": 0,
+      "pair_specific_coarse_offsets_can_recover_both_first_ids": 0,
+      "both_groups_elected": 0,
+      "both_first_ids_emitted": 0,
+      "both_groups_elected_but_missing_a_fine_win": 0,
+      "median_interaction_q15": {
+        "lower": 222,
+        "upper": 239
+      },
+      "median_absolute_twice_bias_q15": {
+        "lower": 10321,
+        "upper": 35319
+      },
+      "median_weaker_gap_q15": {
+        "lower": -17686,
+        "upper": -5282
+      }
+    }
+  }
+}

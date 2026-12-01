@@ -31,7 +31,7 @@ mkdir -p "$shell_dir/pkg" "$shell_dir/pkg-mvm" "$shell_dir/uor/js"
 cp "$studio_root/pkg/uor_r4_integer.js" "$studio_root/pkg/uor_r4_integer_bg.wasm" "$studio_root/pkg/synthetic-stack.lut" "$studio_root/pkg/tokenizer.json" "$shell_dir/pkg/"
 cp "$studio_root/pkg-mvm/uor_r4_mvm.js" "$studio_root/pkg-mvm/uor_r4_mvm_bg.wasm" "$shell_dir/pkg-mvm/"
 cp "$studio_root/r4_worker.js" "$studio_root/coi-serviceworker.js" "$shell_dir/"
-cp "$studio_root/assets/js/uor_model_worker.js" "$studio_root/assets/js/uor_tokenizer_artifact.js" "$shell_dir/uor/js/"
+cp "$studio_root/assets/js/uor_model_worker.js" "$studio_root/assets/js/uor_tokenizer_artifact.js" "$studio_root/assets/js/butterfly_v4_worker.js" "$shell_dir/uor/js/"
 
 rm -rf "$shell_dir/models"
 node -e "import('$repo_root/scripts/studio/catalog.mjs').then(m => m.writeStudioCatalog({ dest: '$shell_dir' }))"

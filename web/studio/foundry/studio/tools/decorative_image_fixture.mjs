@@ -3,7 +3,7 @@ export function isDecorativeImage(address) {
   try {
     const url = new URL(address);
     if (url.username || url.password || url.hash) return false;
-    if (url.origin === 'https://uor-foundation.github.io' && url.pathname.startsWith('/template/frame/backdrops/')) return true;
+    if (url.origin === 'https://r4-laboratories.github.io' && url.pathname.startsWith('/template/frame/backdrops/')) return true;
     if (url.origin === 'https://images.unsplash.com') return true;
     if (url.origin !== 'https://prism-unsplash.trinity-03d.workers.dev' || url.pathname !== '/image') return false;
     const keys = [...url.searchParams.keys()];

@@ -1,0 +1,59 @@
+{
+  "copyability": [
+    {
+      "classification": "exact_copy",
+      "copyability": "full",
+      "count": 15,
+      "group": "development_squad_train"
+    },
+    {
+      "classification": "protocol_space_is_separate_token",
+      "copyability": "none",
+      "count": 1,
+      "group": "development_squad_train"
+    },
+    {
+      "classification": "exact_copy",
+      "copyability": "full",
+      "count": 16,
+      "group": "development_synthetic"
+    },
+    {
+      "classification": "exact_copy",
+      "copyability": "full",
+      "count": 14,
+      "group": "fit_squad_train"
+    },
+    {
+      "classification": "protocol_space_is_separate_token",
+      "copyability": "none",
+      "count": 2,
+      "group": "fit_squad_train"
+    },
+    {
+      "classification": "exact_copy",
+      "copyability": "full",
+      "count": 16,
+      "group": "fit_synthetic"
+    }
+  ],
+  "gold_or_partner_at_first_user_piece": [],
+  "inputs": {
+    "20261127-codex-visible-answer/panel/inputs/tokenizer.json": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "20261127-codex-whole-turn-census/supply-inputs/squad-train-v2.0.json": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+    "20261128-codex-native-question-source-intake-v3/grade/questions.jsonl": "c3bb6a0d086fcbbee8168a6ad754263b59b5facf22b46ecac485537bb563dec7",
+    "codex-4398-fit.WLhbTp7V/panel/client/projection.jsonl": "f52b53a9ab6223bb2b9442d1a8987af3379b28f5c69b0cc2a36ebfa29ae6aca4",
+    "codex-4398-fit.WLhbTp7V/panel/truth.jsonl": "31668f0d00cde23891d0344d1202e34525c1a44bb9ac07cf74187fc200c11741"
+  },
+  "outputs": {
+    "blind-train.jsonl": "318766ccfe465034d56a83a31f389e067ad73610f5a45c948b55156e80a14442",
+    "blind.jsonl": "da4d9a70d20fa510cb06e11c0e0f02f728e64dea6dd1faae4ac181fceb0585d8",
+    "grade-train.jsonl": "b86815c5331fb44f23749a1143a906bc2f8725dc91bb7bf5e873ca61832165be",
+    "grade.jsonl": "d86911fc20e03e20e5119bcd37a812d67ae066a7efc6b56cf326bbff38b32703"
+  },
+  "rows": 64,
+  "schema": "uor-r4.4400-original-occurrence-panel/1",
+  "trailing_trim_rows": [
+    23
+  ]
+}

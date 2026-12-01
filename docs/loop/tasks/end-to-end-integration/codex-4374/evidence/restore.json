@@ -1,0 +1,15 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-complete-span-release-4374/custody.tar.zst",
+  "revision": "cadba3c4b4e987927d215b77a07043224cbc3b79",
+  "sha256": "3c3d698044ad9851a5a646cb19973cc013b63c6877d18f9b0297c6d6dbb9e34d",
+  "bytes": 2489949,
+  "packet_manifest_sha256": "8f5f5459b65fb8fff12c10f53a9293a47d95bc8cc7bdce466019cc050ea97aa7",
+  "verified_members": 261,
+  "capture_manifest_sha256": "7b1f43b6475d2a10b8bb3ecc4b5bffa9ef38a0e031af553f287c3b0f8d7db8a7",
+  "cases_manifest_sha256": "b1ab9897266b001b1c0b4cb558069f10031ca681da000c90171e77ff345bf041",
+  "capture_completed_utc": "2026-11-28T17:59:37Z",
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4374-custody.1GS3vLQd/custody.tar.zst",
+  "wick_backup_verified": true,
+  "forced_restore_verified": true
+}

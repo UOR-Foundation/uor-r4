@@ -1,0 +1,94 @@
+{
+  "441600": [
+    {
+      "source_addressed": false,
+      "turns": 19,
+      "all": {
+        "positions": 383,
+        "different_winners": 200,
+        "exposed_only_correct": 9,
+        "masked_only_correct": 20
+      },
+      "opening": {
+        "positions": 19,
+        "different_winners": 13,
+        "exposed_only_correct": 0,
+        "masked_only_correct": 1
+      },
+      "eos": {
+        "positions": 19,
+        "different_winners": 12,
+        "exposed_only_correct": 0,
+        "masked_only_correct": 1
+      }
+    },
+    {
+      "source_addressed": true,
+      "turns": 17,
+      "all": {
+        "positions": 287,
+        "different_winners": 152,
+        "exposed_only_correct": 5,
+        "masked_only_correct": 41
+      },
+      "opening": {
+        "positions": 17,
+        "different_winners": 13,
+        "exposed_only_correct": 0,
+        "masked_only_correct": 0
+      },
+      "eos": {
+        "positions": 17,
+        "different_winners": 17,
+        "exposed_only_correct": 0,
+        "masked_only_correct": 0
+      }
+    }
+  ],
+  "441601": [
+    {
+      "source_addressed": false,
+      "turns": 16,
+      "all": {
+        "positions": 326,
+        "different_winners": 171,
+        "exposed_only_correct": 5,
+        "masked_only_correct": 10
+      },
+      "opening": {
+        "positions": 16,
+        "different_winners": 15,
+        "exposed_only_correct": 0,
+        "masked_only_correct": 1
+      },
+      "eos": {
+        "positions": 16,
+        "different_winners": 13,
+        "exposed_only_correct": 0,
+        "masked_only_correct": 0
+      }
+    },
+    {
+      "source_addressed": true,
+      "turns": 20,
+      "all": {
+        "positions": 344,
+        "different_winners": 157,
+        "exposed_only_correct": 9,
+        "masked_only_correct": 29
+      },
+      "opening": {
+        "positions": 20,
+        "different_winners": 13,
+        "exposed_only_correct": 0,
+        "masked_only_correct": 1
+      },
+      "eos": {
+        "positions": 20,
+        "different_winners": 17,
+        "exposed_only_correct": 0,
+        "masked_only_correct": 0
+      }
+    }
+  ]
+}

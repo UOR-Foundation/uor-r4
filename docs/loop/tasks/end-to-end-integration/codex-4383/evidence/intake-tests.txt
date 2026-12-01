@@ -1,0 +1,9 @@
+
+running 5 tests
+test grade::tests::a_second_case_and_punctuation_variant_is_a_rival ... ok
+test grade::tests::match_preserves_overlapping_raw_mentions ... ok
+test grade::tests::unicode_scalar_offset_is_not_a_byte_offset ... ok
+test tests::connected_split_keeps_transitive_overlaps_together ... ok
+test tests::freeze_ignores_annotation_values_and_outside_paragraph_questions ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,80 @@
+name: discrete
+
+# Host tests for `crates/uor-r4-discrete`: the library, the binaries, the
+# integration tests and the doctests. CUDA code is not built: the crate's
+# `cuda` feature is off and `build.rs` skips nvcc without it.
+#
+# Owner choice, 29 Nov 2026, in claude's chat: "PRs touching the crate".
+# ci.yml runs no tests on pull requests (owner-directed fast iteration). So the
+# crate's source guards, update reach and snapshot position validation, stayed
+# red on main from 14-15 Nov until #199 with no CI signal.
+#
+# Path-filtered like harness.yml, so it never competes with the shared
+# `required-transport` runner slot on unrelated PRs. It is advisory: no ruleset
+# requires it, so a red run shows on the PR but does not block the merge queue.
+# Merge groups are not run, because a check no ruleset requires blocks nothing
+# there and would only spend a slot.
+on:
+  pull_request:
+    paths:
+      - 'crates/uor-r4-discrete/**'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/discrete.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discrete-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  host-tests:
+    name: uor-r4-discrete host tests (advisory)
+    runs-on: ubuntu-latest
+    # A cold build of the crate and its dev-dependencies, then about two minutes
+    # of library tests.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          show-progress: false
+
+      - name: Install pinned Rust
+        run: rustup show active-toolchain
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            local/discrete-target
+          key: cargo-discrete-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-discrete-${{ runner.os }}-
+
+      - name: Discrete host tests
+        # CARGO_TARGET_DIR is set because this checkout's `target` is a symlink
+        # in the owner's working copy and must never be relied on.
+        env:
+          CARGO_TARGET_DIR: local/discrete-target
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=0
+          cargo test --locked -p uor-r4-discrete --no-fail-fast 2>&1 | tee "$RUNNER_TEMP/discrete-tests.txt" || status=$?
+          {
+            echo '### uor-r4-discrete host test results'
+            echo '```text'
+            grep -E '^test result' "$RUNNER_TEMP/discrete-tests.txt" || true
+            echo '```'
+            echo 'Host build without the cuda feature. No GPU kernel, training or model'
+            echo 'evaluation ran; these are source guards and CPU tests only.'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"

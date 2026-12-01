@@ -74,7 +74,6 @@ fn is_root_wide(glob: &str) -> bool {
 /// Optional body section; when present it must not be empty.
 const CANCEL_IF: &str = "Cancel if";
 const MAX_TITLE: usize = 80;
-const ISSUE_URL: &str = "https://github.com/UOR-Foundation/uor-r4/issues/";
 
 /// `issues.json`: item id -> GitHub issue number.
 type Issues = BTreeMap<String, u64>;
@@ -563,9 +562,15 @@ fn item_link(item: &Item) -> String {
     format!("[{}](items/{}.md)", cell(&item.title), item.id)
 }
 
+/// The repository whose issue numbers `docs/roadmap/issues.json` (and the M1..M8
+/// tracker issues) hold. Until 28 Nov 2026 that was [`crate::github::LEGACY_REPO`];
+/// that day the tracker, the M1..M8 issues and every roadmap item's issue were
+/// copied to the new home, whose numbers restart, and `issues.json` was renumbered.
+pub(crate) const ISSUES_REPO: &str = crate::github::GITHUB_REPO;
+
 fn issue_cell(id: &str, issues: Option<&BTreeMap<String, u64>>) -> String {
     match issues.and_then(|m| m.get(id)) {
-        Some(n) => format!("[#{n}]({ISSUE_URL}{n})"),
+        Some(n) => format!("[#{n}](https://github.com/{ISSUES_REPO}/issues/{n})"),
         None => "not yet synced".to_string(),
     }
 }
@@ -1041,7 +1046,7 @@ mod tests {
         assert_eq!(first, fs::read_to_string(&readme).unwrap());
         render_to(&items_dir, &issues, &readme, true).unwrap();
 
-        assert!(first.contains(&format!("[#7]({ISSUE_URL}7)")));
+        assert!(first.contains("[#7](https://github.com/R4-Laboratories/uor-r4/issues/7)"));
         assert!(first.contains("| [Do b-two](items/b-two.md) | M1 | not yet synced |"));
         assert!(first.contains("  n_a_one --> n_c_three"));
 

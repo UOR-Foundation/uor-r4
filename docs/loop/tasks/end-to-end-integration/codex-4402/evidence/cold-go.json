@@ -1,0 +1,50 @@
+{
+  "schema": "uor-r4.4402-cold-release/1",
+  "gpu_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "driver": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/cold-target-v4/release/v4-natural-weight-cold",
+    "sha256": "b9a5ff886184e1033c377b8d23d26142e1ca1af431d6929d1181bd7e64e82261"
+  },
+  "chat": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4400-occurrence.qyosoyrs/writer-byte-boundary/bin/uor-chat",
+    "sha256": "5c6ea7a4f7213a278ff2160bd748365a2154a9794f98b6718830a89aa172ee8f"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "cubin": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/ordinary.sm89.cubin",
+    "sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5"
+  },
+  "projection": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/paired-panel/projection.json",
+    "sha256": "e9e31fb4c76bb49d75cbf4eed1702053b147ca08ecd3afeb9dfedcb3e9a10d7e"
+  },
+  "fit": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/trainer-retry-v2/FIT.md",
+    "sha256": "32ee6fef5adf7696475abecb9cf0364c069f98494766c8bd760b50bb5f13e03b"
+  },
+  "run_go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/trainer-retry-v2/fit/GO.json",
+    "sha256": "eb41369c82d87162418de1b296ec92db6e79bfba4af56b6911a8fd68e14ad039"
+  },
+  "fit_complete": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/trainer-retry-v2/fit/COMPLETE.json",
+    "sha256": "0e0ab62fcff5bbc4d89b7aa160652b2960628eb4f0b8b7c03659cb546325bd61"
+  },
+  "checkpoints": {
+    "frozen": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/checkpoint.uorbfy04",
+      "sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8"
+    },
+    "aligned4x": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/trainer-retry-v2/fit/four/model.uorbfy04",
+      "sha256": "daad092e537eb8c5479499e20369fb9e15021a8e1b57460841b3fa6f0af827ea"
+    },
+    "aligned1x": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/trainer-retry-v2/fit/one/model.uorbfy04",
+      "sha256": "b8a572b4877ec3fb2004581c3baec6aba22d9708f136028ff8ea6d09fe6eb0e6"
+    }
+  }
+}

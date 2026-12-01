@@ -4,7 +4,7 @@
 //!
 //! One invocation runs one or more **fresh sessions**. Before each session the loop's own
 //! [`loopnext::run`] decides go, wait (sleep `--poll` seconds and ask again) or stop: the kill switch (`local/loop/STOP` or the `loop:pause`
-//! label on #2028), held work, an empty queue and the rest of the loop page's stops are **not
+//! label on #24), held work, an empty queue and the rest of the loop page's stops are **not
 //! re-implemented here**. The headless client is launched from the caller's explicit argv with one
 //! `{prompt}` element, in its own process group, and only that recorded pid/process group is ever
 //! signalled. The record (pid, pgid, client, model, prompt hash, start time and the process start
@@ -925,7 +925,7 @@ pub struct DriveHooks<'a> {
     /// `loop next`: `Go` starts a session, `Wait` pauses and asks again, `Stop` is a clean stop,
     /// `Err` refuses.
     pub decision: &'a dyn Fn() -> std::result::Result<Next, String>,
-    /// Post the PM card for a close; the CLI implementation posts on #2028.
+    /// Post the PM card for a close; the CLI implementation posts on #24.
     pub card: &'a dyn Fn(&str) -> std::result::Result<(), String>,
     /// Notes a person should see (a check-in note, a lease skip); printed by the CLI, recorded by tests.
     pub notice: &'a dyn Fn(&str),
@@ -1281,23 +1281,23 @@ pub fn model_in_launch(model: &str, launch: &[String]) -> bool {
     false
 }
 
-/// The issue a check-in note posts on: the number of a `#<pr>` target, else the tracker #2028
+/// The issue a check-in note posts on: the number of a `#<pr>` target, else the tracker #24
 /// (an item id, a command or no target are not an issue number).
 pub fn note_issue(target: Option<&str>) -> u64 {
     target
         .and_then(|value| value.strip_prefix('#'))
         .and_then(|value| value.parse::<u64>().ok())
-        .unwrap_or(2028)
+        .unwrap_or(crate::TRACKER_ISSUE)
 }
 /// The PM card for a closed session: what the PM reads to prompt the lab. Pure so the wording is
-/// tested; [`post_pm_card`] sends it on #2028.
+/// tested; [`post_pm_card`] sends it on #24.
 pub fn pm_card_text(lab: &str, reason: &str, head: &str, commits: u64) -> String {
     format!(
         "[{lab}] drive closed a session at the soft 2-hour check-in ({reason}).\n\n- git HEAD: {head}\n- commits: {commits}\nThe REPORT stub and PICKUP are next to this card under local/loop/drive/{lab}/close-*/. The lab needs a prompt."
     )
 }
 
-/// Post the PM card on #2028 through `gh`, with a cheap dedupe: if the card file already carries the
+/// Post the PM card on #24 through `gh`, with a cheap dedupe: if the card file already carries the
 /// same head and reason, the post is skipped. Live-only: the tests test the wording and the stub
 /// files, never the network.
 pub fn post_pm_card(root: &Path, lab: &str, reason: &str) -> Result<()> {
@@ -1320,7 +1320,9 @@ pub fn post_pm_card(root: &Path, lab: &str, reason: &str) -> Result<()> {
     std::fs::write(&path, format!("{text}\n"))
         .map_err(|error| DriveError::Io(format!("cannot write {}: {error}", path.display())))?;
     let status = Command::new("gh")
-        .args(["issue", "comment", "2028", "--body-file"])
+        .args(["issue", "comment"])
+        .arg(crate::TRACKER_ISSUE.to_string())
+        .arg("--body-file")
         .arg(&path)
         .current_dir(root)
         .stdout(Stdio::null())
@@ -1331,7 +1333,8 @@ pub fn post_pm_card(root: &Path, lab: &str, reason: &str) -> Result<()> {
         Ok(())
     } else {
         Err(DriveError::Io(format!(
-            "gh issue comment 2028 exited {status}"
+            "gh issue comment {} exited {status}",
+            crate::TRACKER_ISSUE
         )))
     }
 }
@@ -1571,7 +1574,7 @@ pub fn cli(root: &Path, lab: &str, args: &[String]) -> u8 {
     };
     // WAIT is not a stop: `run_sessions` pauses `--poll` seconds through its hook and asks again.
     // The last GO target rides along so a check-in note knows which issue to post on (#<pr> when the
-    // decision names a PR; the tracker #2028 for an item id, a command or a stop).
+    // decision names a PR; the tracker #24 for an item id, a command or a stop).
     let last_target: std::cell::RefCell<Option<String>> = std::cell::RefCell::new(None);
     let decision = || -> std::result::Result<Next, String> {
         match crate::loopnext::run(root, lab, &next_gh, &claim_gh) {

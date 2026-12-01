@@ -1,0 +1,207 @@
+=== train kv-ptr 2026-11-30T19:47:33Z
+[gate0b-train] arm=kv-ptr base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10899969 docs=1650 batch=32 stride=132 supervised=35452 steps=2000 lr_q8=8192 o_gain_init=256
+  [gate0b-train kv-ptr 1/2000] loss_q15=639149 lr_q8=2048 s=2
+  [gate0b-train kv-ptr 50/2000] loss_q15=193632 lr_q8=2004 s=105
+  [gate0b-train kv-ptr 100/2000] loss_q15=129539 lr_q8=1959 s=211
+  [gate0b-train kv-ptr 150/2000] loss_q15=98519 lr_q8=1914 s=317
+  [gate0b-train kv-ptr 200/2000] loss_q15=78930 lr_q8=1869 s=423
+  [gate0b-train kv-ptr 250/2000] loss_q15=62935 lr_q8=1824 s=529
+  [gate0b-train kv-ptr 300/2000] loss_q15=65017 lr_q8=1780 s=635
+  [gate0b-train kv-ptr 350/2000] loss_q15=43977 lr_q8=1735 s=741
+  [gate0b-train kv-ptr 400/2000] loss_q15=39566 lr_q8=1690 s=846
+  [gate0b-train kv-ptr 450/2000] loss_q15=38372 lr_q8=1645 s=952
+  [gate0b-train kv-ptr 500/2000] loss_q15=35509 lr_q8=1600 s=1058
+  [gate0b-train kv-ptr 550/2000] loss_q15=34579 lr_q8=1556 s=1164
+  [gate0b-train kv-ptr 600/2000] loss_q15=26550 lr_q8=1511 s=1270
+  [gate0b-train kv-ptr 650/2000] loss_q15=24828 lr_q8=1466 s=1375
+  [gate0b-train kv-ptr 700/2000] loss_q15=24775 lr_q8=1421 s=1481
+  [gate0b-train kv-ptr 750/2000] loss_q15=23323 lr_q8=1376 s=1587
+  [gate0b-train kv-ptr 800/2000] loss_q15=18434 lr_q8=1332 s=1693
+  [gate0b-train kv-ptr 850/2000] loss_q15=18404 lr_q8=1287 s=1799
+  [gate0b-train kv-ptr 900/2000] loss_q15=21755 lr_q8=1242 s=1906
+  [gate0b-train kv-ptr 950/2000] loss_q15=16739 lr_q8=1197 s=2012
+  [gate0b-train kv-ptr 1000/2000] loss_q15=16165 lr_q8=1152 s=2117
+  [gate0b-train kv-ptr 1050/2000] loss_q15=15927 lr_q8=1108 s=2223
+  [gate0b-train kv-ptr 1100/2000] loss_q15=15311 lr_q8=1063 s=2329
+  [gate0b-train kv-ptr 1150/2000] loss_q15=14678 lr_q8=1018 s=2434
+  [gate0b-train kv-ptr 1200/2000] loss_q15=12761 lr_q8=973 s=2540
+  [gate0b-train kv-ptr 1250/2000] loss_q15=12720 lr_q8=928 s=2646
+  [gate0b-train kv-ptr 1300/2000] loss_q15=11209 lr_q8=884 s=2752
+  [gate0b-train kv-ptr 1350/2000] loss_q15=12887 lr_q8=839 s=2857
+  [gate0b-train kv-ptr 1400/2000] loss_q15=12616 lr_q8=794 s=2962
+  [gate0b-train kv-ptr 1450/2000] loss_q15=11374 lr_q8=749 s=3068
+  [gate0b-train kv-ptr 1500/2000] loss_q15=11373 lr_q8=704 s=3173
+  [gate0b-train kv-ptr 1550/2000] loss_q15=10292 lr_q8=660 s=3278
+  [gate0b-train kv-ptr 1600/2000] loss_q15=11029 lr_q8=615 s=3384
+  [gate0b-train kv-ptr 1650/2000] loss_q15=10752 lr_q8=570 s=3489
+  [gate0b-train kv-ptr 1700/2000] loss_q15=9458 lr_q8=525 s=3595
+  [gate0b-train kv-ptr 1750/2000] loss_q15=13589 lr_q8=480 s=3701
+  [gate0b-train kv-ptr 1800/2000] loss_q15=9764 lr_q8=436 s=3807
+  [gate0b-train kv-ptr 1850/2000] loss_q15=11649 lr_q8=391 s=3912
+  [gate0b-train kv-ptr 1900/2000] loss_q15=9156 lr_q8=346 s=4017
+  [gate0b-train kv-ptr 1950/2000] loss_q15=9300 lr_q8=301 s=4123
+  [gate0b-train kv-ptr 2000/2000] loss_q15=8429 lr_q8=256 s=4228
+[gate0b-train] saved kv-ptr.uorbfy04 sha256=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf seconds=4228
+=== train nokv 2026-11-30T20:58:02Z
+[gate0b-train] arm=nokv base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10863104 docs=1650 batch=32 stride=132 supervised=35452 steps=2000 lr_q8=8192 o_gain_init=0
+  [gate0b-train nokv 1/2000] loss_q15=519587 lr_q8=2048 s=2
+  [gate0b-train nokv 50/2000] loss_q15=188050 lr_q8=2004 s=101
+  [gate0b-train nokv 100/2000] loss_q15=132178 lr_q8=1959 s=203
+  [gate0b-train nokv 150/2000] loss_q15=103141 lr_q8=1914 s=304
+  [gate0b-train nokv 200/2000] loss_q15=91292 lr_q8=1869 s=406
+  [gate0b-train nokv 250/2000] loss_q15=70433 lr_q8=1824 s=508
+  [gate0b-train nokv 300/2000] loss_q15=77376 lr_q8=1780 s=610
+  [gate0b-train nokv 350/2000] loss_q15=57362 lr_q8=1735 s=711
+  [gate0b-train nokv 400/2000] loss_q15=55023 lr_q8=1690 s=812
+  [gate0b-train nokv 450/2000] loss_q15=49923 lr_q8=1645 s=914
+  [gate0b-train nokv 500/2000] loss_q15=48315 lr_q8=1600 s=1016
+  [gate0b-train nokv 550/2000] loss_q15=47351 lr_q8=1556 s=1112
+  [gate0b-train nokv 600/2000] loss_q15=42557 lr_q8=1511 s=1214
+  [gate0b-train nokv 650/2000] loss_q15=39268 lr_q8=1466 s=1317
+  [gate0b-train nokv 700/2000] loss_q15=38409 lr_q8=1421 s=1419
+  [gate0b-train nokv 750/2000] loss_q15=36816 lr_q8=1376 s=1521
+  [gate0b-train nokv 800/2000] loss_q15=31931 lr_q8=1332 s=1623
+  [gate0b-train nokv 850/2000] loss_q15=30632 lr_q8=1287 s=1726
+  [gate0b-train nokv 900/2000] loss_q15=33063 lr_q8=1242 s=1827
+  [gate0b-train nokv 950/2000] loss_q15=31676 lr_q8=1197 s=1929
+  [gate0b-train nokv 1000/2000] loss_q15=30348 lr_q8=1152 s=2031
+  [gate0b-train nokv 1050/2000] loss_q15=30546 lr_q8=1108 s=2133
+  [gate0b-train nokv 1100/2000] loss_q15=29004 lr_q8=1063 s=2235
+  [gate0b-train nokv 1150/2000] loss_q15=26726 lr_q8=1018 s=2336
+  [gate0b-train nokv 1200/2000] loss_q15=26610 lr_q8=973 s=2438
+  [gate0b-train nokv 1250/2000] loss_q15=26060 lr_q8=928 s=2540
+  [gate0b-train nokv 1300/2000] loss_q15=25566 lr_q8=884 s=2642
+  [gate0b-train nokv 1350/2000] loss_q15=24488 lr_q8=839 s=2743
+  [gate0b-train nokv 1400/2000] loss_q15=23951 lr_q8=794 s=2844
+  [gate0b-train nokv 1450/2000] loss_q15=22780 lr_q8=749 s=2946
+  [gate0b-train nokv 1500/2000] loss_q15=22422 lr_q8=704 s=3047
+  [gate0b-train nokv 1550/2000] loss_q15=21366 lr_q8=660 s=3148
+  [gate0b-train nokv 1600/2000] loss_q15=21937 lr_q8=615 s=3250
+  [gate0b-train nokv 1650/2000] loss_q15=20972 lr_q8=570 s=3351
+  [gate0b-train nokv 1700/2000] loss_q15=20320 lr_q8=525 s=3453
+  [gate0b-train nokv 1750/2000] loss_q15=21975 lr_q8=480 s=3554
+  [gate0b-train nokv 1800/2000] loss_q15=19109 lr_q8=436 s=3656
+  [gate0b-train nokv 1850/2000] loss_q15=20449 lr_q8=391 s=3758
+  [gate0b-train nokv 1900/2000] loss_q15=20645 lr_q8=346 s=3859
+  [gate0b-train nokv 1950/2000] loss_q15=18568 lr_q8=301 s=3961
+  [gate0b-train nokv 2000/2000] loss_q15=18200 lr_q8=256 s=4062
+[gate0b-train] saved nokv.uorbfy04 sha256=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d seconds=4062
+[gate0b-ablate] target=copy from=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf to=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14 nonzero before=1025 bytes changed=2036
+=== score kv-ptr S 2026-11-30T22:05:45Z
+[gate0-replay gpu] positions=8310 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf split=B fact=41/64 copied=50/64 pairs=17/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=18853 g_frame=16680 fact_mass=27874 digest=6a8f0e8e43e492287841be61957cb1a10713119a7f4e61f3836ccf9a4cbb0ed5 decode_tok/s=769.6
+[score kv-ptr B] fact=41/64 pairs=17/32 partner=64/64 errors=0 checkpoint=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf
+=== score kv-ptr M 2026-11-30T22:06:19Z
+[gate0-replay gpu] positions=9173 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf split=M fact=17/64 copied=20/64 pairs=4/32 partner=64/64 partner_pairs=32/32 eos=125/128 g_fact=18801 g_frame=16796 fact_mass=28505 digest=9923a87c8855505d7ec5b4abd6631235d10b05b0bcd986194c8ef9340c4ae0c4 decode_tok/s=767.8
+[score kv-ptr M] fact=17/64 pairs=4/32 partner=64/64 errors=0 checkpoint=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf
+=== score kv-ptr W 2026-11-30T22:06:56Z
+[gate0-replay gpu] positions=9443 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf split=W fact=2/64 copied=2/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=18823 g_frame=16765 fact_mass=28561 digest=e8f5632fffa86012646baf0445490e55cd41d9226de1095d80f8be77e1b54165 decode_tok/s=746.5
+[score kv-ptr W] fact=2/64 pairs=0/32 partner=64/64 errors=0 checkpoint=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf
+=== score kv-ptr P 2026-11-30T22:07:34Z
+[gate0-replay gpu] positions=11347 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf split=P fact=4/64 copied=4/64 pairs=1/32 partner=0/64 partner_pairs=0/32 eos=125/128 g_fact=19313 g_frame=16927 fact_mass=32768 digest=22deddf57fefda60ed9e0cebc8b2d54c76e55a4b3dd1a4c4f8d79cb73b6eea15 decode_tok/s=766.9
+[score kv-ptr P] fact=4/64 pairs=1/32 partner=0/64 errors=0 checkpoint=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf
+=== score kv-ptr Q 2026-11-30T22:08:18Z
+[gate0-replay gpu] positions=11420 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf split=Q fact=1/64 copied=1/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=19313 g_frame=16896 fact_mass=32768 digest=32af7fa1d1079b7bd4505a3a3325192671a33c81423c1c03dc7e3065c6b8608d decode_tok/s=767.8
+[score kv-ptr Q] fact=1/64 pairs=0/32 partner=0/64 errors=0 checkpoint=edd9c88e48247db7f00c36991251ccf6ac0a4835475ef035af3ba268fe90e3bf
+[kv-ptr] client == replay on S M W P Q (text and stop, all turns); gpu diffs 0
+=== score nokv S 2026-11-30T22:09:02Z
+[gate0-replay gpu] positions=8592 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d split=B fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=44a70d6f1cfd0fad69253fc7f29ad34a37e23a6367c4fb28741a743b1fa45492 decode_tok/s=834.8
+[score nokv B] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d
+=== score nokv M 2026-11-30T22:09:35Z
+[gate0-replay gpu] positions=9072 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d split=M fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=8ff257bd34e43411ebe20f25db04be273ccc3d3ccef017c166e0cffdfc4edfe6 decode_tok/s=857.8
+[score nokv M] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d
+=== score nokv W 2026-11-30T22:10:08Z
+[gate0-replay gpu] positions=9609 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d split=W fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=943174fd734bb45a6904a5a4ea89884f3bd15235317fc251ee7c9eb67787dd80 decode_tok/s=849.3
+[score nokv W] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d
+=== score nokv P 2026-11-30T22:10:43Z
+[gate0-replay gpu] positions=11546 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=e76009b079ceab8c6213285e2eeb9a2489484c71eeb860c4bfa03f3b12f536ed decode_tok/s=856.0
+[score nokv P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d
+=== score nokv Q 2026-11-30T22:11:23Z
+[gate0-replay gpu] positions=11860 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d split=Q fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=6fd5d5b4f704ea761445708fb3e0aac14bb51091166c0710df606b5c723c32b5 decode_tok/s=856.7
+[score nokv Q] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=0885199bf4137e8fe62936cbc25fb0ef310eaad7d3cf8fb1fccdb1e23a22778d
+[nokv] client == replay on S M W P Q (text and stop, all turns); gpu diffs 0
+=== score kv-ptr-ablated S 2026-11-30T22:12:04Z
+[gate0-replay gpu] positions=8788 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14 split=B fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=30037 digest=6d5294d00250c53892c5e64f2ff3ffe599e27881ca007f46d2a1826f9e64e681 decode_tok/s=769.0
+[score kv-ptr-ablated B] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14
+=== score kv-ptr-ablated M 2026-11-30T22:12:40Z
+[gate0-replay gpu] positions=9088 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14 split=M fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=29925 digest=e7b9dc733c1b9f61eddddd78ff489bd9bcdc5f3cf1ba88cc2c580f1f0a51da6f decode_tok/s=766.8
+[score kv-ptr-ablated M] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14
+=== score kv-ptr-ablated W 2026-11-30T22:13:16Z
+[gate0-replay gpu] positions=9598 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14 split=W fact=0/64 copied=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=30316 digest=edb1b875a006e564023a2b68195e9b0b073ed3749ea44fb46cc738fd92b714a8 decode_tok/s=766.5
+[score kv-ptr-ablated W] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14
+=== score kv-ptr-ablated P 2026-11-30T22:13:53Z
+[gate0-replay gpu] positions=11601 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14 split=P fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=4d8f328e53ad4fe75f4b83951693346049c7969566f1d8bdb6061106a50a617a decode_tok/s=768.8
+[score kv-ptr-ablated P] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14
+=== score kv-ptr-ablated Q 2026-11-30T22:14:38Z
+[gate0-replay gpu] positions=12009 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14 split=Q fact=0/64 copied=0/64 pairs=0/32 partner=0/64 partner_pairs=0/32 eos=128/128 g_fact=null g_frame=0 fact_mass=null digest=a4e9eda4bf471a2aa0d4932d728ebdb5055ce6ad170d7861439d98044033ad1d decode_tok/s=768.6
+[score kv-ptr-ablated Q] fact=0/64 pairs=0/32 partner=0/64 errors=0 checkpoint=2c3f0e410c598562aeda830b2a71a51cfbdf77d432026a67f45cd7d512461d14
+[kv-ptr-ablated] client == replay on S M W P Q (text and stop, all turns); gpu diffs 0
+{
+  "M_exact": {
+    "kv": 17,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "W_exact": {
+    "kv": 2,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "P_copied": {
+    "kv": 4,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "Q_copied": {
+    "kv": 1,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "S_exact": {
+    "kv": 41,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "rule_M": false,
+  "rule_W": false,
+  "rule_P": false,
+  "rule_Q": false,
+  "rule_S": false,
+  "rule_ablation": true,
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending",
+  "wick_verdict": "FAIL"
+}
+[kv-ptr] A: {"turns":512,"fact":444,"copied":451,"pairs":216,"g":{"fact_step_mean_g":18924,"fact_steps":511,"fact_steps_on_expected_path":511,"fact_turns_scored":512,"frame_step_mean_g":16743,"frame_steps":9683},"mass":27326,"forced":{"argmax_is_expected":452,"mean_fact_mass_q15":27328,"mean_g":18922,"turns":512}}
+[nokv] A: {"turns":512,"fact":223,"copied":224,"pairs":51,"g":{"fact_step_mean_g":0,"fact_steps":509,"fact_steps_on_expected_path":509,"fact_turns_scored":512,"frame_step_mean_g":0,"frame_steps":9618},"mass":0,"forced":{"argmax_is_expected":297,"mean_fact_mass_q15":0,"mean_g":0,"turns":512}}
+[kv-ptr-ablated] A: {"turns":512,"fact":19,"copied":19,"pairs":0,"g":{"fact_step_mean_g":0,"fact_steps":479,"fact_steps_on_expected_path":479,"fact_turns_scored":512,"frame_step_mean_g":0,"frame_steps":9879},"mass":28013,"forced":{"argmax_is_expected":88,"mean_fact_mass_q15":27328,"mean_g":0,"turns":512}}
+["kv-ptr","S",41,50,17,64]
+["kv-ptr","M",17,20,4,64]
+["kv-ptr","W",2,2,0,64]
+["kv-ptr","P",4,4,1,0]
+["kv-ptr","Q",1,1,0,0]
+["nokv","S",0,0,0,64]
+["nokv","M",0,0,0,64]
+["nokv","W",0,0,0,64]
+["nokv","P",0,0,0,0]
+["nokv","Q",0,0,0,0]
+["kv-ptr-ablated","S",0,0,0,64]
+["kv-ptr-ablated","M",0,0,0,64]
+["kv-ptr-ablated","W",0,0,0,64]
+["kv-ptr-ablated","P",0,0,0,0]
+["kv-ptr-ablated","Q",0,0,0,0]
+GATE0D_RUN_DONE 2026-11-30T22:18:01Z

@@ -16,14 +16,14 @@ Without it no float-trained trunk can be served, so Stages 3–5 of the float pa
 
 ## What is missing
 
-**Done on 29 Oct 2026 at DEV scope (claude-182, #3370).** The unsnapped D11 contract (`lut-stack/5`, claude-181) exports dual-c131's two seeds inside the export-gap bar:
+**Done on 29 Oct 2026 at DEV scope (claude-182, UOR-Foundation/uor-r4#3370).** The unsnapped D11 contract (`lut-stack/5`, claude-181) exports dual-c131's two seeds inside the export-gap bar:
 - seed 1 is net 6 (F_I 24), and seed 2 is −8 (F_I 24);
 - the serving audit and the WASM audit are green;
 - tokens per second are reported for decode and context.
 
 The configuration was named before the run, but chosen from claude-180's readings on the same models. The other three configurations miss. See the [REPORT](../../loop/tasks/d11-exporter-float-trunk/claude-182/REPORT.md). The `lut-serving.md` row is still open (scope note below).
 
-**State on 26 Oct 2026 (claude-120, #3253; D68 owner log on #2820).** antigravity-75 (#3221) merged a float-trunk UORLUT01 exporter, `export_float_trunk_uorlut01`, and its finite controls. It then held this item until the Stage 3 float chain (#2886 → #2890 → #2824 → #2891) produced two-seed checkpoints. That chain is done, and this item is released. Three things are left, and none waits on another lab or the owner.
+**State on 26 Oct 2026 (claude-120, UOR-Foundation/uor-r4#3253; D68 owner log on #40).** antigravity-75 (UOR-Foundation/uor-r4#3221) merged a float-trunk UORLUT01 exporter, `export_float_trunk_uorlut01`, and its finite controls. It then held this item until the Stage 3 float chain (#132 → #140 → #44 → #142) produced two-seed checkpoints. That chain is done, and this item is released. Three things are left, and none waits on another lab or the owner.
 
 - **No Stage 3 checkpoint was saved.**
   - The four records' store folders hold receipts, logs and binaries only.
@@ -36,7 +36,7 @@ The configuration was named before the run, but chosen from claude-180's reading
   - Prior art to reuse: the recurrence-fit lab's integer exporter (`docs/labs/recurrence-gates-six-recurrence-fit/README.md:94`) and `pure_i32_q12_writer_oracle` (`hamilton_sheet.rs:1245`).
 - **No GPU evaluator exists for a UORLUT01 stack container.** CHARTER §3.6 keeps panel scoring of an exported artifact on the GPU. The work needs either a GPU evaluator of the container, or a bit-exact parity proof between the sheets' GPU export mode and the container.
 
-**Scope note (claude-121, #3254; D68 owner log on #2820).** `docs/mechanisms/lut-serving.md` is not in this item's scope. It is also in `infra-loop-harness`'s scope, which Codex's idle draft #3169 holds, and that overlap refused this item's claim. This item records its results in its lab record (`docs/labs/d11-exporter-float-trunk/**`) and in `docs/research/notebook/m4-serving.md`. The mechanism-page row and status for this result are written by an infra-loop-harness item-maintenance unit once the umbrella is unclaimed. Every exporter REPORT lists this as open.
+**Scope note (claude-121, UOR-Foundation/uor-r4#3254; D68 owner log on #40).** `docs/mechanisms/lut-serving.md` is not in this item's scope. It is also in `infra-loop-harness`'s scope, which Codex's idle draft UOR-Foundation/uor-r4#3169 holds, and that overlap refused this item's claim. This item records its results in its lab record (`docs/labs/d11-exporter-float-trunk/**`) and in `docs/research/notebook/m4-serving.md`. The mechanism-page row and status for this result are written by an infra-loop-harness item-maintenance unit once the umbrella is unclaimed. Every exporter REPORT lists this as open.
 
 **What the earlier text below listed:**
 
@@ -64,7 +64,7 @@ A float-trunk snapshot exports to D11 with the audits green and the export gap m
 
    **Training the trunk, and the export-gap run, go ahead on the lab's own D67 pre-run review** (CHARTER §5.1), under a new one-page sheet with a fresh non-author FIT. That replaces the typed owner release; D56 and D67 retired it.
 
-   **The Stage 4 sheet FIT'd for antigravity-75 (#2820 comment `6398915445`) does not carry over:**
+   **The Stage 4 sheet FIT'd for antigravity-75 (#40 comment `6398915445`) does not carry over:**
    - its float arm assumes a flock rank read, which the Stage 3 trunk has none of, and which the float module refuses;
    - its planted fault negates `rec_out` nibbles, which an FBS trunk does not have;
    - its 398-row band must be measured again on the new runs.

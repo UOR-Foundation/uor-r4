@@ -23,14 +23,14 @@ D22 are in [DECISIONS.md](../../../integration/DECISIONS.md#d21--three-negatives
 
 1. **Hydrate and fix the number.** Refresh `origin/main`, then read the milestone
    issue and copy its headline into the card:
-   `git fetch origin && gh issue view 2029 --repo UOR-Foundation/uor-r4 --comments`
-   (M1 #2029, M2 #2030, M3 #2031, M4 #2032 — see
+   `git fetch origin && gh issue view 25 --repo R4-Laboratories/uor-r4 --comments`
+   (M1 #25, M2 #26, M3 #27, M4 #28 — see
    [milestones.json](../../milestones.json)). Read the newest `OWNER DIRECTION`
    comment first; it overrides older cards inside the issue.
 2. **Post the status card** before any compute, and again every 90 minutes or 3
    merged PRs. One line each, no logs:
    `headline <n>/<of> -> target <t> · line <name> · count n/3 · next <step and how it moves the headline>`.
-   `gh issue comment 2029 --repo UOR-Foundation/uor-r4 --body-file <card.md>`
+   `gh issue comment 25 --repo R4-Laboratories/uor-r4 --body-file <card.md>`
 3. **Pick ONE model-changing piece** aimed at that headline. A PR is only worth
    opening if the result coming out the other way would change the next step. At
    most two preparation PRs (diagnosis, instrument, reading) per cycle, and each

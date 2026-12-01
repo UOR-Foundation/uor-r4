@@ -27,7 +27,6 @@ use std::path::{Path, PathBuf};
 use crate::book_fresh;
 use crate::docs_links::{fence_marker, normalize};
 
-pub(crate) const REPO_URL: &str = "https://github.com/UOR-Foundation/uor-r4";
 const FIGURES: &str = "docs/figures/";
 const IMAGE_EXTS: [&str; 6] = [".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp"];
 
@@ -166,7 +165,10 @@ fn rewrite_dest(
         } else {
             "blob"
         };
-        return Some(format!("{REPO_URL}/{kind}/main/{repo}{anchor}"));
+        return Some(format!(
+            "{}/{kind}/main/{repo}{anchor}",
+            crate::github::repo_url()
+        ));
     }
     let readme = if repo.is_empty() {
         "README.md".to_string()
@@ -176,7 +178,10 @@ fn rewrite_dest(
     if let Some(to) = book.staged(&readme) {
         return Some(format!("{}{anchor}", index_page(&relative(&from, &to))));
     }
-    Some(format!("{REPO_URL}/tree/main/{repo}{anchor}"))
+    Some(format!(
+        "{}/tree/main/{repo}{anchor}",
+        crate::github::repo_url()
+    ))
 }
 
 /// Byte ranges of the inline code spans in `line`.
@@ -651,7 +656,7 @@ mod tests {
     fn link_to_code_goes_to_github_blob() {
         assert_eq!(
             stage("See [x](../../crates/core/src/lib.rs).", "docs/start/a.md"),
-            "See [x](https://github.com/UOR-Foundation/uor-r4/blob/main/crates/core/src/lib.rs)."
+            "See [x](https://github.com/R4-Laboratories/uor-r4/blob/main/crates/core/src/lib.rs)."
         );
     }
 
@@ -659,11 +664,11 @@ mod tests {
     fn link_to_archive_goes_to_github_blob() {
         assert_eq!(
             stage("[old](archive/notes.md)", "CHARTER.md"),
-            "[old](https://github.com/UOR-Foundation/uor-r4/blob/main/archive/notes.md)"
+            "[old](https://github.com/R4-Laboratories/uor-r4/blob/main/archive/notes.md)"
         );
         assert_eq!(
             stage("[old](../../archive/old/x.md)", "docs/start/a.md"),
-            "[old](https://github.com/UOR-Foundation/uor-r4/blob/main/archive/old/x.md)"
+            "[old](https://github.com/R4-Laboratories/uor-r4/blob/main/archive/old/x.md)"
         );
     }
 
@@ -692,11 +697,11 @@ mod tests {
     fn directory_links_go_to_tree_or_the_book_readme() {
         assert_eq!(
             stage("[c](../../crates/core)", "docs/start/a.md"),
-            "[c](https://github.com/UOR-Foundation/uor-r4/tree/main/crates/core)"
+            "[c](https://github.com/R4-Laboratories/uor-r4/tree/main/crates/core)"
         );
         assert_eq!(
             stage("[c](../../crates/core/)", "docs/start/a.md"),
-            "[c](https://github.com/UOR-Foundation/uor-r4/tree/main/crates/core)"
+            "[c](https://github.com/R4-Laboratories/uor-r4/tree/main/crates/core)"
         );
         assert_eq!(
             stage("[m](../mechanisms/)", "docs/start/a.md"),
@@ -717,7 +722,7 @@ mod tests {
     fn a_link_to_summary_goes_to_github() {
         let out = stage("[toc](SUMMARY.md)", "docs/README.md");
         assert!(
-            out.contains("github.com/UOR-Foundation/uor-r4/blob/main/docs/SUMMARY.md"),
+            out.contains("github.com/R4-Laboratories/uor-r4/blob/main/docs/SUMMARY.md"),
             "{out}"
         );
     }
@@ -742,7 +747,7 @@ mod tests {
     fn anchors_are_kept() {
         assert_eq!(
             stage("[d](../integration/DECISIONS.md#d37--float)", "docs/start/a.md"),
-            "[d](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/integration/DECISIONS.md#d37--float)"
+            "[d](https://github.com/R4-Laboratories/uor-r4/blob/main/docs/integration/DECISIONS.md#d37--float)"
         );
         assert_eq!(
             stage("[b](../geometry/b.md#top)", "docs/start/a.md"),
@@ -759,15 +764,15 @@ mod tests {
         );
         assert_eq!(
             stage("![f](../labs/run/plot.png)", "docs/start/a.md"),
-            "![f](https://github.com/UOR-Foundation/uor-r4/raw/main/docs/labs/run/plot.png)"
+            "![f](https://github.com/R4-Laboratories/uor-r4/raw/main/docs/labs/run/plot.png)"
         );
         assert_eq!(
             stage("[ref]: ../labs/x.md", "docs/start/a.md"),
-            "[ref]: https://github.com/UOR-Foundation/uor-r4/blob/main/docs/labs/x.md"
+            "[ref]: https://github.com/R4-Laboratories/uor-r4/blob/main/docs/labs/x.md"
         );
         assert_eq!(
             stage("<img src=\"../figures/x.svg\"> <a href=\"../labs/x.md\">x</a>", "docs/start/a.md"),
-            "<img src=\"../figures/x.svg\"> <a href=\"https://github.com/UOR-Foundation/uor-r4/blob/main/docs/labs/x.md\">x</a>"
+            "<img src=\"../figures/x.svg\"> <a href=\"https://github.com/R4-Laboratories/uor-r4/blob/main/docs/labs/x.md\">x</a>"
         );
         assert_eq!(
             stage("[w](https://example.com/a.md)", "docs/start/a.md"),
@@ -867,7 +872,7 @@ mod tests {
         );
         assert_eq!(
             out,
-            "<p class=\"page-freshness\"><small>Not yet checked against its sources.</small></p>\n\n# A\n\n[x](https://github.com/UOR-Foundation/uor-r4/blob/main/crates/core/src/lib.rs)\n"
+            "<p class=\"page-freshness\"><small>Not yet checked against its sources.</small></p>\n\n# A\n\n[x](https://github.com/R4-Laboratories/uor-r4/blob/main/crates/core/src/lib.rs)\n"
         );
         // The table of contents is not a page: no banner, nothing removed.
         let summary = "# Summary\n";

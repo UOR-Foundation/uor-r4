@@ -1,0 +1,11 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "revision": "c50ddf96dd1fa9f48424281e52abd93b244361aa",
+  "path": "results/codex/20261129-pair-key-support-4389/verified-keys.tar.zst",
+  "sha256": "b302e646ed9f0ed97d85ffaa6d04513fa1e470a8c53a2566351fc8513798e621",
+  "members_sha256": "761d06dc60ea2f66cb32bdd0d486d01c01e6328171458e10e9fa503fc689932e",
+  "member_count": 10,
+  "summary_sha256": "17123f2c64ba4abbd47b01e29a3df97d636092342ed32105f1592156a3d60498",
+  "wick": "/mnt/plexpool/uor-r4-corpus/runs/codex-4389-pair-key-support.ugGTW8UL/release.l9K9udfj",
+  "forced_readback": true
+}

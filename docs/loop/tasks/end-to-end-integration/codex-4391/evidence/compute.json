@@ -1,0 +1,11 @@
+{
+  "schema": "uor-r4.4391-rental/1",
+  "authorized_devices": 1,
+  "authorized_extra_usd_per_hour": 1,
+  "contract": "vast-63121561",
+  "offer_usd_per_hour": 0.5437037037037037,
+  "up": "2026-11-29T04:41:14Z",
+  "down": "2026-11-29T05:24:53Z",
+  "uptime_seconds": 2616,
+  "estimated_compute_usd": 0.3950913580246913
+}

@@ -18,7 +18,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 // The frame as publish.mjs bakes it, without minifying: its panels module
 // and Prism id beside it, each named by its SHA-256, on the demo app's own
 // origin.
-const PUBLISHED_HOST = "https://uor-foundation.github.io/template/frame/";
+const PUBLISHED_HOST = "https://r4-laboratories.github.io/template/frame/";
 async function bakedFrame(host) {
   const at = (text) => text.split(JSON.stringify(PUBLISHED_HOST)).join(JSON.stringify(host));
   const prismId = await readFile(join(root, "identity/prism-id.mjs"), "utf8");

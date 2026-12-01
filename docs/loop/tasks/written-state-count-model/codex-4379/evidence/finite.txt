@@ -1,0 +1,39 @@
+PASS events=73 winners=37 unpruned_bytes=1530 cold_traces=11 bounded_rows=11 bounded_bytes=396 table_corruptions=4 event_corruptions=4
+device=NVIDIA GeForce RTX 4090, GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41, 8.9
+compute_apps=0
+memory_used_mib=4
+
+running 6 tests
+test tests::mask_reset_tie_and_self_fed_eos ... ok
+test tests::budget_charges_header_and_pools_subrow_shares ... ok
+test tests::lookup_distinguishes_full_order_64_keys_after_history_rollover ... ok
+test tests::malformed_artifacts_fail_before_reading_and_empty_table_misses ... ok
+test tests::byte_shares_keep_short_and_long_keys_under_competing_demand ... ok
+test tests::invalid_or_incomplete_coordinates_are_rejected ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+Cold-replay and GPU artifacts
+663ce744d72716166be6c1e196babccb10867c306ae4bfa615dd12bd61a41b4b  oracle
+0be49034e63e3aea84f1ecad7ec5b6d8937bdebd1f417e29908386a5ab6a5942  table
+fbafefb9c3867a258de1ec33ff1cb938afd5770ea779708913c8e599c0dc6bb5  gpu/emit
+33f8dfbb807553abb3281ebdb50e5159b394f7f99bf60025f210c5f87c1000b4  gpu/replay
+5ee03a8dff21fdd0a2cb5dbf3d3ecaaa3c9cab5eb9ffae4d18b1188cec9c9cde  fixture/unpruned.bin
+bd3827aff1c81345cfe76317f4d568dfe8448de26f8274cf67f6cea40794b733  fixture/bounded.bin
+0f7f9fd9fbab8206f1e0f4d8288df9abe1945872dc475935377ad513917c0dc1  fixture/empty.bin
+d4b57e068d778e87506f949d1e7ddb83299fb6a02501b20c1caebdeabf7caae5  pair/full.bin
+c32b996a2abc7e65d46dbdf19694fc5d47f5804ad6230bf488bf98dc82495851  pair/unigram.bin
+99bbdf39cc8540dd8b2542c9c5b3716d8821ec2bcc9f5a307e25f127360a6890  events.tsv
+pair/full-continue.cuda
+0	64	701	1
+1	64	1	1
+stop	eos
+pair/full-stop.cuda
+0	64	1	1
+stop	eos
+pair/unigram-continue.cuda
+0	0	1	2
+stop	eos
+pair/unigram-stop.cuda
+0	0	1	2
+stop	eos

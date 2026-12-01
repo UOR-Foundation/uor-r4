@@ -123,6 +123,8 @@ pub struct DiscreteLutHeader {
     pub matrices: Vec<serde_json::Value>,
     pub tables: Vec<SectionSpec>,
     pub source: DiscreteLutSource,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tokenizer_sha256: Option<String>,
 }
 
 /// Return the orbit-root index `0..16` for an 8D coordinate block, or refuse if
@@ -229,6 +231,16 @@ fn push_section(blob: &mut Vec<u8>, bytes: &[u8]) -> SectionSpan {
 /// Export a validated discrete [`Snapshot`] into a `UORLUT01` (`uor-r4.lut-discrete/1`)
 /// integer container.
 pub fn export_d11(snapshot: &Snapshot) -> Result<Vec<u8>> {
+    export_with_tokenizer(snapshot, None)
+}
+
+pub(crate) fn export_with_tokenizer(
+    snapshot: &Snapshot,
+    tokenizer_sha256: Option<&str>,
+) -> Result<Vec<u8>> {
+    if let Some(digest) = tokenizer_sha256 {
+        crate::corpus::validate_sha256(digest)?;
+    }
     // The integer serving engine has only the scale-matched snap; a control
     // arm is a research model and is never shipped.
     if !snapshot.normalization_mode.is_scale_matched_snap() {
@@ -383,6 +395,7 @@ pub fn export_d11(snapshot: &Snapshot) -> Result<Vec<u8>> {
         matrices: Vec::new(),
         tables,
         source,
+        tokenizer_sha256: tokenizer_sha256.map(str::to_owned),
     };
     let json = serde_json::to_vec(&header).map_err(|e| invalid(e.to_string()))?;
     let mut out = Vec::with_capacity(16 + json.len() + ALIGN + blob.len());
@@ -703,6 +716,27 @@ mod tests {
         let unaligned = 16 + header_len;
         let data_start = unaligned + (ALIGN - unaligned % ALIGN) % ALIGN;
         (header, &bytes[data_start..])
+    }
+
+    #[test]
+    fn binding_training_tokenizer_preserves_all_model_words() {
+        let snapshot = sample_snapshot(ReadSpec::Route, ReadInitialization::ZeroGatesV1);
+        let legacy = export_d11(&snapshot).unwrap();
+        let digest = "ab".repeat(32);
+        let bound = export_with_tokenizer(&snapshot, Some(&digest)).unwrap();
+        let (legacy_header, legacy_words) = parsed_header_and_data(&legacy);
+        let (mut bound_header, bound_words) = parsed_header_and_data(&bound);
+        assert_eq!(
+            bound_header.tokenizer_sha256.take().as_deref(),
+            Some(digest.as_str())
+        );
+        assert_eq!(bound_header, legacy_header);
+        assert_eq!(bound_words, legacy_words);
+        assert_eq!(
+            serde_json::to_value(import_d11(&bound).unwrap()).unwrap(),
+            serde_json::to_value(&snapshot).unwrap()
+        );
+        assert!(export_with_tokenizer(&snapshot, Some("not-a-digest")).is_err());
     }
 
     #[test]

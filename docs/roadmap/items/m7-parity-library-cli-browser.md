@@ -13,13 +13,17 @@ scope: [crates/uor-r4-integer/**, web/**, docs/products/**, docs/harness/prep/m7
 
 ## Why it matters
 
-This is the closing bar of M7 (issue #2035): the same model must give the same tokens whether it is called from Rust, from the `uor-chat` command line or from a browser worker. It also tests that a session saved in one process restores identically in a fresh one. It sits at the end of the serving path, after the model is exported to `UORLUT01` and before the alpha release package (M8). See [serving and export](../../model/serving-and-export.md).
+This is the closing bar of M7 (issue #31): the same model must give the same tokens whether it is called from Rust, from the `uor-chat` command line or from a browser worker. It also tests that a session saved in one process restores identically in a fresh one. It sits at the end of the serving path, after the model is exported to `UORLUT01` and before the alpha release package (M8). See [serving and export](../../model/serving-and-export.md).
 
 ## What is missing
 
 **November 17, 2026.** The eight-prompt, 48-token parity protocol is registered. Its qualification still needs the accepted M4 artifact and cross-process library, CLI and browser token/snapshot comparisons on that file. [m7-parity.json](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/harness/panels/m7-parity.json) · [Issue #2859](https://github.com/UOR-Foundation/uor-r4/issues/2859)
 
 The registered three-host harness passed 8/8 prompts, 384/384 token IDs, 16/16 byte-exact snapshots and 3/3 tamper controls on synthetic seed 5. The accepted-model milestone remains at 0/8. The public M1 seed-1 prediction on one prefix is separate from this protocol.
+
+**November 29, 2026.** A second artifact has cross-host reply parity, outside the registered protocol [claude]. The question reader carried in the M1 seed-1 D11 artifact gave the same reply ids on the 512 rows of `m2-reply512` from the command line, the engine under Node, the Studio worker under Node and headless Chrome 157 on Linux, and the built Studio's Home Chat ended 512 of 512 conversations in the reference reply ([claude-450 report](../../loop/tasks/m7-parity-library-cli-browser/claude-450/REPORT.md)). A reply call carries no session, so the snapshot half of the bar has no counterpart there. The registered `m7-parity-prompts-v1` panel was not run on it, and the accepted-model count stays 0/8.
+
+**November 30, 2026.** A third artifact has cross-host reply parity, outside the registered protocol [claude]. The trained Butterfly V4 file `c0` from `claude-454` gave the same reply bytes, ids and stops on its 15 side-by-side conversations from `uor-chat` on the laptop, its recorded Wick outputs, the engine and the Studio worker under Node, and the built Studio in headless Chrome 158 ([claude-460 report](../../loop/tasks/m7-parity-library-cli-browser/claude-460/REPORT.md)). The Studio lists it only with a local mirror; the model gives stock replies; the registered panel was not run on it, and the accepted-model count stays 0/8.
 
 ## Done when
 

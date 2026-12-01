@@ -1,0 +1,29 @@
+warning: function `orbit_snap` is never used
+    --> /mnt/plexpool/uor-r4-corpus/runs/private-4414-p4-backend.SZJ0evh6/crates/uor-r4-integer/src/discrete_d11.rs:1852:15
+     |
+1852 | pub(crate) fn orbit_snap(block: &[i32; 8], n: usize) -> usize {
+     |               ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `fbs_binder_summary` is never used
+    --> /mnt/plexpool/uor-r4-corpus/runs/private-4414-p4-backend.SZJ0evh6/crates/uor-r4-integer/src/discrete_d11.rs:1899:15
+     |
+1899 | pub(crate) fn fbs_binder_summary(length: usize) -> Result<(usize, usize, u32)> {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: `uor-r4-integer` (lib) generated 2 warnings
+   Compiling uor-lexical-fit v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-4414-p4-backend.SZJ0evh6/docs/loop/tasks/written-state-count-model/codex-4353/runner)
+    Finished `release` profile [optimized] target(s) in 0.89s
+     Running unittests src/main.rs (/mnt/plexpool/uor-r4-corpus/runs/private-4414-p4-backend.SZJ0evh6/target/release/deps/uor_lexical_fit-2ba0dcc19a07ec5b)
+
+running 7 tests
+test cuda_driver::tests::refuses_extra_kernel_and_wrong_launch_shape ... ok
+test readout::tests::refuses_replaced_score_or_illegal_bank ... ok
+test packet::tests::includes_space_eos_four_matched_lanes_and_unaffected_controls ... ok
+test readout::tests::preserves_ties_rejects_swapped_reference_and_does_not_attribute_third_winner ... ok
+test packet::tests::refuses_swaps_wrong_question_duplicate_id_and_unaffected_answer_drift ... ok
+test trial::tests::schedule_is_a_complete_deterministic_permutation_per_seed ... ok
+test cuda_driver::tests::accepts_only_pinned_sm89_executable_cuda_elf ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

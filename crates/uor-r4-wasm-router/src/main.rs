@@ -671,7 +671,7 @@ struct InstallReleaseArgs {
     #[arg(long)]
     tag: String,
     /// GitHub repository the release lives in.
-    #[arg(long, default_value = "UOR-Foundation/uor-r4")]
+    #[arg(long, default_value = "R4-Laboratories/uor-r4")]
     repo: String,
     /// Install name under the model store's compiled/ inventory
     /// [default: the release manifest's own model_id].

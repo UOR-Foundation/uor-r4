@@ -1,0 +1,67 @@
+{
+  "counts": {
+    "eligible_edited_slot_0": 7,
+    "eligible_edited_slot_1": 7,
+    "eligible_other_passage_in_released_article": 12,
+    "eligible_released_normalized_question_overlap_0": 12,
+    "eligible_released_normalized_question_overlap_1": 2,
+    "eligible_released_passage": 2,
+    "eligible_released_question_id_overlap_0": 12,
+    "eligible_released_question_id_overlap_1": 2,
+    "eligible_source_spans": 5500,
+    "paragraphs": 1294,
+    "proposed_single_year_edit_directions": 2259,
+    "qualified_single_year_edit_directions": 1832,
+    "source_questions": 8690,
+    "source_span_pairs": 11774
+  },
+  "eligible": {
+    "articles": 5,
+    "certified_determinate_reversals": 0,
+    "directions_per_article": [
+      2,
+      2,
+      6,
+      2,
+      2
+    ],
+    "distinct_normalized_questions": 12,
+    "distinct_question_ids": 13,
+    "edit_directions": 14,
+    "editorially_reviewed": 0,
+    "normalized_questions_in_multiple_directions": 12,
+    "passages": 6,
+    "question_ids_in_multiple_directions": 13,
+    "serialized_question_ids": {
+      "11": 6,
+      "16": 4,
+      "17": 2,
+      "28": 2
+    },
+    "source_span_width_ids": {
+      "4": 14
+    },
+    "target_ids_including_eos": {
+      "6": 14
+    },
+    "underlying_question_pairs": 7
+  },
+  "matching_conditions_joint": {
+    "prefix_false_target_false_width_false": 1161,
+    "prefix_false_target_false_width_true": 141,
+    "prefix_false_target_true_width_false": 140,
+    "prefix_false_target_true_width_true": 307,
+    "prefix_true_target_false_width_false": 51,
+    "prefix_true_target_false_width_true": 4,
+    "prefix_true_target_true_width_false": 14,
+    "prefix_true_target_true_width_true": 14
+  },
+  "private_candidates_sha256": "971820aa634ca3bb97858ecdd39ec10881e51dc7a9704f2952cb9951fd4a0cbd",
+  "released_articles": 24,
+  "released_questions": 48,
+  "released_train_sha256": "b64ccfdf68a2440b86908b7f6de7fa2218f953a5a5f61a1f1669fb59f80254a0",
+  "restricted_source_sha256": "3b1695e0f252dced0ac658512c119b174352a033ec1ed37ce2b930f31bef4505",
+  "schema": "uor-r4.4411-natural-credit-matches/1",
+  "source_sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

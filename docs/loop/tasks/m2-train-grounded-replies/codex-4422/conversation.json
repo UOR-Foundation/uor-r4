@@ -1,0 +1,60 @@
+{
+  "messages": [
+    {
+      "content": "Jordanes tells us that the Sclaveni had swamps and forests for their cities. Another 6th-century source refers to them living among nearly impenetrable forests, rivers, lakes, and marshes. Who tells us that the Sclaveni had swamps and forests for their cities?",
+      "role": "user"
+    },
+    {
+      "role": "assistant",
+      "content": " Jordanes"
+    },
+    {
+      "role": "user",
+      "content": "How many named authors were identified in that passage? Reply with the number spelled out."
+    }
+  ],
+  "expected": "one",
+  "ordinary": {
+    "text": "ile clock found cube Olooillytern kayak place scootir silly thrbow value umbrellas pointed television smiles selfish prinot stubborn selfisho tells us that the",
+    "stop": "max_tokens",
+    "generated_ids": [
+      599,
+      2692,
+      505,
+      3527,
+      1399,
+      4091,
+      1080,
+      3891,
+      3920,
+      964,
+      3549,
+      307,
+      1698,
+      1150,
+      1928,
+      2933,
+      3080,
+      296,
+      639,
+      2488,
+      4087,
+      1714,
+      2270,
+      1341,
+      302,
+      2866,
+      2270,
+      81,
+      2946,
+      824,
+      383,
+      265
+    ],
+    "artifact_sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "extractive_client": {
+    "exit": 1,
+    "stderr": "uor-chat: invalid integer runtime input: extractive mode needs a single user message\n"
+  }
+}

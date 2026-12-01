@@ -1,0 +1,35 @@
+{
+  "original": {
+    "pairs": 101,
+    "families": 18,
+    "source_components": 202,
+    "different_groups": 91,
+    "same_groups": 10,
+    "full_causal_transitions": 201540,
+    "supervised_tokens_including_eos": 6783,
+    "min_sequence_ids": 810,
+    "max_sequence_ids": 1088
+  },
+  "pilot_removed": {
+    "pairs": 99,
+    "families": 17,
+    "source_components": 198,
+    "different_groups": 89,
+    "same_groups": 10,
+    "full_causal_transitions": 197602,
+    "supervised_tokens_including_eos": 6616,
+    "min_sequence_ids": 810,
+    "max_sequence_ids": 1088
+  },
+  "distinct_group_after_pilot": {
+    "pairs": 89,
+    "families": 16,
+    "source_components": 178,
+    "different_groups": 89,
+    "same_groups": 0,
+    "full_causal_transitions": 177717,
+    "supervised_tokens_including_eos": 5900,
+    "min_sequence_ids": 810,
+    "max_sequence_ids": 1088
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "uor-r4-v3-release-route-parity-endpoint/1",
+  "endpoint": "aligned",
+  "model_sha256": "13ee4ca62aa07cf24367b22634ea4d5ddc26247a71dc45930c9662f83ebe361c",
+  "binary_sha256": "5d336f979c4a552449bd8bbf3088d9b48dbe8c6c419955065e6e933ec32c4efc",
+  "natural": {
+    "verified": 12,
+    "readback": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4375-route.al08iWG4/aligned/natural.json",
+    "readback_sha256": "918cb0acc8bf88c6de13bdbee678513e5c5bc031e2d1a9af2a8ec895cb569bde",
+    "cuda_sha256": "edd5259691f11842403f37b1997965509f872b2712b98fdc1e6b807734a01f9e"
+  },
+  "regression": {
+    "verified": 16,
+    "readback": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4375-route.al08iWG4/aligned/regression.json",
+    "readback_sha256": "e984da8624f51182db54b53f2748d6e1d6d08994b134664c02d97bd082b321a1",
+    "cuda_sha256": "094d3c50dc032095e928be54138576bbf99227c7343a665a028d427bf56146ee"
+  }
+}

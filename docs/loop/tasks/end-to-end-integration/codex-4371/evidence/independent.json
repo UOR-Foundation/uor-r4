@@ -1,0 +1,18 @@
+{
+  "schema": "uor-matched-human-independent-train/1",
+  "split": "train",
+  "ordinary_runs": 356,
+  "parity": "PASS",
+  "zero_cold_sha256": "f95e4f1e238f77fd4eef1a164d810c0beb0faa55f86497a8725cdaa1b405484b",
+  "paired_cold_sha256": "2de25f8c3092a29198308cc62527f292a9a1ffadd0b74c61f78157b2778ac793",
+  "zero_cold_members_sha256": "2023445ebfea211ab62038b49dcd0b516e2e44de23ab86790a71ac18aab62eeb",
+  "paired_cold_members_sha256": "6194ea59b9fb5f78d72ff99b90eccefb84513e48ca3400ae0c4bf0420ef9a47a",
+  "zero_same_device_postflight_members_sha256": "9df9e8bae6bc420e08a0d7a09cbbac6b731494947c9316233d1c14f4fb095663",
+  "paired_same_device_postflight_members_sha256": "e0bcd55470c6c7ab883e8cfd5bf5079a60f37914a69a2a75c978a4bc791323a3",
+  "zero_physical_sha256": "d6fae8001f5fbd90a9864c694048b569a9502005ce8ac69fd4d3d3156868877d",
+  "paired_physical_sha256": "e7d58cc1de922cb7a25067aabb5126b7beb2bf2e1b56a9177eb0cd4d6241ea1e",
+  "comparison_sha256": "4cacb5f3e52ff3a69e8cff2d77efe4cde25f44ee87121e245267c544d4a708a9",
+  "divergence_sha256": "e67e1b34968923e4d069f058750e4aed95e64d5b3a8fad067f4086c63402f3c2",
+  "source_sensitivity_sha256": "72ce29d265f74b11d5eca3959ae9c1e3334dda0165f43b5b511c37dd15c8d226",
+  "example_sha256": "9d578b74e01a647a177f4b2c00300871386d5fb0cfb6327c825b8ae73a865abc"
+}

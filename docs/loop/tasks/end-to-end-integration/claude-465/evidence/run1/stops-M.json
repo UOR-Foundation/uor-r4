@@ -1,0 +1,179 @@
+{
+  "rows": [
+    {
+      "id": "M-boat-02",
+      "kind": "cut_mid_word",
+      "reply": "Milo named the boat pyrid.",
+      "expected": "Milo named the boat pyridinium.",
+      "stop_step": 10,
+      "chose": ".",
+      "expected_rest": "inium.",
+      "gate": 16494,
+      "copied_gate_median": 16064,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        "in",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "M-sign-03",
+      "kind": "cut_mid_word",
+      "reply": "The sign says aeroy.",
+      "expected": "The sign says aeroyacht.",
+      "stop_step": 6,
+      "chose": ".",
+      "expected_rest": "acht.",
+      "gate": 15553,
+      "copied_gate_median": 16289,
+      "cursor_len": 1,
+      "cursor_top": [
+        14,
+        "acht",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "M-spelling-08",
+      "kind": "cut_at_word_boundary",
+      "reply": "Caleb spelled audivise.",
+      "expected": "Caleb spelled audivise correctly.",
+      "stop_step": 10,
+      "chose": ".",
+      "expected_rest": " correctly.",
+      "gate": 15866,
+      "copied_gate_median": 15987,
+      "cursor_len": 1,
+      "cursor_top": [
+        18,
+        " c",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "M-network-11",
+      "kind": "cut_mid_word",
+      "reply": "The network is called zoehem.",
+      "expected": "The network is called zoehemera.",
+      "stop_step": 10,
+      "chose": ".",
+      "expected_rest": "era.",
+      "gate": 16447,
+      "copied_gate_median": 16125,
+      "cursor_len": 0,
+      "cursor_top": null,
+      "cursor_weight": 0,
+      "class": "A_empty",
+      "gate_open": true
+    },
+    {
+      "id": "M-card-12",
+      "kind": "cut_mid_word",
+      "reply": "The word on the card is treaty.",
+      "expected": "The word on the card is treatyist.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": "ist.",
+      "gate": 15587,
+      "copied_gate_median": 14956,
+      "cursor_len": 1,
+      "cursor_top": [
+        17,
+        "ist",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "M-codeword-20",
+      "kind": "cut_mid_word",
+      "reply": "The code word is truss.",
+      "expected": "The code word is trussmaker.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": "maker.",
+      "gate": 16431,
+      "copied_gate_median": 15809,
+      "cursor_len": 1,
+      "cursor_top": [
+        14,
+        "m",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "M-spelling-24",
+      "kind": "cut_mid_word",
+      "reply": "Caleb spelled platic.",
+      "expected": "Caleb spelled platicly correctly.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": "ly correctly.",
+      "gate": 15083,
+      "copied_gate_median": 15860,
+      "cursor_len": 1,
+      "cursor_top": [
+        16,
+        "ly",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "M-song-25",
+      "kind": "cut_mid_word",
+      "reply": "The song is called shake.",
+      "expected": "The song is called shakefork.",
+      "stop_step": 5,
+      "chose": ".",
+      "expected_rest": "fork.",
+      "gate": 15725,
+      "copied_gate_median": 14956,
+      "cursor_len": 1,
+      "cursor_top": [
+        10,
+        "f",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    }
+  ],
+  "counts": [
+    {
+      "kind": "cut_at_word_boundary",
+      "n": 1,
+      "classes": {
+        "B_on_next": 1
+      },
+      "b_gate_open": 1
+    },
+    {
+      "kind": "cut_mid_word",
+      "n": 7,
+      "classes": {
+        "A_empty": 1,
+        "B_on_next": 6
+      },
+      "b_gate_open": 6
+    }
+  ]
+}

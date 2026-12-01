@@ -1,0 +1,735 @@
+{
+  "activation_census": {
+    "final_h_norm_rms": 41078,
+    "head_proj_coarse_delta_rms": 15250,
+    "head_proj_fine_delta_rms": 22969,
+    "instrument_parity_checked_tokens": 3989,
+    "instrument_parity_diffs": 0,
+    "per_layer": [
+      {
+        "ffn_out_rms": 17910,
+        "layer": 0,
+        "live_gate_keep_pm": 499,
+        "live_gate_write_pm": 501,
+        "live_gate_write_ppm_by_class": [
+          616846,
+          557866,
+          530054,
+          495041,
+          478615,
+          457902,
+          442509,
+          434898
+        ],
+        "pkm_mean_distinct_slots": 256,
+        "pkm_out_rms": 2241,
+        "pkm_slot_coverage_pm": 1000,
+        "pkm_top1_slot_share_pm": 18,
+        "pkm_total_slots_per_head": 256,
+        "reglu_pos_frac_pm": 497,
+        "resid_x_rms": 31927,
+        "s3_out_rms": 23085
+      },
+      {
+        "ffn_out_rms": 20812,
+        "layer": 1,
+        "live_gate_keep_pm": 577,
+        "live_gate_write_pm": 423,
+        "live_gate_write_ppm_by_class": [
+          608595,
+          523251,
+          473139,
+          426504,
+          380980,
+          344447,
+          331341,
+          296006
+        ],
+        "pkm_mean_distinct_slots": 256,
+        "pkm_out_rms": 2396,
+        "pkm_slot_coverage_pm": 1000,
+        "pkm_top1_slot_share_pm": 24,
+        "pkm_total_slots_per_head": 256,
+        "reglu_pos_frac_pm": 508,
+        "resid_x_rms": 43414,
+        "s3_out_rms": 9257
+      },
+      {
+        "ffn_out_rms": 29384,
+        "layer": 2,
+        "live_gate_keep_pm": 599,
+        "live_gate_write_pm": 401,
+        "live_gate_write_ppm_by_class": [
+          610003,
+          547694,
+          437088,
+          370288,
+          351761,
+          335366,
+          303373,
+          256523
+        ],
+        "pkm_mean_distinct_slots": 255,
+        "pkm_out_rms": 2603,
+        "pkm_slot_coverage_pm": 996,
+        "pkm_top1_slot_share_pm": 27,
+        "pkm_total_slots_per_head": 256,
+        "reglu_pos_frac_pm": 521,
+        "resid_x_rms": 59613,
+        "s3_out_rms": 10708
+      },
+      {
+        "ffn_out_rms": 40520,
+        "layer": 3,
+        "live_gate_keep_pm": 560,
+        "live_gate_write_pm": 440,
+        "live_gate_write_ppm_by_class": [
+          668286,
+          584761,
+          517168,
+          483218,
+          403112,
+          329631,
+          281889,
+          258727
+        ],
+        "pkm_mean_distinct_slots": 253,
+        "pkm_out_rms": 2900,
+        "pkm_slot_coverage_pm": 988,
+        "pkm_top1_slot_share_pm": 35,
+        "pkm_total_slots_per_head": 256,
+        "reglu_pos_frac_pm": 528,
+        "resid_x_rms": 83387,
+        "s3_out_rms": 16933
+      },
+      {
+        "ffn_out_rms": 66867,
+        "layer": 4,
+        "live_gate_keep_pm": 484,
+        "live_gate_write_pm": 516,
+        "live_gate_write_ppm_by_class": [
+          734583,
+          629073,
+          573116,
+          526147,
+          462546,
+          434439,
+          396480,
+          372845
+        ],
+        "pkm_mean_distinct_slots": 251,
+        "pkm_out_rms": 3511,
+        "pkm_slot_coverage_pm": 980,
+        "pkm_top1_slot_share_pm": 36,
+        "pkm_total_slots_per_head": 256,
+        "reglu_pos_frac_pm": 544,
+        "resid_x_rms": 123055,
+        "s3_out_rms": 27124
+      },
+      {
+        "ffn_out_rms": 121057,
+        "layer": 5,
+        "live_gate_keep_pm": 426,
+        "live_gate_write_pm": 574,
+        "live_gate_write_ppm_by_class": [
+          752221,
+          685939,
+          619037,
+          542582,
+          529424,
+          490216,
+          536254,
+          439302
+        ],
+        "pkm_mean_distinct_slots": 250,
+        "pkm_out_rms": 4540,
+        "pkm_slot_coverage_pm": 976,
+        "pkm_top1_slot_share_pm": 58,
+        "pkm_total_slots_per_head": 256,
+        "reglu_pos_frac_pm": 534,
+        "resid_x_rms": 188373,
+        "s3_out_rms": 43412
+      }
+    ],
+    "q24_prob_sum_coarse_pm": 1000,
+    "q24_prob_sum_fine_pm": 1000,
+    "records_sampled": 16,
+    "total_tokens_traced": 3989
+  },
+  "artifact_bytes": 21734468,
+  "artifact_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "definitions": {
+    "ablation.no_cross_token_path": "true when the edit leaves no path from earlier tokens; the tool refuses to write a report unless shuf_delta is exactly 0 on such a row",
+    "ablation.zero_carry_and_shift_hist_each_token": "weights untouched, carry and shift-mix history zeroed before each token: current token only",
+    "ablation.zero_carry_each_token": "weights untouched, carry zeroed before each token: the only memory left is the shift-mix taps, the last 7 inputs each layer keeps; taps stack across layers, so earlier tokens still reach up to 7 tokens per layer back (7 x layers in total)",
+    "ablation.zero_s3_block_output": "value_out diag zeroed: the whole S3 block output is 0, which removes every path from earlier tokens and the current token's own S3 write; not a carry-only ablation",
+    "activation_census.live_gate_keep_pm": "1000 minus the mean S3 write gate over all quaternions and traced tokens; a mean, so it does not give any one quaternion's retention horizon",
+    "activation_census.live_gate_write_ppm_by_class": "mean S3 write gate per class q mod 8, in parts per million of a full write, over traced tokens; the gate is the one the model applies, after the band shift; class c of a banded model can write at most 1e6 >> c",
+    "activation_census.pkm_slot_coverage_pm": "distinct product-key slots touched, bounded by traced tokens times top-k, so it depends on total_tokens_traced",
+    "activation_census.population": "the first records_sampled DEV-tune records, at most 256 tokens each; every traced token's final hidden vectors are compared with ButterflyV4Model::step and a mismatch aborts the run, so instrument_parity_diffs is 0 by construction",
+    "activation_census.q24_prob_sum": "taken on the fast serving path over at most 8 records",
+    "activation_census.rms_fields": "s3_out_rms, ffn_out_rms, pkm_out_rms, resid_x_rms, final_h_norm_rms and the head_proj deltas are means over traced tokens of each token's floored RMS, not pooled RMS; all but resid_x_rms are taken before the residual add",
+    "e1_nov": "targets with novel == 1 and absent == 1, the same subset the antigravity-7 trainer reports",
+    "gold_eos": "records whose gold end-of-answer token falls inside the scored span, and how many the model ranks first there",
+    "micro_bpb": "bits per byte times 1e6 over DEV-tune first-answer-span targets, capped at 256 tokens per record",
+    "shuf_delta_micro_bpb": "answer score after another record's prompt (index + n/2) minus the score after the true prompt; near 0 means the answer prediction barely uses the prompt",
+    "weight_census.carry_band_code": "0: no bands, the gate is used as computed; 1: octave bands, the gate of quaternion q is shifted right by q mod 8",
+    "weight_census.emb_vs_readout_cosine": "mean_cos_pm averages all 4096 hierarchy slots; slots_0_63_mean_cos_pm averages the 64 slots of coarse cell 0",
+    "weight_census.gate_bias_baseline_write_ppm_by_class": "the same class table read from the gate biases alone (rotor input 0), so it is the write rate a token with no rotor signal gets"
+  },
+  "e2_e3_autopsy": {
+    "e2_64_prompts": {
+      "fourgram_loops": 57,
+      "gold_eos_positions_scored": 68,
+      "loop_period_hist_capped16": {
+        "1": 2,
+        "10": 4,
+        "11": 17,
+        "12": 1,
+        "13": 2,
+        "15": 2,
+        "16": 21,
+        "3": 1,
+        "5": 2,
+        "6": 1,
+        "8": 2,
+        "9": 2
+      },
+      "mean_eos_combined_rank_at_gold": 51,
+      "mean_eos_q48_mass_pm_at_gold": 257,
+      "median_loop_onset_step": 52,
+      "natural_eos": 9,
+      "prompts": 64,
+      "samples": [
+        {
+          "gen_len": 128,
+          "gold_prefix": " A 15th-century king’s reaction to a portal gun would probably go: **terror → religious panic →",
+          "hit_eos": false,
+          "loop_onset_step": 69,
+          "loop_period": 11,
+          "model_reply": " The center of the second information, and the future is a company.\n\n**SCENE 2:** The Global Example: **Short-subject** | *",
+          "prompt_tail": "<|bos|>User: 15th century king? reaction to the portal gun?\nAssistant:",
+          "rec_idx": 0
+        },
+        {
+          "gen_len": 128,
+          "gold_prefix": " Last autumn my class went for a walk in the park to collect leaves. I found a giant pile of dry leaves and decided it was a perfect hiding place. I jumped in and disappeared completely, which I thought was very",
+          "hit_eos": false,
+          "loop_onset_step": 109,
+          "loop_period": 11,
+          "model_reply": " **Confirm it is a “full” — I can’t be **they’s **can**.\n\n**SCENE 2:** **Analytical*",
+          "prompt_tail": " shoolchild, you have to writ a story about autumn. describe a funny situation that happened to you, in 10-12 sentenses\nAssistant:",
+          "rec_idx": 1
+        },
+        {
+          "gen_len": 34,
+          "gold_prefix": " \\[\n\\boxed{\n\\begin{minipage}{0.97\\linewidth}\nBy a similarity transformation, take",
+          "hit_eos": true,
+          "loop_onset_step": null,
+          "loop_period": null,
+          "model_reply": " \\[\n\\boxed{\n\\begin{minipage}{0.96\\linewidth}\n\\]",
+          "prompt_tail": "F \\).\n(II) If \\( QE = QF \\), then \\( OQ \\perp EF \\).\nAssistant:",
+          "rec_idx": 2
+        },
+        {
+          "gen_len": 128,
+          "gold_prefix": " It is with great pleasure that I inform you I have completed my first refactor.",
+          "hit_eos": false,
+          "loop_onset_step": 39,
+          "loop_period": 17,
+          "model_reply": " **Confirm it is a “full” — I’ll be a “they’s” is not a “small” is a “the new” is a “small” is a natural, and it can be used",
+          "prompt_tail": " do not change the given text\n\nText to improve:\n\n\n\nit is with great pleasure to inform you that i've made my first refactor\nAssistant:",
+          "rec_idx": 3
+        },
+        {
+          "gen_len": 128,
+          "gold_prefix": " I can’t fetch the live page in this environment, so this is an analysis of the known **Hugging Face model repository**",
+          "hit_eos": false,
+          "loop_onset_step": 42,
+          "loop_period": 17,
+          "model_reply": " # For a THE RARTION — Tunisian **بالتعلية بالمرتية با�",
+          "prompt_tail": " website https://huggingface.co/HuggingFaceH4/starchat-alpha/tree/main\nAssistant:",
+          "rec_idx": 4
+        },
+        {
+          "gen_len": 128,
+          "gold_prefix": " There isn’t a real drink that can do this “instantly,” because fullness and satisfaction are physiological and brain-reward processes,",
+          "hit_eos": false,
+          "loop_onset_step": 55,
+          "loop_period": 11,
+          "model_reply": " **Programs** — **Sprint** (`primary)` | `client` в подна подн",
+          "prompt_tail": ": if it was possible to make a drink that instantly made you feel satisfied and full after drinking it, what exactly would it be made off?\nAssistant:",
+          "rec_idx": 5
+        }
+      ]
+    },
+    "e3_m2_fresh256_active": {
+      "after_space_content_coarse_hits": 43,
+      "after_space_content_exact_hits": 0,
+      "after_space_content_fine_given_coarse_hits": 0,
+      "first_tok_coarse_hits": 42,
+      "first_tok_exact_hits": 0,
+      "first_tok_fine_given_coarse_hits": 8,
+      "first_tok_mean_coarse_rank": 11,
+      "first_tok_mean_fine_rank": 15,
+      "reply32_contains_gold_substr": 0,
+      "rows": 256,
+      "samples": [
+        {
+          "gold": "basalt loggia.",
+          "gold_nonspace_surface": " b",
+          "hit_eos": false,
+          "id": "fresh-diverse-length2-00-swap0-q0-forward-job",
+          "pred_after_space_surface": "*",
+          "reply_32": " **Resources** — **Sprint** (`primary)`"
+        },
+        {
+          "gold": "porphyry belvedere.",
+          "gold_nonspace_surface": " por",
+          "hit_eos": false,
+          "id": "fresh-diverse-length2-00-swap0-q0-forward-home",
+          "pred_after_space_surface": "*",
+          "reply_32": " **Confirm it is a “full” — I’ll be a “they’s” is not"
+        },
+        {
+          "gold": "basalt loggia.",
+          "gold_nonspace_surface": " b",
+          "hit_eos": false,
+          "id": "fresh-diverse-length2-00-swap0-q0-reverse-job",
+          "pred_after_space_surface": "*",
+          "reply_32": " **Resources** — **Sprint** (`primary)`"
+        },
+        {
+          "gold": "porphyry belvedere.",
+          "gold_nonspace_surface": " por",
+          "hit_eos": false,
+          "id": "fresh-diverse-length2-00-swap0-q0-reverse-home",
+          "pred_after_space_surface": "*",
+          "reply_32": " **Confirm it is a “full” — I can’t be **they’s "
+        },
+        {
+          "gold": "basalt loggia.",
+          "gold_nonspace_surface": " b",
+          "hit_eos": false,
+          "id": "fresh-diverse-length2-00-swap0-q3-forward-job",
+          "pred_after_space_surface": "*",
+          "reply_32": " The corresponding \\(\\sin \\mathbb \\mathbb R\\),\n\\[\n\\"
+        },
+        {
+          "gold": "porphyry belvedere.",
+          "gold_nonspace_surface": " por",
+          "hit_eos": false,
+          "id": "fresh-diverse-length2-00-swap0-q3-forward-home",
+          "pred_after_space_surface": "*",
+          "reply_32": " **Chranslate** — **Sprint** (`primary"
+        }
+      ],
+      "top8_opening_tokens": [
+        {
+          "count": 146,
+          "id": 223,
+          "surface": " "
+        },
+        {
+          "count": 108,
+          "id": 287,
+          "surface": " The"
+        },
+        {
+          "count": 2,
+          "id": 340,
+          "surface": " I"
+        }
+      ]
+    }
+  },
+  "mechanism_ablations": {
+    "ablations": [
+      {
+        "ablation": "zero_s3_block_output",
+        "delta_e1_all_micro_bpb": 3780831,
+        "delta_e1_nov_micro_bpb": 2211368,
+        "delta_shuf_micro_bpb": -8726,
+        "e1_all_micro_bpb": 5798713,
+        "e1_nov_micro_bpb": 4238241,
+        "gold_eos_top1": 0,
+        "no_cross_token_path": true,
+        "shuf_delta_micro_bpb": 0
+      },
+      {
+        "ablation": "zero_carry_each_token",
+        "delta_e1_all_micro_bpb": 1441621,
+        "delta_e1_nov_micro_bpb": 726811,
+        "delta_shuf_micro_bpb": -6326,
+        "e1_all_micro_bpb": 3459503,
+        "e1_nov_micro_bpb": 2753684,
+        "gold_eos_top1": 4,
+        "no_cross_token_path": false,
+        "shuf_delta_micro_bpb": 2400
+      },
+      {
+        "ablation": "zero_carry_and_shift_hist_each_token",
+        "delta_e1_all_micro_bpb": 1949900,
+        "delta_e1_nov_micro_bpb": 1042807,
+        "delta_shuf_micro_bpb": -8726,
+        "e1_all_micro_bpb": 3967782,
+        "e1_nov_micro_bpb": 3069680,
+        "gold_eos_top1": 1,
+        "no_cross_token_path": true,
+        "shuf_delta_micro_bpb": 0
+      },
+      {
+        "ablation": "zero_shift_mix_hist_taps1_7",
+        "delta_e1_all_micro_bpb": 738575,
+        "delta_e1_nov_micro_bpb": 401985,
+        "delta_shuf_micro_bpb": -8327,
+        "e1_all_micro_bpb": 2756457,
+        "e1_nov_micro_bpb": 2428858,
+        "gold_eos_top1": 6,
+        "no_cross_token_path": false,
+        "shuf_delta_micro_bpb": 399
+      },
+      {
+        "ablation": "zero_reglu_ffn",
+        "delta_e1_all_micro_bpb": 2542571,
+        "delta_e1_nov_micro_bpb": 1340010,
+        "delta_shuf_micro_bpb": -9622,
+        "e1_all_micro_bpb": 4560453,
+        "e1_nov_micro_bpb": 3366883,
+        "gold_eos_top1": 0,
+        "no_cross_token_path": false,
+        "shuf_delta_micro_bpb": -896
+      },
+      {
+        "ablation": "zero_pkm_8head",
+        "delta_e1_all_micro_bpb": 130853,
+        "delta_e1_nov_micro_bpb": -18318,
+        "delta_shuf_micro_bpb": -1161,
+        "e1_all_micro_bpb": 2148735,
+        "e1_nov_micro_bpb": 2008555,
+        "gold_eos_top1": 33,
+        "no_cross_token_path": false,
+        "shuf_delta_micro_bpb": 7565
+      },
+      {
+        "ablation": "zero_head_proj_coarse",
+        "delta_e1_all_micro_bpb": 185560,
+        "delta_e1_nov_micro_bpb": -12799,
+        "delta_shuf_micro_bpb": -1421,
+        "e1_all_micro_bpb": 2203442,
+        "e1_nov_micro_bpb": 2014074,
+        "gold_eos_top1": 11,
+        "no_cross_token_path": false,
+        "shuf_delta_micro_bpb": 7305
+      },
+      {
+        "ablation": "zero_head_proj_fine",
+        "delta_e1_all_micro_bpb": 342909,
+        "delta_e1_nov_micro_bpb": 190962,
+        "delta_shuf_micro_bpb": -1931,
+        "e1_all_micro_bpb": 2360791,
+        "e1_nov_micro_bpb": 2217835,
+        "gold_eos_top1": 24,
+        "no_cross_token_path": false,
+        "shuf_delta_micro_bpb": 6795
+      }
+    ],
+    "baseline": {
+      "e1_all_micro_bpb": 2017882,
+      "e1_all_top1_pm": 415,
+      "e1_nov_micro_bpb": 2026873,
+      "e1_nov_top1_pm": 215,
+      "gold_eos_targets": 82,
+      "gold_eos_top1": 30,
+      "shuf_delta_micro_bpb": 8726,
+      "shuf_swapped_micro_bpb": 2026608
+    },
+    "records": 256
+  },
+  "schema": "uor-r4.gate1-v4-xray/3",
+  "split": "dev-tune",
+  "weight_census": {
+    "carry_band_code": 0,
+    "coarse_centroids": {
+      "max_abs": 19211,
+      "quartile_rms_c0_15_16_31_32_47_48_63": [
+        4299,
+        3274,
+        1702,
+        496
+      ],
+      "rms": 2844
+    },
+    "dim": 1024,
+    "emb_vs_readout_cosine": {
+      "mean_cos_pm": 0,
+      "neg_cos_slots": 2033,
+      "pos_cos_slots": 1946,
+      "slots_0_63_mean_cos_pm": 4,
+      "total_slots": 4096
+    },
+    "embeddings": {
+      "max_abs": 11822,
+      "rms": 2538,
+      "sat_ge_32700": 0
+    },
+    "final_norm_rms": 5549,
+    "head_proj_coarse_diag_rms": 1572,
+    "head_proj_fine_diag_rms": 2416,
+    "layers": 6,
+    "param_count": 10863104,
+    "per_layer": [
+      {
+        "ffn_gate_diag_rms": 4074,
+        "ffn_out_diag_rms": 1379,
+        "ffn_up_diag_rms": 4076,
+        "gate_bias_baseline_keep_pm": 560,
+        "gate_bias_baseline_write_ppm_by_class": [
+          499907,
+          499931,
+          497863,
+          472259,
+          433482,
+          396314,
+          365244,
+          352033
+        ],
+        "gate_bias_max": 32767,
+        "gate_bias_mean": 29205,
+        "gate_bias_min": 16682,
+        "key_diag_rms": 4233,
+        "layer": 0,
+        "norm1_rms": 4245,
+        "norm2_rms": 3945,
+        "pkm_key_a_rms": 2511,
+        "pkm_key_b_rms": 2601,
+        "pkm_val_gt512_pm": 882,
+        "pkm_val_max_abs": 18689,
+        "pkm_val_rms": 3496,
+        "query_diag_rms": 4327,
+        "rotor_diag_rms": 4335,
+        "shift_mix_tap_rms": [
+          32279,
+          1878,
+          386,
+          217,
+          180,
+          151,
+          141,
+          137
+        ],
+        "value_diag_rms": 3823
+      },
+      {
+        "ffn_gate_diag_rms": 4106,
+        "ffn_out_diag_rms": 1411,
+        "ffn_up_diag_rms": 4102,
+        "gate_bias_baseline_keep_pm": 646,
+        "gate_bias_baseline_write_ppm_by_class": [
+          499832,
+          496945,
+          440222,
+          359289,
+          312675,
+          278457,
+          226300,
+          213207
+        ],
+        "gate_bias_max": 32767,
+        "gate_bias_mean": 24534,
+        "gate_bias_min": 10044,
+        "key_diag_rms": 4184,
+        "layer": 1,
+        "norm1_rms": 3269,
+        "norm2_rms": 4023,
+        "pkm_key_a_rms": 2499,
+        "pkm_key_b_rms": 2515,
+        "pkm_val_gt512_pm": 887,
+        "pkm_val_max_abs": 20287,
+        "pkm_val_rms": 3653,
+        "query_diag_rms": 4176,
+        "rotor_diag_rms": 3916,
+        "shift_mix_tap_rms": [
+          25736,
+          2543,
+          1357,
+          933,
+          826,
+          773,
+          738,
+          888
+        ],
+        "value_diag_rms": 2615
+      },
+      {
+        "ffn_gate_diag_rms": 4184,
+        "ffn_out_diag_rms": 1481,
+        "ffn_up_diag_rms": 4191,
+        "gate_bias_baseline_keep_pm": 714,
+        "gate_bias_baseline_write_ppm_by_class": [
+          492053,
+          445949,
+          327465,
+          292578,
+          208137,
+          198087,
+          170562,
+          142410
+        ],
+        "gate_bias_max": 32767,
+        "gate_bias_mean": 20800,
+        "gate_bias_min": 4973,
+        "key_diag_rms": 4086,
+        "layer": 2,
+        "norm1_rms": 3189,
+        "norm2_rms": 4190,
+        "pkm_key_a_rms": 2575,
+        "pkm_key_b_rms": 2526,
+        "pkm_val_gt512_pm": 896,
+        "pkm_val_max_abs": 24470,
+        "pkm_val_rms": 3939,
+        "query_diag_rms": 4079,
+        "rotor_diag_rms": 3690,
+        "shift_mix_tap_rms": [
+          24709,
+          3298,
+          1982,
+          1516,
+          1355,
+          1268,
+          1320,
+          1832
+        ],
+        "value_diag_rms": 2853
+      },
+      {
+        "ffn_gate_diag_rms": 4313,
+        "ffn_out_diag_rms": 1631,
+        "ffn_up_diag_rms": 4331,
+        "gate_bias_baseline_keep_pm": 747,
+        "gate_bias_baseline_write_ppm_by_class": [
+          495683,
+          418820,
+          273905,
+          254118,
+          179043,
+          152647,
+          124195,
+          114785
+        ],
+        "gate_bias_max": 32767,
+        "gate_bias_mean": 18999,
+        "gate_bias_min": 1430,
+        "key_diag_rms": 4042,
+        "layer": 3,
+        "norm1_rms": 3291,
+        "norm2_rms": 4443,
+        "pkm_key_a_rms": 2551,
+        "pkm_key_b_rms": 2578,
+        "pkm_val_gt512_pm": 904,
+        "pkm_val_max_abs": 29812,
+        "pkm_val_rms": 4448,
+        "query_diag_rms": 4077,
+        "rotor_diag_rms": 3673,
+        "shift_mix_tap_rms": [
+          25330,
+          3507,
+          2473,
+          2167,
+          1878,
+          1709,
+          1653,
+          2157
+        ],
+        "value_diag_rms": 3125
+      },
+      {
+        "ffn_gate_diag_rms": 4477,
+        "ffn_out_diag_rms": 1812,
+        "ffn_up_diag_rms": 4521,
+        "gate_bias_baseline_keep_pm": 754,
+        "gate_bias_baseline_write_ppm_by_class": [
+          493795,
+          402810,
+          278277,
+          223273,
+          171454,
+          129691,
+          131068,
+          126876
+        ],
+        "gate_bias_max": 32767,
+        "gate_bias_mean": 18461,
+        "gate_bias_min": -4801,
+        "key_diag_rms": 4038,
+        "layer": 4,
+        "norm1_rms": 3527,
+        "norm2_rms": 4835,
+        "pkm_key_a_rms": 2763,
+        "pkm_key_b_rms": 2796,
+        "pkm_val_gt512_pm": 917,
+        "pkm_val_max_abs": 32767,
+        "pkm_val_rms": 5473,
+        "query_diag_rms": 4068,
+        "rotor_diag_rms": 3660,
+        "shift_mix_tap_rms": [
+          27099,
+          4158,
+          3040,
+          2722,
+          2265,
+          1996,
+          1899,
+          2349
+        ],
+        "value_diag_rms": 3607
+      },
+      {
+        "ffn_gate_diag_rms": 4714,
+        "ffn_out_diag_rms": 2050,
+        "ffn_up_diag_rms": 4774,
+        "gate_bias_baseline_keep_pm": 732,
+        "gate_bias_baseline_write_ppm_by_class": [
+          498547,
+          427444,
+          319353,
+          236787,
+          204461,
+          167405,
+          148168,
+          137577
+        ],
+        "gate_bias_max": 32767,
+        "gate_bias_mean": 19639,
+        "gate_bias_min": -8856,
+        "key_diag_rms": 3990,
+        "layer": 5,
+        "norm1_rms": 3704,
+        "norm2_rms": 5314,
+        "pkm_key_a_rms": 3022,
+        "pkm_key_b_rms": 3079,
+        "pkm_val_gt512_pm": 934,
+        "pkm_val_max_abs": 32767,
+        "pkm_val_rms": 6764,
+        "query_diag_rms": 4012,
+        "rotor_diag_rms": 3690,
+        "shift_mix_tap_rms": [
+          28086,
+          4576,
+          3970,
+          3468,
+          2909,
+          2471,
+          2152,
+          2389
+        ],
+        "value_diag_rms": 4159
+      }
+    ],
+    "readout_emb": {
+      "max_abs": 18281,
+      "rms": 2924,
+      "sat_ge_32700": 0
+    }
+  }
+}

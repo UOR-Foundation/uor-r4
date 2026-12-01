@@ -1,0 +1,76 @@
+{
+  "schema": "uor-r4.4382-original-address-inventory/1",
+  "rows": 178,
+  "pairs": 89,
+  "candidate_occurrences": {
+    "min": 750,
+    "max": 1030,
+    "total": 164572
+  },
+  "representation_classes": {
+    "direct": 161,
+    "requires_reencode_context_bytes": 16,
+    "requires_subtoken_boundary": 1
+  },
+  "authorized_passage_turn_whole_cover": 178,
+  "current_window_whole_cover": 2,
+  "direct_copy_current_window": 2,
+  "direct_copy_window_disagrees_with_byte_cover": 0,
+  "authorized_candidate_occurrences": {
+    "min": 643,
+    "max": 974,
+    "total": 145975
+  },
+  "no_authorized_candidate_rows": 0,
+  "current_window_pairs_both_whole": 0,
+  "direct_pairs_both": 73,
+  "distinct_final_question_pairs": 0,
+  "same_first_user_content_pairs": 0,
+  "identical_prior_roles_pairs": 0,
+  "same_history_distinct_question_any_rows": 0,
+  "rows_with_no_same_first_id_rival": 42,
+  "same_first_id_rivals": {
+    "same_passage_bearing_turn": {
+      "nonempty_rows": 135,
+      "total": 827,
+      "min": 0,
+      "max": 22
+    },
+    "earlier_user": {
+      "nonempty_rows": 12,
+      "total": 19,
+      "min": 0,
+      "max": 3
+    },
+    "earlier_assistant": {
+      "nonempty_rows": 39,
+      "total": 59,
+      "min": 0,
+      "max": 4
+    },
+    "final_question": {
+      "nonempty_rows": 7,
+      "total": 7,
+      "min": 0,
+      "max": 1
+    },
+    "current_window": {
+      "nonempty_rows": 67,
+      "total": 132,
+      "min": 0,
+      "max": 6
+    },
+    "same_reply_ids_other_address": {
+      "nonempty_rows": 3,
+      "total": 3,
+      "min": 0,
+      "max": 1
+    },
+    "different_continuation": {
+      "nonempty_rows": 135,
+      "total": 909,
+      "min": 0,
+      "max": 23
+    }
+  }
+}

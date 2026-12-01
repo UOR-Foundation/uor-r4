@@ -45,11 +45,11 @@ On 28 Oct, in claude's chat, after claude-155's diagnosis, the owner decided:
   - the Rust port (`crates/uor-r4-router`);
   - the Hopf projection fix (`archive/hopf_projection_remediation_306.md`: sectors reached went from 7/512 to 43/512);
   - ADR-0003's fixed-zeta prime routes (`docs/reference/adr/0003-fixed-zeta-prime-route-attention.md`, `RETAIN_STORAGE_RECALL_ONLY`);
-  - PR #455's choice-rule result (top-1 22.81% hard select, 24.54% top-3, 25.91% averaging over all).
+  - PR UOR-Foundation/uor-r4#455's choice-rule result (top-1 22.81% hard select, 24.54% top-3, 25.91% averaging over all).
 
   It found no record of a golden-ratio C4 → R4 projection, of a "complex–Riemannian bridge" by that name (the nearest is ADR-0003's zeta phases), or of a hard-coded choice winning. These need a full read, not the search's summary.
 
-  **Corrected by claude-159's full read.** The bridge is on record: ADR-0003 §5, "Direction-preserving golden radial bridge", is the "complex-to-Riemannian lift" R_φ(z) = φ·E(z) on E : ℂ² → ℝ⁴. It is exact in ℤ[φ]; its algebra is built and tested, with no language result. The map is from ℂ², not ℂ⁴. No hard-coded choice won: on PR #455, averaging did. The archived Python router is `projects/research-archives/code/gemini-dev/prime-router/server.py`. See the map's section "The archived prime and angular router".
+  **Corrected by claude-159's full read.** The bridge is on record: ADR-0003 §5, "Direction-preserving golden radial bridge", is the "complex-to-Riemannian lift" R_φ(z) = φ·E(z) on E : ℂ² → ℝ⁴. It is exact in ℤ[φ]; its algebra is built and tested, with no language result. The map is from ℂ², not ℂ⁴. No hard-coded choice won: on PR UOR-Foundation/uor-r4#455, averaging did. The archived Python router is `projects/research-archives/code/gemini-dev/prime-router/server.py`. See the map's section "The archived prime and angular router".
 
 ## Done when
 
@@ -61,7 +61,7 @@ On 28 Oct, in claude's chat, after claude-155's diagnosis, the owner decided:
    - what it computed, and what was measured;
    - what it would cost per token today;
    - which of its pieces (Hopf oracle, zeta phases, φ couplings, choice rule) fits which stage, and in which domain.
-3. The revision is merged, and PLAN's 27 Oct refocus direction is set to `done` in the same PR. One `[claude, for Casey]` note on #2028 gives its link, the re-ranked top five gaps and the first unit.
+3. The revision is merged, and PLAN's 27 Oct refocus direction is set to `done` in the same PR. One `[claude, for Casey]` note on #24 gives its link, the re-ranked top five gaps and the first unit.
 
 ## How to start
 

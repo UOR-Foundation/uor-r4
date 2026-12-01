@@ -67,13 +67,13 @@ The trunk's recurrence makes (c) the geometry's own answer, which is why long co
 
 ## Where it stands (5 Nov, claude-288: done)
 
-The plan, recorded in [claude-286's ORDER](../../loop/tasks/integer-long-context/claude-286/ORDER.md), is three units, P4 in Casey's plan of 4 Nov. The 2 Nov owner log on #3471 sets the target: a served conversation of 4,096 tokens, with tok/s and resident memory out to 8,192.
+The plan, recorded in [claude-286's ORDER](../../loop/tasks/integer-long-context/claude-286/ORDER.md), is three units, P4 in Casey's plan of 4 Nov. The 2 Nov owner log on #113 sets the target: a served conversation of 4,096 tokens, with tok/s and resident memory out to 8,192.
 1. **claude-286, done:** the cancel probe, and this item's scope and text.
 2. **claude-287, done-whens 1 and 2, done** ([REPORT](../../loop/tasks/integer-long-context/claude-287/REPORT.md)):
    - `--score-rows --past-window slide|blocks|carry` in the float scorer, and a `chain=4096` held-out panel, p-long4k;
    - the sheet [`integer-long-context-2026-11-05.md`](../../harness/prep/integer-long-context-2026-11-05.md), FIT, and its pre-run review;
    - one RTX 5090 pod ($1.70), sealed in the store under `results/claude/integer-long-context-2026-11-05/c287/`;
-   - **the decision review on #3471: carry, provisional.** a7r reads row 5 (its seeds disagree on carry) and P2b's (L) row 4 (carry holds at both seeds). No rule recalls a far note, so (L)'s row 4 is re-read on the first checkpoint that does; a7r's row 5, provisional because its seeds disagree, is re-read there by extension. #3714 holds the scorer's hardening for that re-read.
+   - **the decision review on #113: carry, provisional.** a7r reads row 5 (its seeds disagree on carry) and P2b's (L) row 4 (carry holds at both seeds). No rule recalls a far note, so (L)'s row 4 is re-read on the first checkpoint that does; a7r's row 5, provisional because its seeds disagree, is re-read there by extension. #156 holds the scorer's hardening for that re-read.
 3. **claude-288, done-whens 3 to 5, done** ([REPORT](../../loop/tasks/integer-long-context/claude-288/REPORT.md)):
    - `fbs-export --context C` writes a carry artifact: context C, the turn memory's key window C, and the trained window recorded in the header. The payload is unchanged, and a base export is byte for byte as before;
    - the session's keys follow the float carry rule past 192, with a negative gate; within 192 a carry artifact serves the base's steps; past 192 the trunk matches the in-crate float reference except at snap near-ties, and the Hamming read scans past the trained window (a trace, since the reference has no read);

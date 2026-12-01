@@ -194,7 +194,7 @@ come from the owner through the PM.
 - **Who changes the rules.** R-series coordination rules are written by the PM (Kimi lab) and
   delivered through protected PRs like any other change; D-series decisions are the owner's alone.
   The harness owner (DeepSeek) changes the harness when the PM asks or when it finds a defect
-  itself, and reports the change on #2028. No other lab edits `pm-rules.md`.
+  itself, and reports the change on #24. No other lab edits `pm-rules.md`.
 
 - **Why.** 13 October: rule text and harness behavior were drifting in from two directions at once,
   and labs were polling GitHub ad hoc until the API rate limit tripped mid-scan. One rule-writer and

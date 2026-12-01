@@ -1,0 +1,64 @@
+{
+  "schema": "uor-r4.kv-linear-ordinary-go/1",
+  "scope": "two-article-natural-train-only",
+  "decision": "GO",
+  "issued_by": "codex-4413-top",
+  "author": "codex-4413-fitter",
+  "cap": 32,
+  "members_sha256": "1dae1e78e482f0eaeff52e0d962711f6d71ab3391d63addbed9f44adbc71fdef",
+  "native_pins_sha256": "2d78eda2a9a9b567aec81ddf393edff9f6dd3c50bd9236dc76e8ed4a67666d54",
+  "sequential_finite": {
+    "run": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-synthetic-run-efkwTvJV",
+    "members_sha256": "6ec88ab7c7719cc3ddd6833c38bb0acc5e243bf5564afb7e3e14c6f3aa407c6e",
+    "result_sha256": "c883ae89d6a2b577ac4a70df0edc427062c73824bd784311bde556cc41fbaa8e",
+    "go": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-release-b.efkwTvJV/GO.json",
+      "sha256": "925d13bd64e45a06e6e73e84ef0d02f5e5f32a9324430f5cf5d56f6da7c0558a"
+    },
+    "fit": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-release-b.efkwTvJV/FIT.json",
+      "sha256": "70f9426eecdbf962dab13aafcad6c805f83d4fcf0b65eba350937858b6ac4106"
+    }
+  },
+  "fit_go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-release.6pvoXlfO/GO.json",
+    "sha256": "b7174e025eaff0ff9cfc3103d4074fce148d100e7a2e5ec74ba07c57f47b731d"
+  },
+  "fit_fit": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-release.6pvoXlfO/FIT.json",
+    "sha256": "3083ee67bb07d247c22dca7f94ec75a623cc1fa2a91fdaf49dc7fd0812fafde3"
+  },
+  "summaries": {
+    "stock-unmasked": "74fdbbed1de2a8a7adedf9767d4376d268ef24e92b350de1beb3d4b475590893",
+    "zero-redirection": "d495481eb0a70e751d252e0ef079751ce722091e86bec5170050ce29b0c9566c",
+    "omit-asked": "d71a100d74a5748f508449f3b86ff46fcf44629660c47c056f94081e4c046f6d",
+    "omit-rival": "1b35df5b3f088407c58c4ce07062813badf66e1e8e44f0a2ced7b55f519da9de"
+  },
+  "checkpoints": {
+    "frozen": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4408-crossed-facts.s1RaxY3d/run-v1/crossed/fit/checkpoint.bin",
+      "sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b"
+    },
+    "stock-unmasked": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-fit-6pvoXlfO/stock-unmasked/checkpoint.bin",
+      "sha256": "2ad99993e917b8a28ebc71486b3be5d824e66d2ad27cb9297d60aebccc9de1b5"
+    },
+    "zero-redirection": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-fit-6pvoXlfO/zero-redirection/checkpoint.bin",
+      "sha256": "2ad99993e917b8a28ebc71486b3be5d824e66d2ad27cb9297d60aebccc9de1b5"
+    },
+    "omit-asked": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-fit-6pvoXlfO/omit-asked/checkpoint.bin",
+      "sha256": "166b0753fb569a50661525af29c8a9112e3b59080a000268cc62161b843d2f08"
+    },
+    "omit-rival": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-fit-6pvoXlfO/omit-rival/checkpoint.bin",
+      "sha256": "6bbbedbf72b3b0b50e847daa005c8819fc7f38206f541c5cf9f2c42d4f9d0f41"
+    }
+  },
+  "binary": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-kv-linear-five-arm-v2.oXAmoa8Z/target-device/release/kv-sequential-driver",
+    "sha256": "75e6bbb78720d7c4dfa2fad2011b85975856b8312bc18179099a22c9e5cd9c9e"
+  },
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-ordinary-run-6pvoXlfO"
+}

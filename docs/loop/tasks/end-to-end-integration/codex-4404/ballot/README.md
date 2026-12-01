@@ -1,0 +1,7 @@
+# Private D87 ballot
+
+Run `cargo test --locked` to check planted distinct, identical, empty, invalid-stop and incomplete-tape cases. After the measurement closes successfully, verify its `SEALED` and `members.sha256` and the primary projection and truth hashes in the dispatch record. Invoke the built binary with the pinned primary projection, pinned primary truth, band0 and band1 primary ordinary capture JSONL files in that order, and a new private output directory.
+
+`ballot.json` contains only the held development user prompts, randomized A/B ordinary responses, exact display-duplicate flags and blank rating fields. The displayed response is the captured byte stream decoded as UTF-8 with replacement if needed. Only that file is suitable for raters. Keep it private until authorized for distribution. `private-key.json` maps labels to conditions and records raw response digests. Keep it away from raters. Identical display responses stay in the ballot with a duplicate flag so a rater can assign equal ratings without dropping any pair.
+
+`metrics.json` contains aggregate raw response distinctness and emptiness, display blankness, UTF-8 validity, byte and content-token length histograms, and natural stop counts. Content-token lengths exclude terminal EOS or invalid BOS. Natural EOS can follow wrong or empty content. All 32 held cases remain in each arm and in the paired denominator. Count identity by exact raw bytes and report identical displayed text separately. Human ratings remain NOT_RUN until ratings are returned.

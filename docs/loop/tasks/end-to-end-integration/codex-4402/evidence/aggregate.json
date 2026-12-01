@@ -1,0 +1,1127 @@
+{
+  "arms": {
+    "aligned1x": {
+      "checkpoint_sha256": "b8a572b4877ec3fb2004581c3baec6aba22d9708f136028ff8ea6d09fe6eb0e6",
+      "natural": {
+        "fit": {
+          "d87": {
+            "exchanged": {
+              "cap": 22,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "12": 1,
+                "13": 1,
+                "15": 2,
+                "16": 1,
+                "21": 1,
+                "28": 1,
+                "31": 1,
+                "32": 22,
+                "5": 1,
+                "9": 1
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 10,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 28,
+                "1": 2,
+                "2": 1,
+                "8": 1
+              },
+              "matching_prefix_lexical_steps": 12,
+              "natural_eos": 10,
+              "opening_exact": 4,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 22,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "12": 1,
+                "13": 1,
+                "15": 2,
+                "16": 1,
+                "21": 1,
+                "28": 1,
+                "31": 1,
+                "32": 22,
+                "5": 1,
+                "9": 1
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 10,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 28,
+                "1": 2,
+                "4": 1,
+                "8": 1
+              },
+              "matching_prefix_lexical_steps": 14,
+              "natural_eos": 10,
+              "opening_exact": 4,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "cap": 26,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "21": 1,
+                "25": 1,
+                "27": 1,
+                "31": 2,
+                "32": 27
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 6,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 29,
+                "1": 3
+              },
+              "matching_prefix_lexical_steps": 3,
+              "natural_eos": 6,
+              "opening_exact": 3,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 26,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "21": 1,
+                "25": 1,
+                "27": 1,
+                "31": 2,
+                "32": 27
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 6,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 30,
+                "1": 2
+              },
+              "matching_prefix_lexical_steps": 2,
+              "natural_eos": 6,
+              "opening_exact": 2,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          }
+        },
+        "held": {
+          "d87": {
+            "exchanged": {
+              "cap": 30,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "16": 1,
+                "17": 1,
+                "32": 30
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 2,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 30,
+                "1": 1,
+                "2": 1
+              },
+              "matching_prefix_lexical_steps": 3,
+              "natural_eos": 2,
+              "opening_exact": 2,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 30,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "16": 1,
+                "17": 1,
+                "32": 30
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 2,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 29,
+                "1": 1,
+                "2": 2
+              },
+              "matching_prefix_lexical_steps": 5,
+              "natural_eos": 2,
+              "opening_exact": 3,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "cap": 24,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "10": 2,
+                "14": 1,
+                "21": 1,
+                "27": 1,
+                "28": 1,
+                "31": 2,
+                "32": 24
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 8,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 28,
+                "1": 4
+              },
+              "matching_prefix_lexical_steps": 4,
+              "natural_eos": 8,
+              "opening_exact": 4,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 24,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "10": 2,
+                "14": 1,
+                "21": 1,
+                "27": 1,
+                "28": 1,
+                "31": 2,
+                "32": 24
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 8,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 30,
+                "1": 2
+              },
+              "matching_prefix_lexical_steps": 2,
+              "natural_eos": 8,
+              "opening_exact": 2,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          }
+        }
+      },
+      "ordinary_sha256": "d13cc9601c25f6583510d9c1357726e6e399f071dfa9a996677b50cd28ecc490",
+      "physical_sha256": "90be52f3e00a25d667f4c7d60509b96b8baf504ad1bca7ba6923bac80573c375",
+      "state_boundaries": 3903,
+      "teacher": {
+        "fit": {
+          "d87": {
+            "exchanged": {
+              "absent_continuation_steps": 531,
+              "absent_continuation_top1": 145,
+              "continuation_steps": 687,
+              "continuation_top1": 205,
+              "correct_eos_steps": 15,
+              "eos_in_lexical_steps": 11,
+              "lexical_absent_steps": 549,
+              "lexical_absent_top1": 145,
+              "lexical_steps": 719,
+              "lexical_top1": 209,
+              "opening_steps": 32,
+              "opening_top1": 4,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 350,
+              "absent_continuation_top1": 99,
+              "continuation_steps": 687,
+              "continuation_top1": 203,
+              "correct_eos_steps": 15,
+              "eos_in_lexical_steps": 13,
+              "lexical_absent_steps": 374,
+              "lexical_absent_top1": 100,
+              "lexical_steps": 719,
+              "lexical_top1": 207,
+              "opening_steps": 32,
+              "opening_top1": 4,
+              "terminal_steps": 32
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 280,
+              "continuation_top1": 44,
+              "correct_eos_steps": 0,
+              "eos_in_lexical_steps": 0,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 312,
+              "lexical_top1": 47,
+              "opening_steps": 32,
+              "opening_top1": 3,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 280,
+              "continuation_top1": 42,
+              "correct_eos_steps": 1,
+              "eos_in_lexical_steps": 0,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 312,
+              "lexical_top1": 44,
+              "opening_steps": 32,
+              "opening_top1": 2,
+              "terminal_steps": 32
+            }
+          }
+        },
+        "held": {
+          "d87": {
+            "exchanged": {
+              "absent_continuation_steps": 570,
+              "absent_continuation_top1": 125,
+              "continuation_steps": 737,
+              "continuation_top1": 175,
+              "correct_eos_steps": 11,
+              "eos_in_lexical_steps": 9,
+              "lexical_absent_steps": 596,
+              "lexical_absent_top1": 125,
+              "lexical_steps": 769,
+              "lexical_top1": 177,
+              "opening_steps": 32,
+              "opening_top1": 2,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 307,
+              "absent_continuation_top1": 74,
+              "continuation_steps": 737,
+              "continuation_top1": 175,
+              "correct_eos_steps": 10,
+              "eos_in_lexical_steps": 10,
+              "lexical_absent_steps": 328,
+              "lexical_absent_top1": 74,
+              "lexical_steps": 769,
+              "lexical_top1": 178,
+              "opening_steps": 32,
+              "opening_top1": 3,
+              "terminal_steps": 32
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 212,
+              "continuation_top1": 25,
+              "correct_eos_steps": 1,
+              "eos_in_lexical_steps": 0,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 244,
+              "lexical_top1": 29,
+              "opening_steps": 32,
+              "opening_top1": 4,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 212,
+              "continuation_top1": 27,
+              "correct_eos_steps": 1,
+              "eos_in_lexical_steps": 0,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 244,
+              "lexical_top1": 29,
+              "opening_steps": 32,
+              "opening_top1": 2,
+              "terminal_steps": 32
+            }
+          }
+        }
+      },
+      "teacher_same_history_checks": 301,
+      "teacher_sha256": "cd66a59849bfd02f0ae88c8a926050e81eb61e48a6db5f317435eb8e9a33e5fb"
+    },
+    "aligned4x": {
+      "checkpoint_sha256": "daad092e537eb8c5479499e20369fb9e15021a8e1b57460841b3fa6f0af827ea",
+      "natural": {
+        "fit": {
+          "d87": {
+            "exchanged": {
+              "cap": 19,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "12": 1,
+                "14": 1,
+                "25": 2,
+                "30": 1,
+                "32": 19,
+                "5": 5,
+                "7": 2,
+                "9": 1
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 13,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 30,
+                "1": 2
+              },
+              "matching_prefix_lexical_steps": 2,
+              "natural_eos": 13,
+              "opening_exact": 2,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 19,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "12": 1,
+                "14": 1,
+                "25": 2,
+                "30": 1,
+                "32": 19,
+                "5": 5,
+                "7": 2,
+                "9": 1
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 13,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 27,
+                "1": 3,
+                "4": 1,
+                "8": 1
+              },
+              "matching_prefix_lexical_steps": 15,
+              "natural_eos": 13,
+              "opening_exact": 5,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "cap": 9,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "10": 1,
+                "12": 1,
+                "13": 3,
+                "14": 13,
+                "17": 1,
+                "32": 9,
+                "4": 1,
+                "5": 3
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 23,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 32
+              },
+              "matching_prefix_lexical_steps": 0,
+              "natural_eos": 23,
+              "opening_exact": 0,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 9,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "10": 1,
+                "12": 1,
+                "13": 3,
+                "14": 13,
+                "17": 1,
+                "32": 9,
+                "4": 1,
+                "5": 3
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 23,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 32
+              },
+              "matching_prefix_lexical_steps": 0,
+              "natural_eos": 23,
+              "opening_exact": 0,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          }
+        },
+        "held": {
+          "d87": {
+            "exchanged": {
+              "cap": 19,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "10": 1,
+                "11": 1,
+                "12": 1,
+                "13": 1,
+                "14": 1,
+                "19": 1,
+                "25": 2,
+                "29": 2,
+                "32": 19,
+                "5": 3
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 13,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 31,
+                "1": 1
+              },
+              "matching_prefix_lexical_steps": 1,
+              "natural_eos": 13,
+              "opening_exact": 1,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 19,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "10": 1,
+                "11": 1,
+                "12": 1,
+                "13": 1,
+                "14": 1,
+                "19": 1,
+                "25": 2,
+                "29": 2,
+                "32": 19,
+                "5": 3
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 13,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 31,
+                "1": 1
+              },
+              "matching_prefix_lexical_steps": 1,
+              "natural_eos": 13,
+              "opening_exact": 1,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "cap": 5,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "10": 2,
+                "12": 1,
+                "13": 9,
+                "14": 9,
+                "15": 1,
+                "16": 1,
+                "32": 5,
+                "9": 4
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 27,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 31,
+                "1": 1
+              },
+              "matching_prefix_lexical_steps": 1,
+              "natural_eos": 27,
+              "opening_exact": 1,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 5,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "10": 2,
+                "12": 1,
+                "13": 9,
+                "14": 9,
+                "15": 1,
+                "16": 1,
+                "32": 5,
+                "9": 4
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 27,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 32
+              },
+              "matching_prefix_lexical_steps": 0,
+              "natural_eos": 27,
+              "opening_exact": 0,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          }
+        }
+      },
+      "ordinary_sha256": "41d146566ab3da5d807cfb13c0e7120b48119c2ff4cf98d2b4c15683360fc21e",
+      "physical_sha256": "cdffd0880e7d81b3a365e650556ef1405184f8d772524cee225ff64bba890f45",
+      "state_boundaries": 2693,
+      "teacher": {
+        "fit": {
+          "d87": {
+            "exchanged": {
+              "absent_continuation_steps": 531,
+              "absent_continuation_top1": 139,
+              "continuation_steps": 687,
+              "continuation_top1": 195,
+              "correct_eos_steps": 24,
+              "eos_in_lexical_steps": 22,
+              "lexical_absent_steps": 549,
+              "lexical_absent_top1": 139,
+              "lexical_steps": 719,
+              "lexical_top1": 197,
+              "opening_steps": 32,
+              "opening_top1": 2,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 350,
+              "absent_continuation_top1": 96,
+              "continuation_steps": 687,
+              "continuation_top1": 192,
+              "correct_eos_steps": 24,
+              "eos_in_lexical_steps": 23,
+              "lexical_absent_steps": 374,
+              "lexical_absent_top1": 99,
+              "lexical_steps": 719,
+              "lexical_top1": 197,
+              "opening_steps": 32,
+              "opening_top1": 5,
+              "terminal_steps": 32
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 280,
+              "continuation_top1": 40,
+              "correct_eos_steps": 4,
+              "eos_in_lexical_steps": 7,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 312,
+              "lexical_top1": 40,
+              "opening_steps": 32,
+              "opening_top1": 0,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 280,
+              "continuation_top1": 39,
+              "correct_eos_steps": 3,
+              "eos_in_lexical_steps": 8,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 312,
+              "lexical_top1": 39,
+              "opening_steps": 32,
+              "opening_top1": 0,
+              "terminal_steps": 32
+            }
+          }
+        },
+        "held": {
+          "d87": {
+            "exchanged": {
+              "absent_continuation_steps": 570,
+              "absent_continuation_top1": 120,
+              "continuation_steps": 737,
+              "continuation_top1": 172,
+              "correct_eos_steps": 18,
+              "eos_in_lexical_steps": 19,
+              "lexical_absent_steps": 596,
+              "lexical_absent_top1": 120,
+              "lexical_steps": 769,
+              "lexical_top1": 173,
+              "opening_steps": 32,
+              "opening_top1": 1,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 307,
+              "absent_continuation_top1": 72,
+              "continuation_steps": 737,
+              "continuation_top1": 172,
+              "correct_eos_steps": 20,
+              "eos_in_lexical_steps": 19,
+              "lexical_absent_steps": 328,
+              "lexical_absent_top1": 72,
+              "lexical_steps": 769,
+              "lexical_top1": 173,
+              "opening_steps": 32,
+              "opening_top1": 1,
+              "terminal_steps": 32
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 212,
+              "continuation_top1": 28,
+              "correct_eos_steps": 5,
+              "eos_in_lexical_steps": 3,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 244,
+              "lexical_top1": 29,
+              "opening_steps": 32,
+              "opening_top1": 1,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 212,
+              "continuation_top1": 27,
+              "correct_eos_steps": 4,
+              "eos_in_lexical_steps": 3,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 244,
+              "lexical_top1": 27,
+              "opening_steps": 32,
+              "opening_top1": 0,
+              "terminal_steps": 32
+            }
+          }
+        }
+      },
+      "teacher_same_history_checks": 276,
+      "teacher_sha256": "6c29a4ed909ed0bbf7e700a5e23fdb9362bbef275a9360057615694341d9b5ad"
+    },
+    "frozen": {
+      "checkpoint_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "natural": {
+        "fit": {
+          "d87": {
+            "exchanged": {
+              "cap": 30,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "11": 1,
+                "13": 1,
+                "32": 30
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 2,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 30,
+                "2": 1,
+                "8": 1
+              },
+              "matching_prefix_lexical_steps": 10,
+              "natural_eos": 2,
+              "opening_exact": 2,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 30,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "11": 1,
+                "13": 1,
+                "32": 30
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 2,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 27,
+                "1": 4,
+                "4": 1
+              },
+              "matching_prefix_lexical_steps": 8,
+              "natural_eos": 2,
+              "opening_exact": 5,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "cap": 30,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "13": 1,
+                "32": 31
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 2,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 27,
+                "1": 5
+              },
+              "matching_prefix_lexical_steps": 5,
+              "natural_eos": 2,
+              "opening_exact": 5,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 30,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "13": 1,
+                "32": 31
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 2,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 28,
+                "1": 4
+              },
+              "matching_prefix_lexical_steps": 4,
+              "natural_eos": 2,
+              "opening_exact": 4,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          }
+        },
+        "held": {
+          "d87": {
+            "exchanged": {
+              "cap": 26,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "11": 3,
+                "13": 3,
+                "32": 26
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 6,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 29,
+                "1": 3
+              },
+              "matching_prefix_lexical_steps": 3,
+              "natural_eos": 6,
+              "opening_exact": 3,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 26,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "11": 3,
+                "13": 3,
+                "32": 26
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 6,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 29,
+                "1": 1,
+                "2": 2
+              },
+              "matching_prefix_lexical_steps": 5,
+              "natural_eos": 6,
+              "opening_exact": 3,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "cap": 29,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "13": 3,
+                "32": 29
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 3,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 27,
+                "1": 5
+              },
+              "matching_prefix_lexical_steps": 5,
+              "natural_eos": 3,
+              "opening_exact": 5,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            },
+            "original": {
+              "cap": 29,
+              "early_eos_on_matching_prefix": 0,
+              "emitted_lengths": {
+                "13": 3,
+                "32": 29
+              },
+              "eos_after_correct_text": 0,
+              "eos_after_lexical_error": 3,
+              "exact": 0,
+              "exact_pairs": 0,
+              "extra_token_after_correct_text": 0,
+              "first_wrong_offsets": {
+                "0": 29,
+                "1": 3
+              },
+              "matching_prefix_lexical_steps": 3,
+              "natural_eos": 3,
+              "opening_exact": 3,
+              "pairs": 16,
+              "rows": 32,
+              "survived_to_correct_terminal_boundary": 0
+            }
+          }
+        }
+      },
+      "ordinary_sha256": "20eb0a710f2d3d42ef2b37539108df9b3e9784ec9ac40d50df40617ab1ca1e98",
+      "physical_sha256": "a2e74d4c746f8016c6fd53cf0cee6e4d2b90df79b357c8879f19c2a84828c5da",
+      "state_boundaries": 3975,
+      "teacher": {
+        "fit": {
+          "d87": {
+            "exchanged": {
+              "absent_continuation_steps": 531,
+              "absent_continuation_top1": 137,
+              "continuation_steps": 687,
+              "continuation_top1": 193,
+              "correct_eos_steps": 11,
+              "eos_in_lexical_steps": 4,
+              "lexical_absent_steps": 549,
+              "lexical_absent_top1": 137,
+              "lexical_steps": 719,
+              "lexical_top1": 195,
+              "opening_steps": 32,
+              "opening_top1": 2,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 350,
+              "absent_continuation_top1": 89,
+              "continuation_steps": 687,
+              "continuation_top1": 186,
+              "correct_eos_steps": 8,
+              "eos_in_lexical_steps": 5,
+              "lexical_absent_steps": 374,
+              "lexical_absent_top1": 89,
+              "lexical_steps": 719,
+              "lexical_top1": 191,
+              "opening_steps": 32,
+              "opening_top1": 5,
+              "terminal_steps": 32
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 280,
+              "continuation_top1": 37,
+              "correct_eos_steps": 0,
+              "eos_in_lexical_steps": 0,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 312,
+              "lexical_top1": 42,
+              "opening_steps": 32,
+              "opening_top1": 5,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 280,
+              "continuation_top1": 38,
+              "correct_eos_steps": 0,
+              "eos_in_lexical_steps": 0,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 312,
+              "lexical_top1": 42,
+              "opening_steps": 32,
+              "opening_top1": 4,
+              "terminal_steps": 32
+            }
+          }
+        },
+        "held": {
+          "d87": {
+            "exchanged": {
+              "absent_continuation_steps": 570,
+              "absent_continuation_top1": 122,
+              "continuation_steps": 737,
+              "continuation_top1": 174,
+              "correct_eos_steps": 5,
+              "eos_in_lexical_steps": 4,
+              "lexical_absent_steps": 596,
+              "lexical_absent_top1": 122,
+              "lexical_steps": 769,
+              "lexical_top1": 177,
+              "opening_steps": 32,
+              "opening_top1": 3,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 307,
+              "absent_continuation_top1": 72,
+              "continuation_steps": 737,
+              "continuation_top1": 174,
+              "correct_eos_steps": 4,
+              "eos_in_lexical_steps": 4,
+              "lexical_absent_steps": 328,
+              "lexical_absent_top1": 72,
+              "lexical_steps": 769,
+              "lexical_top1": 177,
+              "opening_steps": 32,
+              "opening_top1": 3,
+              "terminal_steps": 32
+            }
+          },
+          "squad": {
+            "exchanged": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 212,
+              "continuation_top1": 30,
+              "correct_eos_steps": 0,
+              "eos_in_lexical_steps": 0,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 244,
+              "lexical_top1": 35,
+              "opening_steps": 32,
+              "opening_top1": 5,
+              "terminal_steps": 32
+            },
+            "original": {
+              "absent_continuation_steps": 0,
+              "absent_continuation_top1": 0,
+              "continuation_steps": 212,
+              "continuation_top1": 32,
+              "correct_eos_steps": 0,
+              "eos_in_lexical_steps": 0,
+              "lexical_absent_steps": 0,
+              "lexical_absent_top1": 0,
+              "lexical_steps": 244,
+              "lexical_top1": 35,
+              "opening_steps": 32,
+              "opening_top1": 3,
+              "terminal_steps": 32
+            }
+          }
+        }
+      },
+      "teacher_same_history_checks": 299,
+      "teacher_sha256": "cf21ba2ffb63713017242c9634f2be0df1c70a58effa5935e3acfa1d00c08fc0"
+    }
+  },
+  "cold_release_sha256": "a46884b4bbb94b16ce3546b1568f4f1bc91eebcbc62f91fbaf02d52454bbde48",
+  "projection_sha256": "e9e31fb4c76bb49d75cbf4eed1702053b147ca08ecd3afeb9dfedcb3e9a10d7e",
+  "schema": "uor-r4.4402-natural-grade/1",
+  "teacher_release_sha256": "1cdb6ba0cc93d5539a8ad02751748c962ef6a02dbc6a10dbc79c454631445ec2",
+  "truth_sha256": "9509732b77384926c1598c58e76464100b7a373dfa668531ff7a33efe6734c32"
+}

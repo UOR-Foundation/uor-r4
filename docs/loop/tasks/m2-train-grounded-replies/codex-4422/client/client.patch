@@ -1,0 +1,561 @@
+diff --git a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+index 0db7f74..2dd1d53 100644
+--- a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
++++ b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+@@ -36,6 +36,10 @@ mod source_entry;
+ #[path = "uor_chat/p4_source_writer.rs"]
+ mod source_writer;
+ 
++#[cfg(feature = "p4-source-writer-client")]
++#[path = "uor_chat/p4_question_span.rs"]
++mod question_span;
++
+ #[cfg(not(feature = "p4-ordinary-only"))]
+ #[path = "uor_chat/exact_suffix.rs"]
+ mod exact_suffix;
+@@ -52,7 +56,7 @@ const SOURCE_ENTRY_USAGE: &str =
+ 
+ #[cfg(feature = "p4-source-writer-client")]
+ const SOURCE_WRITER_USAGE: &str =
+-    "Source-conditioned writer (protocol 2 --messages only): --p4-source-writer FILE [--p4-extract-interval COMPACT_END_READER]";
++    "Source-conditioned writer (protocol 2 --messages only): --p4-source-writer FILE [--p4-extract-interval COMPACT_END_READER [--p4-question-span WEIGHTS]]";
+ 
+ enum Input {
+     Messages(PathBuf),
+@@ -73,6 +77,8 @@ struct Args {
+     source_writer: Option<PathBuf>,
+     #[cfg(feature = "p4-source-writer-client")]
+     extract_interval: Option<PathBuf>,
++    #[cfg(feature = "p4-source-writer-client")]
++    question_span: Option<PathBuf>,
+     protocol: u8,
+     cap: usize,
+     trace: bool,
+@@ -102,6 +108,8 @@ fn parse() -> Result<Option<Args>> {
+     let mut source_writer = None;
+     #[cfg(feature = "p4-source-writer-client")]
+     let mut extract_interval = None;
++    #[cfg(feature = "p4-source-writer-client")]
++    let mut question_span = None;
+     let (mut cap, mut protocol, mut trace, mut read) = (128, 2, false, true);
+     while let Some(flag) = parts.next() {
+         if flag == "--help" || flag == "-h" {
+@@ -154,6 +162,12 @@ fn parse() -> Result<Option<Args>> {
+                 }
+             }
+             #[cfg(feature = "p4-source-writer-client")]
++            "--p4-question-span" => {
++                if question_span.replace(PathBuf::from(value)).is_some() {
++                    return Err(invalid("duplicate --p4-question-span"));
++                }
++            }
++            #[cfg(feature = "p4-source-writer-client")]
+             "--p4-source-writer" => {
+                 if source_writer.replace(PathBuf::from(value)).is_some() {
+                     return Err(invalid("duplicate --p4-source-writer"));
+@@ -238,6 +252,10 @@ fn parse() -> Result<Option<Args>> {
+     if extract_interval.is_some() && source_writer.is_none() {
+         return Err(invalid("extractive interval requires a source writer"));
+     }
++    #[cfg(feature = "p4-source-writer-client")]
++    if question_span.is_some() && extract_interval.is_none() {
++        return Err(invalid("question-span weights require the compact interval roots"));
++    }
+     Ok(Some(Args {
+         artifact,
+         input,
+@@ -251,6 +269,8 @@ fn parse() -> Result<Option<Args>> {
+         source_writer,
+         #[cfg(feature = "p4-source-writer-client")]
+         extract_interval,
++        #[cfg(feature = "p4-source-writer-client")]
++        question_span,
+         protocol,
+         cap,
+         trace,
+@@ -455,7 +475,10 @@ fn run(args: Args) -> Result<()> {
+         let writer = source_writer
+             .as_ref()
+             .ok_or_else(|| invalid("missing source writer"))?;
+-        let (span, details) = writer.resolve_end(&intervals, opening, tokenizer)?;
++        let (span, details) = match args.question_span {
++            Some(path) => question_span::resolve(File::open(path)?, &intervals, opening, tokenizer)?,
++            None => writer.resolve_end(&intervals, opening, tokenizer)?,
++        };
+         if let Some(span) = span {
+             extractor = Some(
+                 uor_r4_integer::discrete_d11::native_span_release::Session::for_interval(
+@@ -599,6 +622,14 @@ fn run(args: Args) -> Result<()> {
+ }
+ 
+ pub(super) fn main() {
++    #[cfg(feature = "p4-source-writer-client")]
++    if env::args().nth(1).as_deref() == Some("--p4-question-span-features") {
++        if let Err(error) = question_span::export(env::args().skip(2)) {
++            eprintln!("uor-chat: {error}");
++            process::exit(1);
++        }
++        return;
++    }
+     #[cfg(not(feature = "p4-ordinary-only"))]
+     if exact_suffix::try_main() {
+         return;
+diff --git a/crates/uor-r4-integer/src/bin/uor_chat/p4_question_span.rs b/crates/uor-r4-integer/src/bin/uor_chat/p4_question_span.rs
+new file mode 100644
+index 0000000..de918ad
+--- /dev/null
++++ b/crates/uor-r4-integer/src/bin/uor_chat/p4_question_span.rs
+@@ -0,0 +1,109 @@
++use super::{File, invalid};
++use serde::{Deserialize, Serialize};
++use serde_json::{Value, json};
++use std::io::{BufRead, BufReader, Read};
++use uor_r4_integer::{
++    IntegerError, Result,
++    discrete_d11::native_interval::{Features, GeometryEndReader, QuestionSpanHead, Scores, Span},
++};
++use uor_r4_tokenizer::{
++    ByteBpeTokenizer,
++    dialogue::{DialogueProtocol, EncodedUserOpening},
++};
++
++pub(super) fn resolve(
++    source: impl Read,
++    roots: &GeometryEndReader,
++    opening: &EncodedUserOpening,
++    tokenizer: &ByteBpeTokenizer,
++) -> Result<(Option<Span>, Value)> {
++    let head = QuestionSpanHead::load(source)?;
++    let features = roots.question_span_features(opening, tokenizer)?;
++    let scores = head.scores(&features);
++    let chosen = scores.selection;
++    let ties = chosen.best_candidate_score.map_or(0, |best| {
++        scores
++            .candidates
++            .iter()
++            .filter(|&&score| score == best)
++            .count()
++    });
++    Ok((
++        chosen.span,
++        json!({
++            "end_reader_sha256": GeometryEndReader::SHA256,
++            "question_span_sha256": head.sha256(),
++            "span": chosen.span,
++            "best_or_no_read": chosen.best_candidate_score.unwrap_or(chosen.no_read_score).max(chosen.no_read_score),
++            "no_read": chosen.no_read_score,
++            "ties_at_best": ties,
++        }),
++    ))
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct InputRow {
++    case_id: String,
++    text: String,
++}
++
++#[derive(Serialize)]
++struct FeatureRow {
++    case_id: String,
++    #[serde(flatten)]
++    features: Features,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    scores: Option<Scores>,
++}
++
++pub(super) fn export(mut args: impl Iterator<Item = String>) -> Result<()> {
++    let rows = args
++        .next()
++        .ok_or_else(|| invalid("missing feature-export rows"))?;
++    let (mut tokenizer, mut roots, mut weights) = (None, None, None);
++    while let Some(flag) = args.next() {
++        let path = args
++            .next()
++            .ok_or_else(|| invalid("missing feature-export option value"))?;
++        let target = match flag.as_str() {
++            "--tokenizer" => &mut tokenizer,
++            "--p4-extract-interval" => &mut roots,
++            "--p4-question-span" => &mut weights,
++            _ => return Err(invalid("unknown feature-export option")),
++        };
++        if target.replace(path).is_some() {
++            return Err(invalid("duplicate feature-export option"));
++        }
++    }
++    let tokenizer = tokenizer.ok_or_else(|| invalid("missing feature-export tokenizer"))?;
++    let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(&std::fs::read(tokenizer)?)
++        .ok_or_else(|| invalid("cannot decode feature-export tokenizer"))?;
++    let roots = roots.ok_or_else(|| invalid("missing feature-export compact roots"))?;
++    let roots = GeometryEndReader::load(File::open(roots)?)?;
++    let head = weights
++        .map(|path| QuestionSpanHead::load(File::open(path)?))
++        .transpose()?;
++    let protocol = DialogueProtocol::literal_roles_version(&tokenizer, 2)
++        .map_err(|err| IntegerError::Invalid(err.to_string()))?;
++    let encoder = protocol
++        .bind(&tokenizer)
++        .map_err(|err| IntegerError::Invalid(err.to_string()))?;
++    for line in BufReader::new(File::open(rows)?).lines() {
++        let row: InputRow = serde_json::from_str(&line?)?;
++        let opening = encoder
++            .encode_single_user_opening(&row.text)
++            .ok_or_else(|| invalid("cannot bind feature-export opening"))?;
++        let features = roots.question_span_features(&opening, &tokenizer)?;
++        let scores = head.as_ref().map(|head| head.scores(&features));
++        println!(
++            "{}",
++            serde_json::to_string(&FeatureRow {
++                case_id: row.case_id,
++                features,
++                scores
++            })?
++        );
++    }
++    Ok(())
++}
+diff --git a/crates/uor-r4-integer/src/discrete_d11/native_interval.rs b/crates/uor-r4-integer/src/discrete_d11/native_interval.rs
+index 1f007e8..2db52a8 100644
+--- a/crates/uor-r4-integer/src/discrete_d11/native_interval.rs
++++ b/crates/uor-r4-integer/src/discrete_d11/native_interval.rs
+@@ -17,6 +17,10 @@ use super::{
+ };
+ use crate::{Result, invalid};
+ 
++#[path = "native_interval_question.rs"]
++mod question_span;
++pub use question_span::QuestionSpanHead;
++
+ pub const SCHEMA: &str = "uor-r4.lut-discrete-native-interval/1";
+ pub const DIRECTED_SCHEMA: &str = "uor-r4.lut-discrete-native-interval/2";
+ pub const BANKS: usize = 16;
+diff --git a/crates/uor-r4-integer/src/discrete_d11/native_interval_question.rs b/crates/uor-r4-integer/src/discrete_d11/native_interval_question.rs
+new file mode 100644
+index 0000000..87bf56f
+--- /dev/null
++++ b/crates/uor-r4-integer/src/discrete_d11/native_interval_question.rs
+@@ -0,0 +1,323 @@
++//! Question-relative original-span addressing shared by feature export and serving.
++
++use super::*;
++
++const MAGIC: &[u8; 8] = b"UORP4QS1";
++const HEADER: usize = 8 + 32;
++const BYTES: usize = HEADER + WEIGHT_BYTES + 32;
++
++pub struct QuestionSpanHead {
++    weights: Weights,
++    digest: String,
++}
++
++impl QuestionSpanHead {
++    pub fn load(reader: impl Read) -> Result<Self> {
++        let mut bytes = Vec::with_capacity(BYTES + 1);
++        reader.take((BYTES + 1) as u64).read_to_end(&mut bytes)?;
++        if bytes.len() != BYTES || &bytes[..8] != MAGIC {
++            return Err(invalid("question-span format or length differs"));
++        }
++        if hex::encode(&bytes[8..HEADER]) != GeometryEndReader::SHA256 {
++            return Err(invalid("question-span incumbent root identity differs"));
++        }
++        let (payload, digest) = bytes.split_at(BYTES - 32);
++        if Sha256::digest(payload).as_slice() != digest {
++            return Err(invalid("question-span checksum differs"));
++        }
++        let words = payload[HEADER..]
++            .try_into()
++            .map_err(|_| invalid("question-span word count differs"))?;
++        Ok(Self {
++            weights: Weights::parse(words),
++            digest: hex::encode(Sha256::digest(&bytes)),
++        })
++    }
++
++    pub fn sha256(&self) -> &str {
++        &self.digest
++    }
++
++    pub fn scores(&self, features: &Features) -> Scores {
++        Scores {
++            candidates: features
++                .candidates
++                .iter()
++                .map(|candidate| self.weights.score(&candidate.keys))
++                .collect(),
++            selection: self.weights.select(features),
++        }
++    }
++}
++
++impl GeometryEndReader {
++    pub fn question_span_features(
++        &self,
++        opening: &EncodedUserOpening,
++        tokenizer: &ByteBpeTokenizer,
++    ) -> Result<Features> {
++        validate_source_tokenizer(opening, tokenizer)?;
++        if opening.tokens().len() > SOURCE_CENSUS_CONTEXT
++            || opening
++                .tokens()
++                .iter()
++                .any(|&id| id as usize >= self.roots.len())
++        {
++            return Err(invalid("opening exceeds question-span bounds"));
++        }
++        let user = opening.user_range();
++        let ids = &opening.tokens()[user.clone()];
++        let bytes = source_bytes(ids, tokenizer);
++        let mut prompt = Prompt::new(ids, &bytes);
++        prompt.prepare_spans();
++        let alignment = Alignment::new(&prompt, &self.roots);
++        Ok(alignment.features(user.start))
++    }
++}
++
++struct Alignment<'a> {
++    prompt: &'a Prompt<'a>,
++    words: Vec<Word>,
++    query: Range<usize>,
++    shared: Vec<(usize, usize)>,
++    roots: &'a [[u8; 4]],
++}
++
++impl<'a> Alignment<'a> {
++    fn new(prompt: &'a Prompt<'a>, roots: &'a [[u8; 4]]) -> Self {
++        // Segment once across the original turn. A suffix boundary cannot
++        // turn a partial word into an exact shared anchor.
++        let words = prompt.words(0..prompt.ids.len());
++        let query_start = words.partition_point(|word| word.start < prompt.query.start);
++        let query_end = words.partition_point(|word| word.end <= prompt.query.end);
++        let query = query_start..query_end.max(query_start);
++        let shared = words
++            .iter()
++            .enumerate()
++            .filter(|(_, word)| word.end <= prompt.fact.end && word.end <= prompt.query.start)
++            .flat_map(|(left, word)| {
++                words[query.clone()]
++                    .iter()
++                    .enumerate()
++                    .filter(move |(_, other)| word.spelling == other.spelling)
++                    .map(move |(right, _)| (left, query_start + right))
++            })
++            .collect();
++        Self {
++            prompt,
++            words,
++            query,
++            shared,
++            roots,
++        }
++    }
++
++    fn features(&self, offset: usize) -> Features {
++        let prompt = self.prompt;
++        let candidates = prompt
++            .source_spans()
++            .map(|span| Candidate {
++                span: prompt.absolute_span(span.clone(), offset),
++                keys: self.keys(span),
++            })
++            .collect();
++        let query_words = self.query.len().min(15) as u8;
++        let matched = self
++            .query
++            .clone()
++            .filter(|&i| self.shared.iter().any(|&(_, q)| i == q))
++            .count()
++            .min(15) as u8;
++        let fact_empty = u8::from(prompt.fact.is_empty());
++        let ambiguous = u8::from(prompt.fact.end > prompt.query.start);
++        let coverage = if self.query.is_empty() {
++            0
++        } else {
++            (usize::from(matched) * 8 / self.query.len()) as u8
++        };
++        Features {
++            arm: Arm::Geometry,
++            user: prompt.absolute_range(0..prompt.ids.len(), offset),
++            fact: prompt.absolute_range(prompt.fact.clone(), offset),
++            question: prompt.absolute_range(prompt.query.clone(), offset),
++            candidates,
++            no_read_keys: keyed([
++                224,
++                224 + matched,
++                224 + query_words,
++                224 + coverage,
++                224 + fact_empty,
++                224 + ambiguous,
++                224 + self.shared.len().min(15) as u8,
++                224 + 2 * fact_empty + ambiguous,
++                224,
++                224,
++                224,
++                224,
++                224,
++                224,
++                224,
++                224,
++            ]),
++        }
++    }
++
++    fn keys(&self, span: Range<usize>) -> Keys {
++        let prompt = self.prompt;
++        let clause = prompt.left_edges[span.start]..prompt.right_edges[span.end - 1];
++        let source_words = self.words.partition_point(|word| word.start < clause.start)
++            ..self.words.partition_point(|word| word.end <= clause.end);
++        let first = self.words.partition_point(|word| word.end <= span.start);
++        let end = self.words.partition_point(|word| word.start < span.end);
++        let local = self
++            .shared
++            .iter()
++            .filter(|&&(p, _)| source_words.contains(&p));
++        let nearest = local
++            .clone()
++            .min_by_key(|&&(p, q)| {
++                (
++                    p.abs_diff(first).min(p.abs_diff(end.saturating_sub(1))),
++                    q,
++                    p,
++                )
++            })
++            .copied();
++        let local_hits = self
++            .query
++            .clone()
++            .filter(|&q| local.clone().any(|&(_, match_q)| q == match_q))
++            .count()
++            .min(15) as u8;
++        let inside = local.clone().any(|&(p, _)| (first..end).contains(&p));
++        let queries = self.query.len().min(15) as u8;
++        let length = end.saturating_sub(first).min(15) as u8;
++        let outside_question = span.end <= prompt.query.start;
++        let signed = |observed: usize, anchor: usize| {
++            ((observed as isize - anchor as isize).clamp(-7, 7) + 7) as u8
++        };
++        let mut slots = [
++            length,
++            16 * length + (span.len().min(15) as u8),
++            local_hits,
++            nearest.map_or(15, |(p, _)| signed(first, p)),
++            nearest.map_or(15, |(p, _)| signed(end.saturating_sub(1), p)),
++            local_hits * 4 + 2 * u8::from(inside) + u8::from(outside_question),
++            first.saturating_sub(source_words.start).min(15) as u8,
++            source_words.end.saturating_sub(end).min(15) as u8,
++            0,
++            0,
++            0,
++            0,
++            0,
++            0,
++            0,
++            0,
++        ];
++        // Slot 224 and above are reserved for NoRead in each bank.
++        slots[1] = slots[1].min(223);
++        if let Some((p, q)) = nearest {
++            let query_left = self
++                .query
++                .contains(&q.saturating_sub(1))
++                .then_some(q.saturating_sub(1))
++                .filter(|&left| left < q);
++            let query_right = self.query.contains(&(q + 1)).then_some(q + 1);
++            let source_left = first.checked_sub(1).filter(|i| source_words.contains(i));
++            let source_right = source_words.contains(&end).then_some(end);
++            for bank in 0..4 {
++                let left = self.directional_hamming(query_left, source_left, bank, true);
++                let right = self.directional_hamming(query_right, source_right, bank, false);
++                slots[8 + bank] = left * 10 + right;
++                slots[12 + bank] = (queries.saturating_sub(local_hits).min(7)) * 16
++                    + u8::from(first > p) * 8
++                    + left.min(right).min(7);
++            }
++        }
++        keyed(slots)
++    }
++
++    fn directional_hamming(
++        &self,
++        query: Option<usize>,
++        source: Option<usize>,
++        bank: usize,
++        left: bool,
++    ) -> u8 {
++        let (Some(query), Some(source)) = (query, source) else {
++            return 9;
++        };
++        let root = |word: usize| {
++            let word = &self.words[word];
++            let position = if left { word.end - 1 } else { word.start };
++            let id = self.prompt.ids[position] as usize;
++            orbit_root_coords(usize::from(self.roots[id][bank]))
++        };
++        root(query)
++            .iter()
++            .zip(root(source))
++            .filter(|(q, s)| **q != *s)
++            .count() as u8
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn whole_word_alignment_distinguishes_repeated_values_by_clause() {
++        let pieces = [
++            "Mira", " chose", " cedar", ".", " Orin", " chose", " cedar", ".", " What", " did",
++            " Orin", " choose", "?",
++        ];
++        let ids: Vec<_> = (20..20 + pieces.len() as u32).collect();
++        let bytes: Vec<_> = pieces.map(|word| word.as_bytes().to_vec()).into();
++        let mut prompt = Prompt::new(&ids, &bytes);
++        prompt.prepare_spans();
++        let roots = [[0; 4]; 64];
++        let alignment = Alignment::new(&prompt, &roots);
++        let features = alignment.features(5);
++        let earlier = features
++            .candidates
++            .iter()
++            .find(|row| row.span == (Span { start: 7, end: 8 }))
++            .unwrap();
++        let later = features
++            .candidates
++            .iter()
++            .find(|row| row.span == (Span { start: 11, end: 12 }))
++            .unwrap();
++        assert_ne!(earlier.keys, later.keys);
++        assert_eq!(earlier.keys[2] % 256, 0);
++        assert_eq!(later.keys[2] % 256, 1);
++        assert_eq!(alignment.shared.len(), 1);
++        let pristine = QuestionSpanHead {
++            weights: Weights([0; WORDS]),
++            digest: String::new(),
++        };
++        assert_eq!(pristine.scores(&features).selection.span, None);
++    }
++
++    #[test]
++    fn attachment_checks_binding_and_preserves_signed_semantics() {
++        let mut blob = MAGIC.to_vec();
++        blob.extend(hex::decode(GeometryEndReader::SHA256).unwrap());
++        let mut words = Weights([0; WORDS]);
++        words.0[0] = i16::MIN;
++        words.0[WORDS - 1] = i16::MAX;
++        blob.extend(words.bytes());
++        blob.extend(Sha256::digest(&blob));
++        assert_eq!(
++            QuestionSpanHead::load(blob.as_slice()).unwrap().weights.0,
++            words.0
++        );
++        blob[HEADER] ^= 1;
++        assert!(QuestionSpanHead::load(blob.as_slice()).is_err());
++        blob[HEADER] ^= 1;
++        blob[8] ^= 1;
++        let digest = Sha256::digest(&blob[..BYTES - 32]);
++        blob[BYTES - 32..].copy_from_slice(&digest);
++        assert!(QuestionSpanHead::load(blob.as_slice()).is_err());
++    }
++}

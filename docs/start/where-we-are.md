@@ -24,7 +24,7 @@ On the D87 tuning split, the order-2 modified Kneser–Ney scorer measured 2.004
 The closing artifact is antigravity-110's `trunk-joint-pointer-v1-d11`, a discrete 19-table
 `uor-r4.lut-discrete-trunk/1` model exported as two seeded `UORLUT01` files. It is not the separate
 float-trained FBS trunk. The older close grade covers bars (a)–(e); claude-211's p-f panel score
-adds bar (f), and [M1 #2029](https://github.com/UOR-Foundation/uor-r4/issues/2029) is closed.
+adds bar (f), and [M1 #25](https://github.com/R4-Laboratories/uor-r4/issues/25) is closed.
 
 | Measurement | Seed 1 | Seed 2 | Controls and scope |
 |---|---:|---:|---|
@@ -129,7 +129,7 @@ multiplication and are historical evidence, not the D11 product.
 
 | Measure | Current value | Source |
 |---|---|---|
-| Milestones complete | **1 of 8 (M1)** | [#2029](https://github.com/UOR-Foundation/uor-r4/issues/2029) |
+| Milestones complete | **1 of 8 (M1)** | [#25](https://github.com/R4-Laboratories/uor-r4/issues/25) |
 | Saved model top-1 on DEV | 7,002 / 7,001 of 14,287 | [M1 close](../labs/m1-close-saved-model/README.md) |
 | Fresh V2 / p-f | 7,215 / 7,228; 7,850 / 7,872 | [Fresh V2](../labs/m1-fresh-panel-transfer/README.md), [bar-f report](../loop/tasks/m1-heldout-phrasing-transfer/claude-211/REPORT.md) |
 | Useful conversation | Not established | [V0, claude-376](../loop/tasks/one-model-end-to-end/claude-376/REPORT.md) |

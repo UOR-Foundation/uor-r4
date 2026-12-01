@@ -1,0 +1,52 @@
+{
+  "schema": "uor-r4.4419-bundle-controls/1",
+  "no_go": "REFUSED",
+  "model_calls": 0,
+  "gpu_calls": 0,
+  "bundles": [
+    {
+      "seed": 441600,
+      "train_arm": "masked",
+      "serve_mode": "exposed",
+      "prefix_diff_zero_based": [
+        72
+      ],
+      "wrong_seed_payload": "REFUSED",
+      "wrong_trailer": "REFUSED",
+      "weights_sha256": "9f9e2d7f89ad26aa3a8ea4c7f248a22c970a2fa4bc261a189fa92a2255c61a5a"
+    },
+    {
+      "seed": 441600,
+      "train_arm": "exposed",
+      "serve_mode": "masked",
+      "prefix_diff_zero_based": [
+        72
+      ],
+      "wrong_seed_payload": "REFUSED",
+      "wrong_trailer": "REFUSED",
+      "weights_sha256": "2a76539780255b1b2ef2c1b51add5408094b8f51e042104ad0376391dc4701e9"
+    },
+    {
+      "seed": 441601,
+      "train_arm": "masked",
+      "serve_mode": "exposed",
+      "prefix_diff_zero_based": [
+        72
+      ],
+      "wrong_seed_payload": "REFUSED",
+      "wrong_trailer": "REFUSED",
+      "weights_sha256": "fa8a04590ae99c2c48434bf8d4f3cf2d39fa0912401758be2d1d95b2fd46db4f"
+    },
+    {
+      "seed": 441601,
+      "train_arm": "exposed",
+      "serve_mode": "masked",
+      "prefix_diff_zero_based": [
+        72
+      ],
+      "wrong_seed_payload": "REFUSED",
+      "wrong_trailer": "REFUSED",
+      "weights_sha256": "a54616f0e3a439d4b868512d5f286b3561bf36c0dd49bad729f299baf0285468"
+    }
+  ]
+}

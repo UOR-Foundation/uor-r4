@@ -3,12 +3,85 @@
 use crate::{discrete_d11::IntegerDiscreteModel, IntegerError, Result};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
+use std::ops::Range;
 use uor_r4_tokenizer::{
     dialogue::{DialogueEncoder, DialogueProtocol, Message},
     ByteBpeTokenizer,
 };
 
 pub const MAX_MESSAGE_BYTES: usize = 1 << 20;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum SourceLayoutAbstention {
+    NoFinalQuestion,
+    NoSentenceBoundary,
+    BoundaryInsideToken,
+    UndecodableToken,
+}
+
+impl SourceLayoutAbstention {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::NoFinalQuestion => "no_final_question",
+            Self::NoSentenceBoundary => "no_sentence_boundary",
+            Self::BoundaryInsideToken => "boundary_inside_token",
+            Self::UndecodableToken => "undecodable_token",
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct UserSourceQuestion {
+    pub source: Range<usize>,
+    pub question: Range<usize>,
+}
+
+/// Partition the original current-user token stream on a visible punctuation
+/// boundary before the final interrogative clause. The separator stays with
+/// the question, as it can share a BPE token with the first question word.
+pub fn split_user_source_question(
+    user_ids: &[u32],
+    tokenizer: &ByteBpeTokenizer,
+) -> std::result::Result<UserSourceQuestion, SourceLayoutAbstention> {
+    let mut bytes = Vec::new();
+    let mut token_ends = Vec::with_capacity(user_ids.len());
+    for &id in user_ids {
+        let piece = tokenizer.decode_bytes(&[id]);
+        if piece.is_empty() {
+            return Err(SourceLayoutAbstention::UndecodableToken);
+        }
+        bytes.extend(piece);
+        token_ends.push(bytes.len());
+    }
+    let content_end = bytes
+        .iter()
+        .rposition(|byte| !byte.is_ascii_whitespace())
+        .ok_or(SourceLayoutAbstention::NoFinalQuestion)?;
+    if bytes[content_end] != b'?' {
+        return Err(SourceLayoutAbstention::NoFinalQuestion);
+    }
+    let boundary = bytes[..content_end]
+        .windows(2)
+        .rposition(|pair| matches!(pair[0], b'.' | b'!' | b'?') && pair[1].is_ascii_whitespace())
+        .map(|index| index + 1)
+        .filter(|&boundary| {
+            bytes[boundary..content_end]
+                .iter()
+                .any(|byte| !byte.is_ascii_whitespace())
+                && bytes[..boundary - 1]
+                    .iter()
+                    .any(|byte| !byte.is_ascii_whitespace())
+        })
+        .ok_or(SourceLayoutAbstention::NoSentenceBoundary)?;
+    let question_start = token_ends
+        .binary_search(&boundary)
+        .map_err(|_| SourceLayoutAbstention::BoundaryInsideToken)?
+        + 1;
+    Ok(UserSourceQuestion {
+        source: 0..question_start,
+        question: question_start..user_ids.len(),
+    })
+}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -22,23 +95,67 @@ pub fn encode_discrete_messages(
     encoder: &DialogueEncoder<'_>,
     protocol: &DialogueProtocol,
 ) -> Result<Vec<u32>> {
+    encode_discrete_messages_with_source(bytes, encoder, protocol).map(|(tokens, _)| tokens)
+}
+
+/// Return the original token stream and the last user message's content span.
+pub fn encode_discrete_messages_with_source(
+    bytes: &[u8],
+    encoder: &DialogueEncoder<'_>,
+    protocol: &DialogueProtocol,
+) -> Result<(Vec<u32>, Option<std::ops::Range<usize>>)> {
+    encode_checked_messages(bytes, encoder, protocol, false)
+}
+
+/// The `per-turn/v1` form: user turns may follow one another (facts told as separate user
+/// messages, then the question). The history still starts and ends with a user turn, has no two
+/// assistant turns in a row, and every turn is nonempty.
+pub fn encode_discrete_per_turn_messages_with_source(
+    bytes: &[u8],
+    encoder: &DialogueEncoder<'_>,
+    protocol: &DialogueProtocol,
+) -> Result<(Vec<u32>, Option<std::ops::Range<usize>>)> {
+    encode_checked_messages(bytes, encoder, protocol, true)
+}
+
+fn encode_checked_messages(
+    bytes: &[u8],
+    encoder: &DialogueEncoder<'_>,
+    protocol: &DialogueProtocol,
+    per_turn: bool,
+) -> Result<(Vec<u32>, Option<std::ops::Range<usize>>)> {
     if bytes.len() > MAX_MESSAGE_BYTES {
         return Err(IntegerError::Invalid("--messages exceeds 1 MiB".into()));
     }
     let messages: Vec<DiscreteTextMessage> = serde_json::from_slice(bytes).map_err(|_| {
         IntegerError::Invalid("--messages requires a JSON array of role/content objects".into())
     })?;
-    if messages.len().is_multiple_of(2)
-        || messages.iter().enumerate().any(|(i, message)| {
-            let expected = if i % 2 == 0 { "user" } else { "assistant" };
-            message.role != expected || message.content.trim().is_empty()
-        })
-    {
-        return Err(IntegerError::Invalid(
+    let empty = messages.iter().any(|m| m.content.trim().is_empty());
+    let shape_ok = if per_turn {
+        messages.first().is_some_and(|m| m.role == "user")
+            && messages.last().is_some_and(|m| m.role == "user")
+            && messages
+                .iter()
+                .all(|m| m.role == "user" || m.role == "assistant")
+            && !messages
+                .windows(2)
+                .any(|w| w[0].role == "assistant" && w[1].role == "assistant")
+    } else {
+        !messages.len().is_multiple_of(2)
+            && messages
+                .iter()
+                .enumerate()
+                .all(|(i, message)| message.role == if i % 2 == 0 { "user" } else { "assistant" })
+    };
+    if empty || !shape_ok {
+        return Err(IntegerError::Invalid(if per_turn {
+            "--messages requires nonempty user/assistant turns that start and end with a user turn and never have two assistant turns in a row".into()
+        } else {
             "--messages requires nonempty alternating user/assistant turns ending in a user turn"
-                .into(),
-        ));
+                .into()
+        }));
     }
+    let assistant_turns = messages.iter().filter(|m| m.role == "assistant").count();
     let roles: Vec<_> = messages
         .iter()
         .map(|message| Message {
@@ -46,7 +163,7 @@ pub fn encode_discrete_messages(
             content: &message.content,
         })
         .collect();
-    let encoded = encoder.encode_assistant_prefix(&roles);
+    let (encoded, user_range) = encoder.encode_assistant_prefix_with_user_range(&roles);
     if encoded.emitted_turns != roles.len()
         || encoded.special_token_occurrences != 0
         || encoded
@@ -54,13 +171,13 @@ pub fn encode_discrete_messages(
             .iter()
             .filter(|&&id| id == protocol.eos_id)
             .count()
-            != roles.len() / 2
+            != assistant_turns
     {
         return Err(IntegerError::Invalid(
             "--messages contains an unencodable role or an embedded special token".into(),
         ));
     }
-    Ok(encoded.tokens)
+    Ok((encoded.tokens, user_range))
 }
 
 pub fn load_discrete_tokenizer(

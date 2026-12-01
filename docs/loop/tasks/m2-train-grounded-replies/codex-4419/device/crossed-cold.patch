@@ -1,0 +1,497 @@
+--- a/src/writer_cold.rs
++++ b/src/writer_cold.rs
+@@ -13,12 +13,13 @@
+ use serde_json::{json, Value};
+ use sha2::{Digest, Sha256};
+ use std::{
+-    collections::BTreeSet,
++    collections::{BTreeMap, BTreeSet},
+     env,
+     fs::{self, File, OpenOptions},
+     io::{self, Write},
+     os::unix::fs::{DirBuilderExt, OpenOptionsExt},
+     path::{Path, PathBuf},
++    time::Instant,
+ };
+ use uor_r4_integer::p4_source_writer::Bundle;
+ use uor_r4_tokenizer::{
+@@ -27,7 +28,14 @@
+ };
+ 
+ const PACKET: &str = "a5b3ec8bcec9f62da535902d5c8ee4a3b39d7914f70ec43feffac422b35245d6";
+-const FROZEN: &str = "ba07b6357662ead6f3b08d892646e262ed7c136ed831fb4796b69790ed5b90a2";
++const FIT_MEMBERS: &str = "e9af64fa9d0fe89dcf05312a4aeff8ccd7dff1890d92d246ca5a8978cffe1f07";
++const FIT_RESULT: &str = "fa9d1caab31f8a203c7c32cebefb02a8c61b978bf99607926d32526cc9db3a11";
++const FIT_UUID: &str = "673377324b39416013849dd0c4730815";
++const SOURCE_STAGE: &str = "dd298477bdf50b8160967fb1eb2223cbf4cf13fbb4e2fa927a7c75f7af5820a9";
++const MODE_OFFSET: usize = 72;
++const BUNDLE_BYTES: usize = 66_160;
++const TRAILER: usize = 32;
++const SEEDS: [u32; 2] = [441600, 441601];
+ const STATE: &str = "368033364f68ec16523735adf71b036b56902c5a9e9a816e6146a85a2874e778";
+ const ARTIFACT: &str = "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776";
+ const CAP: usize = 32;
+@@ -55,11 +63,36 @@
+         Ok(data)
+     }
+ }
++#[derive(Clone, Copy, Debug, Deserialize, Eq, Ord, PartialEq, PartialOrd, Serialize)]
++#[serde(rename_all = "lowercase")]
++enum WriterMode {
++    Masked,
++    Exposed,
++}
++
++impl WriterMode {
++    fn label(self) -> &'static str {
++        match self {
++            Self::Masked => "masked",
++            Self::Exposed => "exposed",
++        }
++    }
++
++    fn device(self) -> Mode {
++        match self {
++            Self::Masked => Mode::SourceMasked,
++            Self::Exposed => Mode::SourceExposed,
++        }
++    }
++}
++
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+ struct Arm {
+     seed: u32,
+-    arm: String,
++    train_arm: WriterMode,
++    serve_mode: WriterMode,
++    parent_bundle: Pin,
+     bundle: Pin,
+ }
+ #[derive(Deserialize)]
+@@ -70,12 +103,15 @@
+     author: String,
+     binary: Pin,
+     stage_members: Pin,
++    order: Pin,
++    sheet: Pin,
+     p4: Pin,
+     tokenizer: Pin,
+     fit_result: Pin,
+     fit_members: Pin,
+     blind: Pin,
+     bundles: Vec<Arm>,
++    prior_fit_gpu_uuid_hex: String,
+     gpu_uuid_hex: String,
+     out: PathBuf,
+ }
+@@ -163,30 +199,55 @@
+     }
+     hex::encode(h.finalize())
+ }
+-pub fn released_cold(go_path: &str, go_sha: &str, fit_path: &str, fit_sha: &str) -> Result<()> {
+-    let go_bytes = Pin {
+-        path: go_path.into(),
+-        sha256: go_sha.into(),
++fn read_go(path: &str, sha256: &str) -> Result<(Vec<u8>, Go)> {
++    let bytes = Pin {
++        path: path.into(),
++        sha256: sha256.into(),
+     }
+     .read()?;
+-    let review_bytes = Pin {
+-        path: fit_path.into(),
+-        sha256: fit_sha.into(),
+-    }
+-    .read()?;
+-    let go: Go = serde_json::from_slice(&go_bytes)?;
+-    let review: Fit = serde_json::from_slice(&review_bytes)?;
++    let go: Go = serde_json::from_slice(&bytes)?;
+     need(
+-        go.schema == "uor-r4.4418-physical-cold-go/1"
++        go.schema == "uor-r4.4419-physical-cross-cold-go/1"
+             && go.decision == "GO"
+-            && review.schema == "uor-r4.4418-physical-cold-fit/1"
+-            && review.verdict == "FIT"
+-            && review.go_sha256 == go_sha
+             && !go.author.trim().is_empty()
+-            && !review.reviewer.trim().is_empty()
+-            && !review.reviewer.eq_ignore_ascii_case(&go.author),
+-        "cold scope or independent review differs",
++            && go.prior_fit_gpu_uuid_hex == FIT_UUID
++            && go.gpu_uuid_hex.len() == 32
++            && go
++                .gpu_uuid_hex
++                .bytes()
++                .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()),
++        "unexpected crossed replay scope",
++    )?;
++    Ok((bytes, go))
++}
++
++fn verified_cross(
++    parent: &[u8],
++    crossed: &[u8],
++    train: WriterMode,
++    serve: WriterMode,
++    state: &[u8; 32],
++    tokenizer: &[u8; 32],
++) -> Result<Bundle> {
++    let source = Bundle::decode_bound(parent, state, tokenizer)?;
++    let changed = Bundle::decode_bound(crossed, state, tokenizer)?;
++    let payload_end = BUNDLE_BYTES - TRAILER;
++    need(
++        train != serve
++            && parent.len() == BUNDLE_BYTES
++            && crossed.len() == BUNDLE_BYTES
++            && source.mode().label() == train.label()
++            && changed.mode().label() == serve.label()
++            && parent[..MODE_OFFSET] == crossed[..MODE_OFFSET]
++            && parent[MODE_OFFSET + 1..payload_end] == crossed[MODE_OFFSET + 1..payload_end]
++            && parent[MODE_OFFSET] != crossed[MODE_OFFSET]
++            && parent[payload_end..] != crossed[payload_end..],
++        "crossed bundle does not preserve the fitted parent outside mode and trailer",
+     )?;
++    Ok(changed)
++}
++
++fn prepare(go: &Go) -> Result<(InputTape, Vec<Bundle>)> {
+     let parent = Path::new("/mnt/plexpool/uor-r4-corpus/runs");
+     need(
+         go.out.parent() == Some(parent)
+@@ -194,7 +255,7 @@
+                 .out
+                 .file_name()
+                 .and_then(|s| s.to_str())
+-                .is_some_and(|s| s.starts_with("codex-4418-writer-cold-gpu-"))
++                .is_some_and(|s| s.starts_with("codex-4419-writer-cross-cold-gpu-"))
+             && !go.out.exists(),
+         "expected a new cold replay root",
+     )?;
+@@ -219,6 +280,8 @@
+             .into(),
+         sha256: go.stage_members.sha256.clone(),
+     })?;
++    go.order.verify()?;
++    go.sheet.verify()?;
+     go.p4.verify()?;
+     let tokenizer = load_tokenizer(&go.tokenizer.path)?;
+     let input = tape(&go.blind.read()?, &tokenizer)?;
+@@ -229,11 +292,13 @@
+         .ok_or("fit result has no parent")?;
+     need(
+         go.fit_members.path == fit_root.join("members.sha256")
+-            && go.fit_result.path == fit_root.join("fit.json"),
+-        "fit result and member manifest are not from one run",
++            && go.fit_result.path == fit_root.join("fit.json")
++            && go.fit_members.sha256 == FIT_MEMBERS
++            && go.fit_result.sha256 == FIT_RESULT,
++        "fit custody differs from the sealed 4418 physical fit",
+     )?;
+     let manifest = String::from_utf8(go.fit_members.read()?)?;
+-    let mut recorded = std::collections::BTreeMap::new();
++    let mut recorded = BTreeMap::new();
+     for line in manifest.lines() {
+         let (hash, member) = line.split_once("  ").ok_or("invalid fit member")?;
+         need(
+@@ -241,47 +306,56 @@
+                 && recorded.insert(member, hash).is_none(),
+             "invalid or duplicate fit member",
+         )?;
+-        Pin {
+-            path: fit_root.join(member),
+-            sha256: hash.into(),
+-        }
+-        .verify()?;
+     }
++    let fit_pin = |member: &str| -> Result<Pin> {
++        Ok(Pin {
++            path: fit_root.join(member),
++            sha256: recorded
++                .get(member)
++                .ok_or("missing fit member")?
++                .to_string(),
++        })
++    };
++    need(fit_pin("fit.json")? == go.fit_result, "unbound fit receipt")?;
++    let fit_gpu: Value = serde_json::from_slice(&fit_pin("gpu-identity.json")?.read()?)?;
++    let historical_review: Value =
++        serde_json::from_slice(&fit_pin("authorization.fit.json")?.read()?)?;
+     need(
+-        recorded.get("fit.json") == Some(&go.fit_result.sha256.as_str())
+-            && recorded.contains_key("gpu-identity.json"),
+-        "unbound fit or GPU identity",
+-    )?;
+-    let fit_gpu: Value = serde_json::from_slice(&fs::read(fit_root.join("gpu-identity.json"))?)?;
+-    need(
+-        fit_gpu["uuid_hex"] == go.gpu_uuid_hex
++        fit_gpu["uuid_hex"] == FIT_UUID
+             && fit_gpu["name"] == "NVIDIA GeForce RTX 4090"
+-            && fit_gpu["compute_capability"] == json!([8, 9]),
+-        "fit and cold devices differ",
++            && fit_gpu["compute_capability"] == json!([8, 9])
++            && historical_review["schema"] == "uor-r4.4418-source-writer-fit/1"
++            && historical_review["disposition"] == "PASS"
++            && historical_review["go"]["sha256"] == fit_pin("authorization.go.json")?.sha256
++            && historical_review["stage_members"]["sha256"] == SOURCE_STAGE,
++        "prior physical fit device or authority differs",
+     )?;
+     let fitted: Value = serde_json::from_slice(&go.fit_result.read()?)?;
+     need(
+         fitted["schema"] == "uor-r4.4418-source-writer-fit-result/1"
+             && fitted["physical_cuda"] == true
+             && fitted["p4_state_sha256"] == STATE
+-            && fitted["artifact_sha256"] == ARTIFACT,
++            && fitted["artifact_sha256"] == ARTIFACT
++            && fitted["tokenizer_sha256"] == go.tokenizer.sha256,
+         "unexpected fit provenance",
+     )?;
+-    let expected = [
+-        (441600, "frozen"),
+-        (441600, "masked"),
+-        (441600, "exposed"),
+-        (441601, "masked"),
+-        (441601, "exposed"),
+-    ];
++    let expected: BTreeSet<_> = SEEDS
++        .into_iter()
++        .flat_map(|seed| {
++            [
++                (seed, WriterMode::Masked, WriterMode::Exposed),
++                (seed, WriterMode::Exposed, WriterMode::Masked),
++            ]
++        })
++        .collect();
+     let keys: BTreeSet<_> = go
+         .bundles
+         .iter()
+-        .map(|a| (a.seed, a.arm.as_str()))
++        .map(|a| (a.seed, a.train_arm, a.serve_mode))
+         .collect();
+     need(
+-        go.bundles.len() == 5 && keys == expected.into_iter().collect(),
+-        "invalid five arms",
++        go.bundles.len() == expected.len() && keys == expected,
++        "invalid four crossed cells",
+     )?;
+     let state = hex::decode(STATE)?
+         .try_into()
+@@ -289,45 +363,69 @@
+     let tok = hex::decode(&go.tokenizer.sha256)?
+         .try_into()
+         .map_err(|_| fail("tokenizer digest size"))?;
+-    let mut bundles = Vec::new();
++    let mut bundles = Vec::with_capacity(go.bundles.len());
+     for arm in &go.bundles {
+-        if arm.arm != "frozen" {
+-            let name = format!("{}-{}.uorpw", arm.seed, arm.arm);
+-            need(
+-                recorded.get(name.as_str()) == Some(&arm.bundle.sha256.as_str()),
+-                "bundle absent from trained custody",
+-            )?;
+-        }
+-        let b = Bundle::decode_bound(&arm.bundle.read()?, &state, &tok)?;
+-        if arm.arm == "frozen" {
+-            need(
+-                arm.bundle.sha256 == FROZEN && b.writer_words().iter().all(|&w| w == 0),
+-                "wrong frozen writer",
+-            )?;
+-        } else {
+-            let matches = fitted["arms"]
+-                .as_array()
+-                .ok_or("missing fit arms")?
+-                .iter()
+-                .filter(|r| {
+-                    r["arm"] == arm.arm
+-                        && r["seed"] == arm.seed
+-                        && r["bundle_sha256"] == arm.bundle.sha256
+-                })
+-                .count();
+-            need(matches == 1, "unfitted or substituted cold bundle")?;
+-        }
++        let name = format!("{}-{}.uorpw", arm.seed, arm.train_arm.label());
+         need(
+-            b.mode().label()
+-                == if arm.arm == "exposed" {
+-                    "exposed"
+-                } else {
+-                    "masked"
+-                },
+-            "bundle mode differs",
++            fit_pin(&name)? == arm.parent_bundle,
++            "bundle is not the sealed parent for its training seed and arm",
+         )?;
+-        bundles.push(b);
++        let matches = fitted["arms"]
++            .as_array()
++            .ok_or("missing fit arms")?
++            .iter()
++            .filter(|r| {
++                r["arm"] == arm.train_arm.label()
++                    && r["mode"] == arm.train_arm.label()
++                    && r["seed"] == arm.seed
++                    && r["bundle"] == name
++                    && r["bundle_bytes"] == BUNDLE_BYTES
++                    && r["bundle_sha256"] == arm.parent_bundle.sha256
++            })
++            .count();
++        need(matches == 1, "unfitted or substituted crossed parent")?;
++        bundles.push(verified_cross(
++            &arm.parent_bundle.read()?,
++            &arm.bundle.read()?,
++            arm.train_arm,
++            arm.serve_mode,
++            &state,
++            &tok,
++        )?);
+     }
++    Ok((input, bundles))
++}
++
++pub fn preflight(go_path: &str, go_sha: &str) -> Result<()> {
++    let (_, go) = read_go(go_path, go_sha)?;
++    let (input, bundles) = prepare(&go)?;
++    println!(
++        "Preflight verified {} blind prompts and {} crossed cells against sealed fit {}",
++        input.rows.len(),
++        bundles.len(),
++        go.fit_members.sha256
++    );
++    Ok(())
++}
++
++pub fn released_cold(go_path: &str, go_sha: &str, fit_path: &str, fit_sha: &str) -> Result<()> {
++    let start = Instant::now();
++    let (go_bytes, go) = read_go(go_path, go_sha)?;
++    let review_bytes = Pin {
++        path: fit_path.into(),
++        sha256: fit_sha.into(),
++    }
++    .read()?;
++    let review: Fit = serde_json::from_slice(&review_bytes)?;
++    need(
++        review.schema == "uor-r4.4419-physical-cross-cold-fit/1"
++            && review.verdict == "FIT"
++            && review.go_sha256 == go_sha
++            && !review.reviewer.trim().is_empty()
++            && !review.reviewer.eq_ignore_ascii_case(go.author.trim()),
++        "crossed replay needs an independent FIT for this exact GO",
++    )?;
++    let (input, bundles) = prepare(&go)?;
+     let context = CudaContext::new(0)?;
+     let (name, uuid, sm) = context.identity()?;
+     need(
+@@ -350,11 +448,7 @@
+             bundle.reader(),
+             &input,
+         )?;
+-        let mode = if arm.arm == "exposed" {
+-            Mode::SourceExposed
+-        } else {
+-            Mode::SourceMasked
+-        };
++        let mode = arm.serve_mode.device();
+         let mut histories: Vec<_> = input.rows.iter().map(|r| r.prefix.clone()).collect();
+         let mut emitted = vec![Vec::<u16>::new(); input.rows.len()];
+         let mut steps = vec![Vec::<Value>::new(); input.rows.len()];
+@@ -402,11 +496,8 @@
+                     "physical prior winner differs",
+                 )?;
+                 need(
+-                    arm.arm != "frozen" || usize::from(token) == first,
+-                    "zero writer changed the frozen winner",
+-                )?;
+-                need(
+-                    (arm.arm == "exposed" && decisions[j] == 1) || w.applied_carry == w.carry_code,
++                    (arm.serve_mode == WriterMode::Exposed && decisions[j] == 1)
++                        || w.applied_carry == w.carry_code,
+                     "masked or absent source changed the effective carry",
+                 )?;
+                 steps[i].push(json!({"offset":offset,"prefix_sha256":prefix_digest(&histories[i]),
+@@ -421,8 +512,9 @@
+         for (i, row) in input.rows.iter().enumerate() {
+             let r = &routes[i];
+             let address=r.address.map(|[position,token_id,same_id_ordinal]|json!({ "position":position,"token_id":token_id,"same_id_ordinal":same_id_ordinal }));
+-            let output = json!({"schema":"uor-r4.4418-source-writer-cold/1","id":row.id,"arm":arm.arm,"seed":arm.seed,
+-                "bundle_sha256":arm.bundle.sha256,"prefix_ids":row.prefix,"user_bounds":[row.user.start,row.user.end],
++            let output = json!({"schema":"uor-r4.4419-source-writer-cross-cold/1","id":row.id,"seed":arm.seed,
++                "train_arm":arm.train_arm,"serve_mode":arm.serve_mode,
++                "bundle_sha256":arm.bundle.sha256,"parent_bundle_sha256":arm.parent_bundle.sha256,"prefix_ids":row.prefix,"user_bounds":[row.user.start,row.user.end],
+                 "route":{"kind":r.decision,"address":address,"source_carry_code":r.source_carry},
+                 "election":{"best_score":r.best_score,"best_index":r.best_index,"top_ties":r.top_ties},
+                 "emitted":emitted[i],"stop":if emitted[i].last()==Some(&1){"eos"}else{"cap"},"steps":steps[i]});
+@@ -431,8 +523,9 @@
+         }
+     }
+     write_new(&go.out.join("gpu-generations.jsonl"), &captures)?;
+-    let info = json!({"schema":"uor-r4.4418-physical-replay/1","uuid":hex::encode(uuid),"sm":sm,
+-        "turns":80,"cap":CAP,"physical_cuda":true,"fit_members":go.fit_members,"cubins":{"p4":hex::encode(Sha256::digest(include_bytes!(env!("P4_QUAL_CUBIN")))),"lexical":env!("LEXICAL_CUBIN_SHA"),"source":env!("SOURCE_ENTRY_CUBIN_SHA")},"fit_result":go.fit_result,"binary":go.binary,"stage_members":go.stage_members,
++    let info = json!({"schema":"uor-r4.4419-physical-cross-replay/1","uuid":hex::encode(uuid),"sm":sm,
++        "turns":input.rows.len()*bundles.len(),"cap":CAP,"updates":0,
++        "prior_fit_uuid":FIT_UUID,"elapsed_ms":start.elapsed().as_millis(),"physical_cuda":true,"fit_members":go.fit_members,"cubins":{"p4":hex::encode(Sha256::digest(include_bytes!(env!("P4_QUAL_CUBIN")))),"lexical":env!("LEXICAL_CUBIN_SHA"),"source":env!("SOURCE_ENTRY_CUBIN_SHA")},"fit_result":go.fit_result,"binary":go.binary,"stage_members":go.stage_members,
+         "artifact_sha256":ARTIFACT,"state_sha256":STATE,"tokenizer_sha256":go.tokenizer.sha256,
+         "blind_sha256":PACKET,"captures_sha256":hex::encode(Sha256::digest(&captures))});
+     write_new(
+@@ -455,3 +548,62 @@
+     write_new(&go.out.join("members.sha256"), manifest.as_bytes())?;
+     Ok(())
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use uor_r4_integer::p4_source_entry::Head;
++    use uor_r4_integer::p4_source_writer::Mode as BundleMode;
++
++    #[test]
++    fn only_the_mode_and_digest_can_change() {
++        let state = [3; 32];
++        let tokenizer = [5; 32];
++        let mut reader = Box::new([0; 32768]);
++        reader[241] = -17;
++        let mut writer = [0; 256];
++        writer[35] = 19;
++        let masked = Bundle::new(Head::from_words(reader.clone()), writer, BundleMode::Masked)
++            .encode_bound(&state, &tokenizer);
++        let exposed = Bundle::new(
++            Head::from_words(reader.clone()),
++            writer,
++            BundleMode::Exposed,
++        )
++        .encode_bound(&state, &tokenizer);
++        let check = |other: &[u8]| {
++            verified_cross(
++                &masked,
++                other,
++                WriterMode::Masked,
++                WriterMode::Exposed,
++                &state,
++                &tokenizer,
++            )
++        };
++        assert!(check(&exposed).is_ok());
++        assert!(check(&masked).is_err());
++        let mut damaged = exposed.clone();
++        damaged[BUNDLE_BYTES - 1] ^= 1;
++        assert!(check(&damaged).is_err());
++
++        for (reader_index, writer_index) in [(Some(241), None), (None, Some(35))] {
++            let mut changed_reader = reader.clone();
++            let mut changed_writer = writer;
++            if let Some(index) = reader_index {
++                changed_reader[index] ^= 1;
++            }
++            if let Some(index) = writer_index {
++                changed_writer[index] ^= 1;
++            }
++            let changed = Bundle::new(
++                Head::from_words(changed_reader),
++                changed_writer,
++                BundleMode::Exposed,
++            )
++            .encode_bound(&state, &tokenizer);
++            assert!(Bundle::decode_bound(&changed, &state, &tokenizer).is_ok());
++            assert!(check(&changed).is_err());
++        }
++    }
++}

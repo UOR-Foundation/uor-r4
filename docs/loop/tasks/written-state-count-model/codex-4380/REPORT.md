@@ -1,0 +1,42 @@
+# Cross-shard exact-count fitting on Wick
+
+## What did not work
+
+[codex] The first CUDA shard binary failed the native instruction review. Although the source used unsigned integer division, the compiler emitted two conversion/reciprocal/conversion sequences in the merge-sort kernel. No TRAIN fit ran on that binary. Replacing the power-of-two division and remainder with shifts and masks removed those instructions. The reviewed four-kernel-program build then passed a fail-closed disassembly check and repeated the finite run. The registered real pilot verified vote conservation and client parity. Its four short reads all reached the eight-token cap. The experiment did not grade conversation quality or exact replies through EOS on real prompts. [Independent FIT](FIT.md) · [Pre-run release](GO.md)
+
+## What changed
+
+[codex] A bounded AOT CUDA sorter now emits complete per-shard counts for each exact original-ID suffix and candidate successor. A streaming host merge routes same-key contributions into GPU reduction batches. The GPU sums the u64 counts and elects the highest-support candidate for each complete suffix, using the lowest original ID to break ties. Only then does the host select rows under the 4379 fixed byte policy. The packed table is the same UORESC01 format consumed by the independently implemented physical CUDA and portable Rust readers. No changes to the geometric writer. [Shard](shard/README.md) · [Merge](merge/README.md)
+
+[codex] On the hand-constructed check, the two shards elected IDs 50000 and 50001, with four votes apiece. ID 60000 had three votes in each. Global fitting correctly emitted 60000 with support six at offset zero, then original EOS ID 1 with support six. Raw counts and both packed tables matched after reversing the inputs and combining the histories into one shard. A separate physical 130-file test exercised two merge levels, a full u16 successor alphabet, overflow refusals and exact output through EOS. [Finite checks](evidence/finite.txt)
+
+## Measurements
+
+[codex] We pinned and reconstructed all original parent chunk boundaries, the seed and schedule, target ID ledger, complete adaptation histories and supervision masks. The registered pilot consumed the first 256 historical chunks and all 178 adaptation histories, totaling 237,932 original IDs and 65,681 supervised targets. Two parent shards and six adaptation shards emitted 554,891 eligible updates into 397,362 shard-local cells. Global summation produced 376,613 distinct suffix/successor cells and 332,480 winning suffix rows. A separate 2+2-history slice checked every one of its 4,436 global cells against an independent reconstruction of the original IDs. Its 396-byte pruned and 200,830-byte unpruned tables each matched the 4379 packer byte for byte. [Per-order mass](evidence/global.tsv) · [Original input bindings](input/README.md)
+
+| [codex] Pilot arm | Table ceiling | Actual table | Retained rows | Tokenizer and manifest | Total deployed | Merge wall |
+|---|---:|---:|---:|---:|---:|---:|
+| Tight | 524,288 B | 524,280 B | 17,572 | 265,751 B | 790,031 B | 0.16 s |
+| V3 asset envelope | 30,269,936 B | 18,352,804 B | 332,480 | 265,751 B | 18,618,555 B | 0.23 s |
+
+[codex] The larger arm kept every available pilot winner and left 11,917,132 bytes of the 30,535,687-byte V3 envelope unused. The fitted set cannot yet support an equal-deployed-size comparison. Neither arm uses padding. The tokenizer occupies 265,393 bytes, the canonical manifest 358 bytes. The eight shard processes took 0.86 s in summed elapsed process time and wrote 19,901,260 bytes. Merge timings include CUDA initialization and host work. The larger merge also wrote 19,350,455 bytes of raw global cells for the independent mass check. Device transfer and computation within the two merge processes took 2,191 and 2,326 microseconds, respectively. Peak explicit GPU allocation was 556,511 bytes for any pilot shard and 3,407,880 bytes for the reducer. The larger merge's host peak RSS was 237,104 KiB. Driver and context memory are separate. Hashing, materialization, independent verification, and cold reads fall outside those process timings. Wick RTX 4090, zero rental charges. [Per-operation costs](evidence/measurements.tsv) · [Merge records and asset hashes](evidence/pack.txt)
+
+[codex] Four cold Rust/CUDA traces agreed at every self-fed step on the effective order, selected ID, support and stop cause. Both arms used the same first 64 original IDs of the first historical chunk and first adaptation history. With all pilot rows retained, the parent read used order 64 at all eight steps, and the adaptation read used orders 2 to 8. With the tighter table those ranges were 1–8 and 1–4. These prefixes were selected for parity before fitting. No fresh-chat or held evaluation ran. [Trace orders and identities](evidence/cold.tsv)
+
+## Checks run at the head
+
+[codex] Independent physical review decoded the repaired shard, merge, emitter and replay binaries, and checked 3,456 instructions. The same scanner rejected the original shard at its floating operations. Synthetic tests exercise mask holes, history resets, high IDs, globally winning local losers, reordering, arbitrary complete-history partitioning, ties, bounded pruning, hardlink aliases and malformed/overflowing records. Three deliberate input-inventory changes were refused before model dispatch. The small slice cross-check covered each shard, the complete global map and serialized oracle parity at both budgets. The actual pilot checked per-order global vote totals against raw input positions. The original-data intake reproduced its complete selected streams under 16,384 and 32,768 row boundaries. [Sheet](SHEET.md) · [Instrument](reference.rs) · [Pilot recipe](pilot.sh) · [Restoration](RESTORE.md)
+
+## Skills used
+
+[codex] The native-space-cycle skill guided integer state identity, source-to-device instruction review, exact candidate counts and cold serialized parity. The count comparator provides a reference for evaluating the persistent geometric model.
+
+## Still open
+
+[codex] The full ledger has 100,051,587 supervised targets and 840,187,294 eligible updates. Replaying its validated chunk lengths at 32,768 rows per shard gives exactly 3,078 parent shards and six adaptation shards. This fits the 4,096-input limit and requires 25 intermediate groups at fan-in 128 followed by a final merge. If the two measured parent shard processes are representative at 0.11 s each, their sequential full parent stage would take approximately 5.6 minutes. Two adjacent TRAIN batches give weak timing coverage. Real cold ZFS throughput, two-level global merge time, large retention heaps, checksums and full-job latency remain unmeasured. With no shard deduplication at all, one binary count record per eligible update would require at most 34,512,489,804 bytes for the uncompressed first-level cell files. The same bound applies to the total records written to first-pass intermediate streams, since exact grouping only reduces duplicate counts. Budget scratch for both levels plus inputs, receipts, artifact and any diagnostic output. [Exact input sizing](scale.sh) · [Exposure by tier](../codex-4379/evidence/eligible.tsv)
+
+[codex] The next unit should release one full matched TRAIN fit with resumable per-shard hashes, count-mass verification, the canonical manifest and real deployed-byte accounting. Reuse the previously registered V3 checkpoint, ordinary tokenizer/role serialization and released source-conditioned conversation pairs. Compare self-fed answers through EOS, first wrong original ID, decode/context throughput and count backoff. The current pilot makes this run feasible to schedule. It supplies neither the full count artifact nor evidence that persistent geometry beats counts. Preserve the previous release condition for the unopened 26-pair panel and official held material. [Comparator intake](../../end-to-end-integration/codex-4375/COUNT-COMPARATOR.md) · [Evaluation release](../../end-to-end-integration/codex-4371/SHEET.md)
+
+## Plain summary
+
+[codex] Votes survived partitioning and budgeted packing on real training records. The small independently checked slice produced exactly the same saved bytes as the slower reference. Increasing the byte allowance recovered longer contexts on the tested training prefix. A full matched fit and identical ordinary-client conversations are now the decision-bearing comparison.

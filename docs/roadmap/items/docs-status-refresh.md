@@ -23,7 +23,7 @@ On 30 Oct the owner assigned Kimi the follow-up: "Please make sure the documenta
 
 **Historical gaps at item start.**
 
-- **M1 closed after the 29 Oct refresh.** #2029 and claude-211 record two saved integer artifacts passing all six bars, but the README, root roadmap, book, milestone cache, status figures, crate READMEs and Studio text still carry earlier states. The older `m1-close-grade.json` covers bars (a)–(e); claude-211's `panel-score.json` and REPORT supply bar (f), and both parts belong in the cancel probe.
+- **M1 closed after the 29 Oct refresh.** #25 and claude-211 record two saved integer artifacts passing all six bars, but the README, root roadmap, book, milestone cache, status figures, crate READMEs and Studio text still carry earlier states. The older `m1-close-grade.json` covers bars (a)–(e); claude-211's `panel-score.json` and REPORT supply bar (f), and both parts belong in the cancel probe.
 - **Current pages and tracker inputs mix dates and model paths.** K16's dated negative is sometimes presented as the current best; the saved discrete M1 model is conflated with the separate float-trained FBS trunk; `m1-close-saved-model` still says five bars and `m1-heldout-phrasing-transfer` still says M1 stays open.
 - **The previous refresh left named negatives and holds.** Two book links from `docs/research/notebook/m4-serving.md` were already broken; `docs/mechanisms/exact-memory.md` and `object-store.md` were held for antigravity-113 and are excluded here. `docs/integration/current-state.md` is a dated log, not a page to rewrite.
 - **Generated state needs its own delivery path.** `STATE.md`, `HANDOFF.md` and `docs/roadmap/README.md` must follow their committed inputs through the render workflow, not be hand-edited in a lab PR.
@@ -41,7 +41,7 @@ On 30 Oct the owner assigned Kimi the follow-up: "Please make sure the documenta
 
 The following delivery steps are retained as the original work plan. The November 17 [closure report](../../loop/tasks/docs-status-refresh/codex-20/REPORT.md) records their completion.
 
-- **Completed:** scope PR #3431 merged, #3380 was reopened, and roadmap sync ran; sync does not itself reopen closed issues. The facts sheet was then written from #2029, claude-211 and the latest merged REPORTs before public prose changed.
+- **Completed:** scope PR UOR-Foundation/uor-r4#3431 merged, #185 was reopened, and roadmap sync ran; sync does not itself reopen closed issues. The facts sheet was then written from #25, claude-211 and the latest merged REPORTs before public prose changed.
 - Inventory living pages and edit them in coherent front-door, book, figure and tracker commits. Do not race Claude's active research, antigravity-113's two held mechanism pages, or a competing documentation draft.
 - The content PR may include a roadmap preview generated from its proposed item sources by `cargo run -q --locked -p xtask -- roadmap render`. After merge, synchronize the live issues from fresh `main`, rerun the renderer, and compare the generated roadmap and live issue fields with the merged sources.
 
@@ -55,6 +55,6 @@ The following delivery steps are retained as the original work plan. The Novembe
 ## Sources
 
 - The owner's words of 29 and 30 Oct 2026 (quoted above).
-- Closed M1 #2029; `docs/labs/m1-close-saved-model/evidence/m1-close-grade.json` for bars (a)–(e); `docs/labs/m1-heldout-phrasing-transfer/evidence/panel-score.json` and `docs/loop/tasks/m1-heldout-phrasing-transfer/claude-211/REPORT.md` for bar (f).
+- Closed M1 #25; `docs/labs/m1-close-saved-model/evidence/m1-close-grade.json` for bars (a)–(e); `docs/labs/m1-heldout-phrasing-transfer/evidence/panel-score.json` and `docs/loop/tasks/m1-heldout-phrasing-transfer/claude-211/REPORT.md` for bar (f).
 - Latest merged end-to-end evidence, including `docs/loop/tasks/one-model-end-to-end/claude-220/REPORT.md`, with claude-219 as its precursor, `docs/loop/tasks/point-key-integer/claude-222/REPORT.md` for the synthetic integer implementation, `docs/loop/tasks/point-key-integer/claude-224/REPORT.md` for the panel decode and grade, `docs/loop/tasks/infra-loop-harness/claude-225/REPORT.md` plus `docs/roadmap/items/integer-retention-rates.md` for the retention prerequisite, `docs/loop/tasks/integer-retention-rates/claude-226/REPORT.md` for its implementation, `docs/loop/tasks/integer-retention-rates/claude-227/REPORT.md` for the passing GPU parity, `docs/loop/tasks/point-key-integer/claude-228/REPORT.md` for the run instruments, `docs/loop/tasks/point-key-integer/claude-229/REPORT.md` for the row-0 instrument fault, `docs/loop/tasks/infra-loop-harness/claude-230/REPORT.md` plus `docs/roadmap/items/integer-nearest-readout.md` for the readout repair, and `docs/loop/tasks/integer-nearest-readout/claude-231/REPORT.md` for its implementation, and `docs/loop/tasks/integer-nearest-readout/claude-232/REPORT.md` for the parity MISS and remaining layer-by-layer localization.
 - `xtask/src/figures.rs`, `xtask/src/figures_charts.rs`, `xtask/src/figures_math.rs` and `docs/harness/milestones.json`.

@@ -1,0 +1,24 @@
+{
+  "unit": 4385,
+  "lab": "codex",
+  "decision": "paired-credit-train-only",
+  "gpu_uuid": "GPU-67337732-4b39-4160-1384-9dd0c4730815",
+  "pod": "vast-63093387",
+  "script_sha256": "7bb072344e646ede81577bb9b4ad81525b118596a77c19689b9de36904b5c261",
+  "members_sha256": "14e7e5d9565858bb02a0439ab2842beac89bcc81236d93c99744df87acece597",
+  "review_sha256": "187ec13835b6e0156e3a4347db10aac3c54fa252856edc96b0f728e629a37cba",
+  "sheet_sha256": "d0135dc775da942480939834fdd4e66f3555d646bed5b343c1c6d5f342368816",
+  "reviewed_head": "54d2e9a0807f4a0c03848cb44a7dc7410dfb7d2b",
+  "decision_at": "2026-11-28T23:32:19Z",
+  "lease": "codex/credit4385",
+  "pairs": 123,
+  "opportunities_per_head": 492,
+  "arms": [
+    "stock-aligned",
+    "stock-exchanged",
+    "partner-aligned",
+    "partner-exchanged",
+    "frozen"
+  ],
+  "scope": "Registered single-turn positive TRAIN source-credit comparison only."
+}

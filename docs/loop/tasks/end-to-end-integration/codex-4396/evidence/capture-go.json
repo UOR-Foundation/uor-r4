@@ -1,0 +1,24 @@
+{
+  "schema": "uor-r4.4396-eval/1",
+  "lab": "codex",
+  "decision": "GO for frozen capture only under the signed capture and observer FIT on idle Wick SM89. No fitting. Seal capture before grading.",
+  "fit_at_capture_sha256": "4391f81dd67b892de2f29485760a009ac6a99ae646863d6624019d201817ea91",
+  "sheet_sha256": "1ef47baeb7c5668ec1f0696776db74386c82b53ec6dbe43b0ff3b4daf307ca69",
+  "runner_sha256": "700d7b77738cb3888a891d84201b4d6e3a9fe18289987822d6909d119d05cb5e",
+  "projection_sha256": "5c8e1657f30948f84e0d67e75a9bca7210e8500e3032ff513281b85be5f35efb",
+  "roster_sha256": "02624783424482b8ef8e6040a57e3f63347d50fb08e5bea739f9b672e0e305ca",
+  "candidate_ids_sha256": "ac6f5881baf734d4f960c0c81eaaf4b87252edf55f374141a107d406f3228e03",
+  "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5",
+  "observer_sha256": "67d5975f8f1a2bc28cae1d51c0eee25a83ec05d5164f9f3cf5cb138475b95144",
+  "observer_driver_sha256": "3af955aad1fb81fad025b2d9a0114f69ff463d9efc0392c9cc7c2bce628bb282",
+  "physical_sha256": "877d0b5cbf59b2912c107141ca182ca2ad388a8b86bd823925c6e9f8318780fc",
+  "client_sha256": "877d0b5cbf59b2912c107141ca182ca2ad388a8b86bd823925c6e9f8318780fc",
+  "chat_sha256": "67b0d5b04f3e789f30eb9fb6313a23f0631733d7f0c5d3c170d569d66f418005",
+  "count_sha256": "c16968d1d585c7cf6f71feea568e99812df7a14ef8f093c4ef26e07298a11da6",
+  "gpu_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "checkpoints": {
+    "frozen": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+    "true": "8c3b7f8fd6488b79e96c3076b1b71d5a9c31f2c463e6e4cd2703127558be414f",
+    "exchanged": "e1d55b0f9c559d40f5242023a14ada3aff05fda7ad31cadc2d60c1f65735e8a6"
+  }
+}

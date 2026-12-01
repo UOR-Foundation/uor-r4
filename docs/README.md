@@ -81,6 +81,6 @@ In early November the separate FBS trunk was tested on controlled conversations.
 - The repository front page: [README](../README.md).
 - The rules: [CHARTER](../CHARTER.md).
 - The one plan: [PLAN.md](../PLAN.md); live tracker
-  [#2028](https://github.com/UOR-Foundation/uor-r4/issues/2028).
+  [#24](https://github.com/R4-Laboratories/uor-r4/issues/24).
 - Code: the active model crate [`crates/uor-r4-discrete`](../crates/uor-r4-discrete/README.md) and the
   integer serving crate [`crates/uor-r4-integer`](../crates/uor-r4-integer/README.md).

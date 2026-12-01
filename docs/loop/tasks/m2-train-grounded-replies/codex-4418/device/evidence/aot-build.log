@@ -1,0 +1,10 @@
+cargo:rerun-if-changed=../../../../../../crates/uor-r4-integer/src/discrete_d11.rs
+cargo:rerun-if-changed=../../../../../labs/m1-d11-artifact-scorer/instrument/src/kernel_core.h
+cargo:rerun-if-changed=../../antigravity-17/p4-qual/src/cuda.rs
+cargo:rerun-if-changed=../../antigravity-17/p4-qual/src/p4_kernels.cu
+cargo:rerun-if-changed=../../../../../../crates/uor-r4-discrete/src/kn_score_division.cuh
+cargo:rerun-if-changed=src/lexical.cu
+cargo:rerun-if-env-changed=NVCC
+cargo:rerun-if-env-changed=LEXICAL_CUDA_ARCH
+cargo:rustc-env=P4_QUAL_CUBIN=/tmp/uor4418-aot.V7rQumt4/out/p4.sm_89.cubin
+cargo:rustc-env=LEXICAL_CUBIN=/tmp/uor4418-aot.V7rQumt4/out/lexical.sm_89.cubin

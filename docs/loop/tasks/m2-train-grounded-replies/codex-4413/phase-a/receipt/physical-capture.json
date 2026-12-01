@@ -1,0 +1,19 @@
+{
+  "schema": "uor-r4.kv-finite-physical-capture/1",
+  "scope": "real-wick-device",
+  "exit_code": 0,
+  "command": "synthetic-device",
+  "device": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "sm": [
+    8,
+    9
+  ],
+  "stdout": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-gradient-run-XKK1zs1a/synthetic-device.stdout.json",
+    "sha256": "2a20cc8ed693bdc964c9ff5afb62b6fe586fff638b2647289530ffe0c455abe7"
+  },
+  "driver": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-kv-omission-aot.VGc3lgec/driver/target/release/v4-kv-omission-qualifier",
+    "sha256": "f62d025ed05c934b3eb8394dcab42b11caf497dca341f032e3632086c48a8c53"
+  }
+}

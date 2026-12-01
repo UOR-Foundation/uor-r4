@@ -1,0 +1,58 @@
+{
+  "full_file": "kv-ptr-replay-A.json (sha256 in pool-A-full.sha256, kept on Wick ~/work/claude/c459/gate0c/run1)",
+  "artifact_bytes": 21808198,
+  "cap": 48,
+  "checkpoint_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "copy_gate": {
+    "fact_step_mean_g": 24793,
+    "fact_steps": 512,
+    "fact_steps_on_expected_path": 512,
+    "fact_turns_scored": 512,
+    "frame_step_mean_g": 20913,
+    "frame_steps": 7808
+  },
+  "copy_pointer": {
+    "b_q14": [
+      10297
+    ],
+    "dim": 1024,
+    "w_max_abs": 8396,
+    "w_nonzero": 1024
+  },
+  "cpu_ms": 120238,
+  "cpu_steps": 66016,
+  "data_sha256": "e294e630e655c69be32b6bf094255550651f25fbbdfde3e47abee20bec7f5e5d",
+  "decode_ns": 11053044209,
+  "decode_tok_per_s_x1000": 752733,
+  "decode_tokens": 8320,
+  "eos_count": 1024,
+  "fact_hits": 512,
+  "fact_mass_q15_mean_at_fact_step": 32738,
+  "fact_mass_steps": 512,
+  "fact_pairs_both_exact": 256,
+  "fact_turns": 512,
+  "forced_fact_step": {
+    "argmax_is_expected": 512,
+    "mean_fact_mass_q15": 32738,
+    "mean_g": 24793,
+    "turns": 512
+  },
+  "gpu": null,
+  "has_read": true,
+  "limit": 512,
+  "o_gain": {
+    "dim": 1024,
+    "max_abs_q12": 796,
+    "mean_abs_q12": 296,
+    "nonzero": 1024
+  },
+  "pairs": 256,
+  "partner_hits": 512,
+  "partner_pairs_identical_exact": 256,
+  "replay_digest": "4d10dd766ab1468ec65b3a2203fbce1b064c6c6790023a1f17468056eeb075cb",
+  "split": "A",
+  "threads": "one: the prepared path runs on the calling thread",
+  "unit": "claude-459",
+  "what": "gate0b-replay",
+  "misses": []
+}

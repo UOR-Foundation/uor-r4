@@ -1,0 +1,7 @@
+# [codex] Finite native and physical checks before real data
+
+[codex] The shared table must give the native signed-axis action on all 16×16 source/current root pairs. Each row must permute the orbit. Anchor source must be identity and applying to anchor current must recover the source. Check independent packed-nibble order. The narrow ordinary client and trainer must consume the same source and table. Reject a stale/wrong absolute site, token or ordinal before exposing its carry, and a mismatched base state/tokenizer or corrupted attachment.
+
+[codex] On physical SM89 use planted, independently expected source, NoSource, inconclusive and masked cases. Include duplicate IDs at different original addresses, a nonzero source carry and distinct current carry, tie/lowest-ID law, EOS, a candidate outside the prompt, and a history of more than one self-fed token. Compare raw effective carries, slots, scores, strongest rival, predicted original ID and the actual signed words changed by the update, then deserialize the packed artifact and compare the resulting election. A planted realizable non-top token must win after the native update. Check a diagnostic read that the masked arm preserves raw source evidence and changes no effective carry. Device failure closes only the instrument. No real fit until the physical fixture passes on the source-pinned release.
+
+[codex] Physical execution requires a separate independent FIT over actual binaries, inputs, driver architecture and scope. This registration does not authorize a CPU model substitution.

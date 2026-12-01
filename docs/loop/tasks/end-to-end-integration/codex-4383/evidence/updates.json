@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "aligned",
+    "attempted": 492,
+    "accepted": 485,
+    "changed_gate_word_updates": 427162,
+    "native_hinge_before_updates": 171638055081,
+    "native_hinge_after_accepted_updates": 168445109419,
+    "sum_candidate_hinge": 168445109419,
+    "candidate_loss_increases": 0,
+    "changed_query_picks": 46,
+    "pass": [
+      {
+        "pass": 1,
+        "accepted": 243
+      },
+      {
+        "pass": 2,
+        "accepted": 242
+      }
+    ]
+  },
+  {
+    "arm": "exchanged",
+    "attempted": 492,
+    "accepted": 484,
+    "changed_gate_word_updates": 425466,
+    "native_hinge_before_updates": 172040464723,
+    "native_hinge_after_accepted_updates": 168845059572,
+    "sum_candidate_hinge": 168845059572,
+    "candidate_loss_increases": 0,
+    "changed_query_picks": 45,
+    "pass": [
+      {
+        "pass": 1,
+        "accepted": 242
+      },
+      {
+        "pass": 2,
+        "accepted": 242
+      }
+    ]
+  }
+]

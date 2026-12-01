@@ -808,6 +808,7 @@ mod tests {
             config: config.clone(),
             train: binding(config.train.clone(), 60000),
             dev: binding(config.dev.clone(), 400),
+            parent_checkpoint_sha256: None,
         };
         assert_eq!(corpus::sha256(&encode(&lineage)?), OLD_LINEAGE);
         // A serialized metadata sentinel, not initialized model state or a host model.

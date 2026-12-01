@@ -1,0 +1,25 @@
+warning: function `orbit_snap` is never used
+    --> crates/uor-r4-integer/src/discrete_d11.rs:1852:15
+     |
+1852 | pub(crate) fn orbit_snap(block: &[i32; 8], n: usize) -> usize {
+     |               ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `fbs_binder_summary` is never used
+    --> crates/uor-r4-integer/src/discrete_d11.rs:1899:15
+     |
+1899 | pub(crate) fn fbs_binder_summary(length: usize) -> Result<(usize, usize, u32)> {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: `uor-r4-integer` (lib test) generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests src/native_geometry.rs (/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-client.Bn3bYQhg/target/debug/deps/uor_r4_integer-52e0b2aff261afb4)
+
+running 3 tests
+test p4_source_writer::tests::source_address_checks_original_range_id_and_ordinal ... ok
+test p4_source_writer::tests::verified_source_includes_selected_token_and_mask_retains_route ... ok
+test p4_source_writer::tests::raw_bound_bundle_round_trips_signed_words_and_rejects_corruption ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.01s
+

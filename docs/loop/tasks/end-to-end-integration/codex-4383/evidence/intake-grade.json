@@ -1,0 +1,58 @@
+{
+  "fit_components_in_eligible_pairs": 18,
+  "fit_components_in_same_opening_id_pairs": 7,
+  "fit_pair_reasons_nonexclusive": {
+    "annotation_requires_contextual_leading_space": 81,
+    "missing_direct_source_on_one_or_both_sides": 2375,
+    "other_exact_text_mention_in_user_turn": 138,
+    "other_normalized_mention_in_user_turn": 139,
+    "other_whole_reply_id_sequence_in_user_turn": 119,
+    "published_impossible_unadjudicated": 2344,
+    "same_annotated_original_start": 14,
+    "same_direct_copy_original_start": 14
+  },
+  "fit_pairs": {
+    "both_published_positive": 474,
+    "eligible_different_opening_id": 362,
+    "eligible_overlapping_annotation_bytes": 4,
+    "eligible_pairs_with_0_questions_in_prior_4330_fit": 212,
+    "eligible_pairs_with_1_questions_in_prior_4330_fit": 159,
+    "eligible_same_lexical_opening_id": 7,
+    "eligible_same_opening_id": 9,
+    "eligible_supported_pairs": 371,
+    "graded_fit_pairs": 2818,
+    "rejected_fit_pairs": 2447,
+    "same_annotated_original_start": 14,
+    "same_direct_copy_original_start": 14
+  },
+  "fit_passages_in_eligible_pairs": 86,
+  "fit_passages_in_same_opening_id_pairs": 8,
+  "fit_question_denominator": 758,
+  "fit_question_reasons_nonexclusive": {
+    "annotation_requires_contextual_leading_space": 10,
+    "other_exact_text_mention_in_user_turn": 18,
+    "other_normalized_mention_in_user_turn": 18,
+    "other_whole_reply_id_sequence_in_user_turn": 15,
+    "published_impossible_unadjudicated": 432
+  },
+  "fit_questions": {
+    "direct_source_before_ambiguity": 316,
+    "eligible_supported_questions": 295,
+    "published_impossible": 432,
+    "published_positive": 326
+  },
+  "fit_questions_in_eligible_pairs": 287,
+  "format": "codex-4383-fit-grade-v1",
+  "input_freeze_sha256": "661d5a14219f18a1693554f354a5ef8430048e1094efb15b5bf524fdba6000bd",
+  "internal_reserve_annotation_access": false,
+  "internal_reserve_grade": "NOT_RUN",
+  "members": {
+    "fit-rows.jsonl": "a31a31ad93db3ab0bfb74dd8cfabb21687b9e59da2c9d8800f1c6fe5be096e16",
+    "ordinary-messages.jsonl": "3e867f85e9fd569862fa663cc6dba640b321f8734d996f41061565df846f326e",
+    "pairs.jsonl": "1d84417bf0ad7ab2e7e4d83f0327576edee44a2e387c4cb05e546bc3ae8d3b22",
+    "questions.jsonl": "c3bb6a0d086fcbbee8168a6ad754263b59b5facf22b46ecac485537bb563dec7"
+  },
+  "official_dev_access": false,
+  "prior_26_pair_reserve_access": false,
+  "prior_article_reserve_access": false
+}

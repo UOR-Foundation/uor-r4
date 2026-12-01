@@ -1,0 +1,14 @@
+{
+  "schema": "uor-r4.4415-frequency-finite-fit/1",
+  "scope": "synthetic-frequency-fixtures-only",
+  "disposition": "PASS",
+  "reviewer": "codex/panel4410",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-finite-release.JGEyXy3Z/GO.json",
+    "sha256": "e6a2a3f25f4c34066d537ee4af6205cf750bdd0d8965143fcadab972d8669338"
+  },
+  "members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-finite-v2.kXLpehfx/members.sha256",
+    "sha256": "20f70a8074c0c96ee6e53608383276a1e8458271a00562abb6fe43963056d791"
+  }
+}

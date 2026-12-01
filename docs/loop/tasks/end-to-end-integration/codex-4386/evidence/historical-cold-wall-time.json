@@ -1,0 +1,7 @@
+{
+  "rows": 222,
+  "nearest_rank_p50_ns": 682345893,
+  "nearest_rank_p95_ns": 890929243,
+  "max_ns": 1052508095,
+  "min_ns": 502267070
+}

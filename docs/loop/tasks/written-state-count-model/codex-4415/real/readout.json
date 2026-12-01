@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "frequency-additive",
+    "replies": 12,
+    "steps": 384,
+    "steps_overriding_prior": 0,
+    "openings_overriding_prior": 0,
+    "distinct_openings": 1,
+    "openings_matching_reference_space": 0,
+    "openings_with_positive_count": 6,
+    "opening_count_range": [
+      0,
+      16
+    ],
+    "max_opening_prior_deficit_q48": 0,
+    "natural_eos": 0
+  },
+  {
+    "arm": "frequency-count-first",
+    "replies": 12,
+    "steps": 384,
+    "steps_overriding_prior": 383,
+    "openings_overriding_prior": 12,
+    "distinct_openings": 3,
+    "openings_matching_reference_space": 0,
+    "openings_with_positive_count": 12,
+    "opening_count_range": [
+      272,
+      296
+    ],
+    "max_opening_prior_deficit_q48": 237227529232717,
+    "natural_eos": 0
+  }
+]

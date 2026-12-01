@@ -1,0 +1,10 @@
+{
+  "w_boundary_stops": 17,
+  "a_empty": 0,
+  "a_off": 0,
+  "b_on_next": 17,
+  "b_gate_open": 17,
+  "w_cursor_live_steps": 571,
+  "reading": "B",
+  "b_sub": "gate open, head wins"
+}

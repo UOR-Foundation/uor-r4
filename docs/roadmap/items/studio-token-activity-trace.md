@@ -37,12 +37,12 @@ The project's evidence and contribution rules apply. [Charter](../../../CHARTER.
 <details>
 <summary>Original report from 2026-11-02</summary>
 
-Lab: kimi. Owner-requested follow-up, separate from #3500 and #3569.
+Lab: kimi. Owner-requested follow-up, separate from #125 and #143.
 
 Build an auditable token timeline from real worker events, then an optional self-hosted 3D UOR activity visualization. Use actual token IDs/text, margins, generation/source identity, artifact SHA-256, and memory metadata. Do not simulate model thoughts, UOR activity for external APIs, or unavailable connections.
 
 Initial scope: real existing worker events, a native accessible timeline, explicit metadata-only export defaults, and a reduced-motion/2D fallback. Three.js may be pinned and self-hosted for the optional activity view; it is not an app framework.
 
-Richer actual address paths require a separate read-only engine-trace decision with bounded allocation and measured overhead. No engine change, production publish, OpenTelemetry content-hash execution IDs, or model-capability claim is part of this initial item. Execution IDs must be random; artifact hashes remain metadata. References #3569 without closing it.
+Richer actual address paths require a separate read-only engine-trace decision with bounded allocation and measured overhead. No engine change, production publish, OpenTelemetry content-hash execution IDs, or model-capability claim is part of this initial item. Execution IDs must be random; artifact hashes remain metadata. References #143 without closing it.
 
 </details>

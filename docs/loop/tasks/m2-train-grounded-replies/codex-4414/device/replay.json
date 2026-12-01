@@ -1,0 +1,42 @@
+{
+  "artifact_sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776",
+  "blind_sha256": "0ec8584fe02d24c859c917123689d4c9d4b2d3669dd3ed14dc09224e47131d9c",
+  "cap": 32,
+  "generations_sha256": "9d76d1aeea263ca36756bf5890ed3a6eebea692a7bbefa748eea80c65a773ae9",
+  "heads": [
+    {
+      "arm": "zero",
+      "bytes": 584,
+      "file": "zero.lex",
+      "sha256": "5c883501f58310706ac51165df7519e7b9e2435e863f7d71e7bc80ad22bad824"
+    },
+    {
+      "arm": "geometry-441400",
+      "bytes": 584,
+      "file": "geometry-441400.lex",
+      "sha256": "9f4ff201f971e83f09ab0f4410f10f8281061dc1812e1cec34067f36ae2dcc2f"
+    },
+    {
+      "arm": "ordered-441400",
+      "bytes": 584,
+      "file": "ordered-441400.lex",
+      "sha256": "ebd147031ea3baabef0d63c6be2b44aa390044342ff838a97d1e47938655262d"
+    },
+    {
+      "arm": "geometry-441401",
+      "bytes": 584,
+      "file": "geometry-441401.lex",
+      "sha256": "0d09badee33186a60dcfc77c515d55f930e2e2b1651906845a2059b3f79bf26f"
+    },
+    {
+      "arm": "ordered-441401",
+      "bytes": 584,
+      "file": "ordered-441401.lex",
+      "sha256": "7923686466ac9a6dc71478be3b2a52214e21f0b52f46f375322f33006ba033dc"
+    }
+  ],
+  "ordinary_self_fed_no_gold": true,
+  "p4_state_sha256": "368033364f68ec16523735adf71b036b56902c5a9e9a816e6146a85a2874e778",
+  "physical_cuda": true,
+  "schema": "uor-r4.4414-p4-device-replay/1"
+}

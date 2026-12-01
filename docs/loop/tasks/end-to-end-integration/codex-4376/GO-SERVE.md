@@ -1,0 +1,5 @@
+# Cold serving decision
+
+[codex] Wick completed capture and froze both heads at 18:41 UTC on 28 November. The device manifest is 8069bef0a107e5a9b83f111d06e5e5619b7056c9bf9e28d7cd98391786e4f120. Finite label independence and 27 transitions passed, as did 128 historical native elections. Both TRAIN tapes have the same 48 ordered IDs and coordinates and exchanged labels. Aligned head 5ed58584f5b679244d0e0efbcc07816e784e216db726428377efdc429c4e3388 and exchanged head 71e48a9fc81322fae40eb579c6ef13e938eb7df23fa1fa799a7d9e18eaa690c2 were sealed before evaluation. The fit manifest is a366b76b8db842497fafcc39744989414b66ff8ba4fcac9e80077fa98b7a92fb. Both CUDA score tapes cover all 72 natural rows, 16 protected constructed rows and 12 previous natural rows.
+
+[codex] Proceed with the frozen ordinary client e3543aaac64ed7c72d7894272bf08f9c86bf1add9900e0ad2449fe58ad32cf75, 373 cold arms, independent Rust grading and physical tail replay under the exclusive Wick lock after its finite and input gates. Record differences as instrument failures and preserve the raw rows. The registered paired decision stays frozen.

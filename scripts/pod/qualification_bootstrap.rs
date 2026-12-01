@@ -22,7 +22,7 @@ use std::{
 };
 
 const RUST_VERSION: &str = "1.97.1";
-const REPOSITORY: &str = "https://github.com/UOR-Foundation/uor-r4.git";
+const REPOSITORY: &str = "https://github.com/R4-Laboratories/uor-r4.git";
 type Result<T> = std::result::Result<T, String>;
 
 #[derive(Debug)]

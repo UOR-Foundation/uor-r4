@@ -1,0 +1,5 @@
+# uor-pod job by=codex/4418-writer-sm89 pod=vast-63229579 gpu=0 queued 2026-11-29T22:28:01Z
+# cmd: env -u LD_PRELOAD -u LD_LIBRARY_PATH '/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device-v3.mkdHxekE/uor-source-writer-device' released-writer-finite '/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release.YlXOXY1J/finite-go.json' '33865c485e2fb97c7bc826c98fba543f33240a3c1c22e0fcd391cd34af23aa65' '/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release.YlXOXY1J/finite-fit.json' '1c04775225ac0e4787f7e314c282d95806bdcbdbcb99dd9b400c155d2f869702'
+# start 2026-11-29T22:28:01Z (holding /root/gpu0.lock)
+Error: "finite source transport or learning control failed"
+# exit=1 end=2026-11-29T22:28:01Z

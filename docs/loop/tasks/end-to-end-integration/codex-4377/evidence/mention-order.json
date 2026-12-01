@@ -1,0 +1,19 @@
+{
+  "pairs": 16,
+  "first_mention_both_correct": 8,
+  "last_mention_both_correct": 8,
+  "by_order": [
+    {
+      "order": "rejection_first",
+      "pairs": 8,
+      "first": 0,
+      "last": 8
+    },
+    {
+      "order": "request_first",
+      "pairs": 8,
+      "first": 8,
+      "last": 0
+    }
+  ]
+}

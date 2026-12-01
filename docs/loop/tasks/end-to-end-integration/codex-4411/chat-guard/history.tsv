@@ -1,0 +1,8 @@
+4310-fit	e5b1c14eb96686b7fdee3f78bd70634f79b114e2912d5c53aca635c791edcc52	20261126-codex-s4-output/panel/fit.jsonl
+4310-held	d8630bf60f06cc65ff4b32732cf5b1b5aba2a2837008408a207e32b950d24ef0	20261126-codex-s4-output/panel/held.jsonl
+4312-open-sources	8fc9be4086f86b35187b019fb1e22581574168ea9fb6326627fb45658d99f035	20261127-codex-visible-answer/panel/frozen-v1/open_sources.jsonl
+4312-graded-projection	021f4c1fe8e10884ecaa3cb3b67ed290356fb520595cc87a5c5f7b601e70d9f9	20261127-codex-visible-answer/panel/frozen-v1/prompts.jsonl
+4330-sources	dce77309f15de6a15ad20f3eeb0daae3f439948607faf9d29f900b6059700db6	20261127-codex-whole-turn-fit/free-chat-v1/sources.jsonl
+4330-prompts	75973980526412ac17ecd2fc424e2cab4439845e07f390ccc5f72d76546c3651	20261127-codex-whole-turn-fit/free-chat-v1/prompts.jsonl
+4402-donor-projection	62fc38a08b94cd912fe25afbf3ef78691f40cf7f52c2d0a46a73398b5f3125ff	codex-4402-natural-weight.mKabBrQd/donor/projection.json
+D87-4060-visible-train	b27d4b14538639095e9ca4828ddb9219aeb521c6fd216eccabe04d1fdff022e6	20261127-codex-visible-answer/donor/pair-01/records.jsonl

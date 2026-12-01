@@ -1,0 +1,67 @@
+{
+  "schema": "uor-r4.4419-crossed-bundles/1",
+  "physical_fit_members_sha256": "e9af64fa9d0fe89dcf05312a4aeff8ccd7dff1890d92d246ca5a8978cffe1f07",
+  "bytes": 66160,
+  "changed_prefix_offsets": [
+    72
+  ],
+  "trailer_offset": 66128,
+  "reader_words": 32768,
+  "writer_words": 256,
+  "model_calls": 0,
+  "gpu_calls": 0,
+  "bundles": [
+    {
+      "seed": 441600,
+      "train_arm": "masked",
+      "serve_mode": "exposed",
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-crossed-bundles.hMxsRxHs/bundles/441600-train-masked-serve-exposed.uorpw",
+      "sha256": "e66ab197f7575dededf7bcaae8b2058fdfdf204508b80ca4edfa1b176bdb70e0",
+      "parent_path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/441600-masked.uorpw",
+      "parent_bundle_sha256": "05e1732d8a188b4be2b764ca389d67047438951f57eb2be3c7afb4586c9bd710",
+      "weights_sha256": "9f9e2d7f89ad26aa3a8ea4c7f248a22c970a2fa4bc261a189fa92a2255c61a5a",
+      "reader_weights_sha256": "6e57318979fc01d2a46a4bac79b3d8ff37d3ad011a10cb93baebda6390a43530",
+      "writer_weights_sha256": "b673ef1f0b941a0b8b72f1e95a7bc57354a2ff0f444144f7c2d3a293e01d92c1",
+      "wrong_seed_parent": "REFUSED"
+    },
+    {
+      "seed": 441600,
+      "train_arm": "exposed",
+      "serve_mode": "masked",
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-crossed-bundles.hMxsRxHs/bundles/441600-train-exposed-serve-masked.uorpw",
+      "sha256": "031d38741227d9e88fbbbd59133568cfe6d1eb91847ab215a975e8e0887d8540",
+      "parent_path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/441600-exposed.uorpw",
+      "parent_bundle_sha256": "85cfbbc54ba4f8742023909467cf1181d12796e415a56fe67813ef4f07c0e843",
+      "weights_sha256": "2a76539780255b1b2ef2c1b51add5408094b8f51e042104ad0376391dc4701e9",
+      "reader_weights_sha256": "6e57318979fc01d2a46a4bac79b3d8ff37d3ad011a10cb93baebda6390a43530",
+      "writer_weights_sha256": "6d41b6a980160c70c1e09a303e222970244cd6e901b05efde7f6cb189f26b469",
+      "wrong_seed_parent": "REFUSED"
+    },
+    {
+      "seed": 441601,
+      "train_arm": "masked",
+      "serve_mode": "exposed",
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-crossed-bundles.hMxsRxHs/bundles/441601-train-masked-serve-exposed.uorpw",
+      "sha256": "40491bf81f0a4fdb74be5a0ca10589f8d5ae4d21c724eaa1c8d7cd7e68b29bda",
+      "parent_path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/441601-masked.uorpw",
+      "parent_bundle_sha256": "de76141392593c352cc49e3a4dae284cc029aca0d90e3be4b267023cd873455f",
+      "weights_sha256": "fa8a04590ae99c2c48434bf8d4f3cf2d39fa0912401758be2d1d95b2fd46db4f",
+      "reader_weights_sha256": "d13215668ff43d3f3b2021b0aa4f74ccbdf5771a644501b1d568790f2842f56d",
+      "writer_weights_sha256": "72d25a79e4ce0ba5e4d40cd6da61f5d0c9fdd9affc6c461b066e4997de26436a",
+      "wrong_seed_parent": "REFUSED"
+    },
+    {
+      "seed": 441601,
+      "train_arm": "exposed",
+      "serve_mode": "masked",
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4419-crossed-bundles.hMxsRxHs/bundles/441601-train-exposed-serve-masked.uorpw",
+      "sha256": "93d4841db7521baeacfd90793eefb9891208b55b6034a3254e68a0c7928b601d",
+      "parent_path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/441601-exposed.uorpw",
+      "parent_bundle_sha256": "6ac669b40047d64eed87cb82194b98ac351a3bb16c96cbd54b1b7849ef1ffbf6",
+      "weights_sha256": "a54616f0e3a439d4b868512d5f286b3561bf36c0dd49bad729f299baf0285468",
+      "reader_weights_sha256": "d13215668ff43d3f3b2021b0aa4f74ccbdf5771a644501b1d568790f2842f56d",
+      "writer_weights_sha256": "dd6a0208ab1307d1d8c9bb1c1b2fe0f6712c8f65f87e9a21b8912af1d5becbb4",
+      "wrong_seed_parent": "REFUSED"
+    }
+  ]
+}

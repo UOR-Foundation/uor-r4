@@ -59,7 +59,7 @@ pass later.
    — crate READMEs, `docs/geometry.md`, `docs/labs/*`, `CONTRIBUTING.md`,
    `AGENTS.md` and code comments that describe the changed behaviour. Update
    `STATUS.md`, `ROADMAP.md` and the milestone table in the body of
-   [#2028](https://github.com/UOR-Foundation/uor-r4/issues/2028) when a measured
+   [#24](https://github.com/R4-Laboratories/uor-r4/issues/24) when a measured
    position, best artifact or milestone status changed. Update the README only
    when a capability, headline result, milestone, command or mechanism changed,
    in its existing sections — never as a dated log.

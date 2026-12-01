@@ -48,8 +48,8 @@ pub use rows_device::{compiled_rows_image_sha256, RowsCounterfactual};
 #[path = "rowsk_device.rs"]
 mod rowsk_device;
 pub use rowsk_device::{
-    compiled_rowsk_image_sha256, rowsk_extends_rows_source, CoordinateScore, RowsKScoring,
-    MAX_COORDINATE_BLOCK,
+    compiled_rowsk_image_sha256, rowsk_extends_rows_source, score_phase_micros, CoordinateScore,
+    RowsKScoring, MAX_COORDINATE_BLOCK,
 };
 #[path = "bvgk_device.rs"]
 mod bvgk_device;
@@ -539,6 +539,7 @@ fn source_sha256() -> [u8; 32] {
     source.update(include_bytes!("objective.rs"));
     source.update(include_bytes!("proposal_timing.rs"));
     source.update(include_bytes!("../build.rs"));
+    source.update(include_bytes!("cuda_resource_report.rs"));
     source.update(include_bytes!("decomposition_source.rs"));
     source.update(include_bytes!("decomposition.rs"));
     source.update(include_bytes!("decomposition_device.rs"));

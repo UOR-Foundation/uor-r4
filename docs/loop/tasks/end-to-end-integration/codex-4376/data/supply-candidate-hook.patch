@@ -1,0 +1,78 @@
+--- census.rs
++++ census.rs
+@@ -93,0 +94 @@
++#[allow(dead_code)]
+@@ -95,0 +97,29 @@
++    println!("{}", serde_json::to_string_pretty(&scan(&args, |_| {})?)?);
++    Ok(())
++}
++
++pub struct Candidate<'a> {
++    pub component: usize,
++    pub article: &'a str,
++    pub body: &'a str,
++    pub record: &'a str,
++    pub turn: &'a str,
++    pub ordinal: usize,
++    pub question: &'a str,
++    pub question_ids: usize,
++    pub answer: &'a str,
++    pub release: &'a str,
++    pub body_byte_start: usize,
++    pub raw_start: usize,
++    pub source_start: usize,
++    pub user_range: std::ops::Range<usize>,
++    pub prefix: &'a [u32],
++    pub source: &'a [u32],
++    pub content: &'a [u32],
++    pub released: &'a [u32],
++    pub history: &'a [Message<'a>],
++    pub eos: u32,
++    pub tokenizer: &'a ByteBpeTokenizer,
++}
++
++pub fn scan(args: &[String], mut candidate: impl FnMut(Candidate<'_>)) -> Result<Value> {
+@@ -290,0 +321,26 @@
++                let has_anchored_history = turns[..ordinal].iter().any(|t| t.start.is_some());
++                if docs <= 4096 && wording_clean && has_anchored_history {
++                    candidate(Candidate {
++                        component: component[i],
++                        article: title,
++                        body,
++                        record: text(p, "id")?,
++                        turn: text(&array(p, "qas")?[ordinal], "id")?,
++                        ordinal,
++                        question: turn.question,
++                        question_ids: ids(&tok, turn.question).len(),
++                        answer: turn.answer,
++                        release,
++                        body_byte_start: start,
++                        raw_start: wanted,
++                        source_start: absolute,
++                        user_range: opening.user_range(),
++                        prefix: &prefix.tokens,
++                        source: source_ids,
++                        content: &answer_ids,
++                        released: &released_ids,
++                        history: &history,
++                        eos: protocol.eos_id,
++                        tokenizer: &tok,
++                    });
++                }
+@@ -308 +363,0 @@
+-                    let has_anchored_history = turns[..ordinal].iter().any(|t| t.start.is_some());
+@@ -371,9 +426,5 @@
+-    println!(
+-        "{}",
+-        serde_json::to_string_pretty(&json!({
+-            "input_sha256":INPUTS,"official_records":record_index,"official_article_sections":articles.len(),
+-            "excluded_components":blocked_components.len(),"excluded_record_ids_named":blocked_ids.len(),
+-            "excluded_question_families":blocked_wording.len(),"counts":counts,"bins":bins,"overlap":overlaps,
+-        }))?
+-    );
+-    Ok(())
++    Ok(json!({
++        "input_sha256":INPUTS,"official_records":record_index,"official_article_sections":articles.len(),
++        "excluded_components":blocked_components.len(),"excluded_record_ids_named":blocked_ids.len(),
++        "excluded_question_families":blocked_wording.len(),"counts":counts,"bins":bins,"overlap":overlaps,
++    }))

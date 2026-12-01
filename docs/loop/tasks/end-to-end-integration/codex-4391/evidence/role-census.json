@@ -1,0 +1,39 @@
+{
+  "first_id_in_final_question_sides": 7,
+  "first_id_in_prior_assistant_pairs": 34,
+  "first_id_in_prior_assistant_sides": 39,
+  "first_user_content_ids": {
+    "max": 974,
+    "min": 643
+  },
+  "last_assistant_content_end_to_opening": {
+    "max": 27,
+    "min": 16
+  },
+  "original_occurrences": 164572,
+  "pairs": 89,
+  "passage_turn_content_end_to_opening": {
+    "max": 291,
+    "min": 62
+  },
+  "prefix_length": {
+    "max": 1078,
+    "min": 782
+  },
+  "prior_assistant_content_ids": {
+    "max": 177,
+    "min": 14
+  },
+  "prior_assistant_turns": {
+    "2": 81,
+    "3": 51,
+    "4": 35,
+    "5": 8,
+    "6": 3
+  },
+  "rows": 178,
+  "verbatim_prior_assistant_pairs": 1,
+  "verbatim_prior_assistant_sides": 1,
+  "whole_id_sequence_in_prior_assistant_pairs": 2,
+  "whole_id_sequence_in_prior_assistant_sides": 2
+}

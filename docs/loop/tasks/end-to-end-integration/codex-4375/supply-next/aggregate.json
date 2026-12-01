@@ -1,0 +1,475 @@
+{
+  "bins": {
+    "all_intact/all/continuing": {
+      "articles": 625,
+      "question_families": 794,
+      "records": 777,
+      "release_text_families": 818,
+      "rows": 871,
+      "source_components": 625,
+      "source_occurrences": 866
+    },
+    "all_intact/all/terminal": {
+      "articles": 2581,
+      "question_families": 12390,
+      "records": 7307,
+      "release_text_families": 13107,
+      "rows": 15062,
+      "source_components": 2581,
+      "source_occurrences": 14832
+    },
+    "all_intact/first_turn/continuing": {
+      "articles": 54,
+      "question_families": 58,
+      "records": 58,
+      "release_text_families": 56,
+      "rows": 58,
+      "source_components": 54,
+      "source_occurrences": 58
+    },
+    "all_intact/first_turn/terminal": {
+      "articles": 926,
+      "question_families": 1155,
+      "records": 1202,
+      "release_text_families": 1125,
+      "rows": 1202,
+      "source_components": 926,
+      "source_occurrences": 1202
+    },
+    "all_intact/previous_anchored_answer/continuing": {
+      "articles": 586,
+      "question_families": 733,
+      "records": 724,
+      "release_text_families": 762,
+      "rows": 807,
+      "source_components": 586,
+      "source_occurrences": 803
+    },
+    "all_intact/previous_anchored_answer/terminal": {
+      "articles": 2540,
+      "question_families": 11184,
+      "records": 6947,
+      "release_text_families": 12135,
+      "rows": 13729,
+      "source_components": 2540,
+      "source_occurrences": 13536
+    },
+    "all_intact/previous_dialogue/continuing": {
+      "articles": 592,
+      "question_families": 738,
+      "records": 730,
+      "release_text_families": 768,
+      "rows": 813,
+      "source_components": 592,
+      "source_occurrences": 809
+    },
+    "all_intact/previous_dialogue/terminal": {
+      "articles": 2544,
+      "question_families": 11292,
+      "records": 7009,
+      "release_text_families": 12230,
+      "rows": 13860,
+      "source_components": 2544,
+      "source_occurrences": 13666
+    },
+    "complete_document_le1088/all/continuing": {
+      "articles": 82,
+      "question_families": 87,
+      "records": 91,
+      "release_text_families": 90,
+      "rows": 94,
+      "source_components": 82,
+      "source_occurrences": 94
+    },
+    "complete_document_le1088/all/terminal": {
+      "articles": 976,
+      "question_families": 1840,
+      "records": 1544,
+      "release_text_families": 1806,
+      "rows": 2020,
+      "source_components": 976,
+      "source_occurrences": 2009
+    },
+    "complete_document_le1088/first_turn/continuing": {
+      "articles": 23,
+      "question_families": 24,
+      "records": 24,
+      "release_text_families": 23,
+      "rows": 24,
+      "source_components": 23,
+      "source_occurrences": 24
+    },
+    "complete_document_le1088/first_turn/terminal": {
+      "articles": 409,
+      "question_families": 487,
+      "records": 499,
+      "release_text_families": 457,
+      "rows": 499,
+      "source_components": 409,
+      "source_occurrences": 499
+    },
+    "complete_document_le1088/previous_anchored_answer/continuing": {
+      "articles": 61,
+      "question_families": 61,
+      "records": 66,
+      "release_text_families": 66,
+      "rows": 67,
+      "source_components": 61,
+      "source_occurrences": 67
+    },
+    "complete_document_le1088/previous_anchored_answer/terminal": {
+      "articles": 778,
+      "question_families": 1317,
+      "records": 1163,
+      "release_text_families": 1351,
+      "rows": 1471,
+      "source_components": 778,
+      "source_occurrences": 1462
+    },
+    "complete_document_le1088/previous_dialogue/continuing": {
+      "articles": 64,
+      "question_families": 63,
+      "records": 69,
+      "release_text_families": 69,
+      "rows": 70,
+      "source_components": 64,
+      "source_occurrences": 70
+    },
+    "complete_document_le1088/previous_dialogue/terminal": {
+      "articles": 799,
+      "question_families": 1364,
+      "records": 1193,
+      "release_text_families": 1394,
+      "rows": 1521,
+      "source_components": 799,
+      "source_occurrences": 1512
+    },
+    "complete_document_le4096/all/continuing": {
+      "articles": 624,
+      "question_families": 793,
+      "records": 776,
+      "release_text_families": 817,
+      "rows": 870,
+      "source_components": 624,
+      "source_occurrences": 865
+    },
+    "complete_document_le4096/all/terminal": {
+      "articles": 2581,
+      "question_families": 12386,
+      "records": 7305,
+      "release_text_families": 13103,
+      "rows": 15057,
+      "source_components": 2581,
+      "source_occurrences": 14827
+    },
+    "complete_document_le4096/first_turn/continuing": {
+      "articles": 54,
+      "question_families": 58,
+      "records": 58,
+      "release_text_families": 56,
+      "rows": 58,
+      "source_components": 54,
+      "source_occurrences": 58
+    },
+    "complete_document_le4096/first_turn/terminal": {
+      "articles": 926,
+      "question_families": 1155,
+      "records": 1202,
+      "release_text_families": 1125,
+      "rows": 1202,
+      "source_components": 926,
+      "source_occurrences": 1202
+    },
+    "complete_document_le4096/previous_anchored_answer/continuing": {
+      "articles": 585,
+      "question_families": 732,
+      "records": 723,
+      "release_text_families": 761,
+      "rows": 806,
+      "source_components": 585,
+      "source_occurrences": 802
+    },
+    "complete_document_le4096/previous_anchored_answer/terminal": {
+      "articles": 2540,
+      "question_families": 11180,
+      "records": 6945,
+      "release_text_families": 12131,
+      "rows": 13724,
+      "source_components": 2540,
+      "source_occurrences": 13531
+    },
+    "complete_document_le4096/previous_dialogue/continuing": {
+      "articles": 591,
+      "question_families": 737,
+      "records": 729,
+      "release_text_families": 767,
+      "rows": 812,
+      "source_components": 591,
+      "source_occurrences": 808
+    },
+    "complete_document_le4096/previous_dialogue/terminal": {
+      "articles": 2544,
+      "question_families": 11288,
+      "records": 7007,
+      "release_text_families": 12226,
+      "rows": 13855,
+      "source_components": 2544,
+      "source_occurrences": 13661
+    },
+    "le4096_and_no_known_history_wording/all/continuing": {
+      "articles": 376,
+      "question_families": 465,
+      "records": 427,
+      "release_text_families": 449,
+      "rows": 466,
+      "source_components": 376,
+      "source_occurrences": 465
+    },
+    "le4096_and_no_known_history_wording/all/terminal": {
+      "articles": 2192,
+      "question_families": 8010,
+      "records": 4627,
+      "release_text_families": 7445,
+      "rows": 8186,
+      "source_components": 2192,
+      "source_occurrences": 8087
+    },
+    "le4096_and_no_known_history_wording/first_turn/continuing": {
+      "articles": 49,
+      "question_families": 53,
+      "records": 53,
+      "release_text_families": 51,
+      "rows": 53,
+      "source_components": 49,
+      "source_occurrences": 53
+    },
+    "le4096_and_no_known_history_wording/first_turn/terminal": {
+      "articles": 863,
+      "question_families": 1103,
+      "records": 1109,
+      "release_text_families": 1039,
+      "rows": 1109,
+      "source_components": 863,
+      "source_occurrences": 1109
+    },
+    "le4096_and_no_known_history_wording/previous_anchored_answer/continuing": {
+      "articles": 335,
+      "question_families": 409,
+      "records": 376,
+      "release_text_families": 398,
+      "rows": 410,
+      "source_components": 335,
+      "source_occurrences": 409
+    },
+    "le4096_and_no_known_history_wording/previous_anchored_answer/terminal": {
+      "articles": 2053,
+      "question_families": 6824,
+      "records": 4042,
+      "release_text_families": 6465,
+      "rows": 6980,
+      "source_components": 2053,
+      "source_occurrences": 6905
+    },
+    "le4096_and_no_known_history_wording/previous_dialogue/continuing": {
+      "articles": 338,
+      "question_families": 412,
+      "records": 379,
+      "release_text_families": 401,
+      "rows": 413,
+      "source_components": 338,
+      "source_occurrences": 412
+    },
+    "le4096_and_no_known_history_wording/previous_dialogue/terminal": {
+      "articles": 2066,
+      "question_families": 6920,
+      "records": 4102,
+      "release_text_families": 6545,
+      "rows": 7077,
+      "source_components": 2066,
+      "source_occurrences": 7001
+    }
+  },
+  "counts": {
+    "continuing_text": 987,
+    "exact_source_answer_rows": 63011,
+    "excluded_records": 1054,
+    "excluded_turns": 7490,
+    "official_turns": 83568,
+    "terminal_text": 17045
+  },
+  "excluded_components": 208,
+  "excluded_question_families": 6435,
+  "excluded_record_ids_named": 208,
+  "input_sha256": [
+    "ff5cca5a2e4b4d1cb5b5ced68b9fce88394ef6d93117426d6d4baafbcc05c56a",
+    "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "48be3bb2a3cd5a1b2832e4299d3d34c8435319208a3ce5c5d3d13f7dd50338b6",
+    "a268cd3fed9f327b3f7c1a105a3341b0a08513d1328ab72d5e3ec44d0896bbd7",
+    "d1f77c0486a5921032e654745738248396c733d6a203749008b037662efc7b73",
+    "3f3e71a536c329c1f95505bff9a188c58d17fb57c6942e34620d13b8103ec9ed"
+  ],
+  "official_article_sections": 11567,
+  "official_records": 11567,
+  "overlap": {
+    "all_intact/all": {
+      "continuing_only_occurrences": 856,
+      "continuing_only_rows": 861,
+      "shared_occurrences": 10,
+      "shared_question_families": 96,
+      "shared_records": 638,
+      "shared_source_components": 613,
+      "terminal_only_occurrences": 14822,
+      "terminal_only_rows": 15052
+    },
+    "all_intact/first_turn": {
+      "continuing_only_occurrences": 58,
+      "continuing_only_rows": 58,
+      "shared_occurrences": 0,
+      "shared_question_families": 2,
+      "shared_records": 0,
+      "shared_source_components": 21,
+      "terminal_only_occurrences": 1202,
+      "terminal_only_rows": 1202
+    },
+    "all_intact/previous_anchored_answer": {
+      "continuing_only_occurrences": 794,
+      "continuing_only_rows": 798,
+      "shared_occurrences": 9,
+      "shared_question_families": 92,
+      "shared_records": 568,
+      "shared_source_components": 569,
+      "terminal_only_occurrences": 13527,
+      "terminal_only_rows": 13720
+    },
+    "all_intact/previous_dialogue": {
+      "continuing_only_occurrences": 800,
+      "continuing_only_rows": 804,
+      "shared_occurrences": 9,
+      "shared_question_families": 95,
+      "shared_records": 572,
+      "shared_source_components": 575,
+      "terminal_only_occurrences": 13657,
+      "terminal_only_rows": 13851
+    },
+    "complete_document_le1088/all": {
+      "continuing_only_occurrences": 94,
+      "continuing_only_rows": 94,
+      "shared_occurrences": 0,
+      "shared_question_families": 10,
+      "shared_records": 42,
+      "shared_source_components": 66,
+      "terminal_only_occurrences": 2009,
+      "terminal_only_rows": 2020
+    },
+    "complete_document_le1088/first_turn": {
+      "continuing_only_occurrences": 24,
+      "continuing_only_rows": 24,
+      "shared_occurrences": 0,
+      "shared_question_families": 0,
+      "shared_records": 0,
+      "shared_source_components": 10,
+      "terminal_only_occurrences": 499,
+      "terminal_only_rows": 499
+    },
+    "complete_document_le1088/previous_anchored_answer": {
+      "continuing_only_occurrences": 67,
+      "continuing_only_rows": 67,
+      "shared_occurrences": 0,
+      "shared_question_families": 7,
+      "shared_records": 27,
+      "shared_source_components": 44,
+      "terminal_only_occurrences": 1462,
+      "terminal_only_rows": 1471
+    },
+    "complete_document_le1088/previous_dialogue": {
+      "continuing_only_occurrences": 70,
+      "continuing_only_rows": 70,
+      "shared_occurrences": 0,
+      "shared_question_families": 8,
+      "shared_records": 28,
+      "shared_source_components": 47,
+      "terminal_only_occurrences": 1512,
+      "terminal_only_rows": 1521
+    },
+    "complete_document_le4096/all": {
+      "continuing_only_occurrences": 855,
+      "continuing_only_rows": 860,
+      "shared_occurrences": 10,
+      "shared_question_families": 95,
+      "shared_records": 638,
+      "shared_source_components": 612,
+      "terminal_only_occurrences": 14817,
+      "terminal_only_rows": 15047
+    },
+    "complete_document_le4096/first_turn": {
+      "continuing_only_occurrences": 58,
+      "continuing_only_rows": 58,
+      "shared_occurrences": 0,
+      "shared_question_families": 2,
+      "shared_records": 0,
+      "shared_source_components": 21,
+      "terminal_only_occurrences": 1202,
+      "terminal_only_rows": 1202
+    },
+    "complete_document_le4096/previous_anchored_answer": {
+      "continuing_only_occurrences": 793,
+      "continuing_only_rows": 797,
+      "shared_occurrences": 9,
+      "shared_question_families": 91,
+      "shared_records": 568,
+      "shared_source_components": 568,
+      "terminal_only_occurrences": 13522,
+      "terminal_only_rows": 13715
+    },
+    "complete_document_le4096/previous_dialogue": {
+      "continuing_only_occurrences": 799,
+      "continuing_only_rows": 803,
+      "shared_occurrences": 9,
+      "shared_question_families": 94,
+      "shared_records": 572,
+      "shared_source_components": 574,
+      "terminal_only_occurrences": 13652,
+      "terminal_only_rows": 13846
+    },
+    "le4096_and_no_known_history_wording/all": {
+      "continuing_only_occurrences": 462,
+      "continuing_only_rows": 463,
+      "shared_occurrences": 3,
+      "shared_question_families": 22,
+      "shared_records": 312,
+      "shared_source_components": 356,
+      "terminal_only_occurrences": 8084,
+      "terminal_only_rows": 8183
+    },
+    "le4096_and_no_known_history_wording/first_turn": {
+      "continuing_only_occurrences": 53,
+      "continuing_only_rows": 53,
+      "shared_occurrences": 0,
+      "shared_question_families": 0,
+      "shared_records": 0,
+      "shared_source_components": 18,
+      "terminal_only_occurrences": 1109,
+      "terminal_only_rows": 1109
+    },
+    "le4096_and_no_known_history_wording/previous_anchored_answer": {
+      "continuing_only_occurrences": 406,
+      "continuing_only_rows": 407,
+      "shared_occurrences": 3,
+      "shared_question_families": 21,
+      "shared_records": 264,
+      "shared_source_components": 313,
+      "terminal_only_occurrences": 6902,
+      "terminal_only_rows": 6977
+    },
+    "le4096_and_no_known_history_wording/previous_dialogue": {
+      "continuing_only_occurrences": 409,
+      "continuing_only_rows": 410,
+      "shared_occurrences": 3,
+      "shared_question_families": 21,
+      "shared_records": 266,
+      "shared_source_components": 316,
+      "terminal_only_occurrences": 6998,
+      "terminal_only_rows": 7074
+    }
+  }
+}

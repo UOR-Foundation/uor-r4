@@ -1,0 +1,13 @@
+{
+  "run": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-synthetic-run-efkwTvJV",
+  "members_sha256": "6ec88ab7c7719cc3ddd6833c38bb0acc5e243bf5564afb7e3e14c6f3aa407c6e",
+  "result_sha256": "c883ae89d6a2b577ac4a70df0edc427062c73824bd784311bde556cc41fbaa8e",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-release-b.efkwTvJV/GO.json",
+    "sha256": "925d13bd64e45a06e6e73e84ef0d02f5e5f32a9324430f5cf5d56f6da7c0558a"
+  },
+  "fit": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-release-b.efkwTvJV/FIT.json",
+    "sha256": "70f9426eecdbf962dab13aafcad6c805f83d4fcf0b65eba350937858b6ac4106"
+  }
+}

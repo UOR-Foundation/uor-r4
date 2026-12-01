@@ -1,0 +1,284 @@
+{
+  "by_arm": {
+    "frozen": {
+      "all": {
+        "pairs": 89,
+        "strict_own_pairs": 0,
+        "strict_exchanged_pairs": 0,
+        "own_first_id": 1,
+        "exchanged_first_id": 1,
+        "own_exact": 0,
+        "exchanged_exact": 0,
+        "natural_eos": 3,
+        "cap": 175
+      },
+      "without_prior_verbatim": {
+        "pairs": 88,
+        "strict_own_pairs": 0,
+        "strict_exchanged_pairs": 0,
+        "own_first_id": 1,
+        "exchanged_first_id": 1,
+        "own_exact": 0,
+        "exchanged_exact": 0,
+        "natural_eos": 3,
+        "cap": 173
+      }
+    },
+    "true": {
+      "all": {
+        "pairs": 89,
+        "strict_own_pairs": 0,
+        "strict_exchanged_pairs": 0,
+        "own_first_id": 2,
+        "exchanged_first_id": 0,
+        "own_exact": 0,
+        "exchanged_exact": 0,
+        "natural_eos": 13,
+        "cap": 165
+      },
+      "without_prior_verbatim": {
+        "pairs": 88,
+        "strict_own_pairs": 0,
+        "strict_exchanged_pairs": 0,
+        "own_first_id": 2,
+        "exchanged_first_id": 0,
+        "own_exact": 0,
+        "exchanged_exact": 0,
+        "natural_eos": 13,
+        "cap": 163
+      }
+    },
+    "exchanged": {
+      "all": {
+        "pairs": 89,
+        "strict_own_pairs": 0,
+        "strict_exchanged_pairs": 0,
+        "own_first_id": 4,
+        "exchanged_first_id": 5,
+        "own_exact": 0,
+        "exchanged_exact": 0,
+        "natural_eos": 15,
+        "cap": 163
+      },
+      "without_prior_verbatim": {
+        "pairs": 88,
+        "strict_own_pairs": 0,
+        "strict_exchanged_pairs": 0,
+        "own_first_id": 4,
+        "exchanged_first_id": 5,
+        "own_exact": 0,
+        "exchanged_exact": 0,
+        "natural_eos": 14,
+        "cap": 162
+      }
+    }
+  },
+  "comparisons": {
+    "frozen_to_true": {
+      "all": {
+        "pairs": 89,
+        "strict_own": {
+          "neither": 89
+        },
+        "strict_exchanged": {
+          "neither": 89
+        },
+        "first_wrong_own": {
+          "same_wrong_offset": 175,
+          "first_error_later": 2,
+          "first_error_earlier": 1
+        },
+        "first_wrong_exchanged": {
+          "same_wrong_offset": 177,
+          "first_error_earlier": 1
+        },
+        "offsets_own": {
+          "0->0": 175,
+          "0->1": 2,
+          "1->0": 1
+        },
+        "offsets_exchanged": {
+          "0->0": 177,
+          "1->0": 1
+        },
+        "termination": {
+          "cap->cap": 164,
+          "cap->eos": 11,
+          "eos->cap": 1,
+          "eos->eos": 2
+        }
+      },
+      "without_prior_verbatim": {
+        "pairs": 88,
+        "strict_own": {
+          "neither": 88
+        },
+        "strict_exchanged": {
+          "neither": 88
+        },
+        "first_wrong_own": {
+          "same_wrong_offset": 173,
+          "first_error_later": 2,
+          "first_error_earlier": 1
+        },
+        "first_wrong_exchanged": {
+          "same_wrong_offset": 175,
+          "first_error_earlier": 1
+        },
+        "offsets_own": {
+          "0->0": 173,
+          "0->1": 2,
+          "1->0": 1
+        },
+        "offsets_exchanged": {
+          "0->0": 175,
+          "1->0": 1
+        },
+        "termination": {
+          "cap->cap": 162,
+          "cap->eos": 11,
+          "eos->cap": 1,
+          "eos->eos": 2
+        }
+      }
+    },
+    "frozen_to_exchanged": {
+      "all": {
+        "pairs": 89,
+        "strict_own": {
+          "neither": 89
+        },
+        "strict_exchanged": {
+          "neither": 89
+        },
+        "first_wrong_own": {
+          "same_wrong_offset": 173,
+          "first_error_later": 4,
+          "first_error_earlier": 1
+        },
+        "first_wrong_exchanged": {
+          "same_wrong_offset": 172,
+          "first_error_later": 5,
+          "first_error_earlier": 1
+        },
+        "offsets_own": {
+          "0->0": 173,
+          "0->1": 4,
+          "1->0": 1
+        },
+        "offsets_exchanged": {
+          "0->0": 172,
+          "0->1": 5,
+          "1->0": 1
+        },
+        "termination": {
+          "cap->cap": 162,
+          "cap->eos": 13,
+          "eos->eos": 2,
+          "eos->cap": 1
+        }
+      },
+      "without_prior_verbatim": {
+        "pairs": 88,
+        "strict_own": {
+          "neither": 88
+        },
+        "strict_exchanged": {
+          "neither": 88
+        },
+        "first_wrong_own": {
+          "same_wrong_offset": 171,
+          "first_error_later": 4,
+          "first_error_earlier": 1
+        },
+        "first_wrong_exchanged": {
+          "same_wrong_offset": 170,
+          "first_error_later": 5,
+          "first_error_earlier": 1
+        },
+        "offsets_own": {
+          "0->0": 171,
+          "0->1": 4,
+          "1->0": 1
+        },
+        "offsets_exchanged": {
+          "0->0": 170,
+          "0->1": 5,
+          "1->0": 1
+        },
+        "termination": {
+          "cap->cap": 161,
+          "cap->eos": 12,
+          "eos->eos": 2,
+          "eos->cap": 1
+        }
+      }
+    },
+    "exchanged_to_true": {
+      "all": {
+        "pairs": 89,
+        "strict_own": {
+          "neither": 89
+        },
+        "strict_exchanged": {
+          "neither": 89
+        },
+        "first_wrong_own": {
+          "same_wrong_offset": 176,
+          "first_error_earlier": 2
+        },
+        "first_wrong_exchanged": {
+          "same_wrong_offset": 173,
+          "first_error_earlier": 5
+        },
+        "offsets_own": {
+          "0->0": 174,
+          "1->1": 2,
+          "1->0": 2
+        },
+        "offsets_exchanged": {
+          "0->0": 173,
+          "1->0": 5
+        },
+        "termination": {
+          "cap->cap": 158,
+          "eos->cap": 7,
+          "eos->eos": 8,
+          "cap->eos": 5
+        }
+      },
+      "without_prior_verbatim": {
+        "pairs": 88,
+        "strict_own": {
+          "neither": 88
+        },
+        "strict_exchanged": {
+          "neither": 88
+        },
+        "first_wrong_own": {
+          "same_wrong_offset": 174,
+          "first_error_earlier": 2
+        },
+        "first_wrong_exchanged": {
+          "same_wrong_offset": 171,
+          "first_error_earlier": 5
+        },
+        "offsets_own": {
+          "0->0": 172,
+          "1->1": 2,
+          "1->0": 2
+        },
+        "offsets_exchanged": {
+          "0->0": 171,
+          "1->0": 5
+        },
+        "termination": {
+          "cap->cap": 157,
+          "eos->cap": 6,
+          "eos->eos": 8,
+          "cap->eos": 5
+        }
+      }
+    }
+  }
+}

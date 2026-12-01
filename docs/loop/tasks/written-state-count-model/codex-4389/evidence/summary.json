@@ -1,0 +1,28 @@
+{
+  "all_continuations_certified": 89,
+  "certified_without_own_answer_in_prior_assistant": 88,
+  "continuation_inconclusive": 0,
+  "entry_depth_per_side": {
+    "4": 172,
+    "8": 6
+  },
+  "own_answer_in_prior_assistant": 1,
+  "pairs": 89,
+  "same_entry_key": 89,
+  "schema": "uor-r4.4389-paired-key-support/1",
+  "shared_suffix_ids_per_pair": {
+    "16": 2,
+    "17": 2,
+    "18": 1,
+    "19": 5,
+    "20": 3,
+    "21": 1,
+    "24": 1,
+    "27": 50,
+    "28": 12,
+    "36": 1,
+    "45": 1,
+    "46": 10
+  },
+  "table_sha256": "fbe3670529636748146dde95f1bd5323ba73ed71dd496038b505bb924b88c06f"
+}

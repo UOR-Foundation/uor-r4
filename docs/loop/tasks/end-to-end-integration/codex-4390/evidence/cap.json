@@ -1,0 +1,280 @@
+{
+  "by_arm": {
+    "exchanged": {
+      "all": {
+        "all_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 89
+        },
+        "all_replies": {
+          "natural_eos": 15,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 178
+        },
+        "both_id_length_eligible_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 27
+        },
+        "id_length_eligible_replies": {
+          "natural_eos": 11,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 91
+        },
+        "neither_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 25
+        },
+        "one_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 37
+        },
+        "other_replies": {
+          "natural_eos": 4,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 87
+        }
+      },
+      "without_prior_verbatim": {
+        "all_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 88
+        },
+        "all_replies": {
+          "natural_eos": 14,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 176
+        },
+        "both_id_length_eligible_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 27
+        },
+        "id_length_eligible_replies": {
+          "natural_eos": 11,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 91
+        },
+        "neither_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 24
+        },
+        "one_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 37
+        },
+        "other_replies": {
+          "natural_eos": 3,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 85
+        }
+      }
+    },
+    "frozen": {
+      "all": {
+        "all_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 89
+        },
+        "all_replies": {
+          "natural_eos": 3,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 178
+        },
+        "both_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 27
+        },
+        "id_length_eligible_replies": {
+          "natural_eos": 2,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 91
+        },
+        "neither_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 25
+        },
+        "one_id_length_eligible_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 37
+        },
+        "other_replies": {
+          "natural_eos": 1,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 87
+        }
+      },
+      "without_prior_verbatim": {
+        "all_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 88
+        },
+        "all_replies": {
+          "natural_eos": 3,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 176
+        },
+        "both_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 27
+        },
+        "id_length_eligible_replies": {
+          "natural_eos": 2,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 91
+        },
+        "neither_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 24
+        },
+        "one_id_length_eligible_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 37
+        },
+        "other_replies": {
+          "natural_eos": 1,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 85
+        }
+      }
+    },
+    "true": {
+      "all": {
+        "all_pairs": {
+          "both_natural_eos": 2,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 89
+        },
+        "all_replies": {
+          "natural_eos": 13,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 178
+        },
+        "both_id_length_eligible_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 27
+        },
+        "id_length_eligible_replies": {
+          "natural_eos": 11,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 91
+        },
+        "neither_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 25
+        },
+        "one_id_length_eligible_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 37
+        },
+        "other_replies": {
+          "natural_eos": 2,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 87
+        }
+      },
+      "without_prior_verbatim": {
+        "all_pairs": {
+          "both_natural_eos": 2,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 88
+        },
+        "all_replies": {
+          "natural_eos": 13,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 176
+        },
+        "both_id_length_eligible_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 27
+        },
+        "id_length_eligible_replies": {
+          "natural_eos": 11,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 91
+        },
+        "neither_id_length_eligible_pairs": {
+          "both_natural_eos": 0,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 24
+        },
+        "one_id_length_eligible_pairs": {
+          "both_natural_eos": 1,
+          "both_own_exact_bytes": 0,
+          "both_own_exact_ids": 0,
+          "pairs": 37
+        },
+        "other_replies": {
+          "natural_eos": 2,
+          "own_exact_bytes": 0,
+          "own_exact_ids": 0,
+          "replies": 85
+        }
+      }
+    }
+  },
+  "cap_proposals": 32,
+  "exact_bytes_note": "The bound applies to exact original IDs through EOS. Exact-byte results below are observed, and alternative tokenizations may have different lengths.",
+  "maximum_content_ids_for_natural_eos": 31,
+  "reference_tape_sha256": "04bd9afa81b3add647bfcd7d3db38ddfea4c5f5b404f74dd31aa7a1e09158072",
+  "release_sha256": "ce00e343da342dae7bd9694fa13eda4e9a739bedd382e6465110a95a51677d36",
+  "schema": "uor-r4.4390-cap-eligibility/1"
+}

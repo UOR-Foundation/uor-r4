@@ -1,0 +1,10 @@
+{
+  "rows": 222,
+  "eos": 19,
+  "cap": 203,
+  "exact": 0,
+  "first_id": 0,
+  "within_reference_cap": 221,
+  "whole_content_possible_under_client_cap": 221,
+  "distinct_streams": 74
+}

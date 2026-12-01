@@ -1,0 +1,21 @@
+{
+  "lab": "codex",
+  "unit": 4386,
+  "decision": "v4-historical-222",
+  "rows": 222,
+  "cap": 32,
+  "gpu_uuid": "GPU-7f5ea8ee-82fc-db80-cec8-9bd4e8cc4c08",
+  "projection_sha256": "4887b374e2cdf7105def8f816ee65b768b1515678a389dde4e25ae1c631de1e2",
+  "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5",
+  "capture_sha256": "9065ada6da0b7a05217a7be89ad1f6cc66471722c6660f950fcbf81c232f5144",
+  "client_sha256": "bb3839f32347277a5ce7b19ad015421b94146f4fd531217a84be473b65997241",
+  "grade_sha256": "18fc9c6f2a8d9f5371db41932818f02aad60ddd43bd24b48f4ed5724afe5d504",
+  "physical_complete_sha256": "798e12f0b4b3146584b7ac30e7517fd2d9a8f4e85e02802ff5c879e74c146272",
+  "physical_rows_sha256": "20c8d9cdaf79db1b8c29ff4b1090f152d25ef5ce1c18d9b00bb94af130d8966d",
+  "device_go_sha256": "36cd51a4a30b645f8ccf9775df68f5e386833b0bb289cdf42c35fb24df4f9f21",
+  "frozen_sha256": "4233d0dc6c558b035991b9ded72cc58e90a88d5cd100c127cfaf300df6adb65f",
+  "counts_sha256": "9168fae2471046b67925c92ca5a3884f9d4fa004be308de49d2c7fa5e5f41ee7",
+  "blind_seed_sha256": "ecda4cf366ab30d7a56a5b6da8823baad2089a54d068cb4e9c65ea08340b575f",
+  "sheet_sha256": "6065f96d4e2e9bf10a2dcd22e0df14c06bd8210f32aaebd75c7d1ffa5d5bb9c8",
+  "fit_sha256": "fb9179047c93f50704bd1e7106c8c5b6292e21af7b804877a8db13414792a140"
+}

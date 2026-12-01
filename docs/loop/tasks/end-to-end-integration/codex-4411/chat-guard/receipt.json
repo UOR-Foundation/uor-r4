@@ -1,0 +1,148 @@
+{
+  "D87_prompt_bank_sha256": "d95090332157731b3d02bace4bd3e3467a3a6ee80e5934a6fed3cf89cb3e1541",
+  "D87_prompt_digests": 692364,
+  "D87_template_count": 40,
+  "D87_templates_source_sha256": "bc5dac310c5348c1b8cc33d6cb9d22d1548516ce4bee31aa410717cf274261f9",
+  "cap": 128,
+  "categorization": {
+    "creative": 3,
+    "discussion": 4,
+    "explanation": 17,
+    "followup_request": 1,
+    "practical": 7
+  },
+  "census": {
+    "eligible_fallback_history": 3,
+    "eligible_history": 19,
+    "eligible_single": 55,
+    "historical_reserve_bucket": 699,
+    "historical_tree": 230,
+    "root_d87_prompt_or_followup": 4657,
+    "root_historical_identity_or_text": 64,
+    "root_not_reviewed_human_english": 8058,
+    "trees": 13854
+  },
+  "editorial_confirmed": 32,
+  "editorial_sha256": "0253b1603467596a1ec2ad570091a1fecf909fefcc34157fb6f6d5bfdd96c77c",
+  "editorial_vetoes": 7,
+  "generation": "NOT_RUN",
+  "historical_tree_message_text_window_counts": [
+    230,
+    296,
+    8055,
+    307676
+  ],
+  "history_distribution": {
+    "0": 16,
+    "1": 15,
+    "2": 1
+  },
+  "human_ratings": "NOT_RUN",
+  "prefix_id_range": [
+    23,
+    361
+  ],
+  "prior": [
+    {
+      "bytes": 241654,
+      "family": "4310-fit",
+      "new_identities": [
+        64,
+        64,
+        682,
+        6646
+      ],
+      "sha256": "e5b1c14eb96686b7fdee3f78bd70634f79b114e2912d5c53aca635c791edcc52"
+    },
+    {
+      "bytes": 512527,
+      "family": "4310-held",
+      "new_identities": [
+        128,
+        128,
+        1386,
+        14860
+      ],
+      "sha256": "d8630bf60f06cc65ff4b32732cf5b1b5aba2a2837008408a207e32b950d24ef0"
+    },
+    {
+      "bytes": 26181,
+      "family": "4312-open-sources",
+      "new_identities": [
+        32,
+        96,
+        95,
+        845
+      ],
+      "sha256": "8fc9be4086f86b35187b019fb1e22581574168ea9fb6326627fb45658d99f035"
+    },
+    {
+      "bytes": 276486,
+      "family": "4312-graded-projection",
+      "new_identities": [
+        0,
+        0,
+        1594,
+        7430
+      ],
+      "sha256": "021f4c1fe8e10884ecaa3cb3b67ed290356fb520595cc87a5c5f7b601e70d9f9"
+    },
+    {
+      "bytes": 3340,
+      "family": "4330-sources",
+      "new_identities": [
+        6,
+        8,
+        6,
+        110
+      ],
+      "sha256": "dce77309f15de6a15ad20f3eeb0daae3f439948607faf9d29f900b6059700db6"
+    },
+    {
+      "bytes": 1760,
+      "family": "4330-prompts",
+      "new_identities": [
+        0,
+        0,
+        8,
+        0
+      ],
+      "sha256": "75973980526412ac17ecd2fc424e2cab4439845e07f390ccc5f72d76546c3651"
+    },
+    {
+      "bytes": 62658,
+      "family": "4402-donor-projection",
+      "new_identities": [
+        0,
+        0,
+        248,
+        2339
+      ],
+      "sha256": "62fc38a08b94cd912fe25afbf3ef78691f40cf7f52c2d0a46a73398b5f3125ff"
+    },
+    {
+      "bytes": 33748629,
+      "family": "D87-4060-visible-train",
+      "new_identities": [
+        0,
+        0,
+        4036,
+        275446
+      ],
+      "sha256": "b27d4b14538639095e9ca4828ddb9219aeb521c6fd216eccabe04d1fdff022e6"
+    }
+  ],
+  "schema": "uor-r4.4411-open-human-guard/1",
+  "selected_history": 16,
+  "selected_single": 16,
+  "source_revision": "179dd21fc55192153d94adb0e0ce8f69e222bf75",
+  "source_sha256": "7a886a16ccfc1173c4f00a6897523e3c95b2785a86ee44a18a98f4f2807ee29b",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "members_manifest_sha256": "4dc83c1e73ffab6cf4196968fe92f2089417fdc97ff61ade1126def390689e0a",
+  "experimental_guard_release": "SEALED",
+  "source_readback": {
+    "source_tree_joins": 32,
+    "verbatim_authenticated_turns": true
+  },
+  "deterministic_replay_byte_identical": true
+}

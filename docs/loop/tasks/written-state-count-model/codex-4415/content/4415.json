@@ -1,0 +1,74 @@
+[
+  {
+    "correct_contents": 0,
+    "exact_replies": 0,
+    "changed_content_pairs": 0,
+    "retained_content_pairs": 0,
+    "edits_correct_for_both_questions": 0,
+    "all_six_contents_correct": 0,
+    "arm": "frozen"
+  },
+  {
+    "correct_contents": 0,
+    "exact_replies": 0,
+    "changed_content_pairs": 0,
+    "retained_content_pairs": 0,
+    "edits_correct_for_both_questions": 0,
+    "all_six_contents_correct": 0,
+    "arm": "zero"
+  },
+  {
+    "correct_contents": 0,
+    "exact_replies": 0,
+    "changed_content_pairs": 0,
+    "retained_content_pairs": 0,
+    "edits_correct_for_both_questions": 0,
+    "all_six_contents_correct": 0,
+    "arm": "geometry-441400"
+  },
+  {
+    "correct_contents": 0,
+    "exact_replies": 0,
+    "changed_content_pairs": 0,
+    "retained_content_pairs": 0,
+    "edits_correct_for_both_questions": 0,
+    "all_six_contents_correct": 0,
+    "arm": "geometry-441401"
+  },
+  {
+    "correct_contents": 4,
+    "exact_replies": 0,
+    "changed_content_pairs": 0,
+    "retained_content_pairs": 0,
+    "edits_correct_for_both_questions": 0,
+    "all_six_contents_correct": 0,
+    "arm": "ordered-441400"
+  },
+  {
+    "correct_contents": 2,
+    "exact_replies": 0,
+    "changed_content_pairs": 0,
+    "retained_content_pairs": 0,
+    "edits_correct_for_both_questions": 0,
+    "all_six_contents_correct": 0,
+    "arm": "ordered-441401"
+  },
+  {
+    "correct_contents": 0,
+    "exact_replies": 0,
+    "changed_content_pairs": 0,
+    "retained_content_pairs": 0,
+    "edits_correct_for_both_questions": 0,
+    "all_six_contents_correct": 0,
+    "arm": "frequency-additive"
+  },
+  {
+    "correct_contents": 0,
+    "exact_replies": 0,
+    "changed_content_pairs": 0,
+    "retained_content_pairs": 0,
+    "edits_correct_for_both_questions": 0,
+    "all_six_contents_correct": 0,
+    "arm": "frequency-count-first"
+  }
+]

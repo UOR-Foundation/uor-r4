@@ -1,0 +1,16 @@
+{
+  "unit": "claude-464",
+  "what": "m1-digest-check",
+  "build": "butterfly-v4 built without CUDA on this laptop, branch claude/464-gate0e",
+  "checkpoint_sha256": "9485aacfe336846284fc567d261f6d48dd1edbf483ae1989e168e8732e0128f9",
+  "Q": {
+    "m1": "abf2eef34069040574a504faead4cdf90f0bac8a7298582eee2d8f2824ec7c83",
+    "wick": "abf2eef34069040574a504faead4cdf90f0bac8a7298582eee2d8f2824ec7c83",
+    "equal": true
+  },
+  "M": {
+    "m1": "d5f235c7ff1e1a6ac116e13c70000cbaf5693fbd31a46ec6cd468adce6bf53e3",
+    "wick": "d5f235c7ff1e1a6ac116e13c70000cbaf5693fbd31a46ec6cd468adce6bf53e3",
+    "equal": true
+  }
+}

@@ -2485,7 +2485,10 @@ fn fetch_issue_notes(issue: i64, timeout: std::time::Duration) -> notes::Fetch<V
         // every recent one - the exact failure the command exists to prevent, in the command
         // itself. Claude reported it after #2029/#2030/#2032 all showed stale "latest" ids.
         "--paginate",
-        &format!("repos/UOR-Foundation/uor-r4/issues/{issue}/comments?per_page=100"),
+        &format!(
+            "repos/{}/issues/{issue}/comments?per_page=100",
+            uor_r4_harness::GITHUB_REPO
+        ),
         "--jq",
         ".[] | [(.id|tostring), .user.login, .created_at, (.body|split(\"\\n\")|.[0])] | @tsv",
     ]);
@@ -2507,7 +2510,7 @@ fn seat_pr_numbers(lab: &str, timeout: std::time::Duration) -> Option<Vec<i64>> 
         "pr",
         "list",
         "--repo",
-        "UOR-Foundation/uor-r4",
+        uor_r4_harness::GITHUB_REPO,
         "--state",
         "open",
         "--limit",

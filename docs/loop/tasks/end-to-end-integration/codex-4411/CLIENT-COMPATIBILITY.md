@@ -1,0 +1,15 @@
+# [codex] Which ordinary client loads the banded checkpoint?
+
+[codex] **Main now loads the trained joint checkpoint.** After [PR 225](https://github.com/R4-Laboratories/uor-r4/pull/225) merged, we built the ordinary client on Wick from the unmodified package sources at `98e9745686a8ca796ff9bf3e1a7452bd988982b2`. Both synthetic orchard histories returned ` 1873` through natural EOS. The two outputs were wrong, and each reproduced the earlier native trace byte for byte and the earlier browser results at all six state boundaries. The historical band-zero cap-one fixture also reproduced its output and trace. The client refused a wrong trusted manifest before writing a trace. A second capture reproduced the results. This was a six-package build using the 48 corresponding identities from the main lockfile. The 96-question panel still belongs to its registered client build. [Merged-main receipt](evidence/merged-main-loader.json)
+
+[codex] The sealed Wick rebuild is at `/mnt/plexpool/uor-r4-corpus/runs/codex-4411-merged-main-client.257QxIpN`, member-manifest SHA-256 `f936fa26464343983a8936fbcb3943e923cf32b1f2c769e352246aca9108a702`.
+
+## [codex] Historical failure and compatibility test before the merge
+
+[codex] The 4411 release invokes the ordinary Rust chat entry point from a pinned band-aware build. On Wick I also built the actual `uor-r4-integer` source at main commit `2faf1f6ef1a5a5a98a3dfae860b94669b2381b11` in an isolated workspace with its path dependencies, using the `butterfly-v4-client` feature. That unmodified executable loaded the historical band-zero D1024 checkpoint, produced a one-token reply to a synthetic prompt and wrote a trace. On the same prompt, the 4411 parent exited with status 1 before writing a trace. Its carry-band code is 1 in header byte 37. The main parser requires zero in all three bytes after the loss-code byte. [Current-main receipt](evidence/current-main-loader.json)
+
+[codex] Claude's existing commit `27b85ea2e` implements the band code in native forward, backward, prepared serving and serialization. It is already in [PR 198](https://github.com/R4-Laboratories/uor-r4/pull/198). I imported only its `crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs` into that isolated source tree and rebuilt the same main client. The older checkpoint reproduced its complete original trace byte for byte. The rebuilt client then loaded the 4411 parent. On the separately saved finite joint-update checkpoint, two synthetic histories matched the release client's prompt, original IDs, carried-state digests and stop at cap 1. No checkpoint byte was altered. [Single-file compatibility receipt](evidence/banded-client-compatibility.json)
+
+[codex] This test established compatibility with Claude's proposed source change before it merged.
+
+[codex] Later finite replay exercised the same band-aware client inside Chrome on Wick. Both synthetic histories reached their native EOS at cap six with byte-identical outputs and full native trace parity. See the [browser receipt and scope](browser/README.md).

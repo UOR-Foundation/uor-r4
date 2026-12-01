@@ -51,7 +51,7 @@ Read `crates/uor-r4-float-train/src/in_space_long.rs` and the 27 Oct row of `doc
 
 - **Geometry only** (CHARTER §3.1–§3.3): every mechanism, training signal and fix comes from the project's geometry. No softmax or squashing anywhere, including losses, gradients, sampling and renamed or table forms. No dense matrix multiplication or GEMM, including wrappers and hand loops.
 - **GPU only** (§3.5): training, evaluation and qualification run on a GPU, never a CPU.
-- **Pre-registration first** (§4.5): a GPU training or evaluation run that a milestone claim or this item's done-when rests on needs a one-page sheet with a non-author TEST FITNESS: FIT review before it runs. Casey's 27 Oct direction, recorded on #2028 (comment 6433848381), allows light gates for exploration runs; a run this done-when rests on still needs the sheet.
+- **Pre-registration first** (§4.5): a GPU training or evaluation run that a milestone claim or this item's done-when rests on needs a one-page sheet with a non-author TEST FITNESS: FIT review before it runs. Casey's 27 Oct direction, recorded on #24 (comment 6433848381), allows light gates for exploration runs; a run this done-when rests on still needs the sheet.
 - **Runs on a pre-run review** (D67, §5.1): a GPU or training run goes ahead when the lab's own fresh pre-run review passes, inside the GPU caps.
 - **Rust first** (§3.11): new code is Rust, and no new Python is added.
 - **Records** (§4.1, §5.6): each result is one row in `docs/research/notebook/float-training.md`. A negative result closes a configuration, never a mechanism.
