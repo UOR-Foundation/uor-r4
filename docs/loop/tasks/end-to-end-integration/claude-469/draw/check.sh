@@ -1,23 +1,28 @@
 #!/bin/bash
 # claude-469 sealed draw: checks literals.json in this folder, then runs the panel generator on it.
-# Fail-closed. It prints only words of the file it checks, counts and SHA-256 values; never a word
-# of the files it checks against. A refusal's reason is appended to attempts.txt.
+# Fail-closed: a missing reference file, a jq error or a grep error stops it with a refusal. It prints
+# only words of the file it checks, counts and SHA-256 values; never a word of the files it checks
+# against. A generator refusal's reason (counts only) is appended to attempts.txt.
 #
 # literals.json (written by the drawer, never committed):
 #   {"len2": [10 two-word values], "len4": [10 four-word], "len8": [10 eight-word],
 #    "update_init": [4 two-word], "queries": {"job": [6 wordings], "home": [6 wordings]}}
 #
-# Checks, all fail-closed:
+# Checks:
 #   values  - shape and word counts; lower-case letters; no word used twice; no value word occurs
-#             (whole word, any case) in gate0f_data.rs (it writes both v1 and v2), the v1 and v2
-#             training files, the m2-fresh256 generator source (its 34 literals and 12 questions),
-#             the historical curriculum files, or claude-451's two drawn literal sets;
-#   queries - six per role; no wording, lower-cased without its final ? or ., occurs inside
+#             (whole word, any case) in gate0f_data.rs (it holds the v1 and v2 values), the
+#             m2-fresh256 generator source (its 34 literals and 12 questions), the historical
+#             curriculum files, or claude-451's two drawn literal sets; no value occurs as a whole
+#             phrase in the v1 or v2 training file;
+#   queries - six per role; one line of ASCII, capital first, ending in ? or .; no wording names a
+#             word of a value; no wording, lower-cased without its final ? or ., occurs inside
 #             gate0f_data.rs, the v1 or v2 training file, or the m2-fresh256 generator source;
 #   then the generator (`--literals`): its own shape, balance, BPE, exact/n-gram/edit-distance
-#             disjointness against the 74 historical and 34 m2-fresh256 literals, and seals.
-# On acceptance it writes sealed/inputs.json and sealed/labels.json, makes them read-only and
-# prints their SHA-256 and row count. Nothing else of the panel is printed.
+#             disjointness against the 74 historical and 34 m2-fresh256 literals, the token
+#             budget, seals, and the same wording refusals.
+# On acceptance it writes sealed/inputs.json and sealed/labels.json, makes them and literals.json
+# read-only, and prints their SHA-256, the row count, the source commit and the generator's SHA-256.
+set -o pipefail
 cd "$(dirname "$0")" || exit 1
 C=$HOME/work/claude/c469
 S=$C/src
@@ -25,40 +30,52 @@ I=$C/target-inst/release/m2-fresh-heldout-panel-instrument
 G=$S/docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/src/gate0f_data.rs
 TRAIN="$HOME/work/claude/c468/dialogs-v1.json $HOME/work/claude/c468/dialogs-v2.json"
 GEN=$S/docs/labs/m2-fresh-heldout-panel/instrument/src/lib.rs
-OLD="$G $TRAIN $GEN
-$S/crates/uor-r4-training/examples/geometric_native_compiler/curriculum.rs
+WORDREF="$G $GEN $S/crates/uor-r4-training/examples/geometric_native_compiler/curriculum.rs
 $S/crates/uor-r4-training/examples/geometric-native-bank-observation-plan.rs
-$HOME/work/claude/c451/dev-e/literals.json
-$HOME/work/claude/c451/fresh-d/literals.json"
-for f in $OLD "$I"; do test -s "$f" || { echo "missing reference file; the check cannot run (fail-closed)"; exit 2; }; done
+$HOME/work/claude/c451/dev-e/literals.json $HOME/work/claude/c451/fresh-d/literals.json"
+fail() { echo "check error ($1); refusing (fail-closed)"; exit 2; }
+for f in $WORDREF $TRAIN "$I" "$C/src.commit"; do test -s "$f" || fail "missing reference file"; done
 test -e sealed && { echo "sealed/ already exists: the panel is drawn. Stop."; exit 3; }
 test -f literals.json || { echo "no literals.json here"; exit 1; }
 jq -e . literals.json > /dev/null 2>&1 || { echo "literals.json is not JSON"; exit 1; }
+# grep -q exit: 0 found, 1 not found, >= 2 error (refuse)
+found_word() { grep -qiw -- "$1" "$2" 2>/dev/null; local r=$?; [ $r -ge 2 ] && fail "grep"; return $r; }
+found_text() { local r; tr 'A-Z' 'a-z' < "$2" | grep -qF -- "$1"; r=$?; [ $r -ge 2 ] && fail "grep"; return $r; }
+J() { jq -r "$@" literals.json || fail "jq"; }
 bad=0
-jq -e '(keys == ["len2","len4","len8","queries","update_init"]) and (.len2|length)==10 and (.len4|length)==10 and (.len8|length)==10 and (.update_init|length)==4 and ((.queries|keys) == ["home","job"]) and (.queries.job|length)==6 and (.queries.home|length)==6' literals.json > /dev/null \
-  || { echo "shape: keys len2 (10), len4 (10), len8 (10), update_init (4), queries {job: 6, home: 6}"; bad=1; }
+jq -e '(keys == ["len2","len4","len8","queries","update_init"]) and (.len2|length)==10 and (.len4|length)==10 and (.len8|length)==10 and (.update_init|length)==4 and ((.queries|keys) == ["home","job"]) and (.queries.job|length)==6 and (.queries.home|length)==6 and ([.len2[],.len4[],.len8[],.update_init[],.queries[][]] | all(type == "string"))' literals.json > /dev/null 2>&1 \
+  || { echo "shape: keys len2 (10), len4 (10), len8 (10), update_init (4), queries {job: 6, home: 6}, all strings"; echo "fix that first (nothing else was checked)"; exit 1; }
 V='[.len2[], .len4[], .len8[], .update_init[]]'
-wrong=$(jq -r '[(.len2[], .update_init[] | select((split(" ")|length) != 2)), (.len4[] | select((split(" ")|length) != 4)), (.len8[] | select((split(" ")|length) != 8))] | join(" | ")' literals.json)
+wrong=$(J '[(.len2[], .update_init[] | select((split(" ")|length) != 2)), (.len4[] | select((split(" ")|length) != 4)), (.len8[] | select((split(" ")|length) != 8))] | join(" | ")') || exit 2
 [ -z "$wrong" ] || { echo "wrong number of words: $wrong"; bad=1; }
-odd=$(jq -r "$V"' | map(select(test("^[a-z]+( [a-z]+)*$") | not)) | join(" | ")' literals.json)
+odd=$(J "$V"' | map(select(test("^[a-z]+( [a-z]+)*$") | not)) | join(" | ")') || exit 2
 [ -z "$odd" ] || { echo "values must be lower-case letters with single spaces: $odd"; bad=1; }
-again=$(jq -r "$V"' | join(" ") | split(" ") | group_by(.) | map(select(length > 1) | .[0]) | join(" ")' literals.json)
+again=$(J "$V"' | join(" ") | split(" ") | group_by(.) | map(select(length > 1) | .[0]) | join(" ")') || exit 2
 [ -z "$again" ] || { echo "value words used more than once: $again"; bad=1; }
+words=$(J "$V"' | join(" ") | split(" ") | unique | .[]') || exit 2
+[ -n "$words" ] || fail "no value words read"
 old=""
-for w in $(jq -r "$V"' | join(" ") | split(" ") | unique | .[]' literals.json); do
-  if echo "$OLD" | xargs grep -qiw -- "$w" 2>/dev/null; then old="$old $w"; fi
+for w in $words; do
+  for f in $WORDREF; do if found_word "$w" "$f"; then old="$old $w"; break; fi; done
 done
-[ -z "$old" ] || { echo "value words an older panel, its tooling or the training data already holds (replace each):$old"; bad=1; }
-qodd=$(jq -r '[.queries[][] | select(test("^[A-Z][ -~]*[?.]$") | not)] | join(" | ")' literals.json)
+[ -z "$old" ] || { echo "value words an older panel or its tooling already holds (replace each):$old"; bad=1; }
+vals=$(J "$V"'[]') || exit 2
+seenv=""
+while IFS= read -r v; do
+  for f in $TRAIN; do if found_text "$v" "$f"; then seenv="$seenv | $v"; break; fi; done
+done <<< "$vals"
+[ -z "$seenv" ] || { echo "values found as a whole phrase in the training data (replace each)$seenv"; bad=1; }
+qodd=$(J '[.queries[][] | select(test("^[A-Z][ -~]*[?.]$") | not)] | join(" | ")') || exit 2
 [ -z "$qodd" ] || { echo "a wording must be one line of plain ASCII starting with a capital and ending in ? or .: $qodd"; bad=1; }
+qval=$(J '([.len2[], .len4[], .len8[], .update_init[]] | join(" ") | split(" ")) as $w | [.queries[][] | select(ascii_downcase | [scan("[a-z]+")] | any(. as $x | $w | index($x) != null))] | join(" | ")') || exit 2
+[ -z "$qval" ] || { echo "wordings that name a word of a value (rephrase each): $qval"; bad=1; }
+qs=$(J '.queries[][]') || exit 2
 qseen=""
 while IFS= read -r q; do
   n=$(printf '%s' "$q" | tr 'A-Z' 'a-z' | sed 's/[?.]$//')
-  [ -n "$n" ] || continue
-  for f in $G $TRAIN $GEN; do
-    if tr 'A-Z' 'a-z' < "$f" | grep -qF -- "$n"; then qseen="$qseen | $q"; break; fi
-  done
-done < <(jq -r '.queries[][]' literals.json)
+  [ -n "$n" ] || fail "empty wording"
+  for f in $G $TRAIN $GEN; do if found_text "$n" "$f"; then qseen="$qseen | $q"; break; fi; done
+done <<< "$qs"
 [ -z "$qseen" ] || { echo "wordings found inside the training data or older tooling (rephrase each)$qseen"; bad=1; }
 rm -f .ids.json
 if "$I" --encode literals.json .ids.json > /dev/null 2>&1; then
@@ -75,18 +92,19 @@ if [ "$code" -ne 0 ]; then
   echo "$reason" >> attempts.txt
   echo "generator: exit $code: $reason"
   case "$reason" in *"token budget"*)
-    echo "shorten the longest values (8-word values of short, common-spelling words fit best) or the longest wordings";;
+    echo "shorten the longest values (short, common-spelling words fit best) or the longest wordings; 'conversation' counts every told turn plus the question and the answer";;
   esac
   case "$reason" in *min_edit*)
-    echo "if min_edit is under 8, a value is too like an older phrase; your three nearest by a rough count (letters to change):"
-    jq -r "$V"'[]' literals.json | awk -v H="$C/hist-d.txt" -f "$C/lev.awk" | sort -n | head -3;;
+    echo "if min_edit is under 8, a value is too close in spelling to an older phrase: change the letters of your values most like ordinary stock phrases";;
   esac
   exit 1
 fi
 mkdir sealed && "$I" --literals literals.json --emit-dir sealed > emit.json 2> emit.err \
-  || { echo "emit failed (exit $?); sealed/ left for inspection by the drawer only"; exit 4; }
-rows=$(jq '.cases|length' sealed/inputs.json)
+  || { echo "emit failed; sealed/ left as is"; exit 4; }
+rows=$(jq '.cases|length' sealed/inputs.json) || fail "jq"
 chmod a-w sealed/inputs.json sealed/labels.json literals.json
 echo "generator: exit 0, the panel is accepted and sealed. rows=$rows"
 sha256sum sealed/inputs.json sealed/labels.json literals.json
+echo "source commit $(cat "$C/src.commit")"
+sha256sum "$I"
 echo "Stop here."

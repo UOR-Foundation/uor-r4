@@ -162,6 +162,22 @@ impl LiteralSet {
         }
         if let Some(q) = &self.queries {
             q.check_shape()?;
+            let value_words: BTreeSet<String> = self
+                .all()
+                .iter()
+                .flat_map(|v| v.split(' ').map(str::to_string).collect::<Vec<_>>())
+                .collect();
+            for (name, list) in [("job", &q.job), ("home", &q.home)] {
+                for (at, text) in list.iter().enumerate() {
+                    let lower = text.to_ascii_lowercase();
+                    if lower
+                        .split(|c: char| !c.is_ascii_lowercase())
+                        .any(|w| value_words.contains(w))
+                    {
+                        return Err(format!("queries.{name}[{at}]: names a word of a value"));
+                    }
+                }
+            }
         }
         Ok(())
     }
@@ -2304,6 +2320,19 @@ mod tests {
         assert_eq!(asked.keys().cloned().collect::<BTreeSet<_>>(), expected);
         assert!(asked.values().all(|&n| n >= 16), "{asked:?}");
 
+        for case in &inputs.cases {
+            let role = if case.id.ends_with("-home") { "Home" } else { "Job" };
+            let own_role: BTreeSet<Vec<u32>> = own(&format!("{role} wording"))
+                .iter()
+                .map(|q| tok.encode(q))
+                .collect();
+            assert!(own_role.contains(&case.query_ids), "{} asks the other role", case.id);
+        }
+
+        let first_value_word = set.len2[0].split(' ').next().unwrap().to_string();
+        set.queries.as_mut().unwrap().job[1] = format!("Is my job {first_value_word}?");
+        assert!(set.check_shape().unwrap_err().contains("names a word of a value"));
+        set.queries.as_mut().unwrap().job[1] = "Job wording 1?".to_string();
         set.queries.as_mut().unwrap().home[2] = "What is my current residence?".to_string();
         assert!(set.check_shape().unwrap_err().contains("registered m2-fresh256 wording"));
     }
