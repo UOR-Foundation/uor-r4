@@ -1000,6 +1000,10 @@ pub struct StackConfig {
     pub width: usize,
     pub heads: usize,
     pub mlp_hidden: usize,
+    /// Hidden width of the dense ternary block in each layer, 0 for the sheet mixer. In the config
+    /// rather than a thread-local so a checkpoint describes its own core and the export can read it.
+    #[serde(default)]
+    pub dense_mlp: usize,
     pub context: usize,
     pub pattern: String,
     pub read: ReadScore,
@@ -1051,6 +1055,7 @@ impl StackConfig {
             width: 288,
             heads: 6,
             mlp_hidden: 768,
+            dense_mlp: 0,
             context: 256,
             pattern: "aaaaaa".into(),
             read: ReadScore::Dot,
@@ -1157,6 +1162,12 @@ impl StackConfig {
                 shapes.insert(n(&format!("mlp.{part}.weight")), vec![m, d]);
             }
             shapes.insert(n("mlp.down.weight"), vec![d, m]);
+            // The dense ternary MLP, when enabled, replaces the sheet mixer for this layer.
+            let dense = crate::ternary_dense::dense_mlp();
+            if dense > 0 {
+                shapes.insert(n("mlp.t_up.weight"), vec![dense, d]);
+                shapes.insert(n("mlp.t_down.weight"), vec![d, dense]);
+            }
             let kind = self.pattern.as_bytes()[layer] as char;
             if self.arch == StackArch::Transformer
                 || (self.arch == StackArch::Hybrid && kind != 'r')
@@ -1251,7 +1262,7 @@ fn initial_variable_values(
                 (rng.normal() * std) as f32
             })
             .collect(),
-        "rec.out.weight" | "mlp.down.weight" => (0..count)
+        "rec.out.weight" | "mlp.down.weight" | "mlp.t_down.weight" => (0..count)
             .map(|_| (rng.normal() * residual_std) as f32)
             .collect(),
         _ => (0..count)
@@ -1567,9 +1578,12 @@ impl StackModel {
             || batch.checked_mul(time) != Some(ids.len())
             || ids.iter().any(|&id| id as usize >= self.config.vocab_size)
         {
-            return Err(invalid(
-                "stack forward needs batch*time vocabulary ids within context",
-            ));
+            return Err(invalid(format!(
+                "stack forward needs batch*time vocabulary ids within context (batch {batch}, time {time}, ids {}, model context {}, vocab {})",
+                ids.len(),
+                self.config.context,
+                self.config.vocab_size
+            )));
         }
         let encoded = self.native_vector_writer()?.encode(ids)?;
         let encoded = if input_table_fixed() {
@@ -1803,6 +1817,46 @@ impl StackModel {
             let layer_carry = carry.as_mut().map(|c| (c.mode, &mut *c.layers));
             x = q16(x.add(&self.composed_recurrence(&p, layer, &x, layer_carry)?)?)?;
             stage_clock::mark_with(|| format!("layer{layer}.recurrence"));
+            if crate::harmonic_mix::harmonic_mix_enabled() {
+                // FNet-style mixing: the real part of the transform along time, O(n log n) and
+                // parameter-free, so a checkpoint is unaffected. Adding it as a residual keeps the
+                // stream's scale; `q16` holds it on the served grid.
+                let sh = crate::harmonic_mix::harmonic_sh();
+                let taps = crate::harmonic_mix::harmonic_taps();
+                let band = crate::harmonic_mix::harmonic_band();
+                let transport = crate::harmonic_mix::harmonic_transport();
+                let walsh = crate::harmonic_mix::harmonic_walsh();
+                let delta = if transport > 0 {
+                    // Cayley-Dickson transport over dyadic lags: lag 2^k, key at t-2^k, value at
+                    // t-2^(k+1). Causal, and the only operator here that rotates a value rather
+                    // than weighting it.
+                    let lags: Vec<usize> = (0..transport).map(|k| 1usize << k).collect();
+                    crate::harmonic_mix::transport_delta(&x, 0.1, &lags)?
+                } else if walsh > 0 {
+                    // Causal Walsh butterfly: alternating signs, the Walsh convention.
+                    // Alternating signs are the Walsh convention (a high-pass at each scale);
+                    // UOR_WALSH_PLUS=1 runs the smoothing cascade (all +1) instead, the shape the
+                    // dyadic SH arm uses.
+                    let plus = std::env::var_os("UOR_WALSH_PLUS").is_some();
+                    let gains: Vec<f32> = (0..walsh)
+                        .map(|k| if plus || k % 2 == 0 { 1.0 } else { -1.0 })
+                        .collect();
+                    crate::harmonic_mix::walsh_delta(&x, 0.1, &gains)?
+                } else if sh > 0 {
+                    crate::harmonic_mix::sh_causal_delta(&x, 0.1, sh)?
+                } else if taps > 0 {
+                    // A box filter of `taps` positions: causal, and the first mixing form that can be
+                    // read as a quality result.
+                    let weights = vec![1.0f32 / taps as f32; taps];
+                    crate::harmonic_mix::causal_delta(&x, 0.1, &weights)?
+                } else if band > 0 {
+                    crate::harmonic_mix::banded_delta(&x, 0.1, band)?
+                } else {
+                    crate::harmonic_mix::fnet_delta(&x, 0.1)?
+                };
+                x = q16(x.add(&delta)?)?;
+                stage_clock::mark_with(|| format!("layer{layer}.harmonics"));
+            }
             x = q16(x.add(&self.mlp(&p, layer, &x)?)?)?;
             stage_clock::mark_with(|| format!("layer{layer}.mlp"));
             // The address memory (claude-346), when one is set on this thread: after every
@@ -1949,6 +2003,19 @@ impl StackModel {
         Ok(x.reshape((batch * time, self.config.width))?)
     }
     fn mlp(&self, p: &Params<'_>, layer: usize, x: &Tensor) -> Result<Tensor> {
+        let dense = crate::ternary_dense::dense_mlp();
+        if dense > 0 {
+            // Dense ternary block: norm -> up (d x dense) -> relu -> down (dense x d) -> residual.
+            let u = self.norm(p, x, &layer_name(layer, "mlp_norm.weight"))?;
+            let dims = u.dims().to_vec();
+            let width = *dims.last().ok_or_else(|| invalid("dense mlp needs a width"))?;
+            let tokens = u.elem_count() / width;
+            let flat = u.reshape((tokens, width))?;
+            let up = crate::ternary_dense::dense_core(p.layer(layer, "mlp.t_up.weight")?, &flat)?;
+            let up = up.relu()?;
+            let down = crate::ternary_dense::dense_core(p.layer(layer, "mlp.t_down.weight")?, &up)?;
+            return Ok(down.reshape(dims)?);
+        }
         let u = self.norm(p, x, &layer_name(layer, "mlp_norm.weight"))?;
         let gate = self.linear(&u, p.layer(layer, "mlp.gate.weight")?)?;
         let up = self.linear(&u, p.layer(layer, "mlp.up.weight")?)?;
@@ -2442,13 +2509,20 @@ impl StackModel {
                 "artifact must bind native SpiralCore/FBS projection",
             ));
         }
-        let (shapes, plans) = spiralcore_fbs_shapes(config.shapes())?;
+        let (mut shapes, plans) = spiralcore_fbs_shapes(config.shapes())?;
         if saved.get("spiralcore_fbs_projection") != Some(&spiralcore_fbs_binding(&plans)) {
             return Err(invalid(
                 "native projection compiler/operator/FBS identity is missing or stale",
             ));
         }
         let tensors = candle_core::safetensors::load(directory.join("model.safetensors"), device)?;
+        // The dense ternary core is in the run config but not in this table; take its shapes from the
+        // checkpoint, and only for names inside that block.
+        for (name, tensor) in &tensors {
+            if (name.contains("mlp.t_up") || name.contains("mlp.t_down")) && !shapes.contains_key(name) {
+                shapes.insert(name.clone(), tensor.dims().to_vec());
+            }
+        }
         if tensors.len() != shapes.len() {
             return Err(invalid("saved stack tensors differ from configuration"));
         }

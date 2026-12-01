@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# The assistant, with durable memory and calendar, against the local model.
+#
+#   scripts/assistant                      # start talking; state lives in ~/.local/state/uor-assistant
+#   scripts/assistant --no-thinking        # for a reasoning model such as the 35B
+#   scripts/assistant --state-dir DIR      # a different conversation
+#
+# Everything said here is stored in two files under the state directory:
+#   memory.jsonl     one fact per line: entity | relation | value
+#   calendar.jsonl   one event per line: title, date, time, repeat
+# They are plain text, so a conversation can be read, copied or edited by hand. `/reset` clears both.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+STATE="${ASSISTANT_STATE:-$HOME/.local/state/uor-assistant}"
+exec python3 scripts/general_agent.py \
+  --today "$(date +%F)" \
+  --state-dir "$STATE" \
+  --endpoint "${ASSISTANT_ENDPOINT:-http://127.0.0.1:8088/v1}" \
+  "$@"
