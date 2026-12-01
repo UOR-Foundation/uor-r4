@@ -1,0 +1,12 @@
+shards	1920
+depth_rows	17280
+events	2060713272
+read_us	8475833
+setup_upload_depth_us	359744195
+sort_us	3183342
+count_us	447175
+download_us	2593367
+serialize_us	121743167
+publish_us	154511
+total_us	496708353
+other_us	366763

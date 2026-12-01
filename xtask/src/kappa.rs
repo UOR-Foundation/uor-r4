@@ -1,5 +1,5 @@
 //! #624 — kappa-registry client: publish compiled artifacts and move κ pins
-//! against a Kappa Distribution `/v2/` registry (UOR-Foundation/kappa-registry).
+//! against a Kappa Distribution `/v2/` registry (R4-Laboratories/kappa-registry).
 //!
 //! Design constraints, from the #624 adoption record:
 //!

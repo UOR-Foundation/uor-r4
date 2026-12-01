@@ -1,0 +1,45 @@
+uor-r4-integer v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-minimal-client.OOHlQ3Qx/crates/uor-r4-integer)
+├── blake3 v1.5.0
+│   ├── arrayref v0.3.9
+│   ├── arrayvec v0.7.9
+│   ├── cfg-if v1.0.5
+│   └── constant_time_eq v0.3.1
+│   [build-dependencies]
+│   └── cc v1.12.0
+│       ├── find-msvc-tools v0.1.16
+│       └── shlex v2.0.1
+├── hex v0.4.3
+├── serde v1.0.229
+│   ├── serde_core v1.0.229
+│   └── serde_derive v1.0.229 (proc-macro)
+│       ├── proc-macro2 v1.0.107
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.107 (*)
+│       └── syn v3.0.10
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── serde_json v1.0.154
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.3
+│   ├── serde_core v1.0.229
+│   └── zmij v1.0.23
+├── sha2 v0.10.9
+│   ├── cfg-if v1.0.5
+│   ├── cpufeatures v0.2.17
+│   └── digest v0.10.7
+│       ├── block-buffer v0.10.4
+│       │   └── generic-array v0.14.7
+│       │       └── typenum v1.20.1
+│       │       [build-dependencies]
+│       │       └── version_check v0.9.5
+│       └── crypto-common v0.1.7
+│           ├── generic-array v0.14.7 (*)
+│           └── typenum v1.20.1
+├── uor-r4-count-runtime v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-minimal-client.OOHlQ3Qx/crates/uor-r4-discrete/count-runtime)
+│   └── sha2 v0.10.9 (*)
+└── uor-r4-tokenizer v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-minimal-client.OOHlQ3Qx/crates/uor-r4-tokenizer)
+    ├── blake3 v1.5.0 (*)
+    ├── serde v1.0.229 (*)
+    └── serde_json v1.0.154 (*)

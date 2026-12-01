@@ -1,0 +1,35 @@
+{
+  "ballot_sha256": "b4b0408f70852c0ab6bf9f10ed765d3b44f897ebbf5258b45c67f0b8f9dd1048",
+  "go_sha256": "bfdad6eb559579b90b5beaa462b94e11a9cf3f594d943da6bca5cc4fc1328288",
+  "inputs": {
+    "aligned": {
+      "checkpoint_sha256": "2f4c64d8840e72d86a19cc60f70c94fc4c1b104226af508d37beaa1d50f99237",
+      "ordinary_capture_sha256": "0dca24510a7973b49b048b347d9eeea6740e261594df59c7dad94fd7be329a81",
+      "parity_sha256": "d7dad57e98608b179440c742e36f911f825cce8e4e12e6a599e5c116a9264a55",
+      "stock_parity_boundaries": 1773,
+      "stock_parity_rows": 72
+    },
+    "frozen": {
+      "checkpoint_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+      "ordinary_capture_sha256": "e2fafe01ad5b7f1d12c3df62edf2b33314ca11dad96f3fb9623313d8779aef34",
+      "parity_sha256": "1029527ffc7c2af1568605df89a1bda5d3252bf50cc4deca09dac0126c6418fb",
+      "stock_parity_boundaries": 2242,
+      "stock_parity_rows": 72
+    },
+    "swapped": {
+      "checkpoint_sha256": "1cc64bd61523d26d14ce794b7a7dc98cefa62c553dc232361e433518f1d72b8f",
+      "ordinary_capture_sha256": "b3d64c05601c7b0982803ce9b1bb40242ca258b7f824bc5bf6956217240c5588",
+      "parity_sha256": "358af122a19804f3cc53bac06dba2a6c93efdb07e9f6c5a03a1d03828d0450d0",
+      "stock_parity_boundaries": 1995,
+      "stock_parity_rows": 72
+    }
+  },
+  "measurement_seal_sha256": "11efd06d766d6889393ab4e3869347e6361fd816e3f23deb017510b91e92425a",
+  "metrics_sha256": "0911e2ee72c3cd96ba676f1cf7caf0188b3bcdc3fa81efbde24317bc4bc11e88",
+  "projection_sha256": "2ec14326d958501331b8dad49534fdb96307043ccc1c8097cb2cd01a25a92e57",
+  "readable_transcript_sha256": "369e4052e8f014eeba803acc90d2136a403653c7c9ccc2085308d9f02f987f96",
+  "stock_cubin_sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47",
+  "transcript_sha256": "630d781e828c08bf52c293b657eb1fe23c9681c678bd3d5ab77b304abbbabcc5",
+  "truth_sha256": "39f6fd93db3e803d7f69955d6443cf369c44f2790bf59cf9c46c0e8ad13199cd",
+  "wording_review_sha256": "f8e13f0206e098daf538555491e421b4945d7979c3243d7fe266b1afe94005bb"
+}

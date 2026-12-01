@@ -1,0 +1,4 @@
+20395534 table.bin
+  265393 tokenizer.json
+     358 manifest.json
+20661285 total

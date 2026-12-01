@@ -1,0 +1,622 @@
+{
+  "rows": [
+    {
+      "id": "W-sign-03",
+      "kind": "cut_mid_word",
+      "reply": "The sign says polyantha parath.",
+      "expected": "The sign says polyantha parathion.",
+      "stop_step": 10,
+      "chose": ".",
+      "expected_rest": "ion.",
+      "gate": 17124,
+      "copied_gate_median": 16571,
+      "cursor_len": 1,
+      "cursor_top": [
+        18,
+        "ion",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-sign-03",
+      "kind": "cut_mid_word",
+      "reply": "The sign says acrobatic.",
+      "expected": "The sign says acrobatics reprobate.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": "s reprobate.",
+      "gate": 15377,
+      "copied_gate_median": 16677,
+      "cursor_len": 1,
+      "cursor_top": [
+        16,
+        "s",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-puzzle-05",
+      "kind": "cut_at_word_boundary",
+      "reply": "The answer was dedicate.",
+      "expected": "The answer was dedicate ochraceous.",
+      "stop_step": 7,
+      "chose": ".",
+      "expected_rest": " ochraceous.",
+      "gate": 15098,
+      "copied_gate_median": 16527,
+      "cursor_len": 1,
+      "cursor_top": [
+        14,
+        " o",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-puzzle-05",
+      "kind": "cut_at_word_boundary",
+      "reply": "The answer was convictism.",
+      "expected": "The answer was convictism gyrene.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": " gyrene.",
+      "gate": 15487,
+      "copied_gate_median": 16335,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        " g",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-straycat-06",
+      "kind": "cut_at_word_boundary",
+      "reply": "Milo called the cat foresing.",
+      "expected": "Milo called the cat foresing medial.",
+      "stop_step": 9,
+      "chose": ".",
+      "expected_rest": " medial.",
+      "gate": 15760,
+      "copied_gate_median": 15578,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        " med",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-spelling-08",
+      "kind": "cut_at_word_boundary",
+      "reply": "Caleb spelled chicker.",
+      "expected": "Caleb spelled chicker unlooted correctly.",
+      "stop_step": 7,
+      "chose": ".",
+      "expected_rest": " unlooted correctly.",
+      "gate": 15160,
+      "copied_gate_median": 15823,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        " unl",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-song-09",
+      "kind": "cut_mid_word",
+      "reply": "The song is called toxamin cheek.",
+      "expected": "The song is called toxamin cheekpiece.",
+      "stop_step": 10,
+      "chose": ".",
+      "expected_rest": "piece.",
+      "gate": 14891,
+      "copied_gate_median": 16369,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        "p",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-song-09",
+      "kind": "cut_at_word_boundary",
+      "reply": "The song is called splatter.",
+      "expected": "The song is called splatter caped.",
+      "stop_step": 6,
+      "chose": ".",
+      "expected_rest": " caped.",
+      "gate": 15973,
+      "copied_gate_median": 15202,
+      "cursor_len": 1,
+      "cursor_top": [
+        11,
+        " cap",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-horse-10",
+      "kind": "cut_mid_word",
+      "reply": "The horse is named salutarily russe.",
+      "expected": "The horse is named salutarily russel.",
+      "stop_step": 11,
+      "chose": ".",
+      "expected_rest": "l.",
+      "gate": 15956,
+      "copied_gate_median": 16669,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        "l",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-horse-10",
+      "kind": "cut_mid_word",
+      "reply": "The horse is named bromo.",
+      "expected": "The horse is named bromoil frenzy.",
+      "stop_step": 7,
+      "chose": ".",
+      "expected_rest": "il frenzy.",
+      "gate": 16490,
+      "copied_gate_median": 15440,
+      "cursor_len": 1,
+      "cursor_top": [
+        11,
+        "il",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-network-11",
+      "kind": "cut_at_word_boundary",
+      "reply": "The network is called licorn.",
+      "expected": "The network is called licorn nowanights.",
+      "stop_step": 7,
+      "chose": ".",
+      "expected_rest": " nowanights.",
+      "gate": 16165,
+      "copied_gate_median": 15595,
+      "cursor_len": 1,
+      "cursor_top": [
+        14,
+        " now",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-network-11",
+      "kind": "cut_mid_word",
+      "reply": "The network is called cuff.",
+      "expected": "The network is called cuffy loofah.",
+      "stop_step": 7,
+      "chose": ".",
+      "expected_rest": "y loofah.",
+      "gate": 15322,
+      "copied_gate_median": 15732,
+      "cursor_len": 1,
+      "cursor_top": [
+        14,
+        "y",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-card-12",
+      "kind": "cut_at_word_boundary",
+      "reply": "The word on the card is bedchair.",
+      "expected": "The word on the card is bedchair echinate.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": " echinate.",
+      "gate": 15540,
+      "copied_gate_median": 14944,
+      "cursor_len": 1,
+      "cursor_top": [
+        17,
+        " e",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-secret-13",
+      "kind": "cut_mid_word",
+      "reply": "The secret word is change.",
+      "expected": "The secret word is changeful starty.",
+      "stop_step": 5,
+      "chose": ".",
+      "expected_rest": "ful starty.",
+      "gate": 15010,
+      "copied_gate_median": 15144,
+      "cursor_len": 1,
+      "cursor_top": [
+        9,
+        "ful",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-boat-18",
+      "kind": "cut_at_word_boundary",
+      "reply": "Tomas named the boat ablution.",
+      "expected": "Tomas named the boat ablution retistene.",
+      "stop_step": 9,
+      "chose": ".",
+      "expected_rest": " retistene.",
+      "gate": 14569,
+      "copied_gate_median": 15817,
+      "cursor_len": 1,
+      "cursor_top": [
+        14,
+        " ret",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-sign-19",
+      "kind": "cut_at_word_boundary",
+      "reply": "The sign says ferrier.",
+      "expected": "The sign says ferrier fernwort.",
+      "stop_step": 7,
+      "chose": ".",
+      "expected_rest": " fernwort.",
+      "gate": 15786,
+      "copied_gate_median": 16352,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        " f",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-codeword-20",
+      "kind": "cut_mid_word",
+      "reply": "The code word is overborne cousins.",
+      "expected": "The code word is overborne cousinship.",
+      "stop_step": 12,
+      "chose": ".",
+      "expected_rest": "hip.",
+      "gate": 15111,
+      "copied_gate_median": 16672,
+      "cursor_len": 1,
+      "cursor_top": [
+        18,
+        "hip",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-codeword-20",
+      "kind": "cut_mid_word",
+      "reply": "The code word is fest.",
+      "expected": "The code word is festivous effusion.",
+      "stop_step": 6,
+      "chose": ".",
+      "expected_rest": "ivous effusion.",
+      "gate": 16295,
+      "copied_gate_median": 15504,
+      "cursor_len": 1,
+      "cursor_top": [
+        12,
+        "i",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-puzzle-21",
+      "kind": "cut_at_word_boundary",
+      "reply": "The answer was minisher.",
+      "expected": "The answer was minisher keened.",
+      "stop_step": 6,
+      "chose": ".",
+      "expected_rest": " keened.",
+      "gate": 16075,
+      "copied_gate_median": 16066,
+      "cursor_len": 1,
+      "cursor_top": [
+        13,
+        " ke",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-redbox-23",
+      "kind": "cut_at_word_boundary",
+      "reply": "The label reads untamable.",
+      "expected": "The label reads untamable uniseptate.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": " uniseptate.",
+      "gate": 14887,
+      "copied_gate_median": 15417,
+      "cursor_len": 1,
+      "cursor_top": [
+        16,
+        " un",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-redbox-23",
+      "kind": "cut_mid_word",
+      "reply": "The label reads moose.",
+      "expected": "The label reads mooseberry circulable.",
+      "stop_step": 7,
+      "chose": ".",
+      "expected_rest": "berry circulable.",
+      "gate": 15427,
+      "copied_gate_median": 15197,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        "berry",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-spelling-24",
+      "kind": "cut_at_word_boundary",
+      "reply": "Caleb spelled dionise.",
+      "expected": "Caleb spelled dionise ileitis correctly.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": " ileitis correctly.",
+      "gate": 16214,
+      "copied_gate_median": 15936,
+      "cursor_len": 1,
+      "cursor_top": [
+        16,
+        " ",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-song-25",
+      "kind": "cut_at_word_boundary",
+      "reply": "The song is called chloranil.",
+      "expected": "The song is called chloranil ayont.",
+      "stop_step": 9,
+      "chose": ".",
+      "expected_rest": " ayont.",
+      "gate": 16101,
+      "copied_gate_median": 16083,
+      "cursor_len": 1,
+      "cursor_top": [
+        14,
+        " a",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-song-25",
+      "kind": "cut_at_word_boundary",
+      "reply": "The song is called afternose.",
+      "expected": "The song is called afternose excitant.",
+      "stop_step": 7,
+      "chose": ".",
+      "expected_rest": " excitant.",
+      "gate": 14802,
+      "copied_gate_median": 15302,
+      "cursor_len": 1,
+      "cursor_top": [
+        12,
+        " exc",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-network-27",
+      "kind": "cut_mid_word",
+      "reply": "The network is called sinless.",
+      "expected": "The network is called sinlessly jackwood.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": "ly jackwood.",
+      "gate": 15748,
+      "copied_gate_median": 15946,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        "ly",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-network-27",
+      "kind": "cut_mid_word",
+      "reply": "The network is called anoter.",
+      "expected": "The network is called anoterite unguidably.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": "ite unguidably.",
+      "gate": 15375,
+      "copied_gate_median": 15644,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        "ite",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-card-28",
+      "kind": "cut_mid_word",
+      "reply": "The word on the card is unbell pygopod.",
+      "expected": "The word on the card is unbell pygopodous.",
+      "stop_step": 15,
+      "chose": ".",
+      "expected_rest": "ous.",
+      "gate": 16044,
+      "copied_gate_median": 16365,
+      "cursor_len": 1,
+      "cursor_top": [
+        24,
+        "ous",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-secret-29",
+      "kind": "cut_at_word_boundary",
+      "reply": "The secret word is chattelize.",
+      "expected": "The secret word is chattelize enlard.",
+      "stop_step": 9,
+      "chose": ".",
+      "expected_rest": " enlard.",
+      "gate": 15306,
+      "copied_gate_median": 16043,
+      "cursor_len": 1,
+      "cursor_top": [
+        13,
+        " en",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-clue-31",
+      "kind": "cut_at_word_boundary",
+      "reply": "The first clue is mesozoan.",
+      "expected": "The first clue is mesozoan stoof.",
+      "stop_step": 11,
+      "chose": ".",
+      "expected_rest": " stoof.",
+      "gate": 15466,
+      "copied_gate_median": 16620,
+      "cursor_len": 1,
+      "cursor_top": [
+        18,
+        " st",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    },
+    {
+      "id": "W-clue-31",
+      "kind": "cut_at_word_boundary",
+      "reply": "The first clue is separably.",
+      "expected": "The first clue is separably tsatlee.",
+      "stop_step": 8,
+      "chose": ".",
+      "expected_rest": " tsatlee.",
+      "gate": 15007,
+      "copied_gate_median": 15654,
+      "cursor_len": 1,
+      "cursor_top": [
+        15,
+        " t",
+        32768
+      ],
+      "cursor_weight": 32768,
+      "class": "B_on_next",
+      "gate_open": true
+    }
+  ],
+  "counts": [
+    {
+      "kind": "cut_at_word_boundary",
+      "n": 17,
+      "classes": {
+        "B_on_next": 17
+      },
+      "b_gate_open": 17
+    },
+    {
+      "kind": "cut_mid_word",
+      "n": 13,
+      "classes": {
+        "B_on_next": 13
+      },
+      "b_gate_open": 13
+    }
+  ]
+}

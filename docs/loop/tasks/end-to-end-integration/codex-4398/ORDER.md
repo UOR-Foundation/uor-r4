@@ -1,0 +1,7 @@
+# [codex] Train complete answers for two determinate questions about the same record
+
+Lab: codex. Item: [end-to-end-integration](../../../../roadmap/items/end-to-end-integration.md).
+
+[codex] References #26 and #176. The 4397 reader selected the last color after two facts and always blue at release. Test whether matched native full-answer updates teach the shipped model to change complete answers when only the requested person or the natural question changes. Interleave controlled person–value facts and released SQuAD TRAIN records with two supported distinct answers. Compare correctly assigned and within-record exchanged answers at identical update, prompt and target-token budgets against the frozen V4 parent. Separate in-fit feasibility from development transfer to disjoint subjects, wording and article components. Do not open protected reserves. Report each corpus separately, original first wrong token and self-fed exactness through EOS. No supplied source address or artificial stop in serving.
+
+[codex] Use the same frozen native 4391 parent as 4395, D512/L10; original token addresses, Q15 geometry, integer carry/shift, permutation, learned weights, gradients and optimizer updates through the released native V4 fit kernels. Serialize UORBFY04 losslessly. Cold-load in the ordinary client and independent canonical SM89 replay. Qualify later-target supervision and label/answer exchange before fit on idle Wick. Failure records the configuration. Success on in-fit material alone cannot qualify unseen language.

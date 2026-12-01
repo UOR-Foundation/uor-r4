@@ -1,0 +1,20 @@
+{
+  "ordinary_outputs": {
+    "exact_visible_bytes": 0,
+    "exact_visible_bytes_and_natural_eos": 0,
+    "unique_rows": 128
+  },
+  "paired_segmentation_witness": {
+    "equivalent": [
+      1000,
+      85
+    ],
+    "full_visible_reply_and_terminal_eos_equal": true,
+    "offset": 9,
+    "reference": [
+      68,
+      382
+    ],
+    "shared_bytes": "bes"
+  }
+}

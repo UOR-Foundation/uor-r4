@@ -1,0 +1,25 @@
+fixture	true	2220498092032	25725	65536
+fixture	false	-2074469203968	25725	65536
+pinned_cuda_bfs_matches_all_bytes	256
+blocked_teacher	441600-masked	2	9	body	68	1000	-900242669275	0	47471
+blocked_teacher	441601-exposed	2	9	body	68	1000	-13226798808795	0	26527
+edited_qualified_train_opening	441600-exposed	2	287	4	3879	8	1
+edited_qualified_train_opening	441600-masked	2	287	4	5837	49	0
+edited_qualified_train_opening	441601-exposed	2	287	4	3906	0	2
+edited_qualified_train_opening	441601-masked	2	287	4	6149	31	0
+verified_fit_scores	1692
+teacher_pair_bounds	[503, 503, 503, 503]
+article	441600-exposed	2	0	true
+article	441600-exposed	7	0	true
+article	441600-masked	2	1	false
+article	441600-masked	7	0	true
+article	441601-exposed	2	1	false
+article	441601-exposed	7	0	true
+article	441601-masked	2	0	true
+article	441601-masked	7	0	true
+internal_opening	441600-exposed	15	287	799	39417973958652	197477682050757	4823	799	-108753483534025	145001774248247	0	39042	false	3093	1	1
+internal_opening	441600-masked	15	287	799	39417973958652	197477682050757	29062	287	95201628451127	229934752526647	0	30857	false	5006	46	0
+internal_opening	441601-exposed	15	287	799	39417973958652	197477682050757	7698	799	-108658994253513	181680794956087	0	10370	false	3413	2	1
+internal_opening	441601-masked	15	287	799	39417973958652	197477682050757	29062	287	154583846285623	252560640241975	0	30862	false	5343	53	0
+verified_internal_scores	5
+distinct_token_roots	458

@@ -1,0 +1,34 @@
+[
+  {
+    "arm": "single",
+    "parent_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+    "checkpoint_sha256": "05aa647ed3050d0784a0d03d65011db1a27f396b6ca645fd92a1b9db512c7400",
+    "cubin_sha256": "fa3afe5329aef1775171933676ecedcce1cf2fc28d579920b5793832863176eb",
+    "margin_q15": 8,
+    "sweeps": 256,
+    "positions": 108,
+    "strict_fit_positions_final": 106,
+    "strict_fit_positions_best": 106,
+    "coarse_changed_words": 9080,
+    "fine_changed_words": 25408,
+    "only_readout_words_changed": true,
+    "exact_conflicts_coarse": 0,
+    "exact_conflicts_fine": 0
+  },
+  {
+    "arm": "crossed",
+    "parent_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+    "checkpoint_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+    "cubin_sha256": "fa3afe5329aef1775171933676ecedcce1cf2fc28d579920b5793832863176eb",
+    "margin_q15": 8,
+    "sweeps": 256,
+    "positions": 108,
+    "strict_fit_positions_final": 92,
+    "strict_fit_positions_best": 99,
+    "coarse_changed_words": 9087,
+    "fine_changed_words": 26418,
+    "only_readout_words_changed": true,
+    "exact_conflicts_coarse": 0,
+    "exact_conflicts_fine": 0
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "schema": "uor-r4.4416-source-entry-go/1",
+  "scope": "synthetic-native-source-entry-only",
+  "decision": "GO",
+  "author": "codex-gpu_link_4416",
+  "issued_by": "codex-top-session",
+  "order": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-source-entry-cuda.lKr5fERr/FINITE-ORDER.md",
+    "sha256": "118fda1e598c655dc55a0789f6d965b14263a2137f4f826892b650072c3ef8a2"
+  },
+  "sheet": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-source-entry-cuda.lKr5fERr/FINITE-SHEET.md",
+    "sha256": "cf2ec497a28ef4843b086fde2fa0166572ac54ae547636b364be69371e935d11"
+  },
+  "members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4416-source-entry-cuda.lKr5fERr/members.sha256",
+    "sha256": "87828ec0ecf70643a52738aaec0aaa0c771954b2a29972e909151a20dbcde9a7"
+  },
+  "cubin_sha256": "813bf25bd0b453a4e7e7525130b3b99c1192cd444dbc949fdec65bbc8825aef2",
+  "gpu_uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41",
+  "inputs": {},
+  "finite_pass": null,
+  "output": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-source-entry-finite-run-1mfj7MRZ"
+}

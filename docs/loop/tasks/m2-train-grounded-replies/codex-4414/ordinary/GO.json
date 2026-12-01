@@ -1,0 +1,53 @@
+{
+  "schema": "uor-r4.4414-p4-ordinary-go/1",
+  "scope": "train-12-p4-only",
+  "decision": "GO",
+  "issuer": "codex-main",
+  "author": "codex-panel4410",
+  "artifact": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+    "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "client": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-minimal-client.OOHlQ3Qx/strict-target/release/uor-chat",
+    "sha256": "c3d353d492eedd87d520f6604dee0dccb71f5893b785c7c0324c6d617efd6b9c"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "blind": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-ordinary.AAONqtrM/packet-v1/blind/blind.jsonl",
+    "sha256": "0ec8584fe02d24c859c917123689d4c9d4b2d3669dd3ed14dc09224e47131d9c"
+  },
+  "fit_manifest": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/members.sha256",
+    "sha256": "ff00c9261e823182d67dd445f81739b4f7963de1ef834e667e18e9af44a53f3b"
+  },
+  "ordinary_members_sha256": "0da90449e9ab157375b6454374dba86aa36a9129bb52465eed743f4ae70e30ef",
+  "packet_members_sha256": "929eb633929098c503c72dbc17b71754e0a2a2f7b926369c45e434392aecaf82",
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-cold-CvUSmFz9",
+  "cap": 32,
+  "heads": {
+    "zero": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/zero.lex",
+      "sha256": "5c883501f58310706ac51165df7519e7b9e2435e863f7d71e7bc80ad22bad824"
+    },
+    "geometry-441400": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/geometry-441400.lex",
+      "sha256": "9f4ff201f971e83f09ab0f4410f10f8281061dc1812e1cec34067f36ae2dcc2f"
+    },
+    "ordered-441400": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/ordered-441400.lex",
+      "sha256": "ebd147031ea3baabef0d63c6be2b44aa390044342ff838a97d1e47938655262d"
+    },
+    "geometry-441401": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/geometry-441401.lex",
+      "sha256": "0d09badee33186a60dcfc77c515d55f930e2e2b1651906845a2059b3f79bf26f"
+    },
+    "ordered-441401": {
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/ordered-441401.lex",
+      "sha256": "7923686466ac9a6dc71478be3b2a52214e21f0b52f46f375322f33006ba033dc"
+    }
+  }
+}

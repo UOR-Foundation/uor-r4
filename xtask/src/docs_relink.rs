@@ -5,8 +5,8 @@
 //! not covered by a SHA256SUMS manifest, not excluded), every link whose
 //! resolved repository path the map moves is rewritten to the moved path:
 //! a source-relative `../` form (or `/`-absolute when the original was), or,
-//! for a `github.com/UOR-Foundation/uor-r4/(blob|tree|raw)/main/` URL, only the
-//! path part. Fragment, query, a trailing `/` and angle brackets are kept, and
+//! for a `github.com/<owner>/uor-r4/(blob|tree|raw)/main/` URL of this
+//! repository (at its home or its legacy home), only the path part. Fragment, query, a trailing `/` and angle brackets are kept, and
 //! no other byte changes: line endings and the final newline are preserved.
 //!
 //! Default excludes: `docs/harness/prep/` (SHA-pinned FIT sheets) and every
@@ -108,11 +108,13 @@ pub fn relative(from_dir: &str, to: &str) -> String {
     }
 }
 
-/// Length of the `https://github.com/UOR-Foundation/uor-r4/<kind>/main/` head.
+/// Length of the `https://github.com/<owner>/uor-r4/<kind>/main/` head, at the
+/// repository's home or its legacy home ([`crate::github::REPO_HEADS`]).
 fn github_head(t: &str) -> Option<usize> {
     let lower = t.to_ascii_lowercase();
-    let repo = "github.com/uor-foundation/uor-r4/";
-    let at = lower.find(repo)? + repo.len();
+    let at = crate::github::REPO_HEADS
+        .iter()
+        .find_map(|h| lower.find(h.as_str()).map(|i| i + h.len()))?;
     ["blob/main/", "tree/main/", "raw/main/"]
         .iter()
         .find(|k| lower[at..].starts_with(**k))
@@ -421,6 +423,12 @@ mod tests {
         assert_eq!(
             r.text,
             "[u](https://github.com/UOR-Foundation/uor-r4/blob/main/archive/history/x.md?plain=1#L3)\n"
+        );
+        let src = "[u](https://github.com/UOR-Foundation/uor-r4/tree/main/docs/history/)\n";
+        let r = relink_text("docs/mechanisms/a.md", src, &m);
+        assert_eq!(
+            r.text,
+            "[u](https://github.com/UOR-Foundation/uor-r4/tree/main/archive/history/)\n"
         );
     }
 

@@ -1,0 +1,5 @@
+# Release one physical finite qualification
+
+[codex] The non-author reviewer independently verified the final device manifest e9ef485c4d9d1677dde5a1bcf0960e4a573b1ae0d83d3194440da490fa60d417 and wrapper 99f906cc4ea96f816ae481f22f5323a9be289390c0169a4cba64b01466c23646 against the staged source, both cubins, parent and runner. The delta from the [first review](FIT.md) emits observations to stderr before assertions. It preserves the attempted gradients and all acceptance conditions. The top session grants one finite dispatch with this manifest under the [registered sheet](SHEET.md). The lease must be owned and the independent teardown watcher armed before running. Keep the original exit status, stdout, stderr and device identity even on refusal. Any further physical use requires a separate decision.
+
+[codex] Wick's physical 4090 is occupied by another session. The project provider manager reported zero leased pods and an eligible 4090 offer at $0.869/hour. Use the project-managed rental, copy and verify all generated members to Wick before teardown, and publish only the scope the resulting checks support.

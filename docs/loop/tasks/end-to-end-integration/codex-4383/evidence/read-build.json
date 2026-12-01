@@ -1,0 +1,78 @@
+{
+  "schema": "uor-r4.codex-4383-read-build/1",
+  "lab": "codex",
+  "scope": "portable finite controls and physical executable build",
+  "source": {
+    "dependency_archive_commit": "6cec32d87aaea8b1f95a3799f738ad94bb9cbba3",
+    "adapter": "docs/loop/tasks/end-to-end-integration/codex-4383/read",
+    "native_device_source": "crates/uor-r4-discrete/src/native_vector.cu",
+    "native_device_wrapper": "crates/uor-r4-discrete/src/native_vector_device.rs",
+    "portable_read": "crates/uor-r4-native-vector/src/read.rs",
+    "portable_update": "crates/uor-r4-native-vector/src/read_train.rs",
+    "overlay_manifest": "adapter-source.sha256",
+    "overlay_manifest_sha256": "85266673bdff8f2cd2d8f92e8af7e82d1fc899721c85507dbcc42a2cf02cd6f3"
+  },
+  "numerical": {
+    "native_space_contract_checks_passed": 1,
+    "portable_controls_passed": 7,
+    "portable_controls_failed": 0,
+    "finite_widths": [16, 128, 512, 1024],
+    "carry_encoding": "v3-q15-i32-left8/v1",
+    "largest_admitted_raw_carry_magnitude": 4194304,
+    "largest_mapped_carry_magnitude": 1073741824,
+    "planted_accepted_gate_updates_at_widths_16_and_512": [4, 4],
+    "fixed_fit_reproduction_pairs": 2,
+    "opportunities_per_learned_arm_in_fixture": 8,
+    "timing_free_exact_reproduction": [
+      "fit.json",
+      "fit-steps.jsonl",
+      "five gate artifacts",
+      "score stdout"
+    ],
+    "measured_timing_locations": ["fit-timings.jsonl", "score stderr"]
+  },
+  "wick": {
+    "build_root": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4383-read-build.hmymaYxi",
+    "compilation": "cargo build --offline --locked --release --features cuda",
+    "cuda_toolkit": "13.1.115",
+    "virtual_target": "compute_89",
+    "native_target": "sm_89",
+    "manifest": "build-members.sha256",
+    "manifest_sha256": "d174c74210aa5765ea27459a8a2176b348994100ee417d7b831fc46da437085b",
+    "reader": "target/release/v3-occurrence-read",
+    "reader_sha256": "7cf39657a94888e8d6fcd60c5350eaa4f8f521d3dbe496e675e17e50dc97a86d",
+    "device_finite_test": "target/release/deps/v3_occurrence_read-947a12f223796301",
+    "device_finite_test_sha256": "5595ff66b344eed79e1cbdcbff03f147fa55650b0efc85662b31967f5e33a07e",
+    "reader_elf": "ELF64 x86-64 position-independent executable",
+    "cubin_elf": "ELF64 NVIDIA CUDA ET_EXEC sm89",
+    "native_vector_image": {
+      "source_sha256": "6873d591c4e36a9e84200c59b5d550c853f21e1ca1edb1434accaab2cc2f1afb",
+      "ptx_sha256": "cdc3f1133ef38c7f1e5f1023841d99ca83b4ef8681fb093a4a7bfb98f71e6c2e",
+      "cubin_sha256": "202537a115e088a36e299fb3af4eb5f767fbb989d49bc7a07723580f16177186",
+      "stable_ptxas_report_sha256": "65200311da1e75e5036ce8ab41ff65deff355d0fa09909f68fcf3af4a2854f49",
+      "sass_entries": 7,
+      "sass_instructions": 4888,
+      "sass_rejected_instructions": 0,
+      "ptx_variable_division_or_remainder": false,
+      "nvrtc_or_jit_dynamic_link": false,
+      "driver_module_input": "AOT cubin via Ptx::from_binary"
+    }
+  },
+  "superseded_build": {
+    "classification": "instrument failure",
+    "cause": "ptxas lowered runtime integer window division and remainder to floating reciprocal sequences",
+    "cubin_sha256": "c063a33d2e09d5f6cfde008b41e3f02e84ea1b631e72caeb0c46fd1e86095985",
+    "sass_entries": 7,
+    "sass_instructions": 4552,
+    "sass_rejected_instructions": 12,
+    "rejected_mnemonics": {"F2I": 4, "I2F": 4, "MUFU": 4},
+    "manifest": "superseded/members.sha256",
+    "manifest_sha256": "0f5fe95633cd82cce8dbada7190a45ea558b5a1e98f7af470850db882883765b",
+    "audit": "superseded/sass-audit.txt",
+    "audit_sha256": "64f702f916a71eda4f6288215e66b4d53f0bd35e9fac33fbb4bdff52eec064c2",
+    "repair": "exact shift-and-subtract window index division with unchanged CUDA entry ABI"
+  },
+  "physical_finite": "NOT_RUN",
+  "train_model_execution": "NOT_RUN",
+  "held_input_opened": false
+}

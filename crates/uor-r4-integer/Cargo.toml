@@ -28,8 +28,8 @@ home-release-dev = ["reader-serving", "uor-r4-reader-runtime/home-release-dev"]
 # the worker pool is a native-only path, cfg'd out there (steps are
 # single-threaded; the integers do not depend on threading).
 serving-wasm = [
+    "chat-client",
     "dep:wasm-bindgen",
-    "dep:uor-r4-tokenizer",
     "dep:rayon",
     "dep:uor-r4-vision",
     "dep:uor-r4-native-vector",
@@ -50,7 +50,7 @@ blake3 = "=1.5.0"
 # The preserved serving root's own dependencies (only needed with
 # `serving-wasm`, the feature that compiles it). Optional so the default
 # native qualification graph does not link them.
-uor-r4-tokenizer = { path = "../uor-r4-tokenizer", optional = true }
+uor-r4-tokenizer = { path = "../uor-r4-tokenizer" }
 uor-r4-vision = { path = "../uor-r4-vision", optional = true }
 uor-r4-native-vector = { path = "../uor-r4-native-vector", default-features = false, optional = true }
 
@@ -74,8 +74,8 @@ required-features = ["reader-serving"]
 
 [[bin]]
 name = "uor-chat"
-path = "src/bin/uor-chat.rs"
-required-features = ["serving-wasm"]
+path = "src/bin/uor-chat-entry.rs"
+required-features = ["chat-client"]
 
 [[bin]]
 name = "uor-r4-integer"
@@ -124,3 +124,69 @@ path = "src/bin/pack-all-starts.rs"
 [[bin]]
 name = "pack-contextual-source"
 path = "src/bin/pack-contextual-source.rs"
+
+[[bin]]
+name = "pack-native-opening"
+path = "src/bin/pack-native-opening.rs"
+
+[[bin]]
+name = "verify-native-opening"
+path = "src/bin/verify-native-opening.rs"
+
+[[bin]]
+name = "pack-native-occurrence"
+path = "src/bin/pack-native-occurrence.rs"
+required-features = ["serving-wasm"]
+
+[[bin]]
+name = "verify-native-occurrence"
+path = "src/bin/verify-native-occurrence.rs"
+
+[[bin]]
+name = "pack-whole-turn-occurrence"
+path = "src/bin/pack-whole-turn-occurrence.rs"
+required-features = ["serving-wasm"]
+
+[[bin]]
+name = "pack-native-interval"
+path = "src/bin/pack-native-interval.rs"
+required-features = ["serving-wasm"]
+
+[[bin]]
+name = "verify-whole-turn-occurrence"
+path = "src/bin/verify-whole-turn-occurrence.rs"
+required-features = ["serving-wasm"]
+
+[[bin]]
+name = "verify-native-copy"
+path = "src/bin/verify-native-copy.rs"
+
+[[bin]]
+name = "pack-native-word-ending"
+path = "src/bin/pack-native-word-ending.rs"
+
+[[bin]]
+name = "verify-native-word-ending"
+path = "src/bin/verify-native-word-ending.rs"
+
+[[bin]]
+name = "verify-native-postperiod"
+path = "src/bin/verify-native-postperiod.rs"
+required-features = ["postperiod-diagnostic"]
+
+[[bin]]
+name = "pack-native-source-choice"
+path = "src/bin/pack-native-source-choice.rs"
+
+[[bin]]
+name = "verify-native-source-choice"
+path = "src/bin/verify-native-source-choice.rs"
+
+[[bin]]
+name = "serve-native-source-choice"
+path = "src/bin/serve-native-source-choice.rs"
+
+[[bin]]
+name = "verify-native-release-factorial"
+path = "src/bin/verify-native-release-factorial.rs"
+required-features = ["release-factorial-diagnostic"]

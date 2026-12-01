@@ -1,0 +1,37 @@
+{
+  "cohort": "TRAIN",
+  "scope": "annotated source token span vs lexical reply original IDs before EOS",
+  "all": {
+    "rows": 96,
+    "relation": {
+      "direct": 38,
+      "preceding_source_space": 56,
+      "separate_space": 2
+    },
+    "exact_direct": 38,
+    "exact_from_adjacent_source": 94,
+    "direct_or_with_separate_leading_space": 96
+  },
+  "edited_year": {
+    "rows": 48,
+    "relation": {
+      "preceding_source_space": 46,
+      "separate_space": 2
+    },
+    "exact_direct": 0,
+    "exact_from_adjacent_source": 46,
+    "direct_or_with_separate_leading_space": 48
+  },
+  "unaffected_other": {
+    "rows": 48,
+    "relation": {
+      "direct": 38,
+      "preceding_source_space": 10
+    },
+    "exact_direct": 38,
+    "exact_from_adjacent_source": 48,
+    "direct_or_with_separate_leading_space": 48
+  },
+  "groups_all_four_direct": 0,
+  "groups_all_four_with_adjacent_source": 23
+}

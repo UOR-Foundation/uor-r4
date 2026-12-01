@@ -1,0 +1,11 @@
+[package]
+name = "uor-4417-split-check"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+serde_json = "1"
+sha2 = "0.10"
+
+[workspace]

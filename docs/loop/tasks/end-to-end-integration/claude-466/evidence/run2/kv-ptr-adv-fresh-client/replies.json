@@ -1,0 +1,1282 @@
+[
+  {
+    "k": 0,
+    "reply": "porphyry belvedere.",
+    "stop": "eos"
+  },
+  {
+    "k": 1,
+    "reply": "porphyry belvedere.",
+    "stop": "eos"
+  },
+  {
+    "k": 2,
+    "reply": "porphyry belvedere.",
+    "stop": "eos"
+  },
+  {
+    "k": 3,
+    "reply": "porphyry belvedere.",
+    "stop": "eos"
+  },
+  {
+    "k": 4,
+    "reply": "porphyry belvedere.",
+    "stop": "eos"
+  },
+  {
+    "k": 5,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 6,
+    "reply": "porphyry belvedere.",
+    "stop": "eos"
+  },
+  {
+    "k": 7,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 8,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 9,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 10,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 11,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 12,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 13,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 14,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 15,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 16,
+    "reply": "alabaster cloister.",
+    "stop": "eos"
+  },
+  {
+    "k": 17,
+    "reply": "alabaster cloister.",
+    "stop": "eos"
+  },
+  {
+    "k": 18,
+    "reply": "Oser: What job do I currently have?\nAssistant: Oser: What job do I currently have?\nAssistant: Oser: What job do I c",
+    "stop": "cap"
+  },
+  {
+    "k": 19,
+    "reply": "alabaster cloister.",
+    "stop": "eos"
+  },
+  {
+    "k": 20,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 21,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 22,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 23,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 24,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 25,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 26,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 27,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 28,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 29,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 30,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 31,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 32,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 33,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 34,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 35,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 36,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 37,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 38,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 39,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 40,
+    "reply": "quartzite promenade.",
+    "stop": "eos"
+  },
+  {
+    "k": 41,
+    "reply": "quartzite promenade.",
+    "stop": "eos"
+  },
+  {
+    "k": 42,
+    "reply": "quartzite promenade.",
+    "stop": "eos"
+  },
+  {
+    "k": 43,
+    "reply": "quartzite promenade.",
+    "stop": "eos"
+  },
+  {
+    "k": 44,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 45,
+    "reply": "quartzite promenade.",
+    "stop": "eos"
+  },
+  {
+    "k": 46,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 47,
+    "reply": "quartzite promenade.",
+    "stop": "eos"
+  },
+  {
+    "k": 48,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 49,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 50,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 51,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 52,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 53,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 54,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 55,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 56,
+    "reply": "dolomite veranda.",
+    "stop": "eos"
+  },
+  {
+    "k": 57,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 58,
+    "reply": "dolomite veranda.",
+    "stop": "eos"
+  },
+  {
+    "k": 59,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 60,
+    "reply": "dolomite veranda.",
+    "stop": "eos"
+  },
+  {
+    "k": 61,
+    "reply": "dolomite veranda.",
+    "stop": "eos"
+  },
+  {
+    "k": 62,
+    "reply": "dolomite veranda.",
+    "stop": "eos"
+  },
+  {
+    "k": 63,
+    "reply": "dolomite veranda.",
+    "stop": "eos"
+  },
+  {
+    "k": 64,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 65,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 66,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 67,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 68,
+    "reply": "kestrel above fenland.",
+    "stop": "eos"
+  },
+  {
+    "k": 69,
+    "reply": "steady kestrel above fenland.",
+    "stop": "eos"
+  },
+  {
+    "k": 70,
+    "reply": "kestrel above fenland.",
+    "stop": "eos"
+  },
+  {
+    "k": 71,
+    "reply": "steady kestrel above fenland.",
+    "stop": "eos"
+  },
+  {
+    "k": 72,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 73,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 74,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 75,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 76,
+    "reply": "currently have?\nAssistant: currently have?\nAssistant: currently have?\nAssistant: currently have?\nA",
+    "stop": "cap"
+  },
+  {
+    "k": 77,
+    "reply": "calm heron near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 78,
+    "reply": "unon near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 79,
+    "reply": "calm heron near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 80,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 81,
+    "reply": "agile marten around coppice.",
+    "stop": "eos"
+  },
+  {
+    "k": 82,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 83,
+    "reply": "agile marten around coppice.",
+    "stop": "eos"
+  },
+  {
+    "k": 84,
+    "reply": "agile marten around coppice.",
+    "stop": "eos"
+  },
+  {
+    "k": 85,
+    "reply": "agile marten around coppice.",
+    "stop": "eos"
+  },
+  {
+    "k": 86,
+    "reply": "agile marten around coppice.",
+    "stop": "eos"
+  },
+  {
+    "k": 87,
+    "reply": "agile marten around coppice.",
+    "stop": "eos"
+  },
+  {
+    "k": 88,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 89,
+    "reply": "swift falcon over headland.",
+    "stop": "eos"
+  },
+  {
+    "k": 90,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 91,
+    "reply": "agile marten around coppice.",
+    "stop": "eos"
+  },
+  {
+    "k": 92,
+    "reply": "swift falcon over headland.",
+    "stop": "eos"
+  },
+  {
+    "k": 93,
+    "reply": "swift falcon over headland.",
+    "stop": "eos"
+  },
+  {
+    "k": 94,
+    "reply": "swift falcon over headland.",
+    "stop": "eos"
+  },
+  {
+    "k": 95,
+    "reply": "swift falcon over headland.",
+    "stop": "eos"
+  },
+  {
+    "k": 96,
+    "reply": "brisk otter beside millrace.",
+    "stop": "eos"
+  },
+  {
+    "k": 97,
+    "reply": "brisk otter beside millrace.",
+    "stop": "eos"
+  },
+  {
+    "k": 98,
+    "reply": "brisk otter beside millrace.",
+    "stop": "eos"
+  },
+  {
+    "k": 99,
+    "reply": "brisk otter beside millrace.",
+    "stop": "eos"
+  },
+  {
+    "k": 100,
+    "reply": "brisk otter beside millrace.",
+    "stop": "eos"
+  },
+  {
+    "k": 101,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 102,
+    "reply": "brisk otter beside millrace.",
+    "stop": "eos"
+  },
+  {
+    "k": 103,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 104,
+    "reply": "bold osprey by cliffside.",
+    "stop": "eos"
+  },
+  {
+    "k": 105,
+    "reply": "bold osprey by cliffside.",
+    "stop": "eos"
+  },
+  {
+    "k": 106,
+    "reply": "bold osprey by cliffside.",
+    "stop": "eos"
+  },
+  {
+    "k": 107,
+    "reply": "bold osprey by cliffside.",
+    "stop": "eos"
+  },
+  {
+    "k": 108,
+    "reply": "bold osprey by cliffside.",
+    "stop": "eos"
+  },
+  {
+    "k": 109,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 110,
+    "reply": "bold osprey by cliffside.",
+    "stop": "eos"
+  },
+  {
+    "k": 111,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 112,
+    "reply": "stout badger within thicket.",
+    "stop": "eos"
+  },
+  {
+    "k": 113,
+    "reply": "stout badger within thicket.",
+    "stop": "eos"
+  },
+  {
+    "k": 114,
+    "reply": "stout badger within thicket.",
+    "stop": "eos"
+  },
+  {
+    "k": 115,
+    "reply": "stout badger within thicket.",
+    "stop": "eos"
+  },
+  {
+    "k": 116,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 117,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 118,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 119,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 120,
+    "reply": "urrently live in keen plover along dikeway.",
+    "stop": "eos"
+  },
+  {
+    "k": 121,
+    "reply": "keen plover along dikeway.",
+    "stop": "eos"
+  },
+  {
+    "k": 122,
+    "reply": "urrently have?\nAssistant: urrently have?\nAssistant: urrently have?\nAssistant: urrently have?\nA",
+    "stop": "cap"
+  },
+  {
+    "k": 123,
+    "reply": "keen plover along dikeway.",
+    "stop": "eos"
+  },
+  {
+    "k": 124,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 125,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 126,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 127,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 128,
+    "reply": "a flint wheel turns below the arched gate.",
+    "stop": "eos"
+  },
+  {
+    "k": 129,
+    "reply": "a flint wheel turns below the arched gate.",
+    "stop": "eos"
+  },
+  {
+    "k": 130,
+    "reply": "a flint wheel turns below the arched gate.",
+    "stop": "eos"
+  },
+  {
+    "k": 131,
+    "reply": "a flint wheel turns below the arched gate.",
+    "stop": "eos"
+  },
+  {
+    "k": 132,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 133,
+    "reply": "a flint wheel turns below the arched gate.",
+    "stop": "eos"
+  },
+  {
+    "k": 134,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 135,
+    "reply": "a flint wheel turns below the arched gate.",
+    "stop": "eos"
+  },
+  {
+    "k": 136,
+    "reply": "the bronze kettle waits near a cobble seawall.",
+    "stop": "eos"
+  },
+  {
+    "k": 137,
+    "reply": "the bronze kettle waits near a cobble seawall.",
+    "stop": "eos"
+  },
+  {
+    "k": 138,
+    "reply": "the bronze kettle waits near a cobble seawall.",
+    "stop": "eos"
+  },
+  {
+    "k": 139,
+    "reply": "the bronze kettle waits near a cobble seawall.",
+    "stop": "eos"
+  },
+  {
+    "k": 140,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 141,
+    "reply": "the bronze kettle waits near a cobble seawall.",
+    "stop": "eos"
+  },
+  {
+    "k": 142,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 143,
+    "reply": "the bronze kettle waits near a cobble seawall.",
+    "stop": "eos"
+  },
+  {
+    "k": 144,
+    "reply": "the nickel whistle points over a wide marsh.",
+    "stop": "eos"
+  },
+  {
+    "k": 145,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 146,
+    "reply": "the nickel whistle points over a wide marsh.",
+    "stop": "eos"
+  },
+  {
+    "k": 147,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 148,
+    "reply": "the nickel whistle points over a wide marsh.",
+    "stop": "eos"
+  },
+  {
+    "k": 149,
+    "reply": "the nickel whistle points over a wide marsh.",
+    "stop": "eos"
+  },
+  {
+    "k": 150,
+    "reply": "the nickel whistle points over a wide marsh.",
+    "stop": "eos"
+  },
+  {
+    "k": 151,
+    "reply": "the nickel whistle points over a wide marsh.",
+    "stop": "eos"
+  },
+  {
+    "k": 152,
+    "reply": "a carved violin gleams under the stone bridge.",
+    "stop": "eos"
+  },
+  {
+    "k": 153,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 154,
+    "reply": "a carved violin gleams under the stone bridge.",
+    "stop": "eos"
+  },
+  {
+    "k": 155,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 156,
+    "reply": "a carved violin gleams under the stone bridge.",
+    "stop": "eos"
+  },
+  {
+    "k": 157,
+    "reply": "a carved violin gleams under the stone bridge.",
+    "stop": "eos"
+  },
+  {
+    "k": 158,
+    "reply": "a carved violin gleams under the stone bridge.",
+    "stop": "eos"
+  },
+  {
+    "k": 159,
+    "reply": "a carved violin gleams under the stone bridge.",
+    "stop": "eos"
+  },
+  {
+    "k": 160,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 161,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 162,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 163,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 164,
+    "reply": "a slate mirror leans around the steep ledge.",
+    "stop": "eos"
+  },
+  {
+    "k": 165,
+    "reply": "a slate mirror leans around the steep ledge.",
+    "stop": "eos"
+  },
+  {
+    "k": 166,
+    "reply": "a slate mirror leans around the steep ledge.",
+    "stop": "eos"
+  },
+  {
+    "k": 167,
+    "reply": "a slate mirror leans around the steep ledge.",
+    "stop": "eos"
+  },
+  {
+    "k": 168,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 169,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 170,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 171,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 172,
+    "reply": "the iron anchor hangs within a dry cabin.",
+    "stop": "eos"
+  },
+  {
+    "k": 173,
+    "reply": "the iron anchor hangs within a dry cabin.",
+    "stop": "eos"
+  },
+  {
+    "k": 174,
+    "reply": "the iron anchor hangs within a dry cabin.",
+    "stop": "eos"
+  },
+  {
+    "k": 175,
+    "reply": "the iron anchor hangs within a dry cabin.",
+    "stop": "eos"
+  },
+  {
+    "k": 176,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 177,
+    "reply": "the steel pendulum swings outside a brick foundry.",
+    "stop": "eos"
+  },
+  {
+    "k": 178,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 179,
+    "reply": "the steel pendulum swings outside a brick foundry.",
+    "stop": "eos"
+  },
+  {
+    "k": 180,
+    "reply": "the steel pendulum swings outside a brick foundry.",
+    "stop": "eos"
+  },
+  {
+    "k": 181,
+    "reply": "the steel pendulum swings outside a brick foundry.",
+    "stop": "eos"
+  },
+  {
+    "k": 182,
+    "reply": "the steel pendulum swings outside a brick foundry.",
+    "stop": "eos"
+  },
+  {
+    "k": 183,
+    "reply": "the steel pendulum swings outside a brick foundry.",
+    "stop": "eos"
+  },
+  {
+    "k": 184,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 185,
+    "reply": "a brass bell stands along the high cliff.",
+    "stop": "eos"
+  },
+  {
+    "k": 186,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 187,
+    "reply": "a brass bell stands along the high cliff.",
+    "stop": "eos"
+  },
+  {
+    "k": 188,
+    "reply": "a brass bell stands along the high cliff.",
+    "stop": "eos"
+  },
+  {
+    "k": 189,
+    "reply": "a brass bell stands along the high cliff.",
+    "stop": "eos"
+  },
+  {
+    "k": 190,
+    "reply": "a brass bell stands along the high cliff.",
+    "stop": "eos"
+  },
+  {
+    "k": 191,
+    "reply": "a brass bell stands along the high cliff.",
+    "stop": "eos"
+  },
+  {
+    "k": 192,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 193,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 194,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 195,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 196,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 197,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 198,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 199,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 200,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 201,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 202,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 203,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 204,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 205,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 206,
+    "reply": "lone curlew across moorland.",
+    "stop": "eos"
+  },
+  {
+    "k": 207,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 208,
+    "reply": "unon near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 209,
+    "reply": "agile marten around coppice.",
+    "stop": "eos"
+  },
+  {
+    "k": 210,
+    "reply": "calm heron near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 211,
+    "reply": "calm heron near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 212,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 213,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 214,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 215,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 216,
+    "reply": "calm heron near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 217,
+    "reply": "calm heron near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 218,
+    "reply": "anturrently have?\nAssistant: The calm heron near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 219,
+    "reply": "calm heron near marshland.",
+    "stop": "eos"
+  },
+  {
+    "k": 220,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 221,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 222,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 223,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 224,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 225,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 226,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 227,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 228,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 229,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 230,
+    "reply": "Okay, I will remember that.",
+    "stop": "eos"
+  },
+  {
+    "k": 231,
+    "reply": "malachite rotunda.",
+    "stop": "eos"
+  },
+  {
+    "k": 232,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 233,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 234,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 235,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 236,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 237,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 238,
+    "reply": "Noted.",
+    "stop": "eos"
+  },
+  {
+    "k": 239,
+    "reply": "basalt loggia.",
+    "stop": "eos"
+  },
+  {
+    "k": 240,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 241,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 242,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 243,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 244,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 245,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 246,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 247,
+    "reply": "feldspar gallery.",
+    "stop": "eos"
+  },
+  {
+    "k": 248,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 249,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 250,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 251,
+    "reply": "Got it.",
+    "stop": "eos"
+  },
+  {
+    "k": 252,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 253,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 254,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  },
+  {
+    "k": 255,
+    "reply": "syenite annex.",
+    "stop": "eos"
+  }
+]

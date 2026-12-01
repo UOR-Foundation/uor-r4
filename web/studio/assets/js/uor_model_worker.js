@@ -3,7 +3,8 @@
 // `init`, `tickClock`, `loadStack`, `step`, `saveSession`, `restoreSession`,
 // `weightsPerToken`, `allocEvents`, `leakedModels` (`crates/uor-r4-integer/src/wasm_bindgen_exports.rs`).
 //
-// Container family: the engine parses `uor-r4.lut-stack/1` .. `uor-r4.lut-stack/7`
+// Container family: this worker admits `uor-r4.lut-stack/1` .. `uor-r4.lut-stack/7`
+// and tokenizer-bound `/10` stacks in explicit token-ID mode
 // (`crates/uor-r4-integer/src/stack/format.rs`) and, since the M1 serving unit, the
 // discrete `uor-r4.lut-discrete/1` artifact (`crates/uor-r4-integer/src/discrete_d11.rs`).
 // The stack family is served as a stateful token session; the discrete family is
@@ -30,6 +31,7 @@ import {
     BYTE_BPE_MODE,
     DEFAULT_STACK_TOKENIZER_ARTIFACT,
     decodeTokenIdWithArtifact,
+    decodeTokenIdsWithArtifact,
     encodeTextWithArtifact,
     sha256Hex,
     tokenizerLabel,
@@ -38,23 +40,23 @@ import {
 
 const ENGINE_TAG = 'uor-r4-integer/serving-wasm';
 const LUT_MAGIC = 'UORLUT01';
-// The engine's container family: `uor-r4.lut-stack/1` .. `/7`, one schema per
-// shape feature set (`crates/uor-r4-integer/src/stack/format.rs`).
+// The WASM parser validates the full stack and its tokenizer binding.
 const LUT_SCHEMA_PREFIX = 'uor-r4.lut-stack/';
-const STACK_SCHEMA_MIN = 1;
-const STACK_SCHEMA_MAX = 7;
-// Served by the engine: /1-/7. A /7 stack carries the turn memory, served since the
-// turn-memory-integer units 2-3 (`stack/session.rs`, `stack/memory.rs`).
-const STACK_SERVED_MAX = 7;
+const BOUND_STACK_SCHEMA = `${LUT_SCHEMA_PREFIX}10`;
 const TURN_MEMORY_SCHEMA = 'uor-r4.lut-stack/7';
 // Carried by the discrete runtime, which is native-only; the stack engine refuses it.
 const DISCRETE_SCHEMA = 'uor-r4.lut-discrete/1';
 const DISCRETE_TRUNK_SCHEMA = 'uor-r4.lut-discrete-trunk/1';
+// A trained question reader in front of an unchanged discrete parent. Its own
+// header names the two files by SHA-256 and has no shape: the shape is the parent's.
+const QUESTION_READER_SCHEMA = 'uor-r4.lut-discrete-question-reader/1';
+const DEFAULT_REPLY_LIMIT = 48;
+const MAX_REPLY_LIMIT = 256;
+const BOS_TEXT = '<|bos|>';
+const EOS_TEXT = '<|eos|>';
+const EOS_ID = 1;
 const ENGINE_SCHEMAS = Object.freeze(
-    Array.from({ length: STACK_SCHEMA_MAX }, (_, i) => `${LUT_SCHEMA_PREFIX}${i + 1}`),
-);
-const SERVED_SCHEMAS = Object.freeze(
-    Array.from({ length: STACK_SERVED_MAX }, (_, i) => `${LUT_SCHEMA_PREFIX}${i + 1}`),
+    [...Array.from({ length: 7 }, (_, i) => `${LUT_SCHEMA_PREFIX}${i + 1}`), BOUND_STACK_SCHEMA],
 );
 // Where the page may have resolved the artifact bytes from. The worker itself
 // makes no network requests: the page (or a desktop shell) owns resolution.
@@ -102,18 +104,8 @@ async function ensureWasmLoaded() {
     return wasmInitPromise;
 }
 
-function stackSchemaLevel(schema) {
-    if (typeof schema !== 'string' || !schema.startsWith(LUT_SCHEMA_PREFIX)) return null;
-    const level = Number(schema.slice(LUT_SCHEMA_PREFIX.length));
-    return Number.isInteger(level) && level >= STACK_SCHEMA_MIN && level <= STACK_SCHEMA_MAX ? level : null;
-}
-
 function unsupportedSchemaReason(schema) {
-    if (schema === DISCRETE_SCHEMA) {
-        return `The ${DISCRETE_SCHEMA} container is not wired into the WASM serving engine yet ` +
-            `(its discrete runtime is native-only). The stack engine parses ${LUT_SCHEMA_PREFIX}1..${STACK_SCHEMA_MAX} only.`;
-    }
-    return `Unsupported stack schema "${schema || 'unknown'}"; the stack engine parses ${LUT_SCHEMA_PREFIX}1..${STACK_SCHEMA_MAX} only.`;
+    return `Unsupported stack schema "${schema || 'unknown'}"; this worker admits ${LUT_SCHEMA_PREFIX}1 through /7 and /10 in token-ID mode.`;
 }
 
 function present(value) {
@@ -144,7 +136,40 @@ function statusLabelFor(schema, synthetic) {
     return `unqualified stack artifact (${schema}; not a milestone-qualified model)`;
 }
 
-function parseUorLutHeader(bytes) {
+// The carrier is header + reader file + parent artifact. The engine checks both
+// SHA-256 bindings when it loads the file; here the parent's header is read for
+// the shape, and `parent_offset` says where the parent bytes start.
+function parseQuestionReaderCarrier(bytes, envelope, headerEnd, allowCarrier) {
+    if (!allowCarrier) {
+        throw new Error('A question-reader carrier cannot hold another carrier.');
+    }
+    const readerBytes = Number(envelope.reader_bytes);
+    const sha = /^[0-9a-f]{64}$/;
+    if (!Number.isSafeInteger(readerBytes) || readerBytes <= 0
+        || !sha.test(envelope.reader_sha256) || !sha.test(envelope.parent_sha256)) {
+        throw new Error('The question-reader header has no valid reader_bytes, reader_sha256 and parent_sha256.');
+    }
+    const parentOffset = headerEnd + readerBytes;
+    if (parentOffset + 16 > bytes.byteLength) {
+        throw new Error('The question-reader carrier ends before its parent artifact.');
+    }
+    const parent = parseUorLutHeader(bytes.subarray(parentOffset), false);
+    if (parent.engine_kind !== 'discrete') {
+        throw new Error(`A question reader is carried by a discrete artifact; this parent is ${parent.schema}.`);
+    }
+    return {
+        ...parent,
+        schema: QUESTION_READER_SCHEMA,
+        parent_schema: parent.schema,
+        parent_sha256: envelope.parent_sha256,
+        parent_offset: parentOffset,
+        question_reader: { sha256: envelope.reader_sha256, bytes: readerBytes },
+        status_label: 'trained question reader carried by the M1 model (answers a prompt)',
+        mode: 'discrete-reply',
+    };
+}
+
+function parseUorLutHeader(bytes, allowCarrier = true) {
     if (!(bytes instanceof Uint8Array) || bytes.byteLength < 16) {
         throw new Error('Expected a binary UORLUT01 stack file (at least 16 bytes).');
     }
@@ -164,6 +189,9 @@ function parseUorLutHeader(bytes) {
         parsed = JSON.parse(headerJson);
     } catch (error) {
         throw new Error(`UORLUT01 header is not valid JSON: ${error}`);
+    }
+    if (parsed && parsed.schema === QUESTION_READER_SCHEMA) {
+        return parseQuestionReaderCarrier(bytes, parsed, 16 + jsonLen, allowCarrier);
     }
     if (parsed && (parsed.schema === DISCRETE_SCHEMA || parsed.schema === DISCRETE_TRUNK_SCHEMA)) {
         const isTrunk = parsed.schema === DISCRETE_TRUNK_SCHEMA;
@@ -204,8 +232,7 @@ function parseUorLutHeader(bytes) {
             mode: 'discrete-prefix',
         };
     }
-    const schemaLevel = stackSchemaLevel(parsed && parsed.schema);
-    if (!Number.isInteger(schemaLevel)) {
+    if (!ENGINE_SCHEMAS.includes(parsed?.schema)) {
         throw new Error(unsupportedSchemaReason(parsed && parsed.schema));
     }
     if (!parsed.shape || typeof parsed.shape !== 'object') {
@@ -216,9 +243,10 @@ function parseUorLutHeader(bytes) {
     const vocab = Number(shape.vocab) || Number(shape.vocabulary) || 0;
     return {
         schema: parsed.schema,
-        schema_level: schemaLevel,
+        schema_level: Number(parsed.schema.slice(LUT_SCHEMA_PREFIX.length)),
         engine_kind: 'stack',
-        engine_supported: schemaLevel <= STACK_SERVED_MAX,
+        engine_supported: true,
+        token_ids_only: parsed.schema === BOUND_STACK_SCHEMA,
         engine_support_reason: null,
         shape: {
             vocab,
@@ -269,6 +297,18 @@ function cancelActive() {
     }
 }
 
+function strictPromptTokenIds(tokenIds, vocabSize) {
+    if (!Array.isArray(tokenIds) || tokenIds.length === 0) {
+        throw new Error('This tokenizer-bound stack requires a non-empty tokenIds array.');
+    }
+    return Array.from(tokenIds, (id, index) => {
+        if (!Object.hasOwn(tokenIds, index) || !Number.isInteger(id) || id < 0 || id >= vocabSize) {
+            throw new Error(`Token ID at index ${index} must be an integer in stack vocab range 0..${vocabSize - 1}.`);
+        }
+        return id;
+    });
+}
+
 function encodePromptTokens(payload, vocabSize, artifact) {
     if (Array.isArray(payload.tokenIds) && payload.tokenIds.length > 0) {
         return payload.tokenIds.map((t) => {
@@ -309,8 +349,84 @@ function formatTokenChunk(tokenId, index, artifact, decodeText) {
     return index === 0 ? `${tokenId}` : ` ${tokenId}`;
 }
 
+function replyLimitOf(value) {
+    if (value === undefined || value === null) return DEFAULT_REPLY_LIMIT;
+    const limit = Number(value);
+    if (!Number.isInteger(limit) || limit < 1 || limit > MAX_REPLY_LIMIT) {
+        throw new Error(`The reply limit must be a whole number from 1 to ${MAX_REPLY_LIMIT}.`);
+    }
+    return limit;
+}
+
+// One call into the engine. The reply is written by the Rust reader the
+// command line compiles; nothing of the read is done here.
+function readerReply(tokenIds, limitValue) {
+    if (activeDiscrete === null || !capabilities || !capabilities.can_reply) {
+        throw new Error('Load an artifact that carries a question reader before asking for a reply.');
+    }
+    const vocab = Number(capabilities.shape.vocab);
+    const ids = Array.isArray(tokenIds) ? tokenIds.map((v) => Number(v)) : [];
+    if (!ids.length) {
+        throw new Error('A reply needs a non-empty tokenIds prompt.');
+    }
+    if (ids.some((v) => !Number.isInteger(v) || v < 0 || v >= vocab)) {
+        throw new Error(`A prompt token id is outside the model vocabulary (0..${vocab - 1}).`);
+    }
+    const limit = replyLimitOf(limitValue);
+    const started = performance.now();
+    const out = JSON.parse(wasmModule.replyDiscrete(activeDiscrete, Uint32Array.from(ids), limit));
+    const durationMs = performance.now() - started;
+    const ended = out.reply.length > 0 && out.reply[out.reply.length - 1] === EOS_ID;
+    return {
+        ...out,
+        durationMs,
+        formHeld: out.form_held === true,
+        stoppedBy: ended ? 'eos' : 'length',
+        text: decodeTokenIdsWithArtifact(ended ? out.reply.slice(0, -1) : out.reply, tokenizerArtifact),
+    };
+}
+
+// The page's messages as the token ids of the chat lines the question reader
+// was trained on: one <|bos|>, then every turn as
+// "User:<text>\nAssistant:<reply><|eos|>\n" with no space after either colon,
+// and the open turn stopping at "Assistant:". A reply's own text starts with a
+// space.
+//
+// The reader's training conversations are two told turns and one asked turn,
+// and a told turn is answered with nothing: no training line holds a reply in
+// its history. So every earlier turn is written with an empty reply, whatever
+// the page showed for it. `asShown` writes the shown replies back instead, as a
+// plain chat page would.
+function readerChatIds(payload, asShown) {
+    const line = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
+    const messages = Array.isArray(payload.messages)
+        ? payload.messages.filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
+        : [];
+    if (!messages.length && typeof payload.prompt === 'string') {
+        messages.push({ role: 'user', content: payload.prompt });
+    }
+    if (!messages.length || messages[messages.length - 1].role !== 'user' || !line(messages[messages.length - 1].content)) {
+        throw new Error('A reply needs a non-empty user message last.');
+    }
+    let text = BOS_TEXT;
+    for (let i = 0; i < messages.length; i++) {
+        if (messages[i].role !== 'user') continue;
+        text += `User:${line(messages[i].content)}\nAssistant:`;
+        if (i === messages.length - 1) break;
+        const next = messages[i + 1];
+        const reply = asShown && next.role === 'assistant' ? line(next.content) : '';
+        text += `${reply ? ` ${reply}` : ''}${EOS_TEXT}\n`;
+    }
+    return encodeTextWithArtifact(text, capabilities.shape.vocab, tokenizerArtifact);
+}
+
+// A carrier's tokenizer is its parent's: the parent bytes sit unchanged at the
+// end of the file, so the tokenizer artifact is checked against their SHA-256.
 async function loadTokenizerArtifact(stackBytes, headerInfo, payloadArtifact) {
-    const sha = await sha256Hex(stackBytes);
+    const bound = Number.isInteger(headerInfo.parent_offset)
+        ? stackBytes.subarray(headerInfo.parent_offset)
+        : stackBytes;
+    const sha = await sha256Hex(bound);
     const vocab = headerInfo.shape && headerInfo.shape.vocab;
     if (payloadArtifact === false) {
         return null;
@@ -394,7 +510,8 @@ self.onmessage = async ({ data }) => {
                 ready: Boolean(capabilities),
                 capabilities,
                 parse_schemas: ENGINE_SCHEMAS,
-                served_schemas: SERVED_SCHEMAS,
+                served_schemas: ENGINE_SCHEMAS,
+                token_ids_only_schemas: [BOUND_STACK_SCHEMA],
                 refused_schemas: [],
                 turn_memory_served: true,
                 discrete_supported: false,
@@ -408,10 +525,12 @@ self.onmessage = async ({ data }) => {
                 id,
                 engine: ENGINE_TAG,
                 parse_schemas: ENGINE_SCHEMAS,
-                served_schemas: SERVED_SCHEMAS,
+                served_schemas: ENGINE_SCHEMAS,
+                token_ids_only_schemas: [BOUND_STACK_SCHEMA],
                 refused_schemas: [],
                 turn_memory_served: true,
-                discrete_schemas: [DISCRETE_SCHEMA],
+                discrete_schemas: [DISCRETE_SCHEMA, DISCRETE_TRUNK_SCHEMA, QUESTION_READER_SCHEMA],
+                reply_schemas: [QUESTION_READER_SCHEMA],
                 discrete_supported: true,
                 discrete_engine: 'uor-r4-integer/discrete (stateless next-token prefix prediction)',
                 load_sources: MODEL_SOURCES,
@@ -470,11 +589,27 @@ self.onmessage = async ({ data }) => {
             if (expectedSha256 && artifactSha256 !== expectedSha256) {
                 throw new Error(`Artifact sha256 ${artifactSha256} does not match the expected ${expectedSha256}; refusing to load.`);
             }
+            if (headerInfo.token_ids_only && payload.tokenIdsOnly !== true) {
+                throw new Error('Loading this tokenizer-bound stack requires explicit token-ID mode.');
+            }
             const { source, source_label } = normalizeSource(payload);
-            const nextTokenizerArtifact = await loadTokenizerArtifact(raw, headerInfo, payload.tokenizerArtifact);
+            const nextTokenizerArtifact = headerInfo.token_ids_only
+                ? null
+                : await loadTokenizerArtifact(raw, headerInfo, payload.tokenizerArtifact);
             if (loadToken !== latestLoadToken) return;
             if (headerInfo.engine_kind === 'discrete') {
+                const carried = headerInfo.question_reader || null;
+                if (carried && typeof wasmModule.replyDiscrete !== 'function') {
+                    throw new Error('This engine build cannot read a question reader (it was built without reader-serving).');
+                }
                 const handle = wasmModule.loadDiscrete(raw);
+                if (carried) {
+                    // The engine has checked both bindings; hold its word against the header's.
+                    const served = JSON.parse(wasmModule.discreteInfo(handle)).question_reader_sha256;
+                    if (served !== carried.sha256) {
+                        throw new Error(`The engine reports question reader ${served}; the header names ${carried.sha256}.`);
+                    }
+                }
                 tokenizerArtifact = nextTokenizerArtifact;
                 activeDiscrete = handle;
                 activeHandle = null;
@@ -483,7 +618,7 @@ self.onmessage = async ({ data }) => {
                 sessionEpochs.clear();
                 capabilities = {
                     engine: 'uor-r4-integer/discrete',
-                    mode: 'discrete-prefix',
+                    mode: headerInfo.mode,
                     handle,
                     file_name: payload.fileName
                         || (manifest && typeof manifest.name === 'string' ? manifest.name : null),
@@ -502,8 +637,13 @@ self.onmessage = async ({ data }) => {
                     tokenizer_label: tokenizerLabel(nextTokenizerArtifact, headerInfo.shape.vocab),
                     weights_per_token: null,
                     checkpoint_bytes: null,
-                    can_generate: false,
+                    can_generate: Boolean(carried),
                     can_predict: true,
+                    can_reply: Boolean(carried),
+                    question_reader: carried,
+                    parent_schema: headerInfo.parent_schema || null,
+                    parent_sha256: headerInfo.parent_sha256 || null,
+                    reply_limit: carried ? DEFAULT_REPLY_LIMIT : null,
                     alloc_events: Number(wasmModule.allocEvents()),
                     leaked_models: Number(wasmModule.leakedModels()),
                 };
@@ -558,7 +698,10 @@ self.onmessage = async ({ data }) => {
                 group: headerInfo.group,
                 synthetic: headerInfo.synthetic,
                 status_label: headerInfo.status_label,
-                tokenizer_label: tokenizerLabel(nextTokenizerArtifact, headerInfo.shape.vocab),
+                token_ids_only: headerInfo.token_ids_only,
+                tokenizer_label: headerInfo.token_ids_only
+                    ? 'token IDs only (text tokenization disabled)'
+                    : tokenizerLabel(nextTokenizerArtifact, headerInfo.shape.vocab),
                 weights_per_token: wpt,
                 checkpoint_bytes: initialSessionBytes.byteLength,
                 turn_memory: turnMemory,
@@ -617,6 +760,17 @@ self.onmessage = async ({ data }) => {
                 context: prediction.context,
                 durationMs,
                 tokenizer_label: capabilities ? capabilities.tokenizer_label : null,
+            });
+            return;
+        }
+
+        if (action === 'reply_discrete') {
+            const reply = readerReply(payload.tokenIds, payload.limit);
+            self.postMessage({
+                action: 'discrete_reply_result',
+                id,
+                ...reply,
+                tokenizer_label: capabilities.tokenizer_label,
             });
             return;
         }
@@ -700,6 +854,59 @@ self.onmessage = async ({ data }) => {
         if (action !== 'generate') {
             throw new Error(`Unknown worker action: ${action}`);
         }
+        if (activeDiscrete !== null && capabilities && capabilities.can_reply) {
+            // The reader answers a whole prompt in one engine call: the page's
+            // messages become the chat lines it was trained on, or the caller
+            // passes token ids and gets the reply for exactly those.
+            //
+            // Where the reader reads no question form in the prompt, its ids are
+            // the ladder's continuation and not an answer: the reply is then
+            // empty (`stoppedBy: 'no-question'`) and that continuation is
+            // handed back apart as `fallbackText`. `options.reader_mode: 'raw'`
+            // (and any tokenIds prompt) gives the engine's ids as the reply
+            // whatever they are, and keeps every shown reply in the history.
+            const givenIds = Array.isArray(payload.tokenIds) && payload.tokenIds.length > 0;
+            if (!givenIds && (!tokenizerArtifact || tokenizerArtifact.mode !== BYTE_BPE_MODE)) {
+                throw new Error('This model needs its tokenizer artifact to read text; pass tokenIds, or load it with the tokenizer bound to its parent.');
+            }
+            const raw = givenIds || payload.options?.reader_mode === 'raw';
+            const limit = payload.options?.max_new_tokens ?? payload.limit;
+            const promptIds = givenIds ? payload.tokenIds : readerChatIds(payload, raw);
+            const reply = readerReply(promptIds, limit);
+            const unasked = !raw && !reply.formHeld;
+            const fullText = unasked ? '' : reply.text;
+            const tokenIds = unasked ? [] : reply.reply;
+            const durationSec = reply.durationMs / 1000;
+            const count = reply.reply.length;
+            const tps = durationSec > 0 ? count / durationSec : null;
+            self.postMessage({
+                action: 'stream_token',
+                id,
+                chunk: fullText,
+                fullText,
+                tokenCount: tokenIds.length,
+                tps,
+            });
+            self.postMessage({
+                action: 'generate_complete',
+                id,
+                fullText,
+                tokenIds,
+                promptTokenIds: Array.from(promptIds, (v) => Number(v)),
+                tokenCount: tokenIds.length,
+                durationSec,
+                tps,
+                stoppedBy: unasked ? 'no-question' : reply.stoppedBy,
+                formHeld: reply.formHeld,
+                fallbackText: unasked ? reply.text : null,
+                fallbackTokenIds: unasked ? reply.reply : null,
+                questionReaderSha256: reply.question_reader_sha256,
+                artifactSha256: reply.artifact_sha256,
+                statusLabel: capabilities.status_label,
+                tokenizerLabel: capabilities.tokenizer_label,
+            });
+            return;
+        }
         if (activeDiscrete !== null) {
             throw new Error('The M1 discrete model serves next-token prediction only: use Predict for a prefix, or load a stack artifact (synthetic demo, local file or URL) to generate.');
         }
@@ -707,7 +914,7 @@ self.onmessage = async ({ data }) => {
             throw new Error('Another generation is active. Wait for its completion or cancellation.');
         }
 
-        const exactTool = exactToolFromPayload(payload);
+        const exactTool = capabilities?.token_ids_only ? null : exactToolFromPayload(payload);
         if (exactTool) {
             const started = performance.now();
             const job = { id, cancelled: false };
@@ -742,6 +949,9 @@ self.onmessage = async ({ data }) => {
             return;
         }
 
+        const strictTokenIds = capabilities?.token_ids_only
+            ? strictPromptTokenIds(payload.tokenIds, capabilities.shape.vocab)
+            : null;
         const hasTurnMemory = Boolean(capabilities && capabilities.turn_memory && capabilities.turn_memory.present);
         const convId = payload.conversationId || 'default';
         const entry = hasTurnMemory ? null : ensureSessionEntry(convId);
@@ -751,7 +961,7 @@ self.onmessage = async ({ data }) => {
         }
 
         const decodeText = !Array.isArray(payload.tokenIds) || payload.tokenIds.length === 0;
-        const promptTokens = encodePromptTokens(payload, capabilities.shape.vocab, tokenizerArtifact);
+        const promptTokens = strictTokenIds ?? encodePromptTokens(payload, capabilities.shape.vocab, tokenizerArtifact);
         const maxTokens = Math.min(4096, Math.max(1, Number(payload.options?.max_new_tokens) || 32));
         const job = { id, conversationId: convId, epoch: startEpoch, cancelled: false };
         activeJob = job;

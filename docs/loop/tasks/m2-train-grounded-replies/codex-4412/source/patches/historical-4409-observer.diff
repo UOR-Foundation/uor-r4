@@ -1,0 +1,123 @@
+--- git-814b5012-native.rs
++++ observer-4409-native.rs
+@@ -216,6 +216,13 @@
+     pub output: Vec<i32>,
+ }
+ 
++pub enum PkmV4Observation<'a> {
++    Route(usize, usize, [usize; 4], [i32; 4], [i32; 4]),
++    Tail(&'a [i32], &'a [i32], &'a [i32], &'a [i32]),
++    BeforeNorm(&'a [i32]),
++    Heads(&'a [i32], &'a [i32]),
++}
++
+ impl MultiHeadSparsePkm {
+     pub fn new_seeded(dim: usize, heads: usize, sub_keys: usize, seed: u64) -> Result<Self> {
+         if heads == 0 || heads > MAX_PKM_HEADS || !dim.is_multiple_of(heads) {
+@@ -1194,8 +1201,38 @@
+     }
+ 
+     pub fn step(&self, token: u16, session: &mut ButterflyV4Session) -> Result<ButterflyV4StepOutput> {
++        self.step_with_pkm_observer(token, session, None::<fn(PkmV4Observation<'_>)>)
++    }
++
++    pub fn step_with_pkm_observer(
++        &self,
++        token: u16,
++        session: &mut ButterflyV4Session,
++        observe: Option<impl FnMut(PkmV4Observation<'_>)>,
++    ) -> Result<ButterflyV4StepOutput> {
+         let cache =
+             self.forward_token_internal(token, &mut session.carry, &mut session.shift_hist)?;
++        if let Some(mut observe) = observe {
++            for (layer, cache) in cache.layer_caches.iter().enumerate() {
++                for (head, route) in cache.pkm_read.head_reads.iter().enumerate() {
++                    observe(PkmV4Observation::Route(
++                        layer, head, route.slots, route.raw_scores, route.weights_q15,
++                    ));
++                }
++            }
++            let tail = cache.layer_caches.last().ok_or_else(|| invalid("empty V4 layer cache"))?;
++            let mut ffn = vec![0i32; self.cfg.dim];
++            for branch in &tail.ffn_out_y {
++                for (word, &delta) in ffn.iter_mut().zip(branch) {
++                    *word = clamp_act(*word + delta);
++                }
++            }
++            observe(PkmV4Observation::Tail(
++                &tail.n2, &tail.x_after_rotor, &ffn, &tail.pkm_read.output,
++            ));
++            observe(PkmV4Observation::BeforeNorm(&cache.x_pre_final));
++            observe(PkmV4Observation::Heads(&cache.h_coarse, &cache.h_fine));
++        }
+         session.tokens_seen += 1;
+         let dim = self.cfg.dim;
+ 
+@@ -3104,6 +3141,15 @@
+     /// Zero-allocation incremental step returning the greedy output token id.
+     /// Bit-identical to `ButterflyV4Model::step()`.
+     pub fn step_greedy(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
++        self.step_greedy_with_pkm_observer(token, s, |_| {})
++    }
++
++    pub fn step_greedy_with_pkm_observer(
++        &self,
++        token: u16,
++        s: &mut ButterflyV4FastSession,
++        mut observe: impl FnMut(PkmV4Observation<'_>),
++    ) -> Result<u16> {
+         if usize::from(token) >= self.cfg.vocab {
+             return Err(invalid("token id out of vocab"));
+         }
+@@ -3233,12 +3279,15 @@
+                 }
+                 let mut slots = [0usize; PKM_TOP_K];
+                 let mut pos_scores = [0i64; PKM_TOP_K];
++                let mut raw = [0i32; PKM_TOP_K];
++                let mut route_weights = [0i32; PKM_TOP_K];
+                 let mut sum_pos = 0i64;
+                 for (ia, &(sa, ka)) in top_a.iter().enumerate() {
+                     for (ib, &(sb, kb)) in top_b.iter().enumerate() {
+                         let idx = ia * 2 + ib;
+                         slots[idx] = ka * sk + kb;
+-                        let p = i64::from(clamp_act(sa.saturating_add(sb)).max(0)) + 1;
++                        raw[idx] = clamp_act(sa.saturating_add(sb));
++                        let p = i64::from(raw[idx].max(0)) + 1;
+                         pos_scores[idx] = p;
+                         sum_pos += p;
+                     }
+@@ -3248,6 +3297,7 @@
+                 let dst_slice = &mut s.pkm_out[h_off..h_off + hd];
+                 for idx in 0..PKM_TOP_K {
+                     let w = ((pos_scores[idx] * i64::from(Q15_ONE)) / denom) as i32;
++                    route_weights[idx] = w;
+                     let row = &layer.pkm_values[v_base + slots[idx] * hd..v_base + (slots[idx] + 1) * hd];
+                     // `0 <= w <= Q15_ONE (32768)` and `|rv| <= 32768`, so `|w * rv + 16384| <= 2^30 + 16384 < i32::MAX`.
+                     for (dst, &rv) in dst_slice.iter_mut().zip(row) {
+@@ -3255,11 +3305,18 @@
+                         *dst = clamp_act(*dst + delta);
+                     }
+                 }
++                observe(PkmV4Observation::Route(l_idx, mh, slots, raw, route_weights));
+             }
+ 
++            if l_idx + 1 == self.layers.len() {
++                observe(PkmV4Observation::Tail(&s.n2, &s.x, &s.ffn_sum, &s.pkm_out));
++            }
+             for d in 0..dim {
+                 s.x[d] = clamp_act(s.x[d] + s.ffn_sum[d] + s.pkm_out[d]);
+             }
++            if l_idx + 1 == self.layers.len() {
++                observe(PkmV4Observation::BeforeNorm(&s.x));
++            }
+         }
+ 
+         rmsnorm_fast_into_v4(&s.x, &self.final_norm_q12, &mut s.h_norm);
+@@ -3269,6 +3326,7 @@
+             s.h_coarse[d] = clamp_act(s.h_norm[d] + s.h_coarse[d]);
+             s.h_fine[d] = clamp_act(s.h_norm[d] + s.h_fine[d]);
+         }
++        observe(PkmV4Observation::Heads(&s.h_coarse, &s.h_fine));
+         s.tokens_seen += 1;
+ 
+         let mut best_c: Option<usize> = None;

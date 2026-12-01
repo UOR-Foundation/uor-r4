@@ -1,0 +1,911 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 22a95c5..81fe689 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -298,6 +298,13 @@ dependencies = [
+  "sha2",
+ ]
+ 
++[[package]]
++name = "uor-r4-frequency-control"
++version = "0.1.0"
++dependencies = [
++ "sha2",
++]
++
+ [[package]]
+ name = "uor-r4-integer"
+ version = "0.1.0"
+@@ -309,6 +316,7 @@ dependencies = [
+  "serde_json",
+  "sha2",
+  "uor-r4-count-runtime",
++ "uor-r4-frequency-control",
+  "uor-r4-native-vector",
+  "uor-r4-reader-runtime",
+  "uor-r4-tokenizer",
+diff --git a/Cargo.toml b/Cargo.toml
+index 48e60bb..0d11071 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -1,3 +1,3 @@
+ [workspace]
+-members = ["crates/uor-r4-integer", "crates/uor-r4-discrete/count-runtime", "crates/uor-r4-discrete/reader-runtime", "crates/uor-r4-tokenizer", "crates/uor-r4-vision", "crates/uor-r4-native-vector"]
++members = ["crates/uor-r4-integer", "crates/uor-r4-frequency-control", "crates/uor-r4-discrete/count-runtime", "crates/uor-r4-discrete/reader-runtime", "crates/uor-r4-tokenizer", "crates/uor-r4-vision", "crates/uor-r4-native-vector"]
+ resolver = "2"
+diff --git a/crates/uor-r4-frequency-control/Cargo.toml b/crates/uor-r4-frequency-control/Cargo.toml
+new file mode 100644
+index 0000000..1c97188
+--- /dev/null
++++ b/crates/uor-r4-frequency-control/Cargo.toml
+@@ -0,0 +1,8 @@
++[package]
++name = "uor-r4-frequency-control"
++version = "0.1.0"
++edition = "2021"
++publish = false
++
++[dependencies]
++sha2 = "0.10"
+diff --git a/crates/uor-r4-frequency-control/src/lib.rs b/crates/uor-r4-frequency-control/src/lib.rs
+new file mode 100644
+index 0000000..623990b
+--- /dev/null
++++ b/crates/uor-r4-frequency-control/src/lib.rs
+@@ -0,0 +1,219 @@
++//! Native unsigned suffix frequencies for a frozen D11/P4 prior.
++//! This library has no artifact, training-packet, model, or device I/O.
++
++use sha2::{Digest, Sha256};
++
++pub const ORDERS: [usize; 4] = [1, 4, 202, 289];
++pub const BANKS: usize = ORDERS.len();
++pub const SLOTS: usize = 64;
++pub const VOCABULARY: usize = 4096;
++pub const BOS: u16 = 0;
++pub const EOS: u16 = 1;
++pub const MAX_CONTEXT: usize = 2048;
++pub const SCORE_UNIT_Q48: u64 = 1 << 32;
++pub const MAX_PRIOR_Q48: u64 = 1 << 48;
++pub const MAGIC: &[u8; 8] = b"UORFQ002";
++const STATE_BYTES: usize = 32;
++const DIGEST_BYTES: usize = 32;
++const PAYLOAD_END: usize = STATE_BYTES + MAGIC.len() + BANKS * SLOTS * 2;
++pub const BOUND_BYTES: usize = PAYLOAD_END + DIGEST_BYTES;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum Error {
++    HistoryIdOutOfRange(u16),
++    IneligibleCandidate(u16),
++    PriorOutOfRange(u16),
++    CounterOverflow { bank: usize, slot: u8 },
++    BoundLength,
++    StateBinding,
++    Magic,
++    Checksum,
++}
++
++pub type Addresses = [Option<u8>; BANKS];
++pub type Counters = [[u16; SLOTS]; BANKS];
++
++/// The causal context prepared once before all candidate reads at a transition.
++pub struct Prefix([Option<u32>; BANKS]);
++
++impl Prefix {
++    pub fn new(history: &[u16]) -> Result<Self, Error> {
++        let history = &history[history.len().saturating_sub(MAX_CONTEXT)..];
++        if let Some(&id) = history.iter().find(|&&id| usize::from(id) >= VOCABULARY) {
++            return Err(Error::HistoryIdOutOfRange(id));
++        }
++        Ok(Self(std::array::from_fn(|bank| {
++            let order = ORDERS[bank];
++            if history.len() < order {
++                return None;
++            }
++            Some(
++                history[history.len() - order..]
++                    .iter()
++                    .copied()
++                    .fold(2_166_136_261, hash_original_id),
++            )
++        })))
++    }
++
++    pub fn addresses(&self, candidate: u16) -> Result<Addresses, Error> {
++        if candidate == BOS || usize::from(candidate) >= VOCABULARY {
++            return Err(Error::IneligibleCandidate(candidate));
++        }
++        Ok(std::array::from_fn(|bank| {
++            self.0[bank].map(|base| {
++                let mut hash = hash_original_id(base, candidate);
++                hash ^= hash >> 16;
++                hash = hash.wrapping_mul(0x85eb_ca6b);
++                hash ^= hash >> 13;
++                (hash >> 26) as u8
++            })
++        }))
++    }
++}
++
++// Same original-ID recurrence and slot avalanche as D11 OrderedPrefix::addresses.
++fn hash_original_id(hash: u32, id: u16) -> u32 {
++    id.to_le_bytes().into_iter().fold(hash, |hash, byte| {
++        (hash ^ u32::from(byte)).wrapping_mul(16_777_619)
++    })
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum ReadMode {
++    AdditiveQ32,
++    CountFirst,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct CandidateRead {
++    pub candidate: u16,
++    pub addresses: Addresses,
++    pub frequencies: [u16; BANKS],
++    pub count_sum: u32,
++    pub prior_q48: u64,
++    pub additive_q48: u64,
++}
++
++impl CandidateRead {
++    fn rank(self, mode: ReadMode) -> (u64, u64, std::cmp::Reverse<u16>) {
++        let (primary, secondary) = match mode {
++            ReadMode::AdditiveQ32 => (self.additive_q48, 0),
++            ReadMode::CountFirst => (u64::from(self.count_sum), self.prior_q48),
++        };
++        (primary, secondary, std::cmp::Reverse(self.candidate))
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct Head(Counters);
++
++impl Head {
++    pub const fn zero() -> Self {
++        Self([[0; SLOTS]; BANKS])
++    }
++
++    pub const fn counters(&self) -> &Counters {
++        &self.0
++    }
++
++    /// Observe exactly one supervised successor after this prefix.
++    /// Masked events are handled by the caller before invoking this operation.
++    pub fn observe(&mut self, prefix: &Prefix, target: u16) -> Result<Addresses, Error> {
++        let addresses = prefix.addresses(target)?;
++        for (bank, slot) in addresses.iter().enumerate() {
++            if let Some(slot) = *slot {
++                if self.0[bank][usize::from(slot)] == u16::MAX {
++                    return Err(Error::CounterOverflow { bank, slot });
++                }
++            }
++        }
++        for (bank, slot) in addresses.into_iter().enumerate() {
++            if let Some(slot) = slot {
++                self.0[bank][usize::from(slot)] += 1;
++            }
++        }
++        Ok(addresses)
++    }
++
++    pub fn candidate(
++        &self,
++        prefix: &Prefix,
++        candidate: u16,
++        prior_q48: u64,
++    ) -> Result<CandidateRead, Error> {
++        let addresses = prefix.addresses(candidate)?;
++        if prior_q48 > MAX_PRIOR_Q48 {
++            return Err(Error::PriorOutOfRange(candidate));
++        }
++        let frequencies =
++            std::array::from_fn(|bank| addresses[bank].map_or(0, |s| self.0[bank][usize::from(s)]));
++        let count_sum = frequencies.into_iter().map(u32::from).sum();
++        Ok(CandidateRead {
++            candidate,
++            addresses,
++            frequencies,
++            count_sum,
++            prior_q48,
++            additive_q48: prior_q48 + u64::from(count_sum) * SCORE_UNIT_Q48,
++        })
++    }
++
++    /// Read all eligible original IDs from the unchanged frozen P4 prior.
++    pub fn winner(
++        &self,
++        prefix: &Prefix,
++        frozen_prior_q48: &[u64; VOCABULARY],
++        mode: ReadMode,
++    ) -> Result<CandidateRead, Error> {
++        let mut best = self.candidate(prefix, EOS, frozen_prior_q48[usize::from(EOS)])?;
++        for (id, &prior) in frozen_prior_q48
++            .iter()
++            .enumerate()
++            .skip(usize::from(EOS) + 1)
++        {
++            let next = self.candidate(prefix, id as u16, prior)?;
++            if next.rank(mode) > best.rank(mode) {
++                best = next;
++            }
++        }
++        Ok(best)
++    }
++
++    pub fn encode_bound(&self, p4_state_sha256: &[u8; STATE_BYTES]) -> [u8; BOUND_BYTES] {
++        let mut out = [0; BOUND_BYTES];
++        out[..STATE_BYTES].copy_from_slice(p4_state_sha256);
++        out[STATE_BYTES..STATE_BYTES + MAGIC.len()].copy_from_slice(MAGIC);
++        let words = &mut out[STATE_BYTES + MAGIC.len()..PAYLOAD_END];
++        for (word, value) in words.chunks_exact_mut(2).zip(self.0.iter().flatten()) {
++            word.copy_from_slice(&value.to_le_bytes());
++        }
++        let checksum = Sha256::digest(&out[..PAYLOAD_END]);
++        out[PAYLOAD_END..].copy_from_slice(&checksum);
++        out
++    }
++
++    pub fn decode_bound(bytes: &[u8], p4_state_sha256: &[u8; STATE_BYTES]) -> Result<Self, Error> {
++        if bytes.len() != BOUND_BYTES {
++            return Err(Error::BoundLength);
++        }
++        if &bytes[..STATE_BYTES] != p4_state_sha256 {
++            return Err(Error::StateBinding);
++        }
++        if &bytes[STATE_BYTES..STATE_BYTES + MAGIC.len()] != MAGIC {
++            return Err(Error::Magic);
++        }
++        if bytes[PAYLOAD_END..] != Sha256::digest(&bytes[..PAYLOAD_END])[..] {
++            return Err(Error::Checksum);
++        }
++        let mut head = Self::zero();
++        let data = &bytes[STATE_BYTES + MAGIC.len()..PAYLOAD_END];
++        for (word, encoded) in head.0.iter_mut().flatten().zip(data.chunks_exact(2)) {
++            *word = u16::from_le_bytes([encoded[0], encoded[1]]);
++        }
++        Ok(head)
++    }
++}
++
++#[cfg(test)]
++mod tests;
+diff --git a/crates/uor-r4-frequency-control/src/tests.rs b/crates/uor-r4-frequency-control/src/tests.rs
+new file mode 100644
+index 0000000..f3139e9
+--- /dev/null
++++ b/crates/uor-r4-frequency-control/src/tests.rs
+@@ -0,0 +1,233 @@
++use super::*;
++
++const A: u16 = 701;
++const B: u16 = 702;
++const P4_SHA: [u8; 32] = [42; 32];
++const MODES: [ReadMode; 2] = [ReadMode::AdditiveQ32, ReadMode::CountFirst];
++
++fn history(first: u16) -> Vec<u16> {
++    std::iter::once(first)
++        .chain((0..288).map(|i| 100 + i % 19))
++        .collect()
++}
++
++#[test]
++fn independent_d11_addresses_and_bank_availability() {
++    let cases = [
++        (7, A, [43, 25, 5, 47]),
++        (7, B, [30, 19, 48, 48]),
++        (8, A, [43, 25, 5, 14]),
++        (8, B, [30, 19, 48, 12]),
++        (7, EOS, [10, 5, 10, 41]),
++        (8, EOS, [10, 5, 10, 23]),
++    ];
++    for (first, candidate, expected) in cases {
++        let ids = history(first);
++        for length in [0, 1, 3, 4, 201, 202, 288, 289] {
++            let prepared = Prefix::new(&ids[289 - length..]).unwrap();
++            let actual = prepared.addresses(candidate).unwrap();
++            assert_eq!(
++                actual,
++                std::array::from_fn(|bank| (length >= ORDERS[bank]).then_some(expected[bank]))
++            );
++        }
++    }
++}
++
++#[test]
++fn long_history_changes_both_reads_and_short_or_zero_cannot() {
++    let a = history(7);
++    let b = history(8);
++    let pa = Prefix::new(&a).unwrap();
++    let pb = Prefix::new(&b).unwrap();
++    let short_a = Prefix::new(&a[1..]).unwrap();
++    let short_b = Prefix::new(&b[1..]).unwrap();
++    let mut head = Head::zero();
++    let mut prior = [0; VOCABULARY];
++    prior[usize::from(A)] = 32 * SCORE_UNIT_Q48;
++    prior[usize::from(B)] = 32 * SCORE_UNIT_Q48;
++    for mode in MODES {
++        assert_eq!(head.winner(&pa, &prior, mode).unwrap().candidate, A);
++        assert_eq!(head.winner(&pb, &prior, mode).unwrap().candidate, A);
++    }
++    head.observe(&pa, A).unwrap();
++    head.observe(&pb, B).unwrap();
++    let cold = Head::decode_bound(&head.encode_bound(&P4_SHA), &P4_SHA).unwrap();
++    assert_eq!(cold.candidate(&pa, A, 0).unwrap().frequencies, [1, 1, 1, 1]);
++    assert_eq!(cold.candidate(&pb, B, 0).unwrap().frequencies, [1, 1, 1, 1]);
++    assert_eq!(cold.candidate(&pa, B, 0).unwrap().frequencies, [1, 1, 1, 0]);
++    assert_eq!(cold.candidate(&pb, A, 0).unwrap().frequencies, [1, 1, 1, 0]);
++    for mode in MODES {
++        for (prefix, gold) in [(&pa, A), (&pb, B)] {
++            let hot_winner = head.winner(prefix, &prior, mode).unwrap();
++            let cold_winner = cold.winner(prefix, &prior, mode).unwrap();
++            assert_eq!(hot_winner, cold_winner);
++            assert_eq!(cold_winner.candidate, gold);
++            assert_eq!(cold_winner.count_sum, 4);
++            assert_eq!(cold_winner.additive_q48, 36 * SCORE_UNIT_Q48);
++        }
++        assert_eq!(
++            cold.winner(&short_a, &prior, mode),
++            cold.winner(&short_b, &prior, mode)
++        );
++        assert_eq!(cold.winner(&short_a, &prior, mode).unwrap().candidate, A);
++    }
++}
++
++#[test]
++fn reads_diverge_under_prior_gap_and_preserve_frozen_ties_and_absence() {
++    let p = Prefix::new(&history(7)).unwrap();
++    let empty = Prefix::new(&[]).unwrap();
++    let mut head = Head::zero();
++    let mut prior = [0; VOCABULARY];
++    prior[usize::from(A)] = 100 * SCORE_UNIT_Q48;
++    head.observe(&p, B).unwrap();
++    assert_eq!(
++        head.winner(&p, &prior, ReadMode::AdditiveQ32)
++            .unwrap()
++            .candidate,
++        A
++    );
++    assert_eq!(
++        head.winner(&p, &prior, ReadMode::CountFirst)
++            .unwrap()
++            .candidate,
++        B
++    );
++    for mode in MODES {
++        let result = head.winner(&empty, &prior, mode).unwrap();
++        assert_eq!(result.candidate, A);
++        assert_eq!(result.addresses, [None; BANKS]);
++        assert_eq!(result.count_sum, 0);
++        prior[usize::from(EOS)] = prior[usize::from(A)];
++        prior[usize::from(BOS)] = MAX_PRIOR_Q48;
++        assert_eq!(head.winner(&empty, &prior, mode).unwrap().candidate, EOS);
++        prior[usize::from(EOS)] = 0;
++    }
++    let mut no_votes = Head::zero();
++    assert_eq!(no_votes.observe(&empty, EOS), Ok([None; BANKS]));
++    assert_eq!(no_votes, Head::zero());
++}
++
++#[test]
++fn collision_pools_different_candidates_in_one_slot() {
++    let p = Prefix::new(&history(7)).unwrap();
++    assert_eq!(p.addresses(2).unwrap()[0], Some(19));
++    assert_eq!(p.addresses(11).unwrap()[0], Some(19));
++    let mut head = Head::zero();
++    head.observe(&p, 2).unwrap();
++    assert_eq!(head.candidate(&p, 11, 0).unwrap().frequencies[0], 1);
++    head.observe(&p, 11).unwrap();
++    for candidate in [2, 11] {
++        assert_eq!(head.candidate(&p, candidate, 0).unwrap().frequencies[0], 2);
++    }
++}
++
++#[test]
++fn bos_is_context_eos_is_observed_and_lanes_do_not_inherit_history() {
++    let bos = Prefix::new(&[BOS]).unwrap();
++    let mixed = Prefix::new(&[BOS, 200, EOS, 201]).unwrap();
++    let p = Prefix::new(&[201]).unwrap();
++    let mut head = Head::zero();
++    let addresses = head.observe(&bos, EOS).unwrap();
++    assert!(addresses[0].is_some());
++    assert_eq!(addresses[1..], [None; 3]);
++    assert_eq!(
++        head.observe(&bos, BOS),
++        Err(Error::IneligibleCandidate(BOS))
++    );
++    assert_eq!(head.candidate(&bos, EOS, 0).unwrap().count_sum, 1);
++    assert_eq!(p.addresses(EOS).unwrap()[1], None);
++    assert!(mixed.addresses(EOS).unwrap()[1].is_some());
++    assert_eq!(
++        p.addresses(EOS).unwrap()[0],
++        mixed.addresses(EOS).unwrap()[0]
++    );
++
++    let mut long = vec![4095; MAX_CONTEXT + 4];
++    long[..4].fill(65535);
++    let last = Prefix::new(&long[4..]).unwrap();
++    assert_eq!(
++        Prefix::new(&long).unwrap().addresses(EOS),
++        last.addresses(EOS)
++    );
++    assert_eq!(
++        Prefix::new(&long[3..4]).err(),
++        Some(Error::HistoryIdOutOfRange(65535))
++    );
++}
++
++#[test]
++fn overflow_rejects_entire_observation_and_read_checks_input_domains() {
++    let p = Prefix::new(&history(7)).unwrap();
++    let mut head = Head::zero();
++    head.0[3][47] = u16::MAX;
++    let old = head.clone();
++    assert_eq!(
++        head.observe(&p, A),
++        Err(Error::CounterOverflow { bank: 3, slot: 47 })
++    );
++    assert_eq!(head, old);
++    assert_eq!(
++        head.candidate(&p, A, MAX_PRIOR_Q48 + 1),
++        Err(Error::PriorOutOfRange(A))
++    );
++    assert_eq!(p.addresses(4096), Err(Error::IneligibleCandidate(4096)));
++}
++
++#[test]
++fn bound_state_layout_and_corruption_checks() {
++    let mut head = Head::zero();
++    head.0[0][0] = 0x1234;
++    head.0[3][63] = u16::MAX;
++    let encoded = head.encode_bound(&P4_SHA);
++    assert_eq!(encoded.len(), 584);
++    assert_eq!(&encoded[0..32], &P4_SHA);
++    assert_eq!(&encoded[32..40], b"UORFQ002");
++    assert_eq!(&encoded[40..42], &[0x34, 0x12]);
++    assert_eq!(&encoded[550..552], &[0xff, 0xff]);
++    let restored = Head::decode_bound(&encoded, &P4_SHA).unwrap();
++    assert_eq!(restored.counters(), head.counters());
++    assert_eq!(restored.encode_bound(&P4_SHA), encoded);
++    assert_eq!(
++        Head::decode_bound(&encoded[..583], &P4_SHA),
++        Err(Error::BoundLength)
++    );
++    assert_eq!(
++        Head::decode_bound(&encoded, &[41; 32]),
++        Err(Error::StateBinding)
++    );
++    let mut v1 = encoded;
++    v1[32..40].copy_from_slice(b"UORFQ001");
++    let checksum = Sha256::digest(&v1[..552]);
++    v1[552..].copy_from_slice(&checksum);
++    assert_eq!(Head::decode_bound(&v1, &P4_SHA), Err(Error::Magic));
++    for (byte, expected) in [
++        (32, Error::Magic),
++        (100, Error::Checksum),
++        (583, Error::Checksum),
++    ] {
++        let mut corrupted = encoded;
++        corrupted[byte] ^= 1;
++        assert_eq!(Head::decode_bound(&corrupted, &P4_SHA), Err(expected));
++    }
++}
++
++#[test]
++fn exact_4353_order_one_and_four_slots_for_every_candidate() {
++    // Independent fixture digest of #4353 lexical.cu via verify-stock.sh.
++    let expected = "28dbcbf6f3f6cdb13c12ff3b3bab9c7386b0740d07078f75d5821d7adbec9acf";
++    let mut digest = Sha256::new();
++    for length in [4, 5, 289, 2048] {
++        let mut ids = vec![BOS; length];
++        for (i, id) in ids.iter_mut().enumerate().skip(1) {
++            *id = (1 + (i * 109 + (length % 23) * 73) % 4095) as u16;
++        }
++        let prefix = Prefix::new(&ids).unwrap();
++        for candidate in 1..4096 {
++            let addresses = prefix.addresses(candidate).unwrap();
++            digest.update([addresses[0].unwrap(), 64 + addresses[1].unwrap()]);
++        }
++    }
++    assert_eq!(format!("{:x}", digest.finalize()), expected);
++}
+diff --git a/crates/uor-r4-integer/Cargo.toml b/crates/uor-r4-integer/Cargo.toml
+index 97de1c9..55a2cfc 100644
+--- a/crates/uor-r4-integer/Cargo.toml
++++ b/crates/uor-r4-integer/Cargo.toml
+@@ -26,6 +26,7 @@ butterfly-v3-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+ butterfly-v4-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+ p4-only-client = ["chat-client", "dep:uor-r4-count-runtime"]
+ p4-ordinary-only = ["p4-only-client"]
++p4-frequency-client = ["p4-ordinary-only", "dep:uor-r4-frequency-control"]
+ # Read-only replay for the frozen post-period experiment.
+ postperiod-diagnostic = []
+ # Cold replay of the two frozen source-choice releases.
+@@ -53,6 +54,7 @@ uor-r4-reader-runtime = { path = "../uor-r4-discrete/reader-runtime", optional =
+ serde = { version = "1.0", features = ["derive"] }
+ serde_json = { version = "1.0", features = ["raw_value"] }
+ sha2 = "0.10.8"
++uor-r4-frequency-control = { path = "../uor-r4-frequency-control", optional = true }
+ hex = "0.4.3"
+ blake3 = "=1.5.0"
+ 
+diff --git a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+index 2d4fede..f0f7ad7 100644
+--- a/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
++++ b/crates/uor-r4-integer/src/bin/uor-chat-p4.rs
+@@ -22,12 +22,22 @@ use uor_r4_integer::{
+ };
+ use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
+ 
++#[cfg(feature = "p4-frequency-client")]
++#[path = "uor_chat/p4_frequency.rs"]
++mod frequency;
++#[cfg(feature = "p4-frequency-client")]
++use frequency::{FrequencyMode, LoadedFrequency};
++
+ #[cfg(not(feature = "p4-ordinary-only"))]
+ #[path = "uor_chat/exact_suffix.rs"]
+ mod exact_suffix;
+ 
+ const USAGE: &str = "Usage: uor-chat --discrete P4 (--prompt-ids CSV | --tokenizer JSON (--messages FILE | --say TEXT)) [--protocol 2] [--max-tokens N] [--p1-trace] [--p4-lexical FILE] [--read-mode enabled|no_read]";
+ 
++#[cfg(feature = "p4-frequency-client")]
++const FREQUENCY_USAGE: &str =
++    "Frequency (protocol 2 --messages only): --p4-frequency FILE --p4-frequency-mode additive-q32|count-first";
++
+ enum Input {
+     Messages(PathBuf),
+     Say(String),
+@@ -39,6 +49,8 @@ struct Args {
+     input: Input,
+     tokenizer: Option<PathBuf>,
+     lexical: Option<PathBuf>,
++    #[cfg(feature = "p4-frequency-client")]
++    frequency: Option<(PathBuf, FrequencyMode)>,
+     protocol: u8,
+     cap: usize,
+     trace: bool,
+@@ -60,10 +72,14 @@ fn input_once(input: &mut Option<Input>, new: Input) -> Result<()> {
+ fn parse() -> Result<Option<Args>> {
+     let mut parts = env::args().skip(1);
+     let (mut artifact, mut input, mut tokenizer, mut lexical) = (None, None, None, None);
++    #[cfg(feature = "p4-frequency-client")]
++    let (mut count_file, mut count_mode) = (None, None);
+     let (mut cap, mut protocol, mut trace, mut read) = (128, 2, false, true);
+     while let Some(flag) = parts.next() {
+         if flag == "--help" || flag == "-h" {
+             println!("{USAGE}");
++            #[cfg(feature = "p4-frequency-client")]
++            println!("{FREQUENCY_USAGE}");
+             return Ok(None);
+         }
+         if flag == "--version" || flag == "-V" {
+@@ -81,6 +97,18 @@ fn parse() -> Result<Option<Args>> {
+             "--discrete" => artifact = Some(PathBuf::from(value)),
+             "--tokenizer" => tokenizer = Some(PathBuf::from(value)),
+             "--p4-lexical" => lexical = Some(PathBuf::from(value)),
++            #[cfg(feature = "p4-frequency-client")]
++            "--p4-frequency" => {
++                if count_file.replace(PathBuf::from(value)).is_some() {
++                    return Err(invalid("duplicate --p4-frequency"));
++                }
++            }
++            #[cfg(feature = "p4-frequency-client")]
++            "--p4-frequency-mode" => {
++                if count_mode.replace(FrequencyMode::parse(&value)?).is_some() {
++                    return Err(invalid("duplicate --p4-frequency-mode"));
++                }
++            }
+             "--messages" => input_once(&mut input, Input::Messages(value.into()))?,
+             "--say" => input_once(&mut input, Input::Say(value))?,
+             "--prompt-ids" => {
+@@ -118,11 +146,28 @@ fn parse() -> Result<Option<Args>> {
+             "P4 text input requires a tokenizer and --messages requires protocol 2",
+         ));
+     }
++    #[cfg(feature = "p4-frequency-client")]
++    let frequency = match (count_file, count_mode) {
++        (None, None) => None,
++        (Some(path), Some(mode))
++            if lexical.is_none() && matches!(input, Input::Messages(_)) && read =>
++        {
++            Some((path, mode))
++        }
++        (Some(_), Some(_)) => {
++            return Err(invalid(
++                "P4 frequency requires --messages and enabled P4 reads, and is exclusive with --p4-lexical",
++            ));
++        }
++        _ => return Err(invalid("P4 frequency requires both artifact and read mode")),
++    };
+     Ok(Some(Args {
+         artifact,
+         input,
+         tokenizer,
+         lexical,
++        #[cfg(feature = "p4-frequency-client")]
++        frequency,
+         protocol,
+         cap,
+         trace,
+@@ -199,6 +244,18 @@ fn run(args: Args) -> Result<()> {
+         .as_deref()
+         .map(|path: &Path| load_lexical(path, &engine.inner))
+         .transpose()?;
++    #[cfg(feature = "p4-frequency-client")]
++    let frequency = args
++        .frequency
++        .as_ref()
++        .map(|(path, mode)| {
++            let state = engine
++                .inner
++                .state_sha256()
++                .ok_or_else(|| invalid("P4 state has no identity"))?;
++            LoadedFrequency::bind(File::open(path)?, &state, *mode)
++        })
++        .transpose()?;
+     let mut session = P4Session::new();
+     let ids: Vec<u16> = prompt.iter().map(|&id| id as u16).collect();
+     session
+@@ -217,6 +274,16 @@ fn run(args: Args) -> Result<()> {
+             None,
+             lexical.as_ref().map(|(head, _)| head),
+         )?;
++        #[cfg(feature = "p4-frequency-client")]
++        let (id, observation) = match &frequency {
++            Some(head) => head.commit(
++                session.history(),
++                session.last_scores_q48(),
++                id,
++                observation,
++            )?,
++            None => (id, observation),
++        };
+         generated.push(u32::from(id));
+         if let Some(observation) = observation {
+             trace.push(observation);
+@@ -251,6 +318,13 @@ fn run(args: Args) -> Result<()> {
+         record["p4_lexical_sha256"] = digest.into();
+         record["p4_lexical_addressing"] = head.ordinary_addressing_name().into();
+     }
++    #[cfg(feature = "p4-frequency-client")]
++    if let Some(head) = frequency {
++        record["decoding"] = "greedy P4 with native unsigned suffix frequencies".into();
++        record["p4_frequency_sha256"] = head.digest.into();
++        record["p4_frequency_mode"] = head.mode.label().into();
++        record["p4_frequency_bytes"] = uor_r4_frequency_control::BOUND_BYTES.into();
++    }
+     if let Some((tokenizer, protocol, digest)) = text {
+         let visible = generated.strip_suffix(&[protocol.eos_id]);
+         record["schema"] = "uor-r4.uor-chat-discrete-text/1".into();
+diff --git a/crates/uor-r4-integer/src/bin/uor_chat/p4_frequency.rs b/crates/uor-r4-integer/src/bin/uor_chat/p4_frequency.rs
+new file mode 100644
+index 0000000..9e3fc18
+--- /dev/null
++++ b/crates/uor-r4-integer/src/bin/uor_chat/p4_frequency.rs
+@@ -0,0 +1,223 @@
++//! Bound frequency read at the ordinary P4 election boundary.
++
++use std::io::Read;
++
++use serde_json::{json, Value};
++use sha2::{Digest, Sha256};
++use uor_r4_frequency_control::{Head, Prefix, ReadMode, BOUND_BYTES, VOCABULARY};
++use uor_r4_integer::{IntegerError, Result};
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub(super) struct FrequencyMode(ReadMode);
++
++impl FrequencyMode {
++    pub(super) fn parse(flag: &str) -> Result<Self> {
++        match flag {
++            "additive-q32" => Ok(Self(ReadMode::AdditiveQ32)),
++            "count-first" => Ok(Self(ReadMode::CountFirst)),
++            _ => Err(invalid("invalid P4 frequency read mode")),
++        }
++    }
++
++    pub(super) fn label(self) -> &'static str {
++        match self.0 {
++            ReadMode::AdditiveQ32 => "additive-q32",
++            ReadMode::CountFirst => "count-first",
++        }
++    }
++}
++
++fn invalid(message: impl Into<String>) -> IntegerError {
++    IntegerError::Invalid(message.into())
++}
++
++fn head_error(error: uor_r4_frequency_control::Error) -> IntegerError {
++    invalid(format!("P4 frequency: {error:?}"))
++}
++
++pub(super) struct LoadedFrequency {
++    head: Head,
++    pub(super) digest: String,
++    pub(super) mode: FrequencyMode,
++}
++
++impl LoadedFrequency {
++    pub(super) fn bind(
++        reader: impl Read,
++        state_sha256: &[u8; 32],
++        mode: FrequencyMode,
++    ) -> Result<Self> {
++        let mut bytes = Vec::with_capacity(BOUND_BYTES + 1);
++        reader
++            .take((BOUND_BYTES + 1) as u64)
++            .read_to_end(&mut bytes)?;
++        Ok(Self {
++            head: Head::decode_bound(&bytes, state_sha256).map_err(head_error)?,
++            digest: hex::encode(Sha256::digest(&bytes)),
++            mode,
++        })
++    }
++
++    pub(super) fn commit(
++        &self,
++        history: &[u16],
++        prior: &[u64],
++        prior_winner: u16,
++        mut trace: Option<Value>,
++    ) -> Result<(u16, Option<Value>)> {
++        let prior: &[u64; VOCABULARY] = prior
++            .try_into()
++            .map_err(|_| invalid("P4 frequency requires the full original-ID prior"))?;
++        let prefix = Prefix::new(history).map_err(head_error)?;
++        let winner = self
++            .head
++            .winner(&prefix, prior, self.mode.0)
++            .map_err(head_error)?;
++        if let Some(step) = trace.as_mut() {
++            if step["token"].as_u64() != Some(u64::from(prior_winner)) {
++                return Err(invalid("P4 frequency trace disagrees with prior winner"));
++            }
++            let mut top_ties = 0;
++            for (candidate, &mass) in prior.iter().enumerate().skip(1) {
++                let read = self
++                    .head
++                    .candidate(&prefix, candidate as u16, mass)
++                    .map_err(head_error)?;
++                let tied = match self.mode.0 {
++                    ReadMode::AdditiveQ32 => read.additive_q48 == winner.additive_q48,
++                    ReadMode::CountFirst => {
++                        (read.count_sum, read.prior_q48) == (winner.count_sum, winner.prior_q48)
++                    }
++                };
++                top_ties += u32::from(tied);
++            }
++            step["prior_winner"] = json!({
++                "token": prior_winner,
++                "mass_q48": step["mass_q48"],
++                "top_ties": step["top_ties"],
++            });
++            step["token"] = winner.candidate.into();
++            step["mass_q48"] = winner.prior_q48.into();
++            step["top_ties"] = top_ties.into();
++            step["frequency"] = json!({
++                "mode": self.mode.label(),
++                "addresses": winner.addresses,
++                "frequencies": winner.frequencies,
++                "count_sum": winner.count_sum,
++                "prior_q48": winner.prior_q48,
++                "additive_q48": winner.additive_q48,
++            });
++        }
++        Ok((winner.candidate, trace))
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    const STATE: [u8; 32] = [0x12; 32];
++    const GAIN: u64 = 1 << 32;
++
++    #[test]
++    fn synthetic_bound_reader_uses_exact_identity_and_caps_input() {
++        let bytes = Head::zero().encode_bound(&STATE);
++        let mode = FrequencyMode::parse("additive-q32").unwrap();
++        let load = |bytes, state| LoadedFrequency::bind(bytes, state, mode);
++        let good = load(bytes.as_slice(), &STATE).unwrap();
++        assert_eq!(good.digest, hex::encode(Sha256::digest(bytes)));
++        assert_eq!(good.mode.label(), "additive-q32");
++        let wrong_state = [0x33; 32];
++        let failure = load(bytes.as_slice(), &wrong_state).err().unwrap();
++        assert!(failure.to_string().contains("StateBinding"));
++
++        let mut too_long = bytes.to_vec();
++        too_long.push(0);
++        for bad in [&too_long[..], &bytes[..583]] {
++            assert!(load(bad, &STATE)
++                .err()
++                .unwrap()
++                .to_string()
++                .contains("BoundLength"));
++        }
++        let mut wrong = bytes;
++        wrong[50] ^= 1;
++        assert!(load(&wrong[..], &STATE)
++            .err()
++            .unwrap()
++            .to_string()
++            .contains("Checksum"));
++        let mut v1 = bytes;
++        v1[32..40].copy_from_slice(b"UORFQ001");
++        let checksum = Sha256::digest(&v1[..552]);
++        v1[552..].copy_from_slice(&checksum);
++        assert!(load(v1.as_slice(), &STATE)
++            .err()
++            .unwrap()
++            .to_string()
++            .contains("Magic"));
++    }
++
++    #[test]
++    fn zero_preserves_exact_prior_winner_and_tie_trace() {
++        let bytes = Head::zero().encode_bound(&STATE);
++        let mut prior = [0; VOCABULARY];
++        prior[42] = 300 * GAIN;
++        prior[43] = prior[42];
++        let trace = json!({"token":42,"mass_q48":prior[42],"top_ties":2,"untouched":[6]});
++        for label in ["additive-q32", "count-first"] {
++            let mode = FrequencyMode::parse(label).unwrap();
++            let head = LoadedFrequency::bind(bytes.as_slice(), &STATE, mode).unwrap();
++            let (id, trace) = head
++                .commit(&[0, 71, 80, 213], &prior, 42, Some(trace.clone()))
++                .unwrap();
++            let trace = trace.unwrap();
++            assert_eq!(id, 42);
++            assert_eq!(trace["token"], 42);
++            assert_eq!(trace["top_ties"], 2);
++            assert_eq!(trace["prior_winner"]["top_ties"], 2);
++            assert_eq!(trace["frequency"]["count_sum"], 0);
++            assert_eq!(trace["frequency"]["mode"], label);
++            assert_eq!(trace["untouched"], json!([6]));
++        }
++    }
++
++    #[test]
++    fn learned_reads_share_one_artifact_and_use_distinct_ordering() {
++        let ids: Vec<_> = std::iter::once(7)
++            .chain((0..288).map(|i| 100 + i % 19))
++            .collect();
++        let mut counts = Head::zero();
++        counts.observe(&Prefix::new(&ids).unwrap(), 702).unwrap();
++        let bytes = counts.encode_bound(&STATE);
++        let mut prior = [0; VOCABULARY];
++        prior[701] = 100 * GAIN;
++        let run = |read_mode| {
++            let mode = FrequencyMode::parse(read_mode).unwrap();
++            let head = LoadedFrequency::bind(bytes.as_slice(), &STATE, mode).unwrap();
++            let (_, trace) = head
++                .commit(
++                    &ids,
++                    &prior,
++                    701,
++                    Some(json!({
++                        "token":701,"mass_q48":prior[701],"top_ties":1,
++                    })),
++                )
++                .unwrap();
++            (head.digest, trace.unwrap())
++        };
++        let (a_digest, additive) = run("additive-q32");
++        let (b_digest, count_first) = run("count-first");
++        assert_eq!(a_digest, b_digest);
++        assert_eq!(additive["token"], 701);
++        assert_eq!(count_first["token"], 702);
++        assert_eq!(count_first["prior_winner"]["token"], 701);
++        assert_eq!(
++            count_first["frequency"]["addresses"],
++            json!([30, 19, 48, 48])
++        );
++        assert_eq!(count_first["frequency"]["frequencies"], json!([1, 1, 1, 1]));
++        assert_eq!(count_first["frequency"]["additive_q48"], 4 * GAIN);
++    }
++}

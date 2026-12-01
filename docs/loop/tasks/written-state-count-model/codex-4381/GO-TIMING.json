@@ -1,0 +1,8 @@
+{
+  "schema": "uor-r4.4381-timing-release/1",
+  "decision": "time-first-six-train-pairs",
+  "comparison_members_sha256": "6ed3984661d9b8ddf56e2b75b44c10b8e048dff6fef06a0650cc7b43839f7088",
+  "timer_sha256": "40bb88fb8446d25c5a7d0b02755470f2b3799b561b702c13b1a35149d3949e19",
+  "runner_sha256": "20385688fbeab9d5d1595a3cd6fc09c4e2c5beb01952d553903e91b41efa8f73",
+  "source_manifest_sha256": "6baa2644ce74a2f0e667902de09fc26b4739b79edc8769006b425c59fd9d5ad6"
+}

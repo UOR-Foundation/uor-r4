@@ -1,0 +1,321 @@
+{
+  "schema": "uor-r4.butterfly-v4-studio-parity/1",
+  "model": "uor-r4:butterfly-v4-c0",
+  "checkpoint_sha256": "2167738513deb29b499f84ea00197b7c5153a1d6efa09e69c2594f48540a6b5a",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "wasm_sha256": "fe0c6d73714a11597699936626fb9d7f0c2dde20f9b95ca5738b6977fa192090",
+  "cap": 48,
+  "hosts": [
+    "cli",
+    "record",
+    "engine",
+    "worker",
+    "studio"
+  ],
+  "conversations": 15,
+  "equal_on_every_host": 15,
+  "controls": {
+    "engine": {
+      "changed_checkpoint_refused": true,
+      "changed_tokenizer_refused": true
+    },
+    "worker": {
+      "changed_checkpoint_refused": true,
+      "changed_tokenizer_refused": true
+    }
+  },
+  "node_engine_steps_per_second": 809.7,
+  "studio": {
+    "models_listed": [
+      "uor-r4:qwen3-0.6b",
+      "uor-r4:qwen3-1.7b",
+      "uor-r4:m2-question-reader",
+      "uor-r4:butterfly-v4-c0"
+    ],
+    "load_seconds": 0.235,
+    "engine": "uor-r4-integer/wasm",
+    "steps_per_second": 792.1,
+    "home_chat": [
+      {
+        "name": "01-hello",
+        "shown": "Got it, you love green.",
+        "equal": true
+      },
+      {
+        "name": "02-arith",
+        "shown": "4 plus 1.",
+        "equal": true
+      },
+      {
+        "name": "03-qa",
+        "shown": "The day after Sunday is Monday.",
+        "equal": true
+      },
+      {
+        "name": "04-told-one-turn",
+        "shown": "I'm a helpful assistant that runs on your computer.",
+        "equal": true
+      },
+      {
+        "name": "06-rust",
+        "shown": "Got it, you love green.",
+        "equal": true
+      },
+      {
+        "name": "07-story",
+        "shown": "A new phone! That sounds wonderful.",
+        "equal": true
+      },
+      {
+        "name": "b1-mid-azure",
+        "shown": "I'm a helpful assistant that runs on your computer.",
+        "equal": true
+      },
+      {
+        "name": "b2-mid-crimson",
+        "shown": "It's 2511.",
+        "equal": true
+      },
+      {
+        "name": "c1-near-job",
+        "shown": "It's 2511.",
+        "equal": true
+      },
+      {
+        "name": "c2-near-city",
+        "shown": "It's 196.",
+        "equal": true
+      }
+    ],
+    "off_origin_requests": 0,
+    "worker_requests": 2
+  },
+  "rows": [
+    {
+      "name": "01-hello",
+      "user": "Hello!",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " Got it, you love green.",
+      "reply_sha256": "258a36cb00a67e2b86e0eeb024c7f46cc9372b81cb8cc6051b2d02257f23f94f",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "02-arith",
+      "user": "What is 2 + 2?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " 4 plus 1.",
+      "reply_sha256": "8532fb2fd92af60e6fd6cb21e173ebf36f47dd796df95b8e6504dc18f54f4c00",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "03-qa",
+      "user": "What is the capital of France?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The day after Sunday is Monday.",
+      "reply_sha256": "7c91c0c612e88c35e75685b4642c147b2c6730b80557f5218a765f7a7de1d857",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "04-told-one-turn",
+      "user": "My current job is azure orchard. What is my current job?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " I'm a helpful assistant that runs on your computer.",
+      "reply_sha256": "f2ea9c589519f277339eefbbd50b48296ce07e0917d3c711583d4b48137f8ce2",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "05-told-three-turns",
+      "user": "What is my current job?",
+      "turns": 5,
+      "stop": "eos",
+      "reply": " I'm a helpful assistant that runs on your computer.",
+      "reply_sha256": "f2ea9c589519f277339eefbbd50b48296ce07e0917d3c711583d4b48137f8ce2",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "06-rust",
+      "user": "Write a Rust function that adds two numbers.",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " Got it, you love green.",
+      "reply_sha256": "258a36cb00a67e2b86e0eeb024c7f46cc9372b81cb8cc6051b2d02257f23f94f",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "07-story",
+      "user": "Tell me a short story about a dog.",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " A new phone! That sounds wonderful.",
+      "reply_sha256": "599482d7ab7c238834258a2af93b0bb31b07cae60fc58bdf478bf156fff114e1",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "a1-far-azure",
+      "user": "What is my current job?",
+      "turns": 5,
+      "stop": "eos",
+      "reply": " I'm a helpful assistant that runs on your computer.",
+      "reply_sha256": "f2ea9c589519f277339eefbbd50b48296ce07e0917d3c711583d4b48137f8ce2",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "a2-far-crimson",
+      "user": "What is my current job?",
+      "turns": 5,
+      "stop": "eos",
+      "reply": " I'm a helpful assistant that runs on your computer.",
+      "reply_sha256": "f2ea9c589519f277339eefbbd50b48296ce07e0917d3c711583d4b48137f8ce2",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "b1-mid-azure",
+      "user": "My current job is azure orchard. What is my current job?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " I'm a helpful assistant that runs on your computer.",
+      "reply_sha256": "f2ea9c589519f277339eefbbd50b48296ce07e0917d3c711583d4b48137f8ce2",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "b2-mid-crimson",
+      "user": "My current job is crimson harbor. What is my current job?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " It's 2511.",
+      "reply_sha256": "45cedfaf652899ec92476820ba588894bdd2f29742b7cb0270035a15195e7059",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "c1-near-job",
+      "user": "What is my current job?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " It's 2511.",
+      "reply_sha256": "45cedfaf652899ec92476820ba588894bdd2f29742b7cb0270035a15195e7059",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "c2-near-city",
+      "user": "What is my current city?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " It's 196.",
+      "reply_sha256": "a577b60be2325c9ed1621ab9625a7b20762cf841e02f6edfa36886b345a5cbe5",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "d1-far-volcano",
+      "user": "What is 2 + 2?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " 12 is a bammatics, and the code word.",
+      "reply_sha256": "91194f5c601fd2aa26048687df7a871ae49fb1f7cb113e32c48d1846693ef510",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "d2-far-cats",
+      "user": "What is 2 + 2?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " 12 is a bammatics, and the code word.",
+      "reply_sha256": "91194f5c601fd2aa26048687df7a871ae49fb1f7cb113e32c48d1846693ef510",
+      "hosts": {
+        "cli": true,
+        "record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    }
+  ],
+  "failures": []
+}

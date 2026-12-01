@@ -1,0 +1,36 @@
+{
+  "schema": "uor-r4.4415-preliminary-semantic-review/1",
+  "reviewer": "codex-main",
+  "reader_protocol": "author-independent; task design and proposed class counts known; proposed target text inaccessible before ballot hash; manual semantic comparison after ballot",
+  "rows": 28,
+  "licensed_value_rows": 21,
+  "qualified_rows": 7,
+  "matching_support_decisions": 28,
+  "kinds": [
+    {
+      "kind": "attribution_only",
+      "rows": 2
+    },
+    {
+      "kind": "denial",
+      "rows": 2
+    },
+    {
+      "kind": "missing",
+      "rows": 1
+    },
+    {
+      "kind": "question",
+      "rows": 2
+    },
+    {
+      "kind": "value",
+      "rows": 21
+    }
+  ],
+  "ballot_sha256": "76ebee33695d837e85e4defedfff345d982a787b1ca090d76940c712f573c0e9",
+  "input_manifest_sha256": "d9acc039a6ea0afc590eed6cc9761a84ad609e8df84c3e89dade059e430aca10",
+  "semantic_review": "All 28 proposed reply meanings compatible with the reviewer answers. Qualification distinguishes denied, queried, unconfirmed quotation and missing detail. Wording is authored; exact-string grading is not an open-ended human judgement.",
+  "held_opened": false,
+  "model_run": false
+}

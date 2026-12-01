@@ -1,0 +1,23 @@
+--- capture.sh
++++ capture.sh
+@@ -6,6 +6,8 @@
+ cases=$(realpath "${1:?frozen cases}")
+ pin=${2:?trusted cases manifest hash}
+ out=${3:?fresh capture root}
++pair_file=${4:?sealed pair tape name}
++[[ "$pair_file" == early-pairs.jsonl || "$pair_file" == late-pairs.jsonl ]]
+ [[ "$(hostname -s)" == wick && "$out" == "$r/"* ]]
+ mkdir "$out"; cd "$out"
+ carry="$r/20261128-codex-compact-human-carry"
+@@ -31,9 +33,9 @@
+ "$runner" --historical "$cubin" "$carry/assets/model.uorbfy03" "$carry/assets/historical.json" > historical.json
+ jq -e '.historical=="PASS" and .greedy_ids_checked==128 and .batched_greedy_ids_checked==128' historical.json >/dev/null
+ date -u +%FT%TZ > start
+-"$runner" "$cubin" "$model" "$cases/pairs.jsonl" 1 1 > cuda.jsonl 2> device.json
++"$runner" "$cubin" "$model" "$cases/$pair_file" 1 1 > cuda.jsonl 2> device.json
+ jq -e --arg pin "$modelpin" '.artifact_sha256==$pin and .gpu_cc==[8,9] and .cap==1 and .eos==[1,1]' device.json >/dev/null
+-test "$(wc -l <cuda.jsonl)" -eq "$(wc -l <"$cases/pairs.jsonl")"
++test "$(wc -l <cuda.jsonl)" -eq "$(wc -l <"$cases/$pair_file")"
+ date -u +%FT%TZ > end
+ sha256sum cuda.jsonl *.json *.log *.csv start end > members.sha256
+ sha256sum -c --strict --status members.sha256

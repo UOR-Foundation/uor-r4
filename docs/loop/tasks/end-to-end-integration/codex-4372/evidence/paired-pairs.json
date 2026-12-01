@@ -1,0 +1,28 @@
+{
+  "all": {
+    "pairs": 164,
+    "both_correct": 0,
+    "correct_stop_and_non_special_continuation": 6,
+    "different_elections": 30,
+    "continuation_exact_id": 4,
+    "early_eos_on_continuation": 92
+  },
+  "by_origin": {
+    "other_row_interior": {
+      "pairs": 148,
+      "both_correct": 0,
+      "correct_stop_and_non_special_continuation": 5,
+      "different_elections": 27,
+      "continuation_exact_id": 3,
+      "early_eos_on_continuation": 85
+    },
+    "same_row_interior": {
+      "pairs": 16,
+      "both_correct": 0,
+      "correct_stop_and_non_special_continuation": 1,
+      "different_elections": 3,
+      "continuation_exact_id": 1,
+      "early_eos_on_continuation": 7
+    }
+  }
+}

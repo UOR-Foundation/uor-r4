@@ -1,0 +1,1578 @@
+{
+  "rows": [
+    {
+      "k": 0,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 1,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 2,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 3,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 4,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 5,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 6,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 7,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 8,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 9,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 10,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 11,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 12,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 13,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 14,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 15,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 16,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 17,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 18,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 19,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 20,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 21,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 22,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 23,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 24,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 25,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 26,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 27,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 28,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 29,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 30,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 31,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 32,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 33,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 34,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 35,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 36,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 37,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 38,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 39,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 40,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 41,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 42,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 43,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 44,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 45,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 46,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 47,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 48,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 49,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 50,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 51,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 52,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 53,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 54,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 55,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 56,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 57,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 58,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 59,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 60,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 61,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 62,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 63,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 64,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 65,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 66,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 67,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 68,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 69,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 70,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 71,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 72,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 73,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 74,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 75,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 76,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 77,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 78,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 79,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 80,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 81,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 82,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 83,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 84,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 85,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 86,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 87,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 88,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 89,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 90,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 91,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 92,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 93,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 94,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 95,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 96,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 97,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 98,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 99,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 100,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 101,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 102,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 103,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 104,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 105,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 106,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 107,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 108,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 109,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 110,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 111,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 112,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 113,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 114,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 115,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 116,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 117,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 118,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 119,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 120,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 121,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 122,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 123,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 124,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 125,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 126,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 127,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 128,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 129,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 130,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 131,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 132,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 133,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 134,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 135,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 136,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 137,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 138,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 139,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 140,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 141,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 142,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 143,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 144,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 145,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 146,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 147,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 148,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 149,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 150,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 151,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 152,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 153,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 154,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 155,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 156,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 157,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 158,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 159,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 160,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 161,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 162,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 163,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 164,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 165,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 166,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 167,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 168,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 169,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 170,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 171,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 172,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 173,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 174,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 175,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 176,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 177,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 178,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 179,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 180,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 181,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 182,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 183,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 184,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 185,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 186,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 187,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 188,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 189,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 190,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 191,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 192,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 193,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 194,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 195,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 196,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 197,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 198,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 199,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 200,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 201,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 202,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 203,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 204,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 205,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 206,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 207,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 208,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 209,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 210,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 211,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 212,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 213,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 214,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 215,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 216,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 217,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 218,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 219,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 220,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 221,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 222,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 223,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 224,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 225,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 226,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 227,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 228,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 229,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 230,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 231,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 232,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 233,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 234,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 235,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 236,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 237,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 238,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 239,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 240,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 241,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 242,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 243,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 244,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 245,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 246,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 247,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    },
+    {
+      "k": 248,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 249,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither"
+    },
+    {
+      "k": 250,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 251,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither"
+    },
+    {
+      "k": 252,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact"
+    },
+    {
+      "k": 253,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact"
+    },
+    {
+      "k": 254,
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact"
+    },
+    {
+      "k": 255,
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact"
+    }
+  ],
+  "counts": [
+    {
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "asked fact",
+      "n": 41
+    },
+    {
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "neither",
+      "n": 45
+    },
+    {
+      "facts": 2,
+      "asked_fact_told": "earlier",
+      "reply": "other fact",
+      "n": 42
+    },
+    {
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "asked fact",
+      "n": 44
+    },
+    {
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "neither",
+      "n": 44
+    },
+    {
+      "facts": 2,
+      "asked_fact_told": "last",
+      "reply": "other fact",
+      "n": 40
+    }
+  ]
+}

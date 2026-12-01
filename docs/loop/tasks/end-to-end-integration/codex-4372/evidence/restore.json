@@ -1,0 +1,57 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-native-source-release-4372/custody.tar.zst",
+  "revision": "583510c73a6270f70f70e27c32e27676a74a23b9",
+  "sha256": "10a6ce9bc70adb5d54cc2bf5d194f93ac5f0e7bdb79cd984c7e6f90e159cf122",
+  "bytes": 53021326,
+  "packet_manifest_sha256": "eaa0a3420bd9ea85a9ba3da06a864fa161b294ad5322ebc26af114505f60f06e",
+  "verified_members": 10034,
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4372-wick.V02StqkU/custody-Pe5pSGRm/custody.tar.zst",
+  "wick_backup_verified": true,
+  "forced_restore_verified": true,
+  "replayed_input_readback_equal": true,
+  "upstream": {
+    "client_base": "67b224ffe5abe7b7b4430ecf16a4bceb8b974cc9",
+    "upstream_receipt_git_head": "f3add0d3c3674dd8ebf590eb725e7272af784d50",
+    "carry": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-compact-human-carry/custody.tar.zst",
+      "revision": "cd1083c0ff0eec015884c5c0be83670c79ea69e3",
+      "sha256": "180db39840e767e3e8cf517a3cc338da90bb8a0c9a9fb53844544d669c1086e9",
+      "bytes": 37538212
+    },
+    "matched_fits": [
+      {
+        "repository": "caseyallard/uor-r4-store",
+        "path": "results/codex/20261128-matched-human-weights-4371/zero/vast-63038841-fit.tar.zst",
+        "revision": "8e7a22fb178932442470f650da5e945d8053f944",
+        "sha256": "14d62961e469ba7e250c637858c35b25694b1631920309e43d529ba9c31fb85d",
+        "bytes": 443659884
+      },
+      {
+        "repository": "caseyallard/uor-r4-store",
+        "path": "results/codex/20261128-matched-human-weights-4371/paired/vast-63039067-fit.tar.zst",
+        "revision": "26343227fd654b36518c688b5efdb12da803a88e",
+        "sha256": "e8f8deef76d3ca3ba5f8d52bc574490a04e5c6ab4bade09fcc817059cdec65e2",
+        "bytes": 444150203
+      }
+    ],
+    "matched_cold": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-matched-human-weights-4371/independent-train.tar.zst",
+      "revision": "b8792432cc1bab5c2c27b345787dd624b9907a00",
+      "sha256": "4be2ef9a0f6a85e583630f9626a3352837cac0d75b00e8430fba0d3c6d793d60",
+      "bytes": 769309
+    },
+    "checkpoint_sha256": {
+      "parent": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+      "zero": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "paired": "1aaffb4589501cc1b8a58d6a04a6c7eb40a264d73508240d73d9d1ac7c46cc2e"
+    },
+    "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "runner_sha256": "060656123fbbf80d9498db30d9ee2d799eb3a642768836b0e1b2d1ed5804c6d9",
+    "cubin_sha256": "8f5ab22af0074c38c582b17b1f92b5e5dff906b2bb366dccdadb99df7e23c713",
+    "historical_fixture_sha256": "dcc3019546fd1fe6e272aa71a64d694db2754b946bc82638f64b19671e47d04d",
+    "ordinary_client_sha256": "ae4d775a2f8ca25a1b71ae86cbd9fd1f778dcb206622e34f826289f078c05835"
+  }
+}

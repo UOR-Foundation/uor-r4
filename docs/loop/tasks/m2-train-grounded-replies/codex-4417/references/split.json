@@ -1,0 +1,63 @@
+{
+  "fit": [
+    2,
+    7,
+    9,
+    10,
+    12,
+    14,
+    16,
+    17,
+    18
+  ],
+  "internal": [
+    4,
+    15
+  ],
+  "excluded": [
+    1,
+    3,
+    5,
+    6,
+    8,
+    11,
+    13,
+    19
+  ],
+  "fit_wording": [
+    "count",
+    "entity",
+    "function",
+    "language",
+    "manner",
+    "origin",
+    "place",
+    "term",
+    "time"
+  ],
+  "internal_wording": [
+    "person",
+    "polar"
+  ],
+  "fit_stems": [
+    "how",
+    "what",
+    "when",
+    "where",
+    "which"
+  ],
+  "internal_stems": [
+    "do",
+    "who"
+  ],
+  "fit_intervention": [
+    "entity",
+    "relation"
+  ],
+  "internal_intervention": [
+    "attribution",
+    "polarity"
+  ],
+  "alternatives_tested": 15,
+  "minimum_pairs_per_side": 2
+}

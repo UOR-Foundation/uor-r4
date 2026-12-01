@@ -1,0 +1,20 @@
+{
+  "schema": "uor-r4.4398-eval/1",
+  "lab": "codex",
+  "decision": "GO for three frozen complete checkpoint evaluations and sealed challenge grade on Wick",
+  "fit_complete_sha256": "baeedb3ba0ec7ec4d7e53ba05fa9aafb95276fe2fb75bd12fec5e4d4ce128fbf",
+  "eval_fit_sha256": "ffb15e3a0d484e5a608d3a494fc07c8b593f049ff5fbd0756ba21938d27b24fd",
+  "script_sha256": "6ce6b8ec6c6818cc9c7a86dd4690479f27eebd1b32f8ed9c0e2340ade762c325",
+  "planted_grade_sha256": "59a2d64e2da63e243b7cbe4d5f61c3723a64a69bb3702446a6639e813264a242",
+  "projection_sha256": "f52b53a9ab6223bb2b9442d1a8987af3379b28f5c69b0cc2a36ebfa29ae6aca4",
+  "truth_sha256": "31668f0d00cde23891d0344d1202e34525c1a44bb9ac07cf74187fc200c11741",
+  "client_sha256": "e501ac70716dadcc13e82fe0668be642b321724a24a417cba0bbac167b0555e1",
+  "gpu_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "chat_sha256": "67b0d5b04f3e789f30eb9fb6313a23f0631733d7f0c5d3c170d569d66f418005",
+  "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5",
+  "checkpoints": {
+    "frozen": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+    "true": "2189f4baf2bb03d8ec7f36aff449bfb51606ea3ce81ea0504c687bdc0f876820",
+    "exchanged": "f508d8a27e0d4a2eb95c6b56fa6bdbc42e122ea52c661a9e24400a7879994392"
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "schema": "uor-r4.4406-held-wording-differential/1",
+  "status": "post-fit exploratory",
+  "primary_seal_sha256": "11efd06d766d6889393ab4e3869347e6361fd816e3f23deb017510b91e92425a",
+  "held_seal_sha256": "50e8c0835c3b26038e7ed8243fc2b87a4ddf9ee5ebe7e09c40ccddff3381a433",
+  "panel_seal_sha256": "daf8f977e13d36bc0f17fb386cde6e31d53eaea22b992c9e8a14264a8a9a9512",
+  "permutation_sha256": "fc708151b1d40de01bc9e010dfa688c3fe34a7bc03b3aa22d397ed52ab307431",
+  "arms": [
+    {
+      "arm": "frozen",
+      "checkpoint_sha256": "ae25575d9375a1c05a7c203d02c1c06a264368e3358702733f3f91aeffdcb1ad",
+      "assignments": [
+        {
+          "assignment": "aligned",
+          "teacher_sites": 22,
+          "fit_elections": 3,
+          "wording_elections": 3,
+          "first_errors": [
+            {
+              "source_id": 4,
+              "offset": 0,
+              "rank": 578,
+              "training_wording_rank": 514,
+              "winner": 223,
+              "target": 595,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -17860,
+              "wording_coarse_gap": -19440,
+              "wording_fine_gap": -2945,
+              "wording_rank_shift_from_frozen": 0
+            },
+            {
+              "source_id": 5,
+              "offset": 0,
+              "rank": 327,
+              "training_wording_rank": 326,
+              "winner": 223,
+              "target": 283,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -8900,
+              "wording_coarse_gap": -9036,
+              "wording_fine_gap": -24317,
+              "wording_rank_shift_from_frozen": 0
+            },
+            {
+              "source_id": 8,
+              "offset": 0,
+              "rank": 4064,
+              "training_wording_rank": 3997,
+              "winner": 223,
+              "target": 470,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -33347,
+              "wording_coarse_gap": -33881,
+              "wording_fine_gap": -28003,
+              "wording_rank_shift_from_frozen": 0
+            },
+            {
+              "source_id": 9,
+              "offset": 0,
+              "rank": 514,
+              "training_wording_rank": 451,
+              "winner": 287,
+              "target": 1823,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -19720,
+              "wording_coarse_gap": -17904,
+              "wording_fine_gap": -2033,
+              "wording_rank_shift_from_frozen": 0
+            }
+          ]
+        },
+        {
+          "assignment": "swapped",
+          "teacher_sites": 22,
+          "fit_elections": 3,
+          "wording_elections": 3,
+          "first_errors": [
+            {
+              "source_id": 4,
+              "offset": 0,
+              "rank": 326,
+              "training_wording_rank": 326,
+              "winner": 223,
+              "target": 283,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -7042,
+              "wording_coarse_gap": -9498,
+              "wording_fine_gap": -23967,
+              "wording_rank_shift_from_frozen": 0
+            },
+            {
+              "source_id": 5,
+              "offset": 0,
+              "rank": 514,
+              "training_wording_rank": 450,
+              "winner": 223,
+              "target": 595,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -17414,
+              "wording_coarse_gap": -19274,
+              "wording_fine_gap": -3262,
+              "wording_rank_shift_from_frozen": 0
+            },
+            {
+              "source_id": 8,
+              "offset": 0,
+              "rank": 451,
+              "training_wording_rank": 515,
+              "winner": 223,
+              "target": 1823,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -17212,
+              "wording_coarse_gap": -17096,
+              "wording_fine_gap": -2848,
+              "wording_rank_shift_from_frozen": 0
+            },
+            {
+              "source_id": 9,
+              "offset": 0,
+              "rank": 1701,
+              "training_wording_rank": 3104,
+              "winner": 287,
+              "target": 470,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -32026,
+              "wording_coarse_gap": -31882,
+              "wording_fine_gap": -27549,
+              "wording_rank_shift_from_frozen": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "aligned",
+      "checkpoint_sha256": "2f4c64d8840e72d86a19cc60f70c94fc4c1b104226af508d37beaa1d50f99237",
+      "assignments": [
+        {
+          "assignment": "aligned",
+          "teacher_sites": 22,
+          "fit_elections": 22,
+          "wording_elections": 11,
+          "first_errors": [
+            {
+              "source_id": 4,
+              "offset": 0,
+              "rank": 257,
+              "training_wording_rank": 1,
+              "winner": 318,
+              "target": 595,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": 5,
+              "wording_coarse_gap": -2409,
+              "wording_fine_gap": 1152,
+              "wording_rank_shift_from_frozen": -321
+            },
+            {
+              "source_id": 5,
+              "offset": 0,
+              "rank": 67,
+              "training_wording_rank": 1,
+              "winner": 223,
+              "target": 283,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": 8,
+              "wording_coarse_gap": -42,
+              "wording_fine_gap": -3857,
+              "wording_rank_shift_from_frozen": -260
+            },
+            {
+              "source_id": 8,
+              "offset": 0,
+              "rank": 517,
+              "training_wording_rank": 1,
+              "winner": 3184,
+              "target": 470,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": 8,
+              "wording_coarse_gap": -4177,
+              "wording_fine_gap": -3491,
+              "wording_rank_shift_from_frozen": -3547
+            },
+            {
+              "source_id": 9,
+              "offset": 0,
+              "rank": 258,
+              "training_wording_rank": 1,
+              "winner": 318,
+              "target": 1823,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": 16,
+              "wording_coarse_gap": -1897,
+              "wording_fine_gap": -1005,
+              "wording_rank_shift_from_frozen": -256
+            }
+          ]
+        },
+        {
+          "assignment": "swapped",
+          "teacher_sites": 22,
+          "fit_elections": 8,
+          "wording_elections": 7,
+          "first_errors": [
+            {
+              "source_id": 4,
+              "offset": 0,
+              "rank": 323,
+              "training_wording_rank": 195,
+              "winner": 318,
+              "target": 283,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -1083,
+              "wording_coarse_gap": -2513,
+              "wording_fine_gap": -3980,
+              "wording_rank_shift_from_frozen": -3
+            },
+            {
+              "source_id": 5,
+              "offset": 0,
+              "rank": 193,
+              "training_wording_rank": 65,
+              "winner": 223,
+              "target": 595,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -8,
+              "wording_coarse_gap": -318,
+              "wording_fine_gap": 879,
+              "wording_rank_shift_from_frozen": -321
+            },
+            {
+              "source_id": 8,
+              "offset": 0,
+              "rank": 131,
+              "training_wording_rank": 131,
+              "winner": 3184,
+              "target": 1823,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -8,
+              "wording_coarse_gap": -1778,
+              "wording_fine_gap": -1843,
+              "wording_rank_shift_from_frozen": -320
+            },
+            {
+              "source_id": 9,
+              "offset": 0,
+              "rank": 134,
+              "training_wording_rank": 67,
+              "winner": 318,
+              "target": 470,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -16,
+              "wording_coarse_gap": -1449,
+              "wording_fine_gap": -3711,
+              "wording_rank_shift_from_frozen": -1567
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "checkpoint_sha256": "1cc64bd61523d26d14ce794b7a7dc98cefa62c553dc232361e433518f1d72b8f",
+      "assignments": [
+        {
+          "assignment": "aligned",
+          "teacher_sites": 22,
+          "fit_elections": 7,
+          "wording_elections": 10,
+          "first_errors": [
+            {
+              "source_id": 4,
+              "offset": 0,
+              "rank": 257,
+              "training_wording_rank": 66,
+              "winner": 318,
+              "target": 595,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -8,
+              "wording_coarse_gap": -1691,
+              "wording_fine_gap": 1,
+              "wording_rank_shift_from_frozen": -321
+            },
+            {
+              "source_id": 5,
+              "offset": 0,
+              "rank": 257,
+              "training_wording_rank": 321,
+              "winner": 1399,
+              "target": 283,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -2641,
+              "wording_coarse_gap": -651,
+              "wording_fine_gap": 15,
+              "wording_rank_shift_from_frozen": -70
+            },
+            {
+              "source_id": 8,
+              "offset": 0,
+              "rank": 582,
+              "training_wording_rank": 581,
+              "winner": 3184,
+              "target": 470,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -6104,
+              "wording_coarse_gap": -8457,
+              "wording_fine_gap": -2792,
+              "wording_rank_shift_from_frozen": -3482
+            },
+            {
+              "source_id": 9,
+              "offset": 0,
+              "rank": 129,
+              "training_wording_rank": 65,
+              "winner": 318,
+              "target": 1823,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": -9,
+              "wording_coarse_gap": -612,
+              "wording_fine_gap": 650,
+              "wording_rank_shift_from_frozen": -385
+            }
+          ]
+        },
+        {
+          "assignment": "swapped",
+          "teacher_sites": 22,
+          "fit_elections": 22,
+          "wording_elections": 10,
+          "first_errors": [
+            {
+              "source_id": 4,
+              "offset": 0,
+              "rank": 386,
+              "training_wording_rank": 1,
+              "winner": 318,
+              "target": 283,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": 8,
+              "wording_coarse_gap": -2410,
+              "wording_fine_gap": -2908,
+              "wording_rank_shift_from_frozen": 60
+            },
+            {
+              "source_id": 5,
+              "offset": 0,
+              "rank": 2,
+              "training_wording_rank": 1,
+              "winner": 1399,
+              "target": 595,
+              "first_failed_election": "fine_outranked",
+              "fit_coarse_gap": 9,
+              "wording_coarse_gap": 177,
+              "wording_fine_gap": -283,
+              "wording_rank_shift_from_frozen": -512
+            },
+            {
+              "source_id": 8,
+              "offset": 0,
+              "rank": 67,
+              "training_wording_rank": 1,
+              "winner": 3184,
+              "target": 1823,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": 8,
+              "wording_coarse_gap": -2723,
+              "wording_fine_gap": -460,
+              "wording_rank_shift_from_frozen": -384
+            },
+            {
+              "source_id": 9,
+              "offset": 0,
+              "rank": 391,
+              "training_wording_rank": 1,
+              "winner": 318,
+              "target": 470,
+              "first_failed_election": "coarse_outranked",
+              "fit_coarse_gap": 9,
+              "wording_coarse_gap": -3608,
+              "wording_fine_gap": -5146,
+              "wording_rank_shift_from_frozen": -1310
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

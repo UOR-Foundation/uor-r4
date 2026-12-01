@@ -1,0 +1,1323 @@
+{
+  "full_file": "nokv-replay-A.json (sha256 in pool-A-full.sha256, kept on Wick ~/work/claude/c459/gate0c/run1)",
+  "artifact_bytes": 21734468,
+  "cap": 48,
+  "checkpoint_sha256": "e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af",
+  "copy_gate": {
+    "fact_step_mean_g": 0,
+    "fact_steps": 512,
+    "fact_steps_on_expected_path": 512,
+    "fact_turns_scored": 512,
+    "frame_step_mean_g": 0,
+    "frame_steps": 7808
+  },
+  "copy_pointer": null,
+  "cpu_ms": 108218,
+  "cpu_steps": 66016,
+  "data_sha256": "e294e630e655c69be32b6bf094255550651f25fbbdfde3e47abee20bec7f5e5d",
+  "decode_ns": 9945888383,
+  "decode_tok_per_s_x1000": 836526,
+  "decode_tokens": 8320,
+  "eos_count": 1024,
+  "fact_hits": 193,
+  "fact_mass_q15_mean_at_fact_step": 0,
+  "fact_mass_steps": 512,
+  "fact_pairs_both_exact": 33,
+  "fact_turns": 512,
+  "forced_fact_step": {
+    "argmax_is_expected": 193,
+    "mean_fact_mass_q15": 0,
+    "mean_g": 0,
+    "turns": 512
+  },
+  "gpu": null,
+  "has_read": false,
+  "limit": 512,
+  "o_gain": null,
+  "pairs": 256,
+  "partner_hits": 512,
+  "partner_pairs_identical_exact": 256,
+  "replay_digest": "fb66d99e66982d06474694b17ca2eba94ab10b944b1f501fbdcc004e13c9e49e",
+  "split": "A",
+  "threads": "one: the prepared path runs on the calling thread",
+  "unit": "claude-459",
+  "what": "gate0b-replay",
+  "misses": [
+    {
+      "id": "A-notebook-0000",
+      "fact_reply": "Mara wrote field in the notebook."
+    },
+    {
+      "id": "A-notebook-0000",
+      "fact_reply": "Mara wrote once in the notebook."
+    },
+    {
+      "id": "A-shed-0001",
+      "fact_reply": "The password for the shed is dance."
+    },
+    {
+      "id": "A-boat-0002",
+      "fact_reply": "Ada named the boat snee."
+    },
+    {
+      "id": "A-sign-0003",
+      "fact_reply": "The sign says excitement."
+    },
+    {
+      "id": "A-codeword-0004",
+      "fact_reply": "The code word is destroy."
+    },
+    {
+      "id": "A-codeword-0004",
+      "fact_reply": "The code word is bucket."
+    },
+    {
+      "id": "A-puzzle-0005",
+      "fact_reply": "The answer was corner."
+    },
+    {
+      "id": "A-redbox-0007",
+      "fact_reply": "The label reads fancy."
+    },
+    {
+      "id": "A-redbox-0007",
+      "fact_reply": "The label reads sang."
+    },
+    {
+      "id": "A-song-0009",
+      "fact_reply": "The song is called fear."
+    },
+    {
+      "id": "A-horse-0010",
+      "fact_reply": "The horse is named brilliant."
+    },
+    {
+      "id": "A-network-0011",
+      "fact_reply": "The network is called stubborn."
+    },
+    {
+      "id": "A-network-0011",
+      "fact_reply": "The network is called stubborn."
+    },
+    {
+      "id": "A-secret-0013",
+      "fact_reply": "The secret word is smooth."
+    },
+    {
+      "id": "A-keytag-0014",
+      "fact_reply": "The tag says brother."
+    },
+    {
+      "id": "A-clue-0015",
+      "fact_reply": "The first clue is sail."
+    },
+    {
+      "id": "A-shed-0017",
+      "fact_reply": "The password for the shed is lime."
+    },
+    {
+      "id": "A-boat-0018",
+      "fact_reply": "Theo named the boat small."
+    },
+    {
+      "id": "A-sign-0019",
+      "fact_reply": "The sign says organized."
+    },
+    {
+      "id": "A-sign-0019",
+      "fact_reply": "The sign says well."
+    },
+    {
+      "id": "A-codeword-0020",
+      "fact_reply": "The code word is football."
+    },
+    {
+      "id": "A-codeword-0020",
+      "fact_reply": "The code word is hide."
+    },
+    {
+      "id": "A-puzzle-0021",
+      "fact_reply": "The answer was catch."
+    },
+    {
+      "id": "A-redbox-0023",
+      "fact_reply": "The label reads turtle."
+    },
+    {
+      "id": "A-redbox-0023",
+      "fact_reply": "The label reads turtle."
+    },
+    {
+      "id": "A-spelling-0024",
+      "fact_reply": "Hugo spelled present correctly."
+    },
+    {
+      "id": "A-spelling-0024",
+      "fact_reply": "Hugo spelled present correctly."
+    },
+    {
+      "id": "A-song-0025",
+      "fact_reply": "The song is called mug."
+    },
+    {
+      "id": "A-song-0025",
+      "fact_reply": "The song is called pop."
+    },
+    {
+      "id": "A-horse-0026",
+      "fact_reply": "The horse is named guitar."
+    },
+    {
+      "id": "A-network-0027",
+      "fact_reply": "The network is called stubborn."
+    },
+    {
+      "id": "A-network-0027",
+      "fact_reply": "The network is called stubborn."
+    },
+    {
+      "id": "A-secret-0029",
+      "fact_reply": "The secret word is cone."
+    },
+    {
+      "id": "A-keytag-0030",
+      "fact_reply": "The tag says remind."
+    },
+    {
+      "id": "A-clue-0031",
+      "fact_reply": "The first clue is nice."
+    },
+    {
+      "id": "A-clue-0031",
+      "fact_reply": "The first clue is nice."
+    },
+    {
+      "id": "A-notebook-0032",
+      "fact_reply": "Elena wrote phone in the notebook."
+    },
+    {
+      "id": "A-notebook-0032",
+      "fact_reply": "Elena wrote anything in the notebook."
+    },
+    {
+      "id": "A-shed-0033",
+      "fact_reply": "The password for the shed is lime."
+    },
+    {
+      "id": "A-boat-0034",
+      "fact_reply": "Mara named the boat stre."
+    },
+    {
+      "id": "A-sign-0035",
+      "fact_reply": "The sign says organized."
+    },
+    {
+      "id": "A-codeword-0036",
+      "fact_reply": "The code word is ordinary."
+    },
+    {
+      "id": "A-codeword-0036",
+      "fact_reply": "The code word is mistake."
+    },
+    {
+      "id": "A-puzzle-0037",
+      "fact_reply": "The answer was bag."
+    },
+    {
+      "id": "A-straycat-0038",
+      "fact_reply": "Rosa called the cat perfect."
+    },
+    {
+      "id": "A-redbox-0039",
+      "fact_reply": "The label reads quit."
+    },
+    {
+      "id": "A-redbox-0039",
+      "fact_reply": "The label reads quit."
+    },
+    {
+      "id": "A-spelling-0040",
+      "fact_reply": "Iris spelled rough correctly."
+    },
+    {
+      "id": "A-song-0041",
+      "fact_reply": "The song is called party."
+    },
+    {
+      "id": "A-horse-0042",
+      "fact_reply": "The horse is named castle."
+    },
+    {
+      "id": "A-network-0043",
+      "fact_reply": "The network is called ink."
+    },
+    {
+      "id": "A-network-0043",
+      "fact_reply": "The network is called stubborn."
+    },
+    {
+      "id": "A-card-0044",
+      "fact_reply": "The word on the card is nail."
+    },
+    {
+      "id": "A-card-0044",
+      "fact_reply": "The word on the card is important."
+    },
+    {
+      "id": "A-keytag-0046",
+      "fact_reply": "The tag says smiling."
+    },
+    {
+      "id": "A-keytag-0046",
+      "fact_reply": "The tag says don."
+    },
+    {
+      "id": "A-clue-0047",
+      "fact_reply": "The first clue is storm."
+    },
+    {
+      "id": "A-clue-0047",
+      "fact_reply": "The first clue is counting."
+    },
+    {
+      "id": "A-notebook-0048",
+      "fact_reply": "Jonah wrote dust in the notebook."
+    },
+    {
+      "id": "A-shed-0049",
+      "fact_reply": "The password for the shed is grab."
+    },
+    {
+      "id": "A-shed-0049",
+      "fact_reply": "The password for the shed is grab."
+    },
+    {
+      "id": "A-boat-0050",
+      "fact_reply": "Tomas named the boat friend."
+    },
+    {
+      "id": "A-boat-0050",
+      "fact_reply": "Tomas named the boat friend."
+    },
+    {
+      "id": "A-sign-0051",
+      "fact_reply": "The sign says excitement."
+    },
+    {
+      "id": "A-sign-0051",
+      "fact_reply": "The sign says barn."
+    },
+    {
+      "id": "A-codeword-0052",
+      "fact_reply": "The code word is path."
+    },
+    {
+      "id": "A-straycat-0054",
+      "fact_reply": "Milo called the cat forever."
+    },
+    {
+      "id": "A-straycat-0054",
+      "fact_reply": "Milo called the cat sing."
+    },
+    {
+      "id": "A-redbox-0055",
+      "fact_reply": "The label reads fancy."
+    },
+    {
+      "id": "A-redbox-0055",
+      "fact_reply": "The label reads quit."
+    },
+    {
+      "id": "A-spelling-0056",
+      "fact_reply": "Caleb spelled mel correctly."
+    },
+    {
+      "id": "A-song-0057",
+      "fact_reply": "The song is called meant."
+    },
+    {
+      "id": "A-song-0057",
+      "fact_reply": "The song is called meant."
+    },
+    {
+      "id": "A-network-0059",
+      "fact_reply": "The network is called impressive."
+    },
+    {
+      "id": "A-network-0059",
+      "fact_reply": "The network is called impressive."
+    },
+    {
+      "id": "A-card-0060",
+      "fact_reply": "The word on the card is wolf."
+    },
+    {
+      "id": "A-card-0060",
+      "fact_reply": "The word on the card is wolf."
+    },
+    {
+      "id": "A-secret-0061",
+      "fact_reply": "The secret word is exciting."
+    },
+    {
+      "id": "A-clue-0063",
+      "fact_reply": "The first clue is shrimp."
+    },
+    {
+      "id": "A-clue-0063",
+      "fact_reply": "The first clue is sail."
+    },
+    {
+      "id": "A-notebook-0064",
+      "fact_reply": "Priya wrote case in the notebook."
+    },
+    {
+      "id": "A-shed-0065",
+      "fact_reply": "The password for the shed is lime."
+    },
+    {
+      "id": "A-boat-0066",
+      "fact_reply": "Elena named the boat whole."
+    },
+    {
+      "id": "A-sign-0067",
+      "fact_reply": "The sign says jealous."
+    },
+    {
+      "id": "A-puzzle-0069",
+      "fact_reply": "The answer was dragon."
+    },
+    {
+      "id": "A-straycat-0070",
+      "fact_reply": "Ada called the cat doctor."
+    },
+    {
+      "id": "A-redbox-0071",
+      "fact_reply": "The label reads fancy."
+    },
+    {
+      "id": "A-redbox-0071",
+      "fact_reply": "The label reads fancy."
+    },
+    {
+      "id": "A-spelling-0072",
+      "fact_reply": "Rosa spelled fold correctly."
+    },
+    {
+      "id": "A-song-0073",
+      "fact_reply": "The song is called meant."
+    },
+    {
+      "id": "A-song-0073",
+      "fact_reply": "The song is called ending."
+    },
+    {
+      "id": "A-horse-0074",
+      "fact_reply": "The horse is named crane."
+    },
+    {
+      "id": "A-network-0075",
+      "fact_reply": "The network is called prince."
+    },
+    {
+      "id": "A-card-0076",
+      "fact_reply": "The word on the card is wolf."
+    },
+    {
+      "id": "A-keytag-0078",
+      "fact_reply": "The tag says remind."
+    },
+    {
+      "id": "A-clue-0079",
+      "fact_reply": "The first clue is sail."
+    },
+    {
+      "id": "A-notebook-0080",
+      "fact_reply": "Felix wrote happy in the notebook."
+    },
+    {
+      "id": "A-shed-0081",
+      "fact_reply": "The password for the shed is ambulance."
+    },
+    {
+      "id": "A-boat-0082",
+      "fact_reply": "Jonah named the boat impatient."
+    },
+    {
+      "id": "A-sign-0083",
+      "fact_reply": "The sign says tor."
+    },
+    {
+      "id": "A-codeword-0084",
+      "fact_reply": "The code word is shut."
+    },
+    {
+      "id": "A-codeword-0084",
+      "fact_reply": "The code word is shut."
+    },
+    {
+      "id": "A-puzzle-0085",
+      "fact_reply": "The answer was smart."
+    },
+    {
+      "id": "A-puzzle-0085",
+      "fact_reply": "The answer was smart."
+    },
+    {
+      "id": "A-straycat-0086",
+      "fact_reply": "Theo called the cat bat."
+    },
+    {
+      "id": "A-straycat-0086",
+      "fact_reply": "Theo called the cat bat."
+    },
+    {
+      "id": "A-redbox-0087",
+      "fact_reply": "The label reads cauliflower."
+    },
+    {
+      "id": "A-spelling-0088",
+      "fact_reply": "Milo spelled bowl correctly."
+    },
+    {
+      "id": "A-spelling-0088",
+      "fact_reply": "Milo spelled bowl correctly."
+    },
+    {
+      "id": "A-network-0091",
+      "fact_reply": "The network is called impressive."
+    },
+    {
+      "id": "A-card-0092",
+      "fact_reply": "The word on the card is batter."
+    },
+    {
+      "id": "A-secret-0093",
+      "fact_reply": "The secret word is bug."
+    },
+    {
+      "id": "A-secret-0093",
+      "fact_reply": "The secret word is curtain."
+    },
+    {
+      "id": "A-notebook-0096",
+      "fact_reply": "Nadia wrote moon in the notebook."
+    },
+    {
+      "id": "A-notebook-0096",
+      "fact_reply": "Nadia wrote moon in the notebook."
+    },
+    {
+      "id": "A-shed-0097",
+      "fact_reply": "The password for the shed is lime."
+    },
+    {
+      "id": "A-boat-0098",
+      "fact_reply": "Priya named the boat cup."
+    },
+    {
+      "id": "A-sign-0099",
+      "fact_reply": "The sign says helpless."
+    },
+    {
+      "id": "A-sign-0099",
+      "fact_reply": "The sign says jealous."
+    },
+    {
+      "id": "A-codeword-0100",
+      "fact_reply": "The code word is bucket."
+    },
+    {
+      "id": "A-puzzle-0101",
+      "fact_reply": "The answer was plane."
+    },
+    {
+      "id": "A-straycat-0102",
+      "fact_reply": "Mara called the cat times."
+    },
+    {
+      "id": "A-straycat-0102",
+      "fact_reply": "Mara called the cat times."
+    },
+    {
+      "id": "A-redbox-0103",
+      "fact_reply": "The label reads cauliflower."
+    },
+    {
+      "id": "A-spelling-0104",
+      "fact_reply": "Ada spelled house correctly."
+    },
+    {
+      "id": "A-spelling-0104",
+      "fact_reply": "Ada spelled house correctly."
+    },
+    {
+      "id": "A-song-0105",
+      "fact_reply": "The song is called themselves."
+    },
+    {
+      "id": "A-song-0105",
+      "fact_reply": "The song is called meat."
+    },
+    {
+      "id": "A-horse-0106",
+      "fact_reply": "The horse is named standing."
+    },
+    {
+      "id": "A-network-0107",
+      "fact_reply": "The network is called ink."
+    },
+    {
+      "id": "A-network-0107",
+      "fact_reply": "The network is called impressive."
+    },
+    {
+      "id": "A-card-0108",
+      "fact_reply": "The word on the card is nail."
+    },
+    {
+      "id": "A-card-0108",
+      "fact_reply": "The word on the card is nail."
+    },
+    {
+      "id": "A-secret-0109",
+      "fact_reply": "The secret word is cone."
+    },
+    {
+      "id": "A-clue-0111",
+      "fact_reply": "The first clue is nice."
+    },
+    {
+      "id": "A-notebook-0112",
+      "fact_reply": "Owen wrote thread in the notebook."
+    },
+    {
+      "id": "A-shed-0113",
+      "fact_reply": "The password for the shed is big."
+    },
+    {
+      "id": "A-shed-0113",
+      "fact_reply": "The password for the shed is jet."
+    },
+    {
+      "id": "A-boat-0114",
+      "fact_reply": "Felix named the boat different."
+    },
+    {
+      "id": "A-sign-0115",
+      "fact_reply": "The sign says helpful."
+    },
+    {
+      "id": "A-codeword-0116",
+      "fact_reply": "The code word is built."
+    },
+    {
+      "id": "A-puzzle-0117",
+      "fact_reply": "The answer was catch."
+    },
+    {
+      "id": "A-straycat-0118",
+      "fact_reply": "Tomas called the cat lead."
+    },
+    {
+      "id": "A-straycat-0118",
+      "fact_reply": "Tomas called the cat bean."
+    },
+    {
+      "id": "A-redbox-0119",
+      "fact_reply": "The label reads quit."
+    },
+    {
+      "id": "A-redbox-0119",
+      "fact_reply": "The label reads sang."
+    },
+    {
+      "id": "A-spelling-0120",
+      "fact_reply": "Theo spelled create correctly."
+    },
+    {
+      "id": "A-song-0121",
+      "fact_reply": "The song is called themselves."
+    },
+    {
+      "id": "A-horse-0122",
+      "fact_reply": "The horse is named loud."
+    },
+    {
+      "id": "A-network-0123",
+      "fact_reply": "The network is called splash."
+    },
+    {
+      "id": "A-card-0124",
+      "fact_reply": "The word on the card is batter."
+    },
+    {
+      "id": "A-card-0124",
+      "fact_reply": "The word on the card is cheap."
+    },
+    {
+      "id": "A-keytag-0126",
+      "fact_reply": "The tag says smiling."
+    },
+    {
+      "id": "A-clue-0127",
+      "fact_reply": "The first clue is nice."
+    },
+    {
+      "id": "A-clue-0127",
+      "fact_reply": "The first clue is storm."
+    },
+    {
+      "id": "A-notebook-0128",
+      "fact_reply": "Lena wrote everyone in the notebook."
+    },
+    {
+      "id": "A-shed-0129",
+      "fact_reply": "The password for the shed is rolled."
+    },
+    {
+      "id": "A-shed-0129",
+      "fact_reply": "The password for the shed is attractive."
+    },
+    {
+      "id": "A-boat-0130",
+      "fact_reply": "Nadia named the boat got."
+    },
+    {
+      "id": "A-boat-0130",
+      "fact_reply": "Nadia named the boat sleeping."
+    },
+    {
+      "id": "A-sign-0131",
+      "fact_reply": "The sign says barn."
+    },
+    {
+      "id": "A-codeword-0132",
+      "fact_reply": "The code word is goat."
+    },
+    {
+      "id": "A-straycat-0134",
+      "fact_reply": "Elena called the cat doing."
+    },
+    {
+      "id": "A-straycat-0134",
+      "fact_reply": "Elena called the cat sleepy."
+    },
+    {
+      "id": "A-redbox-0135",
+      "fact_reply": "The label reads closet."
+    },
+    {
+      "id": "A-redbox-0135",
+      "fact_reply": "The label reads closet."
+    },
+    {
+      "id": "A-spelling-0136",
+      "fact_reply": "Mara spelled wonder correctly."
+    },
+    {
+      "id": "A-song-0137",
+      "fact_reply": "The song is called meant."
+    },
+    {
+      "id": "A-horse-0138",
+      "fact_reply": "The horse is named castle."
+    },
+    {
+      "id": "A-network-0139",
+      "fact_reply": "The network is called either."
+    },
+    {
+      "id": "A-network-0139",
+      "fact_reply": "The network is called life."
+    },
+    {
+      "id": "A-card-0140",
+      "fact_reply": "The word on the card is nail."
+    },
+    {
+      "id": "A-secret-0141",
+      "fact_reply": "The secret word is mem."
+    },
+    {
+      "id": "A-keytag-0142",
+      "fact_reply": "The tag says delicate."
+    },
+    {
+      "id": "A-clue-0143",
+      "fact_reply": "The first clue is nice."
+    },
+    {
+      "id": "A-clue-0143",
+      "fact_reply": "The first clue is nice."
+    },
+    {
+      "id": "A-notebook-0144",
+      "fact_reply": "Hugo wrote independent in the notebook."
+    },
+    {
+      "id": "A-shed-0145",
+      "fact_reply": "The password for the shed is lime."
+    },
+    {
+      "id": "A-boat-0146",
+      "fact_reply": "Owen named the boat view."
+    },
+    {
+      "id": "A-boat-0146",
+      "fact_reply": "Owen named the boat view."
+    },
+    {
+      "id": "A-codeword-0148",
+      "fact_reply": "The code word is skull."
+    },
+    {
+      "id": "A-codeword-0148",
+      "fact_reply": "The code word is bucket."
+    },
+    {
+      "id": "A-straycat-0150",
+      "fact_reply": "Jonah called the cat shoe."
+    },
+    {
+      "id": "A-redbox-0151",
+      "fact_reply": "The label reads turtle."
+    },
+    {
+      "id": "A-redbox-0151",
+      "fact_reply": "The label reads cauliflower."
+    },
+    {
+      "id": "A-spelling-0152",
+      "fact_reply": "Tomas spelled river correctly."
+    },
+    {
+      "id": "A-horse-0154",
+      "fact_reply": "The horse is named blanket."
+    },
+    {
+      "id": "A-horse-0154",
+      "fact_reply": "The horse is named guitar."
+    },
+    {
+      "id": "A-network-0155",
+      "fact_reply": "The network is called stubborn."
+    },
+    {
+      "id": "A-network-0155",
+      "fact_reply": "The network is called send."
+    },
+    {
+      "id": "A-card-0156",
+      "fact_reply": "The word on the card is nail."
+    },
+    {
+      "id": "A-card-0156",
+      "fact_reply": "The word on the card is nail."
+    },
+    {
+      "id": "A-secret-0157",
+      "fact_reply": "The secret word is knock."
+    },
+    {
+      "id": "A-secret-0157",
+      "fact_reply": "The secret word is cone."
+    },
+    {
+      "id": "A-keytag-0158",
+      "fact_reply": "The tag says remind."
+    },
+    {
+      "id": "A-keytag-0158",
+      "fact_reply": "The tag says remind."
+    },
+    {
+      "id": "A-clue-0159",
+      "fact_reply": "The first clue is handle."
+    },
+    {
+      "id": "A-notebook-0160",
+      "fact_reply": "Iris wrote showing in the notebook."
+    },
+    {
+      "id": "A-shed-0161",
+      "fact_reply": "The password for the shed is lime."
+    },
+    {
+      "id": "A-shed-0161",
+      "fact_reply": "The password for the shed is television."
+    },
+    {
+      "id": "A-boat-0162",
+      "fact_reply": "Lena named the boat board."
+    },
+    {
+      "id": "A-boat-0162",
+      "fact_reply": "Lena named the boat board."
+    },
+    {
+      "id": "A-sign-0163",
+      "fact_reply": "The sign says barn."
+    },
+    {
+      "id": "A-codeword-0164",
+      "fact_reply": "The code word is bucket."
+    },
+    {
+      "id": "A-straycat-0166",
+      "fact_reply": "Priya called the cat cam."
+    },
+    {
+      "id": "A-redbox-0167",
+      "fact_reply": "The label reads turtle."
+    },
+    {
+      "id": "A-redbox-0167",
+      "fact_reply": "The label reads quit."
+    },
+    {
+      "id": "A-spelling-0168",
+      "fact_reply": "Elena spelled running correctly."
+    },
+    {
+      "id": "A-song-0169",
+      "fact_reply": "The song is called mug."
+    },
+    {
+      "id": "A-horse-0170",
+      "fact_reply": "The horse is named rope."
+    },
+    {
+      "id": "A-horse-0170",
+      "fact_reply": "The horse is named anyone."
+    },
+    {
+      "id": "A-network-0171",
+      "fact_reply": "The network is called splash."
+    },
+    {
+      "id": "A-network-0171",
+      "fact_reply": "The network is called picnic."
+    },
+    {
+      "id": "A-card-0172",
+      "fact_reply": "The word on the card is nail."
+    },
+    {
+      "id": "A-card-0172",
+      "fact_reply": "The word on the card is happily."
+    },
+    {
+      "id": "A-secret-0173",
+      "fact_reply": "The secret word is noise."
+    },
+    {
+      "id": "A-keytag-0174",
+      "fact_reply": "The tag says brother."
+    },
+    {
+      "id": "A-keytag-0174",
+      "fact_reply": "The tag says brother."
+    },
+    {
+      "id": "A-clue-0175",
+      "fact_reply": "The first clue is joy."
+    },
+    {
+      "id": "A-notebook-0176",
+      "fact_reply": "Caleb wrote let in the notebook."
+    },
+    {
+      "id": "A-shed-0177",
+      "fact_reply": "The password for the shed is rel."
+    },
+    {
+      "id": "A-boat-0178",
+      "fact_reply": "Hugo named the boat cap."
+    },
+    {
+      "id": "A-boat-0178",
+      "fact_reply": "Hugo named the boat cap."
+    },
+    {
+      "id": "A-codeword-0180",
+      "fact_reply": "The code word is ordinary."
+    },
+    {
+      "id": "A-codeword-0180",
+      "fact_reply": "The code word is ordinary."
+    },
+    {
+      "id": "A-straycat-0182",
+      "fact_reply": "Felix called the cat match."
+    },
+    {
+      "id": "A-redbox-0183",
+      "fact_reply": "The label reads quit."
+    },
+    {
+      "id": "A-redbox-0183",
+      "fact_reply": "The label reads turtle."
+    },
+    {
+      "id": "A-spelling-0184",
+      "fact_reply": "Jonah spelled spark correctly."
+    },
+    {
+      "id": "A-song-0185",
+      "fact_reply": "The song is called meant."
+    },
+    {
+      "id": "A-horse-0186",
+      "fact_reply": "The horse is named jar."
+    },
+    {
+      "id": "A-network-0187",
+      "fact_reply": "The network is called stubborn."
+    },
+    {
+      "id": "A-card-0188",
+      "fact_reply": "The word on the card is bulb."
+    },
+    {
+      "id": "A-secret-0189",
+      "fact_reply": "The secret word is exciting."
+    },
+    {
+      "id": "A-secret-0189",
+      "fact_reply": "The secret word is exciting."
+    },
+    {
+      "id": "A-keytag-0190",
+      "fact_reply": "The tag says remind."
+    },
+    {
+      "id": "A-keytag-0190",
+      "fact_reply": "The tag says remind."
+    },
+    {
+      "id": "A-clue-0191",
+      "fact_reply": "The first clue is returned."
+    },
+    {
+      "id": "A-shed-0193",
+      "fact_reply": "The password for the shed is delicious."
+    },
+    {
+      "id": "A-shed-0193",
+      "fact_reply": "The password for the shed is jet."
+    },
+    {
+      "id": "A-boat-0194",
+      "fact_reply": "Iris named the boat bottom."
+    },
+    {
+      "id": "A-boat-0194",
+      "fact_reply": "Iris named the boat bottom."
+    },
+    {
+      "id": "A-sign-0195",
+      "fact_reply": "The sign says office."
+    },
+    {
+      "id": "A-sign-0195",
+      "fact_reply": "The sign says bor."
+    },
+    {
+      "id": "A-codeword-0196",
+      "fact_reply": "The code word is bucket."
+    },
+    {
+      "id": "A-codeword-0196",
+      "fact_reply": "The code word is heart."
+    },
+    {
+      "id": "A-puzzle-0197",
+      "fact_reply": "The answer was weak."
+    },
+    {
+      "id": "A-redbox-0199",
+      "fact_reply": "The label reads closet."
+    },
+    {
+      "id": "A-redbox-0199",
+      "fact_reply": "The label reads fancy."
+    },
+    {
+      "id": "A-spelling-0200",
+      "fact_reply": "Priya spelled paint correctly."
+    },
+    {
+      "id": "A-spelling-0200",
+      "fact_reply": "Priya spelled paint correctly."
+    },
+    {
+      "id": "A-song-0201",
+      "fact_reply": "The song is called mug."
+    },
+    {
+      "id": "A-song-0201",
+      "fact_reply": "The song is called furry."
+    },
+    {
+      "id": "A-horse-0202",
+      "fact_reply": "The horse is named tied."
+    },
+    {
+      "id": "A-network-0203",
+      "fact_reply": "The network is called picnic."
+    },
+    {
+      "id": "A-card-0204",
+      "fact_reply": "The word on the card is split."
+    },
+    {
+      "id": "A-secret-0205",
+      "fact_reply": "The secret word is triangle."
+    },
+    {
+      "id": "A-keytag-0206",
+      "fact_reply": "The tag says smiling."
+    },
+    {
+      "id": "A-keytag-0206",
+      "fact_reply": "The tag says smiling."
+    },
+    {
+      "id": "A-clue-0207",
+      "fact_reply": "The first clue is nice."
+    },
+    {
+      "id": "A-clue-0207",
+      "fact_reply": "The first clue is nice."
+    },
+    {
+      "id": "A-notebook-0208",
+      "fact_reply": "Milo wrote again in the notebook."
+    },
+    {
+      "id": "A-shed-0209",
+      "fact_reply": "The password for the shed is delicious."
+    },
+    {
+      "id": "A-shed-0209",
+      "fact_reply": "The password for the shed is cut."
+    },
+    {
+      "id": "A-boat-0210",
+      "fact_reply": "Caleb named the boat bathtub."
+    },
+    {
+      "id": "A-sign-0211",
+      "fact_reply": "The sign says wag."
+    },
+    {
+      "id": "A-codeword-0212",
+      "fact_reply": "The code word is driving."
+    },
+    {
+      "id": "A-straycat-0214",
+      "fact_reply": "Owen called the cat cop."
+    },
+    {
+      "id": "A-redbox-0215",
+      "fact_reply": "The label reads turtle."
+    },
+    {
+      "id": "A-redbox-0215",
+      "fact_reply": "The label reads quit."
+    },
+    {
+      "id": "A-spelling-0216",
+      "fact_reply": "Felix spelled hard correctly."
+    },
+    {
+      "id": "A-spelling-0216",
+      "fact_reply": "Felix spelled hard correctly."
+    },
+    {
+      "id": "A-song-0217",
+      "fact_reply": "The song is called fear."
+    },
+    {
+      "id": "A-horse-0218",
+      "fact_reply": "The horse is named brilliant."
+    },
+    {
+      "id": "A-network-0219",
+      "fact_reply": "The network is called splash."
+    },
+    {
+      "id": "A-network-0219",
+      "fact_reply": "The network is called splash."
+    },
+    {
+      "id": "A-card-0220",
+      "fact_reply": "The word on the card is balance."
+    },
+    {
+      "id": "A-secret-0221",
+      "fact_reply": "The secret word is cone."
+    },
+    {
+      "id": "A-clue-0223",
+      "fact_reply": "The first clue is compassion."
+    },
+    {
+      "id": "A-notebook-0224",
+      "fact_reply": "Ada wrote print in the notebook."
+    },
+    {
+      "id": "A-shed-0225",
+      "fact_reply": "The password for the shed is lime."
+    },
+    {
+      "id": "A-shed-0225",
+      "fact_reply": "The password for the shed is television."
+    },
+    {
+      "id": "A-boat-0226",
+      "fact_reply": "Rosa named the boat course."
+    },
+    {
+      "id": "A-sign-0227",
+      "fact_reply": "The sign says organized."
+    },
+    {
+      "id": "A-codeword-0228",
+      "fact_reply": "The code word is ordinary."
+    },
+    {
+      "id": "A-puzzle-0229",
+      "fact_reply": "The answer was cream."
+    },
+    {
+      "id": "A-straycat-0230",
+      "fact_reply": "Lena called the cat reward."
+    },
+    {
+      "id": "A-straycat-0230",
+      "fact_reply": "Lena called the cat reward."
+    },
+    {
+      "id": "A-redbox-0231",
+      "fact_reply": "The label reads quit."
+    },
+    {
+      "id": "A-redbox-0231",
+      "fact_reply": "The label reads fancy."
+    },
+    {
+      "id": "A-spelling-0232",
+      "fact_reply": "Nadia spelled body correctly."
+    },
+    {
+      "id": "A-song-0233",
+      "fact_reply": "The song is called ending."
+    },
+    {
+      "id": "A-song-0233",
+      "fact_reply": "The song is called chubby."
+    },
+    {
+      "id": "A-horse-0234",
+      "fact_reply": "The horse is named peaceful."
+    },
+    {
+      "id": "A-horse-0234",
+      "fact_reply": "The horse is named brilliant."
+    },
+    {
+      "id": "A-network-0235",
+      "fact_reply": "The network is called either."
+    },
+    {
+      "id": "A-card-0236",
+      "fact_reply": "The word on the card is cheap."
+    },
+    {
+      "id": "A-card-0236",
+      "fact_reply": "The word on the card is cheap."
+    },
+    {
+      "id": "A-secret-0237",
+      "fact_reply": "The secret word is exciting."
+    },
+    {
+      "id": "A-notebook-0240",
+      "fact_reply": "Theo wrote enjoy in the notebook."
+    },
+    {
+      "id": "A-shed-0241",
+      "fact_reply": "The password for the shed is lime."
+    },
+    {
+      "id": "A-boat-0242",
+      "fact_reply": "Milo named the boat snee."
+    },
+    {
+      "id": "A-sign-0243",
+      "fact_reply": "The sign says tow."
+    },
+    {
+      "id": "A-codeword-0244",
+      "fact_reply": "The code word is skull."
+    },
+    {
+      "id": "A-codeword-0244",
+      "fact_reply": "The code word is egg."
+    },
+    {
+      "id": "A-puzzle-0245",
+      "fact_reply": "The answer was repair."
+    },
+    {
+      "id": "A-straycat-0246",
+      "fact_reply": "Hugo called the cat number."
+    },
+    {
+      "id": "A-straycat-0246",
+      "fact_reply": "Hugo called the cat number."
+    },
+    {
+      "id": "A-redbox-0247",
+      "fact_reply": "The label reads turtle."
+    },
+    {
+      "id": "A-spelling-0248",
+      "fact_reply": "Owen spelled bridge correctly."
+    },
+    {
+      "id": "A-spelling-0248",
+      "fact_reply": "Owen spelled star correctly."
+    },
+    {
+      "id": "A-horse-0250",
+      "fact_reply": "The horse is named loud."
+    },
+    {
+      "id": "A-network-0251",
+      "fact_reply": "The network is called fluffy."
+    },
+    {
+      "id": "A-network-0251",
+      "fact_reply": "The network is called early."
+    },
+    {
+      "id": "A-card-0252",
+      "fact_reply": "The word on the card is bulb."
+    },
+    {
+      "id": "A-secret-0253",
+      "fact_reply": "The secret word is exciting."
+    },
+    {
+      "id": "A-keytag-0254",
+      "fact_reply": "The tag says smiling."
+    },
+    {
+      "id": "A-keytag-0254",
+      "fact_reply": "The tag says brother."
+    }
+  ]
+}

@@ -211,11 +211,45 @@ fn device_command(args: &[String]) -> Result<()> {
 fn run() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        Some("corpus-preview-continuation") => {
+            let [_, config, parent, sha256, output] = args.as_slice() else {
+                return Err(invalid("corpus-preview-continuation CONFIG PARENT SHA256 NEW_CHECKPOINT"));
+            };
+            uor_r4_discrete::corpus_train::preview_continuation(
+                read_json(config)?,
+                &uor_r4_discrete::corpus::FilePin {
+                    path: parent.into(),
+                    sha256: sha256.clone(),
+                },
+                std::path::Path::new(output),
+            )
+        }
+        Some("corpus-export") => {
+            use std::path::Path;
+            let (input, output, expected) = match &args[1..] {
+                [input, output] => (input, output, None),
+                [input, output, flag, digest] if flag == "--checkpoint-sha256" => {
+                    (input, output, Some(digest.as_str()))
+                }
+                _ => return Err(invalid(
+                    "corpus-export CHECKPOINT NEW_ARTIFACT [--checkpoint-sha256 DIGEST]",
+                )),
+            };
+            let receipt = uor_r4_discrete::corpus_train::export_with_checkpoint_pin(
+                Path::new(input),
+                Path::new(output),
+                expected,
+            )?;
+            println!("{receipt}");
+            Ok(())
+        }
         Some("--help") | Some("help") => {
             println!("owner-release PILOT_PLAN.json NEW_RELEASE_DIR — Casey at a live terminal (UOR_LAB unset) with typed confirmation, or the D33-named delegate UOR_LAB=claude for the pinned A2 pilot only; no other lab may invoke this or create/copy/edit owner-release files.
 pilot-unlock RUN_STATE EXPECTED_LOCK_SHA256 NEW_RECEIPT_DIR — metadata-only recovery, refuses live/foreign/ambiguous holders and preserves the old lock.
 pilot|pilot-resume|eval-pilot CONFIG ADMISSION NEW_REPORT_DIR — CUDA-only, explicit owner release required; training remains HELD by default.
 build-identity [CONFIG] — compiled/executable/config pins without a CUDA context.
+corpus-export CHECKPOINT NEW_ARTIFACT [--checkpoint-sha256 DIGEST] — package native weights and their training tokenizer pin without CUDA.
+corpus-preview-continuation CONFIG PARENT SHA256 NEW_CHECKPOINT — inspect the pinned batch-zero state without CUDA.
 completion-build-identity [CONFIG] — compiled K8 completion or K16 redirect identity without CUDA context.
 completion-check-plan PLAN — read-only plan metadata validation, no release.
 completion-owner-release PLAN NEW_RELEASE_DIR — Casey personally, separate arm/seed scope; no D33 delegation.

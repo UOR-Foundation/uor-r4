@@ -1,0 +1,31 @@
+{
+  "note": "Twenty-four values by the hand of wording-blind1.json, kept exactly as returned. They take the place of the development panel's 24 values: the old values in sorted order of their token lists take jobs[0], towns[0], jobs[1], towns[1] and so on. As in the development panel a value stands under either kind of statement.",
+  "jobs": [
+    "a nurse",
+    "an electrician",
+    "head of sales",
+    "a primary school teacher",
+    "a translator for a publishing house",
+    "deputy manager of a garden centre",
+    "a carpenter",
+    "lead developer at a software startup",
+    "an occupational therapist",
+    "chief engineer on a cargo ship",
+    "a dental hygienist",
+    "director of operations for a regional bus company"
+  ],
+  "towns": [
+    "Leeds",
+    "Stratford upon Avon",
+    "Bath",
+    "Newcastle upon Tyne",
+    "Port of Spain",
+    "San Francisco",
+    "Hay on Wye",
+    "Milton Keynes",
+    "Kingston upon Thames",
+    "Dundee",
+    "Bury Saint Edmunds",
+    "Ashby de la Zouch"
+  ]
+}

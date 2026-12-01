@@ -1,0 +1,240 @@
+{
+  "artifact_bytes": 20047940,
+  "artifact_sha256": "2a968a8b3653c0386efb78a274a143b03a3485c71d0027006115d057fea964b5",
+  "definitions": {
+    "carry_divergence_pm_per_layer": "mean over records of the squared distance between the two S3 carries divided by the sum of their squared norms, per mille: 0 identical, 1000 uncorrelated, 2000 opposite",
+    "design": "two fast-path sessions read two different DEV-tune prompts (the record's own, and that of record index + n/2), then both read the same gold answer tokens of the record's first answer span",
+    "mean_abs_delta_millibits": "mean over records of the absolute difference, in thousandths of a bit, between the two sessions' cost of the same next gold token",
+    "records": "records whose first answer span has more than k tokens before its end-of-answer token; it falls as k grows, so rows at large k describe longer answers only",
+    "shared_answer_tokens": "k gold answer tokens read by both sessions after their different prompts; the row describes the state that predicts answer token k"
+  },
+  "records_used": 256,
+  "rows": [
+    {
+      "carry_divergence_pm_per_layer": [
+        39,
+        73,
+        112,
+        84,
+        130,
+        169,
+        283,
+        276
+      ],
+      "mean_abs_delta_millibits": 1165,
+      "mean_next_token_millibits_swapped_prompt": 4009,
+      "mean_next_token_millibits_true_prompt": 3244,
+      "records": 256,
+      "shared_answer_tokens": 0
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        23,
+        41,
+        66,
+        55,
+        82,
+        110,
+        171,
+        243
+      ],
+      "mean_abs_delta_millibits": 2098,
+      "mean_next_token_millibits_swapped_prompt": 5281,
+      "mean_next_token_millibits_true_prompt": 3592,
+      "records": 256,
+      "shared_answer_tokens": 1
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        20,
+        34,
+        45,
+        37,
+        58,
+        81,
+        132,
+        182
+      ],
+      "mean_abs_delta_millibits": 685,
+      "mean_next_token_millibits_swapped_prompt": 3310,
+      "mean_next_token_millibits_true_prompt": 3111,
+      "records": 256,
+      "shared_answer_tokens": 2
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        19,
+        32,
+        38,
+        30,
+        44,
+        58,
+        99,
+        130
+      ],
+      "mean_abs_delta_millibits": 493,
+      "mean_next_token_millibits_swapped_prompt": 3232,
+      "mean_next_token_millibits_true_prompt": 3093,
+      "records": 254,
+      "shared_answer_tokens": 3
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        18,
+        29,
+        33,
+        25,
+        36,
+        43,
+        80,
+        105
+      ],
+      "mean_abs_delta_millibits": 467,
+      "mean_next_token_millibits_swapped_prompt": 3498,
+      "mean_next_token_millibits_true_prompt": 3331,
+      "records": 251,
+      "shared_answer_tokens": 4
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        15,
+        24,
+        28,
+        21,
+        26,
+        29,
+        55,
+        77
+      ],
+      "mean_abs_delta_millibits": 407,
+      "mean_next_token_millibits_swapped_prompt": 3279,
+      "mean_next_token_millibits_true_prompt": 3171,
+      "records": 243,
+      "shared_answer_tokens": 6
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        13,
+        20,
+        24,
+        17,
+        18,
+        19,
+        35,
+        54
+      ],
+      "mean_abs_delta_millibits": 356,
+      "mean_next_token_millibits_swapped_prompt": 4120,
+      "mean_next_token_millibits_true_prompt": 4057,
+      "records": 242,
+      "shared_answer_tokens": 8
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        10,
+        16,
+        17,
+        12,
+        11,
+        9,
+        13,
+        22
+      ],
+      "mean_abs_delta_millibits": 267,
+      "mean_next_token_millibits_swapped_prompt": 4058,
+      "mean_next_token_millibits_true_prompt": 4015,
+      "records": 241,
+      "shared_answer_tokens": 12
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        8,
+        13,
+        15,
+        10,
+        9,
+        7,
+        8,
+        11
+      ],
+      "mean_abs_delta_millibits": 249,
+      "mean_next_token_millibits_swapped_prompt": 3700,
+      "mean_next_token_millibits_true_prompt": 3695,
+      "records": 235,
+      "shared_answer_tokens": 16
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        6,
+        9,
+        10,
+        6,
+        5,
+        4,
+        4,
+        4
+      ],
+      "mean_abs_delta_millibits": 173,
+      "mean_next_token_millibits_swapped_prompt": 4219,
+      "mean_next_token_millibits_true_prompt": 4232,
+      "records": 228,
+      "shared_answer_tokens": 24
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        4,
+        7,
+        8,
+        5,
+        4,
+        3,
+        3,
+        3
+      ],
+      "mean_abs_delta_millibits": 187,
+      "mean_next_token_millibits_swapped_prompt": 4045,
+      "mean_next_token_millibits_true_prompt": 4056,
+      "records": 225,
+      "shared_answer_tokens": 32
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        3,
+        5,
+        5,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "mean_abs_delta_millibits": 147,
+      "mean_next_token_millibits_swapped_prompt": 4366,
+      "mean_next_token_millibits_true_prompt": 4345,
+      "records": 222,
+      "shared_answer_tokens": 48
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        2,
+        3,
+        4,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "mean_abs_delta_millibits": 136,
+      "mean_next_token_millibits_swapped_prompt": 4363,
+      "mean_next_token_millibits_true_prompt": 4365,
+      "records": 215,
+      "shared_answer_tokens": 64
+    }
+  ],
+  "schema": "uor-r4.gate1-v4-xray-horizon/1",
+  "split": "dev-tune",
+  "true_prompt_tokens_max": 3805,
+  "true_prompt_tokens_median": 164,
+  "true_prompt_tokens_min": 21
+}

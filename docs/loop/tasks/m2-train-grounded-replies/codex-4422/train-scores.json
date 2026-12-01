@@ -1,0 +1,29 @@
+{
+  "aligned": {
+    "rows": 288,
+    "source_correct": 25,
+    "source_total": 231,
+    "noread_correct": 31,
+    "noread_total": 57,
+    "pairs_correct": 5,
+    "pairs": 144
+  },
+  "permuted": {
+    "rows": 288,
+    "source_correct": 8,
+    "source_total": 231,
+    "noread_correct": 7,
+    "noread_total": 57,
+    "pairs_correct": 0,
+    "pairs": 144
+  },
+  "zero": {
+    "rows": 288,
+    "source_correct": 0,
+    "source_total": 231,
+    "noread_correct": 57,
+    "noread_total": 57,
+    "pairs_correct": 0,
+    "pairs": 144
+  }
+}

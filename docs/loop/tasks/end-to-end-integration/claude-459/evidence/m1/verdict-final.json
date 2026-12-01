@@ -1,0 +1,16 @@
+{
+  "kv_ptr_fact": 59,
+  "kv_ptr_pairs": 29,
+  "nokv_fact": 0,
+  "kv_ptr_ablated_fact": 0,
+  "rule_kv_facts": true,
+  "rule_kv_pairs": true,
+  "rule_nokv_below": true,
+  "rule_ablated_at_nokv": true,
+  "replay_diffs_wick": 0,
+  "m1_digest": "00ba33ce4988e58574a6cc053e1fd3d5c913c978baff879baee7f344b16434d6",
+  "wick_verdict": "PASS_PENDING_M1",
+  "wick_digest": "00ba33ce4988e58574a6cc053e1fd3d5c913c978baff879baee7f344b16434d6",
+  "m1_equal": true,
+  "verdict": "PASS"
+}

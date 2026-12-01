@@ -1,0 +1,83 @@
+[
+  {
+    "arm": "active",
+    "pairs": [
+      {
+        "pair": 33,
+        "own_minus_partner_q15": [
+          22975,
+          -23100
+        ],
+        "reciprocal_q15": -125,
+        "active_at_margin_256": true,
+        "correct_group_wins": 0,
+        "correct_first_ids": 0
+      },
+      {
+        "pair": 120,
+        "own_minus_partner_q15": [
+          -25494,
+          25967
+        ],
+        "reciprocal_q15": 473,
+        "active_at_margin_256": false,
+        "correct_group_wins": 0,
+        "correct_first_ids": 0
+      }
+    ]
+  },
+  {
+    "arm": "frozen",
+    "pairs": [
+      {
+        "pair": 33,
+        "own_minus_partner_q15": [
+          23314,
+          -23358
+        ],
+        "reciprocal_q15": -44,
+        "active_at_margin_256": true,
+        "correct_group_wins": 0,
+        "correct_first_ids": 0
+      },
+      {
+        "pair": 120,
+        "own_minus_partner_q15": [
+          -25460,
+          25940
+        ],
+        "reciprocal_q15": 480,
+        "active_at_margin_256": false,
+        "correct_group_wins": 0,
+        "correct_first_ids": 0
+      }
+    ]
+  },
+  {
+    "arm": "sham",
+    "pairs": [
+      {
+        "pair": 33,
+        "own_minus_partner_q15": [
+          22965,
+          -23099
+        ],
+        "reciprocal_q15": -134,
+        "active_at_margin_256": true,
+        "correct_group_wins": 0,
+        "correct_first_ids": 0
+      },
+      {
+        "pair": 120,
+        "own_minus_partner_q15": [
+          -25475,
+          25949
+        ],
+        "reciprocal_q15": 474,
+        "active_at_margin_256": false,
+        "correct_group_wins": 0,
+        "correct_first_ids": 0
+      }
+    ]
+  }
+]

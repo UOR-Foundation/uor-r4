@@ -1,0 +1,39 @@
+{
+  "schema": "uor-r4.4407-v4-differential/1",
+  "go_sha256": "0d5762fc28af257c7f5a47e0a0361175d9e0a4827dfa7d83504dbef22d224001",
+  "order_sha256": "9d54e2e95c1f70dbb3c50ca54356037ad8ea0c0948f2fc53bfcea9ee5747f731",
+  "fit_sha256": "3c99e9baaa8514738b7a22565a5f8770b1038c46182957a9d344127b997bb301",
+  "trainer_sha256": "afbd3f6106be5aac05b3595d19cb08912a108fb75bd6d81ece592f1ed6571feb",
+  "runtime_cubin_sha256": "fa3afe5329aef1775171933676ecedcce1cf2fc28d579920b5793832863176eb",
+  "equality_tsv_sha256": "2900d4584586665e566c0e59dfb24e58b3d00384e11aedf9434b1dcd1229b4f2",
+  "run_manifest_sha256": "b3b644e6e34fbbf3c9601e0cd67ee71cbc4bb9b156d2520f7da98b29ecc7e370",
+  "equality_passed_sha256": "3ae69401993f19d388a258f268f554bb4ae0eaf183c15caf35c95c2fd79bfce6",
+  "exit_code_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "exit_code": 0,
+  "byte_equal_comparisons": 14,
+  "wick": {
+    "gpu_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "driver": "595.99.02",
+    "start_utc": "2026-11-29T11:07:24Z",
+    "end_utc": "2026-11-29T11:07:26Z",
+    "lock_released_and_no_compute_pid_verified": true
+  },
+  "scan": {
+    "production_decoded_instruction_slots": 1600,
+    "production_ptx_absent": true,
+    "production_rejected_instruction_forms": 0,
+    "positive_v3_decoded_instruction_slots": 1384,
+    "positive_v3_rejected_MUFU_RCP_count": 5
+  },
+  "archive": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4406-native-answer-fit.6sW4mgan/custody-v4-differential/native-answer-fit-v4-differential.tar.zst",
+    "sha256": "4b0da34c71366b38705ef05e3ba0dbc8c9d190359b31418980d3803b1a3a5d61",
+    "manifest_sha256": "91f8f1e993efc7a4e872f7b111d94d3f3905e0b12912eaf72621ddcd2be7d239",
+    "bytes": 61210091,
+    "members_excluding_manifest": 67,
+    "verified_at_utc": "2026-11-29T11:08:25Z",
+    "verified_extraction_and_nested_source": true,
+    "verified_restored_production_and_positive_scans": true
+  }
+}

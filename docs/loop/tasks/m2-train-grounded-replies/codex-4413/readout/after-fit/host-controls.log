@@ -1,0 +1,3 @@
+PASS receipt matches actual files; wrong digest, partial, duplicate, traversal and tampering refused
+PASS existing gate admits scientific descriptive and eligible scope; null mismatch and false eligibility refused
+PASS incomplete/unsealed commands refuse; exact fitter/readout/grader custody verifies

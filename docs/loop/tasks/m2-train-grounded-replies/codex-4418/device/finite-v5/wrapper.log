@@ -1,0 +1,5 @@
+# uor-pod job by=codex/4418-writer-sm89 pod=vast-63229579 gpu=0 queued 2026-11-29T22:36:07Z
+# cmd: env -u LD_PRELOAD -u LD_LIBRARY_PATH '/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device-v5.SKJd8z7v/uor-source-writer-device' released-writer-finite '/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release-v5.tz7tCC01/finite-go.json' 'b9e38194037fdfb1cf0efa2554d02e67d2341628eb20b6232adb8525b5704137' '/mnt/plexpool/uor-r4-corpus/runs/private-4418-pod-release-v5.tz7tCC01/finite-fit.json' 'c26848189b497cf9bcf65d29138208b975912514d11f04fdc57a82e62070695e'
+# start 2026-11-29T22:36:07Z (holding /root/gpu0.lock)
+c38f182e7d27b988505a432eae9c7187287f7ae1b2f6e86f23cfe3df39ac529b
+# exit=0 end=2026-11-29T22:36:34Z

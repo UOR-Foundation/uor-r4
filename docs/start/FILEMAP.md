@@ -104,6 +104,8 @@ fails, and so does a row whose path is gone. `uor-harness check`'s FILEMAP rule 
 | `docs/roadmap/` | The roadmap: items, rendered page, issues map |
 | `docs/rules/` | Rules changelog |
 | `docs/start/` | Start-here docs and FILEMAP |
+| `docs/superpowers/` | Superpowers skill plans and specs |
+| `docs/telemetry/` | Release, model-artifact and UOR convention notes |
 | `docs/transformerless/` | The transformerless line's documentation |
 | `docs/wasm-serving/` | WASM serving documentation and its verifier |
 | `projects/` | The small side projects (indexed, not the model) |
@@ -113,6 +115,7 @@ fails, and so does a row whose path is gone. `uor-harness check`'s FILEMAP rule 
 | `projects/research-archives/` | The research-archives side project |
 | `projects/riemann-lean/` | The riemann-lean side project |
 | `projects/spiralcore/` | The spiralcore side project |
+| `projects/uor-cuda-inverted-file/` | The uor-cuda-inverted-file side project |
 | `projects/wasm-gemm-gnaf/` | The wasm-gemm-gnaf side project |
 | `rules/` | Additional rule fixtures |
 | `scripts/` | Repository scripts (Rust-first; no new Python) |

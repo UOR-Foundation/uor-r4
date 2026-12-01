@@ -14,6 +14,53 @@ flowchart LR
 
 An entry gives the date, what changed, which charter clauses it touches, and who decided. The owner's own words are recorded verbatim when they are the reason. Old text is never edited or deleted: it moves unchanged to the `archive/` folder, and the live decision index keeps one line saying where each decision went (see the [decision map](decision-map.md)).
 
+## 30 November 2026: bounded integer dot products in routing, in-context reads and output heads; a freeze until Gate 0 (D94)
+
+Owner Casey Allard, in the chat of the [claude] top session, received at about `2026-11-30T04:10Z`. Charter clause changed: §3.3. [D94](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it (`claude-456`).
+
+- **What changed in §3.3, in the owner's words:** "Bounded integer dot products are permitted in routing, dynamic in-context associative/KV reads, and hierarchical output heads (including `block_head_dots_64`, `block_pkm_head_route`, and dynamic in-context KV reads)."
+- **What the owner kept, in the owner's words:** §3.2 "No softmax, log-softmax, softplus, sigmoid, tanh, GELU, or normalized exponentials anywhere (use exact integer `sparsemax`, `entmax15`, or top-k routing)"; §3.6 "Integer-only, zero-float deterministic serving on consumer laptops"; §3.7 / D85 "One persistent native integer train/serve state with 0-diff GPU↔CPU↔M1 replay".
+- **The freeze, in the owner's words:** "Close the D11/P4 512-byte additive writer line (`codex-4414`–`4420`). Do NOT run the proposed joint recurrence + 512-byte writer fit." "Freeze further Studio/packaging work on the standalone `m2-question-reader.d11` template lookup (`claude-450`/`452`); keep it as a historical release artifact only." "Hold all multi-hundred-million-token full-corpus runs (`claude-448` style) and all rented GPU pods until Gate 0 below passes."
+- **The number.** The directive named it D92. D92 and D93 were already on `main`. Asked, the owner answered "Record as D94 (Recommended)".
+- **The live pod.** Asked whether the hold stops `claude-454`'s run on `vast-63260412`, which started before the directive, the owner answered "Let it finish (Recommended)".
+- **What the owner asked of the audits, in the owner's words:** that they reflect the amendment "while still strictly rejecting float, softmax/exp, and MMA instructions". No audit needed a change (`claude-456` ORDER, "Audits"). MMA is rejected by `scripts/check_native_cuda_vendor.rs` and the harness ratchet and PR check; `scripts/check_no_matmul.py` only reports tensor-core sites.
+- **The lab's reading, not the owner's words:** "MMA" includes every tensor-core instruction (`wmma`, `mma_sync`, `wgmma`, `tcgen05`); nothing merged is reverted or deleted (§4.7).
+
+## 30 November 2026: the reader line is dropped for every lab (D93)
+
+Owner Casey Allard, at `2026-11-30T03:41:08Z`, in the chat of the session that ran `claude-451`. No charter clause changes. [D93](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it (`claude-455`).
+
+- **What the lab asked, verbatim:** `Does "Drop the reader line" also stop other labs' reader work?` D92 had left that open, and Codex's span reader (`codex-4422`, PR 239) had merged while D92 was being written.
+- **The owner's answer, verbatim, the first of the two the lab offered:** "Yes, all labs".
+- **The lab's reading, not the owner's words:** reader work is a reader that stands apart from the model that speaks, built by any lab, which covers claude's `conjunction` question reader and Codex's span reader; a read built inside a model, such as the look-back read of `claude-454` (PR 241, whose ORDER records its own owner approval), is not named; nothing merged is reverted or deleted (§4.7); and M2's headline, its base artifact and reader A's public listing are unchanged.
+
+## 30 November 2026: the reader line is dropped (D92)
+
+Owner Casey Allard, at `2026-11-30T03:03:39Z`, in the chat of the session that ran `claude-451`. No charter clause changes. [D92](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it (`claude-453`).
+
+- **What the owner had asked for, verbatim:** "Own the decision about what is broken. Before spending compute, show me the actual conversation, the competing explanations, and which result would make you abandon your preferred explanation. Afterward, show me what the saved model says through the ordinary client and what it could do before that it lost. If both outcomes lead you to recommend another variation of the same test, stop and explain what you still don't understand."
+- **What the lab answered** ([claude-451](../loop/tasks/m2-train-grounded-replies/claude-451/RESULTS.md), last section): reader C, the reader keyed by the trunk's frames, answers "Your job is az" when told "My current job is azure orchard". The newline shares its one-token frame code with 26 other tokens, and the reader ends a copied value before any of them. Each mend was another key on the same 287-way code, judged by another fresh draw. The lab stopped and asked: "Do you want to drop the reader line, or will you tell me what the trunk must add to a reply?"
+- **The owner's answer, verbatim, the first of the two the lab offered:** "Drop the reader line".
+- **The lab's reading, not the owner's words.** No lab opens a further unit on the M2 question reader (the `conjunction` reader of `crates/uor-r4-discrete`, readers A and C, any key variant) or on gate G1 of `claude-447`. M2's headline, its base artifact and reader A's listing in the public Studio and on Hugging Face are unchanged; whether the headline goes on naming reader A stays the owner's. Nothing is deleted (§4.7).
+
+## 24 November 2026 — D91 Studio-only Qwen3-17B Phase 5 extension and return to M2
+
+Owner Casey Allard approved [D91](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) (`antigravity-21`) at `2026-11-24T04:32:05Z` following D90's Phase 4D `Qwen3-0.6B` closeout (`$2.7427 / $3.00` spent across 11 pod runs, PR #4222):
+
+- Verbatim owner direction choosing Option #1 (`Qwen/Qwen3-1.7B` Phase 5 extension with a fresh `+$3.00` Vast.ai cap and opt-in Studio selector) followed by Option #3 (return to core native UOR-R4 M2+ milestones): `"Ok I want you to do #1 and then I want you to do #3, which is returning to the core native UOR-R4 M2+ milestones"`.
+
+Extends the temporary Studio-only (`web/studio/` only) Charter §3.2, §3.3, §3.4, §3.7, §3.10, and §5.1 exemption of D90 to pure-integer `UORR4V13` `Qwen/Qwen3-1.7B` (`70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, published to `Casey-allard/lexlean-r4@weights-v13-qwen3-1.7b-foundry`) under a separate fresh `+$3.00` Vast.ai GPU budget cap while keeping fast `Qwen3-0.6B` (`PR #4213`) as the default Studio model and adding `Qwen3-1.7B (UORR4V13)` as an opt-in selector. Once Phase 5 ships cleanly (or halts under its pre-registered stop rule), Studio weight-tuning closes and focus returns to core native UOR-R4 M2+ milestones. Charter §3 remains strictly enforced with zero relaxation on `crates/**` and all native M1–M8 research, training, serving, and milestone paths (`ratchet d23/d25/d32` baselines unchanged).
+
+## 22 November 2026 — D90 Studio-only external Qwen3 Foundry port and real Linux GitHub Stitch wiring
+
+Owner Casey Allard approved [D90](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) (`antigravity-4`) at `2026-11-22T21:39:18Z` (referenced in prompt prose as "D88" prior to checking `D88`/`D89` from `2026-11-16`, logged sequentially as `D90` under [decisions](../integration/DECISIONS.md#decisions-after-the-charter-from-d43)):
+
+- Verbatim Q1 answer: `"Approve D88 Studio-only exemption AND run a fresh GPU LoRA fine-tune of Qwen3-0.6B on Vast.ai specifically for Foundry's full toolset (workspace, GitHub, PrismPM, LexLean, standards, Linux VM) and publish new UORR4V13 shards"`
+- Verbatim Q2 answer: `"Boot real Linux 6.18.7 (afflom/stitch v86 + 9p synced to Studio /workspace + Stitch Ed25519 WebRTC & host-fetch networking), keeping uor-r4-mvm RV64IMAC available as a lightweight secondary mode"`
+- Verbatim Q3 answer: `"Real browser-native GitHub via GitHub REST + Git Data API using Fine-Grained PAT sealed in core.wasm's ChaCha20-Poly1305 vault (plus optional user-configurable OAuth Worker relay URL)"`
+
+Touches Charter §3.2, §3.3, §3.4, §3.7, §3.10, and §5.1 for the hosted web AI Studio (`web/studio/` only): allows SHA-locked external `UORR4V13` pure-integer quantized `Qwen/Qwen3-0.6B` runtime assets (from `Casey-allard/lexlean-r4`, `holo_geometric_runtime.rs`) plus a fresh Vast.ai GPU LoRA fine-tune (`weights-v13-qwen3-0.6b-foundry`) to power interactive Studio workflows until native UOR-R4 M4+ takes its place, alongside `afflom/stitch` Linux 6.18.7 (`v86` + 9p + Stitch networking) and browser-native GitHub integration. Charter §3 remains strictly enforced with zero relaxation on `crates/**` and all native UOR-R4 research, training, serving, and M1–M8 milestone paths (`ratchet d23/d25/d32` baselines unchanged).
+
 ## 17 November 2026 — permanent branches and documentation publishing (§5.5)
 
 Casey chose "main, gh-pages, and a new archive branch; retire the preview and update its publishing workflow". The source of truth stays on `main`. The live documentation and Studio stay on `gh-pages`. The permanent `archive` branch preserves retired branch history. Documentation changes on main build and check the book. A manual dispatch from main publishes the book to the live branch and preserves Studio.
@@ -410,7 +457,7 @@ The owner answered eight questions. One line each, with the clause it changed:
 | Item | State | Source |
 |---|---|---|
 | Charter in force | Yes, since 19 October 2026. | `CHARTER.md` |
-| Entries in this log | 9 | this page |
+| Entries in this log | 22 | this page |
 | Open owner questions on the charter | None recorded at adoption: all 16 rows marked "owner decision needed" in the working rule map were resolved by the eight answers. | `charter-diff-notes.md` |
 
 ## Go deeper

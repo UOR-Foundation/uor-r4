@@ -1,0 +1,858 @@
+{
+  "frozen": {
+    "exchanged": {
+      "all": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 3506,
+              "offset": 0,
+              "reference": 287
+            },
+            "before": {
+              "actual": 772,
+              "offset": 1,
+              "reference": 554
+            },
+            "id": 162,
+            "movement": "earlier",
+            "target": 287
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 69
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 53,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 2147
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 5,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 95,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 103,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 382
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 110,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "earlier": 1,
+          "later": 5,
+          "same": 172
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 89,
+        "recovered": []
+      },
+      "without_prior_verbatim": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 3506,
+              "offset": 0,
+              "reference": 287
+            },
+            "before": {
+              "actual": 772,
+              "offset": 1,
+              "reference": 554
+            },
+            "id": 162,
+            "movement": "earlier",
+            "target": 287
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 69
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 53,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 2147
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 5,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 95,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 103,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 382
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 110,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "earlier": 1,
+          "later": 5,
+          "same": 170
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 88,
+        "recovered": []
+      }
+    },
+    "own": {
+      "all": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 3506,
+              "offset": 0,
+              "reference": 287
+            },
+            "before": {
+              "actual": 772,
+              "offset": 1,
+              "reference": 554
+            },
+            "id": 161,
+            "movement": "earlier",
+            "target": 287
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 69
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 54,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 96,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 104,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 382
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 109,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "earlier": 1,
+          "later": 4,
+          "same": 173
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 89,
+        "recovered": []
+      },
+      "without_prior_verbatim": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 3506,
+              "offset": 0,
+              "reference": 287
+            },
+            "before": {
+              "actual": 772,
+              "offset": 1,
+              "reference": 554
+            },
+            "id": 161,
+            "movement": "earlier",
+            "target": 287
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 69
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 54,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 96,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 104,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 382
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 109,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "earlier": 1,
+          "later": 4,
+          "same": 171
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 88,
+        "recovered": []
+      }
+    }
+  },
+  "new_exchanged": {
+    "exchanged": {
+      "all": {
+        "changed_offsets": [],
+        "first_error_movement": {
+          "same": 178
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 89,
+        "recovered": []
+      },
+      "without_prior_verbatim": {
+        "changed_offsets": [],
+        "first_error_movement": {
+          "same": 176
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 88,
+        "recovered": []
+      }
+    },
+    "own": {
+      "all": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 96,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 104,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "later": 2,
+          "same": 176
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 89,
+        "recovered": []
+      },
+      "without_prior_verbatim": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 96,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 104,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "later": 2,
+          "same": 174
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 88,
+        "recovered": []
+      }
+    }
+  },
+  "prior_exchanged": {
+    "exchanged": {
+      "all": {
+        "changed_offsets": [],
+        "first_error_movement": {
+          "same": 178
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 89,
+        "recovered": []
+      },
+      "without_prior_verbatim": {
+        "changed_offsets": [],
+        "first_error_movement": {
+          "same": 176
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 88,
+        "recovered": []
+      }
+    },
+    "own": {
+      "all": {
+        "changed_offsets": [],
+        "first_error_movement": {
+          "same": 178
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 89,
+        "recovered": []
+      },
+      "without_prior_verbatim": {
+        "changed_offsets": [],
+        "first_error_movement": {
+          "same": 176
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 88,
+        "recovered": []
+      }
+    }
+  },
+  "prior_true": {
+    "exchanged": {
+      "all": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 69
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 53,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 2147
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 5,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 95,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 103,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 382
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 110,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "later": 5,
+          "same": 173
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 89,
+        "recovered": []
+      },
+      "without_prior_verbatim": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 69
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 53,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 2147
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 5,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 95,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 103,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 382
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 110,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "later": 5,
+          "same": 171
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 88,
+        "recovered": []
+      }
+    },
+    "own": {
+      "all": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 96,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 104,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "later": 2,
+          "same": 176
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 89,
+        "recovered": []
+      },
+      "without_prior_verbatim": {
+        "changed_offsets": [
+          {
+            "after": {
+              "actual": 560,
+              "offset": 1,
+              "reference": 68
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 96,
+            "movement": "later",
+            "target": 439
+          },
+          {
+            "after": {
+              "actual": 969,
+              "offset": 1,
+              "reference": 70
+            },
+            "before": {
+              "actual": 223,
+              "offset": 0,
+              "reference": 439
+            },
+            "id": 104,
+            "movement": "later",
+            "target": 439
+          }
+        ],
+        "first_error_movement": {
+          "later": 2,
+          "same": 174
+        },
+        "lost": [],
+        "new_exact": 0,
+        "new_wins": 0,
+        "old_exact": 0,
+        "old_wins": 0,
+        "pairs": 88,
+        "recovered": []
+      }
+    }
+  }
+}

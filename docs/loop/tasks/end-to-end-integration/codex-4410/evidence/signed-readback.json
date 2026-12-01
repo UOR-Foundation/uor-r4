@@ -1,0 +1,1157 @@
+{
+  "schema": "uor-r4.4410-fact-credit-dashboard/1",
+  "adjoint_axes": [
+    "future_carry_in",
+    "carry_from_same_token_read",
+    "bound_adj",
+    "key_out_adj",
+    "value_out_adj",
+    "query_out_adj",
+    "carry_to_previous",
+    "write_gate_q15_repeated_per_quaternion",
+    "rotation_adj",
+    "carry_to_previous_before_bos_reset"
+  ],
+  "parameter_banks": [
+    "key",
+    "value",
+    "query"
+  ],
+  "parameter_slices": [
+    "key_diag_q12",
+    "key_shears_q15",
+    "value_diag_q12",
+    "value_shears_q15",
+    "query_diag_q12",
+    "query_shears_q15"
+  ],
+  "finite": {
+    "qualified": true,
+    "arithmetic": {
+      "components": 28672,
+      "nonzero_inputs_cancelled": 16,
+      "nonzero_merge_zero_keep": 29,
+      "nonzero_merge_zero_write": 1694,
+      "positive_gate_components_rounded_to_zero": 483,
+      "reset_components_discarded": 2043,
+      "saturated_merges": 0,
+      "zero_gate_components_with_credit": 1211
+    }
+  },
+  "train": {
+    "lanes": 36,
+    "all_four_reachability_strata_pass": true,
+    "by_stratum": {
+      "date/a": {
+        "lanes": 9,
+        "lanes_requested_any_write_omission": 9,
+        "lanes_requested_both_writes_omission": 9,
+        "lanes_requested_or_rival_credit": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9
+          ]
+        ]
+      },
+      "date/b": {
+        "lanes": 9,
+        "lanes_requested_any_write_omission": 9,
+        "lanes_requested_both_writes_omission": 9,
+        "lanes_requested_or_rival_credit": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9
+          ]
+        ]
+      },
+      "rank/a": {
+        "lanes": 9,
+        "lanes_requested_any_write_omission": 9,
+        "lanes_requested_both_writes_omission": 9,
+        "lanes_requested_or_rival_credit": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9
+          ]
+        ]
+      },
+      "rank/b": {
+        "lanes": 9,
+        "lanes_requested_any_write_omission": 9,
+        "lanes_requested_both_writes_omission": 9,
+        "lanes_requested_or_rival_credit": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9
+          ]
+        ]
+      }
+    },
+    "by_wording": {
+      "date/canonical/a": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "date/canonical/b": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "date/training1/a": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "date/training1/b": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "date/training2/a": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "date/training2/b": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "rank/canonical/a": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "rank/canonical/b": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "rank/training1/a": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "rank/training1/b": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "rank/training2/a": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      },
+      "rank/training2/b": {
+        "lanes": 3,
+        "lanes_requested_any_write_omission": 3,
+        "lanes_requested_both_writes_omission": 3,
+        "lanes_requested_or_rival_credit": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "lanes_requested_or_rival_omission": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    "arithmetic": {
+      "components": 4835328,
+      "nonzero_inputs_cancelled": 75316,
+      "nonzero_merge_zero_keep": 131206,
+      "nonzero_merge_zero_write": 1049831,
+      "positive_gate_components_rounded_to_zero": 653878,
+      "reset_components_discarded": 35132,
+      "saturated_merges": 0,
+      "zero_gate_components_with_credit": 395953
+    },
+    "survival": {
+      "all_source_tokens_have_credit_in_every_signed_adjoint_axis_and_parameter_bank": true,
+      "all_preterminal_positions_have_incoming_carry_credit": true,
+      "all_positions_have_gated_bound_credit": true
+    },
+    "requested": {
+      "adjoint_nonzero_word_ranges": [
+        {
+          "min": 952,
+          "max": 3964,
+          "nonzero": 36
+        },
+        {
+          "min": 901,
+          "max": 3927,
+          "nonzero": 36
+        },
+        {
+          "min": 717,
+          "max": 3377,
+          "nonzero": 36
+        },
+        {
+          "min": 456,
+          "max": 2396,
+          "nonzero": 36
+        },
+        {
+          "min": 716,
+          "max": 3390,
+          "nonzero": 36
+        },
+        {
+          "min": 249,
+          "max": 1976,
+          "nonzero": 36
+        },
+        {
+          "min": 927,
+          "max": 3960,
+          "nonzero": 36
+        },
+        {
+          "min": 928,
+          "max": 3780,
+          "nonzero": 36
+        },
+        {
+          "min": 935,
+          "max": 3984,
+          "nonzero": 36
+        },
+        {
+          "min": 927,
+          "max": 3960,
+          "nonzero": 36
+        }
+      ],
+      "signed_nonzero_parameter_word_ranges": [
+        {
+          "min": 4055,
+          "max": 5074,
+          "nonzero": 36
+        },
+        {
+          "min": 5030,
+          "max": 6097,
+          "nonzero": 36
+        },
+        {
+          "min": 2241,
+          "max": 4956,
+          "nonzero": 36
+        }
+      ],
+      "isolated_changed_word_ranges": [
+        {
+          "min": 57,
+          "max": 441,
+          "nonzero": 36
+        },
+        {
+          "min": 533,
+          "max": 3176,
+          "nonzero": 36
+        },
+        {
+          "min": 67,
+          "max": 473,
+          "nonzero": 36
+        },
+        {
+          "min": 589,
+          "max": 4136,
+          "nonzero": 36
+        },
+        {
+          "min": 17,
+          "max": 235,
+          "nonzero": 36
+        },
+        {
+          "min": 130,
+          "max": 2022,
+          "nonzero": 36
+        }
+      ],
+      "omitted_changed_word_ranges": [
+        {
+          "min": 3,
+          "max": 36,
+          "nonzero": 36
+        },
+        {
+          "min": 171,
+          "max": 825,
+          "nonzero": 36
+        },
+        {
+          "min": 3,
+          "max": 27,
+          "nonzero": 36
+        },
+        {
+          "min": 210,
+          "max": 1073,
+          "nonzero": 36
+        },
+        {
+          "min": 0,
+          "max": 21,
+          "nonzero": 32
+        },
+        {
+          "min": 25,
+          "max": 392,
+          "nonzero": 36
+        }
+      ]
+    },
+    "rival": {
+      "adjoint_nonzero_word_ranges": [
+        {
+          "min": 943,
+          "max": 3918,
+          "nonzero": 36
+        },
+        {
+          "min": 905,
+          "max": 3888,
+          "nonzero": 36
+        },
+        {
+          "min": 670,
+          "max": 3286,
+          "nonzero": 36
+        },
+        {
+          "min": 480,
+          "max": 2337,
+          "nonzero": 36
+        },
+        {
+          "min": 681,
+          "max": 3289,
+          "nonzero": 36
+        },
+        {
+          "min": 250,
+          "max": 1921,
+          "nonzero": 36
+        },
+        {
+          "min": 927,
+          "max": 3901,
+          "nonzero": 36
+        },
+        {
+          "min": 928,
+          "max": 3780,
+          "nonzero": 36
+        },
+        {
+          "min": 927,
+          "max": 3920,
+          "nonzero": 36
+        },
+        {
+          "min": 927,
+          "max": 3901,
+          "nonzero": 36
+        }
+      ],
+      "signed_nonzero_parameter_word_ranges": [
+        {
+          "min": 3991,
+          "max": 5065,
+          "nonzero": 36
+        },
+        {
+          "min": 5007,
+          "max": 6094,
+          "nonzero": 36
+        },
+        {
+          "min": 2279,
+          "max": 4953,
+          "nonzero": 36
+        }
+      ],
+      "isolated_changed_word_ranges": [
+        {
+          "min": 48,
+          "max": 389,
+          "nonzero": 36
+        },
+        {
+          "min": 455,
+          "max": 3176,
+          "nonzero": 36
+        },
+        {
+          "min": 62,
+          "max": 441,
+          "nonzero": 36
+        },
+        {
+          "min": 586,
+          "max": 4055,
+          "nonzero": 36
+        },
+        {
+          "min": 16,
+          "max": 295,
+          "nonzero": 36
+        },
+        {
+          "min": 125,
+          "max": 2128,
+          "nonzero": 36
+        }
+      ],
+      "omitted_changed_word_ranges": [
+        {
+          "min": 4,
+          "max": 31,
+          "nonzero": 36
+        },
+        {
+          "min": 182,
+          "max": 807,
+          "nonzero": 36
+        },
+        {
+          "min": 3,
+          "max": 31,
+          "nonzero": 36
+        },
+        {
+          "min": 237,
+          "max": 1109,
+          "nonzero": 36
+        },
+        {
+          "min": 0,
+          "max": 14,
+          "nonzero": 34
+        },
+        {
+          "min": 28,
+          "max": 307,
+          "nonzero": 36
+        }
+      ]
+    },
+    "batch_requested_rival_updates": {
+      "a": {
+        "gradient_nonzero": [
+          5113,
+          6135,
+          5076
+        ],
+        "isolated_update": [
+          632,
+          3797,
+          669,
+          4770,
+          451,
+          3154
+        ],
+        "omission_changes_full_update": [
+          10,
+          257,
+          11,
+          292,
+          2,
+          86
+        ]
+      },
+      "b": {
+        "gradient_nonzero": [
+          5104,
+          6128,
+          5068
+        ],
+        "isolated_update": [
+          604,
+          3812,
+          656,
+          4750,
+          472,
+          3169
+        ],
+        "omission_changes_full_update": [
+          6,
+          256,
+          5,
+          269,
+          5,
+          80
+        ]
+      },
+      "full_update": [
+        1000,
+        4086,
+        1008,
+        5115,
+        1006,
+        4089
+      ]
+    },
+    "same_target_edits": {
+      "comparisons": 12,
+      "both_spans_all_banks_changed": 12
+    }
+  },
+  "fixed": {
+    "lanes": 12,
+    "arithmetic": {
+      "components": 1569792,
+      "nonzero_inputs_cancelled": 27457,
+      "nonzero_merge_zero_keep": 48219,
+      "nonzero_merge_zero_write": 364417,
+      "positive_gate_components_rounded_to_zero": 235714,
+      "reset_components_discarded": 11594,
+      "saturated_merges": 0,
+      "zero_gate_components_with_credit": 128703
+    },
+    "survival": {
+      "all_source_tokens_have_credit_in_every_signed_adjoint_axis_and_parameter_bank": true,
+      "all_preterminal_positions_have_incoming_carry_credit": true,
+      "all_positions_have_gated_bound_credit": true
+    },
+    "requested": {
+      "adjoint_nonzero_word_ranges": [
+        {
+          "min": 953,
+          "max": 3891,
+          "nonzero": 12
+        },
+        {
+          "min": 914,
+          "max": 3829,
+          "nonzero": 12
+        },
+        {
+          "min": 729,
+          "max": 3157,
+          "nonzero": 12
+        },
+        {
+          "min": 493,
+          "max": 2248,
+          "nonzero": 12
+        },
+        {
+          "min": 732,
+          "max": 3153,
+          "nonzero": 12
+        },
+        {
+          "min": 255,
+          "max": 1593,
+          "nonzero": 12
+        },
+        {
+          "min": 927,
+          "max": 3862,
+          "nonzero": 12
+        },
+        {
+          "min": 928,
+          "max": 3780,
+          "nonzero": 12
+        },
+        {
+          "min": 935,
+          "max": 3864,
+          "nonzero": 12
+        },
+        {
+          "min": 927,
+          "max": 3862,
+          "nonzero": 12
+        }
+      ],
+      "signed_nonzero_parameter_word_ranges": [
+        {
+          "min": 4179,
+          "max": 4968,
+          "nonzero": 12
+        },
+        {
+          "min": 5184,
+          "max": 5998,
+          "nonzero": 12
+        },
+        {
+          "min": 2509,
+          "max": 4629,
+          "nonzero": 12
+        }
+      ],
+      "isolated_changed_word_ranges": [
+        {
+          "min": 75,
+          "max": 224,
+          "nonzero": 12
+        },
+        {
+          "min": 640,
+          "max": 2070,
+          "nonzero": 12
+        },
+        {
+          "min": 73,
+          "max": 243,
+          "nonzero": 12
+        },
+        {
+          "min": 805,
+          "max": 2680,
+          "nonzero": 12
+        },
+        {
+          "min": 24,
+          "max": 135,
+          "nonzero": 12
+        },
+        {
+          "min": 165,
+          "max": 1023,
+          "nonzero": 12
+        }
+      ],
+      "omitted_changed_word_ranges": [
+        {
+          "min": 3,
+          "max": 20,
+          "nonzero": 12
+        },
+        {
+          "min": 177,
+          "max": 722,
+          "nonzero": 12
+        },
+        {
+          "min": 7,
+          "max": 25,
+          "nonzero": 12
+        },
+        {
+          "min": 218,
+          "max": 1030,
+          "nonzero": 12
+        },
+        {
+          "min": 2,
+          "max": 13,
+          "nonzero": 12
+        },
+        {
+          "min": 41,
+          "max": 252,
+          "nonzero": 12
+        }
+      ]
+    },
+    "rival": {
+      "adjoint_nonzero_word_ranges": [
+        {
+          "min": 955,
+          "max": 3880,
+          "nonzero": 12
+        },
+        {
+          "min": 921,
+          "max": 3842,
+          "nonzero": 12
+        },
+        {
+          "min": 732,
+          "max": 3187,
+          "nonzero": 12
+        },
+        {
+          "min": 515,
+          "max": 2212,
+          "nonzero": 12
+        },
+        {
+          "min": 745,
+          "max": 3205,
+          "nonzero": 12
+        },
+        {
+          "min": 289,
+          "max": 1559,
+          "nonzero": 12
+        },
+        {
+          "min": 948,
+          "max": 3863,
+          "nonzero": 12
+        },
+        {
+          "min": 928,
+          "max": 3780,
+          "nonzero": 12
+        },
+        {
+          "min": 951,
+          "max": 3877,
+          "nonzero": 12
+        },
+        {
+          "min": 948,
+          "max": 3863,
+          "nonzero": 12
+        }
+      ],
+      "signed_nonzero_parameter_word_ranges": [
+        {
+          "min": 4280,
+          "max": 4967,
+          "nonzero": 12
+        },
+        {
+          "min": 5263,
+          "max": 6009,
+          "nonzero": 12
+        },
+        {
+          "min": 2643,
+          "max": 4628,
+          "nonzero": 12
+        }
+      ],
+      "isolated_changed_word_ranges": [
+        {
+          "min": 74,
+          "max": 207,
+          "nonzero": 12
+        },
+        {
+          "min": 768,
+          "max": 2004,
+          "nonzero": 12
+        },
+        {
+          "min": 106,
+          "max": 240,
+          "nonzero": 12
+        },
+        {
+          "min": 959,
+          "max": 2650,
+          "nonzero": 12
+        },
+        {
+          "min": 28,
+          "max": 128,
+          "nonzero": 12
+        },
+        {
+          "min": 193,
+          "max": 1104,
+          "nonzero": 12
+        }
+      ],
+      "omitted_changed_word_ranges": [
+        {
+          "min": 3,
+          "max": 21,
+          "nonzero": 12
+        },
+        {
+          "min": 209,
+          "max": 724,
+          "nonzero": 12
+        },
+        {
+          "min": 7,
+          "max": 31,
+          "nonzero": 12
+        },
+        {
+          "min": 259,
+          "max": 1018,
+          "nonzero": 12
+        },
+        {
+          "min": 0,
+          "max": 14,
+          "nonzero": 11
+        },
+        {
+          "min": 37,
+          "max": 286,
+          "nonzero": 12
+        }
+      ]
+    },
+    "same_target_edits": {
+      "comparisons": 8,
+      "both_spans_all_banks_changed": 8
+    },
+    "question_pairs": 6,
+    "question_pairs_both_fact_gradients_changed_all_banks": 6,
+    "question_pairs_later_b_larger_under_both_questions_all_banks": 6,
+    "boundary_shifts_b_minus_a": [
+      -6,
+      -1
+    ]
+  }
+}

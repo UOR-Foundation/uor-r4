@@ -1,0 +1,17 @@
+warning: function `orbit_snap` is never used
+    --> /mnt/plexpool/uor-r4-corpus/runs/private-4419-cross-device.4wT218nx/crates/uor-r4-integer/src/discrete_d11.rs:1852:15
+     |
+1852 | pub(crate) fn orbit_snap(block: &[i32; 8], n: usize) -> usize {
+     |               ^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `fbs_binder_summary` is never used
+    --> /mnt/plexpool/uor-r4-corpus/runs/private-4419-cross-device.4wT218nx/crates/uor-r4-integer/src/discrete_d11.rs:1899:15
+     |
+1899 | pub(crate) fn fbs_binder_summary(length: usize) -> Result<(usize, usize, u32)> {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: `uor-r4-integer` (lib) generated 2 warnings
+   Compiling uor-lexical-fit v0.1.0 (/mnt/plexpool/uor-r4-corpus/runs/private-4419-cross-device.4wT218nx/docs/loop/tasks/written-state-count-model/codex-4353/runner)
+    Finished `release` profile [optimized] target(s) in 2.64s

@@ -1,0 +1,374 @@
+panel	split	case	pair	condition	arm	elected	effective	source_verified	source_end	native_id	release_id	reference_release	release_offset	first_wrong_offset	actual	reference	stop	exact
+natural	train	1	1	stop	native		native	false	595	1	1	1	35				eos	true
+natural	train	1	1	stop	aligned	eos	eos	true	595	1	1	1	35				eos	true
+natural	train	1	1	stop	disabled	eos	eos	false	595	1	1	1	35				eos	true
+natural	train	1	1	stop	wrong	eos	eos	false	595	1	1	1	35				eos	true
+natural	train	2	1	continue	native		native	false	741	1	1	439	35	35	1	439	eos	false
+natural	train	2	1	continue	aligned	advance	advance	true	741	1	439	439	35	36	271	329	cap	false
+natural	train	2	1	continue	disabled	advance	native	false	741	1	1	439	35	35	1	439	eos	false
+natural	train	2	1	continue	wrong	advance	native	false	741	1	1	439	35	35	1	439	eos	false
+natural	train	3	2	stop	native		native	false	302	1	1	1	32				eos	true
+natural	train	3	2	stop	aligned	eos	eos	true	302	1	1	1	32				eos	true
+natural	train	3	2	stop	disabled	eos	eos	false	302	1	1	1	32				eos	true
+natural	train	3	2	stop	wrong	eos	eos	false	302	1	1	1	32				eos	true
+natural	train	4	2	continue	native		native	false	699	1	1	318	32	32	1	318	eos	false
+natural	train	4	2	continue	aligned	advance	advance	true	699	1	318	318	32	33	435	3581	cap	false
+natural	train	4	2	continue	disabled	advance	native	false	699	1	1	318	32	32	1	318	eos	false
+natural	train	4	2	continue	wrong	advance	native	false	699	1	1	318	32	32	1	318	eos	false
+natural	train	5	3	stop	native		native	false	500	1	1	1	39				eos	true
+natural	train	5	3	stop	aligned	eos	eos	true	500	1	1	1	39				eos	true
+natural	train	5	3	stop	disabled	eos	eos	false	500	1	1	1	39				eos	true
+natural	train	6	3	continue	native		native	false	511	1	1	439	39	39	1	439	eos	false
+natural	train	6	3	continue	aligned	advance	advance	true	511	1	439	439	39	40	73	80	cap	false
+natural	train	6	3	continue	disabled	advance	native	false	511	1	1	439	39	39	1	439	eos	false
+natural	train	6	3	continue	wrong	advance	native	false	511	1	1	439	39	39	1	439	eos	false
+natural	train	7	4	stop	native		native	false	441	1	1	1	32				eos	true
+natural	train	7	4	stop	aligned	eos	eos	true	441	1	1	1	32				eos	true
+natural	train	7	4	stop	disabled	eos	eos	false	441	1	1	1	32				eos	true
+natural	train	7	4	stop	wrong	eos	eos	false	441	1	1	1	32				eos	true
+natural	train	8	4	continue	native		native	false	369	1	1	287	32	32	1	287	eos	false
+natural	train	8	4	continue	aligned	advance	advance	true	369	1	287	287	32	33	3184	2469	eos	false
+natural	train	8	4	continue	disabled	advance	native	false	369	1	1	287	32	32	1	287	eos	false
+natural	train	8	4	continue	wrong	advance	native	false	369	1	1	287	32	32	1	287	eos	false
+natural	train	9	5	stop	native		native	false	863	1	1	1	42				eos	true
+natural	train	9	5	stop	aligned	eos	eos	true	863	1	1	1	42				eos	true
+natural	train	9	5	stop	disabled	eos	eos	false	863	1	1	1	42				eos	true
+natural	train	9	5	stop	wrong	eos	eos	false	863	1	1	1	42				eos	true
+natural	train	10	5	continue	native		native	false	626	1	1	971	42	42	1	971	eos	false
+natural	train	10	5	continue	aligned	advance	advance	true	626	1	971	971	42	43	275	791	cap	false
+natural	train	10	5	continue	disabled	advance	native	false	626	1	1	971	42	42	1	971	eos	false
+natural	train	10	5	continue	wrong	advance	native	false	626	1	1	971	42	42	1	971	eos	false
+natural	train	11	6	stop	native		native	false	683	1	1	1	20				eos	true
+natural	train	11	6	stop	aligned	eos	eos	true	683	1	1	1	20				eos	true
+natural	train	11	6	stop	disabled	eos	eos	false	683	1	1	1	20				eos	true
+natural	train	11	6	stop	wrong	eos	eos	false	683	1	1	1	20				eos	true
+natural	train	12	6	continue	native		native	false	369	1	1	376	20	20	1	376	eos	false
+natural	train	12	6	continue	aligned	advance	advance	true	369	1	376	376	20	21	81	91	eos	false
+natural	train	12	6	continue	disabled	advance	native	false	369	1	1	376	20	20	1	376	eos	false
+natural	train	12	6	continue	wrong	advance	native	false	369	1	1	376	20	20	1	376	eos	false
+natural	train	13	7	stop	native		native	false	406	1	1	1	26				eos	true
+natural	train	13	7	stop	aligned	eos	eos	true	406	1	1	1	26				eos	true
+natural	train	13	7	stop	disabled	eos	eos	false	406	1	1	1	26				eos	true
+natural	train	14	7	continue	native		native	false	764	1	1	955	26	26	1	955	eos	false
+natural	train	14	7	continue	aligned	advance	advance	true	764	1	955	955	26	28	514	223	cap	false
+natural	train	14	7	continue	disabled	advance	native	false	764	1	1	955	26	26	1	955	eos	false
+natural	train	15	8	stop	native		native	false	1102	1	1	1	32				eos	true
+natural	train	15	8	stop	aligned	advance	advance	true	1102	1	595	1	32	32	595	1	cap	false
+natural	train	15	8	stop	disabled	advance	native	false	1102	1	1	1	32				eos	true
+natural	train	15	8	stop	wrong	advance	native	false	1102	1	1	1	32				eos	true
+natural	train	16	8	continue	native		native	false	753	1	1	287	32	32	1	287	eos	false
+natural	train	16	8	continue	aligned	eos	eos	true	753	1	1	287	32	32	1	287	eos	false
+natural	train	16	8	continue	disabled	eos	eos	false	753	1	1	287	32	32	1	287	eos	false
+natural	train	16	8	continue	wrong	eos	eos	false	753	1	1	287	32	32	1	287	eos	false
+natural	train	17	9	stop	native		native	false	507	1	1	1	30				eos	true
+natural	train	17	9	stop	aligned	eos	eos	true	507	1	1	1	30				eos	true
+natural	train	17	9	stop	disabled	eos	eos	false	507	1	1	1	30				eos	true
+natural	train	18	9	continue	native		native	false	522	1	1	1723	30	30	1	1723	eos	false
+natural	train	18	9	continue	aligned	advance	advance	true	522	1	1723	1723	30	33	18	21	cap	false
+natural	train	18	9	continue	disabled	advance	native	false	522	1	1	1723	30	30	1	1723	eos	false
+natural	train	19	10	stop	native		native	false	299	1	1	1	29				eos	true
+natural	train	19	10	stop	aligned	eos	eos	true	299	1	1	1	29				eos	true
+natural	train	19	10	stop	disabled	eos	eos	false	299	1	1	1	29				eos	true
+natural	train	19	10	stop	wrong	eos	eos	false	299	1	1	1	29				eos	true
+natural	train	20	10	continue	native		native	false	400	1	1	935	29	29	1	935	eos	false
+natural	train	20	10	continue	aligned	advance	advance	true	400	1	935	935	29	30	71	81	cap	false
+natural	train	20	10	continue	disabled	advance	native	false	400	1	1	935	29	29	1	935	eos	false
+natural	train	20	10	continue	wrong	advance	native	false	400	1	1	935	29	29	1	935	eos	false
+natural	train	21	11	stop	native		native	false	350	1	1	1	17				eos	true
+natural	train	21	11	stop	aligned	eos	eos	true	350	1	1	1	17				eos	true
+natural	train	21	11	stop	disabled	eos	eos	false	350	1	1	1	17				eos	true
+natural	train	21	11	stop	wrong	eos	eos	false	350	1	1	1	17				eos	true
+natural	train	22	11	continue	native		native	false	293	1	1	318	17	17	1	318	eos	false
+natural	train	22	11	continue	aligned	advance	advance	true	293	1	318	318	17	18	435	280	cap	false
+natural	train	22	11	continue	disabled	advance	native	false	293	1	1	318	17	17	1	318	eos	false
+natural	train	22	11	continue	wrong	advance	native	false	293	1	1	318	17	17	1	318	eos	false
+natural	train	23	12	stop	native		native	false	853	1	1	1	38				eos	true
+natural	train	23	12	stop	aligned	eos	eos	true	853	1	1	1	38				eos	true
+natural	train	23	12	stop	disabled	eos	eos	false	853	1	1	1	38				eos	true
+natural	train	23	12	stop	wrong	eos	eos	false	853	1	1	1	38				eos	true
+natural	train	24	12	continue	native		native	false	618	1	1	287	38	38	1	287	eos	false
+natural	train	24	12	continue	aligned	advance	advance	true	618	1	287	287	38	39	3184	1572	cap	false
+natural	train	24	12	continue	disabled	advance	native	false	618	1	1	287	38	38	1	287	eos	false
+natural	train	24	12	continue	wrong	advance	native	false	618	1	1	287	38	38	1	287	eos	false
+natural	train	25	13	stop	native		native	false	764	1	1	1	33				eos	true
+natural	train	25	13	stop	aligned	eos	eos	true	764	1	1	1	33				eos	true
+natural	train	25	13	stop	disabled	eos	eos	false	764	1	1	1	33				eos	true
+natural	train	25	13	stop	wrong	eos	eos	false	764	1	1	1	33				eos	true
+natural	train	26	13	continue	native		native	false	424	1	1	287	33	33	1	287	eos	false
+natural	train	26	13	continue	aligned	advance	advance	true	424	1	287	287	33	34	3184	2055	cap	false
+natural	train	26	13	continue	disabled	advance	native	false	424	1	1	287	33	33	1	287	eos	false
+natural	train	26	13	continue	wrong	advance	native	false	424	1	1	287	33	33	1	287	eos	false
+natural	train	27	14	stop	native		native	false	342	1	1	1	30				eos	true
+natural	train	27	14	stop	aligned	advance	advance	true	342	1	287	1	30	30	287	1	eos	false
+natural	train	27	14	stop	disabled	advance	native	false	342	1	1	1	30				eos	true
+natural	train	27	14	stop	wrong	advance	native	false	342	1	1	1	30				eos	true
+natural	train	28	14	continue	native		native	false	481	201	201	287	30	30	201	287	cap	false
+natural	train	28	14	continue	aligned	advance	advance	true	481	201	287	287	30	31	3184	3152	cap	false
+natural	train	28	14	continue	disabled	advance	native	false	481	201	201	287	30	30	201	287	cap	false
+natural	train	28	14	continue	wrong	advance	native	false	481	201	201	287	30	30	201	287	cap	false
+natural	train	29	15	stop	native		native	false	523	1	1	1	18				eos	true
+natural	train	29	15	stop	aligned	eos	eos	true	523	1	1	1	18				eos	true
+natural	train	29	15	stop	disabled	eos	eos	false	523	1	1	1	18				eos	true
+natural	train	30	15	continue	native		native	false	733	1	1	2593	18	18	1	2593	eos	false
+natural	train	30	15	continue	aligned	advance	advance	true	733	1	2593	2593	18	19	272	276	cap	false
+natural	train	30	15	continue	disabled	advance	native	false	733	1	1	2593	18	18	1	2593	eos	false
+natural	train	31	16	stop	native		native	false	407	1	1	1	29				eos	true
+natural	train	31	16	stop	aligned	eos	eos	true	407	1	1	1	29				eos	true
+natural	train	31	16	stop	disabled	eos	eos	false	407	1	1	1	29				eos	true
+natural	train	31	16	stop	wrong	eos	eos	false	407	1	1	1	29				eos	true
+natural	train	32	16	continue	native		native	false	349	1	1	301	29	29	1	301	eos	false
+natural	train	32	16	continue	aligned	advance	advance	true	349	1	301	301	29	30	91	300	cap	false
+natural	train	32	16	continue	disabled	advance	native	false	349	1	1	301	29	29	1	301	eos	false
+natural	train	32	16	continue	wrong	advance	native	false	349	1	1	301	29	29	1	301	eos	false
+natural	train	33	17	stop	native		native	false	291	1	1	1	27				eos	true
+natural	train	33	17	stop	aligned	eos	eos	true	291	1	1	1	27				eos	true
+natural	train	33	17	stop	disabled	eos	eos	false	291	1	1	1	27				eos	true
+natural	train	34	17	continue	native		native	false	868	1	1	1155	27	27	1	1155	eos	false
+natural	train	34	17	continue	aligned	advance	advance	true	868	1	1155	1155	27	28	303	791	cap	false
+natural	train	34	17	continue	disabled	advance	native	false	868	1	1	1155	27	27	1	1155	eos	false
+natural	train	35	18	stop	native		native	false	294	1	1	1	38				eos	true
+natural	train	35	18	stop	aligned	eos	eos	true	294	1	1	1	38				eos	true
+natural	train	35	18	stop	disabled	eos	eos	false	294	1	1	1	38				eos	true
+natural	train	36	18	continue	native		native	false	1031	1	1	318	38	38	1	318	eos	false
+natural	train	36	18	continue	aligned	advance	advance	true	1031	1	318	318	38	39	435	1611	cap	false
+natural	train	36	18	continue	disabled	advance	native	false	1031	1	1	318	38	38	1	318	eos	false
+natural	train	36	18	continue	wrong	advance	native	false	1031	1	1	318	38	38	1	318	eos	false
+natural	train	37	19	stop	native		native	false	616	1	1	1	37				eos	true
+natural	train	37	19	stop	aligned	eos	eos	true	616	1	1	1	37				eos	true
+natural	train	37	19	stop	disabled	eos	eos	false	616	1	1	1	37				eos	true
+natural	train	38	19	continue	native		native	false	663	1	1	1271	37	37	1	1271	eos	false
+natural	train	38	19	continue	aligned	eos	eos	true	663	1	1	1271	37	37	1	1271	eos	false
+natural	train	38	19	continue	disabled	eos	eos	false	663	1	1	1271	37	37	1	1271	eos	false
+natural	train	38	19	continue	wrong	eos	eos	false	663	1	1	1271	37	37	1	1271	eos	false
+natural	train	39	20	stop	native		native	false	672	1	1	1	30				eos	true
+natural	train	39	20	stop	aligned	eos	eos	true	672	1	1	1	30				eos	true
+natural	train	39	20	stop	disabled	eos	eos	false	672	1	1	1	30				eos	true
+natural	train	39	20	stop	wrong	eos	eos	false	672	1	1	1	30				eos	true
+natural	train	40	20	continue	native		native	false	783	1	1	287	30	30	1	287	eos	false
+natural	train	40	20	continue	aligned	advance	advance	true	783	1	287	287	30	31	273	810	cap	false
+natural	train	40	20	continue	disabled	advance	native	false	783	1	1	287	30	30	1	287	eos	false
+natural	train	40	20	continue	wrong	advance	native	false	783	1	1	287	30	30	1	287	eos	false
+natural	train	41	21	stop	native		native	false	1187	1	1	1	38				eos	true
+natural	train	41	21	stop	aligned	advance	advance	true	1187	1	1510	1	38	38	1510	1	cap	false
+natural	train	41	21	stop	disabled	advance	native	false	1187	1	1	1	38				eos	true
+natural	train	42	21	continue	native		native	false	660	1	1	287	38	38	1	287	eos	false
+natural	train	42	21	continue	aligned	advance	advance	true	660	1	287	287	38	39	3184	1103	eos	false
+natural	train	42	21	continue	disabled	advance	native	false	660	1	1	287	38	38	1	287	eos	false
+natural	train	42	21	continue	wrong	advance	native	false	660	1	1	287	38	38	1	287	eos	false
+natural	train	43	22	stop	native		native	false	1051	1	1	1	41				eos	true
+natural	train	43	22	stop	aligned	advance	advance	true	1051	1	376	1	41	41	376	1	eos	false
+natural	train	43	22	stop	disabled	advance	native	false	1051	1	1	1	41				eos	true
+natural	train	44	22	continue	native		native	false	1016	1	1	809	41	41	1	809	eos	false
+natural	train	44	22	continue	aligned	advance	advance	true	1016	1	809	809	41	42	290	1614	cap	false
+natural	train	44	22	continue	disabled	advance	native	false	1016	1	1	809	41	41	1	809	eos	false
+natural	train	44	22	continue	wrong	advance	native	false	1016	1	1	809	41	41	1	809	eos	false
+natural	train	45	23	stop	native		native	false	917	1	1	1	18				eos	true
+natural	train	45	23	stop	aligned	eos	eos	true	917	1	1	1	18				eos	true
+natural	train	45	23	stop	disabled	eos	eos	false	917	1	1	1	18				eos	true
+natural	train	45	23	stop	wrong	eos	eos	false	917	1	1	1	18				eos	true
+natural	train	46	23	continue	native		native	false	865	1	1	1336	18	18	1	1336	eos	false
+natural	train	46	23	continue	aligned	eos	eos	true	865	1	1	1336	18	18	1	1336	eos	false
+natural	train	46	23	continue	disabled	eos	eos	false	865	1	1	1336	18	18	1	1336	eos	false
+natural	train	47	24	stop	native		native	false	837	1	1	1	28				eos	true
+natural	train	47	24	stop	aligned	eos	eos	true	837	1	1	1	28				eos	true
+natural	train	47	24	stop	disabled	eos	eos	false	837	1	1	1	28				eos	true
+natural	train	47	24	stop	wrong	eos	eos	false	837	1	1	1	28				eos	true
+natural	train	48	24	continue	native		native	false	655	1	1	301	28	28	1	301	eos	false
+natural	train	48	24	continue	aligned	advance	advance	true	655	1	301	301	28	29	91	272	eos	false
+natural	train	48	24	continue	disabled	advance	native	false	655	1	1	301	28	28	1	301	eos	false
+natural	train	48	24	continue	wrong	advance	native	false	655	1	1	301	28	28	1	301	eos	false
+natural	reserved_from_public_train	49	25	stop	native		native	false	870	1	1	1	39				eos	true
+natural	reserved_from_public_train	49	25	stop	aligned	advance	advance	true	870	1	1336	1	39	39	1336	1	cap	false
+natural	reserved_from_public_train	49	25	stop	disabled	advance	native	false	870	1	1	1	39				eos	true
+natural	reserved_from_public_train	49	25	stop	exchanged	eos	eos	true	870	1	1	1	39				eos	true
+natural	reserved_from_public_train	50	25	continue	native		native	false	1127	201	201	2440	39	39	201	2440	eos	false
+natural	reserved_from_public_train	50	25	continue	aligned	eos	eos	true	1127	201	1	2440	39	39	1	2440	eos	false
+natural	reserved_from_public_train	50	25	continue	disabled	eos	eos	false	1127	201	1	2440	39	39	1	2440	eos	false
+natural	reserved_from_public_train	50	25	continue	exchanged	advance	advance	true	1127	201	2440	2440	39	40	290	813	cap	false
+natural	reserved_from_public_train	51	26	stop	native		native	false	624	1	1	1	20				eos	true
+natural	reserved_from_public_train	51	26	stop	aligned	eos	eos	true	624	1	1	1	20				eos	true
+natural	reserved_from_public_train	51	26	stop	disabled	eos	eos	false	624	1	1	1	20				eos	true
+natural	reserved_from_public_train	51	26	stop	exchanged	advance	advance	true	624	1	379	1	20	20	379	1	cap	false
+natural	reserved_from_public_train	51	26	stop	wrong	eos	eos	false	624	1	1	1	20				eos	true
+natural	reserved_from_public_train	52	26	continue	native		native	false	753	1	1	344	20	20	1	344	eos	false
+natural	reserved_from_public_train	52	26	continue	aligned	eos	eos	true	753	1	1	344	20	20	1	344	eos	false
+natural	reserved_from_public_train	52	26	continue	disabled	eos	eos	false	753	1	1	344	20	20	1	344	eos	false
+natural	reserved_from_public_train	52	26	continue	exchanged	advance	advance	true	753	1	344	344	20	22	16	269	eos	false
+natural	reserved_from_public_train	52	26	continue	wrong	eos	eos	false	753	1	1	344	20	20	1	344	eos	false
+natural	reserved_from_public_train	53	27	stop	native		native	false	399	1	1	1	25				eos	true
+natural	reserved_from_public_train	53	27	stop	aligned	eos	eos	true	399	1	1	1	25				eos	true
+natural	reserved_from_public_train	53	27	stop	disabled	eos	eos	false	399	1	1	1	25				eos	true
+natural	reserved_from_public_train	53	27	stop	exchanged	advance	advance	true	399	1	376	1	25	25	376	1	cap	false
+natural	reserved_from_public_train	54	27	continue	native		native	false	782	1	1	341	25	25	1	341	eos	false
+natural	reserved_from_public_train	54	27	continue	aligned	eos	eos	true	782	1	1	341	25	25	1	341	eos	false
+natural	reserved_from_public_train	54	27	continue	disabled	eos	eos	false	782	1	1	341	25	25	1	341	eos	false
+natural	reserved_from_public_train	54	27	continue	exchanged	advance	advance	true	782	1	341	341	25	27	265	1477	eos	false
+natural	reserved_from_public_train	55	28	stop	native		native	false	687	1	1	1	27				eos	true
+natural	reserved_from_public_train	55	28	stop	aligned	eos	eos	true	687	1	1	1	27				eos	true
+natural	reserved_from_public_train	55	28	stop	disabled	eos	eos	false	687	1	1	1	27				eos	true
+natural	reserved_from_public_train	55	28	stop	exchanged	advance	advance	true	687	1	318	1	27	27	318	1	cap	false
+natural	reserved_from_public_train	55	28	stop	wrong	eos	eos	false	687	1	1	1	27				eos	true
+natural	reserved_from_public_train	56	28	continue	native		native	false	795	1	1	287	27	27	1	287	eos	false
+natural	reserved_from_public_train	56	28	continue	aligned	eos	eos	true	795	1	1	287	27	27	1	287	eos	false
+natural	reserved_from_public_train	56	28	continue	disabled	eos	eos	false	795	1	1	287	27	27	1	287	eos	false
+natural	reserved_from_public_train	56	28	continue	exchanged	advance	advance	true	795	1	287	287	27	28	3184	554	eos	false
+natural	reserved_from_public_train	56	28	continue	wrong	eos	eos	false	795	1	1	287	27	27	1	287	eos	false
+natural	reserved_from_public_train	57	29	stop	native		native	false	643	1	1	1	44				eos	true
+natural	reserved_from_public_train	57	29	stop	aligned	advance	advance	true	643	1	935	1	44	44	935	1	cap	false
+natural	reserved_from_public_train	57	29	stop	disabled	advance	native	false	643	1	1	1	44				eos	true
+natural	reserved_from_public_train	57	29	stop	exchanged	eos	eos	true	643	1	1	1	44				eos	true
+natural	reserved_from_public_train	57	29	stop	wrong	advance	native	false	643	1	1	1	44				eos	true
+natural	reserved_from_public_train	58	29	continue	native		native	false	492	201	201	287	44	44	201	287	cap	false
+natural	reserved_from_public_train	58	29	continue	aligned	advance	advance	true	492	201	287	287	44	45	273	1205	eos	false
+natural	reserved_from_public_train	58	29	continue	disabled	advance	native	false	492	201	201	287	44	44	201	287	cap	false
+natural	reserved_from_public_train	58	29	continue	exchanged	eos	eos	true	492	201	1	287	44	44	1	287	eos	false
+natural	reserved_from_public_train	58	29	continue	wrong	advance	native	false	492	201	201	287	44	44	201	287	cap	false
+natural	reserved_from_public_train	59	30	stop	native		native	false	784	1	1	1	20				eos	true
+natural	reserved_from_public_train	59	30	stop	aligned	advance	advance	true	784	1	314	1	20	20	314	1	cap	false
+natural	reserved_from_public_train	59	30	stop	disabled	advance	native	false	784	1	1	1	20				eos	true
+natural	reserved_from_public_train	59	30	stop	exchanged	eos	eos	true	784	1	1	1	20				eos	true
+natural	reserved_from_public_train	59	30	stop	wrong	advance	native	false	784	1	1	1	20				eos	true
+natural	reserved_from_public_train	60	30	continue	native		native	false	895	1	1	427	20	20	1	427	eos	false
+natural	reserved_from_public_train	60	30	continue	aligned	advance	advance	true	895	1	427	427	20	21	285	268	cap	false
+natural	reserved_from_public_train	60	30	continue	disabled	advance	native	false	895	1	1	427	20	20	1	427	eos	false
+natural	reserved_from_public_train	60	30	continue	exchanged	eos	eos	true	895	1	1	427	20	20	1	427	eos	false
+natural	reserved_from_public_train	61	31	stop	native		native	false	705	1	1	1	28				eos	true
+natural	reserved_from_public_train	61	31	stop	aligned	eos	eos	true	705	1	1	1	28				eos	true
+natural	reserved_from_public_train	61	31	stop	disabled	eos	eos	false	705	1	1	1	28				eos	true
+natural	reserved_from_public_train	61	31	stop	exchanged	advance	advance	true	705	1	955	1	28	28	955	1	cap	false
+natural	reserved_from_public_train	61	31	stop	wrong	eos	eos	false	705	1	1	1	28				eos	true
+natural	reserved_from_public_train	62	31	continue	native		native	false	222	1	1	273	28	28	1	273	eos	false
+natural	reserved_from_public_train	62	31	continue	aligned	advance	advance	true	222	1	273	273	28	29	357	529	cap	false
+natural	reserved_from_public_train	62	31	continue	disabled	advance	native	false	222	1	1	273	28	28	1	273	eos	false
+natural	reserved_from_public_train	62	31	continue	exchanged	eos	eos	true	222	1	1	273	28	28	1	273	eos	false
+natural	reserved_from_public_train	62	31	continue	wrong	advance	native	false	222	1	1	273	28	28	1	273	eos	false
+natural	reserved_from_public_train	63	32	stop	native		native	false	407	1	1	1	20				eos	true
+natural	reserved_from_public_train	63	32	stop	aligned	advance	advance	true	407	1	314	1	20	20	314	1	cap	false
+natural	reserved_from_public_train	63	32	stop	disabled	advance	native	false	407	1	1	1	20				eos	true
+natural	reserved_from_public_train	63	32	stop	exchanged	eos	eos	true	407	1	1	1	20				eos	true
+natural	reserved_from_public_train	63	32	stop	wrong	advance	native	false	407	1	1	1	20				eos	true
+natural	reserved_from_public_train	64	32	continue	native		native	false	754	1	1	376	20	20	1	376	eos	false
+natural	reserved_from_public_train	64	32	continue	aligned	eos	eos	true	754	1	1	376	20	20	1	376	eos	false
+natural	reserved_from_public_train	64	32	continue	disabled	eos	eos	false	754	1	1	376	20	20	1	376	eos	false
+natural	reserved_from_public_train	64	32	continue	exchanged	advance	advance	true	754	1	376	376	20	21	71	91	eos	false
+natural	reserved_from_public_train	64	32	continue	wrong	eos	eos	false	754	1	1	376	20	20	1	376	eos	false
+natural	reserved_from_public_train	65	33	stop	native		native	false	317	1	1	1	17				eos	true
+natural	reserved_from_public_train	65	33	stop	aligned	advance	advance	true	317	1	955	1	17	17	955	1	eos	false
+natural	reserved_from_public_train	65	33	stop	disabled	advance	native	false	317	1	1	1	17				eos	true
+natural	reserved_from_public_train	65	33	stop	exchanged	eos	eos	true	317	1	1	1	17				eos	true
+natural	reserved_from_public_train	66	33	continue	native		native	false	565	1	1	287	17	17	1	287	eos	false
+natural	reserved_from_public_train	66	33	continue	aligned	advance	advance	true	565	1	287	287	17	18	273	259	cap	false
+natural	reserved_from_public_train	66	33	continue	disabled	advance	native	false	565	1	1	287	17	17	1	287	eos	false
+natural	reserved_from_public_train	66	33	continue	exchanged	eos	eos	true	565	1	1	287	17	17	1	287	eos	false
+natural	reserved_from_public_train	66	33	continue	wrong	advance	native	false	565	1	1	287	17	17	1	287	eos	false
+natural	reserved_from_public_train	67	34	stop	native		native	false	502	1	1	1	38				eos	true
+natural	reserved_from_public_train	67	34	stop	aligned	advance	advance	true	502	1	1692	1	38	38	1692	1	cap	false
+natural	reserved_from_public_train	67	34	stop	disabled	advance	native	false	502	1	1	1	38				eos	true
+natural	reserved_from_public_train	67	34	stop	exchanged	eos	eos	true	502	1	1	1	38				eos	true
+natural	reserved_from_public_train	68	34	continue	native		native	false	446	1	1	955	38	38	1	955	eos	false
+natural	reserved_from_public_train	68	34	continue	aligned	advance	advance	true	446	1	955	955	38	39	265	223	eos	false
+natural	reserved_from_public_train	68	34	continue	disabled	advance	native	false	446	1	1	955	38	38	1	955	eos	false
+natural	reserved_from_public_train	68	34	continue	exchanged	eos	eos	true	446	1	1	955	38	38	1	955	eos	false
+natural	reserved_from_public_train	68	34	continue	wrong	advance	native	false	446	1	1	955	38	38	1	955	eos	false
+natural	reserved_from_public_train	69	35	stop	native		native	false	988	1	1	1	35				eos	true
+natural	reserved_from_public_train	69	35	stop	aligned	advance	advance	true	988	1	3024	1	35	35	3024	1	cap	false
+natural	reserved_from_public_train	69	35	stop	disabled	advance	native	false	988	1	1	1	35				eos	true
+natural	reserved_from_public_train	69	35	stop	exchanged	eos	eos	true	988	1	1	1	35				eos	true
+natural	reserved_from_public_train	70	35	continue	native		native	false	1040	1	1	427	35	35	1	427	eos	false
+natural	reserved_from_public_train	70	35	continue	aligned	advance	advance	true	1040	1	427	427	35	37	265	634	cap	false
+natural	reserved_from_public_train	70	35	continue	disabled	advance	native	false	1040	1	1	427	35	35	1	427	eos	false
+natural	reserved_from_public_train	70	35	continue	exchanged	eos	eos	true	1040	1	1	427	35	35	1	427	eos	false
+natural	reserved_from_public_train	71	36	stop	native		native	false	460	1	1	1	33				eos	true
+natural	reserved_from_public_train	71	36	stop	aligned	advance	advance	true	460	1	955	1	33	33	955	1	eos	false
+natural	reserved_from_public_train	71	36	stop	disabled	advance	native	false	460	1	1	1	33				eos	true
+natural	reserved_from_public_train	71	36	stop	exchanged	eos	eos	true	460	1	1	1	33				eos	true
+natural	reserved_from_public_train	71	36	stop	wrong	advance	native	false	460	1	1	1	33				eos	true
+natural	reserved_from_public_train	72	36	continue	native		native	false	330	1	1	287	33	33	1	287	eos	false
+natural	reserved_from_public_train	72	36	continue	aligned	eos	eos	true	330	1	1	287	33	33	1	287	eos	false
+natural	reserved_from_public_train	72	36	continue	disabled	eos	eos	false	330	1	1	287	33	33	1	287	eos	false
+natural	reserved_from_public_train	72	36	continue	exchanged	advance	advance	true	330	1	287	287	33	34	273	315	eos	false
+natural	reserved_from_public_train	72	36	continue	wrong	eos	eos	false	330	1	1	287	33	33	1	287	eos	false
+explicit	explicit	1	1	stop	native		native	false	21	1	1	1	12				eos	true
+explicit	explicit	1	1	stop	aligned	eos	eos	true	21	1	1	1	12				eos	true
+explicit	explicit	1	1	stop	disabled	eos	eos	false	21	1	1	1	12				eos	true
+explicit	explicit	2	1	continue	native		native	false	21	1	1	439	12	12	1	439	eos	false
+explicit	explicit	2	1	continue	aligned	eos	eos	true	21	1	1	439	12	12	1	439	eos	false
+explicit	explicit	2	1	continue	disabled	eos	eos	false	21	1	1	439	12	12	1	439	eos	false
+explicit	explicit	3	2	stop	native		native	false	24	1	1	1	12				eos	true
+explicit	explicit	3	2	stop	aligned	eos	eos	true	24	1	1	1	12				eos	true
+explicit	explicit	3	2	stop	disabled	eos	eos	false	24	1	1	1	12				eos	true
+explicit	explicit	4	2	continue	native		native	false	24	1	1	439	12	12	1	439	eos	false
+explicit	explicit	4	2	continue	aligned	eos	eos	true	24	1	1	439	12	12	1	439	eos	false
+explicit	explicit	4	2	continue	disabled	eos	eos	false	24	1	1	439	12	12	1	439	eos	false
+explicit	explicit	5	3	stop	native		native	false	21	1	1	1	12				eos	true
+explicit	explicit	5	3	stop	aligned	eos	eos	true	21	1	1	1	12				eos	true
+explicit	explicit	5	3	stop	disabled	eos	eos	false	21	1	1	1	12				eos	true
+explicit	explicit	6	3	continue	native		native	false	21	1	1	439	12	12	1	439	eos	false
+explicit	explicit	6	3	continue	aligned	eos	eos	true	21	1	1	439	12	12	1	439	eos	false
+explicit	explicit	6	3	continue	disabled	eos	eos	false	21	1	1	439	12	12	1	439	eos	false
+explicit	explicit	7	4	stop	native		native	false	24	1	1	1	12				eos	true
+explicit	explicit	7	4	stop	aligned	eos	eos	true	24	1	1	1	12				eos	true
+explicit	explicit	7	4	stop	disabled	eos	eos	false	24	1	1	1	12				eos	true
+explicit	explicit	8	4	continue	native		native	false	24	1	1	439	12	12	1	439	eos	false
+explicit	explicit	8	4	continue	aligned	eos	eos	true	24	1	1	439	12	12	1	439	eos	false
+explicit	explicit	8	4	continue	disabled	eos	eos	false	24	1	1	439	12	12	1	439	eos	false
+explicit	explicit	9	5	stop	native		native	false	22	1	1	1	13				eos	true
+explicit	explicit	9	5	stop	aligned	advance	advance	true	22	1	598	1	13	13	598	1	cap	false
+explicit	explicit	9	5	stop	disabled	advance	native	false	22	1	1	1	13				eos	true
+explicit	explicit	10	5	continue	native		native	false	22	1	1	598	13	13	1	598	eos	false
+explicit	explicit	10	5	continue	aligned	advance	advance	true	22	1	598	598	13	14	306	275	eos	false
+explicit	explicit	10	5	continue	disabled	advance	native	false	22	1	1	598	13	13	1	598	eos	false
+explicit	explicit	11	6	stop	native		native	false	25	1	1	1	13				eos	true
+explicit	explicit	11	6	stop	aligned	advance	advance	true	25	1	598	1	13	13	598	1	cap	false
+explicit	explicit	11	6	stop	disabled	advance	native	false	25	1	1	1	13				eos	true
+explicit	explicit	12	6	continue	native		native	false	25	1	1	598	13	13	1	598	eos	false
+explicit	explicit	12	6	continue	aligned	advance	advance	true	25	1	598	598	13	14	306	275	cap	false
+explicit	explicit	12	6	continue	disabled	advance	native	false	25	1	1	598	13	13	1	598	eos	false
+explicit	explicit	13	7	stop	native		native	false	21	1	1	1	12				eos	true
+explicit	explicit	13	7	stop	aligned	eos	eos	true	21	1	1	1	12				eos	true
+explicit	explicit	13	7	stop	disabled	eos	eos	false	21	1	1	1	12				eos	true
+explicit	explicit	14	7	continue	native		native	false	21	1	1	841	12	12	1	841	eos	false
+explicit	explicit	14	7	continue	aligned	eos	eos	true	21	1	1	841	12	12	1	841	eos	false
+explicit	explicit	14	7	continue	disabled	eos	eos	false	21	1	1	841	12	12	1	841	eos	false
+explicit	explicit	15	8	stop	native		native	false	24	1	1	1	12				eos	true
+explicit	explicit	15	8	stop	aligned	eos	eos	true	24	1	1	1	12				eos	true
+explicit	explicit	15	8	stop	disabled	eos	eos	false	24	1	1	1	12				eos	true
+explicit	explicit	16	8	continue	native		native	false	24	1	1	841	12	12	1	841	eos	false
+explicit	explicit	16	8	continue	aligned	eos	eos	true	24	1	1	841	12	12	1	841	eos	false
+explicit	explicit	16	8	continue	disabled	eos	eos	false	24	1	1	841	12	12	1	841	eos	false
+previous	previous	1	1	stop	native		native	false	692	1	1	1	28				eos	true
+previous	previous	1	1	stop	aligned	advance	advance	true	692	1	2392	1	28	28	2392	1	eos	false
+previous	previous	1	1	stop	disabled	advance	native	false	692	1	1	1	28				eos	true
+previous	previous	2	1	continue	native		native	false	692	1	1	2392	28	28	1	2392	eos	false
+previous	previous	2	1	continue	aligned	advance	advance	true	692	1	2392	2392	28	30	273	436	eos	false
+previous	previous	2	1	continue	disabled	advance	native	false	692	1	1	2392	28	28	1	2392	eos	false
+previous	previous	3	2	stop	native		native	false	3261	1	1	1	24				eos	true
+previous	previous	3	2	stop	aligned	eos	eos	true	3261	1	1	1	24				eos	true
+previous	previous	3	2	stop	disabled	eos	eos	false	3261	1	1	1	24				eos	true
+previous	previous	4	2	continue	native		native	false	3261	1	1	809	24	24	1	809	eos	false
+previous	previous	4	2	continue	aligned	eos	eos	true	3261	1	1	809	24	24	1	809	eos	false
+previous	previous	4	2	continue	disabled	eos	eos	false	3261	1	1	809	24	24	1	809	eos	false
+previous	previous	5	3	stop	native		native	false	417	1	1	1	26				eos	true
+previous	previous	5	3	stop	aligned	eos	eos	true	417	1	1	1	26				eos	true
+previous	previous	5	3	stop	disabled	eos	eos	false	417	1	1	1	26				eos	true
+previous	previous	6	3	continue	native		native	false	417	1	1	2771	26	26	1	2771	eos	false
+previous	previous	6	3	continue	aligned	eos	eos	true	417	1	1	2771	26	26	1	2771	eos	false
+previous	previous	6	3	continue	disabled	eos	eos	false	417	1	1	2771	26	26	1	2771	eos	false
+previous	previous	7	4	stop	native		native	false	568	201	201	1	32	32	201	1	eos	false
+previous	previous	7	4	stop	aligned	advance	advance	true	568	201	2999	1	32	32	2999	1	eos	false
+previous	previous	7	4	stop	disabled	advance	native	false	568	201	201	1	32	32	201	1	eos	false
+previous	previous	8	4	continue	native		native	false	568	201	201	2999	32	32	201	2999	cap	false
+previous	previous	8	4	continue	aligned	advance	advance	true	568	201	2999	2999	32	33	265	604	eos	false
+previous	previous	8	4	continue	disabled	advance	native	false	568	201	201	2999	32	32	201	2999	cap	false
+previous	previous	9	5	stop	native		native	false	758	1	1	1	33				eos	true
+previous	previous	9	5	stop	aligned	advance	advance	true	758	1	341	1	33	33	341	1	cap	false
+previous	previous	9	5	stop	disabled	advance	native	false	758	1	1	1	33				eos	true
+previous	previous	10	5	continue	native		native	false	758	1	1	341	33	33	1	341	eos	false
+previous	previous	10	5	continue	aligned	advance	advance	true	758	1	341	341	33	34	315	457	cap	false
+previous	previous	10	5	continue	disabled	advance	native	false	758	1	1	341	33	33	1	341	eos	false
+previous	previous	11	6	stop	native		native	false	468	1	1	1	37				eos	true
+previous	previous	11	6	stop	aligned	advance	advance	true	468	1	379	1	37	37	379	1	cap	false
+previous	previous	11	6	stop	disabled	advance	native	false	468	1	1	1	37				eos	true
+previous	previous	12	6	continue	native		native	false	468	1	1	379	37	37	1	379	eos	false
+previous	previous	12	6	continue	aligned	advance	advance	true	468	1	379	379	37	38	291	487	eos	false
+previous	previous	12	6	continue	disabled	advance	native	false	468	1	1	379	37	37	1	379	eos	false

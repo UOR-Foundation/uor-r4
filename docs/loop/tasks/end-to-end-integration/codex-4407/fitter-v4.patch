@@ -1,0 +1,225 @@
+diff --git a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/build.rs b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/build.rs
+index 8e404ff..4e790f5 100644
+--- a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/build.rs
++++ b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/build.rs
+@@ -2,6 +2,7 @@ use std::{env, path::PathBuf, process::Command};
+ 
+ fn main() {
+     println!("cargo:rerun-if-changed=kernel/fit.cu");
++    println!("cargo:rerun-if-changed=kernel/integer_division.cuh");
+     println!("cargo:rerun-if-env-changed=NVCC");
+     if env::var_os("CARGO_FEATURE_CUDA").is_none() {
+         return;
+diff --git a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/fit.cu b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/fit.cu
+index c744db6..3e503bd 100644
+--- a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/fit.cu
++++ b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/fit.cu
+@@ -1,10 +1,9 @@
+-#include <stdint.h>
++#include "integer_division.cuh"
+ 
+ using i64 = long long;
+ constexpr int width = 64;
+ constexpr int threads = 128;
+ constexpr int margin = 8;
+-constexpr int max_scale = 64;
+ constexpr int record_words = 14;
+ 
+ __device__ int score_q15(i64 raw, int shift, int clamp) {
+@@ -78,13 +77,7 @@ extern "C" __global__ void fit_target(
+         // Ceil the ideal step based on raw dot movement, then round each
+         // coordinate independently and measure the exact predicted movement.
+         i64 wanted = i64(deficit) * (1LL << shift);
+-        i64 denominator = 2 * norm;
+-        scale = 0;
+-        if (norm) {
+-            i64 cap_movement = (denominator * max_scale) / h_peak;
+-            scale = wanted >= cap_movement ? max_scale
+-                : int((wanted * h_peak + denominator - 1) / denominator);
+-        }
++        scale = answer_scale(uint64_t(wanted), uint64_t(2 * norm), h_peak);
+     }
+     __syncthreads();
+ 
+@@ -94,7 +87,7 @@ extern "C" __global__ void fit_target(
+     if (scale > 0) {
+         for (int d = lane; d < dim; d += threads) {
+             int coordinate = h[d];
+-            int magnitude = (scale * abs(coordinate) + h_peak / 2) / h_peak;
++            int magnitude = answer_magnitude(scale, abs(coordinate), h_peak);
+             int capacity = coordinate >= 0
+                 ? min(32767 - positive[d], negative[d] + 32767)
+                 : min(positive[d] + 32767, 32767 - negative[d]);
+diff --git a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/integer_division.cuh b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/integer_division.cuh
+new file mode 100644
+index 0000000..2f209a4
+--- /dev/null
++++ b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/integer_division.cuh
+@@ -0,0 +1,47 @@
++#pragma once
++
++#include <stdint.h>
++
++#ifdef __CUDACC__
++#define FIT_INLINE __device__ __forceinline__
++#else
++#define FIT_INLINE inline
++#endif
++
++// Same unsigned restoring division as butterfly_kernels_v4.cu.
++FIT_INLINE uint64_t div_u64_nodiv(uint64_t num, uint64_t den) {
++    if (den == 0 || num < den) return 0;
++    if (den == 1) return num;
++#ifdef __CUDACC__
++    int shift = __clzll(den) - __clzll(num);
++#else
++    int shift = __builtin_clzll(den) - __builtin_clzll(num);
++#endif
++    uint64_t divisor = den << shift;
++    uint64_t quotient = 0;
++    for (; shift >= 0; --shift) {
++        quotient <<= 1;
++        if (num >= divisor) {
++            num -= divisor;
++            quotient |= 1;
++        }
++        divisor >>= 1;
++    }
++    return quotient;
++}
++
++FIT_INLINE int answer_scale(uint64_t wanted, uint64_t twice_norm, int peak) {
++    constexpr uint64_t max_scale = 64;
++    if (twice_norm == 0) return 0;
++    const uint64_t capacity = twice_norm * max_scale;
++    const uint64_t cap_movement = div_u64_nodiv(capacity, uint64_t(peak));
++    if (wanted >= cap_movement) return int(max_scale);
++    return int(div_u64_nodiv(wanted * uint64_t(peak) + twice_norm - 1, twice_norm));
++}
++
++FIT_INLINE int answer_magnitude(int scale, int coordinate_abs, int peak) {
++    return int(div_u64_nodiv(
++        uint64_t(scale * coordinate_abs + (peak >> 1)), uint64_t(peak)));
++}
++
++#undef FIT_INLINE
+diff --git a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/integer_division_test.cpp b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/integer_division_test.cpp
+new file mode 100644
+index 0000000..9387dbf
+--- /dev/null
++++ b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/integer_division_test.cpp
+@@ -0,0 +1,36 @@
++#include "integer_division.cuh"
++#include <assert.h>
++#include <stdio.h>
++#include <initializer_list>
++
++
++int main() {
++    for (uint64_t a = 0; a <= 1024; ++a)
++        for (uint64_t b = 1; b <= 1024; ++b)
++            assert(div_u64_nodiv(a, b) == a / b);
++    assert(div_u64_nodiv(UINT64_MAX, 1) == UINT64_MAX);
++    assert(div_u64_nodiv(UINT64_MAX, 1ULL << 63) == 1);
++    assert(div_u64_nodiv(UINT64_MAX, UINT64_MAX) == 1);
++    assert(answer_scale(0, 0, 0) == 0);
++    uint64_t state = 4406;
++    for (int i = 0; i < 100000; ++i) {
++        state ^= state << 13;
++        state ^= state >> 7;
++        state ^= state << 17;
++        int peak = 1 + int(state & ((1 << 22) - 1));
++        int active = 1 + int((state >> 22) & 1023);
++        const uint64_t d = 2 * uint64_t(peak) * peak * active;
++        const uint64_t cap = (d * 64) / peak;
++        for (uint64_t wanted : {0ULL, 1ULL, cap - 1ULL, cap + 0ULL, cap + 1ULL, (1ULL << 43)}) {
++            int expected = wanted >= cap ? 64 : int((wanted * peak + d - 1) / d);
++            assert(answer_scale(wanted, d, peak) == expected);
++        }
++        for (int scale : {1, 2, 63, 64}) {
++            int coord = int((state >> 32) % (1 + uint64_t(peak)));
++            int expected = (scale * coord + peak / 2) / peak;
++            assert(answer_magnitude(scale, coord, peak) == expected);
++            assert(answer_magnitude(scale, peak, peak) == scale);
++        }
++    }
++    puts("integer division finite: passed");
++}
+diff --git a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/scan_sm89.sh b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/scan_sm89.sh
+new file mode 100755
+index 0000000..8211cbd
+--- /dev/null
++++ b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/kernel/scan_sm89.sh
+@@ -0,0 +1,59 @@
++#!/usr/bin/env bash
++set -euo pipefail
++[[ $# == 2 ]] || { echo 'usage: scan_sm89.sh CUBIN NEW_EVIDENCE_DIRECTORY' >&2; exit 2; }
++cubin=$1
++out=$2
++cuobjdump=${CUOBJDUMP:-/usr/local/cuda/bin/cuobjdump}
++mkdir "$out"
++sha256sum "$cubin" > "$out/cubin.sha256"
++readelf -h "$cubin" > "$out/header.txt"
++readelf -SW "$cubin" > "$out/sections.txt" 2> "$out/readelf-warnings.txt"
++rg -q 'Class:[[:space:]]+ELF64' "$out/header.txt"
++rg -q 'Machine:[[:space:]]+NVIDIA CUDA architecture' "$out/header.txt"
++"$cuobjdump" --list-ptx "$cubin" > "$out/ptx.txt" 2>&1 || true
++rg -q 'No PTX file found to extract' "$out/ptx.txt"
++! rg -qi '\.ptx|\bptx\b' "$out/sections.txt"
++"$cuobjdump" --dump-sass "$cubin" > "$out/sass.txt"
++[[ $(rg -c 'code for sm_89' "$out/sass.txt") == 1 ]]
++awk '
++  {
++    sub(/^[[:space:]]*\[[[:space:]]*[[:digit:]]+\][[:space:]]*/, "")
++    if ($7 ~ /X/) {
++      if ($1 !~ /^\.text\./) exit 1
++      print substr($1,7), $5
++    }
++  }
++' "$out/sections.txt" > "$out/text-layout.txt"
++[[ $(wc -l < "$out/text-layout.txt") == 2 ]]
++awk '
++    NR == FNR { sizes[$1]=strtonum("0x" $2); next }
++    /Function : / {
++        function_name=$NF
++        if (!(function_name in sizes) || seen[function_name]++) bad=1
++    }
++    /^[[:space:]]*\/\*[[:xdigit:]]+\*\// {
++        line=$0
++        match(line,/\/\*([[:xdigit:]]+)\*\//,address)
++        if (strtonum("0x" address[1]) != 16 * instructions[function_name]++) bad=1
++        sub(/^[[:space:]]*\/\*[[:xdigit:]]+\*\/[[:space:]]*/, "",line)
++        sub(/^@!?[[:alnum:]]+[[:space:]]+/,"",line)
++        if (!match(line,/^([[:upper:][:digit:]_.]+)([[:space:]]|;)/,decoded)) bad=1
++        else print function_name, address[1], decoded[1]
++    }
++    END {
++        for (name in sizes) if (sizes[name] != 16 * instructions[name]) bad=1
++        if (bad) exit 1
++    }
++' "$out/text-layout.txt" "$out/sass.txt" > "$out/decoded.txt"
++awk '{ count[$3]++ } END { for (opcode in count) print opcode,count[opcode] }' "$out/decoded.txt" | sort > "$out/opcodes.txt"
++# Positive allowlist of the integer/memory/control instruction forms used by
++# this SM89 kernel. Unknown opcodes or modifiers fail closed.
++awk '{print $3}' "$out/decoded.txt" | sort -u > "$out/forms.txt"
++if rg -vx '(BAR\.SYNC\.DEFER_BLOCKING|BRA|BREAK|BSSY|BSYNC|CS2R|EXIT|FLO\.U32|IABS|IADD3(\.X)?|IMAD(\.(IADD|MOV(\.U32)?|SHL\.U32|WIDE(\.U32)?|X))?|IMNMX|ISETP\.(GE|GT|LT|NE)(\.U32)?\.(AND|OR)(\.EX)?|LDG\.E(\.(64|S16|U16))?|LDS(\.(64|128))?|LEA(\.HI(\.X(\.SX32)?)?)?|LOP3\.LUT|MOV|NOP|P2R|PLOP3\.LUT|PRMT|S2R|SEL|SHF\.(L\.(U32|U64\.HI)|R\.(S32\.HI|S64|U32\.HI|U64))|STG\.E\.(64|U16)|STS(\.64)?|UIADD3|ULDC(\.64)?|UMOV|USHF\.L\.(U32|U64\.HI)|WARPSYNC)' "$out/forms.txt" > "$out/rejected.txt"; then
++    cat "$out/rejected.txt" >&2
++    exit 1
++else
++    test "$?" -eq 1
++fi
++# ripgrep exits 1 on no matches. Keep its genuine failures fatal.
++test ! -s "$out/rejected.txt"
+diff --git a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/src/main.rs b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/src/main.rs
+index 71664b0..d8d52aa 100644
+--- a/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/src/main.rs
++++ b/docs/loop/tasks/end-to-end-integration/codex-4406/trainer/src/main.rs
+@@ -23,7 +23,7 @@ const STEP_WORDS: usize = 14;
+ // UORBFY04 v1: magic, version plus six config u32s, loss/band header,
+ // loss parameter, step and seed.
+ const HEADER: usize = 8 + 7 * 4 + 4 + 4 + 8 + 8;
+-const FITTER_REVISION: &str = "single-election-v3";
++const FITTER_REVISION: &str = "single-election-v4";
+ 
+ #[derive(Deserialize)]
+ struct Feature {

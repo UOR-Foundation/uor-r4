@@ -1,0 +1,28 @@
+{
+  "arch": "sm_120",
+  "gate1_pure_int_v4": {
+    "cubin_path": "/workspace/bfy-v4-target/release/build/butterfly-v4-757b61feec86490e/out/butterfly_kernels_v4.sm_120.cubin",
+    "cubin_sha256": "eee80c1343733d28ad789d9a154108bca89a71f2385775679d49082b4ba275a2",
+    "required_kernels": [
+      "bfy_v4_batch_fwd_bwd_kernel",
+      "bfy_v4_adamw_update_kernel",
+      "bfy_v4_eval_records_kernel"
+    ],
+    "missing_ptx_kernels": [],
+    "missing_sass_kernels": [],
+    "ptx_float_hits": 0,
+    "ptx_div_hits": 0,
+    "ptx_mma_hits": 0,
+    "sass_sm120_mov_aliases": 3251,
+    "sass_float_hits": 0,
+    "sass_mma_hits": 0,
+    "static_smem_bytes": {
+      "bfy_v4_eval_records_kernel": 35372,
+      "bfy_v4_adamw_update_kernel": 0,
+      "bfy_v4_batch_fwd_bwd_kernel": 47536
+    },
+    "static_smem_le_48kb": true,
+    "pass": true
+  },
+  "pass": true
+}

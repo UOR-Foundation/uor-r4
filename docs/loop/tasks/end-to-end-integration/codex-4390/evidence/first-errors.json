@@ -1,0 +1,116 @@
+[
+  {
+    "pair": "34",
+    "side": "b",
+    "id": 54,
+    "frozen": {
+      "opening": 223,
+      "expected_opening": 439,
+      "first_wrong": {
+        "actual": 223,
+        "offset": 0,
+        "reference": 439
+      },
+      "own_coarse_rank": 6,
+      "own_fine_rank": 1
+    },
+    "true": {
+      "opening": 439,
+      "expected_opening": 439,
+      "first_wrong": {
+        "actual": 969,
+        "offset": 1,
+        "reference": 69
+      },
+      "own_coarse_rank": 1,
+      "own_fine_rank": 1
+    },
+    "exchanged": {
+      "opening": 439,
+      "expected_opening": 439,
+      "first_wrong": {
+        "actual": 969,
+        "offset": 1,
+        "reference": 69
+      },
+      "own_coarse_rank": 1,
+      "own_fine_rank": 1
+    }
+  },
+  {
+    "pair": "66",
+    "side": "a",
+    "id": 109,
+    "frozen": {
+      "opening": 223,
+      "expected_opening": 439,
+      "first_wrong": {
+        "actual": 223,
+        "offset": 0,
+        "reference": 439
+      },
+      "own_coarse_rank": 6,
+      "own_fine_rank": 1
+    },
+    "true": {
+      "opening": 439,
+      "expected_opening": 439,
+      "first_wrong": {
+        "actual": 969,
+        "offset": 1,
+        "reference": 382
+      },
+      "own_coarse_rank": 1,
+      "own_fine_rank": 1
+    },
+    "exchanged": {
+      "opening": 439,
+      "expected_opening": 439,
+      "first_wrong": {
+        "actual": 969,
+        "offset": 1,
+        "reference": 382
+      },
+      "own_coarse_rank": 1,
+      "own_fine_rank": 1
+    }
+  },
+  {
+    "pair": "108",
+    "side": "a",
+    "id": 161,
+    "frozen": {
+      "opening": 287,
+      "expected_opening": 287,
+      "first_wrong": {
+        "actual": 772,
+        "offset": 1,
+        "reference": 554
+      },
+      "own_coarse_rank": 1,
+      "own_fine_rank": 1
+    },
+    "true": {
+      "opening": 3506,
+      "expected_opening": 287,
+      "first_wrong": {
+        "actual": 3506,
+        "offset": 0,
+        "reference": 287
+      },
+      "own_coarse_rank": 6,
+      "own_fine_rank": 6
+    },
+    "exchanged": {
+      "opening": 3506,
+      "expected_opening": 287,
+      "first_wrong": {
+        "actual": 3506,
+        "offset": 0,
+        "reference": 287
+      },
+      "own_coarse_rank": 5,
+      "own_fine_rank": 5
+    }
+  }
+]

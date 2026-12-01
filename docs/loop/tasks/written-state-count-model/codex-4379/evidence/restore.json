@@ -1,0 +1,10 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-original-id-count-4379/finite.tar.zst",
+  "revision": "e0a6f0c80db474185cb279b56bf528f96fa6e08a",
+  "sha256": "39a59527a2af42d98e0a134b68f86ecfbf3b4b6023961baccdf77af7e9efb1a1",
+  "manifest_sha256": "af79ac9ac95bb571be65aeb46e7aad718527487c8ab06eab64b2469c0c91f01f",
+  "wick_archive": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4379.RYcOLkxF/finite.tar.zst",
+  "bytes": 13434715,
+  "restored_files": 128
+}

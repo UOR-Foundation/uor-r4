@@ -129,3 +129,17 @@ uor-r4-core = { path = "../uor-r4-core", default-features = false }
 # Test-only: src/pick_read_cuda.rs checks the CUDA Pick read against the served
 # D11 artifact (claude-408).
 uor-r4-integer = { path = "../uor-r4-integer" }
+
+[[bin]]
+name = "kin-probe"
+path = "src/bin/kin-probe.rs"
+
+# These two examples drive `native_vector_device`, which exists only with
+# `cuda`. Without this, a host `cargo test -p uor-r4-discrete` fails to build.
+[[example]]
+name = "first_pick_read_parity"
+required-features = ["cuda"]
+
+[[example]]
+name = "native_vector_qualify"
+required-features = ["cuda"]

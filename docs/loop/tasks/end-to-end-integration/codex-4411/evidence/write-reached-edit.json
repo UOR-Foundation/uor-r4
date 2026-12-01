@@ -1,0 +1,18 @@
+[
+  [
+    {
+      "row": 40,
+      "reference_year": "1870",
+      "expected_id": 18,
+      "emitted_id": 21,
+      "stop": "cap"
+    },
+    {
+      "row": 42,
+      "reference_year": "1871",
+      "expected_id": 19,
+      "emitted_id": 18,
+      "stop": "eos"
+    }
+  ]
+]

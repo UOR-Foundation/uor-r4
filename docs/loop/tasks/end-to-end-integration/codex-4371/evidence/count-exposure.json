@@ -1,0 +1,20 @@
+{
+  "schema": "uor-r4-native-parent-and-adaptation-exposure/1",
+  "parent_step": 3333,
+  "end_step": 3422,
+  "raw_parent_token_ids": 100472502,
+  "parent_bos": 71876,
+  "parent_chunks": 426590,
+  "parent_chunk_max_ids": 257,
+  "parent_batch_rows": 128,
+  "parent_batches": 3333,
+  "parent_supervised_targets": 100045687,
+  "adaptation_supervised_targets": 5900,
+  "total_supervised_targets": 100051587,
+  "private_wick_root": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-matched-count-exposure",
+  "historical_schedule_u64le_sha256": "7959be41997caa92493f7b8da85a435a8fad72770eb8a3211f6f8db2c2bda392",
+  "historical_ordered_target_ids_u16le_sha256": "7ef67fd63b4359ae9e3b16a527676f2d42d9f23fff003eddb6ee5ffbea3ea999",
+  "positive_adaptation_target_ids_u16le_sha256": "0b470aff56fd2a210bd68b123e7b0f099d6c7c91a6a0028b2ef34b05290195b6",
+  "exposure_manifest_sha256": "aff4bcced826d79a8812a14fc16a44c1eb6d98a7b9f85d54647cf2b7f8ff30a4",
+  "independent_boundary_check_output_sha256": "a82f0cf703941a045927a41499c33e31c26a1030ffe1677941a74e40bd136d68"
+}

@@ -1,0 +1,19 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4403-question-source.6zad0XS4/custody-v1/source-read.tar.zst",
+    "sha256": "85451e6569cca19cba5f6454d5b93136141a800625c15e1ce2a0f55cc8ef79e7",
+    "members": 170,
+    "compressed_bytes": 4230567,
+    "verified_extraction": true
+  },
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "private": true,
+    "revision": "9017e7f08ee382275c2442b090602d9a105f6971",
+    "key": "results/codex/20261129-question-source-4403/summary-343487b984d861781bae4697a54f2e49ee1138e6abcd6553a79ba395d75cab71.json",
+    "sha256": "343487b984d861781bae4697a54f2e49ee1138e6abcd6553a79ba395d75cab71",
+    "verified_readback": true
+  },
+  "capture_members_sha256": "9c5b50a5f32c8579391076c9659106824ff4d47a7daeea454482ec0ba74c0b9e",
+  "measure_go_sha256": "c68f55df8c032ced2077bc881109b1a021ef8fca10ce7ed8cdc5a1461613b53d"
+}

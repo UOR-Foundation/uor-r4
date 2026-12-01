@@ -1,0 +1,41 @@
+{
+  "schema": "uor-r4.p4-full-reply-writer-admission-receipt/1",
+  "lab": "codex",
+  "scope": "final fixed-question source-responsive and qualified-invariant writer targets from opened TRAIN",
+  "wick_stage": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-writer-target-admission.Cznrkyir",
+  "packet_directory": "packet",
+  "whole_article_pairs": {"fit": 9, "internal": 2},
+  "fit_rows": 36,
+  "internal_rows": 8,
+  "complete_original_id_targets": 44,
+  "target_positions_including_eos": 791,
+  "model_calls": 0,
+  "gpu_calls": 0,
+  "fresh_rows": 0,
+  "final_writer_input_sha256": "a98985a070bd250d047f75e62cea67c380340c02522e41c983d038ded524b04a",
+  "detached_packet_check": "all blind rows had exactly the five registered fields, all ID joins were one-to-one across 44 distinct rows, all targets had one terminal EOS within cap",
+  "fresh_rebuild": {
+    "wick_stage": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-writer-target-admission.bA6F1Pob",
+    "checked_members_manifest_sha256": "d43f16fe997f703cf4236da028702d5048843b16e4799f747fbb04253e8c3f66",
+    "byte_identical": [
+      "target/release/p4-full-reply-admission",
+      "writer-aggregate.json",
+      "packet/fit.input.jsonl",
+      "packet/fit.truth.jsonl",
+      "packet/internal.input.jsonl",
+      "packet/internal.truth.jsonl"
+    ]
+  },
+  "sha256": {
+    "writer-inputs.sha256": "c89002c1b20a1960dd3961d8a060f5692974426a1f34398a576108b84c96ac1b",
+    "tokenizer-source.sha256": "888eae96e354187b4a61635210a1b403f10a93248d17a9575e244e4186acd050",
+    "writer.rs": "6da4c4b593c1ecd454e7b0df33dded787f80bf903c7adc2c00d0f92acaf67a1a",
+    "target/release/p4-full-reply-admission": "18ea61b5dc9e71bb575ecc1143a53d247f2a88ddb44f47fdf3d53631aac7e27c",
+    "packet/fit.input.jsonl": "6e15614ff0039ce788d89858c7ec6c10f85c192c04606b46b136f6bdbcf060d8",
+    "packet/fit.truth.jsonl": "696c59fbb0c3f0873b0b22861988e794b72bbf0d99b55e7f4007732a8dbfd9e1",
+    "packet/internal.input.jsonl": "acc068daccf52efd6cd689223f869988d31635008eb4606d92a405562de526a8",
+    "packet/internal.truth.jsonl": "e4d99a2a7b06957408f138f94579135fced78e99425801cb571796963e18452e",
+    "writer-aggregate.json": "c620560477bab9eb686e2d226d118b5c1da941fc7ccaa68275441e7f4ab75a6c",
+    "members.sha256": "741cd931bfa95dc8e618dcfe6ba8b4b252a5f2422ea1fd2b7cc926c63b80c7a4"
+  }
+}

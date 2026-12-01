@@ -1,0 +1,3 @@
+# [codex] Connect a learned span to ordinary P4 generation
+
+Use the existing geometry-trained interval bank to rank original spans beginning at the P4 reader's own elected word, compare the best unique span with NoRead, and commit the selected interval through the existing exact cursor. An explicit extractive client mode requests EOS at release. On absence or ambiguity preserve ordinary output. Supply no target, source site, length or words. Keep both saved artifacts frozen. Exercise the ordinary client on the original and edited passage and an unrelated prompt. Show complete outputs, failures and the cost of the additional artifact. This engineering comparison does not authorize training or milestone qualification.

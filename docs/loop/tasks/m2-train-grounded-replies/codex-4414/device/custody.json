@@ -1,0 +1,17 @@
+{
+  "schema": "uor-r4.4414-private-custody/1",
+  "scope": "private-device-and-source-custody",
+  "device_members_sha256": "ff00c9261e823182d67dd445f81739b4f7963de1ef834e667e18e9af44a53f3b",
+  "backend_members_sha256": "38bc359ae8b12d11612ef30bab1386f648b3f3539a92a32d43067503840e2306",
+  "ordinary_v2_members_sha256": "0da90449e9ab157375b6454374dba86aa36a9129bb52465eed743f4ae70e30ef",
+  "candidate_observer_members_sha256": "58e95e0dc814318caa86f8a43ba77bfce53e0551657303607d56854a25995bd5",
+  "strict_client_members_sha256": "eb177b8b85591363cc08c05b6bde7c4abe419eef57cf6df5e4133c10a08ce8c5",
+  "ordinary_capture_and_grade": "NOT_PRESENT_SEPARATE_FUTURE_SIBLING",
+  "exclusions": [
+    "corpus",
+    "bulk target trees",
+    "vendor trees",
+    "Git metadata",
+    "secrets"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "revision": "5207de110cca56312206d2ee570c67d8ddaeb440",
+  "path": "results/codex/20261129-v4-matched-count-4388/fit-and-historical-evidence.tar.zst",
+  "archive_sha256": "a577534c812fe9d2e544ecd34963eee19d24470f7e077e8a7e73f86765bd3592",
+  "members_sha256": "b2e939610630a51894ce90417b76cd4d0c736a402727affed1e4d74b8174e167",
+  "bytes": 4444925,
+  "members": 41,
+  "wick_raw_fit": "/mnt/plexpool/uor-r4-corpus/runs/codex-4388-count-fit.k6ljUxeu/rental-readback.AFQOEHKS/fit-output",
+  "wick_compact_fit": "/mnt/plexpool/uor-r4-corpus/runs/codex-4388-count-fit.k6ljUxeu/fit-compact.Xnu1ckGg",
+  "wick_historical": "/mnt/plexpool/uor-r4-corpus/runs/codex-4388-historical.NDzvBA1L",
+  "private_dataset": true,
+  "forced_readback": true
+}

@@ -11,6 +11,8 @@ mod baseline_reuse_source;
 mod bucket_source;
 #[path = "src/bvgk_source.rs"]
 mod bvgk_source;
+#[path = "src/cuda_resource_report.rs"]
+mod cuda_resource_report;
 #[path = "src/decomposition_source.rs"]
 mod decomposition_source;
 #[path = "src/rows_source.rs"]
@@ -412,6 +414,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-changed=src/rowskb_ordinary_sweep.txt");
     println!("cargo:rerun-if-changed=src/bvgk_source.rs");
     println!("cargo:rerun-if-changed=src/bucket_source.rs");
+    println!("cargo:rerun-if-changed=src/cuda_resource_report.rs");
     println!("cargo:rerun-if-changed=src/wider_carrier_source.rs");
     println!("cargo:rerun-if-changed=src/within_cell_writer_source.rs");
     println!("cargo:rerun-if-changed=src/native_vector.cu");
@@ -776,7 +779,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .output()?;
         let mut log = report.stdout;
         log.extend(report.stderr);
-        fs::write(out.join(format!("{label}-resources.txt")), &log)?;
+        fs::write(out.join(format!("{label}-resources.raw.txt")), &log)?;
         if !report.status.success() {
             return Err(format!(
                 "{label} resource build failed: {}",
@@ -788,9 +791,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         if image.len() < 64 || !image.starts_with(b"\x7fELF") {
             return Err(format!("{label} assembly did not emit a nonempty ELF cubin").into());
         }
-        if log.is_empty() {
-            return Err(format!("{label} assembly emitted no resource report").into());
+        let stable = cuda_resource_report::stable_resource_report(std::str::from_utf8(&log)?);
+        if stable.is_empty() {
+            return Err(format!("{label} assembly emitted no resource measurements").into());
         }
+        fs::write(out.join(format!("{label}-resources.txt")), stable)?;
     }
     fs::write(out.join("cuda-image-target.txt"), image_target)?;
     Ok(())

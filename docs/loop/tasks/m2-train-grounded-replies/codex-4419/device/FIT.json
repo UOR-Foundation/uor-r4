@@ -1,0 +1,6 @@
+{
+  "schema": "uor-r4.4419-physical-cross-cold-fit/1",
+  "verdict": "FIT",
+  "reviewer": "codex-preflight-cross-4419",
+  "go_sha256": "7ff34e277045382ff87600d9e5e272f0581750d0ece00ad50edc8a8d13e1ebd1"
+}

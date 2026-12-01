@@ -1,0 +1,35 @@
+{
+  "pairs_with_both_directions": 7,
+  "strict_pairs_by_article": [
+    1,
+    1,
+    1,
+    1,
+    3
+  ],
+  "source_start_gap_ids_by_pair": [
+    18,
+    52,
+    71,
+    77,
+    77,
+    109,
+    169
+  ],
+  "ordinary_prompt_ids_by_pair": [
+    207,
+    209,
+    209,
+    242,
+    286,
+    294,
+    297
+  ],
+  "overlaps_among_unordered_pairs": {
+    "comparisons": 21,
+    "shared_article": 3,
+    "shared_exact_passage": 1,
+    "shared_question_id": 1,
+    "shared_ascii_normalized_question": 1
+  }
+}

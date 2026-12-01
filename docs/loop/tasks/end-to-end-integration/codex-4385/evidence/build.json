@@ -1,0 +1,14 @@
+{
+  "lab": "codex",
+  "scope": "Linux CUDA build and host finite controls",
+  "source_commit": "7c3e5061529d0403c161cfcb79c565a79c3f33ba",
+  "build_root_wick": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4385-partner.I5vghw4f/executables2",
+  "native_image_sha256": [
+    "a3bff1d498841533392e71bec468abd2c53bbe9fd6c059093abc4f07f4398b89",
+    "d26c3ed3ec9bcda54c9f7ec442d593ef8ca7ae0abeb7c4068fab14b755a4104d",
+    "12bec50434d615d23649ebbf683294f4d9fe672af86fc90f48a5397a2bfd971f",
+    "1919d299f0b05972cab9c316c50023296ee2aa9e3374898ff9c1ee89ad3d13ac"
+  ],
+  "sass": "sm89_headers 1 functions 7 instructions 5080 rejected 0",
+  "physical_model_run": false
+}
