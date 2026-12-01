@@ -49,7 +49,7 @@ case $POD in *[!a-zA-Z0-9-]*) echo "--pod must be alphanumeric (got '$POD')" >&2
 if [ "$CHECK_ARGS" = 1 ]; then echo "bootstrap arguments OK"; exit 0; fi
 
 RUST_VERSION=1.97.1
-REPO_URL=${ARG_REPO_URL:-https://github.com/R4-Laboratories/uor-r4.git}
+REPO_URL=${ARG_REPO_URL:-https://github.com/UOR-Foundation/uor-r4.git}
 BINS_EXAMPLES="geometric-stack"
 BINS_BINS="chat-grade"
 T0=$(date +%s)

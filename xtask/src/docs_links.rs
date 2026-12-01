@@ -1253,7 +1253,7 @@ mod tests {
         assert_eq!(
             resolve(
                 "docs/x.md",
-                "https://github.com/R4-Laboratories/uor-r4/blob/main/crates/a.rs#L3"
+                "https://github.com/UOR-Foundation/uor-r4/blob/main/crates/a.rs#L3"
             ),
             Resolved::Repo("crates/a.rs".into())
         );

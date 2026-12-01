@@ -10,10 +10,10 @@
 
 [Try the predictor](#try-the-m1-predictor) · [Current evidence](#where-we-are) · [Research direction](#current-research-direction) · [Model design](#how-it-works) · [Roadmap](#where-were-going) · [Contribute](#contribute)
 
-[![CI](https://github.com/R4-Laboratories/uor-r4/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/R4-Laboratories/uor-r4/actions/workflows/ci.yml) [![Research stage: pre-alpha](https://img.shields.io/badge/research-pre--alpha-718096)](#where-we-are) [![License: MIT](https://img.shields.io/badge/license-MIT-718096)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24636488.svg)](https://doi.org/10.5281/zenodo.24636488)
+[![CI](https://github.com/UOR-Foundation/uor-r4/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/uor-r4/actions/workflows/ci.yml) [![Research stage: pre-alpha](https://img.shields.io/badge/research-pre--alpha-718096)](#where-we-are) [![License: MIT](https://img.shields.io/badge/license-MIT-718096)](LICENSE) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24636488.svg)](https://doi.org/10.5281/zenodo.24636488)
 
 
-[Research book](https://r4-laboratories.github.io/uor-r4/) · [Studio](https://r4-laboratories.github.io/uor-r4/studio/) · [M1 model files](https://huggingface.co/caseyallard/uor-r4-m1-model) · [Roadmap and open work](https://github.com/R4-Laboratories/uor-r4/blob/main/ROADMAP.md)
+[Research book](https://r4-laboratories.github.io/uor-r4/) · [Studio](https://r4-laboratories.github.io/uor-r4/studio/) · [M1 model files](https://huggingface.co/caseyallard/uor-r4-m1-model) · [Roadmap and open work](https://github.com/UOR-Foundation/uor-r4/blob/main/ROADMAP.md)
 
 [![The public Studio’s Models view. Models is selected in the left rail, and the Load M1 next-token predictor (seed 1) button appears under Published models.](docs/figures/start/m1-studio-models.png)](https://r4-laboratories.github.io/uor-r4/studio/)
 

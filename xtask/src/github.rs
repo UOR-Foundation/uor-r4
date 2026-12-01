@@ -1,16 +1,16 @@
 //! The project's GitHub home, for the links xtask writes and the `gh` calls it makes.
 //!
-//! The repository is the harness's [`GITHUB_REPO`]. Until 28 Nov 2026 it lived at
-//! [`LEGACY_REPO`], and records (archives, notebooks, REPORTs, prep sheets) keep their links
-//! there on purpose, so the link tools read a `blob|tree|raw/main/` URL at either home as one of
-//! this repository's own files.
+//! The repository is the harness's [`GITHUB_REPO`]. From 28 Nov to 1 Dec 2026 it lived at
+//! [`LEGACY_REPO`], and records written then keep their links there on purpose, so the link tools
+//! read a `blob|tree|raw/main/` URL at either home as one of this repository's own files.
 
 use std::sync::LazyLock;
 
 pub(crate) use uor_r4_harness::GITHUB_REPO;
 
-/// Where the repository lived until 28 Nov 2026, when GitHub hid the UOR-Foundation organization.
-pub(crate) const LEGACY_REPO: &str = "UOR-Foundation/uor-r4";
+/// Where the repository lived from 28 Nov 2026, while GitHub hid the UOR-Foundation organization,
+/// until it moved back on 1 Dec 2026; kept as a mirror.
+pub(crate) const LEGACY_REPO: &str = "R4-Laboratories/uor-r4";
 
 /// `https://github.com/<GITHUB_REPO>`, without a trailing slash.
 pub(crate) fn repo_url() -> String {

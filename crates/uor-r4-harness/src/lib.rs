@@ -22,10 +22,16 @@ pub mod attention_reference;
 pub mod briefing;
 pub mod briefingrules;
 pub mod budget;
-/// The project's GitHub home (`owner/name`). It moved from `UOR-Foundation/uor-r4` to here on
-/// 28 Nov 2026, after GitHub hid the UOR-Foundation organization; every `gh` call that names the
-/// repository takes it from this one constant.
-pub const GITHUB_REPO: &str = "R4-Laboratories/uor-r4";
+/// The project's GitHub home (`owner/name`); every `gh` call that names the repository takes it
+/// from this one constant. It lived at `R4-Laboratories/uor-r4` from 28 Nov 2026, while GitHub hid
+/// the UOR-Foundation organization, and moved back here on 1 Dec 2026 (PR #4374). The mirror keeps
+/// the issues and PRs of those days.
+pub const GITHUB_REPO: &str = "UOR-Foundation/uor-r4";
+/// The loop's tracker issue on [`GITHUB_REPO`]: the PM channel where `loop drive` posts its cards and
+/// whose `loop:pause` label pauses every lab. From 28 Nov to 1 Dec 2026 the tracker was the copy
+/// `R4-Laboratories/uor-r4#24`. `docs/harness/milestones.json` names the same number as
+/// `tracker.issue`.
+pub const TRACKER_ISSUE: u64 = 2028;
 
 pub mod budgetrules;
 pub mod checkdispatch;

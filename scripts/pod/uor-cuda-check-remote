@@ -12,7 +12,7 @@ case "$MODE" in
     exec > >(tee /workspace/cuda-check-setup.log) 2>&1
     date -u +%FT%TZ
     if [ ! -d /workspace/uor-r4/.git ]; then
-      git clone --depth 1 --branch "$BRANCH" https://github.com/R4-Laboratories/uor-r4.git /workspace/uor-r4
+      git clone --depth 1 --branch "$BRANCH" https://github.com/UOR-Foundation/uor-r4.git /workspace/uor-r4
     fi
     cd /workspace/uor-r4
     test "$(git rev-parse HEAD)" = "$HEAD"

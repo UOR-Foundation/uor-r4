@@ -563,10 +563,9 @@ fn item_link(item: &Item) -> String {
 }
 
 /// The repository whose issue numbers `docs/roadmap/issues.json` (and the M1..M8
-/// tracker issues) hold. The tracker was not moved with the repository on 28 Nov
-/// 2026, and the new home's numbers restart, so this stays on the legacy home until
-/// the tracker is migrated; then point it at [`crate::github::GITHUB_REPO`].
-pub(crate) const ISSUES_REPO: &str = crate::github::LEGACY_REPO;
+/// tracker issues) hold: the repository's own home. From 28 Nov to 1 Dec 2026 they
+/// were copies on [`crate::github::LEGACY_REPO`], numbered from #24.
+pub(crate) const ISSUES_REPO: &str = crate::github::GITHUB_REPO;
 
 fn issue_cell(id: &str, issues: Option<&BTreeMap<String, u64>>) -> String {
     match issues.and_then(|m| m.get(id)) {

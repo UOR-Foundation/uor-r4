@@ -1672,14 +1672,16 @@ mod tests {
 
     #[test]
     fn roadmap_sync_refuses_a_repository_whose_numbers_are_not_the_trackers() {
-        // The default target, the repository's new home, holds none of the tracker's numbers.
-        let err = tracker_home(DEFAULT_REPO).unwrap_err();
+        // The 28 Nov-1 Dec 2026 mirror numbers its copied issues from #24: the same numbers there
+        // are other issues.
+        let err = tracker_home(crate::github::LEGACY_REPO).unwrap_err();
         assert!(
             err.contains(roadmap::ISSUES_REPO) && err.contains("migrate"),
             "{err}"
         );
         assert!(tracker_home("someone/else").is_err());
-        // The tracker's own repository passes, in any case GitHub accepts.
+        // The tracker's own repository, the default target, passes in any case GitHub accepts.
+        assert_eq!(DEFAULT_REPO, roadmap::ISSUES_REPO);
         assert!(tracker_home(roadmap::ISSUES_REPO).is_ok());
         assert!(tracker_home(&roadmap::ISSUES_REPO.to_ascii_lowercase()).is_ok());
     }
@@ -1687,7 +1689,8 @@ mod tests {
     #[test]
     fn roadmap_sync_run_refuses_before_reading_anything() {
         // The refusal comes before the item files or GitHub are touched: no root is needed.
-        let err = run(Path::new("/nonexistent"), &[]).unwrap_err();
+        let args = ["--repo".to_string(), crate::github::LEGACY_REPO.to_string()];
+        let err = run(Path::new("/nonexistent"), &args).unwrap_err();
         assert!(err.contains("migrate the tracker"), "{err}");
     }
 }
