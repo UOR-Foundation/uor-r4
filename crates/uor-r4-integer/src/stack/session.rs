@@ -35,7 +35,6 @@ use super::address::{address_image, AddressImage};
 use super::pair_rows::{pair_rows_image, PairRowsImage};
 use crate::fbs_pair_rows::PairTracker;
 use super::q31_read::{q31_read_image, Q31ReadStep, ServedQ31Read};
-use super::relation_read::RelationRead;
 use uor_r4_native_vector::Q31ReadHistory;
 use super::content_readout::{ContentReadout, CONTENT_CODE_SIGNATURE_BITS};
 use super::flock::{
@@ -308,15 +307,8 @@ struct Layer {
 /// and the eight signed-axis codes of its Cl(0,6) state (`code & 7` the source
 /// axis, `code & 8` a negation). Served as a gather and a sign; no weights.
 struct FbsMap {
-    /// One entry a (block, term): the input atom the term reads.
     atoms: Vec<u16>,
-    /// One entry a (block, term): the eight signed-axis codes of the term's Cl(0,6) state.
     codes: Vec<[u8; 8]>,
-    /// Terms an output block sums. The layout is `out_blocks * terms`; one term (the default) is
-    /// the historical single gather, and `terms` is derived from the table's length.
-    terms: usize,
-    /// Terms each output block actually serves, in `1..=terms`. A map's unused terms are padding.
-    counts: Vec<u8>,
 }
 
 /// One recurrence layer of a SpiralCore/FBS trunk: route tables in place of
@@ -359,10 +351,6 @@ struct FbsModel {
     /// The 16 orbit roots at Q12.
     roots_q12: [[i32; 8]; 16],
     kept_cells: usize,
-    /// The writer's cell address as learned state: each cell's mean row over the full width, when
-    /// the artifact names the centroid address. `None` is the two-port key. Derived from
-    /// `writer_table` at load, so the artifact stores only the mode.
-    writer_centroids: Option<Vec<i16>>,
     /// claude-146's Hamming reads (`lut-stack/6`), their copy heads served (claude-194).
     hamming: Option<ServedHamming>,
     /// The address table's rows (`lut-stack/11`, claude-366), read after each layer's Hamilton
@@ -374,8 +362,6 @@ struct FbsModel {
     /// The native Q31 first-pick read (`lut-stack/14`, claude-390), read after layer `depth - 1`'s
     /// MLP add.
     q31_read: Option<ServedQ31Read>,
-    /// The config-only relation read (`lut-stack/16`), applied at the header's last row.
-    relation: Option<super::StackRelation>,
 }
 
 /// A read-only, zero-copy view of a parsed SpiralCore/FBS model's integers,
@@ -442,10 +428,6 @@ pub struct FbsLayerImage<'a> {
 pub struct FbsMapImage<'a> {
     pub atoms: &'a [u16],
     pub codes: &'a [[u8; 8]],
-    /// Terms per output block; `atoms`/`codes` hold `out_blocks * terms`.
-    pub terms: usize,
-    /// Terms each output block serves; empty means one each.
-    pub counts: &'a [u8],
 }
 
 impl FbsImage<'_> {
@@ -468,8 +450,6 @@ impl<'a> FbsMapImage<'a> {
         Self {
             atoms: &map.atoms,
             codes: &map.codes,
-            terms: map.terms,
-            counts: &map.counts,
         }
     }
 }
@@ -602,10 +582,6 @@ pub struct IntegerStackModel {
     session_model_sha256: String,
     /// Tokenizer identity carried by a bound `/10` artifact.
     tokenizer_sha256: Option<String>,
-    /// The exact-address memory's word table, when the artifact carries one (a `/18` stack).
-    slot_tagger: Option<crate::slot_memory::SlotTagger>,
-    /// The tokenizer the tagger was fitted on, recorded with it.
-    slot_tagger_tokenizer_sha256: Option<String>,
     embed: PackedMatrix,
     head: PackedMatrix,
     pointer: Option<Box<Pointer>>,
@@ -689,23 +665,9 @@ fn fbs_model(artifact: &Container, shape: &StackShape) -> Result<FbsModel, Stack
     };
     let route = |name: &str, in_blocks: usize, out_blocks: usize| -> Result<FbsMap, StackError> {
         let entries = artifact.table_u32(name)?;
-        // The table is `out_blocks * terms` words; the terms are the table's length over the
-        // block count, so a one-term map is the historical table byte for byte.
-        if out_blocks == 0 || !entries.len().is_multiple_of(out_blocks) {
-            return Err(StackError::TableLength {
-                name: name.to_owned(),
-                len: entries.len(),
-                expected: out_blocks,
-            });
-        }
-        let terms = entries.len() / out_blocks;
-        if !(1..=4).contains(&terms) {
-            return Err(StackError::Numerics(format!(
-                "{name}: {terms} terms a block is outside 1..=4"
-            )));
-        }
-        let mut atoms = Vec::with_capacity(entries.len());
-        let mut route_codes = Vec::with_capacity(entries.len());
+        length(name, entries.len(), out_blocks)?;
+        let mut atoms = Vec::with_capacity(out_blocks);
+        let mut route_codes = Vec::with_capacity(out_blocks);
         for &entry in &entries {
             let (atom, state) = ((entry & 0xffff) as usize, (entry >> 16) as usize);
             if atom >= in_blocks || state >= 64 {
@@ -716,21 +678,9 @@ fn fbs_model(artifact: &Container, shape: &StackShape) -> Result<FbsModel, Stack
             atoms.push(atom as u16);
             route_codes.push(crate::discrete_d11::cl06_axes(state));
         }
-        let mut counts = Vec::with_capacity(out_blocks);
-        for o in 0..out_blocks {
-            let count = (((entries[o * terms] >> 22) & 3) as usize) + 1;
-            if count > terms {
-                return Err(StackError::Numerics(format!(
-                    "{name}: block {o} serves {count} terms of {terms}"
-                )));
-            }
-            counts.push(count as u8);
-        }
         Ok(FbsMap {
             atoms,
             codes: route_codes,
-            terms,
-            counts,
         })
     };
     let mut layers = Vec::with_capacity(shape.layers());
@@ -772,13 +722,8 @@ fn fbs_model(artifact: &Container, shape: &StackShape) -> Result<FbsModel, Stack
         address: address_image(artifact)?,
         pair_rows: pair_rows_image(artifact)?,
         q31_read,
-        relation: artifact.relation.clone(),
         layers,
         final_gain: codes("final_norm_gain", d)?,
-        writer_centroids: match shape.writer_address.as_deref() {
-            Some("centroids") => Some(cell_centroids(&writer_table, shape.vocab, d, 256)),
-            _ => None,
-        },
         writer_table,
         roots_q12: std::array::from_fn(|r| {
             crate::discrete_d11::orbit_root_coords(r).map(|v| v << 12)
@@ -1084,29 +1029,17 @@ impl IntegerStackModel {
                 }
             }
         }
-        // The tokenizer's identity is read from `source` on **any** schema. It used to be read only
-        // for the two bound schemas, so a legacy artifact that did record it (as the 12-layer export
-        // does not) would have been ignored — and a serving path with the wrong tokenizer decodes
-        // gibberish, which is exactly the drift that cost a day of samples (20 Nov).
-        let tokenizer_sha256 = artifact
-            .source
-            .get("tokenizer_sha256")
-            .and_then(serde_json::Value::as_str)
-            .map(str::to_owned);
+        let tokenizer_sha256 = if artifact.schema == super::STACK_FBS_BOUND_SCHEMA {
+            artifact
+                .source
+                .get("tokenizer_sha256")
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_owned)
+        } else {
+            None
+        };
         let q31_state = artifact.q31_state_bytes()?;
         let q31_lane_state = artifact.q31_lane_state_bytes()?;
-        let slot_tagger = artifact
-            .slot_tagger
-            .as_ref()
-            .map(|record| crate::slot_memory::SlotTagger::from_table(&record.table))
-            .transpose()
-            .map_err(|_| {
-                StackError::Shape("the artifact's slot tagger names an unknown attribute")
-            })?;
-        let slot_tagger_tokenizer_sha256 = artifact
-            .slot_tagger
-            .as_ref()
-            .map(|record| record.tokenizer_sha256.clone());
         let mut model = Self {
             head_dim: shape.head_dim(),
             lorentz: shape.lorentz(),
@@ -1118,8 +1051,6 @@ impl IntegerStackModel {
             session_model_sha256: artifact.sha256.clone(),
             sha256: artifact.sha256,
             tokenizer_sha256,
-            slot_tagger,
-            slot_tagger_tokenizer_sha256,
             embed,
             head,
             pointer,
@@ -1211,19 +1142,13 @@ impl IntegerStackModel {
         Ok(())
     }
 
-    /// Whether this model may drop its oldest token at the context bound: every reader that
-    /// scans the context must see the *window*.
-    ///
-    /// The recurrence and the native Q31 state carry the history; the token vector is a read's
-    /// window. A Hamming read (and the place read with it) and the turn memory name absolute token
-    /// positions, and the pointer head's key cache is indexed by position, so none of them may
-    /// slide. The native Q31 read may: its history is dropped with the window
-    /// (`Q31ReadHistory::drop_head`), so it can only pick a live row.
+    /// Whether this model's reads ignore token positions, so a full context may drop its oldest
+    /// token: no Hamming read (and therefore no place read) and no turn memory. The recurrence and
+    /// the native Q31 state carry the history; the token vector is only a read's window.
     pub fn can_slide_tokens(&self) -> bool {
         self.fbs
             .as_ref()
             .is_some_and(|fbs| fbs.hamming.is_none())
-            && self.pointer.is_none()
             && self.memory.is_none()
     }
 
@@ -1268,19 +1193,9 @@ impl IntegerStackModel {
         &self.shape
     }
 
-    /// The tokenizer identity embedded by a bound `/10` or `/17` artifact.
+    /// The tokenizer identity embedded by a bound `/10` artifact.
     pub fn tokenizer_sha256(&self) -> Option<&str> {
         self.tokenizer_sha256.as_deref()
-    }
-
-    /// The exact-address memory's tagger, when the artifact carries one.
-    pub fn slot_tagger(&self) -> Option<&crate::slot_memory::SlotTagger> {
-        self.slot_tagger.as_ref()
-    }
-
-    /// The tokenizer the artifact's tagger was fitted on, when it carries one.
-    pub fn slot_tagger_tokenizer_sha256(&self) -> Option<&str> {
-        self.slot_tagger_tokenizer_sha256.as_deref()
     }
 
     /// Refuse a tokenizer whose SHA-256 differs from the artifact's binding.
@@ -1572,37 +1487,6 @@ impl IntegerStackModel {
         self.fbs.as_deref().map(|fbs| fbs.writer_table.as_slice())
     }
 
-    /// The Q31 read's input rows over `ids` read as `batch` windows of `time` tokens: each row is
-    /// the `x_in` the read scored at that token, in order, so `ids.len() * width` words.
-    ///
-    /// This is the artifact's own stream at the read, the input a `/14` read is trained and
-    /// evaluated on (`fbs-read-dump`). The windows are stepped in fresh sessions, as the served
-    /// task windows are; a model without a read refuses.
-    pub fn q31_read_rows(&self, ids: &[u32], time: usize) -> Result<Vec<i64>, StackError> {
-        if self.fbs.as_deref().is_none_or(|fbs| fbs.q31_read.is_none()) {
-            return Err(StackError::Shape("the artifact carries no Q31 read"));
-        }
-        if time == 0 || !ids.len().is_multiple_of(time) {
-            return Err(StackError::Shape(
-                "the read rows need whole windows of a positive length",
-            ));
-        }
-        let mut rows: Vec<i64> = Vec::new();
-        for window in ids.chunks_exact(time) {
-            let mut session = self.session();
-            session.set_q31_read_trace(true)?;
-            for &token in window {
-                session.step_native(token)?;
-                let step = session
-                    .q31_read_trace()
-                    .and_then(|trace| trace.last())
-                    .ok_or(StackError::Shape("a read step was not recorded"))?;
-                rows.extend_from_slice(&step.x_in);
-            }
-        }
-        Ok(rows)
-    }
-
     /// How many opening and reply keys the turn memory's tables hold, if it has one.
     pub fn turn_memory_table_lengths(&self) -> Option<(usize, Option<usize>)> {
         self.memory
@@ -1879,18 +1763,6 @@ impl IntegerStackModel {
             pair_tracker: PairTracker::new(),
             spoken: None,
             open_reply_start: false,
-            relation: self
-                .fbs
-                .as_ref()
-                .and_then(|fbs| fbs.relation.as_ref())
-                .map(|relation| ServedRelation {
-                    read: relation.read(),
-                    header: relation.header,
-                    header_last: relation.header_last,
-                    scale: relation.scale,
-                    earlier: Vec::new(),
-                    last_pick: None,
-                }),
             hamming_trace: None,
             native_q31_trace: None,
             q31_history: Q31ReadHistory::new(),
@@ -2344,55 +2216,6 @@ impl BucketTrace {
 }
 
 /// Incremental decoding of one stream of at most `context` positions.
-/// A configured relation read (a runtime prototype of the `Read` stage's relation arm).
-struct ServedRelation {
-    read: RelationRead,
-    header: usize,
-    header_last: u32,
-    scale: i64,
-    earlier: Vec<usize>,
-    last_pick: Option<usize>,
-}
-
-/// Add the relation read's value row to the stream at the header's last row.
-fn apply_relation(
-    relation: &mut ServedRelation,
-    tokens: &[u32],
-    n: &mut [i64],
-    table: &[i16],
-    width: usize,
-) {
-    let Some(row) = tokens.len().checked_sub(1) else {
-        return;
-    };
-    if tokens.get(row) != Some(&relation.header_last) {
-        return;
-    }
-    let Some(query_pos) = row.checked_sub(relation.header) else {
-        return;
-    };
-    let Some(asked) = relation.read.asked_at(tokens, query_pos) else {
-        return;
-    };
-    let Some(out) =
-        relation
-            .read
-            .select_with_table(tokens, query_pos, &relation.earlier, table, width)
-    else {
-        return;
-    };
-    let Some(payload) = out.payload.as_ref() else {
-        return;
-    };
-    for (slot, word) in n.iter_mut().zip(payload) {
-        let added = word.saturating_mul(i128::from(relation.scale));
-        *slot =
-            slot.saturating_add(added.clamp(i128::from(i64::MIN), i128::from(i64::MAX)) as i64);
-    }
-    relation.last_pick = Some(out.pick() as usize);
-    relation.earlier.push(asked);
-}
-
 pub struct IntegerStackSession<'m> {
     model: &'m IntegerStackModel,
     position: usize,
@@ -2427,8 +2250,6 @@ pub struct IntegerStackSession<'m> {
     /// Whether the asked place read opens the reply's first row (claude-363); a caller's
     /// setting, off by default ([`Self::set_open_reply_start`]).
     open_reply_start: bool,
-    /// The relation read configured on this session; `None` by default.
-    relation: Option<ServedRelation>,
     /// While `Some`, each Hamming read's choices at every step (claude-235's trace).
     hamming_trace: Option<Vec<HammingStepRead>>,
     /// While `Some`, every recurrence lane's raw native-Q31 transition.
@@ -2565,31 +2386,6 @@ impl IntegerStackSession<'_> {
         self.q31_read_trace.as_deref()
     }
 
-    /// Configure the relation read: `header` tokens follow the query, `header_last`
-    /// is the header's last token, and `scale` multiplies the picked value's row.
-    /// Off by default; the relation read is applied at the row that ends the header.
-    pub fn set_relation_read(
-        &mut self,
-        read: RelationRead,
-        header: usize,
-        header_last: u32,
-        scale: i64,
-    ) {
-        self.relation = Some(ServedRelation {
-            read,
-            header,
-            header_last,
-            scale,
-            earlier: Vec::new(),
-            last_pick: None,
-        });
-    }
-
-    /// The value position the last applied relation read picked, if any.
-    pub fn last_relation_pick(&self) -> Option<usize> {
-        self.relation.as_ref().and_then(|relation| relation.last_pick)
-    }
-
     /// Let a full context drop its oldest token and continue, instead of refusing at
     /// [`StackError::ContextFull`]. Refused unless [`IntegerStackModel::can_slide_tokens`]: a read
     /// that names token positions would see a different window. Dropping the oldest token is
@@ -2600,23 +2396,8 @@ impl IntegerStackSession<'_> {
                 "a context slide needs a model whose reads do not use token positions",
             ));
         }
-        if on && self.copy_scale_q16 != 0 {
-            return Err(StackError::Shape(
-                "a context slide cannot carry a copy boost indexed by absolute row",
-            ));
-        }
         self.context_slide = on;
         Ok(())
-    }
-
-    /// The native Q31 read's live window length, `0` without a read.
-    pub fn q31_read_history_len(&self) -> usize {
-        self.q31_history.len()
-    }
-
-    /// The native Q31 read's live window ids, oldest first, `&[]` without a read.
-    pub fn q31_read_window(&self) -> &[u32] {
-        self.q31_history.ids()
     }
 
     /// Select the Hamming read from its per-head index (the default) or scan every earlier
@@ -4256,32 +4037,19 @@ fn stack_swiglu(model: &IntegerStackModel, gate: &[i32], up: &[i32], out: &mut [
 /// from `x_exp` to the residual exponent. A gather and a sign: no weights.
 #[inline(never)]
 fn stack_fbs_gather<T: Copy + Into<i64>>(map: &FbsMap, x: &[T], x_exp: i32, out: &mut [i32]) {
-    let terms = map.terms.max(1);
-    for (o, block) in out.chunks_exact_mut(8).enumerate() {
-        let mut lanes = [0i32; 8];
-        let count = map.counts.get(o).copied().map_or(terms, usize::from);
-        for term in 0..count {
-            let at = o * terms + term;
-            let atom = map.atoms[at];
-            let codes = &map.codes[at];
-            let base = usize::from(atom) << 3;
-            let Some(values) = x.get(base..base + 8) else {
-                // The loader keeps every atom inside its input.
-                debug_assert!(false, "stack_fbs_gather: an atom lies outside the input");
-                return;
-            };
-            for (slot, &code) in lanes.iter_mut().zip(codes) {
-                let v: i64 = values[usize::from(code & 7)].into();
-                let v = if code & 8 == 0 { v } else { v.saturating_neg() };
-                // A one-term map writes the converted value exactly as it always did; further
-                // terms saturate at the residual exponent.
-                *slot = slot.saturating_add(to_exp_i32(v, x_exp, RESIDUAL_EXP));
-            }
-        }
-        for (slot, &lane) in block.iter_mut().zip(lanes.iter()) {
+    for ((block, &atom), codes) in out.chunks_exact_mut(8).zip(&map.atoms).zip(&map.codes) {
+        let base = usize::from(atom) << 3;
+        let Some(values) = x.get(base..base + 8) else {
+            // The loader keeps every atom inside its input.
+            debug_assert!(false, "stack_fbs_gather: an atom lies outside the input");
+            return;
+        };
+        for (slot, &code) in block.iter_mut().zip(codes) {
+            let v: i64 = values[usize::from(code & 7)].into();
+            let v = if code & 8 == 0 { v } else { v.saturating_neg() };
             // `black_box` keeps LLVM from packing the block's eight lanes into
             // SIMD registers, which the step audit refuses (as `kernels.rs`).
-            *slot = core::hint::black_box(lane);
+            *slot = core::hint::black_box(to_exp_i32(v, x_exp, RESIDUAL_EXP));
         }
     }
 }
@@ -4300,30 +4068,6 @@ fn stack_norm_gain(values: &mut [i64], codes: &[i16]) {
 /// L1-nearest token among those cells' rows of the Q12 writer table wins
 /// (ties to the smaller token). Only the kept cells' rows are read.
 #[inline(never)]
-/// The mean row of each cell over the full width, in the writer table's own scale. Cell `c` holds the
-/// tokens whose id is `c` modulo the cell count, the partition the trainer uses; a cell with no rows
-/// (impossible at vocab >= cells) is all zeros.
-fn cell_centroids(table: &[i16], vocab: usize, width: usize, cells: usize) -> Vec<i16> {
-    let mut sums = vec![0i32; cells * width];
-    let mut counts = vec![0u32; cells];
-    for token in 0..vocab {
-        let cell = token % cells;
-        let row = &table[token * width..(token + 1) * width];
-        for (lane, &value) in row.iter().enumerate() {
-            sums[cell * width + lane] += i32::from(value);
-        }
-        counts[cell] += 1;
-    }
-    let mut out = vec![0i16; cells * width];
-    for cell in 0..cells {
-        let count = i32::try_from(counts[cell]).unwrap_or(1).max(1);
-        for lane in 0..width {
-            out[cell * width + lane] = (sums[cell * width + lane] / count) as i16;
-        }
-    }
-    out
-}
-
 fn stack_native_writer(
     fbs: &FbsModel,
     vocab: usize,
@@ -4339,29 +4083,15 @@ fn stack_native_writer(
         }
         sum.wrapping_neg()
     };
-    if let Some(centroids) = &fbs.writer_centroids {
-        // The centroid address the run trained: each cell is scored by the distance from the query
-        // to its mean row over the full width, not by two 8-lane ports. Serving the ports instead is
-        // what collapsed the served pick to one cell (22 Nov).
-        for (c, slot) in cells.iter_mut().enumerate() {
-            let row = &centroids[c * d..(c + 1) * d];
-            let mut sum = 0i64;
-            for (&x, &t) in q.iter().zip(row) {
-                sum = sum.wrapping_add(i64::from(core::hint::black_box(x).abs_diff(i32::from(t))));
-            }
-            *slot = sum.wrapping_neg();
-        }
-    } else {
-        let (first, last) = (&q[..8], &q[d - 8..]);
-        let mut port_a = [0i64; 16];
-        let mut port_b = [0i64; 16];
-        for (r, root) in fbs.roots_q12.iter().enumerate() {
-            port_a[r] = neg_l1(first, root);
-            port_b[r] = neg_l1(last, root);
-        }
-        for (c, slot) in cells.iter_mut().enumerate() {
-            *slot = port_a[c >> 4].wrapping_add(port_b[c & 15]);
-        }
+    let (first, last) = (&q[..8], &q[d - 8..]);
+    let mut port_a = [0i64; 16];
+    let mut port_b = [0i64; 16];
+    for (r, root) in fbs.roots_q12.iter().enumerate() {
+        port_a[r] = neg_l1(first, root);
+        port_b[r] = neg_l1(last, root);
+    }
+    for (c, slot) in cells.iter_mut().enumerate() {
+        *slot = port_a[c >> 4].wrapping_add(port_b[c & 15]);
     }
     for slot in kept.iter_mut() {
         let mut best = 0usize;
@@ -4420,9 +4150,6 @@ fn stack_step_fbs(
     // The Hamming read at this row needs `x_0..=x_t`.
     if session.position >= s.context && session.tokens.len() >= s.context {
         session.tokens.remove(0);
-        // The read's window is the token window: drop the same row so the read cannot pick a
-        // position the served window no longer holds.
-        session.q31_history.drop_head(1);
     }
     session.tokens.push(token);
     let opening = session.at_reply_opening();
@@ -4592,9 +4319,6 @@ fn stack_step_fbs(
             opening,
             indexes,
         );
-    }
-    if let Some(relation) = session.relation.as_mut() {
-        apply_relation(relation, &session.tokens, &mut b.scratch[..d], &fbs.writer_table, d);
     }
     if let (Some(step), Some(decision)) = (traced.as_mut(), session.decision.as_deref_mut()) {
         step.readout = decision.take_read();
@@ -4792,9 +4516,6 @@ fn stack_step_fbs_timed(
     q31_read_refused_preflight(session.q31_read_refused)?;
     if session.position >= s.context && session.tokens.len() >= s.context {
         session.tokens.remove(0);
-        // The read's window is the token window: drop the same row so the read cannot pick a
-        // position the served window no longer holds.
-        session.q31_history.drop_head(1);
     }
     session.tokens.push(token);
     let opening = session.at_reply_opening();
@@ -4930,9 +4651,6 @@ fn stack_step_fbs_timed(
             opening,
             indexes,
         );
-    }
-    if let Some(relation) = session.relation.as_mut() {
-        apply_relation(relation, &session.tokens, &mut b.scratch[..d], &fbs.writer_table, d);
     }
     // The turn memory's move (units 2-3), after the Hamming readout as in the float trunk: the
     // opening table at the reply's first step's row, the reply table each later row.
@@ -6651,12 +6369,10 @@ mod fbs_stage_tests {
             writer_table: vec![1, 1, 3, 3, -1, -1],
             roots_q12: [[0; 8]; 16],
             kept_cells: 1,
-            writer_centroids: None,
             hamming: None,
             address: None,
             pair_rows: None,
             q31_read: None,
-            relation: None,
         };
         // Rows 0 and 2 both lie 2 from the origin; rows 0 and 1 both lie 2 from (2, 2).
         assert_eq!(stack_whole_table_nearest(&fbs, 3, &[0, 0]), 0);
@@ -6679,73 +6395,3 @@ pub use crate::report_output::{
     validate_protocol_v3_energy_receipt_with_mode, verify_step_disassembly_text,
     ProtocolV3ValidationError,
 };
-
-#[cfg(test)]
-mod route_terms_tests {
-    use super::*;
-
-    /// A signed gather: lane `j` reads `input[atom*8 + (code & 7)]`, negated on `code & 8`.
-    fn gather_one(atom: u16, codes: [u8; 8], x: &[i32]) -> [i32; 8] {
-        let map = FbsMap {
-            atoms: vec![atom],
-            codes: vec![codes],
-            terms: 1,
-            counts: Vec::new(),
-        };
-        let mut out = [0i32; 8];
-        stack_fbs_gather(&map, x, RESIDUAL_EXP, &mut out);
-        out
-    }
-
-    #[test]
-    fn a_two_term_route_is_the_sum_of_its_two_gathers_and_one_term_is_unchanged() {
-        let x: Vec<i32> = (0..16).map(|i| i as i32).collect();
-        let identity: [u8; 8] = std::array::from_fn(|j| j as u8);
-        let negated: [u8; 8] = std::array::from_fn(|j| (j as u8) | 8);
-
-        // One term is the historical gather, lane for lane.
-        assert_eq!(gather_one(0, identity, &x), std::array::from_fn(|j| j as i32));
-        assert_eq!(gather_one(1, negated, &x), std::array::from_fn(|j| -((8 + j) as i32)));
-
-        // Two terms sum their gathers.
-        let map = FbsMap {
-            atoms: vec![0, 1],
-            codes: vec![identity, negated],
-            terms: 2,
-            counts: vec![2],
-        };
-        let mut out = [0i32; 8];
-        stack_fbs_gather(&map, &x, RESIDUAL_EXP, &mut out);
-        let a = gather_one(0, identity, &x);
-        let b = gather_one(1, negated, &x);
-        assert_eq!(
-            out,
-            std::array::from_fn(|j| a[j].saturating_add(b[j])),
-            "a two-term route is exactly the sum of its two one-term gathers"
-        );
-
-        // The count is derived from the table: two entries a block is two terms.
-        let entries: Vec<u32> = vec![0, (1 << 16) | 1];
-        assert_eq!(entries.len() / 1, 2);
-    }
-
-    #[test]
-    fn a_block_serves_only_its_count_so_the_maps_padding_term_is_inert() {
-        let x: Vec<i32> = (0..24).map(|i| i as i32).collect();
-        let identity: [u8; 8] = std::array::from_fn(|j| j as u8);
-        // Block 0 serves two terms (atoms 0 and 1); block 1 serves one, and its second entry is
-        // padding that must not be read.
-        let map = FbsMap {
-            atoms: vec![0, 1, 2, 0],
-            codes: vec![identity, identity, identity, identity],
-            terms: 2,
-            counts: vec![2, 1],
-        };
-        let mut out = [0i32; 16];
-        stack_fbs_gather(&map, &x, RESIDUAL_EXP, &mut out);
-        let first: [i32; 8] = std::array::from_fn(|j| (j + j + 8) as i32);
-        let second: [i32; 8] = std::array::from_fn(|j| (16 + j) as i32);
-        assert_eq!(&out[..8], &first, "block 0 sums its two terms");
-        assert_eq!(&out[8..], &second, "block 1 serves one term and ignores its padding");
-    }
-}

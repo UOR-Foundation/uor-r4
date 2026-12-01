@@ -280,7 +280,6 @@ fn shapes_whose_read_caches_exceed_the_bound_are_rejected_before_allocation() {
         read: read.to_owned(),
         rotation: false,
         context: 1 << 16,
-        writer_address: None,
         pointer: None,
         read_select: None,
         read_weights: None,
@@ -383,7 +382,6 @@ fn the_l2_read_serves_its_scale_and_offset_without_lifts_or_arcosh() {
         read: read.to_owned(),
         rotation: false,
         context: 1 << 16,
-        writer_address: None,
         pointer: None,
         read_select: None,
         read_weights: None,
@@ -3242,7 +3240,6 @@ fn fbs_shape() -> StackShape {
         read: "dot".to_owned(),
         rotation: true,
         context: 8,
-        writer_address: None,
         pointer: None,
         read_select: None,
         read_weights: None,
@@ -4515,69 +4512,6 @@ fn artifact_metadata_reports_validated_identity_and_sections() {
 }
 
 #[test]
-fn a_bound_stack_carries_the_native_read_as_the_product_form() {
-    // ADR-0007 §1 rule 4: the read is a stage field, so a bound artifact gains it as `/17`
-    // instead of losing the contract binding. Both identities survive, and the session serves
-    // the read and holds the bound tokenizer.
-    let snap = synthetic_fbs_trunk(346);
-    let provenance = super::FbsExportProvenance {
-        stack_contract: super::StackContractProvenance {
-            source: "conformance/stack/fbs-arm-r.toml".to_owned(),
-            sha256: "a".repeat(64),
-            semantic_blake3: "c".repeat(64),
-        },
-        tokenizer_sha256: "b".repeat(64),
-    };
-    let bound = super::export_fbs_trunk_uorlut01_with_provenance(
-        &snap,
-        super::FbsExportSnaps::SNAPPED,
-        None,
-        0,
-        Some(&provenance),
-    )
-    .expect("bound export");
-    assert_eq!(
-        super::inspect_uorlut01(&bound).expect("metadata").schema,
-        super::STACK_FBS_BOUND_SCHEMA
-    );
-    let width = snap.width;
-    let gates = vec![[1i64 << 31, 0, 0, 0]; width / 4];
-    let read = uor_r4_native_vector::Q31FirstPickRead::new(gates.clone(), gates, vec![0; width], 4)
-        .expect("read");
-    let image = super::Q31SessionRead::new(1, read);
-    let bytes = super::add_q31_read_uorlut01(&bound, &image).expect("the read is added");
-    let metadata = super::inspect_uorlut01(&bytes).expect("metadata");
-    assert_eq!(metadata.schema, super::STACK_FBS_BOUND_READ_SCHEMA);
-    assert_eq!(metadata.source["tokenizer_sha256"], "b".repeat(64));
-    assert_eq!(
-        metadata.source["stack_contract"]["source"],
-        "conformance/stack/fbs-arm-r.toml"
-    );
-    let model = IntegerStackModel::parse(&bytes).expect("parse");
-    assert_eq!(model.tokenizer_sha256(), Some("b".repeat(64).as_str()));
-    // The product path enforces the binding on `/17` exactly as on `/10`.
-    assert!(model.require_tokenizer_sha256(&"b".repeat(64)).is_ok());
-    assert!(matches!(
-        model.require_tokenizer_sha256(&"c".repeat(64)),
-        Err(StackError::TokenizerBinding { .. })
-    ));
-    // The read is served, not merely stored: a stepped session records its trace.
-    let mut session = model.session();
-    session.set_q31_read_trace(true).expect("trace");
-    session.step_native(3).expect("a served row");
-    assert!(session.q31_read_trace().is_some_and(|trace| !trace.is_empty()));
-
-    // The same read on an unbound stack stays `/14`; the artifact does not silently bind.
-    let plain = super::export_fbs_trunk_uorlut01_with(&snap, super::FbsExportSnaps::SNAPPED)
-        .expect("base export");
-    let plain = super::add_q31_read_uorlut01(&plain, &image).expect("the read is added");
-    assert_eq!(
-        super::inspect_uorlut01(&plain).expect("metadata").schema,
-        super::STACK_FBS_Q31_READ_SCHEMA
-    );
-}
-
-#[test]
 fn contract_provenance_binds_identity_and_preserves_feature_bytes() {
     let snap = synthetic_fbs_trunk(345);
     let base = super::export_fbs_trunk_uorlut01_with(&snap, super::FbsExportSnaps::SNAPPED)
@@ -4685,14 +4619,11 @@ fn a_bound_point_key_stays_on_uor_r4_lut_stack_10() {
     let legacy_with_note = with_header(&bytes, |header| {
         header["source"]["tokenizer_sha256"] = json!("b".repeat(64));
     });
-    // The tokenizer identity is read from `source` on any schema (the 20 Nov drift): a legacy
-    // note is exposed rather than ignored, so a serving path cannot pick the wrong tokenizer
-    // silently. The point key itself stays on `/10`, which the rest of this test checks.
     assert_eq!(
         IntegerStackModel::parse(&legacy_with_note)
             .expect("legacy provenance remains readable")
             .tokenizer_sha256(),
-        Some("b".repeat(64).as_str())
+        None
     );
     let bound = with_header(&bytes, |header| {
         header["schema"] = json!(super::STACK_FBS_BOUND_SCHEMA);
@@ -9561,50 +9492,6 @@ fn one_layer_address(arm: super::AddressArm, width: usize, layers: usize, reach:
 fn data_bytes(bytes: &[u8]) -> Vec<u8> {
     let declared = u64::from_le_bytes(bytes[8..16].try_into().unwrap()) as usize;
     bytes[(16 + declared).div_ceil(64) * 64..].to_vec()
-}
-
-/// The exact-address tagger rides the artifact: it round-trips under its own schema, adds no
-/// data section, is added once, and the parsed model exposes its words and the tokenizer hash.
-#[test]
-fn a_slot_tagger_round_trips_and_rides_the_artifact() {
-    let (_, plain, with_read) = served_read_trunk(&[1, 3], 1.0, 1.0);
-    let table = r#"{"colour":"colour","shade":"colour","town":"city","live":"city"}"#;
-    let tokenizer = "a".repeat(64);
-    for (name, bytes) in [("no reads", &plain), ("reads", &with_read)] {
-        assert_eq!(
-            super::read_slot_tagger_uorlut01(bytes).expect("parse"),
-            None,
-            "{name}"
-        );
-        let out = super::add_slot_tagger_uorlut01(bytes, table, &tokenizer)
-            .expect("the tagger is added");
-        let read = super::read_slot_tagger_uorlut01(&out)
-            .expect("parse")
-            .expect("a tagger");
-        assert_eq!(read.table.len(), 4, "{name}");
-        assert_eq!(read.table["town"], "city", "{name}");
-        assert_eq!(read.tokenizer_sha256, tokenizer, "{name}");
-        assert_eq!(read.table_sha256.len(), 64, "{name}");
-        let meta = super::inspect_uorlut01(&out).expect("inspect");
-        assert_eq!(meta.schema, super::STACK_FBS_SLOT_SCHEMA, "{name}");
-        assert_eq!(meta.slot_tagger.as_ref(), Some(&read), "{name}");
-        assert_eq!(data_bytes(&out), data_bytes(bytes), "{name}: no data section is added");
-        assert!(
-            super::add_slot_tagger_uorlut01(&out, table, &tokenizer).is_err(),
-            "{name}: a tagger is added once"
-        );
-        let model = super::IntegerStackModel::parse(&out).expect("the model parses");
-        assert_eq!(model.slot_tagger().expect("the model carries it").table().len(), 4, "{name}");
-        assert_eq!(
-            model.slot_tagger_tokenizer_sha256(),
-            Some(tokenizer.as_str()),
-            "{name}"
-        );
-        assert!(
-            super::add_slot_tagger_uorlut01(bytes, r#"{"town":"planet"}"#, &tokenizer).is_err(),
-            "{name}: an unknown attribute is refused"
-        );
-    }
 }
 
 /// claude-366: the address table round-trips. A stack without one has no record, inspects with no
