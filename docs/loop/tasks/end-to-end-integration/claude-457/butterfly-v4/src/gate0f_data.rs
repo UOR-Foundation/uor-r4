@@ -467,6 +467,68 @@ const ATTRS: &[Attr] = &[
     },
 ];
 
+/// `--mix v2` (claude-468): the slot noun of each attribute, in `ATTRS` order, and its own extra
+/// imperative recall requests. claude-466's data asked almost only `?` questions, and a turn ending
+/// in `.` was followed by an acknowledgement 886 times and by an answer 96 times.
+const SLOTS: &[(&str, &[&str])] = &[
+    ("job", &["Tell me what I do for work.", "Remind me what I do for work."]),
+    ("home", &["Remind me where I live.", "Tell me where I live.", "Say where I live."]),
+    ("cat's name", &["Tell me what my cat is called."]),
+    ("favourite food", &[]),
+    ("locker code", &[]),
+    ("boat's name", &["Tell me what my boat is named."]),
+    ("hobby", &[]),
+    ("team", &["Tell me which team I play for."]),
+    ("password", &[]),
+    ("hometown", &["Tell me where I was born."]),
+    ("car", &["Tell me what car I drive."]),
+    ("school", &["Tell me which school I went to."]),
+    ("book", &["Tell me which book I am reading."]),
+    ("street", &["Tell me which street I live on."]),
+    ("office", &["Remind me where I work from.", "Tell me where my office is."]),
+    ("nickname", &[]),
+    ("project", &["Tell me what I am building."]),
+    ("horse's name", &["Tell me which horse I ride."]),
+    ("wifi network", &[]),
+    ("favourite song", &[]),
+];
+
+/// Questions ending in `?` built from a slot noun.
+const SLOT_QUESTIONS: &[&str] = &[
+    "What is my {S}?",
+    "What is my {S} now?",
+    "Which {S} did I mention?",
+    "What {S} did I tell you?",
+];
+
+/// Recall requests ending in `.` built from a slot noun.
+const SLOT_REQUESTS: &[&str] = &[
+    "Remind me what my {S} is.",
+    "Tell me what my {S} is.",
+    "Tell me my {S}.",
+    "Give me my {S}.",
+    "State my {S}.",
+    "Remind me of my {S}.",
+    "Say what my {S} is.",
+];
+
+/// Per attribute, the `--mix v2` question pool in three equal-weight groups: the attribute's own
+/// questions, slot-noun questions ending in `?`, and recall requests ending in `.`. A filled
+/// wording that equals a panel or held-out turn is dropped here and listed in the output.
+struct MixV2 {
+    groups: Vec<[Vec<String>; 3]>,
+}
+
+const KINDS_V1: &[&str] = &[
+    "recall", "recall", "recall", "update", "update", "ack", "two", "third",
+];
+
+/// Half the acknowledgement dialogs of v1, and contrast pairs: one context, each slot asked.
+const KINDS_V2: &[&str] = &[
+    "recall", "contrast", "update", "two", "contrast", "third", "recall", "contrast", "update",
+    "two", "recall", "contrast", "third", "recall", "contrast", "ack",
+];
+
 const SMALL_TALK: &[&str] = &[
     "It rained all morning here.",
     "I had a long day.",
@@ -666,7 +728,54 @@ fn lower_first(s: &str) -> String {
     s.to_owned()
 }
 
-fn recall(rng: &mut Rng, pool: &mut Pool, idx: usize, kind: &str) -> Res<Dialog> {
+/// A first-person question for attribute `a`: v1 draws from its own questions; v2 first draws
+/// one of the three groups of [`MixV2`], then a wording inside it.
+fn ask_first_person(rng: &mut Rng, a: usize, v2: Option<&MixV2>) -> String {
+    match v2 {
+        None => (*rng.pick(ATTRS[a].questions)).to_owned(),
+        Some(m) => {
+            let g = rng.below(3);
+            let group = if m.groups[a][g].is_empty() { &m.groups[a][0] } else { &m.groups[a][g] };
+            rng.pick(group).clone()
+        }
+    }
+}
+
+/// `--mix v2` (claude-468): two facts told in consecutive user turns, then two dialogs over that
+/// same context, one asking each slot, each in a wording drawn independently.
+fn contrast_pair(rng: &mut Rng, pool: &mut Pool, idx: usize, v2: &MixV2) -> Res<[Dialog; 2]> {
+    let a0 = rng.below(ATTRS.len());
+    let a1 = loop {
+        let a = rng.below(ATTRS.len());
+        if a != a0 {
+            break a;
+        }
+    };
+    let mut context = Vec::new();
+    if rng.below(4) == 0 {
+        context.push(user(*rng.pick(SMALL_TALK)));
+    }
+    let v0 = pool.value(rng)?;
+    let v1 = pool.value(rng)?;
+    context.push(user(fill(rng.pick(ATTRS[a0].facts), &[("{V}", &v0)])));
+    context.push(user(fill(rng.pick(ATTRS[a1].facts), &[("{V}", &v1)])));
+    let mut out = Vec::new();
+    for (side, (a, v)) in [(a0, &v0), (a1, &v1)].into_iter().enumerate() {
+        let mut turns = context.clone();
+        turns.push(user(ask_first_person(rng, a, Some(v2))));
+        turns.push(assistant(format!("{v}.")));
+        out.push(Dialog {
+            id: format!("contrast-{idx:05}-{side}"),
+            kind: "contrast".into(),
+            turns,
+        });
+    }
+    let b = out.pop().ok_or("pair")?;
+    let a = out.pop().ok_or("pair")?;
+    Ok([a, b])
+}
+
+fn recall(rng: &mut Rng, pool: &mut Pool, idx: usize, kind: &str, v2: Option<&MixV2>) -> Res<Dialog> {
     let mut turns = Vec::new();
     let mut attrs: Vec<usize> = Vec::new();
     let want = match kind {
@@ -725,7 +834,7 @@ fn recall(rng: &mut Rng, pool: &mut Pool, idx: usize, kind: &str) -> Res<Dialog>
         let q = if kind == "third" {
             fill(ATTRS[a].third_question, &[("{P}", person)])
         } else {
-            (*rng.pick(ATTRS[a].questions)).to_owned()
+            ask_first_person(rng, a, v2)
         };
         if k == 0 && rng.below(5) == 0 && kind != "ack" {
             turns.push(user(*rng.pick(SMALL_TALK)));
@@ -769,6 +878,11 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     let n_recall: usize = opt_flag(args, "--recall")
         .and_then(|s| s.parse().ok())
         .unwrap_or(3_600);
+    let v2 = match opt_flag(args, "--mix").as_deref() {
+        None | Some("v1") => false,
+        Some("v2") => true,
+        Some(m) => return Err(format!("--mix {m}: expected v1 or v2")),
+    };
 
     // Forbidden words and strings.
     let mut forbidden: BTreeSet<String> = BTreeSet::new();
@@ -914,6 +1028,16 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         fixed.extend(a.facts.iter().chain(a.updates).chain(a.questions));
         fixed.extend([a.third_fact, a.third_question]);
     }
+    if v2 {
+        if SLOTS.len() != ATTRS.len() {
+            return Err("SLOTS and ATTRS differ in length".into());
+        }
+        fixed.extend(SLOT_QUESTIONS.iter().chain(SLOT_REQUESTS));
+        for (slot, extra) in SLOTS {
+            fixed.push(slot);
+            fixed.extend(extra.iter());
+        }
+    }
     let conflicts: BTreeSet<String> = fixed
         .iter()
         .flat_map(|s| words_of(s))
@@ -945,16 +1069,50 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     let pool_size = words.len();
     let mut pool = Pool { words, at: 0 };
 
+    // `--mix v2`: the question pool per attribute, each filled wording checked against the panel
+    // turns and the held-out questions (lowercased, as the fail-closed checks below compare).
+    let mut v2_dropped: Vec<String> = Vec::new();
+    let mix_v2 = if v2 {
+        let blocked = |q: &str| {
+            let l = q.to_lowercase();
+            m2_turns.iter().any(|t| t.to_lowercase() == l)
+                || heldout_questions.iter().any(|h| l.contains(&h.to_lowercase()))
+        };
+        let mut groups = Vec::new();
+        for (a, (slot, extra)) in ATTRS.iter().zip(SLOTS) {
+            let own: Vec<String> = a.questions.iter().map(|q| (*q).to_owned()).collect();
+            let qs: Vec<String> = SLOT_QUESTIONS.iter().map(|t| t.replace("{S}", slot)).collect();
+            let rs: Vec<String> = SLOT_REQUESTS
+                .iter()
+                .map(|t| t.replace("{S}", slot))
+                .chain(extra.iter().map(|q| (*q).to_owned()))
+                .collect();
+            let mut keep = |v: Vec<String>| -> Vec<String> {
+                let (bad, good): (Vec<String>, Vec<String>) = v.into_iter().partition(|q| blocked(q));
+                v2_dropped.extend(bad);
+                good
+            };
+            groups.push([keep(own), keep(qs), keep(rs)]);
+        }
+        if groups.iter().any(|g| g.iter().any(Vec::is_empty)) {
+            return Err("--mix v2: a question group is empty after the panel filter".into());
+        }
+        Some(MixV2 { groups })
+    } else {
+        None
+    };
+
     let mut dialogs = Vec::new();
     for i in 0..n_passages {
         dialogs.extend(passage_pair(&mut rng, &mut pool, i)?);
     }
-    let kinds = [
-        "recall", "recall", "recall", "update", "update", "ack", "two", "third",
-    ];
+    let kinds = if v2 { KINDS_V2 } else { KINDS_V1 };
     for i in 0..n_recall {
         let kind = kinds[i % kinds.len()];
-        dialogs.push(recall(&mut rng, &mut pool, i, kind)?);
+        match (&mix_v2, kind) {
+            (Some(m), "contrast") => dialogs.extend(contrast_pair(&mut rng, &mut pool, i, m)?),
+            _ => dialogs.push(recall(&mut rng, &mut pool, i, kind, mix_v2.as_ref())?),
+        }
     }
 
     // Fail closed. The string checks compare lowercased text (FIT A finding 2), and a fact frame
@@ -1035,7 +1193,7 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         *by_kind.entry(d.kind.clone()).or_default() += 1;
     }
     let value_words_used = pool.at;
-    let doc = json!({
+    let mut doc = json!({
         "unit": "claude-466", "what": "gate0f-data", "seed": seed,
         "dict_sha256": sha256_hex(&dict),
         "heldout_sha256": heldout.iter().map(|(k, b)| (k.clone(), sha256_hex(b))).collect::<BTreeMap<_, _>>(),
@@ -1048,6 +1206,12 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         "tokens_max": docs.iter().max(), "tokens_total": docs.iter().sum::<usize>(),
         "dialogs": dialogs,
     });
+    if v2 {
+        // v1 output stays byte-identical to claude-466; v2 names its unit, mix and dropped wordings.
+        doc["unit"] = json!("claude-468");
+        doc["mix"] = json!("v2");
+        doc["v2_dropped_wordings"] = json!(v2_dropped);
+    }
     fs::write(
         &out,
         serde_json::to_vec_pretty(&doc).map_err(|e| e.to_string())?,
@@ -1058,4 +1222,19 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         doc["dialogs_total"], doc["dialogs_by_kind"], docs.iter().max(), forbidden.len(), m2_frames.len(), out.display()
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn v2_slots_match_attributes_and_kinds_are_balanced() {
+        assert_eq!(SLOTS.len(), ATTRS.len());
+        let count = |k: &str| KINDS_V2.iter().filter(|x| **x == k).count();
+        assert_eq!(count("ack"), 1);
+        assert!(count("contrast") >= count("recall"));
+        assert!(SLOT_REQUESTS.iter().all(|r| r.ends_with('.')));
+        assert!(SLOT_QUESTIONS.iter().all(|q| q.ends_with('?')));
+    }
 }
