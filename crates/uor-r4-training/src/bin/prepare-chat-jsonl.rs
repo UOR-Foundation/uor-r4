@@ -56,7 +56,18 @@ fn parse_source(spec: &str) -> Result<Source> {
 /// The donor bank keeps the prompts in `messages` and the donor's own replies in `turns`, one
 /// `{answer, reasoning}` per prompt, so a row is written as user 0, assistant 0, user 1,
 /// assistant 1, …. A row whose replies arrive as plain `assistant` messages is read as is.
-fn messages(line: &str, keep_reasoning: bool) -> Result<Vec<(String, String)>> {
+/// Where the donor's reasoning goes: `Answer` drops it (the original corpus), `Keep` puts it in the
+/// assistant turn before the answer (what a reasoning model emits), `Context` puts it in the user turn
+/// and leaves only the answer as the reply -- for a scorer that grades the bare answer inside a short
+/// reply cap.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ReasoningMode {
+    Answer,
+    Keep,
+    Context,
+}
+
+fn messages(line: &str, mode: ReasoningMode) -> Result<Vec<(String, String)>> {
     let value: serde_json::Value =
         serde_json::from_str(line).map_err(|e| format!("a row is not JSON: {e}"))?;
     let list = value
@@ -86,17 +97,30 @@ fn messages(line: &str, keep_reasoning: bool) -> Result<Vec<(String, String)>> {
             // extraction. `reasoning=keep` (the default) keeps both, blank-line separated.
             let answer = answer.trim();
             let reasoning = reasoning.trim();
-            let reply = match (keep_reasoning, reasoning.is_empty(), answer.is_empty()) {
-                (_, true, _) => answer.to_owned(),
-                (true, false, false) => format!("{reasoning}\n\n{answer}"),
-                (true, false, true) | (false, false, true) => reasoning.to_owned(),
-                (false, false, false) => answer.to_owned(),
-            };
-            if prompt.trim().is_empty() || reply.is_empty() {
+            let prompt = prompt.trim();
+            if prompt.is_empty() {
                 break;
             }
-            out.push(("user".to_owned(), prompt.to_owned()));
-            out.push(("assistant".to_owned(), reply));
+            match mode {
+                ReasoningMode::Context if !reasoning.is_empty() && !answer.is_empty() => {
+                    // Reasoning as context, answer as the only reply target.
+                    out.push(("user".to_owned(), format!("{prompt}\n\n{reasoning}")));
+                    out.push(("assistant".to_owned(), answer.to_owned()));
+                }
+                _ => {
+                    let reply = match (mode, reasoning.is_empty(), answer.is_empty()) {
+                        (_, true, _) => answer.to_owned(),
+                        (ReasoningMode::Keep, false, false) => format!("{reasoning}\n\n{answer}"),
+                        (_, false, true) => reasoning.to_owned(),
+                        (_, false, false) => answer.to_owned(),
+                    };
+                    if reply.is_empty() {
+                        break;
+                    }
+                    out.push(("user".to_owned(), prompt.to_owned()));
+                    out.push(("assistant".to_owned(), reply));
+                }
+            }
         }
         return Ok(out);
     }
@@ -189,7 +213,12 @@ fn run(args: &[String]) -> Result<()> {
     let max_tokens = usize::try_from(number("max_tokens", 8192)?).map_err(|_| "max_tokens")?;
     // `reasoning=keep` (default) writes donor reasoning before its answer; `reasoning=answer`
     // restores the first corpus's answer-only rows.
-    let keep_reasoning = value("reasoning").map_or(true, |v| v != "answer");
+    let reasoning_mode = match value("reasoning").as_deref() {
+        None | Some("keep") => ReasoningMode::Keep,
+        Some("answer") => ReasoningMode::Answer,
+        Some("context") => ReasoningMode::Context,
+        Some(other) => return Err(format!("reasoning={other}: answer, keep or context")),
+    };
     let vocab_size = usize::try_from(number("vocab_size", 32768)?).map_err(|_| "vocab_size")?;
     let sources: Vec<Source> = args
         .iter()
@@ -267,7 +296,7 @@ fn run(args: &[String]) -> Result<()> {
                     continue;
                 }
                 counts.rows_total += 1;
-                batch.push(messages(&line, keep_reasoning)?);
+                batch.push(messages(&line, reasoning_mode)?);
                 if batch.len() == BATCH_ROWS {
                     flush(&mut batch, &mut counts, &mut writer, &mut mask)?;
                 }

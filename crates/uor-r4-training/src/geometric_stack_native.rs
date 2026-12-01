@@ -1298,7 +1298,7 @@ impl StackModel {
                 "artifact must bind native SpiralCore/FBS projection",
             ));
         }
-        let (shapes, plans) = spiralcore_fbs_shapes(config.shapes())?;
+        let (mut shapes, plans) = spiralcore_fbs_shapes(config.shapes())?;
         if saved.get("spiralcore_fbs_projection") != Some(&spiralcore_fbs_binding(&plans)) {
             return Err(invalid(
                 "native projection compiler/operator/FBS identity is missing or stale",
