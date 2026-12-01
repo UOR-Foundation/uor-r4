@@ -598,6 +598,25 @@ fn v3_requests(slot: &str) -> Vec<String> {
     out
 }
 
+/// The spent-panel refusal: the words of claude-469's wordings that `before` (every v1 and v2
+/// table word) never held, the owner's verbs aside. Errs if `v3_text` uses one; else returns them.
+fn v3_spent_check(before: &BTreeSet<String>, v3_text: &[&str]) -> Res<Vec<String>> {
+    let spent: BTreeSet<String> = SPENT_469_WORDINGS
+        .iter()
+        .flat_map(|s| words_of(s))
+        .filter(|w| !before.contains(w) && !SPENT_EXEMPT.contains(&w.as_str()))
+        .collect();
+    let hit: BTreeSet<String> = v3_text
+        .iter()
+        .flat_map(|s| words_of(s))
+        .filter(|w| spent.contains(w))
+        .collect();
+    if !hit.is_empty() {
+        return Err(format!("--mix v3: templates use spent-panel words: {hit:?}"));
+    }
+    Ok(spent.into_iter().collect())
+}
+
 /// Words with their case kept, for the token budget (a capital first letter encodes differently).
 fn raw_words(s: &str) -> impl Iterator<Item = &str> + '_ {
     s.split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty())
@@ -1161,20 +1180,7 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
                 .chain(SLOTS.iter().flat_map(|(_, e)| e.iter()))
                 .flat_map(|s| words_of(s)),
         );
-        let spent: BTreeSet<String> = SPENT_469_WORDINGS
-            .iter()
-            .flat_map(|s| words_of(s))
-            .filter(|w| !before.contains(w) && !SPENT_EXEMPT.contains(&w.as_str()))
-            .collect();
-        let hit: BTreeSet<String> = v3_text
-            .iter()
-            .flat_map(|s| words_of(s))
-            .filter(|w| spent.contains(w))
-            .collect();
-        if !hit.is_empty() {
-            return Err(format!("--mix v3: templates use spent-panel words: {hit:?}"));
-        }
-        v3_spent_refused = spent.into_iter().collect();
+        v3_spent_refused = v3_spent_check(&before, &v3_text)?;
         // The token budget, a stand-in for "drawn from `f0`'s vocabulary": a word v1 and v2 never
         // used may take no more tokens than the heaviest word they did use (case kept).
         let enc = |w: &str| tok.encode(&format!(" {w}")).len();
@@ -1483,5 +1489,20 @@ mod tests {
             assert!(!v3.contains(w), "{w}");
         }
         assert!(SPENT_EXEMPT.contains(&"please"));
+    }
+
+    #[test]
+    fn v3_spent_check_refuses_an_injected_spent_word_and_passes_exempt_ones() {
+        let before: BTreeSet<String> = ["what", "is", "my", "job", "tell", "me"]
+            .iter()
+            .map(|w| (*w).to_owned())
+            .collect();
+        // A spent word no older table held is refused.
+        let err = v3_spent_check(&before, &["What is my {S}?", "What is my occupation?"]).unwrap_err();
+        assert!(err.contains("occupation"), "{err}");
+        // The owner's verbs pass although the spent panel used them; the refused set is returned.
+        let refused = v3_spent_check(&before, &["Name my {S}, please.", "Tell me my {S}."]).unwrap();
+        assert!(refused.contains(&"occupation".to_owned()));
+        assert!(!refused.contains(&"name".to_owned()) && !refused.contains(&"please".to_owned()));
     }
 }

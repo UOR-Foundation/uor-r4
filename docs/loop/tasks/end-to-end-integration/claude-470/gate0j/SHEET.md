@@ -56,7 +56,7 @@ The new panel's wordings are unknown to claude until the verdict. A pair counts 
     - address, current, currently, line, living, moment, occupation, present, reside, staying, trade, whereabouts.
 
     The owner's verbs are exempt.
-  - **"`f0`'s vocabulary"** ([claude]'s reading): a word that v1 and v2 never used may take no more tokens than the heaviest word they did use (5). The first reading tried, at most 2 tokens, refused v1's own slot nouns ("favourite", "password") under this 4,096-token vocabulary, so it was replaced.
+  - **"`f0`'s vocabulary"** ([claude]'s reading): a word that v1 and v2 never used may take no more tokens than the heaviest word they did use (5). The first reading tried, at most 2 tokens, refused v1's own slot nouns ("favourite", "password") under this 4,096-token vocabulary, so it was replaced. A 5-token ceiling is close to vacuous (FIT-A should-fix 1): most plain English words pass it. In practice the vocabulary is held by the choice of common words, which the review reads, not by this check.
   - **Every claude-466 and claude-468 disjointness check runs unchanged.** One filled wording equal to a panel turn is dropped and never trained: "What is my job now?".
   - **Note:** `m2-fresh256` is a development panel. Its scores here are dev sanity, not qualification.
 - **Training ([`run-dev.sh`](run-dev.sh), Wick):** claude-468's command, unchanged but for the unit and the data file:
@@ -149,4 +149,4 @@ The new panel's wordings are unknown to claude until the verdict. A pair counts 
 
 Committed: counts, shas, the per-wording table and the scripts. Never committed: the sealed values, the per-row replies, the drawer's transcript or any data or checkpoint file.
 
-TEST FITNESS: PENDING (a non-author fresh-context review rates this sheet before `run-dev.sh` starts)
+TEST FITNESS: FIT (two non-author fresh-context reviewers, 2026-12-01, head 99c74158. FIT-A [SHEET, v3 generator, run-dev.sh]: no blockers. Fixed before the run: the ORDER's token-budget reading now states the enforced rule (should-fix 1), and the spent-word refusal is now a function whose test fails when the refusal is removed (should-fix 2; negative gate run). Should-fix 3 was checked: `nokv` is 0/64 on both P and Q in claude-468's verdict, so rule 2 is passable. After the fix, v1, v2 and v3 still reproduce `473efa7b…`, `d438b71c…` and `03987e05…`. The pinned binary `a28f26d4…` was built at `44ee6a7a`; later Rust changes touch only `gate0f-data`, which does not run on Wick. FIT-B [run-blind.sh, draw check and brief]: no blockers, no should-fix; nits left as is.)
