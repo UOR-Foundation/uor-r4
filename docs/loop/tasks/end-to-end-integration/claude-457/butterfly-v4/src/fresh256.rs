@@ -49,16 +49,20 @@ fn ids(v: &Value) -> Res<Vec<u32>> {
         .collect()
 }
 
+/// m2-fresh256's pins, the default of every loader.
+pub(crate) const M2_FRESH256_PINS: (&str, &str) = (PIN_INPUTS, PIN_LABELS);
+
 pub(crate) fn load_cases(
     inputs: &PathBuf,
     labels: &PathBuf,
     tok: &ByteBpeTokenizer,
+    pins: (&str, &str),
 ) -> Res<(Vec<Case>, BTreeMap<&'static str, usize>)> {
     let mut forms = BTreeMap::new();
     let iv: Value =
-        serde_json::from_slice(&read_pinned(inputs, PIN_INPUTS)?).map_err(|e| e.to_string())?;
+        serde_json::from_slice(&read_pinned(inputs, pins.0)?).map_err(|e| e.to_string())?;
     let lv: Value =
-        serde_json::from_slice(&read_pinned(labels, PIN_LABELS)?).map_err(|e| e.to_string())?;
+        serde_json::from_slice(&read_pinned(labels, pins.1)?).map_err(|e| e.to_string())?;
     let (ic, lc) = (
         iv["cases"].as_array().ok_or("inputs.cases")?,
         lv["cases"].as_array().ok_or("labels.cases")?,
@@ -137,6 +141,33 @@ fn turns<'a>(context: &'a [String], query: &'a str) -> Vec<(&'static str, &'a st
 
 /// `fresh256-replay --ckpt F --inputs inputs.json --labels labels.json --tokenizer T --out O
 /// [--conv-dir D] [--gpu] [--unit U]`.
+/// The panel's pins and name. Another sealed panel in the same schema is read only under
+/// its own explicit pins (claude-469); with none of the three flags they are m2-fresh256's.
+fn panel_pins(args: &[String]) -> Res<(String, String, String)> {
+    match (
+        opt_flag(args, "--pin-inputs"),
+        opt_flag(args, "--pin-labels"),
+        opt_flag(args, "--panel-name"),
+    ) {
+        (None, None, None) => Ok((
+            PIN_INPUTS.to_owned(),
+            PIN_LABELS.to_owned(),
+            "m2-fresh256".to_owned(),
+        )),
+        (Some(i), Some(l), Some(n))
+            if !n.is_empty()
+                && [&i, &l]
+                    .iter()
+                    .all(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit())) =>
+        {
+            Ok((i, l, n))
+        }
+        _ => {
+            Err("--pin-inputs, --pin-labels and --panel-name go together (64-hex pins)".to_owned())
+        }
+    }
+}
+
 pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
     let ckpt = PathBuf::from(flag_val(args, "--ckpt")?);
     let tok = load_tokenizer(&PathBuf::from(flag_val(args, "--tokenizer")?))?;
@@ -146,10 +177,12 @@ pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
     if out.exists() || conv_dir.as_ref().is_some_and(|d| d.exists()) {
         return Err("refusing to overwrite an existing output".to_owned());
     }
+    let (pin_inputs, pin_labels, panel_name) = panel_pins(args)?;
     let (cases, forms) = load_cases(
         &PathBuf::from(flag_val(args, "--inputs")?),
         &PathBuf::from(flag_val(args, "--labels")?),
         &tok,
+        (&pin_inputs, &pin_labels),
     )?;
     let bytes = fs::read(&ckpt).map_err(|e| format!("read {}: {e}", ckpt.display()))?;
     let model = ButterflyV4Model::from_bytes(&bytes).map_err(|e| e.to_string())?;
@@ -241,8 +274,8 @@ pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
         }
     }
     let report = json!({
-        "unit": unit, "what": "fresh256-replay", "panel": "m2-fresh256", "inputs_sha256": PIN_INPUTS,
-        "labels_sha256": PIN_LABELS, "checkpoint_sha256": sha256_hex(&bytes), "cap": 48,
+        "unit": unit, "what": "fresh256-replay", "panel": panel_name, "inputs_sha256": pin_inputs,
+        "labels_sha256": pin_labels, "checkpoint_sha256": sha256_hex(&bytes), "cap": 48,
         "grader": "FrozenAnswers::accepts on the reply text (one leading space stripped) and a natural EOS",
         "active_reply_mean_g": if gn == 0 { Value::Null } else { json!(gs / gn) },
         "decode_tokens": dec_tokens, "decode_tok_per_s_x1000": (dec_tokens as u128 * 1_000_000_000_000 / dec_ns.max(1)) as u64,
@@ -259,7 +292,52 @@ pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::turns;
+    use super::{panel_pins, turns, PIN_INPUTS, PIN_LABELS};
+
+    fn a(v: &[&str]) -> Vec<String> {
+        v.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn panel_pins_default_to_m2_fresh256_and_take_others_only_whole() {
+        let (i, l, n) = panel_pins(&a(&["--ckpt", "x"])).unwrap();
+        assert_eq!(
+            (i.as_str(), l.as_str(), n.as_str()),
+            (PIN_INPUTS, PIN_LABELS, "m2-fresh256")
+        );
+        let h = "ab".repeat(32);
+        let g = "cd".repeat(32);
+        let (i, l, n) = panel_pins(&a(&[
+            "--pin-inputs",
+            &h,
+            "--pin-labels",
+            &g,
+            "--panel-name",
+            "p",
+        ]))
+        .unwrap();
+        assert_eq!((i, l, n), (h.clone(), g.clone(), "p".to_owned()));
+        assert!(panel_pins(&a(&["--pin-inputs", &h, "--pin-labels", &g])).is_err());
+        assert!(panel_pins(&a(&["--pin-inputs", &h])).is_err());
+        assert!(panel_pins(&a(&[
+            "--pin-inputs",
+            "abc",
+            "--pin-labels",
+            &g,
+            "--panel-name",
+            "p"
+        ]))
+        .is_err());
+        assert!(panel_pins(&a(&[
+            "--pin-inputs",
+            &h,
+            "--pin-labels",
+            &g,
+            "--panel-name",
+            ""
+        ]))
+        .is_err());
+    }
 
     #[test]
     fn turns_put_every_context_turn_then_the_question_as_user_messages() {

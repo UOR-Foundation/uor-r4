@@ -9,7 +9,9 @@
 # that are not the panel's own turns.
 # Blind: nothing here prints a panel literal. The verdict, the counts and the overlap counts are printed;
 # the per-row files are written into RUN_DIR and read only after the verdict.
-# usage: run.sh RUN_DIR   (refuses an existing RUN_DIR). Needs UOR_468_BIN (claude-468's CUDA build),
+# usage: run.sh RUN_DIR   (refuses an existing RUN_DIR). Needs UOR_469_BIN (claude-468's CUDA kit rebuilt at
+# this unit's commit, whose fresh256-replay takes the panel's own pins; run1 stopped at claude-468's
+# build, which accepts only m2-fresh256's pins),
 # UOR_462_CHAT (claude-468's uor-chat), UOR_462_TOKENIZER, UOR_468_RUN (claude-468's run1: s5000, its
 # ablated file and nokv), UOR_468_DATA (the v2 training file, for the overlap count), UOR_469_PANEL
 # (the sealed folder ~/work/claude/c469/draw/sealed holding inputs.json and labels.json).
@@ -19,7 +21,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # The sealed panel, from the drawer's report. Set in a reviewed commit before the run.
 PANEL_INPUTS_SHA=ea1f93970f49b529c5a8e43f26a864c527fdb1023f9563dcc9789cc3a3d0def9
 PANEL_LABELS_SHA=22fe6c8a8eecb4a9a65592413603027dc5d8cadfcabc38e48c3388996a93efa8
-B=${UOR_468_BIN:?}; T=${UOR_462_TOKENIZER:?}; : "${UOR_462_CHAT:?}"
+B=${UOR_469_BIN:?}; T=${UOR_462_TOKENIZER:?}; : "${UOR_462_CHAT:?}"
 R468=${UOR_468_RUN:?}; DIALOGS=${UOR_468_DATA:?}; PANEL=${UOR_469_PANEL:?}
 E="$HERE/../.."
 FRESH="$E/claude-466/gate0f/fresh-client.sh"
@@ -33,7 +35,7 @@ if [[ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ]] \
   echo "THE GPU IS IN USE OR LACKS 16 GB FREE; not starting:" >&2
   nvidia-smi --query-compute-apps=pid,used_memory --format=csv >&2; exit 9
 fi
-for pair in "$B ed3c51441ac47556013c7d3819378870fe2b2556fb7339517d9d0818bc7bca16" \
+for pair in "$B PENDING_BUILD" \
             "$UOR_462_CHAT 213238951bd5bb5618c59254e4c1ca91f0c35d00a330cde5d3b64c59b99d30c5" \
             "$T a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377" \
             "$DIALOGS d438b71c3e64c62cb5bbf563601d256539096e0c50bef40288f72ba17243d9fd" \
@@ -58,7 +60,11 @@ nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv > g
 fresh() { # label checkpoint
   local L=$1 C=$2 R="$1-fresh-replay.json"
   "$B" fresh256-replay --unit claude-469 --ckpt "$C" --inputs "$PANEL/inputs.json" --labels "$PANEL/labels.json" \
+    --pin-inputs "$PANEL_INPUTS_SHA" --pin-labels "$PANEL_LABELS_SHA" --panel-name claude-469-sealed \
     --tokenizer "$T" --out "$R" --conv-dir "$L-fresh-conv" --gpu > "$L-fresh-replay.log" 2>&1
+  jq -e --arg i "$PANEL_INPUTS_SHA" --arg l "$PANEL_LABELS_SHA" \
+    '.panel == "claude-469-sealed" and .inputs_sha256 == $i and .labels_sha256 == $l' "$R" > /dev/null \
+    || { echo "[$L] THE REPLAY DID NOT READ THE SEALED PANEL UNDER ITS PINS" >&2; exit 7; }
   jq -e '.gpu.positions > 0 and .gpu.token_diffs == 0 and .gpu.read_diffs == 0 and .gpu.gate_diffs == 0' "$R" > /dev/null \
     || { echo "[$L] GPU REPLAY DIFFERS: $(jq -c .gpu "$R")" >&2; exit 5; }
   jq -e '.arms.active.rows == 256' "$R" > /dev/null || { echo "[$L] not 256 rows" >&2; exit 7; }

@@ -928,7 +928,7 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
             }
         }
     }
-    let (cases, _) = load_cases(&inputs, &labels, &tok)?;
+    let (cases, _) = load_cases(&inputs, &labels, &tok, crate::fresh256::M2_FRESH256_PINS)?;
     if cases.is_empty() {
         return Err("m2 panel has no cases".into());
     }
