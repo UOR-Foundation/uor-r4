@@ -511,6 +511,10 @@ pub struct KvReadGrad {
     /// The copy gate's `w` and `b` (empty without a pointer).
     pub copy_w: Vec<i64>,
     pub copy_b: Vec<i64>,
+    /// When true the query and key gradient passes through the read's RMSNorm into the
+    /// trunk (claude-467); when false it stops at `n`, as through claude-466. Not a parameter:
+    /// [`Self::zero_out`] keeps it.
+    pub trunk: bool,
 }
 
 impl KvReadGrad {
@@ -523,6 +527,7 @@ impl KvReadGrad {
             o_gain: vec![0; kv.o_gain_q12.len()],
             copy_w: vec![0; kv.copy.as_ref().map_or(0, |g| g.w.len())],
             copy_b: vec![0; kv.copy.as_ref().map_or(0, |g| g.b_q14.len())],
+            trunk: false,
         }
     }
 
@@ -556,8 +561,10 @@ impl KvBackState {
 }
 
 /// Backward of one step, called in reverse step order. `dx` is the gradient at the residual
-/// after the read; it passes to the trunk unchanged (the read's declared stops: no gradient
-/// through `n` into the trunk, none through `u` into the embedding rows).
+/// after the read. It always passes to the trunk; when `grad.trunk` is set (claude-467) the
+/// query and key gradient is added to it through the read's RMSNorm, so on return `dx` is
+/// the gradient at the trunk output. The remaining stops: none through the copy gate's `n`,
+/// none through `u` into the embedding rows.
 ///
 /// Every product is rounded on its own before it is summed, so the integer sums do not depend
 /// on summation order (the CUDA port sums the same terms in any order).
@@ -565,7 +572,7 @@ pub fn kv_backward_step(
     kv: &KvRead,
     mem: &KvMemory,
     cache: &KvStepCache,
-    dx: &[i32],
+    dx: &mut [i32],
     copy: Option<&KvCopyGrad>,
     st: &mut KvBackState,
     grad: &mut KvReadGrad,
@@ -652,7 +659,13 @@ pub fn kv_backward_step(
         .zip(&dn_c)
         .map(|(&a, &b)| clamp_i64_act(i64::from(a) + i64::from(b)))
         .collect();
-    let _ = rmsnorm_backward_fast_q15(&cache.x_trunk, &kv.norm_q12, cache.rms, &dn, &mut grad.norm);
+    let dx_kv =
+        rmsnorm_backward_fast_q15(&cache.x_trunk, &kv.norm_q12, cache.rms, &dn, &mut grad.norm);
+    if grad.trunk {
+        for (d, v) in dx.iter_mut().zip(&dx_kv) {
+            *d = clamp_i64_act(i64::from(*d) + i64::from(*v));
+        }
+    }
     Ok(())
 }
 
@@ -791,5 +804,147 @@ mod tests {
         let mut m = cursor_mem(vec![(0, 32768)]);
         m.reset_keep();
         assert!(m.prev_votes.is_empty());
+    }
+
+    /// A small live read over a short sequence, and the probe loss `L = sum_t w_t . out_t`.
+    struct TrunkProbe {
+        kv: KvRead,
+        xs: Vec<Vec<i32>>,
+        embs: Vec<Vec<i16>>,
+        w: Vec<Vec<i32>>,
+    }
+
+    impl TrunkProbe {
+        fn new(dim: usize, steps: usize, seed: u64) -> Self {
+            let mut s = seed;
+            let mut next = move |m: i64| -> i64 {
+                s = s
+                    .wrapping_mul(6_364_136_223_846_793_005)
+                    .wrapping_add(1_442_695_040_888_963_407);
+                ((s >> 33) as i64 % (2 * m + 1)) - m
+            };
+            let mut kv = KvRead::new_seeded(dim, seed).unwrap();
+            // A live read, as in the kit's GPU parity case: nonzero output gain, strong values.
+            for (d, g) in kv.o_gain_q12.iter_mut().enumerate() {
+                *g = if d % 3 == 0 {
+                    -3000
+                } else {
+                    2500 + ((d % 64) as i16) * 16
+                };
+            }
+            for (i, v) in kv.wv.diag_q12.iter_mut().enumerate() {
+                *v = 4096 * 6 + ((i % 64) as i16) * 8;
+            }
+            let xs = (0..steps)
+                .map(|_| (0..dim).map(|_| next(30_000) as i32).collect())
+                .collect();
+            let embs = (0..steps)
+                .map(|_| (0..dim).map(|_| next(3_000) as i16).collect())
+                .collect();
+            let w = (0..steps)
+                .map(|_| (0..dim).map(|_| next(4_096) as i32).collect())
+                .collect();
+            Self { kv, xs, embs, w }
+        }
+
+        fn forward(&self, xs: &[Vec<i32>]) -> (i128, KvMemory, Vec<KvStepCache>) {
+            let mut mem = KvMemory::default();
+            let mut caches = Vec::new();
+            let mut loss = 0i128;
+            for (t, x0) in xs.iter().enumerate() {
+                let mut x = x0.clone();
+                caches
+                    .push(kv_forward(&self.kv, &mut mem, &mut x, &self.embs[t], t as u16).unwrap());
+                for (a, b) in x.iter().zip(&self.w[t]) {
+                    loss += i128::from(*a) * i128::from(*b);
+                }
+            }
+            (loss, mem, caches)
+        }
+
+        /// The gradient at each step's trunk output, with or without the claude-467 route.
+        fn backward(&self, trunk: bool) -> Vec<Vec<i32>> {
+            let (_, mem, caches) = self.forward(&self.xs);
+            let mut grad = KvReadGrad::zeros_for(&self.kv);
+            grad.trunk = trunk;
+            let mut st = KvBackState::new(self.xs.len(), self.kv.norm_q12.len());
+            let mut dxs = self.w.clone();
+            for t in (0..self.xs.len()).rev() {
+                kv_backward_step(
+                    &self.kv,
+                    &mem,
+                    &caches[t],
+                    &mut dxs[t],
+                    None,
+                    &mut st,
+                    &mut grad,
+                )
+                .unwrap();
+            }
+            dxs
+        }
+    }
+
+    /// claude-467: with `trunk` set, the read's share of the trunk-output gradient (`dx - w`)
+    /// matches a central finite difference of the probe loss; with it unset the share is zero
+    /// while the finite difference is not, which is the gradient claude-457..466 dropped.
+    #[test]
+    fn kv_trunk_gradient_matches_finite_differences() {
+        let (dim, steps, h) = (64usize, 10usize, 64i32);
+        let probe = TrunkProbe::new(dim, steps, 0x4B56_0467);
+        let on = probe.backward(true);
+        let off = probe.backward(false);
+        let (mut num, mut den_a, mut den_f) = (0f64, 0f64, 0f64);
+        let (mut checked, mut sign_ok, mut live, mut fd_live) = (0usize, 0usize, 0usize, 0usize);
+        let mut worst = 0f64;
+        for t in 0..steps {
+            for d in 0..dim {
+                assert_eq!(off[t][d], probe.w[t][d], "flag off must leave dx unchanged");
+                let a = f64::from(on[t][d] - probe.w[t][d]);
+                let mut xp = probe.xs.clone();
+                xp[t][d] += h;
+                let mut xm = probe.xs.clone();
+                xm[t][d] -= h;
+                let fd = (probe.forward(&xp).0 - probe.forward(&xm).0) as f64 / f64::from(2 * h)
+                    - f64::from(probe.w[t][d]);
+                num += a * fd;
+                den_a += a * a;
+                den_f += fd * fd;
+                if a != 0.0 {
+                    live += 1;
+                }
+                if fd.abs() > 64.0 {
+                    fd_live += 1;
+                }
+                if fd.abs() > 256.0 {
+                    checked += 1;
+                    if a.signum() == fd.signum() {
+                        sign_ok += 1;
+                    }
+                    worst = worst.max((a - fd).abs() / fd.abs());
+                }
+            }
+        }
+        let cos = num / (den_a.sqrt() * den_f.sqrt());
+        let rel = ((den_a - 2.0 * num + den_f).max(0.0) / den_f).sqrt();
+        eprintln!(
+            "kv trunk FD: live {live}/{} fd_live {fd_live} checked {checked} sign {sign_ok} cos {cos:.4} rel_l2 {rel:.4} worst {worst:.3}",
+            steps * dim
+        );
+        assert!(
+            live > steps * dim / 2,
+            "the read's trunk gradient is mostly zero"
+        );
+        assert!(
+            fd_live > steps * dim / 2,
+            "the probe loss barely depends on the trunk via the read"
+        );
+        // The read is piecewise (top-k and sparsemax support), so a step of `h` can cross a
+        // selection boundary; allow 1% of the large coordinates to disagree in sign.
+        assert!(
+            checked > 100 && 100 * sign_ok >= 99 * checked,
+            "sign mismatch: {sign_ok}/{checked}"
+        );
+        assert!(cos > 0.99 && rel < 0.1, "cos {cos} rel {rel}");
     }
 }

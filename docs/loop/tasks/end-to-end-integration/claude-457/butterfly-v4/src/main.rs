@@ -1006,6 +1006,8 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         /// The advancing copy (claude-463, mirrored by claude-464); needs `copy`. Its token
         /// stream repeats a 5-token span so the cursor has a passage to step along.
         advance: bool,
+        /// The read's query and key gradient into the trunk (claude-467, `kv_on & 8`); needs `kv`.
+        trunk: bool,
     }
     let cases = [
         ParityCase {
@@ -1022,6 +1024,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: false,
             copy: false,
             advance: false,
+            trunk: false,
         },
         ParityCase {
             name: "v4_d256_l2_reglu4_h8sk8_hb64_carry",
@@ -1037,6 +1040,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: false,
             copy: false,
             advance: false,
+            trunk: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape",
@@ -1052,6 +1056,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: false,
             copy: false,
             advance: false,
+            trunk: false,
         },
         ParityCase {
             name: "v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape",
@@ -1067,6 +1072,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: false,
             copy: false,
             advance: false,
+            trunk: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry",
@@ -1082,6 +1088,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: false,
             copy: false,
             advance: false,
+            trunk: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos",
@@ -1097,6 +1104,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: true,
             copy: false,
             advance: false,
+            trunk: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape",
@@ -1112,6 +1120,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: true,
             copy: false,
             advance: false,
+            trunk: false,
         },
         // The shape of `f0` itself (claude-448 band 0), the model Gate 0 fine-tunes.
         ParityCase {
@@ -1128,6 +1137,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: true,
             copy: false,
             advance: false,
+            trunk: false,
         },
         // The read with its copy pointer (claude-459): small, then the shape Gate 0c trains.
         ParityCase {
@@ -1144,6 +1154,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: true,
             copy: true,
             advance: false,
+            trunk: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape",
@@ -1159,6 +1170,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: true,
             copy: true,
             advance: false,
+            trunk: false,
         },
         // The advancing copy (claude-464): small, then the shape Gate 0e trains.
         ParityCase {
@@ -1175,6 +1187,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: true,
             copy: true,
             advance: true,
+            trunk: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape",
@@ -1190,6 +1203,40 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             kv: true,
             copy: true,
             advance: true,
+            trunk: false,
+        },
+        // The read's gradient into the trunk (claude-467): small, then the shape it trains.
+        ParityCase {
+            name: "v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x",
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 3,
+            kv: true,
+            copy: true,
+            advance: true,
+            trunk: true,
+        },
+        ParityCase {
+            name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape",
+            dim: 1024,
+            layers: 6,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            sub_keys: 16,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 2,
+            kv: true,
+            copy: true,
+            advance: true,
+            trunk: true,
         },
     ];
 
@@ -1261,6 +1308,9 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         let max_seq = 16usize;
         let mut gpu =
             cuda_backend::gpu::CudaV4ButterflyEngine::new(&cpu_model, &cpu_adam, batch_n, max_seq)?;
+        if tc.trunk {
+            gpu.set_kv_trunk_grad(true)?;
+        }
 
         // Persistent CPU lane states matching GPU `carry_state` and `shift_state`.
         let mut cpu_sessions: Vec<_> = (0..batch_n).map(|_| cpu_model.new_session()).collect();
@@ -1325,6 +1375,9 @@ fn cmd_finite(args: &[String]) -> Res<()> {
 
             let mut cpu_grad =
                 uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Grad::zeros_for(&cpu_model);
+            if tc.trunk {
+                cpu_grad.g_kv.as_mut().ok_or("trunk case without a read")?.trunk = true;
+            }
             let mut cpu_loss = 0u128;
             let mut cpu_sup = 0u64;
             for (s, (t, m)) in last_seqs.iter().enumerate() {
@@ -1342,6 +1395,37 @@ fn cmd_finite(args: &[String]) -> Res<()> {
                     .map_err(|e| e.to_string())?;
                 cpu_loss += u128::from(l);
                 cpu_sup += c;
+            }
+            if tc.trunk && ch == 0 {
+                // Liveness (claude-467): the same chunk with the route off must give the trunk a
+                // different gradient and the read's own parameters the same one, or the route
+                // never fired (or leaked into the read) and the parity below proves nothing.
+                let mut off_grad =
+                    uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Grad::zeros_for(&cpu_model);
+                // Chunk 0 starts every lane from a fresh session.
+                for (t, m) in &last_seqs {
+                    let mut sess = cpu_model.new_session();
+                    cpu_model
+                        .accumulate_sequence_grad_with_state(
+                            t,
+                            m,
+                            &mut sess.carry,
+                            &mut sess.shift_hist,
+                            tc.reset_on_bos,
+                            tc.sft_eos_shift,
+                            &mut off_grad,
+                        )
+                        .map_err(|e| e.to_string())?;
+                }
+                let on = FlatV4AdamWBuffers::pack_grad(&cpu_model, &cpu_grad);
+                let off = FlatV4AdamWBuffers::pack_grad(&cpu_model, &off_grad);
+                let kv_off = cpu_model.param_count() - cpu_model.kv.as_ref().map_or(0, |k| k.param_count());
+                let trunk_moved = (0..kv_off).filter(|&i| on[i] != off[i]).count();
+                let read_moved = (kv_off..on.len()).filter(|&i| on[i] != off[i]).count();
+                println!("  [{}] trunk liveness: {trunk_moved}/{kv_off} trunk grads move with the route, {read_moved} read grads", tc.name);
+                if trunk_moved == 0 || read_moved != 0 {
+                    return Err(format!("{}: trunk route moved {trunk_moved} trunk and {read_moved} read grads", tc.name));
+                }
             }
             if tc.advance && ch == 0 {
                 // Liveness (claude-464): the same chunk with the flag off must score differently,

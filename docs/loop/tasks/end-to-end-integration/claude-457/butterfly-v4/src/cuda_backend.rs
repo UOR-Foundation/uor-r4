@@ -467,6 +467,20 @@ pub mod gpu {
             })
         }
 
+        /// Route the read's query and key gradient into the trunk (claude-467, `kv_on & 8`);
+        /// the CPU mirror is `KvReadGrad::trunk`. Forward and replay ignore the bit.
+        pub fn set_kv_trunk_grad(&mut self, on: bool) -> Result<(), String> {
+            if self.kv_on == 0 {
+                return Err("the trunk route needs the read".to_string());
+            }
+            if on {
+                self.kv_on |= 8;
+            } else {
+                self.kv_on &= !8;
+            }
+            Ok(())
+        }
+
         pub fn zero_grads(&mut self) -> Result<(), String> {
             self.stream.memset_zeros(&mut self.d_grads).map_err(|e| e.to_string())
         }

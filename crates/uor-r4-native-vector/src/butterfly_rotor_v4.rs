@@ -1830,7 +1830,7 @@ impl ButterflyV4Model {
                 &mut grad.g_final_norm,
             );
             if let (Some(kv), Some(kvc), Some(gkv)) = (&self.kv, &cache.kv, grad.g_kv.as_mut()) {
-                kv_backward_step(kv, &kv_mem, kvc, &dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
+                kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
             }
 
             for l_idx in (0..self.cfg.layers).rev() {

@@ -1180,7 +1180,7 @@ struct KvSeqWs {
     int32_t* dq_full;     // [dim] scratch
     int32_t* dc_full;     // [dim] scratch
     int32_t* du_full;     // [dim] scratch
-    int32_t* dx_junk;     // [dim] scratch
+    int32_t* dx_junk;     // [dim] the read's trunk gradient (added to `s_dx` when `kv_on & 8`)
     // The pointer (claude-459), appended so the offsets above do not move.
     int32_t* tok;         // [max_seq] token of each entry (the input token of its step)
     int32_t* g;           // [max_seq] copy gate of each step (Q15)
@@ -1616,9 +1616,12 @@ __device__ void block_kv_read_forward(
 }
 
 // One backward step, in reverse step order. `s_dx` is the gradient at the residual after
-// the read; it is read, never changed (the declared stops).
+// the read. When `trunk` is set (`kv_on & 8`, claude-467) the query and key gradient is added
+// to it through the read's RMSNorm, so on return it is the gradient at the trunk output
+// (`kv_backward_step` with `grad.trunk`); otherwise it is read, never changed.
 __device__ void block_kv_read_backward(
-    const int32_t* s_dx,
+    int32_t* s_dx,
+    bool trunk,
     const KvWeights& kw,
     int64_t* g_kv,
     const KvSeqWs& w,
@@ -1746,6 +1749,12 @@ __device__ void block_kv_read_backward(
     uint64_t rms = (uint64_t)w.rms[t];
     block_rmsnorm_backward_fast(x_trunk, kw.norm, rms, w.dq_full, w.dx_junk, g_norm, s_dot128, s_inv_tmp, s_dot_d3_tmp, dim);
     __syncthreads();
+    if (trunk) {
+        for (uint32_t d = tid; d < dim; d += bdim) {
+            s_dx[d] = kv_clamp_i64_act((int64_t)s_dx[d] + (int64_t)w.dx_junk[d]);
+        }
+        __syncthreads();
+    }
 }
 
 
@@ -2237,7 +2246,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
         block_rmsnorm_backward_fast(s_x, final_norm_q12, rms_fin, s_buf5, s_dx, g_final_norm, (__int128*)s_red128, &s_inv_tmp, &s_dot_d3_tmp, dim);
         if (kv_on != 0U) {
             __syncthreads();
-            block_kv_read_backward(s_dx, kv_wt, g_kv, kvw_seq, t, kv_copy, (__int128*)s_red128, &s_inv_tmp, &s_dot_d3_tmp, dim, stages);
+            block_kv_read_backward(s_dx, (kv_on & 8U) != 0U, kv_wt, g_kv, kvw_seq, t, kv_copy, (__int128*)s_red128, &s_inv_tmp, &s_dot_d3_tmp, dim, stages);
         }
 
         for (int li = (int)layers - 1; li >= 0; --li) {

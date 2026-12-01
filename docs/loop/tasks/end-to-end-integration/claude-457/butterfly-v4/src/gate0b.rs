@@ -636,6 +636,15 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         if has_read { i32::from(o_gain_init) } else { 0 }
     );
     let mut gpu = crate::cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch, stride - 1)?;
+    // claude-467: the read's query and key gradient into the trunk.
+    let kv_trunk_grad = has_flag(args, "--kv-trunk-grad");
+    if kv_trunk_grad {
+        if !has_read {
+            return Err("--kv-trunk-grad needs an arm with the read".to_owned());
+        }
+        gpu.set_kv_trunk_grad(true)?;
+    }
+    println!("[gate0b-train] kv_trunk_grad={kv_trunk_grad}");
     let mut order: Vec<usize> = (0..docs.len()).collect();
     let mut epoch = 0u64;
     let mut cursor = docs.len(); // forces a shuffle before step 1
@@ -702,7 +711,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "o_gain_init_q12": if has_read { i32::from(o_gain_init) } else { 0 },
         "stride": stride, "documents": docs.len(), "supervised_tokens": supervised,
         "batch_order_sha256": sha256_hex(&batch_digest), "seconds": t0.elapsed().as_secs(),
-        "curve": curve, "o_gain": o_gain, "copy_pointer": copy,
+        "curve": curve, "o_gain": o_gain, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad,
     });
     fs::write(&out_report, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
         .map_err(|e| format!("write {}: {e}", out_report.display()))?;

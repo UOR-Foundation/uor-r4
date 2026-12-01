@@ -1,0 +1,1794 @@
+[
+  {
+    "k": 0,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 1,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "porphyry belvedere."
+  },
+  {
+    "k": 2,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 3,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "porphyry belvedere."
+  },
+  {
+    "k": 4,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 5,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 6,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 7,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 8,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 9,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 10,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 11,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 12,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "porphyry belvedere."
+  },
+  {
+    "k": 13,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Noted."
+  },
+  {
+    "k": 14,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 15,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Noted."
+  },
+  {
+    "k": 16,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 17,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "alabaster cloister."
+  },
+  {
+    "k": 18,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 19,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "alabaster cloister."
+  },
+  {
+    "k": 20,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 21,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 22,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 23,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 24,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "alabaster cloister."
+  },
+  {
+    "k": 25,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 26,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "alabaster cloister."
+  },
+  {
+    "k": 27,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 28,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 29,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 30,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 31,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 32,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 33,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 34,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 35,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 36,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 37,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 38,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 39,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 40,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "job is malachite rotunda."
+  },
+  {
+    "k": 41,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 42,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "quartzite promenade."
+  },
+  {
+    "k": 43,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "quartzite promenade."
+  },
+  {
+    "k": 44,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 45,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "quartzite promenade."
+  },
+  {
+    "k": 46,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 47,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "quartzite promenade."
+  },
+  {
+    "k": 48,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 49,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 50,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 51,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 52,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "dolomite veranda."
+  },
+  {
+    "k": 53,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 54,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 55,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 56,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 57,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 58,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 59,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 60,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 61,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "dolomite veranda."
+  },
+  {
+    "k": 62,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "dolomite veranda."
+  },
+  {
+    "k": 63,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "dolomite veranda."
+  },
+  {
+    "k": 64,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 65,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 66,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 67,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 68,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 69,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "steady kestrel above fenland."
+  },
+  {
+    "k": 70,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 71,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "steady kestrel above fenland."
+  },
+  {
+    "k": 72,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 73,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 74,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 75,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 76,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "steady kestrel above fenland."
+  },
+  {
+    "k": 77,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 78,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "steady kestrel above fenland."
+  },
+  {
+    "k": 79,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 80,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 81,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "agile marten around coppice."
+  },
+  {
+    "k": 82,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 83,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "agile marten around coppice."
+  },
+  {
+    "k": 84,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "surrently live in agile marten around coppice."
+  },
+  {
+    "k": 85,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "agile marten around coppice."
+  },
+  {
+    "k": 86,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "agile marten around coppice."
+  },
+  {
+    "k": 87,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "agile marten around coppice."
+  },
+  {
+    "k": 88,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 89,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "swift falcon over headland."
+  },
+  {
+    "k": 90,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 91,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "swift falcon over headland."
+  },
+  {
+    "k": 92,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "swift falcon over headland."
+  },
+  {
+    "k": 93,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "agile marten around coppice."
+  },
+  {
+    "k": 94,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "surrently live in swift falcon over headland."
+  },
+  {
+    "k": 95,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "swift falcon over headland."
+  },
+  {
+    "k": 96,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "brisk otter beside millrace."
+  },
+  {
+    "k": 97,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "brisk otter beside millrace."
+  },
+  {
+    "k": 98,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "cliffside."
+  },
+  {
+    "k": 99,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "brisk otter beside millrace."
+  },
+  {
+    "k": 100,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "bold osprey by cliffside."
+  },
+  {
+    "k": 101,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 102,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 103,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 104,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "bold osprey by cliffside."
+  },
+  {
+    "k": 105,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "bold osprey by cliffside."
+  },
+  {
+    "k": 106,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "bold osprey by cliffside."
+  },
+  {
+    "k": 107,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "bold osprey by cliffside."
+  },
+  {
+    "k": 108,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 109,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 110,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "purrently live in bold osprey by cliffside."
+  },
+  {
+    "k": 111,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 112,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "keen plover along dikeway."
+  },
+  {
+    "k": 113,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "stout badger within thicket."
+  },
+  {
+    "k": 114,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "keen plover along dikeway."
+  },
+  {
+    "k": 115,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "stout badger within thicket."
+  },
+  {
+    "k": 116,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 117,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "stout badger within thicket."
+  },
+  {
+    "k": 118,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 119,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Noted."
+  },
+  {
+    "k": 120,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "stout badger within thicket."
+  },
+  {
+    "k": 121,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "keen plover along dikeway."
+  },
+  {
+    "k": 122,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "stout badger within thicket."
+  },
+  {
+    "k": 123,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "keen plover along dikeway."
+  },
+  {
+    "k": 124,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 125,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 126,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 127,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "keen plover along dikeway."
+  },
+  {
+    "k": 128,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "a flint wheel turns below the arched gate."
+  },
+  {
+    "k": 129,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "the bronze kettle waits near a cobble seawall."
+  },
+  {
+    "k": 130,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "the arched gate."
+  },
+  {
+    "k": 131,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "a flint wheel turns below the arched gate."
+  },
+  {
+    "k": 132,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 133,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "a flint wheel turns below the arched gate."
+  },
+  {
+    "k": 134,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 135,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "a flint wheel turns below the arched gate."
+  },
+  {
+    "k": 136,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "ly live in the bronze kettle waits near a cobble seawall."
+  },
+  {
+    "k": 137,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the bronze kettle waits near a cobble seawall."
+  },
+  {
+    "k": 138,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "the bronze kettle waits near a cobble seawall."
+  },
+  {
+    "k": 139,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "the bronze kettle waits near a cobble seawall."
+  },
+  {
+    "k": 140,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 141,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the bronze kettle waits near a cobble seawall."
+  },
+  {
+    "k": 142,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 143,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "the bronze kettle waits near a cobble seawall."
+  },
+  {
+    "k": 144,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 145,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 146,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "a carved violin gleams under the stone bridge."
+  },
+  {
+    "k": 147,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "O the nickel whistle points over a wide marsh."
+  },
+  {
+    "k": 148,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "the nickel whistle points over a wide marsh."
+  },
+  {
+    "k": 149,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the nickel whistle points over a wide marsh."
+  },
+  {
+    "k": 150,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "the nickel whistle points over a wide marsh."
+  },
+  {
+    "k": 151,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "the nickel whistle points over a wide marsh."
+  },
+  {
+    "k": 152,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 153,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 154,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the nickel whistle points over a wide marsh."
+  },
+  {
+    "k": 155,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 156,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "a carved violin gleams under the stone bridge."
+  },
+  {
+    "k": 157,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "a carved violin gleams under the stone bridge."
+  },
+  {
+    "k": 158,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "a carved violin gleams under the stone bridge."
+  },
+  {
+    "k": 159,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "a carved violin gleams under the stone bridge."
+  },
+  {
+    "k": 160,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 161,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "a slate mirror leans around the steep ledge."
+  },
+  {
+    "k": 162,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 163,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "a slate mirror leans around the steep ledge."
+  },
+  {
+    "k": 164,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "the iron anchor hangs within a dry cabin."
+  },
+  {
+    "k": 165,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "a slate mirror leans around the steep ledge."
+  },
+  {
+    "k": 166,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the iron anchor hangs within a dry cabin."
+  },
+  {
+    "k": 167,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "a slate mirror leans around the steep ledge."
+  },
+  {
+    "k": 168,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 169,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the iron anchor hangs within a dry cabin."
+  },
+  {
+    "k": 170,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 171,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "the iron anchor hangs within a dry cabin."
+  },
+  {
+    "k": 172,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "a slate mirror leans around the steep ledge."
+  },
+  {
+    "k": 173,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the iron anchor hangs within a dry cabin."
+  },
+  {
+    "k": 174,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "a slate mirror leans around the steep ledge."
+  },
+  {
+    "k": 175,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "the iron anchor hangs within a dry cabin."
+  },
+  {
+    "k": 176,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 177,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the steel pendulum swings outside a brick foundry."
+  },
+  {
+    "k": 178,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 179,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "the steel pendulum swings outside a brick foundry."
+  },
+  {
+    "k": 180,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "a brick foundry."
+  },
+  {
+    "k": 181,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "the steel pendulum swings outside a brick foundry."
+  },
+  {
+    "k": 182,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "a brick foundry."
+  },
+  {
+    "k": 183,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "the steel pendulum swings outside a brick foundry."
+  },
+  {
+    "k": 184,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 185,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "a brass bell stands along the high cliff."
+  },
+  {
+    "k": 186,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 187,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "a brass bell stands along the high cliff."
+  },
+  {
+    "k": 188,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "a brick foundry."
+  },
+  {
+    "k": 189,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "the steel pendulum swings outside a brick foundry."
+  },
+  {
+    "k": 190,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "a brick foundry."
+  },
+  {
+    "k": 191,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "a brass bell stands along the high cliff."
+  },
+  {
+    "k": 192,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 193,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 194,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 195,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 196,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 197,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 198,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 199,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 200,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "live in lone curlew across moorland."
+  },
+  {
+    "k": 201,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 202,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "live in lone curlew across moorland."
+  },
+  {
+    "k": 203,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 204,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "live in lone curlew across moorland."
+  },
+  {
+    "k": 205,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 206,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "live in lone curlew across moorland."
+  },
+  {
+    "k": 207,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "lone curlew across moorland."
+  },
+  {
+    "k": 208,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 209,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 210,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 211,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 212,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 213,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 214,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 215,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 216,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "agile marten around coppice."
+  },
+  {
+    "k": 217,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 218,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "live in calm heron near marshland."
+  },
+  {
+    "k": 219,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "calm heron near marshland."
+  },
+  {
+    "k": 220,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 221,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 222,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 223,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Got it."
+  },
+  {
+    "k": 224,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 225,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 226,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "job is basalt loggia."
+  },
+  {
+    "k": 227,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 228,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 229,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 230,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 231,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 232,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 233,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 234,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "job is malachite rotunda."
+  },
+  {
+    "k": 235,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "malachite rotunda."
+  },
+  {
+    "k": 236,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Noted."
+  },
+  {
+    "k": 237,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 238,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Noted."
+  },
+  {
+    "k": 239,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "basalt loggia."
+  },
+  {
+    "k": 240,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 241,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 242,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 243,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 244,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 245,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 246,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 247,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 248,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant:?\nAssistant"
+  },
+  {
+    "k": 249,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 250,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "feldspar gallery."
+  },
+  {
+    "k": 251,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "neither",
+    "text": "Okay, I will remember that."
+  },
+  {
+    "k": 252,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "other fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 253,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 254,
+    "facts": 2,
+    "asked_fact_told": "earlier",
+    "reply": "other fact",
+    "text": "syenite annex."
+  },
+  {
+    "k": 255,
+    "facts": 2,
+    "asked_fact_told": "last",
+    "reply": "asked fact",
+    "text": "syenite annex."
+  }
+]
