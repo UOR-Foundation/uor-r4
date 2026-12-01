@@ -1897,7 +1897,9 @@ pub fn verify_m2_fresh256_panel_from(
     }
 
     if max_turn_tokens > 128 || max_target_tokens > 32 || max_total_replay_tokens > 128 {
-        return Err("token budget exceeded".to_string());
+        return Err(format!(
+            "token budget exceeded: longest turn {max_turn_tokens}/128, answer {max_target_tokens}/32, conversation {max_total_replay_tokens}/128"
+        ));
     }
 
     // Score each control through the real `ByteBpeTokenizer` + `FrozenAnswers` + `pair_id`
