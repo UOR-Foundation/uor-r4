@@ -66,7 +66,7 @@ pub const SHEET_EVAL_BATCH: usize = 16;
 pub const SHEET_CONTEXT: usize = 192;
 pub const SHEET_VOCAB: usize = 4096;
 pub const SHEET_BOS_ID: u32 = 0;
-pub const SHEET_KEPT_CELLS: usize = 8;
+pub const SHEET_KEPT_CELLS: usize = 16;
 pub const SHEET_RIVALS: usize = 8;
 pub const SHEET_TRAIN_BATCHES: usize = 64;
 pub const SHEET_STEPS: usize = 256;
@@ -2343,22 +2343,33 @@ pub fn evaluate_dev_panel_d11_snaps(
 /// The DEV panel's scored queries at Q12 (`code / 4096`, rows × width, in panel order) under the
 /// gate hook as it is set: the `eval_hidden` that [`score_dev_panel`] writes with `q12_writer`
 /// (claude-132). Under [`with_d11_mode`] they are the D11 panel's queries. GPU.
+/// How many panel windows one forward holds: the sheet's 16 windows of `SHEET_CONTEXT` positions,
+/// whatever the panel's own width. A 512-token panel therefore runs 6 windows a forward, so the
+/// evaluation's position budget stays the same as it was at 192.
+fn panel_batch(windows: &[CausalWindow]) -> usize {
+    let width = windows
+        .first()
+        .map_or(SHEET_CONTEXT, |window| window.input_ids.len())
+        .max(1);
+    (SHEET_EVAL_BATCH * SHEET_CONTEXT / width).clamp(1, SHEET_EVAL_BATCH)
+}
+
 pub fn dev_panel_q12_queries(model: &StackModel, dev_windows: &[CausalWindow]) -> Result<Vec<f32>> {
     let mut rows = Vec::new();
-    for chunk in dev_windows.chunks(SHEET_EVAL_BATCH) {
+    for chunk in dev_windows.chunks(panel_batch(dev_windows)) {
         let batch_len = chunk.len();
-        let mut flat_ids = Vec::with_capacity(batch_len * SHEET_CONTEXT);
+        let mut flat_ids = Vec::with_capacity(batch_len * chunk[0].input_ids.len());
         let mut scored_indices = Vec::new();
         for (b_idx, win) in chunk.iter().enumerate() {
             flat_ids.extend_from_slice(&win.input_ids);
             for (&off, _) in win.scored_offsets.iter().zip(&win.scored_targets) {
-                scored_indices.push((b_idx * SHEET_CONTEXT + off) as u32);
+                scored_indices.push((b_idx * chunk[0].input_ids.len() + off) as u32);
             }
         }
         if scored_indices.is_empty() {
             continue;
         }
-        let hidden = model.hidden(&flat_ids, batch_len, SHEET_CONTEXT)?;
+        let hidden = model.hidden(&flat_ids, batch_len, chunk[0].input_ids.len())?;
         let count = scored_indices.len();
         let idx_tensor = Tensor::from_vec(scored_indices, count, model.device())?;
         let query = hidden
@@ -2384,7 +2395,7 @@ pub fn write_q12_rows(model: &StackModel, queries: &[f32]) -> Result<Vec<u32>> {
     let spec = WriterSpec {
         vocabulary: model.config.vocab_size,
         width,
-        kept_cells: SHEET_KEPT_CELLS,
+        kept_cells: crate::native_vector_writer::readout_keep(SHEET_KEPT_CELLS),
     };
     let table = model
         .variables()
@@ -2415,7 +2426,7 @@ fn score_dev_panel(
     let spec = WriterSpec {
         vocabulary: model.config.vocab_size,
         width: model.config.width,
-        kept_cells: SHEET_KEPT_CELLS,
+        kept_cells: crate::native_vector_writer::readout_keep(SHEET_KEPT_CELLS),
     };
     let table_tensor = model
         .variables()
@@ -2465,22 +2476,29 @@ fn score_dev_panel(
         None
     };
 
-    for chunk in dev_windows.chunks(SHEET_EVAL_BATCH) {
+    for chunk in dev_windows.chunks(panel_batch(dev_windows)) {
         let batch_len = chunk.len();
-        let mut flat_ids = Vec::with_capacity(batch_len * SHEET_CONTEXT);
+        let mut flat_ids = Vec::with_capacity(batch_len * chunk[0].input_ids.len());
         let mut scored_indices = Vec::new();
         let mut scored_targets = Vec::new();
         for (b_idx, win) in chunk.iter().enumerate() {
             flat_ids.extend_from_slice(&win.input_ids);
             for (&off, &tgt) in win.scored_offsets.iter().zip(&win.scored_targets) {
-                scored_indices.push((b_idx * SHEET_CONTEXT + off) as u32);
+                scored_indices.push((b_idx * chunk[0].input_ids.len() + off) as u32);
                 scored_targets.push(tgt);
             }
         }
         if scored_indices.is_empty() {
             continue;
         }
-        let hidden = model.hidden(&flat_ids, batch_len, SHEET_CONTEXT)?;
+        let mem = |what: &str, d: &[usize]| {
+            if std::env::var_os("UOR_MEM_TRACE").is_some() {
+                let n: usize = d.iter().product();
+                eprintln!("[mem] {what} {:?} {:.1} MiB", d, (n * 4) as f64 / 1048576.0);
+            }
+        };
+        let hidden = model.hidden(&flat_ids, batch_len, chunk[0].input_ids.len())?;
+        mem("panel forward", &[batch_len, chunk[0].input_ids.len(), 384]);
         let idx_tensor = Tensor::from_vec(scored_indices, scored_targets.len(), model.device())?;
         let scored_hidden = hidden.index_select(&idx_tensor, 0)?;
         let eval_hidden = if q12_writer {
@@ -2492,9 +2510,13 @@ fn score_dev_panel(
         } else {
             scored_hidden
         };
+        mem("eval_hidden", eval_hidden.dims());
         let candidates = writer.candidates(&eval_hidden)?;
+        mem("candidates", candidates.token_ids().dims());
         let metrics = writer.metrics(&candidates, &scored_targets, SHEET_RIVALS, 8)?;
+        mem("metrics done", candidates.token_ids().dims());
         let batch_preds = writer.write(&eval_hidden)?.to_vec1::<u32>()?;
+        mem("write done", eval_hidden.dims());
 
         if let Some(ref tbl_i32) = table_q12_host {
             if q12_checked_rows == 0 {
@@ -2543,7 +2565,7 @@ fn score_dev_panel(
     }
 
     let elapsed = t0.elapsed().as_secs_f64();
-    let total_tokens_processed = dev_windows.len() * SHEET_CONTEXT;
+    let total_tokens_processed: usize = dev_windows.iter().map(|w| w.input_ids.len()).sum();
     let denom = total_scored.max(1) as f64;
     Ok((
         DevEvalMetrics {
@@ -2984,7 +3006,7 @@ pub fn admission_dev_panel(
     let spec = WriterSpec {
         vocabulary: model.config.vocab_size,
         width: model.config.width,
-        kept_cells: SHEET_KEPT_CELLS,
+        kept_cells: crate::native_vector_writer::readout_keep(SHEET_KEPT_CELLS),
     };
     let table = model
         .variables()
@@ -2994,21 +3016,24 @@ pub fn admission_dev_panel(
         .clone();
     let writer = NativeVectorWriter::new(&table, spec)?;
     let mut counts = AdmissionCounts::new();
-    for chunk in dev_windows.chunks(SHEET_EVAL_BATCH) {
-        let mut flat_ids = Vec::with_capacity(chunk.len() * SHEET_CONTEXT);
+    for chunk in dev_windows.chunks(panel_batch(dev_windows)) {
+        // The panel's own width, not the sheet constant: a run evaluated at another n must forward
+        // at that n, or the ids and the time disagree and the forward refuses by name.
+        let context = chunk[0].input_ids.len();
+        let mut flat_ids = Vec::with_capacity(chunk.len() * context);
         let mut scored_indices = Vec::new();
         let mut scored_targets = Vec::new();
         for (b_idx, win) in chunk.iter().enumerate() {
             flat_ids.extend_from_slice(&win.input_ids);
             for (&off, &tgt) in win.scored_offsets.iter().zip(&win.scored_targets) {
-                scored_indices.push((b_idx * SHEET_CONTEXT + off) as u32);
+                scored_indices.push((b_idx * context + off) as u32);
                 scored_targets.push(tgt);
             }
         }
         if scored_indices.is_empty() {
             continue;
         }
-        let hidden = model.hidden(&flat_ids, chunk.len(), SHEET_CONTEXT)?;
+        let hidden = model.hidden(&flat_ids, chunk.len(), context)?;
         let idx = Tensor::from_vec(scored_indices, scored_targets.len(), model.device())?;
         let query = hidden.index_select(&idx, 0)?;
         counts.merge(&admission_counts(&writer, &query, &scored_targets)?);
@@ -3122,14 +3147,40 @@ pub fn build_hamilton_model(seed: u64, device: &Device) -> Result<StackModel> {
 
 /// The sheet's model at `width` in place of `SHEET_WIDTH`; every other setting is the sheet's.
 pub fn build_hamilton_model_at(seed: u64, width: usize, device: &Device) -> Result<StackModel> {
+    build_hamilton_model_with(seed, width, 6, SHEET_VOCAB, device)
+}
+
+/// The same model at an explicit depth, width and vocabulary. The sheet's heads, MLP width, gates,
+/// objective and native writer are unchanged, so a run at `(width, 6, SHEET_VOCAB)` is the sheet's
+/// own model byte for byte. The context is set by the caller (`StackModel::set_context`).
+pub fn build_hamilton_model_with(
+    seed: u64,
+    width: usize,
+    layers: usize,
+    vocab_size: usize,
+    device: &Device,
+) -> Result<StackModel> {
+    build_hamilton_model_full(seed, width, layers, vocab_size, SHEET_KEPT_CELLS, device)
+}
+
+/// The same model with the native writer's kept cells named: the writer admits at most this many
+/// cells of the 256 before its final pick (1..=16). Eight is the sheet's.
+pub fn build_hamilton_model_full(
+    seed: u64,
+    width: usize,
+    layers: usize,
+    vocab_size: usize,
+    kept_cells: usize,
+    device: &Device,
+) -> Result<StackModel> {
     let mut config = StackConfig::transformer_control(seed);
     config.arch = StackArch::Geometric;
-    config.pattern = "rrrrrr".into();
+    config.pattern = "r".repeat(layers);
     config.width = width;
     config.heads = SHEET_HEADS;
     config.mlp_hidden = SHEET_MLP_HIDDEN;
     config.context = SHEET_CONTEXT;
-    config.vocab_size = SHEET_VOCAB;
+    config.vocab_size = vocab_size;
     config.rotation = true;
     config.rotation_group = RotationGroup::Quaternion;
     config.gate = Gate::Hamilton;
@@ -3139,7 +3190,7 @@ pub fn build_hamilton_model_at(seed: u64, width: usize, device: &Device) -> Resu
     };
     let mut model = StackModel::new(config, device)?;
     model.set_quaternion_weights(QuaternionWeights::SpiralcoreFbs)?;
-    model.set_native_vector_head(SHEET_KEPT_CELLS)?;
+    model.set_native_vector_head(kept_cells)?;
     Ok(model)
 }
 

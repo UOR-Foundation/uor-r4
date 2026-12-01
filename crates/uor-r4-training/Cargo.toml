@@ -71,6 +71,30 @@ path = "src/bin/teacher-paraphrase.rs"
 required-features = ["historical-reference"]
 
 [[bin]]
+name = "slot-embed-train"
+path = "src/bin/slot-embed-train.rs"
+
+[[bin]]
+name = "slot-group-address"
+path = "src/bin/slot-group-address.rs"
+
+[[bin]]
+name = "slot-table-build"
+path = "src/bin/slot-table-build.rs"
+
+[[bin]]
+name = "slot-address-check"
+path = "src/bin/slot-address-check.rs"
+
+[[bin]]
+name = "instr-panel-freeze"
+path = "src/bin/instr-panel-freeze.rs"
+
+[[bin]]
+name = "prepare-chat-jsonl"
+path = "src/bin/prepare-chat-jsonl.rs"
+
+[[bin]]
 name = "prepare-chat-parquet"
 required-features = ["parquet-input"]
 

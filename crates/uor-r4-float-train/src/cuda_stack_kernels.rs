@@ -41,6 +41,12 @@ const ARMS_MODULE: &str = "uor_r4_spiralcore_fbs_arms";
 pub(crate) const FUSED_QUANTIZE_MODULE: &str = "uor_r4_fused_quantize";
 /// The Candle custom-module name `top8_positions.rs` loads the exact bounded selector under.
 pub(crate) const TOP8_POSITIONS_MODULE: &str = "uor_r4_top8_positions";
+/// The Candle custom-module name `l1_distances.rs` loads the fused selection distances under.
+pub(crate) const L1_DISTANCES_MODULE: &str = "uor_r4_l1_distances";
+/// The Candle custom-module name `rival_rows.rs` loads the gathered-row kernels under.
+pub(crate) const RIVAL_ROWS_MODULE: &str = "uor_r4_rival_rows";
+/// The Candle custom-module name `ternary_dense.rs` loads the popcount core kernels under.
+pub(crate) const TERNARY_DENSE_MODULE: &str = "uor_r4_ternary_dense";
 
 /// The kernels of the PTX loaded under the Candle module name `module`: the
 /// list `build.rs` scanned from the sources that PTX compiles. `None` for a
@@ -52,6 +58,9 @@ pub fn module_kernels(module: &str) -> Option<&'static [&'static str]> {
         ARMS_MODULE => Some(kernel_lists::SPIRALCORE_FBS_ARMS_F32),
         FUSED_QUANTIZE_MODULE => Some(kernel_lists::FUSED_QUANTIZE_F32),
         TOP8_POSITIONS_MODULE => Some(kernel_lists::TOP8_POSITIONS_F32),
+        L1_DISTANCES_MODULE => Some(kernel_lists::L1_DISTANCES_F32),
+        RIVAL_ROWS_MODULE => Some(kernel_lists::RIVAL_ROWS_F32),
+        TERNARY_DENSE_MODULE => Some(kernel_lists::TERNARY_DENSE_F32),
         _ => None,
     }
 }
@@ -189,6 +198,8 @@ pub mod cuda {
         U8(CudaView<'a, u8>),
         /// A u32 device buffer.
         U(CudaView<'a, u32>),
+        /// A signed i8 device buffer.
+        I8(CudaView<'a, i8>),
         U32(u32),
         /// `ReadDims` by value.
         Dims([u32; 8]),
@@ -454,6 +465,9 @@ pub mod cuda {
                     builder.arg(view);
                 }
                 Arg::U8(view) => {
+                    builder.arg(view);
+                }
+                Arg::I8(view) => {
                     builder.arg(view);
                 }
                 Arg::U(view) => {

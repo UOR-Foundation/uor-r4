@@ -33,7 +33,9 @@ use crate::geometric_stack::{
     Gate, QuaternionWeights, RecGates, RotationGroup, StackArch, StackConfig, StackModel,
     RMS_EPSILON,
 };
+use crate::hamilton_sheet::SHEET_CONTEXT;
 use crate::native_vector_writer::WriterSpec;
+use uor_r4_native_vector::Q31FirstPickRead;
 use crate::{invalid, Result};
 
 /// The six projections of one recurrence layer, in [`FbsTrunkLayer`] order.
@@ -171,14 +173,189 @@ pub fn decode_coded_routes(
     Ok(FbsRoutes {
         in_blocks,
         out_blocks,
+        terms: 1,
+        counts: Vec::new(),
         atoms,
         states,
     })
 }
 
+/// Fit `terms` (atom, Cl(0,6) state) gathers to one projection's dense weights.
+///
+/// `weights` is the projection's `out x in` matrix, row-major. Each output block's eight rows are
+/// approximated by `terms` signed-permutation gathers, each on one atom, chosen greedily by the
+/// signed correlation with the block's residual (the term's coefficient is the format's `±1`), then
+/// subtracted. A projection that is already a single gather reproduces `decode_coded_routes`' route
+/// at `terms = 1`; more terms spend the block's off-gather mass.
+pub fn fit_routes_k(
+    weights: &[f32],
+    in_blocks: usize,
+    out_blocks: usize,
+    terms: usize,
+) -> Result<FbsRoutes> {
+    if !(1..=4).contains(&terms) {
+        return Err(invalid(format!("{terms} terms a block is outside 1..=4")));
+    }
+    let in_width = in_blocks * 8;
+    if in_blocks == 0 || out_blocks == 0 || weights.len() != out_blocks * 8 * in_width {
+        return Err(invalid(format!(
+            "a {in_blocks} -> {out_blocks} block projection of {in_width} inputs needs {} weights, got {}",
+            out_blocks * 8 * in_width,
+            weights.len()
+        )));
+    }
+    let axes = spiralcore_signed_axes();
+    let mut atoms = Vec::with_capacity(out_blocks * terms);
+    let mut states = Vec::with_capacity(out_blocks * terms);
+    let mut counts = Vec::with_capacity(out_blocks);
+    for o in 0..out_blocks {
+        let mut block = weights[o * 8 * in_width..(o * 8 + 8) * in_width].to_vec();
+        let block_norm = block.iter().map(|v| v * v).sum::<f32>().sqrt();
+        let mut used = 0usize;
+        for t in 0..terms {
+            if t > 0 {
+                // A block that its first gathers already reproduce serves no further term: the
+                // map's extra terms are padding for it, not a perturbation.
+                let left = block.iter().map(|v| v * v).sum::<f32>().sqrt();
+                if left <= 1e-6 * block_norm.max(1e-12) {
+                    break;
+                }
+            }
+            let mut best = (f32::NEG_INFINITY, 0usize, 0usize);
+            for atom in 0..in_blocks {
+                for state in 0..64usize {
+                    let codes = &axes[state * 8..state * 8 + 8];
+                    let mut correlation = 0f32;
+                    for (lane, &code) in codes.iter().enumerate() {
+                        let column = atom * 8 + usize::from(code & 7);
+                        let sign = if code & 8 == 0 { 1.0 } else { -1.0 };
+                        correlation += block[lane * in_width + column] * sign;
+                    }
+                    if correlation > best.0 {
+                        best = (correlation, atom, state);
+                    }
+                }
+            }
+            let (_, atom, state) = best;
+            atoms.push(atom as u16);
+            states.push(state as u8);
+            used += 1;
+            for (lane, &code) in axes[state * 8..state * 8 + 8].iter().enumerate() {
+                let column = atom * 8 + usize::from(code & 7);
+                let sign = if code & 8 == 0 { 1.0 } else { -1.0 };
+                block[lane * in_width + column] -= sign;
+            }
+        }
+        // Pad the unused terms: the table is `out_blocks * terms` words, and the block's count
+        // says they are not served.
+        counts.push(used as u8);
+        while used < terms {
+            atoms.push(0);
+            states.push(0);
+            used += 1;
+        }
+    }
+    Ok(FbsRoutes {
+        in_blocks,
+        out_blocks,
+        terms,
+        counts,
+        atoms,
+        states,
+    })
+}
+
+/// The projection's effective dense matrix, `out_width x in_width`, row-major: row `o*8+lane`,
+/// column `c`.
+///
+/// It is read through the model's own projection on the unit basis, so it is the map the trunk
+/// actually applies, not the queries' parametrisation. A one-gather projection has one nonzero an
+/// output row; a projection the integer form cannot serve has more.
+pub fn read_projection_dense(
+    model: &StackModel,
+    name: &str,
+    in_width: usize,
+    out_width: usize,
+) -> Result<Vec<f32>> {
+    let queries = model
+        .variables()
+        .get(name)
+        .ok_or_else(|| invalid(format!("the trunk lacks {name}")))?
+        .as_tensor();
+    let mut basis = vec![0f32; in_width * in_width];
+    for c in 0..in_width {
+        basis[c * in_width + c] = 1.0;
+    }
+    let carrier = Tensor::from_vec(basis, (in_width, in_width), queries.device())?;
+    let projected = model
+        .linear(&carrier, queries)?
+        .flatten_all()?
+        .to_vec1::<f32>()?;
+    let mut dense = vec![0f32; out_width * in_width];
+    for c in 0..in_width {
+        for row in 0..out_width {
+            dense[row * in_width + c] = projected[c * out_width + row];
+        }
+    }
+    Ok(dense)
+}
+
+/// How much of a projection's dense map the served `terms`-gather form keeps, for each `k`:
+/// `(k, residual_norm, dense_norm, blocks_exact, blocks)`. The residual is the Frobenius norm of
+/// the dense matrix minus the fitted route's matrix, so `residual / dense` is the share of the
+/// trained map the integer form discards.
+pub fn route_term_report(
+    model: &StackModel,
+    name: &str,
+    in_width: usize,
+    out_width: usize,
+    ks: &[usize],
+) -> Result<Vec<(usize, f64, f64, usize, usize)>> {
+    let dense = read_projection_dense(model, name, in_width, out_width)?;
+    let (in_blocks, out_blocks) = (in_width / 8, out_width / 8);
+    let dense_norm = dense.iter().map(|v| (*v as f64) * (*v as f64)).sum::<f64>().sqrt();
+    let mut report = Vec::with_capacity(ks.len());
+    for &k in ks {
+        let routes = fit_routes_k(&dense, in_blocks, out_blocks, k)
+            .map_err(|e| invalid(format!("{name}: {e}")))?;
+        let axes = spiralcore_signed_axes();
+        let mut residual = 0f64;
+        let mut blocks_exact = 0usize;
+        for o in 0..out_blocks {
+            let mut block_residual = 0f64;
+            for lane in 0..8 {
+                let row = o * 8 + lane;
+                let mut served = vec![0f32; in_width];
+                let count = routes
+                    .counts
+                    .get(o)
+                    .copied()
+                    .map_or(routes.terms, usize::from);
+                for t in 0..count {
+                    let state = usize::from(routes.states[o * routes.terms + t]);
+                    let atom = usize::from(routes.atoms[o * routes.terms + t]);
+                    let code = axes[state * 8 + lane];
+                    let sign = if code & 8 == 0 { 1.0 } else { -1.0 };
+                    served[atom * 8 + usize::from(code & 7)] += sign;
+                }
+                for c in 0..in_width {
+                    let d = f64::from(dense[row * in_width + c]) - f64::from(served[c]);
+                    block_residual += d * d;
+                }
+            }
+            if block_residual.sqrt() < 1e-6 {
+                blocks_exact += 1;
+            }
+            residual += block_residual;
+        }
+        report.push((k, residual.sqrt(), dense_norm, blocks_exact, out_blocks));
+    }
+    Ok(report)
+}
+
 /// The `(input, output)` widths of projection `part` in a trunk of width `d`,
 /// MLP width `m` and `g = d/4 + d` gate rows.
-fn projection_widths(part: &str, d: usize, m: usize) -> (usize, usize) {
+pub fn projection_widths(part: &str, d: usize, m: usize) -> (usize, usize) {
     match part {
         "rec.in" => (d, 2 * d),
         "rec.gate" => (d, d / 4 + d),
@@ -306,6 +483,7 @@ pub fn fbs_trunk_snapshot(model: &StackModel) -> Result<FbsTrunkSnapshot> {
         retain_rates: false,
         // Nor the readout: `fbs-snapshot` sets it from the run's objective (claude-231).
         readout_nearest: false,
+        hamming_ask: None,
     })
 }
 
@@ -321,6 +499,74 @@ const CHECKPOINT_ACCOUNTED: [&str; 5] = [
     "turn_memory_reply.safetensors",
     "hamming_read.safetensors",
 ];
+
+/// The checkpoint's learned vector read as the integer `/14` first-pick read, at the FBS
+/// stream/table scale: the replay's gates and weights, with the payload moved from the replay's
+/// `e_w` to the FBS read's `e_w = 31 - gain`.
+///
+/// The FBS artifact's stream and table are Q12, so the read's payload is at `31 - gain`; with the
+/// read's largest weight below `2^-2`, `e_w = 29` and `gain = 2`. The picks are scale-free (the
+/// address is a sign), so the move changes only the payload's scale. `None` for a checkpoint with
+/// no vector read.
+pub fn q31_read_sidecar(
+    model: &StackModel,
+    seed: u64,
+) -> Result<Option<(usize, Q31FirstPickRead)>> {
+    let Some(read) = crate::vector_reads::vector_read() else {
+        return Ok(None);
+    };
+    let depth = read.depth();
+    let held: Vec<_> = (0..128)
+        .map(|i| {
+            crate::in_space_long::recall_query_window(seed, i as u64, SHEET_CONTEXT, 4)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let (state, windows) = crate::in_space_long::native_replay_pass(model, &held, seed)?;
+    let (summary, dump) = crate::native_replay::replay_with_dump(&state, &windows)?;
+    let Some(dump) = dump else {
+        return Err(invalid("the native replay refused the learned read"));
+    };
+    let e_w = summary
+        .run
+        .as_ref()
+        .ok_or_else(|| invalid("the native replay made no run"))?
+        .scales
+        .e_w;
+    // The FBS artifact's stream and table are Q12, so the payload's scale is `31 - gain`. The
+    // gain follows the read's own largest weight: the smallest `g` with `max |w| * 2^-g <= 1`.
+    let max = dump
+        .read
+        .weights()
+        .iter()
+        .map(|weight| weight.unsigned_abs())
+        .max()
+        .unwrap_or(0);
+    let limit = 1u64 << 31;
+    let mut shift = 0u32;
+    while shift < 31
+        && max
+            .checked_shl(shift + 1)
+            .is_some_and(|moved| moved <= limit)
+    {
+        shift += 1;
+    }
+    if max != 0 && max.checked_shl(shift).is_none_or(|moved| moved > limit) {
+        return Err(invalid("the read's payload weight does not fit the FBS scale"));
+    }
+    // The FBS read's stream is at `e_x = 16` and its table at Q12, so the payload's gain is
+    // `31 + e_x - e_t - e_w = 35 - e_w`. The replay's stream/table scales are `24`/`32`, so the
+    // gain is not the replay's `31 - e_w`; the picks do not move, the payload does.
+    let fbs_e_w = e_w + shift as i32;
+    let gain = 35 - fbs_e_w;
+    if !(0..=31).contains(&gain) {
+        return Err(invalid("the FBS payload gain is outside 0..=31"));
+    }
+    let read = dump
+        .read
+        .rescale_payload(shift, gain as u32)
+        .map_err(|e| invalid(e.to_string()))?;
+    Ok(Some((depth, read)))
+}
 
 /// Refuse a checkpoint directory that holds a read the export does not carry, naming every one,
 /// so the export never serves the trunk without it (claude-198). A reply table without its
@@ -502,9 +748,15 @@ fn hamming_snapshot(
     layers: usize,
     width: usize,
 ) -> Result<FbsHammingSnapshot> {
+    // The readout read must sit on the **final** layer: the artifact's record requires the last
+    // Hamming depth to equal the trunk's layer count (`format.rs`'s carry check), because the
+    // readout read runs on the final norm's output. `HAMMING_DEPTHS` is `[2, 6]`, so a 6-layer trunk
+    // is the shape where that holds. A 12-layer trunk would need its read depths made
+    // trunk-relative (`[layers/3, layers]`) in training, not just a relaxed guard here — relaxing it
+    // only moves the refusal one layer deeper, which is how this was found.
     if layers != HAMMING_READOUT_DEPTH {
         return Err(invalid(format!(
-            "the Hamming readout read runs at depth {HAMMING_READOUT_DEPTH}, but this trunk has {layers} layers; the export serves it only on a trunk of {HAMMING_READOUT_DEPTH}"
+            "the Hamming readout read runs at depth {HAMMING_READOUT_DEPTH}, which must be the trunk's final layer, but this trunk has {layers} layers; a deeper trunk needs trunk-relative read depths in training"
         )));
     }
     if reads.reads.len() != HAMMING_DEPTHS.len() || width == 0 || !width.is_multiple_of(4) {
@@ -1436,6 +1688,57 @@ mod tests {
     /// claude-226: a run's rate reading is its `retain_rates`, false when absent. A run with
     /// `fold_scores` or `reflect_floor` on is refused, since the integer artifact only clamps the rate
     /// score.
+    #[test]
+    fn a_two_term_projection_fits_two_gathers_and_one_gather_cannot() {
+        let (in_blocks, out_blocks) = (4usize, 2usize);
+        let in_width = in_blocks * 8;
+        let axes = spiralcore_signed_axes();
+        // Block 0 is two gathers; block 1 is one. A fixed two-term map must serve block 1 with
+        // one term, not perturb it with padding.
+        let terms = [
+            (0usize, 1usize, 7usize),
+            (0usize, 3usize, 42usize),
+            (1usize, 2usize, 11usize),
+        ];
+        let mut weights = vec![0f32; out_blocks * 8 * in_width];
+        for &(block, atom, state) in &terms {
+            for (lane, &code) in axes[state * 8..state * 8 + 8].iter().enumerate() {
+                let column = atom * 8 + usize::from(code & 7);
+                let sign = if code & 8 == 0 { 1.0 } else { -1.0 };
+                weights[(block * 8 + lane) * in_width + column] += sign;
+            }
+        }
+        let residual = |routes: &FbsRoutes| -> f32 {
+            let mut left = weights.clone();
+            for o in 0..out_blocks {
+                let count = routes.counts.get(o).copied().map_or(routes.terms as u8, |c| c) as usize;
+                for t in 0..count {
+                    let state = usize::from(routes.states[o * routes.terms + t]);
+                    let atom = usize::from(routes.atoms[o * routes.terms + t]);
+                    for (lane, &code) in axes[state * 8..state * 8 + 8].iter().enumerate() {
+                        let column = atom * 8 + usize::from(code & 7);
+                        let sign = if code & 8 == 0 { 1.0 } else { -1.0 };
+                        left[(o * 8 + lane) * in_width + column] -= sign;
+                    }
+                }
+            }
+            left.iter().map(|v| v * v).sum::<f32>().sqrt()
+        };
+        let two = fit_routes_k(&weights, in_blocks, out_blocks, 2).expect("fit");
+        assert_eq!(two.terms, 2);
+        assert_eq!(two.atoms.len(), out_blocks * 2);
+        assert_eq!(two.counts, vec![2, 1], "block 1 needs one term and serves one");
+        assert!(residual(&two) < 1e-5, "two terms recover the projection exactly");
+        let one = fit_routes_k(&weights, in_blocks, out_blocks, 1).expect("fit");
+        assert_eq!(one.terms, 1);
+        assert!(
+            residual(&one) > 2.0,
+            "one term leaves the second gather's mass: {}",
+            residual(&one)
+        );
+        assert!(residual(&one) > residual(&two) + 2.0);
+    }
+
     #[test]
     fn the_run_rate_reading_is_retain_rates_and_refuses_the_other_score_forms() {
         assert!(run_rate_reading(r#"{"retain_rates": true, "fold_scores": false, "reflect_floor": false}"#).unwrap());
@@ -2431,6 +2734,8 @@ mod tests {
             let routes = FbsRoutes {
                 in_blocks,
                 out_blocks,
+                terms: 1,
+                counts: Vec::new(),
                 atoms: (0..out_blocks)
                     .map(|_| (rng.next() % in_blocks as u64) as u16)
                     .collect(),
@@ -2449,6 +2754,8 @@ mod tests {
         let routes = FbsRoutes {
             in_blocks: 4,
             out_blocks: 2,
+            terms: 1,
+            counts: Vec::new(),
             atoms: vec![1, 3],
             states: vec![5, 40],
         };

@@ -92,6 +92,54 @@ To preserve `driver_source_sha256` stability until M1 Stage T (`#2836`) closes (
 
 ---
 
+## 2.4 Correction: the scalar rank key is not exact (2026-11-16, codex)
+
+The `R_b(i) = (rel_b[i] << 3) - d_pos(q_b, i)` key above assumes
+`d_pos ∈ {0, 2, 4, 6, 8}`. It is not: `positioned_root_cost`
+(`crates/uor-r4-discrete/src/discrete.cu:37-40`) sums
+`|query[d] - root[d]|` over eight coordinates, so the distance is an
+unbounded L1, not an eight-valued code. A `+1` relation therefore does not
+dominate the distance: `rel 1, distance 8` gives `R = 0`, tying
+`rel 0, distance 0`, while the read's comparator
+(`discrete.cu:324`) puts the relation first. The scalar gap is not the read
+order, so `m_bind = 2` on it is not a defined margin.
+
+The hinge is now defined on the read's **exact** comparator
+(`rel` desc, `distance` asc, `hamming` asc, `last` desc, `node` asc) and a
+**rank gap**: the best bound leaf and the best competing leaf are ranked
+among the eligible level-0 candidates, and `Δrank = rank_comp - rank_bound`
+is the number of places the bound is ahead. The cost keeps the registered
+`m_bind = 2` (two places ahead) and `W_miss = 4`:
+
+```
+margin = max(0, m_bind - Δrank)
+miss   = 4 if no bound leaf is in top[0..found]
+H_bind = margin + miss
+```
+
+The integer reference and its finite tests are
+`crates/uor-r4-discrete/src/read_binding.rs`. One test records the
+`rel 1, distance 8` tie explicitly; the others cover the margin, the miss,
+the absent span and the permuted sidecar. The pre-registered 4-arm run must
+use this rank-gap margin; `m_bind` and `W_miss` are unchanged.
+
+### 2.5 The hinge on the served read, and its trainer (2026-11-16, codex-22)
+
+The same hinge, on the native Q31 read the stack serves, is
+`crates/uor-r4-native-vector/src/bind_train.rs`; its trainer is
+`crates/uor-r4-discrete/examples/native_bind_train.rs` (device by default, `--host` for
+the Rust reference). The device sidecar packs the competing positions at a runtime
+stride: the four-word 64-leaf mask is the stride-two case, and a 192-row window takes
+six words, because the rank hinge needs both ranks and the pick kernel computes one
+rival. The candidates are the window's earlier rows, ranked
+by the read's own L1 order, and the labels come from the probe's `.ask`/`.other`
+targets. Measured on the probe's windows with a 128/128 split, the memory arm's held
+bound-pick rate is **0.813 / 0.764** and the `--reverse` arm's is **0.006 / 0.000**:
+the hinge trains the asked fact and does not reach the other fact. The numbers and the
+failures are in `docs/loop/tasks/one-model-end-to-end/codex-22/REPORT.md`.
+
+---
+
 ## 3. Experimental Design & Verification Ladder
 
 ### Step 1: Finite CUDA Qualification (`test_discrete_read_binding_hinge_v1`)

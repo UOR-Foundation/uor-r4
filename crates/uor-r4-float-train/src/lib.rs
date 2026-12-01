@@ -14,6 +14,7 @@ pub mod cuda_stack_kernels;
 pub mod e8_address;
 pub mod fbs_export;
 pub mod flock_read;
+pub mod harmonic_mix;
 pub mod flock_read_content;
 pub mod flock_read_hamming;
 pub mod flock_read_memory;
@@ -35,6 +36,9 @@ pub mod spiralcore_fbs;
 pub mod spiralcore_fbs_arms;
 pub mod spiralcore_fbs_sheet;
 pub mod top8_positions;
+mod l1_distances;
+mod rival_rows;
+pub mod ternary_dense;
 pub mod turn_census;
 pub mod vector_reads;
 

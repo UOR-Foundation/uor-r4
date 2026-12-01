@@ -98,7 +98,34 @@ pub fn build_fbs_model_at(
     width: usize,
     device: &Device,
 ) -> Result<StackModel> {
-    let mut model = hs::build_hamilton_model_at(seed, width, device)?;
+    build_fbs_model_with(arm, seed, width, 6, hs::SHEET_VOCAB, device)
+}
+
+/// The same model at an explicit depth and vocabulary, for a run at a larger table than the sheet's
+/// (the general-text corpus). `(width, 6, SHEET_VOCAB)` is the sheet's own model.
+pub fn build_fbs_model_with(
+    arm: FbsArm,
+    seed: u64,
+    width: usize,
+    layers: usize,
+    vocab_size: usize,
+    device: &Device,
+) -> Result<StackModel> {
+    build_fbs_model_full(arm, seed, width, layers, vocab_size, hs::SHEET_KEPT_CELLS, device)
+}
+
+/// The same model with the writer's kept cells named (`--kept-cells`).
+pub fn build_fbs_model_full(
+    arm: FbsArm,
+    seed: u64,
+    width: usize,
+    layers: usize,
+    vocab_size: usize,
+    kept_cells: usize,
+    device: &Device,
+) -> Result<StackModel> {
+    let mut model =
+        hs::build_hamilton_model_full(seed, width, layers, vocab_size, kept_cells, device)?;
     if arm == FbsArm::TwoAtomMix {
         model.widen_fbs_queries_two_path()?;
     }
@@ -109,23 +136,57 @@ fn is_query(name: &str) -> bool {
     name.ends_with(".spiralcore_fbs")
 }
 
+/// How many scored rows one head call may hold.
+///
+/// The readout compares every row against the whole vocabulary, so its memory is `rows x vocab`. At
+/// 8,192 words a 16,384-row panel asks for a 537 MB candidate table plus its rivals, and at a 1,024
+/// wide panel that is what overflowed a 32 GB card while the model itself used three: a 16-window
+/// panel passed, 32 did not. Chunking here bounds the readout instead of the panel, which is the
+/// difference between "n = 1024 does not fit" and "n = 1024 fits on a 24 GB card".
+const HEAD_ROWS: usize = 4096;
+
 fn batch_loss(
     model: &StackModel,
     ids: &[u32],
     scored: &[u32],
     targets: &[u32],
     batch: usize,
+    time: usize,
     q12_query: bool,
 ) -> Result<Tensor> {
-    let hidden = model.hidden(ids, batch, SHEET_CONTEXT)?;
-    let idx = Tensor::from_vec(scored.to_vec(), scored.len(), model.device())?;
-    let query = hidden.index_select(&idx, 0)?;
-    let query = if q12_query {
-        hs::q12_query(&query)?
-    } else {
-        query
-    };
-    model.native_head_loss(&query, targets, hs::SHEET_RIVALS)
+    if scored.len() != targets.len() {
+        return Err(invalid("the panel's scored rows and targets differ in length"));
+    }
+    let hidden = model.hidden(ids, batch, time)?;
+    if std::env::var_os("UOR_EVAL_TRACE").is_some() {
+        eprintln!("[eval-trace] batch_loss hidden batch {batch} time {time} rows {}", scored.len());
+    }
+    let mut total: Option<Tensor> = None;
+    let mut rows = 0usize;
+    // Row chunks, not window chunks: the stream is cheap and the readout is not.
+    for (rows_at, targets_at) in scored.chunks(HEAD_ROWS).zip(targets.chunks(HEAD_ROWS)) {
+        let idx = Tensor::from_vec(rows_at.to_vec(), rows_at.len(), model.device())?;
+        let query = hidden.index_select(&idx, 0)?;
+        let query = if q12_query {
+            hs::q12_query(&query)?
+        } else {
+            query
+        };
+        if std::env::var_os("UOR_EVAL_TRACE").is_some() {
+            eprintln!("[eval-trace] head chunk rows {}", rows_at.len());
+        }
+        let loss = model.native_head_loss(&query, targets_at, hs::SHEET_RIVALS)?;
+        let weighted = loss.affine(rows_at.len() as f64, 0.0)?;
+        total = Some(match total {
+            Some(sum) => sum.add(&weighted)?,
+            None => weighted,
+        });
+        rows += rows_at.len();
+    }
+    match total {
+        Some(sum) if rows > 0 => Ok(sum.affine(1.0 / rows as f64, 0.0)?),
+        _ => Err(invalid("the panel has no scored rows")),
+    }
 }
 
 /// The mean `MarginHinge(rivals = 8)` loss over every scored row of `windows`, in float or in the
@@ -154,21 +215,28 @@ pub fn panel_loss_d11(model: &StackModel, windows: &[CausalWindow]) -> Result<f6
 fn scored_panel_loss(model: &StackModel, windows: &[CausalWindow], q12_query: bool) -> Result<f64> {
     let mut total = 0.0f64;
     let mut rows = 0usize;
-    for chunk in windows.chunks(hs::SHEET_EVAL_BATCH) {
-        let mut ids = Vec::with_capacity(chunk.len() * SHEET_CONTEXT);
+    // A forward holds SHEET_EVAL_BATCH * SHEET_CONTEXT positions whatever the panel's width, as the
+    // other panel paths do: at 512 that is 6 windows, at 1,024 it is 3. Chunking by windows instead
+    // doubled the positions a forward held at 1,024 and took a 32 GB card to 32,012 MiB.
+    let width = windows.first().map_or(hs::SHEET_CONTEXT, |w| w.input_ids.len()).max(1);
+    let per_forward = (hs::SHEET_EVAL_BATCH * hs::SHEET_CONTEXT / width).clamp(1, hs::SHEET_EVAL_BATCH);
+    for chunk in windows.chunks(per_forward) {
+        // The panel's own width, so a run evaluated at another n indexes and forwards at that n.
+        let time = chunk[0].input_ids.len();
+        let mut ids = Vec::with_capacity(chunk.len() * time);
         let mut scored = Vec::new();
         let mut targets = Vec::new();
         for (b, window) in chunk.iter().enumerate() {
             ids.extend_from_slice(&window.input_ids);
             for (&offset, &target) in window.scored_offsets.iter().zip(&window.scored_targets) {
-                scored.push((b * SHEET_CONTEXT + offset) as u32);
+                scored.push((b * time + offset) as u32);
                 targets.push(target);
             }
         }
         if targets.is_empty() {
             continue;
         }
-        let loss = batch_loss(model, &ids, &scored, &targets, chunk.len(), q12_query)?;
+        let loss = batch_loss(model, &ids, &scored, &targets, chunk.len(), time, q12_query)?;
         let value = f64::from(loss.to_scalar::<f32>()?);
         if !value.is_finite() {
             return Err(invalid("I-Finite-CUDA: non-finite panel loss"));
@@ -476,7 +544,7 @@ pub fn run_fbs_arm_with(
         let started = Instant::now();
         let (ids, scored, targets) = &batches[step % batches.len()];
         let loss_and_grads = |q12: bool| -> Result<(f64, GradStore)> {
-            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, q12)?;
+            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, SHEET_CONTEXT, q12)?;
             let value = f64::from(loss.to_scalar::<f32>()?);
             if !value.is_finite() {
                 return Err(invalid(format!(
@@ -705,7 +773,7 @@ pub fn run_synthetic_probe(device: &Device) -> Result<serde_json::Value> {
         let mut credit = 0.0f64;
         for step in 0..8 {
             let (ids, scored, targets) = &batches[step % batches.len()];
-            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, false)?;
+            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, SHEET_CONTEXT, false)?;
             let value = f64::from(loss.to_scalar::<f32>()?);
             finite &= value.is_finite();
             losses.push(value);
@@ -4516,7 +4584,7 @@ mod tests {
         let batches = synthetic_batches(1, 3);
         let (ids, scored, targets) = &batches[0];
         let loss_and_grads = |q12: bool| -> Result<(f64, GradStore)> {
-            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, q12)?;
+            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, SHEET_CONTEXT, q12)?;
             Ok((f64::from(loss.to_scalar::<f32>()?), loss.backward()?))
         };
         let (plain, plain_grads) = train_step(TrainForward::Plain, 1, 0, loss_and_grads)?;
