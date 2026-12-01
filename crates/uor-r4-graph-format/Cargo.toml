@@ -24,4 +24,4 @@ serde = { version = "1.0", default-features = false, features = ["derive"] }
 # port in src/cbor_address.rs yields byte-identical κ-labels (upstream_parity
 # tests). Never a normal dependency: it reaches uor-prism, whose
 # uor-prism-tensor/-numerics are D29-excluded.
-uor-addr = { version = "0.2.0", git = "https://github.com/R4-Laboratories/uor-addr.git", rev = "165b51e3e2113ee5d032730cde709335d4fe9b60", default-features = false, features = ["alloc"] }
+uor-addr = { version = "0.2.0", git = "https://github.com/UOR-Foundation/uor-addr.git", rev = "165b51e3e2113ee5d032730cde709335d4fe9b60", default-features = false, features = ["alloc"] }

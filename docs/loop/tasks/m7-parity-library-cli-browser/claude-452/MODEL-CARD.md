@@ -13,7 +13,7 @@ library_name: uor-r4
 
 # UOR-R4 M2 question reader, carried in the M1 seed-1 artifact
 
-A research artifact of the [UOR-R4](https://github.com/R4-Laboratories/uor-r4) project, which builds a non-transformer language model from geometry and exact memory and serves it as an integer file. This file answers one narrow kind of question: tell it two facts in a fixed wording, ask about one, and it replies with the fact it was told.
+A research artifact of the [UOR-R4](https://github.com/UOR-Foundation/uor-r4) project, which builds a non-transformer language model from geometry and exact memory and serves it as an integer file. This file answers one narrow kind of question: tell it two facts in a fixed wording, ask about one, and it replies with the fact it was told.
 
 It is pre-alpha and narrow. Read "What it does not do" before using it.
 
@@ -86,7 +86,7 @@ Reader: Your job is azure orchard.
 
 ## How to use it
 
-- **In the browser:** open the [Studio](https://r4-laboratories.github.io/uor-r4/studio/) and choose "UOR-R4 M2 question reader (native)". The Studio fetches the two files from this repository when the reader is first used, checks both hashes and replies on your machine.
+- **In the browser:** open the [Studio](https://uor-foundation.github.io/uor-r4/studio/) and choose "UOR-R4 M2 question reader (native)". The Studio fetches the two files from this repository when the reader is first used, checks both hashes and replies on your machine.
 - **From the command line**, with the project's `question-reader-d11` built from the repository. The panel is a JSON list of rows, each with `id`, `prompt` and `reference` token ids; 48 is the reply limit.
 
 ```sh
@@ -97,9 +97,9 @@ question-reader-d11 words m2-question-reader.d11 panel.json 48
 
 All in the repository at commit `7f7e686205ae7642f4c3be097d213fa60a73adf1`:
 
-- The decision that selected this model, with what it does not claim: [`claude-443/DECISION.md`](https://github.com/R4-Laboratories/uor-r4/blob/7f7e686205ae7642f4c3be097d213fa60a73adf1/docs/loop/tasks/m2-train-grounded-replies/claude-443/DECISION.md).
-- The serving checks and their limits: [`claude-450/REPORT.md`](https://github.com/R4-Laboratories/uor-r4/blob/7f7e686205ae7642f4c3be097d213fa60a73adf1/docs/loop/tasks/m7-parity-library-cli-browser/claude-450/REPORT.md).
-- The milestone registry: [`docs/harness/milestones.json`](https://github.com/R4-Laboratories/uor-r4/blob/7f7e686205ae7642f4c3be097d213fa60a73adf1/docs/harness/milestones.json).
+- The decision that selected this model, with what it does not claim: [`claude-443/DECISION.md`](https://github.com/UOR-Foundation/uor-r4/blob/7f7e686205ae7642f4c3be097d213fa60a73adf1/docs/loop/tasks/m2-train-grounded-replies/claude-443/DECISION.md).
+- The serving checks and their limits: [`claude-450/REPORT.md`](https://github.com/UOR-Foundation/uor-r4/blob/7f7e686205ae7642f4c3be097d213fa60a73adf1/docs/loop/tasks/m7-parity-library-cli-browser/claude-450/REPORT.md).
+- The milestone registry: [`docs/harness/milestones.json`](https://github.com/UOR-Foundation/uor-r4/blob/7f7e686205ae7642f4c3be097d213fa60a73adf1/docs/harness/milestones.json).
 
 ## Status
 

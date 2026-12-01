@@ -1,6 +1,6 @@
 # Foundry Web Studio (`web/studio`) — UOR-R4 + RV64IMAC MVM
 
-The [public Studio](https://r4-laboratories.github.io/uor-r4/studio/) hosts the `R4-Laboratories/foundry` browser Studio GUI (`web/studio/foundry/`, imported from upstream commit `ea917b8d92974c3d78ebd213eaa1c21fd47666bf`), powered by:
+The [public Studio](https://uor-foundation.github.io/uor-r4/studio/) hosts the `UOR-Foundation/foundry` browser Studio GUI (`web/studio/foundry/`, imported from upstream commit `ea917b8d92974c3d78ebd213eaa1c21fd47666bf`), powered by:
 
 1. **Real UOR-R4 Integer Serving (`crates/uor-r4-integer`, `--features serving-wasm`)** via [`uor_model_worker.js`](assets/js/uor_model_worker.js) and [`uor-r4-runtime.mjs`](foundry/studio/shell/uor-r4-runtime.mjs):
    - Supports the bundled `synthetic-seed-5` stack (`pkg/synthetic-stack.lut`), the pinned public M1 discrete trunk (`m1-discrete-trunk-seed-1`) with user-initiated Hugging Face download + SHA-256 verification + persistent OPFS cache (zero off-origin network requests before user selection), and local `.uorlut` / `.lut` / `.d11` file uploads from the Model Picker.
@@ -28,6 +28,6 @@ bash scripts/studio/build-and-publish.sh --target gh-pages --trained-manifest sc
 
 ## The frame host
 
-The Studio bundles its Prism frame (`foundry/frame/`) but fetches the frame's nine built-in backdrop photos from the canonical frame host, `https://r4-laboratories.github.io/template/frame/` ([`appearance.js`](foundry/studio/shell/appearance.js), [`panels.mjs`](foundry/frame/panels.mjs)). That host is the `R4-Laboratories/template` Pages site; until 28 Nov 2026 it was `uor-foundation.github.io/template/frame/`. The template's own `main` stopped publishing the frame on 22 Nov 2026, so it is published from this vendored copy: fetch the locked backdrops, run `node web/studio/foundry/frame/publish.mjs <out> <uor-r4 commit>` with terser 5.51.2 (the version upstream Foundry pins), and serve `<out>` as `frame/` on the template's Pages site.
+The Studio bundles its Prism frame (`foundry/frame/`) but fetches the frame's nine built-in backdrop photos from the canonical frame host, `https://uor-foundation.github.io/template/frame/` ([`appearance.js`](foundry/studio/shell/appearance.js), [`panels.mjs`](foundry/frame/panels.mjs)). That host is the `UOR-Foundation/template` Pages site. The frame was briefly published from the `R4-Laboratories` copy between 28 Nov and 1 Dec 2026; the canonical host has always been `uor-foundation.github.io`. The template's own `main` stopped publishing the frame on 22 Nov 2026, so it is published from this vendored copy: fetch the locked backdrops, run `node web/studio/foundry/frame/publish.mjs <out> <uor-r4 commit>` with terser 5.51.2 (the version upstream Foundry pins), and serve `<out>` as `frame/` on the template's Pages site.
 
 `FRAME_HOST` in `frame.mjs`, `panels.mjs` and `appearance.js`, and `PUBLISHED_HOST` in `publish.mjs` and `identity/dev.mjs`, must name the same URL: the publisher rebases the frame by finding that exact string.
