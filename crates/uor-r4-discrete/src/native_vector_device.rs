@@ -3,9 +3,9 @@
 
 use crate::native_vector::{
     q31_batch_len_admitted, q31_coordinate_admitted, q31_hamilton_rotate, q31_hamilton_train_step,
-    q31_quaternion_admitted, q31_read_credit_shift, BindLabels, Q31FirstPickRead, Q31HamiltonModel,
-    Q31ModelStep, Q31Quaternion, Q31ReadOutput, Q31ReadTrainStep, Q31TrainingStep, Q31Transport,
-    MAX_Q31_BATCH_ITEMS, MAX_Q31_STEP_SHIFT,
+    q31_quaternion_admitted, q31_read_credit_shift, q31_validate_designated_rivals, BindLabels,
+    Q31FirstPickRead, Q31HamiltonModel, Q31ModelStep, Q31Quaternion, Q31ReadOutput,
+    Q31ReadTrainStep, Q31TrainingStep, Q31Transport, MAX_Q31_BATCH_ITEMS, MAX_Q31_STEP_SHIFT,
 };
 use crate::{Error, Result};
 use cudarc::driver::{
@@ -489,6 +489,7 @@ impl NativeVectorEngine {
         query_words: &[i64],
         key_words: &[i64],
         targets: &CudaSlice<u32>,
+        designated_rivals: Option<&CudaSlice<u32>>,
         rows: u32,
         time: u32,
         width: u32,
@@ -526,11 +527,14 @@ impl NativeVectorEngine {
             .stream
             .alloc_zeros::<i64>(rows_usize * 48)
             .map_err(cuda)?;
+        let use_designated = u32::from(designated_rivals.is_some());
         let mut launch = self.stream.launch_builder(&self.read_pick_loss);
         launch
             .arg(&queries)
             .arg(&keys)
             .arg(targets)
+            .arg(designated_rivals.unwrap_or(targets))
+            .arg(&use_designated)
             .arg(&rows)
             .arg(&time)
             .arg(&margin)
@@ -539,7 +543,7 @@ impl NativeVectorEngine {
             .arg(&mut residuals);
         // SAFETY: same stream, so the addresses are written first; targets,
         // rivals hold `rows` words, loss `2 * rows`, residuals `48 * rows`,
-        // and every target was checked to be an earlier row of its window.
+        // and the target and designated rival mask were validated on the host.
         unsafe { launch.launch(row_config(rows)) }.map_err(cuda)?;
         let words: Vec<u64> = self.stream.clone_dtoh(&loss).map_err(cuda)?;
         let loss = words
@@ -645,6 +649,56 @@ impl NativeVectorEngine {
         margin: u64,
         step_shift: u32,
     ) -> Result<Q31ReadTrainStep> {
+        self.read_train_pick_step_impl(
+            read, stream, ids, table, batch, time, targets, margin, step_shift, None,
+        )
+    }
+
+    /// Update the CUDA native gates against an explicit earlier rival for each target.
+    ///
+    /// The one-based rival mask has the target mask's shape, with zero on masked rows.
+    #[allow(clippy::too_many_arguments)]
+    pub fn read_train_pick_step_with_rivals(
+        &self,
+        read: &Q31FirstPickRead,
+        stream: &[i64],
+        ids: &[u32],
+        table: &[i64],
+        batch: usize,
+        time: usize,
+        targets: &[u32],
+        margin: u64,
+        step_shift: u32,
+        designated_rivals: &[u32],
+    ) -> Result<Q31ReadTrainStep> {
+        self.read_train_pick_step_impl(
+            read,
+            stream,
+            ids,
+            table,
+            batch,
+            time,
+            targets,
+            margin,
+            step_shift,
+            Some(designated_rivals),
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn read_train_pick_step_impl(
+        &self,
+        read: &Q31FirstPickRead,
+        stream: &[i64],
+        ids: &[u32],
+        table: &[i64],
+        batch: usize,
+        time: usize,
+        targets: &[u32],
+        margin: u64,
+        step_shift: u32,
+        designated_rivals: Option<&[u32]>,
+    ) -> Result<Q31ReadTrainStep> {
         let picks_before = self
             .first_pick_read(read, stream, ids, table, batch, time)?
             .picks;
@@ -665,6 +719,10 @@ impl NativeVectorEngine {
                 ));
             }
         }
+        if let Some(rivals) = designated_rivals {
+            q31_validate_designated_rivals(targets, time, rivals)?;
+        }
+
         if targets.is_empty() {
             // No rows: no credit, a zero loss on both sides, and no step.
             return Ok(Q31ReadTrainStep {
@@ -690,11 +748,16 @@ impl NativeVectorEngine {
         let stream_device = self.stream.clone_htod(stream).map_err(cuda)?;
         let targets_device = self.stream.clone_htod(targets).map_err(cuda)?;
 
+        let designated_device = designated_rivals
+            .map(|rivals| self.stream.clone_htod(rivals).map_err(cuda))
+            .transpose()?;
+
         let before = self.pick_loss(
             &stream_device,
             &query_words,
             &key_words,
             &targets_device,
+            designated_device.as_ref(),
             rows,
             time_u32,
             width_u32,
@@ -768,6 +831,7 @@ impl NativeVectorEngine {
                 &candidate_query,
                 &candidate_key,
                 &targets_device,
+                designated_device.as_ref(),
                 rows,
                 time_u32,
                 width_u32,
@@ -980,5 +1044,58 @@ mod tests {
         assert!(compiled_native_vector_image()
             .iter()
             .all(|digest| digest.len() == 64));
+    }
+
+    #[test]
+    fn cuda_designated_rival_matches_host_step_and_saved_read() -> Result<()> {
+        let engine = match NativeVectorEngine::new(0) {
+            Ok(engine) => engine,
+            Err(error) if std::env::var("UOR_REQUIRE_CUDA").as_deref() != Ok("1") => {
+                println!("SKIPPED (no CUDA device): {error}");
+                return Ok(());
+            }
+            Err(error) => return Err(error),
+        };
+        const ONE: i64 = 1 << 31;
+        const S: i64 = 1 << 18;
+        let identity = [ONE, 0, 0, 0];
+        let read = Q31FirstPickRead::new(vec![identity; 4], vec![identity; 4], vec![0; 16], 4)?;
+        let row = |lane0, lane1| {
+            let mut row = vec![0; 16];
+            row[0] = lane0;
+            row[1] = lane1;
+            row
+        };
+        let ids = [0, 0, 1, 2];
+        let table = [0; 48];
+        let base = [row(S, 0), row(0, S), row(3 * S / 4, S / 2)].concat();
+        for third in [base[32..].to_vec(), row(ONE, 0)] {
+            let stream = [base[..32].to_vec(), third, base[32..].to_vec()].concat();
+            for (target, rival) in [(1, 2), (2, 1)] {
+                let targets = [0, 0, 0, target];
+                let rivals = [0, 0, 0, rival];
+                let cuda = engine.read_train_pick_step_with_rivals(
+                    &read, &stream, &ids, &table, 1, 4, &targets, S as u64, 4, &rivals,
+                )?;
+                let host = read.train_pick_step_with_rivals(
+                    &stream, &ids, &table, 1, 4, &targets, S as u64, 4, &rivals,
+                )?;
+                assert_eq!(cuda, host);
+                assert_eq!(cuda.rivals, rivals);
+                let restored = Q31FirstPickRead::from_bytes(&cuda.read.to_bytes())?;
+                assert_eq!(
+                    engine.first_pick_read(&restored, &stream, &ids, &table, 1, 4)?,
+                    restored.apply(&stream, &ids, &table, 1, 4)?
+                );
+
+                let invalid = [0, 0, 0, target];
+                assert!(engine
+                    .read_train_pick_step_with_rivals(
+                        &read, &stream, &ids, &table, 1, 4, &targets, 0, 4, &invalid,
+                    )
+                    .is_err());
+            }
+        }
+        Ok(())
     }
 }

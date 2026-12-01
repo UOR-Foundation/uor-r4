@@ -1,0 +1,237 @@
+{
+  "arms": {
+    "exchanged": {
+      "causal_input_ids": 171995,
+      "checkpoint_sha256": "6b025206234ff8264c4e36339f8a5db4b9b793104acd1feeeb81e56856fb1a39",
+      "elapsed_ms": 808306,
+      "final_step": 2620,
+      "hinge_loss_q15": 1897285,
+      "initial_step": 2531,
+      "input_mask_schedule_sha256": "b2023c35fae5946a860d0fd590468844ec705649ad862413a61a628a726ed3d1",
+      "nonzero_first_moments": 2515074,
+      "nonzero_second_moments": 3944469,
+      "supervised_openings": 178,
+      "target_histogram_u64le_sha256": "f7b75c4562676d90edd8a912266c19f9b59d9337853e9f3fe42462432fba6a00",
+      "targets_u16le_sha256": "dc03fc24b3daff329bc6aed11af43ba2b763c32abd5c0a7711a5f59937e64b91",
+      "updates": 89,
+      "weights_vs_parent": {
+        "groups": {
+          "coarse_centroids": {
+            "changed": 14781,
+            "max_abs_delta": 47,
+            "words": 32768
+          },
+          "coarse_projection": {
+            "changed": 4901,
+            "max_abs_delta": 58,
+            "words": 5120
+          },
+          "final_norm": {
+            "changed": 412,
+            "max_abs_delta": 9,
+            "words": 512
+          },
+          "fine_projection": {
+            "changed": 4844,
+            "max_abs_delta": 39,
+            "words": 5120
+          },
+          "fine_readout": {
+            "changed": 29561,
+            "max_abs_delta": 16,
+            "words": 2097152
+          },
+          "input_embeddings": {
+            "changed": 1084551,
+            "max_abs_delta": 44,
+            "words": 2097152
+          },
+          "trunk_layers": {
+            "changed": 1963878,
+            "max_abs_delta": 62,
+            "words": 5955840
+          }
+        },
+        "total": {
+          "changed": 3102928,
+          "max_abs_delta": 62,
+          "words": 10193664
+        }
+      }
+    },
+    "frozen": {
+      "causal_input_ids": 0,
+      "checkpoint_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "elapsed_ms": 0,
+      "final_step": 2531,
+      "hinge_loss_q15": 0,
+      "initial_step": 2531,
+      "input_mask_schedule_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nonzero_first_moments": 0,
+      "nonzero_second_moments": 0,
+      "supervised_openings": 0,
+      "target_histogram_u64le_sha256": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+      "targets_u16le_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "updates": 0,
+      "weights_vs_parent": {
+        "groups": {
+          "coarse_centroids": {
+            "changed": 0,
+            "max_abs_delta": 0,
+            "words": 32768
+          },
+          "coarse_projection": {
+            "changed": 0,
+            "max_abs_delta": 0,
+            "words": 5120
+          },
+          "final_norm": {
+            "changed": 0,
+            "max_abs_delta": 0,
+            "words": 512
+          },
+          "fine_projection": {
+            "changed": 0,
+            "max_abs_delta": 0,
+            "words": 5120
+          },
+          "fine_readout": {
+            "changed": 0,
+            "max_abs_delta": 0,
+            "words": 2097152
+          },
+          "input_embeddings": {
+            "changed": 0,
+            "max_abs_delta": 0,
+            "words": 2097152
+          },
+          "trunk_layers": {
+            "changed": 0,
+            "max_abs_delta": 0,
+            "words": 5955840
+          }
+        },
+        "total": {
+          "changed": 0,
+          "max_abs_delta": 0,
+          "words": 10193664
+        }
+      }
+    },
+    "true": {
+      "causal_input_ids": 171995,
+      "checkpoint_sha256": "6e8f3e12cb4c40621a32a9340587e643efb999ff66e65e7ce15030d17fe9b7fa",
+      "elapsed_ms": 807642,
+      "final_step": 2620,
+      "hinge_loss_q15": 1891712,
+      "initial_step": 2531,
+      "input_mask_schedule_sha256": "b2023c35fae5946a860d0fd590468844ec705649ad862413a61a628a726ed3d1",
+      "nonzero_first_moments": 2490334,
+      "nonzero_second_moments": 3810967,
+      "supervised_openings": 178,
+      "target_histogram_u64le_sha256": "f7b75c4562676d90edd8a912266c19f9b59d9337853e9f3fe42462432fba6a00",
+      "targets_u16le_sha256": "937614edb3eee9849e56ff6018e6da39b2efd4a9410f35c220392d0edcaced8d",
+      "updates": 89,
+      "weights_vs_parent": {
+        "groups": {
+          "coarse_centroids": {
+            "changed": 14727,
+            "max_abs_delta": 42,
+            "words": 32768
+          },
+          "coarse_projection": {
+            "changed": 4886,
+            "max_abs_delta": 53,
+            "words": 5120
+          },
+          "final_norm": {
+            "changed": 391,
+            "max_abs_delta": 8,
+            "words": 512
+          },
+          "fine_projection": {
+            "changed": 4837,
+            "max_abs_delta": 42,
+            "words": 5120
+          },
+          "fine_readout": {
+            "changed": 30333,
+            "max_abs_delta": 15,
+            "words": 2097152
+          },
+          "input_embeddings": {
+            "changed": 1080085,
+            "max_abs_delta": 43,
+            "words": 2097152
+          },
+          "trunk_layers": {
+            "changed": 1868959,
+            "max_abs_delta": 63,
+            "words": 5955840
+          }
+        },
+        "total": {
+          "changed": 3004218,
+          "max_abs_delta": 63,
+          "words": 10193664
+        }
+      }
+    }
+  },
+  "finite_sha256": "d79e255dd100525c24139e9c39169c1d3e6dc89cfd3ddde8147ee6214ede0dae",
+  "fit_sha256": "7cd35eb055f0c965304beaef6c7f6115bfe89d80bafc15b80386a7c5c5c86a97",
+  "go_sha256": "45843284b230027097d92dd29c266a6d9b8300a8cb12b437590e1f1787025300",
+  "inputs": {
+    "candidates_sha256": "12cd1bef84af672078cd530caa5f18da96f44cd6ef5c775d78109a2e6a53b103",
+    "checkpoint_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+    "plan_sha256": "e0c712fc924636a6178f13641fbfe076bc8dbba3f8ea46f0dc91b5e04e6962b2",
+    "roles_sha256": "23ee79414e0b8dca87cd3c81df8e71e2d5077973908f2ee77afac4b8cfffc92c",
+    "tape_sha256": "04bd9afa81b3add647bfcd7d3db38ddfea4c5f5b404f74dd31aa7a1e09158072",
+    "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "schema": "uor-r4.4390-train/1",
+  "true_vs_exchanged_weights": {
+    "groups": {
+      "coarse_centroids": {
+        "changed": 6056,
+        "max_abs_delta": 28,
+        "words": 32768
+      },
+      "coarse_projection": {
+        "changed": 4301,
+        "max_abs_delta": 13,
+        "words": 5120
+      },
+      "final_norm": {
+        "changed": 270,
+        "max_abs_delta": 4,
+        "words": 512
+      },
+      "fine_projection": {
+        "changed": 4357,
+        "max_abs_delta": 18,
+        "words": 5120
+      },
+      "fine_readout": {
+        "changed": 10965,
+        "max_abs_delta": 12,
+        "words": 2097152
+      },
+      "input_embeddings": {
+        "changed": 1117510,
+        "max_abs_delta": 45,
+        "words": 2097152
+      },
+      "trunk_layers": {
+        "changed": 2123048,
+        "max_abs_delta": 63,
+        "words": 5955840
+      }
+    },
+    "total": {
+      "changed": 3266507,
+      "max_abs_delta": 63,
+      "words": 10193664
+    }
+  }
+}

@@ -1,0 +1,8 @@
+Wick compilation used CUDA 13.1.115 and rustc 1.93.1.
+Two SM89 device entries. Independent nvcc passes produced identical cubin bytes.
+No embedded PTX. All SASS mnemonics are listed in objects/instruction-mnemonics.txt.
+Disassembly uses integer, memory, call/control and synchronization instructions. The one CALL resolves locally within fit text.
+18 direct CUDA Driver imports are listed in cuda-imports.txt. CUDA runtime and NVRTC imports are absent.
+Every file in the exact ordinary operator mirror was verified against its independent closure.
+The host unit tests and packet checks passed with CUDA_VISIBLE_DEVICES=-1.
+The missing exact release refused before device dispatch.

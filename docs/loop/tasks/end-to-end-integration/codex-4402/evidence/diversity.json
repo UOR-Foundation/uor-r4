@@ -1,0 +1,140 @@
+{
+  "frozen": [
+    {
+      "domain": "d87",
+      "cohort": "fit",
+      "rows": 32,
+      "distinct_whole_outputs": 18,
+      "distinct_opening_ids": 4,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 22
+      }
+    },
+    {
+      "domain": "d87",
+      "cohort": "held",
+      "rows": 32,
+      "distinct_whole_outputs": 17,
+      "distinct_opening_ids": 2,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 22
+      }
+    },
+    {
+      "domain": "squad",
+      "cohort": "fit",
+      "rows": 32,
+      "distinct_whole_outputs": 21,
+      "distinct_opening_ids": 4,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 26
+      }
+    },
+    {
+      "domain": "squad",
+      "cohort": "held",
+      "rows": 32,
+      "distinct_whole_outputs": 18,
+      "distinct_opening_ids": 4,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 27
+      }
+    }
+  ],
+  "aligned1x": [
+    {
+      "domain": "d87",
+      "cohort": "fit",
+      "rows": 32,
+      "distinct_whole_outputs": 22,
+      "distinct_opening_ids": 9,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 18
+      }
+    },
+    {
+      "domain": "d87",
+      "cohort": "held",
+      "rows": 32,
+      "distinct_whole_outputs": 21,
+      "distinct_opening_ids": 5,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 25
+      }
+    },
+    {
+      "domain": "squad",
+      "cohort": "fit",
+      "rows": 32,
+      "distinct_whole_outputs": 23,
+      "distinct_opening_ids": 3,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 18
+      }
+    },
+    {
+      "domain": "squad",
+      "cohort": "held",
+      "rows": 32,
+      "distinct_whole_outputs": 23,
+      "distinct_opening_ids": 4,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 18
+      }
+    }
+  ],
+  "aligned4x": [
+    {
+      "domain": "d87",
+      "cohort": "fit",
+      "rows": 32,
+      "distinct_whole_outputs": 23,
+      "distinct_opening_ids": 6,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 12
+      }
+    },
+    {
+      "domain": "d87",
+      "cohort": "held",
+      "rows": 32,
+      "distinct_whole_outputs": 22,
+      "distinct_opening_ids": 5,
+      "most_common_opening": {
+        "id": 223,
+        "rows": 14
+      }
+    },
+    {
+      "domain": "squad",
+      "cohort": "fit",
+      "rows": 32,
+      "distinct_whole_outputs": 18,
+      "distinct_opening_ids": 5,
+      "most_common_opening": {
+        "id": 1228,
+        "rows": 21
+      }
+    },
+    {
+      "domain": "squad",
+      "cohort": "held",
+      "rows": 32,
+      "distinct_whole_outputs": 14,
+      "distinct_opening_ids": 4,
+      "most_common_opening": {
+        "id": 1228,
+        "rows": 26
+      }
+    }
+  ]
+}

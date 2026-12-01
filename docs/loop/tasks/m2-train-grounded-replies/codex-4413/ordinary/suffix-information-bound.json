@@ -1,0 +1,139 @@
+{
+  "affected_edit_pairs": [
+    {
+      "article_ordinal": 0,
+      "first_differing_target_offset": 4,
+      "minimum_suffix_depth": 202,
+      "question_slot": 0,
+      "threshold": {
+        "contexts_identical": false,
+        "depth": 202,
+        "next_ids_incompatible": false
+      },
+      "threshold_minus_one": {
+        "contexts_identical": true,
+        "depth": 201,
+        "next_ids_incompatible": true
+      }
+    },
+    {
+      "article_ordinal": 0,
+      "first_differing_target_offset": 4,
+      "minimum_suffix_depth": 93,
+      "question_slot": 1,
+      "threshold": {
+        "contexts_identical": false,
+        "depth": 93,
+        "next_ids_incompatible": false
+      },
+      "threshold_minus_one": {
+        "contexts_identical": true,
+        "depth": 92,
+        "next_ids_incompatible": true
+      }
+    },
+    {
+      "article_ordinal": 1,
+      "first_differing_target_offset": 4,
+      "minimum_suffix_depth": 289,
+      "question_slot": 0,
+      "threshold": {
+        "contexts_identical": false,
+        "depth": 289,
+        "next_ids_incompatible": false
+      },
+      "threshold_minus_one": {
+        "contexts_identical": true,
+        "depth": 288,
+        "next_ids_incompatible": true
+      }
+    },
+    {
+      "article_ordinal": 1,
+      "first_differing_target_offset": 4,
+      "minimum_suffix_depth": 218,
+      "question_slot": 1,
+      "threshold": {
+        "contexts_identical": false,
+        "depth": 218,
+        "next_ids_incompatible": false
+      },
+      "threshold_minus_one": {
+        "contexts_identical": true,
+        "depth": 217,
+        "next_ids_incompatible": true
+      }
+    }
+  ],
+  "analysis_source_sha256": "8778b8426040fe2998ab03313d7b20d5f383cec2162b8af76f997d68cc258726",
+  "article_bounds": [
+    {
+      "article_ordinal": 0,
+      "minimum_suffix_depth": 202,
+      "threshold": {
+        "contexts_with_incompatible_labels": 0,
+        "depth": 202,
+        "distinct_contexts": 35,
+        "histories": 6,
+        "target_events": 36,
+        "teacher_forced_max_correct": 36
+      },
+      "threshold_minus_one": {
+        "contexts_with_incompatible_labels": 1,
+        "depth": 201,
+        "distinct_contexts": 33,
+        "histories": 6,
+        "target_events": 36,
+        "teacher_forced_max_correct": 35
+      }
+    },
+    {
+      "article_ordinal": 1,
+      "minimum_suffix_depth": 289,
+      "threshold": {
+        "contexts_with_incompatible_labels": 0,
+        "depth": 289,
+        "distinct_contexts": 35,
+        "histories": 6,
+        "target_events": 36,
+        "teacher_forced_max_correct": 36
+      },
+      "threshold_minus_one": {
+        "contexts_with_incompatible_labels": 1,
+        "depth": 288,
+        "distinct_contexts": 33,
+        "histories": 6,
+        "target_events": 36,
+        "teacher_forced_max_correct": 35
+      }
+    }
+  ],
+  "articles": 2,
+  "cargo_lock_sha256": "741db42f0910b0e8e04214c45ab38c1ec66bfdb4a116de6514befab937148c6a",
+  "go_sha256": "b7174e025eaff0ff9cfc3103d4074fce148d100e7a2e5ec74ba07c57f47b731d",
+  "joint_bound": {
+    "minimum_suffix_depth": 289,
+    "threshold": {
+      "contexts_with_incompatible_labels": 0,
+      "depth": 289,
+      "distinct_contexts": 71,
+      "histories": 12,
+      "target_events": 72,
+      "teacher_forced_max_correct": 72
+    },
+    "threshold_minus_one": {
+      "contexts_with_incompatible_labels": 1,
+      "depth": 288,
+      "distinct_contexts": 69,
+      "histories": 12,
+      "target_events": 72,
+      "teacher_forced_max_correct": 71
+    }
+  },
+  "ordinary_histories": 12,
+  "packet_members_sha256": "da32842570930d568c26a83349baf61d96001840583041dd0adbb3de722f95a5",
+  "schema": "uor-r4.4413-input-only-suffix-bound/1",
+  "scope": "input labels only; no model, training, scoring, held data, or accuracy claim",
+  "target_ids_per_history_including_eos": 6,
+  "unique_histories_sha256": "e940567a2f62a62b0e0b461db5cf4cb6e8e27e522250c641557660db4d4f24e0"
+}

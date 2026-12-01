@@ -1,0 +1,35 @@
+{
+  "schema": "uor-r4.4381-warm-serving-timing/1",
+  "comparison_members_sha256": "6ed3984661d9b8ddf56e2b75b44c10b8e048dff6fef06a0650cc7b43839f7088",
+  "timer_sha256": "40bb88fb8446d25c5a7d0b02755470f2b3799b561b702c13b1a35149d3949e19",
+  "source_manifest_sha256": "6baa2644ce74a2f0e667902de09fc26b4739b79edc8769006b425c59fd9d5ad6",
+  "arms": [
+    {
+      "arm": "suffix",
+      "sides": 12,
+      "prefix_ids": 11516,
+      "prefill_ns": 35767,
+      "output_ids": 1536,
+      "decode_calls": 1536,
+      "decode_ns": 2485048
+    },
+    {
+      "arm": "v3-paired",
+      "sides": 12,
+      "prefix_ids": 11516,
+      "prefill_ns": 19793910853,
+      "output_ids": 1536,
+      "decode_calls": 1524,
+      "decode_ns": 2616648440
+    },
+    {
+      "arm": "v3-zero",
+      "sides": 12,
+      "prefix_ids": 11516,
+      "prefill_ns": 19805250611,
+      "output_ids": 1533,
+      "decode_calls": 1521,
+      "decode_ns": 2621860982
+    }
+  ]
+}

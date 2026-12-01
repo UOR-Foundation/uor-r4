@@ -1906,6 +1906,7 @@ pub fn import_trunk_d11(
         return Err(invalid("base UORLUT01 sections exceed data length"));
     }
     let base_header = DiscreteLutHeader {
+        tokenizer_sha256: None,
         schema: crate::d11_export::DISCRETE_LUT_SCHEMA.to_owned(),
         shape: header.shape.clone(),
         matrices: Vec::new(),

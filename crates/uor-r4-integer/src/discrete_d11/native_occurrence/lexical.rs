@@ -72,6 +72,53 @@ pub const SCORE_UNIT_Q48: i64 = 1 << 32;
 const MAX_PRIOR_Q48: u64 = 1 << 48;
 const SUFFIX_LENGTHS: [usize; BLOCKS] = [1, 4, 16, 2048];
 
+/// Row s applies the same signed-axis action that takes the anchor to s.
+/// The trainer uploads these exact bytes. Each entry is an orbit root, not a weight.
+pub const SOURCE_TRANSPORT: [u8; ROOTS * ROOTS] = {
+    use super::super::{AXES, BFS, ROOTS as VECTORS};
+
+    let mut table = [0; ROOTS * ROOTS];
+    let mut index = 0;
+    while index < table.len() {
+        let source = index / ROOTS;
+        let current = index % ROOTS;
+        let action = BFS[source] as usize; // BFS row zero starts at the anchor.
+        let mut root = 0;
+        loop {
+            assert!(root < ROOTS, "transport left the native orbit");
+            let mut axis = 0;
+            while axis < 8 {
+                let code = AXES[action * 8 + axis];
+                let v = VECTORS[current][(code & 7) as usize];
+                let signed = if code & 8 != 0 { -v } else { v };
+                if VECTORS[root][axis] != signed {
+                    break;
+                }
+                axis += 1;
+            }
+            if axis == 8 {
+                break;
+            }
+            root += 1;
+        }
+        table[index] = root as u8;
+        index += 1;
+    }
+    table
+};
+
+/// Transport each evolving reply root by the action of its authenticated source root.
+pub fn source_transport_carry(source: u16, current: u16) -> u16 {
+    let mut result = 0;
+    for block in 0..BLOCKS {
+        let shift = block * 4;
+        let s = usize::from((source >> shift) & 15);
+        let c = usize::from((current >> shift) & 15);
+        result |= u16::from(SOURCE_TRANSPORT[s * ROOTS + c]) << shift;
+    }
+    result
+}
+
 /// One partial FNV-1a32 hash per exact suffix of the active original-ID history.
 pub struct OrderedPrefix([u32; BLOCKS]);
 
@@ -196,6 +243,10 @@ impl Carry {
 pub struct Weights([i16; WEIGHT_WORDS]);
 
 impl Weights {
+    pub(super) fn from_words(words: [i16; WEIGHT_WORDS]) -> Self {
+        Self(words)
+    }
+
     pub(super) fn validate_augmented(words: &[i16; WEIGHT_WORDS]) -> Result<()> {
         for (address, &word) in words.iter().enumerate() {
             if word != 0
@@ -286,6 +337,28 @@ impl Weights {
 mod tests {
     use super::super::super::{cl06_action, orbit_root_coords};
     use super::*;
+
+    #[test]
+    fn source_transport_agrees_with_the_native_action_on_the_whole_orbit() {
+        for source in 0..ROOTS {
+            let mut seen = 0u16;
+            for current in 0..ROOTS {
+                let actual = SOURCE_TRANSPORT[source * ROOTS + current];
+                let expected = cl06_action(cl06_bfs(0, source), &orbit_root_coords(current));
+                assert_eq!(orbit_root_coords(usize::from(actual)), expected);
+                seen |= 1 << actual;
+            }
+            assert_eq!(seen, u16::MAX);
+            assert_eq!(SOURCE_TRANSPORT[source * ROOTS], source as u8);
+        }
+        assert_eq!(source_transport_carry(0, 0x3210), 0x3210);
+        assert_eq!(source_transport_carry(0xabcd, 0), 0xabcd);
+        let expected = [0xd2, 0xc5, 0xb8, 0xab].map(|i| u16::from(SOURCE_TRANSPORT[i]));
+        assert_eq!(
+            source_transport_carry(0xabcd, 0xb852),
+            expected[0] | expected[1] << 4 | expected[2] << 8 | expected[3] << 12
+        );
+    }
 
     fn vector(roots: [usize; BLOCKS]) -> Vec<i32> {
         roots.into_iter().flat_map(orbit_root_coords).collect()

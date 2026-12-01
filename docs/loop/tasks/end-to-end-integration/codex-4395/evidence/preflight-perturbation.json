@@ -1,0 +1,27 @@
+{
+  "result": {
+    "changed_input_state_distinct": true,
+    "changed_interior": {
+      "first_moment_words": 582,
+      "gradient_words": 585,
+      "second_moment_words": 582,
+      "weight_words": 133
+    },
+    "eos_mask_only_state_identical": true,
+    "label_only": {
+      "first_moment_words": 12,
+      "gradient_words": 12,
+      "second_moment_words": 12,
+      "weight_words": 4
+    },
+    "label_only_state_identical": true,
+    "opening_only_identical": true,
+    "removed_eos": {
+      "first_moment_words": 754,
+      "gradient_words": 758,
+      "second_moment_words": 754,
+      "weight_words": 275
+    }
+  },
+  "scope": "planted portable finite reference on Wick; physical execution pending"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "uor-r4.4414-p4-train-fit/1",
+  "disposition": "PASS",
+  "scope": "two-article-natural-train-only",
+  "reviewer": "codex-independent-4411",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-fit-release.K74RhyGS/GO.json",
+    "sha256": "1c6b7b22f73ca151e1893ff4768a2dcbe6042e1ed7f1eeebb4e6b7e9ce1aa0cd"
+  },
+  "stage_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4414-p4-backend.SZJ0evh6/members.sha256",
+    "sha256": "38bc359ae8b12d11612ef30bab1386f648b3f3539a92a32d43067503840e2306"
+  }
+}

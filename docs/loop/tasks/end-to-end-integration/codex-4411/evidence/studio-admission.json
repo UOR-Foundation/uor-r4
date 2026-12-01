@@ -1,0 +1,53 @@
+{
+  "pages_commit": "59e5104bb679aabac643ada3c048678c7ebd2dec",
+  "chrome": "Google Chrome 157.0.8103.38",
+  "runtime_sha256": "1390df97f1edba15cb59232c6cb1b18794b6452b90bbf85a0d8f79889b1d14fa",
+  "catalog_sha256": "db8f73594ce47bc2810a716f5e85de180dd959f8589736c59dbd0ae8c605fd3a",
+  "verifier_sha256": "978b734339b6262c36b948b6e1592e6409c3a91cb6339d7feea259315cf7d2ef",
+  "results": [
+    {
+      "mode": "published",
+      "catalog": [
+        [
+          "qwen3-0.6b",
+          "UORR4V13"
+        ],
+        [
+          "qwen3-1.7b",
+          "UORR4V13"
+        ]
+      ],
+      "engine": "uor-foundry-v13/wasm",
+      "error": "Unknown UOR-R4 model id: butterfly-v4-4411",
+      "paths": [
+        "/",
+        "/uor-r4-runtime.mjs",
+        "/models.json",
+        "/favicon.ico",
+        "/result"
+      ]
+    },
+    {
+      "mode": "added-entry",
+      "catalog": [
+        [
+          "qwen3-0.6b",
+          "UORR4V13"
+        ],
+        [
+          "qwen3-1.7b",
+          "UORR4V13"
+        ]
+      ],
+      "engine": "uor-foundry-v13/wasm",
+      "error": "Unknown UOR-R4 model id: butterfly-v4-4411",
+      "paths": [
+        "/",
+        "/uor-r4-runtime.mjs",
+        "/models.json",
+        "/favicon.ico",
+        "/result"
+      ]
+    }
+  ]
+}

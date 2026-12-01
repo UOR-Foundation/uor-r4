@@ -1,0 +1,17 @@
+{
+  "lab": "codex",
+  "author": "codex-root",
+  "projection": "legal",
+  "gpu_uuid": "7c813ad02151bb1d5efba3340b9a6a41",
+  "edits": 960,
+  "fit_rows": 141,
+  "updates": 0,
+  "stage": "/mnt/plexpool/uor-r4-corpus/runs/private-4420-legal.5G5j9v6K",
+  "stage_members_sha256": "68a9c46989cdc2b90c0ac9bc5c333014e468b62a8f05c3d16423253069850bd6",
+  "binary_sha256": "a5367488b384efbffd434c4687d03bf3020817f9cda1c2b559b16ba10e31515f",
+  "rows_sha256": "31e5fef83caef0ed7972a5201c88ff0abba0feadfb04b6c5bf06df3baa43ce63",
+  "order_sha256": "574f01bf7991fd9ccdf9dd1da53d8dfc6294fff87ba0157d3295b6d97d8090bc",
+  "sheet_sha256": "23522b0e349a1c188aa873a58f978584859719b63ec83e584a9071eb8e65ba94",
+  "device_lock": "/tmp/uor-r4-wick-gpu0.lock",
+  "rental": 0
+}

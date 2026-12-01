@@ -1,0 +1,54 @@
+{
+  "digests": {
+    "client/projection.jsonl": "f52b53a9ab6223bb2b9442d1a8987af3379b28f5c69b0cc2a36ebfa29ae6aca4",
+    "dev-roster.json": "59ee46fbc35a6f7102876cf3f56d19348d8981f56a214c2fae78755c0e04524c",
+    "fit-roster.json": "eb0509c17c12d4183d647070ee7da4444e66c55cddd0495fc07371e8b8389d9d",
+    "truth.jsonl": "31668f0d00cde23891d0344d1202e34525c1a44bb9ac07cf74187fc200c11741"
+  },
+  "history_count": 64,
+  "schema": "uor-r4.4398-panel/1",
+  "squad": {
+    "component_split": {
+      "16f469dff677346a8294df097e82bd84e65a75e27b8b889a55cccff811793c22": 0,
+      "271aecdcf61a64ca48b003c664730614c2105e825e8bccc3ccb38f12222b4c93": 1,
+      "33accccfbd126f0dfdb6fe8ad1a8a8b0c8f9b35eefcebb690cc92fbde5ff434e": 0,
+      "56f8e7e7211582477e2ec426aee7e697f0ba3f74fc0ae93a6d55691b832d66bb": 1,
+      "5cfc77c75fca75eb9e8c10dcdb05aec35ad243a0251c46856c1dd88c0b6c100b": 0,
+      "5f4416affcec9cfe2663b63e12e8f207fc85a1c4d8f899995d6cc70be9afc772": 1,
+      "8238aa2fe2cc193d5559c1030a7ae1afacf5405e6234c087cf675bb5e4f2741b": 0,
+      "856326cb886e779d5447015966b960ee7694fb05b94cba07709afc6a6e461d5b": 1,
+      "8b54047eb19e5f9bacc8a3e693c7e1e0fa5199b04837f7581be2011cc3dbb3f0": 0,
+      "946dd7bc78495b782e50db0fd2a12b1044b580157aebfc28e6bdc655eb12931d": 1,
+      "9a45c840ba67318e2fa477c423a8ca3160f7ac06d258c8ce7f072518194ca182": 0,
+      "9e5df4eb69d2d165bdbc398e7dc057cc0f9ebc705b9ada73066dfc6885fb7317": 1,
+      "b43c6c8eddbeaa9c03eea08c0d397e0164c3264ab11bd257004c85fe0405ea88": 0,
+      "ba17af802dde2ac9d2de79539b74881cb40acca77b816b9885c2e85639ca5e26": 1,
+      "c17d1b8a0ea33a326dc9c7f97f6f5305deacfa3fd850fcb9b02a57d4e272fd83": 0,
+      "d22b955a5ec7d8e4ded24d06c65e4d2d0b1fa53c2cd70063fa453d1f9243390c": 1,
+      "dbb48174d318baf26b464219d6f9d682a45cdefdb53a92ac733a0d30c3ed02c7": 0,
+      "dc7a2ea79fcaa41b2b8b9116dcffd44af1f7b521f3748f347d9c291c497bc067": 1
+    },
+    "development_counts": {
+      "answer_exceeds_eight_ids": 125,
+      "eligible_after_split_limit": 32,
+      "passage_already_selected": 16,
+      "same_first_id": 2,
+      "selected": 8
+    },
+    "fit_counts": {
+      "answer_exceeds_eight_ids": 105,
+      "eligible_after_split_limit": 36,
+      "passage_already_selected": 36,
+      "same_first_id": 3,
+      "selected": 8
+    },
+    "input_sha256": {
+      "20261127-codex-whole-turn-census/supply-inputs/squad-train-v2.0.json": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+      "20261128-codex-native-question-source-intake-v3/freeze/fit-inputs.jsonl": "0760f9f71f15a2b8a641b46f286654c3fbd1438cc439bee62dc9b1e1165882a5",
+      "20261128-codex-native-question-source-intake-v3/grade/fit-rows.jsonl": "a31a31ad93db3ab0bfb74dd8cfabb21687b9e59da2c9d8800f1c6fe5be096e16",
+      "20261128-codex-native-question-source-intake-v3/grade/questions.jsonl": "c3bb6a0d086fcbbee8168a6ad754263b59b5facf22b46ecac485537bb563dec7"
+    },
+    "universe_pairs": 371
+  },
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

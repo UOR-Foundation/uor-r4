@@ -1,0 +1,11 @@
+{
+  "schema": "uor-r4.4414-p4-ordinary-fit/1",
+  "scope": "train-12-p4-only",
+  "disposition": "PASS",
+  "reviewer": "codex-independent-4411",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-ordinary-release.CvUSmFz9/GO.json",
+    "sha256": "1c27c1161b528a89b2426743dac9c247c6e6558635f7327d83890ebbad4ab37d"
+  },
+  "ordinary_members_sha256": "0da90449e9ab157375b6454374dba86aa36a9129bb52465eed743f4ae70e30ef"
+}

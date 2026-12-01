@@ -1,0 +1,31 @@
+{
+  "schema": "uor-r4.4411-unsupported-source-inventory/1",
+  "selected_packet_sha256": "f8b5169a31600d4cfba2beb4c769e434435ba7d89a784e686daaac7f8a85dead",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "accepted_paragraphs": 2,
+  "passage_counts": [
+    {
+      "pair_id": "12c00d390693a1f41215a3c8995cf057fdc446ebe04cd1d32f3a8a65027bc9ba",
+      "all_original_questions": 4,
+      "impossible_questions": 0
+    },
+    {
+      "pair_id": "0971efa554486337e5d61f4a45d8bb161ce017df22f907a94cbb660ce0ff4196",
+      "all_original_questions": 30,
+      "impossible_questions": 5
+    }
+  ],
+  "original_question_count": 34,
+  "genuine_human_impossible_questions": 5,
+  "existing_plausible_answer_annotations": 5,
+  "role_review": {
+    "other_claim": 3,
+    "related_birth_event_non_year_question": 2
+  },
+  "exact_matched_numeric_surface_count": 0,
+  "byte_span_overlap_count": 0,
+  "original_token_span_overlap_count": 0,
+  "contains_full_numeric_source_ids_count": 0,
+  "matched_fact_natural_unsupported_controls": 0,
+  "blind_candidate_packet_prepared": false
+}

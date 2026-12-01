@@ -1,0 +1,245 @@
+{
+  "cohort": "TRAIN",
+  "arm": "query",
+  "capture_sha256": "8a9c95ee6c186c2f79b2918dd91c9fb8aadebf580dc564c35836d6cd96df1a80",
+  "physical_trace_sha256": "a017e9e159665aa1623f7b3714cba55872cb0ac5c3951ab0b33b5f64b91b81fa",
+  "axes": [
+    {
+      "axis": "edited_fact",
+      "opening": {
+        "pairs": 24,
+        "different_query": 24,
+        "different_read": 24,
+        "different_coarse_features": 24,
+        "different_fine_features": 24,
+        "different_id": 0,
+        "different_requested_openers": {
+          "pairs": 0,
+          "both_requested": 0,
+          "both_rival": 0,
+          "different_id": 0
+        }
+      },
+      "self_fed": [
+        {
+          "pairs": 24,
+          "equal_absolute_position": 24,
+          "different_carry": 24,
+          "different_shift": 24,
+          "different_next_id": 0,
+          "different_state_same_next": 24,
+          "different_state_different_next": 0,
+          "both_gold_prefix": 24,
+          "both_gold_through_next": 23,
+          "next_offset": 0
+        },
+        {
+          "pairs": 24,
+          "equal_absolute_position": 24,
+          "different_carry": 24,
+          "different_shift": 24,
+          "different_next_id": 0,
+          "different_state_same_next": 24,
+          "different_state_different_next": 0,
+          "both_gold_prefix": 23,
+          "both_gold_through_next": 17,
+          "next_offset": 1
+        },
+        {
+          "pairs": 24,
+          "equal_absolute_position": 24,
+          "different_carry": 24,
+          "different_shift": 24,
+          "different_next_id": 2,
+          "different_state_same_next": 22,
+          "different_state_different_next": 2,
+          "both_gold_prefix": 17,
+          "both_gold_through_next": 6,
+          "next_offset": 2
+        },
+        {
+          "pairs": 22,
+          "equal_absolute_position": 22,
+          "different_carry": 22,
+          "different_shift": 22,
+          "different_next_id": 1,
+          "different_state_same_next": 21,
+          "different_state_different_next": 1,
+          "both_gold_prefix": 6,
+          "both_gold_through_next": 0,
+          "next_offset": 3
+        },
+        {
+          "pairs": 21,
+          "equal_absolute_position": 21,
+          "different_carry": 21,
+          "different_shift": 21,
+          "different_next_id": 3,
+          "different_state_same_next": 18,
+          "different_state_different_next": 3,
+          "both_gold_prefix": 0,
+          "both_gold_through_next": 0,
+          "next_offset": 4
+        }
+      ]
+    },
+    {
+      "axis": "question",
+      "opening": {
+        "pairs": 48,
+        "different_query": 48,
+        "different_read": 48,
+        "different_coarse_features": 48,
+        "different_fine_features": 48,
+        "different_id": 6,
+        "different_requested_openers": {
+          "pairs": 38,
+          "both_requested": 0,
+          "both_rival": 0,
+          "different_id": 6
+        }
+      },
+      "self_fed": [
+        {
+          "pairs": 48,
+          "equal_absolute_position": 2,
+          "different_carry": 48,
+          "different_shift": 48,
+          "different_next_id": 6,
+          "different_state_same_next": 42,
+          "different_state_different_next": 6,
+          "both_gold_prefix": 48,
+          "both_gold_through_next": 10,
+          "next_offset": 0
+        },
+        {
+          "pairs": 42,
+          "equal_absolute_position": 0,
+          "different_carry": 42,
+          "different_shift": 42,
+          "different_next_id": 1,
+          "different_state_same_next": 41,
+          "different_state_different_next": 1,
+          "both_gold_prefix": 10,
+          "both_gold_through_next": 6,
+          "next_offset": 1
+        },
+        {
+          "pairs": 41,
+          "equal_absolute_position": 0,
+          "different_carry": 41,
+          "different_shift": 41,
+          "different_next_id": 5,
+          "different_state_same_next": 36,
+          "different_state_different_next": 5,
+          "both_gold_prefix": 6,
+          "both_gold_through_next": 0,
+          "next_offset": 2
+        },
+        {
+          "pairs": 36,
+          "equal_absolute_position": 0,
+          "different_carry": 36,
+          "different_shift": 36,
+          "different_next_id": 14,
+          "different_state_same_next": 22,
+          "different_state_different_next": 14,
+          "both_gold_prefix": 0,
+          "both_gold_through_next": 0,
+          "next_offset": 3
+        },
+        {
+          "pairs": 22,
+          "equal_absolute_position": 0,
+          "different_carry": 22,
+          "different_shift": 22,
+          "different_next_id": 17,
+          "different_state_same_next": 5,
+          "different_state_different_next": 17,
+          "both_gold_prefix": 0,
+          "both_gold_through_next": 0,
+          "next_offset": 4
+        }
+      ]
+    },
+    {
+      "axis": "unaffected_fact",
+      "opening": {
+        "pairs": 24,
+        "different_query": 24,
+        "different_read": 24,
+        "different_coarse_features": 24,
+        "different_fine_features": 24,
+        "different_id": 0,
+        "different_requested_openers": {
+          "pairs": 0,
+          "both_requested": 0,
+          "both_rival": 0,
+          "different_id": 0
+        }
+      },
+      "self_fed": [
+        {
+          "pairs": 24,
+          "equal_absolute_position": 24,
+          "different_carry": 24,
+          "different_shift": 24,
+          "different_next_id": 0,
+          "different_state_same_next": 24,
+          "different_state_different_next": 0,
+          "both_gold_prefix": 24,
+          "both_gold_through_next": 5,
+          "next_offset": 0
+        },
+        {
+          "pairs": 24,
+          "equal_absolute_position": 24,
+          "different_carry": 24,
+          "different_shift": 24,
+          "different_next_id": 1,
+          "different_state_same_next": 23,
+          "different_state_different_next": 1,
+          "both_gold_prefix": 5,
+          "both_gold_through_next": 3,
+          "next_offset": 1
+        },
+        {
+          "pairs": 23,
+          "equal_absolute_position": 23,
+          "different_carry": 23,
+          "different_shift": 23,
+          "different_next_id": 0,
+          "different_state_same_next": 23,
+          "different_state_different_next": 0,
+          "both_gold_prefix": 3,
+          "both_gold_through_next": 0,
+          "next_offset": 2
+        },
+        {
+          "pairs": 23,
+          "equal_absolute_position": 23,
+          "different_carry": 23,
+          "different_shift": 23,
+          "different_next_id": 0,
+          "different_state_same_next": 23,
+          "different_state_different_next": 0,
+          "both_gold_prefix": 0,
+          "both_gold_through_next": 0,
+          "next_offset": 3
+        },
+        {
+          "pairs": 23,
+          "equal_absolute_position": 23,
+          "different_carry": 23,
+          "different_shift": 23,
+          "different_next_id": 5,
+          "different_state_same_next": 18,
+          "different_state_different_next": 5,
+          "both_gold_prefix": 0,
+          "both_gold_through_next": 0,
+          "next_offset": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "arms": [
+    {
+      "arm": "aligned-441600",
+      "events": 1888,
+      "known_candidate_scores": 245704,
+      "margin_satisfied": 618,
+      "no_source_events": 384,
+      "nonzero_weight_words": 1906,
+      "order_case_sha256": "18b668957ec5691214f5a2ca72baa89a737ee297faebcd24be4afee406a51fc7",
+      "paired_rival_updates": 1270,
+      "positive_floor_updates": 0,
+      "scores_sha256": "197b7b280b3088997da613cf42e5b5df72575739bca2d757f09128dd542de820",
+      "source_events": 1504,
+      "trace_sha256": "12900b256f2527145f4d75cf80cf4c0b45f9e821c2f24bd574928b0bf346e438"
+    },
+    {
+      "arm": "exchanged-441600",
+      "events": 1888,
+      "known_candidate_scores": 245704,
+      "margin_satisfied": 487,
+      "no_source_events": 384,
+      "nonzero_weight_words": 1954,
+      "order_case_sha256": "18b668957ec5691214f5a2ca72baa89a737ee297faebcd24be4afee406a51fc7",
+      "paired_rival_updates": 1401,
+      "positive_floor_updates": 0,
+      "scores_sha256": "8f0ccc404d1b20d5a1cdea3fce55a69048613866c8d4bc714621ed16466f1ba2",
+      "source_events": 1504,
+      "trace_sha256": "a5160a3396e6956d773a271cce490b6eb87ca5291c6134cbd3ad1aeb0236c4eb"
+    },
+    {
+      "arm": "aligned-441601",
+      "events": 1888,
+      "known_candidate_scores": 245704,
+      "margin_satisfied": 609,
+      "no_source_events": 384,
+      "nonzero_weight_words": 1896,
+      "order_case_sha256": "b5ce5a694bb8942d6598698a8dbfe0fe1bb66592ab18c78ee8a56e340c2aff7c",
+      "paired_rival_updates": 1279,
+      "positive_floor_updates": 0,
+      "scores_sha256": "e715826768c119a9817688b8d617b8c816922e728d99e0629d9eaeecee597271",
+      "source_events": 1504,
+      "trace_sha256": "5d8288688e6f38688c73714999f9b53ef2149d9af92efa910a7762d983f8f801"
+    },
+    {
+      "arm": "exchanged-441601",
+      "events": 1888,
+      "known_candidate_scores": 245704,
+      "margin_satisfied": 500,
+      "no_source_events": 384,
+      "nonzero_weight_words": 1949,
+      "order_case_sha256": "b5ce5a694bb8942d6598698a8dbfe0fe1bb66592ab18c78ee8a56e340c2aff7c",
+      "paired_rival_updates": 1388,
+      "positive_floor_updates": 0,
+      "scores_sha256": "12939c38e19c57da73cb04c5bdb78f7f6a9b0b923fb1c003af215c9994979534",
+      "source_events": 1504,
+      "trace_sha256": "5de31cde1b0f54e56e72f03fd56690574b2ba2611413c4d3d2f824f61f994296"
+    }
+  ],
+  "artifact_sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776",
+  "cubin_sha256": "813bf25bd0b453a4e7e7525130b3b99c1192cd444dbc949fdec65bbc8825aef2",
+  "disposition": "PASS",
+  "elapsed_ms": 18319,
+  "epochs": 8,
+  "finite_members_sha256": "c29f17139f5beada8c4da2257f469468b1a78e75196e5eff3854d1806de54eed",
+  "fit_rows": 236,
+  "fit_sha256": "e11eff39bef46ddcee5a84192e4462fa6a3b36cfcb03ac7b6f4332017714ce32",
+  "fit_trace_words_per_event": 28,
+  "go_sha256": "4f4a5420d27b94b8bdfa98effbdec2fdc3128311607e90179aa91ee5d4b583b9",
+  "gpu_uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41",
+  "physical_gpu": true,
+  "schema": "uor-r4.4416-source-entry-train-result/1",
+  "scope": "opened-4338-article-disjoint-train-only",
+  "seeds": [
+    441600,
+    441601
+  ],
+  "stage_members_sha256": "87828ec0ecf70643a52738aaec0aaa0c771954b2a29972e909151a20dbcde9a7",
+  "state_sha256": "368033364f68ec16523735adf71b036b56902c5a9e9a816e6146a85a2874e778",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

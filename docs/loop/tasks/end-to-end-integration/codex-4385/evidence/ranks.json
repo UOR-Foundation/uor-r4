@@ -1,0 +1,5345 @@
+{
+  "arm_mapping": {
+    "aligned": "stock_aligned",
+    "exchanged": "stock_exchanged",
+    "frozen": "stock_frozen",
+    "partner_aligned": "designated_aligned",
+    "partner_exchanged": "designated_exchanged"
+  },
+  "custody_members_sha256": "702700ad9d0ef48efd80b581dd16236e276fe6cc3146ce9743f95a91bce27d7b",
+  "designated_credit": {
+    "accepted": {
+      "partner_aligned": 237,
+      "partner_exchanged": 255
+    },
+    "attempts_per_arm": 492,
+    "changed_gate_words": {
+      "partner_aligned": 202469,
+      "partner_exchanged": 222092
+    },
+    "designated_rivals_verified": 984,
+    "fit_trace_sha256": "50ad73c6914f447885721dd6092ee3f5336dae0a9a8be204a832dffd32615430",
+    "native_device_image_sha256": [
+      "a3bff1d498841533392e71bec468abd2c53bbe9fd6c059093abc4f07f4398b89",
+      "d26c3ed3ec9bcda54c9f7ec442d593ef8ca7ae0abeb7c4068fab14b755a4104d",
+      "12bec50434d615d23649ebbf683294f4d9fe672af86fc90f48a5397a2bfd971f",
+      "1919d299f0b05972cab9c316c50023296ee2aa9e3374898ff9c1ee89ad3d13ac"
+    ]
+  },
+  "grade": {
+    "arms": {
+      "aligned": {
+        "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+        "per_pair": {
+          "all": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 362,
+              "changes_address": 181,
+              "one_correct": 9,
+              "pairs_with_top_ties": 0,
+              "static": 190
+            },
+            "native_two_site": {
+              "both_own": 14,
+              "both_partner": 16,
+              "one_sided_own": 341,
+              "one_sided_partner": 341,
+              "one_tied_side": 0,
+              "static_at_a_start": 175,
+              "static_at_b_start": 166,
+              "swapping_addresses": 30,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 118,
+              "own_strict": 118,
+              "partner_native": 122,
+              "partner_strict": 122
+            },
+            "pair_sides": 742,
+            "pairs": 371,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 14,
+              "both_partner": 16,
+              "one_sided_own": 341,
+              "one_sided_partner": 341,
+              "one_tied_side": 0,
+              "static_at_a_start": 175,
+              "static_at_b_start": 166,
+              "swapping_addresses": 30,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 14,
+                "two_escapes": 14,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 28
+                },
+                "winning_escape_region": {
+                  "passage": 27,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 660,
+                "question": 65
+              },
+              "strongest_region": {
+                "passage": 672,
+                "question": 70
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 286,
+                "before_both": 236,
+                "between": 220
+              }
+            }
+          },
+          "both_questions_scheduled": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 262,
+              "changes_address": 132,
+              "one_correct": 8,
+              "pairs_with_top_ties": 0,
+              "static": 138
+            },
+            "native_two_site": {
+              "both_own": 13,
+              "both_partner": 8,
+              "one_sided_own": 249,
+              "one_sided_partner": 249,
+              "one_tied_side": 0,
+              "static_at_a_start": 124,
+              "static_at_b_start": 125,
+              "swapping_addresses": 21,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 114,
+              "own_strict": 114,
+              "partner_native": 120,
+              "partner_strict": 120
+            },
+            "pair_sides": 540,
+            "pairs": 270,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 13,
+              "both_partner": 8,
+              "one_sided_own": 249,
+              "one_sided_partner": 249,
+              "one_tied_side": 0,
+              "static_at_a_start": 124,
+              "static_at_b_start": 125,
+              "swapping_addresses": 21,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 13,
+                "two_escapes": 13,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 26
+                },
+                "winning_escape_region": {
+                  "passage": 25,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 477,
+                "question": 48
+              },
+              "strongest_region": {
+                "passage": 487,
+                "question": 53
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 219,
+                "before_both": 156,
+                "between": 165
+              }
+            }
+          },
+          "both_questions_unscheduled": {
+            "components": 0,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 0,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 0
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": null,
+              "own_strict": null,
+              "partner_native": null,
+              "partner_strict": null
+            },
+            "pair_sides": 0,
+            "pairs": 0,
+            "passages": 0,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {},
+              "strongest_region": {},
+              "strongest_relative_to_both_starts": {}
+            }
+          },
+          "contains_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 49,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 52
+            },
+            "native_two_site": {
+              "both_own": 1,
+              "both_partner": 8,
+              "one_sided_own": 92,
+              "one_sided_partner": 92,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 41,
+              "swapping_addresses": 9,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 132,
+              "own_strict": 132,
+              "partner_native": 136,
+              "partner_strict": 136
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 1,
+              "both_partner": 8,
+              "one_sided_own": 92,
+              "one_sided_partner": 92,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 41,
+              "swapping_addresses": 9,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 1,
+                "two_escapes": 1,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 2
+                },
+                "winning_escape_region": {
+                  "passage": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 183,
+                "question": 17
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 67,
+                "before_both": 80,
+                "between": 55
+              }
+            }
+          },
+          "matched_schedule_pairs": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 119,
+              "changes_address": 68,
+              "one_correct": 4,
+              "pairs_with_top_ties": 0,
+              "static": 55
+            },
+            "native_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 49,
+              "static_at_b_start": 62,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 112,
+              "own_strict": 112,
+              "partner_native": 112,
+              "partner_strict": 112
+            },
+            "pair_sides": 246,
+            "pairs": 123,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 49,
+              "static_at_b_start": 62,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 8,
+                "two_escapes": 8,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 16
+                },
+                "winning_escape_region": {
+                  "passage": 15,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 218,
+                "question": 21
+              },
+              "strongest_region": {
+                "passage": 222,
+                "question": 24
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 97,
+                "before_both": 76,
+                "between": 73
+              }
+            }
+          },
+          "one_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 49,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 52
+            },
+            "native_two_site": {
+              "both_own": 1,
+              "both_partner": 8,
+              "one_sided_own": 92,
+              "one_sided_partner": 92,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 41,
+              "swapping_addresses": 9,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 132,
+              "own_strict": 132,
+              "partner_native": 136,
+              "partner_strict": 136
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 1,
+              "both_partner": 8,
+              "one_sided_own": 92,
+              "one_sided_partner": 92,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 41,
+              "swapping_addresses": 9,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 1,
+                "two_escapes": 1,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 2
+                },
+                "winning_escape_region": {
+                  "passage": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 183,
+                "question": 17
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 67,
+                "before_both": 80,
+                "between": 55
+              }
+            }
+          },
+          "same_opening_id": {
+            "components": 7,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 9,
+              "changes_address": 5,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 4
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 4,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 146,
+              "own_strict": 146,
+              "partner_native": 156,
+              "partner_strict": 156
+            },
+            "pair_sides": 18,
+            "pairs": 9,
+            "passages": 8,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 4,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 10,
+                "before_both": 4,
+                "between": 4
+              }
+            }
+          },
+          "same_opening_id_in_matched_schedule": {
+            "components": 4,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 4,
+              "changes_address": 3,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 1
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 131,
+              "own_strict": 131,
+              "partner_native": 156,
+              "partner_strict": 156
+            },
+            "pair_sides": 8,
+            "pairs": 4,
+            "passages": 4,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 7,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 7,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 5,
+                "between": 3
+              }
+            }
+          },
+          "same_opening_id_with_unscheduled_question": {
+            "components": 3,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 3,
+              "changes_address": 1,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 162,
+              "own_strict": 162,
+              "partner_native": 171,
+              "partner_strict": 171
+            },
+            "pair_sides": 6,
+            "pairs": 3,
+            "passages": 3,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 2,
+                "before_both": 4
+              }
+            }
+          }
+        },
+        "read_sha256": "54e38b183bda71539a9b40daeaaa6bcf4eb4b997b011764c04dffdba8512b4b0",
+        "unique_questions": {
+          "all": {
+            "distance_groups": 37624,
+            "global_top_ties": 0,
+            "globally_correct": 4,
+            "median_own_native_rank_twice": 116,
+            "median_own_strict_rank_twice": 116,
+            "questions": 287,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "scheduled": {
+            "distance_groups": 32331,
+            "global_top_ties": 0,
+            "globally_correct": 4,
+            "median_own_native_rank_twice": 112,
+            "median_own_strict_rank_twice": 112,
+            "questions": 246,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "unscheduled": {
+            "distance_groups": 5293,
+            "global_top_ties": 0,
+            "globally_correct": 0,
+            "median_own_native_rank_twice": 138,
+            "median_own_strict_rank_twice": 138,
+            "questions": 41,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          }
+        }
+      },
+      "exchanged": {
+        "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+        "per_pair": {
+          "all": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 363,
+              "changes_address": 175,
+              "one_correct": 8,
+              "pairs_with_top_ties": 0,
+              "static": 196
+            },
+            "native_two_site": {
+              "both_own": 12,
+              "both_partner": 17,
+              "one_sided_own": 342,
+              "one_sided_partner": 342,
+              "one_tied_side": 0,
+              "static_at_a_start": 177,
+              "static_at_b_start": 165,
+              "swapping_addresses": 29,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 120,
+              "own_strict": 120,
+              "partner_native": 122,
+              "partner_strict": 122
+            },
+            "pair_sides": 742,
+            "pairs": 371,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 12,
+              "both_partner": 17,
+              "one_sided_own": 342,
+              "one_sided_partner": 342,
+              "one_tied_side": 0,
+              "static_at_a_start": 177,
+              "static_at_b_start": 165,
+              "swapping_addresses": 29,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 12,
+                "two_escapes": 12,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 24
+                },
+                "winning_escape_region": {
+                  "passage": 22,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 662,
+                "question": 64
+              },
+              "strongest_region": {
+                "passage": 669,
+                "question": 73
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 289,
+                "before_both": 232,
+                "between": 221
+              }
+            }
+          },
+          "both_questions_scheduled": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 263,
+              "changes_address": 125,
+              "one_correct": 7,
+              "pairs_with_top_ties": 0,
+              "static": 145
+            },
+            "native_two_site": {
+              "both_own": 10,
+              "both_partner": 9,
+              "one_sided_own": 251,
+              "one_sided_partner": 251,
+              "one_tied_side": 0,
+              "static_at_a_start": 125,
+              "static_at_b_start": 126,
+              "swapping_addresses": 19,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 114,
+              "own_strict": 114,
+              "partner_native": 118,
+              "partner_strict": 118
+            },
+            "pair_sides": 540,
+            "pairs": 270,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 10,
+              "both_partner": 9,
+              "one_sided_own": 251,
+              "one_sided_partner": 251,
+              "one_tied_side": 0,
+              "static_at_a_start": 125,
+              "static_at_b_start": 126,
+              "swapping_addresses": 19,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 10,
+                "two_escapes": 10,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 20
+                },
+                "winning_escape_region": {
+                  "passage": 18,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 478,
+                "question": 48
+              },
+              "strongest_region": {
+                "passage": 484,
+                "question": 56
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 221,
+                "before_both": 156,
+                "between": 163
+              }
+            }
+          },
+          "both_questions_unscheduled": {
+            "components": 0,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 0,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 0
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": null,
+              "own_strict": null,
+              "partner_native": null,
+              "partner_strict": null
+            },
+            "pair_sides": 0,
+            "pairs": 0,
+            "passages": 0,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {},
+              "strongest_region": {},
+              "strongest_relative_to_both_starts": {}
+            }
+          },
+          "contains_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 50,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 51
+            },
+            "native_two_site": {
+              "both_own": 2,
+              "both_partner": 8,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 52,
+              "static_at_b_start": 39,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 132,
+              "own_strict": 132,
+              "partner_native": 136,
+              "partner_strict": 136
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 2,
+              "both_partner": 8,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 52,
+              "static_at_b_start": 39,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 2,
+                "two_escapes": 2,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 4
+                },
+                "winning_escape_region": {
+                  "passage": 4
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 184,
+                "question": 16
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 68,
+                "before_both": 76,
+                "between": 58
+              }
+            }
+          },
+          "matched_schedule_pairs": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 120,
+              "changes_address": 63,
+              "one_correct": 3,
+              "pairs_with_top_ties": 0,
+              "static": 60
+            },
+            "native_two_site": {
+              "both_own": 7,
+              "both_partner": 4,
+              "one_sided_own": 112,
+              "one_sided_partner": 112,
+              "one_tied_side": 0,
+              "static_at_a_start": 49,
+              "static_at_b_start": 63,
+              "swapping_addresses": 11,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 114,
+              "own_strict": 114,
+              "partner_native": 112,
+              "partner_strict": 112
+            },
+            "pair_sides": 246,
+            "pairs": 123,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 7,
+              "both_partner": 4,
+              "one_sided_own": 112,
+              "one_sided_partner": 112,
+              "one_tied_side": 0,
+              "static_at_a_start": 49,
+              "static_at_b_start": 63,
+              "swapping_addresses": 11,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 7,
+                "two_escapes": 7,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 14
+                },
+                "winning_escape_region": {
+                  "passage": 13,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 219,
+                "question": 21
+              },
+              "strongest_region": {
+                "passage": 221,
+                "question": 25
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 102,
+                "before_both": 74,
+                "between": 70
+              }
+            }
+          },
+          "one_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 50,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 51
+            },
+            "native_two_site": {
+              "both_own": 2,
+              "both_partner": 8,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 52,
+              "static_at_b_start": 39,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 132,
+              "own_strict": 132,
+              "partner_native": 136,
+              "partner_strict": 136
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 2,
+              "both_partner": 8,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 52,
+              "static_at_b_start": 39,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 2,
+                "two_escapes": 2,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 4
+                },
+                "winning_escape_region": {
+                  "passage": 4
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 184,
+                "question": 16
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 68,
+                "before_both": 76,
+                "between": 58
+              }
+            }
+          },
+          "same_opening_id": {
+            "components": 7,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 9,
+              "changes_address": 5,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 4
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 4,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 147,
+              "own_strict": 147,
+              "partner_native": 157,
+              "partner_strict": 157
+            },
+            "pair_sides": 18,
+            "pairs": 9,
+            "passages": 8,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 4,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 10,
+                "before_both": 4,
+                "between": 4
+              }
+            }
+          },
+          "same_opening_id_in_matched_schedule": {
+            "components": 4,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 4,
+              "changes_address": 3,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 1
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 137,
+              "own_strict": 137,
+              "partner_native": 157,
+              "partner_strict": 157
+            },
+            "pair_sides": 8,
+            "pairs": 4,
+            "passages": 4,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 7,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 7,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 5,
+                "between": 3
+              }
+            }
+          },
+          "same_opening_id_with_unscheduled_question": {
+            "components": 3,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 3,
+              "changes_address": 1,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 165,
+              "own_strict": 165,
+              "partner_native": 175,
+              "partner_strict": 175
+            },
+            "pair_sides": 6,
+            "pairs": 3,
+            "passages": 3,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 2,
+                "before_both": 4
+              }
+            }
+          }
+        },
+        "read_sha256": "f652b02bff208ba8cf16fe13242ab52679118d8b8a19921e96638d24d7b568fc",
+        "unique_questions": {
+          "all": {
+            "distance_groups": 37624,
+            "global_top_ties": 0,
+            "globally_correct": 3,
+            "median_own_native_rank_twice": 118,
+            "median_own_strict_rank_twice": 118,
+            "questions": 287,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "scheduled": {
+            "distance_groups": 32331,
+            "global_top_ties": 0,
+            "globally_correct": 3,
+            "median_own_native_rank_twice": 114,
+            "median_own_strict_rank_twice": 114,
+            "questions": 246,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "unscheduled": {
+            "distance_groups": 5293,
+            "global_top_ties": 0,
+            "globally_correct": 0,
+            "median_own_native_rank_twice": 140,
+            "median_own_strict_rank_twice": 140,
+            "questions": 41,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          }
+        }
+      },
+      "frozen": {
+        "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+        "per_pair": {
+          "all": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 367,
+              "changes_address": 181,
+              "one_correct": 4,
+              "pairs_with_top_ties": 0,
+              "static": 190
+            },
+            "native_two_site": {
+              "both_own": 19,
+              "both_partner": 17,
+              "one_sided_own": 335,
+              "one_sided_partner": 335,
+              "one_tied_side": 0,
+              "static_at_a_start": 181,
+              "static_at_b_start": 154,
+              "swapping_addresses": 36,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 150,
+              "own_strict": 150,
+              "partner_native": 146,
+              "partner_strict": 146
+            },
+            "pair_sides": 742,
+            "pairs": 371,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 19,
+              "both_partner": 17,
+              "one_sided_own": 335,
+              "one_sided_partner": 335,
+              "one_tied_side": 0,
+              "static_at_a_start": 181,
+              "static_at_b_start": 154,
+              "swapping_addresses": 36,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 19,
+                "two_escapes": 19,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 38
+                },
+                "winning_escape_region": {
+                  "passage": 29,
+                  "question": 9
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 619,
+                "question": 113
+              },
+              "strongest_region": {
+                "passage": 628,
+                "question": 114
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 331,
+                "before_both": 189,
+                "between": 222
+              }
+            }
+          },
+          "both_questions_scheduled": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 267,
+              "changes_address": 133,
+              "one_correct": 3,
+              "pairs_with_top_ties": 0,
+              "static": 137
+            },
+            "native_two_site": {
+              "both_own": 14,
+              "both_partner": 12,
+              "one_sided_own": 244,
+              "one_sided_partner": 244,
+              "one_tied_side": 0,
+              "static_at_a_start": 134,
+              "static_at_b_start": 110,
+              "swapping_addresses": 26,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 148,
+              "own_strict": 148,
+              "partner_native": 146,
+              "partner_strict": 146
+            },
+            "pair_sides": 540,
+            "pairs": 270,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 14,
+              "both_partner": 12,
+              "one_sided_own": 244,
+              "one_sided_partner": 244,
+              "one_tied_side": 0,
+              "static_at_a_start": 134,
+              "static_at_b_start": 110,
+              "swapping_addresses": 26,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 14,
+                "two_escapes": 14,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 28
+                },
+                "winning_escape_region": {
+                  "passage": 22,
+                  "question": 6
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 446,
+                "question": 86
+              },
+              "strongest_region": {
+                "passage": 453,
+                "question": 87
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 250,
+                "before_both": 123,
+                "between": 167
+              }
+            }
+          },
+          "both_questions_unscheduled": {
+            "components": 0,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 0,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 0
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": null,
+              "own_strict": null,
+              "partner_native": null,
+              "partner_strict": null
+            },
+            "pair_sides": 0,
+            "pairs": 0,
+            "passages": 0,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {},
+              "strongest_region": {},
+              "strongest_relative_to_both_starts": {}
+            }
+          },
+          "contains_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 48,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 53
+            },
+            "native_two_site": {
+              "both_own": 5,
+              "both_partner": 5,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 47,
+              "static_at_b_start": 44,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 152,
+              "own_strict": 152,
+              "partner_native": 149,
+              "partner_strict": 149
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 5,
+              "both_partner": 5,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 47,
+              "static_at_b_start": 44,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 5,
+                "two_escapes": 5,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 10
+                },
+                "winning_escape_region": {
+                  "passage": 7,
+                  "question": 3
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 173,
+                "question": 27
+              },
+              "strongest_region": {
+                "passage": 175,
+                "question": 27
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 81,
+                "before_both": 66,
+                "between": 55
+              }
+            }
+          },
+          "matched_schedule_pairs": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 122,
+              "changes_address": 64,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 59
+            },
+            "native_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 53,
+              "static_at_b_start": 58,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 142,
+              "own_strict": 142,
+              "partner_native": 144,
+              "partner_strict": 144
+            },
+            "pair_sides": 246,
+            "pairs": 123,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 53,
+              "static_at_b_start": 58,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 8,
+                "two_escapes": 8,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 16
+                },
+                "winning_escape_region": {
+                  "passage": 14,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 203,
+                "question": 40
+              },
+              "strongest_region": {
+                "passage": 205,
+                "question": 41
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 111,
+                "before_both": 66,
+                "between": 69
+              }
+            }
+          },
+          "one_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 48,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 53
+            },
+            "native_two_site": {
+              "both_own": 5,
+              "both_partner": 5,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 47,
+              "static_at_b_start": 44,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 152,
+              "own_strict": 152,
+              "partner_native": 149,
+              "partner_strict": 149
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 5,
+              "both_partner": 5,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 47,
+              "static_at_b_start": 44,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 5,
+                "two_escapes": 5,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 10
+                },
+                "winning_escape_region": {
+                  "passage": 7,
+                  "question": 3
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 173,
+                "question": 27
+              },
+              "strongest_region": {
+                "passage": 175,
+                "question": 27
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 81,
+                "before_both": 66,
+                "between": 55
+              }
+            }
+          },
+          "same_opening_id": {
+            "components": 7,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 9,
+              "changes_address": 2,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 7
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 6,
+              "static_at_b_start": 3,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 175,
+              "own_strict": 175,
+              "partner_native": 181,
+              "partner_strict": 181
+            },
+            "pair_sides": 18,
+            "pairs": 9,
+            "passages": 8,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 6,
+              "static_at_b_start": 3,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 12,
+                "before_both": 4,
+                "between": 2
+              }
+            }
+          },
+          "same_opening_id_in_matched_schedule": {
+            "components": 4,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 4,
+              "changes_address": 2,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 3,
+              "static_at_b_start": 1,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 149,
+              "own_strict": 149,
+              "partner_native": 173,
+              "partner_strict": 173
+            },
+            "pair_sides": 8,
+            "pairs": 4,
+            "passages": 4,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 3,
+              "static_at_b_start": 1,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 6,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 6,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 6,
+                "between": 2
+              }
+            }
+          },
+          "same_opening_id_with_unscheduled_question": {
+            "components": 3,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 3,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 3
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 209,
+              "own_strict": 209,
+              "partner_native": 207,
+              "partner_strict": 207
+            },
+            "pair_sides": 6,
+            "pairs": 3,
+            "passages": 3,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 6
+              },
+              "strongest_region": {
+                "passage": 6
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 2,
+                "before_both": 4
+              }
+            }
+          }
+        },
+        "read_sha256": "ab25ed8e5d04cfb2e375ef4474d27bfaded5233d6b8d37e02a0ffe7185e9042e",
+        "unique_questions": {
+          "all": {
+            "distance_groups": 37623,
+            "global_top_ties": 0,
+            "globally_correct": 1,
+            "median_own_native_rank_twice": 146,
+            "median_own_strict_rank_twice": 146,
+            "questions": 287,
+            "sites_in_tied_groups": 2,
+            "tied_groups": 1
+          },
+          "scheduled": {
+            "distance_groups": 32330,
+            "global_top_ties": 0,
+            "globally_correct": 1,
+            "median_own_native_rank_twice": 142,
+            "median_own_strict_rank_twice": 142,
+            "questions": 246,
+            "sites_in_tied_groups": 2,
+            "tied_groups": 1
+          },
+          "unscheduled": {
+            "distance_groups": 5293,
+            "global_top_ties": 0,
+            "globally_correct": 0,
+            "median_own_native_rank_twice": 152,
+            "median_own_strict_rank_twice": 152,
+            "questions": 41,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          }
+        }
+      },
+      "partner_aligned": {
+        "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+        "per_pair": {
+          "all": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 364,
+              "changes_address": 186,
+              "one_correct": 7,
+              "pairs_with_top_ties": 0,
+              "static": 185
+            },
+            "native_two_site": {
+              "both_own": 19,
+              "both_partner": 12,
+              "one_sided_own": 340,
+              "one_sided_partner": 340,
+              "one_tied_side": 0,
+              "static_at_a_start": 180,
+              "static_at_b_start": 160,
+              "swapping_addresses": 31,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 144,
+              "own_strict": 144,
+              "partner_native": 140,
+              "partner_strict": 140
+            },
+            "pair_sides": 742,
+            "pairs": 371,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 19,
+              "both_partner": 12,
+              "one_sided_own": 340,
+              "one_sided_partner": 340,
+              "one_tied_side": 0,
+              "static_at_a_start": 180,
+              "static_at_b_start": 160,
+              "swapping_addresses": 31,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 19,
+                "two_escapes": 19,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 38
+                },
+                "winning_escape_region": {
+                  "passage": 35,
+                  "question": 3
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 642,
+                "question": 83
+              },
+              "strongest_region": {
+                "passage": 657,
+                "question": 85
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 333,
+                "before_both": 191,
+                "between": 218
+              }
+            }
+          },
+          "both_questions_scheduled": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 265,
+              "changes_address": 133,
+              "one_correct": 5,
+              "pairs_with_top_ties": 0,
+              "static": 137
+            },
+            "native_two_site": {
+              "both_own": 16,
+              "both_partner": 9,
+              "one_sided_own": 245,
+              "one_sided_partner": 245,
+              "one_tied_side": 0,
+              "static_at_a_start": 130,
+              "static_at_b_start": 115,
+              "swapping_addresses": 25,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 139,
+              "own_strict": 139,
+              "partner_native": 140,
+              "partner_strict": 140
+            },
+            "pair_sides": 540,
+            "pairs": 270,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 16,
+              "both_partner": 9,
+              "one_sided_own": 245,
+              "one_sided_partner": 245,
+              "one_tied_side": 0,
+              "static_at_a_start": 130,
+              "static_at_b_start": 115,
+              "swapping_addresses": 25,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 16,
+                "two_escapes": 16,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 32
+                },
+                "winning_escape_region": {
+                  "passage": 29,
+                  "question": 3
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 462,
+                "question": 66
+              },
+              "strongest_region": {
+                "passage": 472,
+                "question": 68
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 251,
+                "before_both": 123,
+                "between": 166
+              }
+            }
+          },
+          "both_questions_unscheduled": {
+            "components": 0,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 0,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 0
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": null,
+              "own_strict": null,
+              "partner_native": null,
+              "partner_strict": null
+            },
+            "pair_sides": 0,
+            "pairs": 0,
+            "passages": 0,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {},
+              "strongest_region": {},
+              "strongest_relative_to_both_starts": {}
+            }
+          },
+          "contains_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 99,
+              "changes_address": 53,
+              "one_correct": 2,
+              "pairs_with_top_ties": 0,
+              "static": 48
+            },
+            "native_two_site": {
+              "both_own": 3,
+              "both_partner": 3,
+              "one_sided_own": 95,
+              "one_sided_partner": 95,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 45,
+              "swapping_addresses": 6,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 148,
+              "own_strict": 148,
+              "partner_native": 148,
+              "partner_strict": 148
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 3,
+              "both_partner": 3,
+              "one_sided_own": 95,
+              "one_sided_partner": 95,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 45,
+              "swapping_addresses": 6,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 3,
+                "two_escapes": 3,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 6
+                },
+                "winning_escape_region": {
+                  "passage": 6
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 180,
+                "question": 17
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 82,
+                "before_both": 68,
+                "between": 52
+              }
+            }
+          },
+          "matched_schedule_pairs": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 120,
+              "changes_address": 66,
+              "one_correct": 3,
+              "pairs_with_top_ties": 0,
+              "static": 57
+            },
+            "native_two_site": {
+              "both_own": 8,
+              "both_partner": 5,
+              "one_sided_own": 110,
+              "one_sided_partner": 110,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 60,
+              "swapping_addresses": 13,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 139,
+              "own_strict": 139,
+              "partner_native": 137,
+              "partner_strict": 137
+            },
+            "pair_sides": 246,
+            "pairs": 123,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 8,
+              "both_partner": 5,
+              "one_sided_own": 110,
+              "one_sided_partner": 110,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 60,
+              "swapping_addresses": 13,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 8,
+                "two_escapes": 8,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 16
+                },
+                "winning_escape_region": {
+                  "passage": 15,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 211,
+                "question": 29
+              },
+              "strongest_region": {
+                "passage": 215,
+                "question": 31
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 112,
+                "before_both": 67,
+                "between": 67
+              }
+            }
+          },
+          "one_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 99,
+              "changes_address": 53,
+              "one_correct": 2,
+              "pairs_with_top_ties": 0,
+              "static": 48
+            },
+            "native_two_site": {
+              "both_own": 3,
+              "both_partner": 3,
+              "one_sided_own": 95,
+              "one_sided_partner": 95,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 45,
+              "swapping_addresses": 6,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 148,
+              "own_strict": 148,
+              "partner_native": 148,
+              "partner_strict": 148
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 3,
+              "both_partner": 3,
+              "one_sided_own": 95,
+              "one_sided_partner": 95,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 45,
+              "swapping_addresses": 6,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 3,
+                "two_escapes": 3,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 6
+                },
+                "winning_escape_region": {
+                  "passage": 6
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 180,
+                "question": 17
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 82,
+                "before_both": 68,
+                "between": 52
+              }
+            }
+          },
+          "same_opening_id": {
+            "components": 7,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 9,
+              "changes_address": 2,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 7
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 1,
+              "one_sided_own": 8,
+              "one_sided_partner": 8,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 3,
+              "swapping_addresses": 1,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 161,
+              "own_strict": 161,
+              "partner_native": 178,
+              "partner_strict": 178
+            },
+            "pair_sides": 18,
+            "pairs": 9,
+            "passages": 8,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 1,
+              "one_sided_own": 8,
+              "one_sided_partner": 8,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 3,
+              "swapping_addresses": 1,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 12,
+                "before_both": 4,
+                "between": 2
+              }
+            }
+          },
+          "same_opening_id_in_matched_schedule": {
+            "components": 4,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 4,
+              "changes_address": 2,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 1,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 1,
+              "swapping_addresses": 1,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 157,
+              "own_strict": 157,
+              "partner_native": 174,
+              "partner_strict": 174
+            },
+            "pair_sides": 8,
+            "pairs": 4,
+            "passages": 4,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 1,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 1,
+              "swapping_addresses": 1,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 6,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 6,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 6,
+                "between": 2
+              }
+            }
+          },
+          "same_opening_id_with_unscheduled_question": {
+            "components": 3,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 3,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 3
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 199,
+              "own_strict": 199,
+              "partner_native": 194,
+              "partner_strict": 194
+            },
+            "pair_sides": 6,
+            "pairs": 3,
+            "passages": 3,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 6
+              },
+              "strongest_region": {
+                "passage": 6
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 2,
+                "before_both": 4
+              }
+            }
+          }
+        },
+        "read_sha256": "8ad6377d7ea929b427b03861a55fe57ff37b9414a8a62665b15a4e297a5c85db",
+        "unique_questions": {
+          "all": {
+            "distance_groups": 37624,
+            "global_top_ties": 0,
+            "globally_correct": 3,
+            "median_own_native_rank_twice": 142,
+            "median_own_strict_rank_twice": 142,
+            "questions": 287,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "scheduled": {
+            "distance_groups": 32331,
+            "global_top_ties": 0,
+            "globally_correct": 3,
+            "median_own_native_rank_twice": 139,
+            "median_own_strict_rank_twice": 139,
+            "questions": 246,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "unscheduled": {
+            "distance_groups": 5293,
+            "global_top_ties": 0,
+            "globally_correct": 0,
+            "median_own_native_rank_twice": 148,
+            "median_own_strict_rank_twice": 148,
+            "questions": 41,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          }
+        }
+      },
+      "partner_exchanged": {
+        "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+        "per_pair": {
+          "all": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 364,
+              "changes_address": 186,
+              "one_correct": 7,
+              "pairs_with_top_ties": 0,
+              "static": 185
+            },
+            "native_two_site": {
+              "both_own": 18,
+              "both_partner": 10,
+              "one_sided_own": 343,
+              "one_sided_partner": 343,
+              "one_tied_side": 0,
+              "static_at_a_start": 183,
+              "static_at_b_start": 160,
+              "swapping_addresses": 28,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 144,
+              "own_strict": 144,
+              "partner_native": 144,
+              "partner_strict": 144
+            },
+            "pair_sides": 742,
+            "pairs": 371,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 18,
+              "both_partner": 10,
+              "one_sided_own": 343,
+              "one_sided_partner": 343,
+              "one_tied_side": 0,
+              "static_at_a_start": 183,
+              "static_at_b_start": 160,
+              "swapping_addresses": 28,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 18,
+                "two_escapes": 18,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 36
+                },
+                "winning_escape_region": {
+                  "passage": 28,
+                  "question": 8
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 627,
+                "question": 99
+              },
+              "strongest_region": {
+                "passage": 641,
+                "question": 101
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 336,
+                "before_both": 191,
+                "between": 215
+              }
+            }
+          },
+          "both_questions_scheduled": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 265,
+              "changes_address": 136,
+              "one_correct": 5,
+              "pairs_with_top_ties": 0,
+              "static": 134
+            },
+            "native_two_site": {
+              "both_own": 14,
+              "both_partner": 7,
+              "one_sided_own": 249,
+              "one_sided_partner": 249,
+              "one_tied_side": 0,
+              "static_at_a_start": 133,
+              "static_at_b_start": 116,
+              "swapping_addresses": 21,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 141,
+              "own_strict": 141,
+              "partner_native": 140,
+              "partner_strict": 140
+            },
+            "pair_sides": 540,
+            "pairs": 270,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 14,
+              "both_partner": 7,
+              "one_sided_own": 249,
+              "one_sided_partner": 249,
+              "one_tied_side": 0,
+              "static_at_a_start": 133,
+              "static_at_b_start": 116,
+              "swapping_addresses": 21,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 14,
+                "two_escapes": 14,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 28
+                },
+                "winning_escape_region": {
+                  "passage": 22,
+                  "question": 6
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 452,
+                "question": 76
+              },
+              "strongest_region": {
+                "passage": 463,
+                "question": 77
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 254,
+                "before_both": 121,
+                "between": 165
+              }
+            }
+          },
+          "both_questions_unscheduled": {
+            "components": 0,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 0,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 0
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": null,
+              "own_strict": null,
+              "partner_native": null,
+              "partner_strict": null
+            },
+            "pair_sides": 0,
+            "pairs": 0,
+            "passages": 0,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {},
+              "strongest_region": {},
+              "strongest_relative_to_both_starts": {}
+            }
+          },
+          "contains_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 99,
+              "changes_address": 50,
+              "one_correct": 2,
+              "pairs_with_top_ties": 0,
+              "static": 51
+            },
+            "native_two_site": {
+              "both_own": 4,
+              "both_partner": 3,
+              "one_sided_own": 94,
+              "one_sided_partner": 94,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 44,
+              "swapping_addresses": 7,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 148,
+              "own_strict": 148,
+              "partner_native": 148,
+              "partner_strict": 148
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 4,
+              "both_partner": 3,
+              "one_sided_own": 94,
+              "one_sided_partner": 94,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 44,
+              "swapping_addresses": 7,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 4,
+                "two_escapes": 4,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 8
+                },
+                "winning_escape_region": {
+                  "passage": 6,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 175,
+                "question": 23
+              },
+              "strongest_region": {
+                "passage": 178,
+                "question": 24
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 82,
+                "before_both": 70,
+                "between": 50
+              }
+            }
+          },
+          "matched_schedule_pairs": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 120,
+              "changes_address": 69,
+              "one_correct": 3,
+              "pairs_with_top_ties": 0,
+              "static": 54
+            },
+            "native_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 60,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 139,
+              "own_strict": 139,
+              "partner_native": 140,
+              "partner_strict": 140
+            },
+            "pair_sides": 246,
+            "pairs": 123,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 60,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 8,
+                "two_escapes": 8,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 16
+                },
+                "winning_escape_region": {
+                  "passage": 14,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 204,
+                "question": 36
+              },
+              "strongest_region": {
+                "passage": 209,
+                "question": 37
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 115,
+                "before_both": 66,
+                "between": 65
+              }
+            }
+          },
+          "one_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 99,
+              "changes_address": 50,
+              "one_correct": 2,
+              "pairs_with_top_ties": 0,
+              "static": 51
+            },
+            "native_two_site": {
+              "both_own": 4,
+              "both_partner": 3,
+              "one_sided_own": 94,
+              "one_sided_partner": 94,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 44,
+              "swapping_addresses": 7,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 148,
+              "own_strict": 148,
+              "partner_native": 148,
+              "partner_strict": 148
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 4,
+              "both_partner": 3,
+              "one_sided_own": 94,
+              "one_sided_partner": 94,
+              "one_tied_side": 0,
+              "static_at_a_start": 50,
+              "static_at_b_start": 44,
+              "swapping_addresses": 7,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 4,
+                "two_escapes": 4,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 8
+                },
+                "winning_escape_region": {
+                  "passage": 6,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 175,
+                "question": 23
+              },
+              "strongest_region": {
+                "passage": 178,
+                "question": 24
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 82,
+                "before_both": 70,
+                "between": 50
+              }
+            }
+          },
+          "same_opening_id": {
+            "components": 7,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 9,
+              "changes_address": 3,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 6
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 1,
+              "one_sided_own": 8,
+              "one_sided_partner": 8,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 3,
+              "swapping_addresses": 1,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 156,
+              "own_strict": 156,
+              "partner_native": 180,
+              "partner_strict": 180
+            },
+            "pair_sides": 18,
+            "pairs": 9,
+            "passages": 8,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 1,
+              "one_sided_own": 8,
+              "one_sided_partner": 8,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 3,
+              "swapping_addresses": 1,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 15,
+                "question": 3
+              },
+              "strongest_region": {
+                "passage": 15,
+                "question": 3
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 12,
+                "before_both": 4,
+                "between": 2
+              }
+            }
+          },
+          "same_opening_id_in_matched_schedule": {
+            "components": 4,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 4,
+              "changes_address": 2,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 1,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 1,
+              "swapping_addresses": 1,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 154,
+              "own_strict": 154,
+              "partner_native": 173,
+              "partner_strict": 173
+            },
+            "pair_sides": 8,
+            "pairs": 4,
+            "passages": 4,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 1,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 1,
+              "swapping_addresses": 1,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 6,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 6,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 6,
+                "between": 2
+              }
+            }
+          },
+          "same_opening_id_with_unscheduled_question": {
+            "components": 3,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 3,
+              "changes_address": 1,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 199,
+              "own_strict": 199,
+              "partner_native": 196,
+              "partner_strict": 196
+            },
+            "pair_sides": 6,
+            "pairs": 3,
+            "passages": 3,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 2,
+                "before_both": 4
+              }
+            }
+          }
+        },
+        "read_sha256": "d5481dbb622f4e70b41e38a7b229f249fb2e9978f0d979e35347f908048e7157",
+        "unique_questions": {
+          "all": {
+            "distance_groups": 37624,
+            "global_top_ties": 0,
+            "globally_correct": 3,
+            "median_own_native_rank_twice": 142,
+            "median_own_strict_rank_twice": 142,
+            "questions": 287,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "scheduled": {
+            "distance_groups": 32331,
+            "global_top_ties": 0,
+            "globally_correct": 3,
+            "median_own_native_rank_twice": 139,
+            "median_own_strict_rank_twice": 139,
+            "questions": 246,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "unscheduled": {
+            "distance_groups": 5293,
+            "global_top_ties": 0,
+            "globally_correct": 0,
+            "median_own_native_rank_twice": 154,
+            "median_own_strict_rank_twice": 154,
+            "questions": 41,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          }
+        }
+      }
+    },
+    "cross_arm": {
+      "all": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": -1,
+            "partner_aligned_vs_frozen": {
+              "lost": 8,
+              "recovered": 8,
+              "retained": 11
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 4,
+              "recovered": 5,
+              "retained": 14
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 10,
+              "recovered": 15,
+              "retained": 4
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 8,
+              "recovered": 7,
+              "retained": 11
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 8,
+              "recovered": 14,
+              "retained": 4
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 4,
+              "recovered": 6,
+              "retained": 8
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": -1,
+            "partner_aligned_vs_frozen": {
+              "lost": 8,
+              "recovered": 8,
+              "retained": 11
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 4,
+              "recovered": 5,
+              "retained": 14
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 10,
+              "recovered": 15,
+              "retained": 4
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 8,
+              "recovered": 7,
+              "retained": 11
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 8,
+              "recovered": 14,
+              "retained": 4
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 4,
+              "recovered": 6,
+              "retained": 8
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 3,
+            "partner_aligned_vs_frozen": {
+              "lost": 12,
+              "recovered": 7,
+              "retained": 5
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 2,
+              "recovered": 4,
+              "retained": 8
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 15,
+              "recovered": 11,
+              "retained": 1
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 11,
+              "recovered": 4,
+              "retained": 6
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 15,
+              "recovered": 8,
+              "retained": 2
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 5,
+              "recovered": 4,
+              "retained": 12
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": -2,
+            "partner_aligned_vs_frozen": {
+              "lost": 15,
+              "recovered": 20,
+              "retained": 320
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 9,
+              "recovered": 6,
+              "retained": 334
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 26,
+              "recovered": 25,
+              "retained": 315
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 11,
+              "recovered": 19,
+              "retained": 324
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 22,
+              "recovered": 23,
+              "retained": 320
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 10,
+              "recovered": 9,
+              "retained": 332
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 6,
+          "aligned_vs_exchanged": {
+            "lost": 4,
+            "recovered": 6,
+            "retained": 8
+          },
+          "aligned_vs_frozen": {
+            "lost": 17,
+            "recovered": 12,
+            "retained": 2
+          },
+          "controls_overlap": 3
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 6,
+          "aligned_vs_exchanged": {
+            "lost": 4,
+            "recovered": 6,
+            "retained": 8
+          },
+          "aligned_vs_frozen": {
+            "lost": 17,
+            "recovered": 12,
+            "retained": 2
+          },
+          "controls_overlap": 3
+        }
+      },
+      "both_questions_scheduled": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": -1,
+            "partner_aligned_vs_frozen": {
+              "lost": 5,
+              "recovered": 7,
+              "retained": 9
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 1,
+              "recovered": 3,
+              "retained": 13
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 9,
+              "recovered": 12,
+              "retained": 4
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 7,
+              "recovered": 7,
+              "retained": 7
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 6,
+              "recovered": 10,
+              "retained": 4
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 3,
+              "recovered": 6,
+              "retained": 7
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": -1,
+            "partner_aligned_vs_frozen": {
+              "lost": 5,
+              "recovered": 7,
+              "retained": 9
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 1,
+              "recovered": 3,
+              "retained": 13
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 9,
+              "recovered": 12,
+              "retained": 4
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 7,
+              "recovered": 7,
+              "retained": 7
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 6,
+              "recovered": 10,
+              "retained": 4
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 3,
+              "recovered": 6,
+              "retained": 7
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 3,
+            "partner_aligned_vs_frozen": {
+              "lost": 8,
+              "recovered": 5,
+              "retained": 4
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 1,
+              "recovered": 3,
+              "retained": 6
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 7,
+              "recovered": 8,
+              "retained": 1
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 8,
+              "recovered": 3,
+              "retained": 4
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 8,
+              "recovered": 6,
+              "retained": 1
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 3,
+              "recovered": 2,
+              "retained": 6
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": -2,
+            "partner_aligned_vs_frozen": {
+              "lost": 12,
+              "recovered": 13,
+              "retained": 232
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 6,
+              "recovered": 2,
+              "retained": 243
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 20,
+              "recovered": 16,
+              "retained": 229
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 10,
+              "recovered": 15,
+              "retained": 234
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 16,
+              "recovered": 14,
+              "retained": 235
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 8,
+              "recovered": 6,
+              "retained": 243
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 6,
+          "aligned_vs_exchanged": {
+            "lost": 3,
+            "recovered": 6,
+            "retained": 7
+          },
+          "aligned_vs_frozen": {
+            "lost": 12,
+            "recovered": 11,
+            "retained": 2
+          },
+          "controls_overlap": 3
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 6,
+          "aligned_vs_exchanged": {
+            "lost": 3,
+            "recovered": 6,
+            "retained": 7
+          },
+          "aligned_vs_frozen": {
+            "lost": 12,
+            "recovered": 11,
+            "retained": 2
+          },
+          "controls_overlap": 3
+        }
+      },
+      "both_questions_unscheduled": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "contains_unscheduled_question": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 1,
+              "retained": 2
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 3,
+              "recovered": 2,
+              "retained": 1
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 1,
+              "recovered": 3,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 4
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 4,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 1
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 1,
+              "retained": 2
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 3,
+              "recovered": 2,
+              "retained": 1
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 1,
+              "recovered": 3,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 4
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 4,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 1
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 4,
+              "recovered": 2,
+              "retained": 1
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 1,
+              "recovered": 1,
+              "retained": 2
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 8,
+              "recovered": 3,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 3,
+              "recovered": 1,
+              "retained": 2
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 7,
+              "recovered": 2,
+              "retained": 1
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 2,
+              "retained": 6
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 7,
+              "retained": 88
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 3,
+              "recovered": 4,
+              "retained": 91
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 6,
+              "recovered": 9,
+              "retained": 86
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 1,
+              "recovered": 4,
+              "retained": 90
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 6,
+              "recovered": 9,
+              "retained": 85
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 3,
+              "retained": 89
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 1,
+            "recovered": 0,
+            "retained": 1
+          },
+          "aligned_vs_frozen": {
+            "lost": 5,
+            "recovered": 1,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 1,
+            "recovered": 0,
+            "retained": 1
+          },
+          "aligned_vs_frozen": {
+            "lost": 5,
+            "recovered": 1,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "matched_schedule_pairs": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": -1,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 3,
+              "retained": 5
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 8
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 5,
+              "recovered": 5,
+              "retained": 3
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 3,
+              "recovered": 3,
+              "retained": 5
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 4,
+              "recovered": 5,
+              "retained": 3
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 3,
+              "retained": 5
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": -1,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 3,
+              "retained": 5
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 8
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 5,
+              "recovered": 5,
+              "retained": 3
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 3,
+              "recovered": 3,
+              "retained": 5
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 4,
+              "recovered": 5,
+              "retained": 3
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 3,
+              "retained": 5
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 1,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 4,
+              "retained": 1
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 4
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 3,
+              "recovered": 4,
+              "retained": 1
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 3,
+              "recovered": 3,
+              "retained": 1
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 3,
+              "recovered": 3,
+              "retained": 1
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 1,
+              "recovered": 1,
+              "retained": 3
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 7,
+              "recovered": 6,
+              "retained": 104
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 110
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 9,
+              "recovered": 8,
+              "retained": 102
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 6,
+              "recovered": 6,
+              "retained": 105
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 8,
+              "recovered": 7,
+              "retained": 104
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 4,
+              "recovered": 3,
+              "retained": 108
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 3,
+          "aligned_vs_exchanged": {
+            "lost": 2,
+            "recovered": 3,
+            "retained": 5
+          },
+          "aligned_vs_frozen": {
+            "lost": 7,
+            "recovered": 7,
+            "retained": 1
+          },
+          "controls_overlap": 2
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 3,
+          "aligned_vs_exchanged": {
+            "lost": 2,
+            "recovered": 3,
+            "retained": 5
+          },
+          "aligned_vs_frozen": {
+            "lost": 7,
+            "recovered": 7,
+            "retained": 1
+          },
+          "controls_overlap": 2
+        }
+      },
+      "one_unscheduled_question": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 1,
+              "retained": 2
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 3,
+              "recovered": 2,
+              "retained": 1
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 1,
+              "recovered": 3,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 4
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 4,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 1
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 1,
+              "retained": 2
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 3,
+              "recovered": 2,
+              "retained": 1
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 1,
+              "recovered": 3,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 4
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 4,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 1
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 4,
+              "recovered": 2,
+              "retained": 1
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 1,
+              "recovered": 1,
+              "retained": 2
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 8,
+              "recovered": 3,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 3,
+              "recovered": 1,
+              "retained": 2
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 7,
+              "recovered": 2,
+              "retained": 1
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 2,
+              "retained": 6
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 3,
+              "recovered": 7,
+              "retained": 88
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 3,
+              "recovered": 4,
+              "retained": 91
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 6,
+              "recovered": 9,
+              "retained": 86
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 1,
+              "recovered": 4,
+              "retained": 90
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 6,
+              "recovered": 9,
+              "retained": 85
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 2,
+              "recovered": 3,
+              "retained": 89
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 1,
+            "recovered": 0,
+            "retained": 1
+          },
+          "aligned_vs_frozen": {
+            "lost": 5,
+            "recovered": 1,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 1,
+            "recovered": 0,
+            "retained": 1
+          },
+          "aligned_vs_frozen": {
+            "lost": 5,
+            "recovered": 1,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "same_opening_id": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 1
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 8
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 8
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 8
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 8
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 8
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 9
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "same_opening_id_in_matched_schedule": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 1
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 1,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 3
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 3
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 3
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 3
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 1,
+              "recovered": 0,
+              "retained": 3
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 4
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "same_opening_id_with_unscheduled_question": {
+        "factorial": {
+          "global_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "native_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_both_own": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_both_partner": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 0
+            }
+          },
+          "strict_static": {
+            "label_by_policy_interaction_pairs": 0,
+            "partner_aligned_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 3
+            },
+            "partner_aligned_vs_partner_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 3
+            },
+            "partner_aligned_vs_stock_aligned": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 3
+            },
+            "partner_exchanged_vs_frozen": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 3
+            },
+            "partner_exchanged_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 3
+            },
+            "stock_aligned_vs_stock_exchanged": {
+              "lost": 0,
+              "recovered": 0,
+              "retained": 3
+            }
+          }
+        },
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      }
+    },
+    "measured": {
+      "components": 18,
+      "matched_pairs": 123,
+      "original_candidates": 37624,
+      "pairs": 371,
+      "passages": 86,
+      "prior_top_choices": 1435,
+      "questions": 287,
+      "ranked_candidates": 188120,
+      "same_opening_id_pairs": 9,
+      "scheduled_questions": 246,
+      "unscheduled_questions": 41
+    }
+  },
+  "historical_members_sha256": {
+    "capture/COMPLETE": "55f57b3e1fa13d4a482befd4a17167d1847c84281baeb7eb370349c4462db6ac",
+    "capture/GO.json": "2bcd0fcb61f1bbcf0b6c577206cfce3465ea05894953842000f041fd393a5b32",
+    "capture/device.csv": "4436a75c18f0c6b6dca08984004a9654f09a911ae51bfe3ddd9c26f6cbbdbba0",
+    "capture/members.sha256": "1dec6bafd229d7d014e30460cc59f852669a898f735d4af7ad2f85a54fc575cd",
+    "capture/physical.jsonl": "8d9fca4e4efb5dd4bf1c2b25f0c9189da47d97dd74da0383ef4e8c6c9f62014a",
+    "capture/physical.receipt": "d81185487c7aa5363b88433947a66af61a4c919a455f9132401c13653a77ced2",
+    "capture/physical.time": "16b38e86a03bd311dfaa9b37d25e3e4c48bbd6c8669b1164b49f1614e25864d0",
+    "capture/portable.receipt": "2ce305030f9748703011f599b409ba848d930b1103a89ff2a82c6d24e5f8de5b",
+    "capture/portable.time": "5b68a47b3ff609c893770dd667d6ed4ecd6c5f755a6b1164de00620ef0ebdba1",
+    "device-fixture": "5595ff66b344eed79e1cbdcbff03f147fa55650b0efc85662b31967f5e33a07e",
+    "fit-schedule.jsonl": "f6ae3c674b0c5af5730c4e856609aee21740028ccf4ce4c58b64f80bc5a7527f",
+    "fit/COMPLETE": "8fbc93d53ee3022776b93a8d9d8d7df5400d5aa298fc19468d10d9cff96be64a",
+    "fit/GO.json": "e53f3a8fefc71087319db0207b7e74a185409b0651d668615549e259d534446e",
+    "fit/aligned.jsonl": "610f417a0d0544efc9c74c0744d2490d07a92044abc0de0478f039d6a02b3a82",
+    "fit/aligned.time": "81aa834c51e4ab40cef1fb438658729e650c71dbb242e16e29bf11822a331c39",
+    "fit/aligned.timings.jsonl": "04b4b8e048a8770dfb8cd78b5a98e908aa4d7a24c8d4aa4728141a6d8d6a1973",
+    "fit/device.csv": "ea6edd4ea281a9e8b1c407a49359ccc79ade35ee2b3dc72d9a05343a2dbee047",
+    "fit/exchanged.jsonl": "d02dd89d5a2ddfc607a3d139873c17ad533bedd63eccad096f128813c94dac5f",
+    "fit/exchanged.time": "af53c732955136bf62817089e07fff689b8c01dd761922f0035938dcd2de0815",
+    "fit/exchanged.timings.jsonl": "8f42e95aaec044da67ef470ac53d0e655cec0d5ccde193a35de21fd3b765ebeb",
+    "fit/fit.time": "f1be1e951f72986a3a7aba32fe57ddb18363ca112b5c692590db2b71eeb5905e",
+    "fit/fitted/aligned.pass-1.q31": "4b8e49c570d30b90c9278b0011d1eca7fb4d01a2e427bfd05f34b319184d8516",
+    "fit/fitted/aligned.q31": "54e38b183bda71539a9b40daeaaa6bcf4eb4b997b011764c04dffdba8512b4b0",
+    "fit/fitted/exchanged.pass-1.q31": "7593abbc74055ebfe696a90bc76f6ea604c0d78d5c90cbf8c1a6d0e9662623cf",
+    "fit/fitted/exchanged.q31": "f652b02bff208ba8cf16fe13242ab52679118d8b8a19921e96638d24d7b568fc",
+    "fit/fitted/fit-steps.jsonl": "22870b3f2960b74edadb146d6844c089b7ec92490ae58ed789e44374394e171a",
+    "fit/fitted/fit-timings.jsonl": "8465536eb9b30f34f3f4e10e0d994d9c6e679f3b991753de4a68ac0964eb2f79",
+    "fit/fitted/fit.json": "bac81ca7534d89015de9d646082d5120fb7c20e78889fce57c738448314a1d3b",
+    "fit/fitted/frozen.q31": "ab25ed8e5d04cfb2e375ef4474d27bfaded5233d6b8d37e02a0ffe7185e9042e",
+    "fit/fixture.log": "6c3364c5e7e7cb852a14524d7351a4f73f660a912ed4e5078d1c0758db59d668",
+    "fit/frozen.jsonl": "dfb1942f6f347c1600a1f0a55668dcdf7ca6d3a38377c13f0ce9232111542522",
+    "fit/frozen.time": "150771027527f1064ba30e44c05191315b90deb9febfa863bb32ef22ebedc541",
+    "fit/frozen.timings.jsonl": "5078316aecc9e19e20f838cc79eb50354a6c7ea12212c2600e7f3b07d30ce743",
+    "fit/image.json": "5fa46172630036f58c7537c497136bf8e5de55683fde90ad3b57f0224d9489fb",
+    "fit/members.sha256": "8f8b28cec73271841e08986f4e4408eda45b581d3164749d24a2686a3843234c",
+    "fit/phase.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "intake-fit/FREEZE.json": "661d5a14219f18a1693554f354a5ef8430048e1094efb15b5bf524fdba6000bd",
+    "intake-fit/components.json": "6a5fc9aea656f8750766760c1c752d97d51c2e43a529dce52d7178ec4530ea6f",
+    "intake-fit/fit-inputs.jsonl": "0760f9f71f15a2b8a641b46f286654c3fbd1438cc439bee62dc9b1e1165882a5",
+    "intake-fit/fit-pairs.jsonl": "62f9dd49798c0a5e0dac13f3a74cb4664bc108f48998622f9f90081a80dc75d8",
+    "intake-grade/GRADE.json": "57fad2b4bca448dd3fb2bc74a47965d23d2f68805d75b8185e7e53b7137b91af",
+    "intake-grade/fit-rows.jsonl": "a31a31ad93db3ab0bfb74dd8cfabb21687b9e59da2c9d8800f1c6fe5be096e16",
+    "intake-grade/ordinary-messages.jsonl": "3e867f85e9fd569862fa663cc6dba640b321f8734d996f41061565df846f326e",
+    "intake-grade/pairs.jsonl": "1d84417bf0ad7ab2e7e4d83f0327576edee44a2e387c4cb05e546bc3ae8d3b22",
+    "intake-grade/questions.jsonl": "c3bb6a0d086fcbbee8168a6ad754263b59b5facf22b46ecac485537bb563dec7",
+    "scores/diagnosis.json": "eea1f6dda78bf08ca43d640a6fddc0f4f46849543f9f8b53b7fa258664439984",
+    "scores/predictions.jsonl": "af3fa3200dd49421855cd98e95604939bc0d8683f977d9f5f0ceafac11302214",
+    "scores/query-digests.jsonl": "e02fec7be6362128a05eaaa20ddc93f25e0632dbf99f159be1a30a79fcf799a6",
+    "scores/source-starts.json": "e5a1d35345db64b4443b3f67906cf5c8e24362189185b966ef80ab5d22193bcb",
+    "scores/train-strata.json": "914d412ccd7404dac6bb0b98454b47368eb3d61bbc7cba4a45211f1827d02080",
+    "scores/updates.json": "dbc7f64a489547efdd50aa8e775a9cc428cacfc5ac4de8f80b0e292bd68c2c0d",
+    "v3-occurrence-read": "7cf39657a94888e8d6fcd60c5350eaa4f8f521d3dbe496e675e17e50dc97a86d"
+  },
+  "historical_ranks_sha256": "58ad0d2df35fc45e0885ac510bfd7b639409d80882d2e178c862b821ba7fce5a",
+  "new_members_sha256": {
+    "fit-steps.jsonl": "50ad73c6914f447885721dd6092ee3f5336dae0a9a8be204a832dffd32615430",
+    "fit.json": "96fb67aee3ccaabe13ddd9847533ebe92b785bee9908f30063542e5834acdd55",
+    "predictions.jsonl": "b7b4782f614bbfa50b4a7c97ccfff9c935e8644d7647cb1e47d7aa35f1db2886",
+    "ranks.jsonl": "3fbf5b51ce75d05e42eec3fda91c8f475eb101c32bf7700b4113dddcb6c8a089",
+    "schedule.jsonl": "f6ae3c674b0c5af5730c4e856609aee21740028ccf4ce4c58b64f80bc5a7527f"
+  },
+  "new_packet_sha256": "68d406b99b880676e8319f99ad852e298e025075f9f0f2355cf76f5be1eca895",
+  "pair_ranks_sha256": "c9a3e242978b532ff0b3b89eb400785641d8fc95db087e8907287042173b288c",
+  "pair_transitions_sha256": "8cca4f23fd5cbc065dd79a23c863a9ac8bac4d7ca3ff6acece689e0f2d7f9df4",
+  "schema": "codex-4385-paired-source-credit-grade/v1"
+}

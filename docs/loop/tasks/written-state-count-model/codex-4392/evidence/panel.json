@@ -1,0 +1,16 @@
+{
+  "blind_sha256": "d4ba4771faa2ae269b669b2700fd4aed59f1e262fcb1871e0115660fe7d6cea4",
+  "category_counts": {
+    "ambiguous": 64,
+    "conflict": 256,
+    "corrective": 256,
+    "factorial": 3072
+  },
+  "dialogue_protocol": 2,
+  "eligible_rows": 512,
+  "grade_sha256": "4836856c2323ae5a699dad8cf559b1b7971391084af889a97d62d9a0629f15c8",
+  "rows": 3648,
+  "schema": "uor-r4.4392-train-role-assertion-panel/1",
+  "split": "train",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

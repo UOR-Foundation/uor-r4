@@ -1,0 +1,390 @@
+{
+  "schema": "4410-source-omission-summary/1",
+  "train": {
+    "overall": {
+      "rows": 36,
+      "requested_gradient": 36,
+      "rival_gradient": 36,
+      "requested_isolated": 36,
+      "rival_isolated": 36,
+      "requested_omission": 36,
+      "rival_omission": 36,
+      "requested_key_omission": 36,
+      "requested_value_omission": 36,
+      "requested_both_kv_omission": 36,
+      "rival_both_kv_omission": 36,
+      "requested_key_changed_words_range": [
+        176,
+        861
+      ],
+      "requested_value_changed_words_range": [
+        218,
+        1095
+      ],
+      "rival_key_changed_words_range": [
+        186,
+        829
+      ],
+      "rival_value_changed_words_range": [
+        242,
+        1134
+      ]
+    },
+    "strata": [
+      {
+        "family": "date",
+        "requested": "a",
+        "reach": 9,
+        "stats": {
+          "rows": 9,
+          "requested_gradient": 9,
+          "rival_gradient": 9,
+          "requested_isolated": 9,
+          "rival_isolated": 9,
+          "requested_omission": 9,
+          "rival_omission": 9,
+          "requested_key_omission": 9,
+          "requested_value_omission": 9,
+          "requested_both_kv_omission": 9,
+          "rival_both_kv_omission": 9,
+          "requested_key_changed_words_range": [
+            549,
+            615
+          ],
+          "requested_value_changed_words_range": [
+            687,
+            811
+          ],
+          "rival_key_changed_words_range": [
+            678,
+            829
+          ],
+          "rival_value_changed_words_range": [
+            901,
+            1134
+          ]
+        }
+      },
+      {
+        "family": "date",
+        "requested": "b",
+        "reach": 9,
+        "stats": {
+          "rows": 9,
+          "requested_gradient": 9,
+          "rival_gradient": 9,
+          "requested_isolated": 9,
+          "rival_isolated": 9,
+          "requested_omission": 9,
+          "rival_omission": 9,
+          "requested_key_omission": 9,
+          "requested_value_omission": 9,
+          "requested_both_kv_omission": 9,
+          "rival_both_kv_omission": 9,
+          "requested_key_changed_words_range": [
+            672,
+            861
+          ],
+          "requested_value_changed_words_range": [
+            909,
+            1095
+          ],
+          "rival_key_changed_words_range": [
+            509,
+            641
+          ],
+          "rival_value_changed_words_range": [
+            712,
+            822
+          ]
+        }
+      },
+      {
+        "family": "rank",
+        "requested": "a",
+        "reach": 9,
+        "stats": {
+          "rows": 9,
+          "requested_gradient": 9,
+          "rival_gradient": 9,
+          "requested_isolated": 9,
+          "rival_isolated": 9,
+          "requested_omission": 9,
+          "rival_omission": 9,
+          "requested_key_omission": 9,
+          "requested_value_omission": 9,
+          "requested_both_kv_omission": 9,
+          "rival_both_kv_omission": 9,
+          "requested_key_changed_words_range": [
+            176,
+            215
+          ],
+          "requested_value_changed_words_range": [
+            218,
+            280
+          ],
+          "rival_key_changed_words_range": [
+            459,
+            534
+          ],
+          "rival_value_changed_words_range": [
+            533,
+            657
+          ]
+        }
+      },
+      {
+        "family": "rank",
+        "requested": "b",
+        "reach": 9,
+        "stats": {
+          "rows": 9,
+          "requested_gradient": 9,
+          "rival_gradient": 9,
+          "requested_isolated": 9,
+          "rival_isolated": 9,
+          "requested_omission": 9,
+          "rival_omission": 9,
+          "requested_key_omission": 9,
+          "requested_value_omission": 9,
+          "requested_both_kv_omission": 9,
+          "rival_both_kv_omission": 9,
+          "requested_key_changed_words_range": [
+            430,
+            499
+          ],
+          "requested_value_changed_words_range": [
+            548,
+            716
+          ],
+          "rival_key_changed_words_range": [
+            186,
+            237
+          ],
+          "rival_value_changed_words_range": [
+            242,
+            286
+          ]
+        }
+      }
+    ],
+    "rows_with_both_omissions": 36
+  },
+  "fixed_target": {
+    "overall": {
+      "rows": 12,
+      "requested_gradient": 12,
+      "rival_gradient": 12,
+      "requested_isolated": 12,
+      "rival_isolated": 12,
+      "requested_omission": 12,
+      "rival_omission": 12,
+      "requested_key_omission": 12,
+      "requested_value_omission": 12,
+      "requested_both_kv_omission": 12,
+      "rival_both_kv_omission": 12,
+      "requested_key_changed_words_range": [
+        184,
+        742
+      ],
+      "requested_value_changed_words_range": [
+        225,
+        1055
+      ],
+      "rival_key_changed_words_range": [
+        214,
+        745
+      ],
+      "rival_value_changed_words_range": [
+        267,
+        1045
+      ]
+    },
+    "strata": [
+      {
+        "family": "date",
+        "requested": "a",
+        "reach": 3,
+        "stats": {
+          "rows": 3,
+          "requested_gradient": 3,
+          "rival_gradient": 3,
+          "requested_isolated": 3,
+          "rival_isolated": 3,
+          "requested_omission": 3,
+          "rival_omission": 3,
+          "requested_key_omission": 3,
+          "requested_value_omission": 3,
+          "requested_both_kv_omission": 3,
+          "rival_both_kv_omission": 3,
+          "requested_key_changed_words_range": [
+            563,
+            575
+          ],
+          "requested_value_changed_words_range": [
+            730,
+            748
+          ],
+          "rival_key_changed_words_range": [
+            702,
+            745
+          ],
+          "rival_value_changed_words_range": [
+            967,
+            1045
+          ]
+        }
+      },
+      {
+        "family": "date",
+        "requested": "b",
+        "reach": 3,
+        "stats": {
+          "rows": 3,
+          "requested_gradient": 3,
+          "rival_gradient": 3,
+          "requested_isolated": 3,
+          "rival_isolated": 3,
+          "requested_omission": 3,
+          "rival_omission": 3,
+          "requested_key_omission": 3,
+          "requested_value_omission": 3,
+          "requested_both_kv_omission": 3,
+          "rival_both_kv_omission": 3,
+          "requested_key_changed_words_range": [
+            683,
+            742
+          ],
+          "requested_value_changed_words_range": [
+            1008,
+            1055
+          ],
+          "rival_key_changed_words_range": [
+            521,
+            544
+          ],
+          "rival_value_changed_words_range": [
+            736,
+            771
+          ]
+        }
+      },
+      {
+        "family": "rank",
+        "requested": "a",
+        "reach": 3,
+        "stats": {
+          "rows": 3,
+          "requested_gradient": 3,
+          "rival_gradient": 3,
+          "requested_isolated": 3,
+          "rival_isolated": 3,
+          "requested_omission": 3,
+          "rival_omission": 3,
+          "requested_key_omission": 3,
+          "requested_value_omission": 3,
+          "requested_both_kv_omission": 3,
+          "rival_both_kv_omission": 3,
+          "requested_key_changed_words_range": [
+            184,
+            205
+          ],
+          "requested_value_changed_words_range": [
+            225,
+            289
+          ],
+          "rival_key_changed_words_range": [
+            487,
+            534
+          ],
+          "rival_value_changed_words_range": [
+            599,
+            670
+          ]
+        }
+      },
+      {
+        "family": "rank",
+        "requested": "b",
+        "reach": 3,
+        "stats": {
+          "rows": 3,
+          "requested_gradient": 3,
+          "rival_gradient": 3,
+          "requested_isolated": 3,
+          "rival_isolated": 3,
+          "requested_omission": 3,
+          "rival_omission": 3,
+          "requested_key_omission": 3,
+          "requested_value_omission": 3,
+          "requested_both_kv_omission": 3,
+          "rival_both_kv_omission": 3,
+          "requested_key_changed_words_range": [
+            493,
+            510
+          ],
+          "requested_value_changed_words_range": [
+            684,
+            693
+          ],
+          "rival_key_changed_words_range": [
+            214,
+            231
+          ],
+          "rival_value_changed_words_range": [
+            267,
+            316
+          ]
+        }
+      }
+    ],
+    "rows_with_both_omissions": 12
+  },
+  "source_gate": true,
+  "train_batch_requested": {
+    "gradient_nonzero": [
+      5113,
+      6135,
+      5076
+    ],
+    "isolated_update": [
+      632,
+      3797,
+      669,
+      4770,
+      451,
+      3154
+    ],
+    "omission_changes_full_update": [
+      10,
+      257,
+      11,
+      292,
+      2,
+      86
+    ]
+  },
+  "train_batch_rival": {
+    "gradient_nonzero": [
+      5104,
+      6128,
+      5068
+    ],
+    "isolated_update": [
+      604,
+      3812,
+      656,
+      4750,
+      472,
+      3169
+    ],
+    "omission_changes_full_update": [
+      6,
+      256,
+      5,
+      269,
+      5,
+      80
+    ]
+  }
+}

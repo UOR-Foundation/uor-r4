@@ -31,13 +31,12 @@ struct TransferDecision {
 
 #[cfg(any(feature = "cuda", test))]
 fn validate_decision_header(decision: &TransferDecision) -> Result<()> {
-    let receipt_id = decision
-        .pm_receipt_url
-        .strip_prefix("https://github.com/UOR-Foundation/uor-r4/issues/2029#issuecomment-");
+    // A comment on the M1 issue: #2029 on the legacy home, #25 since 28 Nov 2026.
+    let receipt_id = issue_comment_id(&decision.pm_receipt_url, 2029, 25);
     if decision.schema != "uor-r4.attention-transfer-decision/2"
         || decision.verdict != "RELEASE_PAIRED_FRESH_AFTER_DEV_H_GEOM"
         || decision.dev_verdict != "H_geom"
-        || !receipt_id.is_some_and(|id| !id.is_empty() && id.bytes().all(|b| b.is_ascii_digit()))
+        || receipt_id.is_none()
         || !valid_receipt_url(&decision.pm_receipt_url)
     {
         return Err(invalid(
@@ -720,6 +719,14 @@ mod tests {
     fn transfer_metadata_requires_explicit_prospective_decision_and_all_pins() -> Result<()> {
         let good = decision();
         validate_decision_header(&good)?;
+        // The M1 issue's comments count on the new home too, under its new number only.
+        let mut moved = good.clone();
+        moved.pm_receipt_url =
+            "https://github.com/R4-Laboratories/uor-r4/issues/25#issuecomment-7".into();
+        validate_decision_header(&moved)?;
+        moved.pm_receipt_url =
+            "https://github.com/R4-Laboratories/uor-r4/issues/2029#issuecomment-7".into();
+        assert!(validate_decision_header(&moved).is_err());
         for verdict in ["H_GEOM", "APPROVE", "KEEP"] {
             let mut bad = good.clone();
             bad.verdict = verdict.into();

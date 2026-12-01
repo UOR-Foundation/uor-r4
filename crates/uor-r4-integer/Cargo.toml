@@ -16,9 +16,17 @@ crate-type = ["rlib", "cdylib"]
 # Compatibility name only: selecting historical executors fails at compile time.
 historical-runtime = []
 p1-count-serving = ["serving-wasm", "dep:uor-r4-count-runtime"]
+# Carry the discrete crate's saved question reader (conjunction rows) in a D11
+# artifact and answer from it with the reader's own source (claude-443).
+reader-serving = ["serving-wasm", "dep:uor-r4-reader-runtime"]
 chat-client = []
 # Opt-in cold research replay. The reference step allocates and has no M4 runtime qualification.
 butterfly-v3-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+# Opt-in ordinary chat through the prepared UORBFY04 transition.
+butterfly-v4-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+# The same plain UORBFY04 reply in the Studio WASM engine (claude-460): the library module
+# `butterfly_v4_chat` and its two exports, loadButterflyV4 and replyButterflyV4.
+butterfly-v4-serving = ["serving-wasm", "uor-r4-native-vector/butterfly-research"]
 p4-only-client = ["chat-client", "dep:uor-r4-count-runtime"]
 # Read-only replay for the frozen post-period experiment.
 postperiod-diagnostic = []
@@ -43,6 +51,7 @@ fbs-synthetic = []
 
 [dependencies]
 uor-r4-count-runtime = { path = "../uor-r4-discrete/count-runtime", optional = true }
+uor-r4-reader-runtime = { path = "../uor-r4-discrete/reader-runtime", optional = true }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["raw_value"] }
 sha2 = "0.10.8"
@@ -68,6 +77,11 @@ wasm-bindgen = { version = "0.2.92", optional = true }
 [[bin]]
 name = "activate-s2-expert"
 path = "src/bin/activate-s2-expert.rs"
+
+[[bin]]
+name = "question-reader-d11"
+path = "src/bin/question-reader-d11.rs"
+required-features = ["reader-serving"]
 
 [[bin]]
 name = "uor-chat"

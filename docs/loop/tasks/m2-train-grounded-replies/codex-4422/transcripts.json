@@ -1,0 +1,1202 @@
+[
+  {
+    "case_id": "mill-original-keeper",
+    "section": "fresh",
+    "message": "Mill records name Ada as the evening keeper. Clay was the material on the upper shelf. The yard had a blue gate. Who was the evening keeper at the mill?",
+    "expected": "Ada",
+    "incumbent": {
+      "text": " pourcy draw Buddy puddleolool hope joinerp distant lemma earth parklcnt twist\"yal new people gus slow havingAre towel treats map�Are",
+      "stop": "max_tokens",
+      "generated_ids": [
+        2363,
+        1677,
+        1262,
+        1576,
+        1853,
+        1976,
+        942,
+        2385,
+        1492,
+        3050,
+        3652,
+        2196,
+        1102,
+        3700,
+        524,
+        1583,
+        349,
+        2730,
+        4,
+        2858,
+        545,
+        919,
+        1694,
+        85,
+        1385,
+        1121,
+        3060,
+        2736,
+        2114,
+        2390,
+        97,
+        3060
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " pourcy draw Buddy puddleolool hope joinerp distant lemma earth parklcnt twist\"yal new people gus slow havingAre towel treats map�Are",
+      "stop": "max_tokens",
+      "generated_ids": [
+        2363,
+        1677,
+        1262,
+        1576,
+        1853,
+        1976,
+        942,
+        2385,
+        1492,
+        3050,
+        3652,
+        2196,
+        1102,
+        3700,
+        524,
+        1583,
+        349,
+        2730,
+        4,
+        2858,
+        545,
+        919,
+        1694,
+        85,
+        1385,
+        1121,
+        3060,
+        2736,
+        2114,
+        2390,
+        97,
+        3060
+      ],
+      "span": null
+    },
+    "exchanged": {
+      "text": " name Ada",
+      "stop": "eos",
+      "generated_ids": [
+        1412,
+        439,
+        70,
+        67,
+        1
+      ],
+      "span": {
+        "end": 13,
+        "start": 9
+      }
+    }
+  },
+  {
+    "case_id": "mill-original-shelf",
+    "section": "fresh",
+    "message": "Mill records name Ada as the evening keeper. Clay was the material on the upper shelf. The yard had a blue gate. Which material was on the upper shelf?",
+    "expected": "Clay",
+    "incumbent": {
+      "text": " We need answer. Need O jug pink andange as test makeup decided half disappointmentt because flex deter'll cauliflowerersirromeounoney",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        1399,
+        3429,
+        1481,
+        269,
+        1127,
+        450,
+        2646,
+        3911,
+        709,
+        3365,
+        3381,
+        86,
+        2475,
+        86,
+        713,
+        2333,
+        90,
+        3595,
+        1919,
+        3363,
+        720,
+        2481,
+        424,
+        1654,
+        1403
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " the",
+      "stop": "eos",
+      "generated_ids": [
+        265,
+        1
+      ],
+      "span": {
+        "end": 25,
+        "start": 24
+      }
+    },
+    "exchanged": {
+      "text": " Ada",
+      "stop": "eos",
+      "generated_ids": [
+        439,
+        70,
+        67,
+        1
+      ],
+      "span": {
+        "end": 13,
+        "start": 10
+      }
+    }
+  },
+  {
+    "case_id": "mill-edited-keeper",
+    "section": "fresh",
+    "message": "Mill records name Ruth as the evening keeper. Clay was the material on the upper shelf. The yard had a blue gate. Who was the evening keeper at the mill?",
+    "expected": "Ruth",
+    "incumbent": {
+      "text": " We need� beetleined fallveryoppy had a blue gate. Who wasde closedfused balancedac spiders cricketo wasde closedfused bal",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        103,
+        3194,
+        1923,
+        1453,
+        352,
+        2595,
+        366,
+        261,
+        924,
+        2553,
+        16,
+        1044,
+        81,
+        285,
+        1547,
+        1772,
+        2019,
+        2446,
+        304,
+        2737,
+        1222,
+        2139,
+        720,
+        3669,
+        81,
+        285,
+        1547,
+        1772,
+        2019,
+        2446
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " We need� beetleined fallveryoppy had a blue gate. Who wasde closedfused balancedac spiders cricketo wasde closedfused bal",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        103,
+        3194,
+        1923,
+        1453,
+        352,
+        2595,
+        366,
+        261,
+        924,
+        2553,
+        16,
+        1044,
+        81,
+        285,
+        1547,
+        1772,
+        2019,
+        2446,
+        304,
+        2737,
+        1222,
+        2139,
+        720,
+        3669,
+        81,
+        285,
+        1547,
+        1772,
+        2019,
+        2446
+      ],
+      "span": null
+    },
+    "exchanged": {
+      "text": " name Ruth",
+      "stop": "eos",
+      "generated_ids": [
+        1412,
+        1049,
+        3531,
+        1
+      ],
+      "span": {
+        "end": 12,
+        "start": 9
+      }
+    }
+  },
+  {
+    "case_id": "mill-edited-shelf",
+    "section": "fresh",
+    "message": "Mill records name Ruth as the evening keeper. Clay was the material on the upper shelf. The yard had a blue gate. Which material was on the upper shelf?",
+    "expected": "Clay",
+    "incumbent": {
+      "text": " We need answer. Neǵ��� by havecing new rude\bbul makeup Whiskers cricketusie woffee Tina tied whichư running catch wear",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        134,
+        116,
+        112,
+        257,
+        102,
+        860,
+        500,
+        3893,
+        545,
+        2127,
+        199,
+        3888,
+        3911,
+        1988,
+        3669,
+        3725,
+        1017,
+        4090,
+        3586,
+        3061,
+        2790,
+        133,
+        111,
+        1351,
+        1129,
+        1629
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " the",
+      "stop": "eos",
+      "generated_ids": [
+        265,
+        1
+      ],
+      "span": {
+        "end": 24,
+        "start": 23
+      }
+    },
+    "exchanged": {
+      "text": " Ruth",
+      "stop": "eos",
+      "generated_ids": [
+        1049,
+        3531,
+        1
+      ],
+      "span": {
+        "end": 12,
+        "start": 10
+      }
+    }
+  },
+  {
+    "case_id": "ferry-original-cargo",
+    "section": "fresh",
+    "message": "The ferry carried wool on its morning run. The clerk recorded Pier Nine as its destination. A bell rang at departure. What cargo did the ferry carry on its morning run?",
+    "expected": "wool",
+    "incumbent": {
+      "text": "ized here stubborn\t chubbyomes package met makeupppyJ courseoth pictures blow disappear short statue shapeart elevatorst fair write barn stirport embarrassed�Sam�",
+      "stop": "max_tokens",
+      "generated_ids": [
+        1445,
+        1248,
+        2866,
+        200,
+        3376,
+        3277,
+        3955,
+        1018,
+        3911,
+        1379,
+        44,
+        1984,
+        650,
+        1530,
+        2756,
+        2145,
+        1122,
+        3680,
+        2915,
+        3370,
+        1527,
+        3443,
+        353,
+        1449,
+        2193,
+        2612,
+        2677,
+        2764,
+        2645,
+        132,
+        1346,
+        105
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": "ized here stubborn\t chubbyomes package met makeupppyJ courseoth pictures blow disappear short statue shapeart elevatorst fair write barn stirport embarrassed�Sam�",
+      "stop": "max_tokens",
+      "generated_ids": [
+        1445,
+        1248,
+        2866,
+        200,
+        3376,
+        3277,
+        3955,
+        1018,
+        3911,
+        1379,
+        44,
+        1984,
+        650,
+        1530,
+        2756,
+        2145,
+        1122,
+        3680,
+        2915,
+        3370,
+        1527,
+        3443,
+        353,
+        1449,
+        2193,
+        2612,
+        2677,
+        2764,
+        2645,
+        132,
+        1346,
+        105
+      ],
+      "span": null
+    },
+    "exchanged": {
+      "text": " Pier Nine",
+      "stop": "eos",
+      "generated_ids": [
+        971,
+        1946,
+        2237,
+        819,
+        1
+      ],
+      "span": {
+        "end": 24,
+        "start": 20
+      }
+    }
+  },
+  {
+    "case_id": "ferry-original-destination",
+    "section": "fresh",
+    "message": "The ferry carried wool on its morning run. The clerk recorded Pier Nine as its destination. A bell rang at departure. What was the destination recorded by the clerk?",
+    "expected": "Pier Nine",
+    "incumbent": {
+      "text": " Pier Nine",
+      "stop": "eos",
+      "generated_ids": [
+        971,
+        1946,
+        2237,
+        819,
+        1
+      ],
+      "span": {
+        "end": 24,
+        "start": 20
+      }
+    },
+    "aligned": {
+      "text": " Nine",
+      "stop": "eos",
+      "generated_ids": [
+        2237,
+        819,
+        1
+      ],
+      "span": {
+        "end": 24,
+        "start": 22
+      }
+    },
+    "exchanged": {
+      "text": " We need answer. Need spring Tobyally spunmentudden mat words. Need am W dolphin parent look� exned trump often.Mama hours",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        3221,
+        3863,
+        684,
+        3492,
+        2475,
+        876,
+        1472,
+        1795,
+        16,
+        2237,
+        71,
+        266,
+        745,
+        534,
+        3421,
+        1650,
+        700,
+        140,
+        571,
+        2457,
+        2903,
+        4013,
+        16,
+        3333,
+        3838
+      ],
+      "span": null
+    }
+  },
+  {
+    "case_id": "ferry-edited-cargo",
+    "section": "fresh",
+    "message": "The ferry did not carry wool on its morning run. The clerk recorded Pier Nine as its destination. A bell rang at departure. What cargo did the ferry carry on its morning run?",
+    "expected": null,
+    "incumbent": {
+      "text": " We need answer pink interest woman Nine as its destination. A bell rang at departure. smile stepped now scream ink knockide wideory",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        1481,
+        2239,
+        2559,
+        2237,
+        819,
+        450,
+        828,
+        3183,
+        4010,
+        16,
+        439,
+        2046,
+        594,
+        73,
+        452,
+        279,
+        612,
+        291,
+        958,
+        16,
+        954,
+        2254,
+        960,
+        1884,
+        3795,
+        3958,
+        428,
+        2149,
+        2852
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " The ferry did not carry wool on",
+      "stop": "eos",
+      "generated_ids": [
+        287,
+        271,
+        1934,
+        454,
+        367,
+        2028,
+        3646,
+        356,
+        1
+      ],
+      "span": {
+        "end": 12,
+        "start": 4
+      }
+    },
+    "exchanged": {
+      "text": " Pier Nine",
+      "stop": "eos",
+      "generated_ids": [
+        971,
+        1946,
+        2237,
+        819,
+        1
+      ],
+      "span": {
+        "end": 26,
+        "start": 22
+      }
+    }
+  },
+  {
+    "case_id": "ferry-edited-destination",
+    "section": "fresh",
+    "message": "The ferry did not carry wool on its morning run. The clerk recorded Pier Nine as its destination. A bell rang at departure. What was the destination recorded by the clerk?",
+    "expected": "Pier Nine",
+    "incumbent": {
+      "text": " Pier Nine",
+      "stop": "eos",
+      "generated_ids": [
+        971,
+        1946,
+        2237,
+        819,
+        1
+      ],
+      "span": {
+        "end": 26,
+        "start": 22
+      }
+    },
+    "aligned": {
+      "text": " Nine",
+      "stop": "eos",
+      "generated_ids": [
+        2237,
+        819,
+        1
+      ],
+      "span": {
+        "end": 26,
+        "start": 24
+      }
+    },
+    "exchanged": {
+      "text": " We need answer. Need parse windallers ass mighty\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f\u000f",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        962,
+        375,
+        864,
+        361,
+        720,
+        450,
+        85,
+        2679,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206,
+        206
+      ],
+      "span": null
+    }
+  },
+  {
+    "case_id": "play-original-poster",
+    "section": "fresh",
+    "message": "The evening play was held in the barn. Iris drew its poster. The cast met before the show. Who drew the poster for the evening play?",
+    "expected": "Iris",
+    "incumbent": {
+      "text": " We need answer. Need parse screen angry decidedvel having along freezing own� rememberelery vendor peace celebr raft have Thanksgivings",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        962,
+        375,
+        3430,
+        1046,
+        709,
+        1805,
+        1121,
+        2321,
+        3895,
+        300,
+        1263,
+        138,
+        1203,
+        3666,
+        4062,
+        2226,
+        2615,
+        3604,
+        500,
+        1997,
+        85,
+        73,
+        75,
+        823,
+        85
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " We need answer. Need parse screen angry decidedvel having along freezing own� rememberelery vendor peace celebr raft have Thanksgivings",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        962,
+        375,
+        3430,
+        1046,
+        709,
+        1805,
+        1121,
+        2321,
+        3895,
+        300,
+        1263,
+        138,
+        1203,
+        3666,
+        4062,
+        2226,
+        2615,
+        3604,
+        500,
+        1997,
+        85,
+        73,
+        75,
+        823,
+        85
+      ],
+      "span": null
+    },
+    "exchanged": {
+      "text": " its",
+      "stop": "eos",
+      "generated_ids": [
+        828,
+        1
+      ],
+      "span": {
+        "end": 19,
+        "start": 18
+      }
+    }
+  },
+  {
+    "case_id": "play-original-tickets",
+    "section": "fresh",
+    "message": "The evening play was held in the barn. Iris drew its poster. The cast met before the show. Who printed the tickets for the evening play?",
+    "expected": null,
+    "incumbent": {
+      "text": " We need answer. Need�arge walikeHis ring animal butpe dizzy matteike ruinedasing�ire color eld fool disappear vo ro bracelet",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        125,
+        2430,
+        584,
+        1326,
+        1707,
+        2291,
+        780,
+        412,
+        1497,
+        2656,
+        3455,
+        71,
+        1326,
+        3248,
+        3533,
+        152,
+        1817,
+        931,
+        2626,
+        2720,
+        2145,
+        1122,
+        1186,
+        483,
+        3287
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " We need answer. Need�arge walikeHis ring animal butpe dizzy matteike ruinedasing�ire color eld fool disappear vo ro bracelet",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        125,
+        2430,
+        584,
+        1326,
+        1707,
+        2291,
+        780,
+        412,
+        1497,
+        2656,
+        3455,
+        71,
+        1326,
+        3248,
+        3533,
+        152,
+        1817,
+        931,
+        2626,
+        2720,
+        2145,
+        1122,
+        1186,
+        483,
+        3287
+      ],
+      "span": null
+    },
+    "exchanged": {
+      "text": " held",
+      "stop": "eos",
+      "generated_ids": [
+        1444,
+        1
+      ],
+      "span": {
+        "end": 10,
+        "start": 9
+      }
+    }
+  },
+  {
+    "case_id": "play-edited-poster",
+    "section": "fresh",
+    "message": "The evening play was held in the barn. Omar drew its poster. The cast met before the show. Who drew the poster for the evening play?",
+    "expected": "Omar",
+    "incumbent": {
+      "text": " We need answer. Need cost guilty rememberiz makeame skin festival. air beautiful believe fence holdachtful monsterower� giant father embarrassing mugs",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        3414,
+        3181,
+        1203,
+        928,
+        533,
+        449,
+        3516,
+        3996,
+        16,
+        1475,
+        997,
+        2033,
+        1987,
+        1372,
+        3501,
+        521,
+        1615,
+        1533,
+        142,
+        2087,
+        3417,
+        2435,
+        300,
+        3405,
+        85
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " We need answer. Need cost guilty rememberiz makeame skin festival. air beautiful believe fence holdachtful monsterower� giant father embarrassing mugs",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        3414,
+        3181,
+        1203,
+        928,
+        533,
+        449,
+        3516,
+        3996,
+        16,
+        1475,
+        997,
+        2033,
+        1987,
+        1372,
+        3501,
+        521,
+        1615,
+        1533,
+        142,
+        2087,
+        3417,
+        2435,
+        300,
+        3405,
+        85
+      ],
+      "span": null
+    },
+    "exchanged": {
+      "text": " its",
+      "stop": "eos",
+      "generated_ids": [
+        828,
+        1
+      ],
+      "span": {
+        "end": 19,
+        "start": 18
+      }
+    }
+  },
+  {
+    "case_id": "play-edited-tickets",
+    "section": "fresh",
+    "message": "The evening play was held in the barn. Omar drew its poster. The cast met before the show. Who printed the tickets for the evening play?",
+    "expected": null,
+    "incumbent": {
+      "text": " We need answer. Need treat candle� understood hellodeyV bossy� sor monstern competitive card trip\u0014gana catsAmy pu pat toothNow",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        1545,
+        3358,
+        114,
+        2791,
+        2513,
+        1547,
+        91,
+        56,
+        2356,
+        245,
+        755,
+        1615,
+        80,
+        3558,
+        2124,
+        2053,
+        211,
+        1065,
+        67,
+        3022,
+        1770,
+        1406,
+        1589,
+        3342,
+        1026
+      ],
+      "span": null
+    },
+    "aligned": {
+      "text": " We need answer. Need treat candle� understood hellodeyV bossy� sor monstern competitive card trip\u0014gana catsAmy pu pat toothNow",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        1545,
+        3358,
+        114,
+        2791,
+        2513,
+        1547,
+        91,
+        56,
+        2356,
+        245,
+        755,
+        1615,
+        80,
+        3558,
+        2124,
+        2053,
+        211,
+        1065,
+        67,
+        3022,
+        1770,
+        1406,
+        1589,
+        3342,
+        1026
+      ],
+      "span": null
+    },
+    "exchanged": {
+      "text": " held",
+      "stop": "eos",
+      "generated_ids": [
+        1444,
+        1
+      ],
+      "span": {
+        "end": 10,
+        "start": 9
+      }
+    }
+  },
+  {
+    "case_id": "025d587a1f2d4c8fddcc9474afe8eeb8b4af30bf0eeb2e07866c404a2110e53e",
+    "section": "retention",
+    "message": "Genome composition is used to describe the make up of contents of a haploid genome, which should include genome size, proportions of non-repetitive DNA and repetitive DNA in details. By comparing the genome compositions between genomes, scientists can better understand the evolutionary history of a given genome. What is the term that accounts for the constituents of the haploid genome?",
+    "expected": " Genome composition",
+    "incumbent": {
+      "text": " Genome composition",
+      "stop": "eos",
+      "generated_ids": [
+        1155,
+        303,
+        424,
+        1572,
+        1647,
+        276,
+        848,
+        1
+      ],
+      "span": {
+        "end": 11,
+        "start": 4
+      }
+    },
+    "aligned": {
+      "text": " leaves jump Fluffy uBye braceletboard use�lph comesangaroo impatientworkZ scientists can better understand the evolution) itsGo cush",
+      "stop": "max_tokens",
+      "generated_ids": [
+        1301,
+        721,
+        1117,
+        325,
+        3866,
+        3287,
+        1793,
+        1116,
+        159,
+        3083,
+        2206,
+        3982,
+        3465,
+        3766,
+        60,
+        514,
+        1337,
+        652,
+        85,
+        469,
+        831,
+        1660,
+        265,
+        347,
+        88,
+        1976,
+        323,
+        848,
+        11,
+        828,
+        3422,
+        3575
+      ],
+      "span": null
+    },
+    "exchanged": {
+      "text": "repetitive",
+      "stop": "eos",
+      "generated_ids": [
+        275,
+        82,
+        309,
+        276,
+        673,
+        1
+      ],
+      "span": {
+        "end": 55,
+        "start": 50
+      }
+    }
+  },
+  {
+    "case_id": "6baf6a5a9d48b97618a5d4d84a074b4079d547c8d77d88af3e32dbbc5f1f16c6",
+    "section": "retention",
+    "message": "Jordanes tells us that the Sclaveni had swamps and forests for their cities. Another 6th-century source refers to them living among nearly impenetrable forests, rivers, lakes, and marshes. Who tells us that the Sclaveni had swamps and forests for their cities?",
+    "expected": " Jordanes",
+    "incumbent": {
+      "text": " Jordanes",
+      "stop": "eos",
+      "generated_ids": [
+        595,
+        1797,
+        304,
+        382,
+        1
+      ],
+      "span": {
+        "end": 8,
+        "start": 4
+      }
+    },
+    "aligned": {
+      "text": " Jordanes",
+      "stop": "eos",
+      "generated_ids": [
+        595,
+        1797,
+        304,
+        382,
+        1
+      ],
+      "span": {
+        "end": 8,
+        "start": 4
+      }
+    },
+    "exchanged": {
+      "text": " We need answer. Need adminown� waged opera hopped lotion pink also safety matchingoun new belonged tofish cabinet troubledillar picking",
+      "stop": "max_tokens",
+      "generated_ids": [
+        799,
+        767,
+        2505,
+        16,
+        2237,
+        71,
+        266,
+        2850,
+        272,
+        516,
+        180,
+        263,
+        3573,
+        4052,
+        1565,
+        3988,
+        1481,
+        1067,
+        2581,
+        309,
+        91,
+        2484,
+        300,
+        1654,
+        545,
+        3126,
+        268,
+        1871,
+        4075,
+        3231,
+        3139,
+        4005
+      ],
+      "span": null
+    }
+  }
+]

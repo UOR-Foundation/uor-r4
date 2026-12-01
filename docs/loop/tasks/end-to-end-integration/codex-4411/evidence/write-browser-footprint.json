@@ -1,0 +1,75 @@
+{
+  "schema": "uor-r4.4411-finite-browser-footprint/1",
+  "files": {
+    "wasm": "56a23818491d0822fa70dc832e803195ab24e2e3702cc9c61426d41916daaab6",
+    "native": "1597491838a0d90799f9f2d0a4fe294cf8fb400f319810e84bebd3c2824cb21b",
+    "model": "c5f0a997638e1cc1701c5e838c5bb392f6c23a1007c5676e3ebfdc955c6a82b7",
+    "manifest": "cf9aa378195854b01c475b16788363fc23b59c6413292ffb56a667f26d383bb7",
+    "tokenizer": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "msg0": "0e53616677e547ed90d5b4c2d305a58c5c0f61f6449d70ceeebcc9df82875ed1",
+    "msg1": "a3cdd165f48e702b6feaad1d870b0f2204dd1e6e6111333280ab8ed7e5ba2e7d"
+  },
+  "browser": "Google Chrome 157.0.8103.38",
+  "cpu": "AMD Ryzen 9 9950X 16-Core Processor",
+  "wasm_bytes": 547770,
+  "model_bytes": 21734468,
+  "calls": [
+    {
+      "message": "msg0",
+      "cap": 1,
+      "valid": true,
+      "initial_linear_bytes": 1114112,
+      "final_linear_bytes": 85131264,
+      "wasi_start_wall_ms_for_two_runs": [
+        157.2999999821186,
+        154.40000000596046
+      ]
+    },
+    {
+      "message": "msg1",
+      "cap": 1,
+      "valid": true,
+      "initial_linear_bytes": 1114112,
+      "final_linear_bytes": 85131264,
+      "wasi_start_wall_ms_for_two_runs": [
+        136.2999999821186,
+        132.90000000596046
+      ]
+    },
+    {
+      "message": "msg0",
+      "cap": 6,
+      "valid": true,
+      "initial_linear_bytes": 1114112,
+      "final_linear_bytes": 85131264,
+      "wasi_start_wall_ms_for_two_runs": [
+        142.90000000596046,
+        141.7000000178814
+      ]
+    },
+    {
+      "message": "msg1",
+      "cap": 6,
+      "valid": true,
+      "initial_linear_bytes": 1114112,
+      "final_linear_bytes": 85131264,
+      "wasi_start_wall_ms_for_two_runs": [
+        141.59999999403954,
+        143
+      ]
+    },
+    {
+      "message": "msg0",
+      "cap": 1,
+      "valid": false,
+      "initial_linear_bytes": 1114112,
+      "final_linear_bytes": 1114112,
+      "wasi_start_wall_ms_for_two_runs": [
+        0.4000000059604645,
+        0.4000000059604645
+      ]
+    }
+  ],
+  "reference_receipts_match": true,
+  "runs": 2
+}

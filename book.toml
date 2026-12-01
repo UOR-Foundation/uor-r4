@@ -8,7 +8,7 @@ build-dir = "book"
 create-missing = false
 
 [output.html]
-git-repository-url = "https://github.com/R4-Laboratories/uor-r4"
+git-repository-url = "https://github.com/UOR-Foundation/uor-r4"
 site-url = "/uor-r4/"
 mathjax-support = true
 additional-js = ["mermaid.min.js", "mermaid-init.js"]

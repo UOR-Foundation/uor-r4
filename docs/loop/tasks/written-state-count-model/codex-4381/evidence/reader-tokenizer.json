@@ -1,0 +1,10 @@
+{
+  "lab": "codex",
+  "check": "jq -cS '{model,added_tokens,pre_tokenizer}' tokenizer.json | sha256sum",
+  "saved_reader_tokenizer_sha256": "d36d3e8700a123e620012df77de195f244fbdb4d05d9e1aa7e77fa9407590f89",
+  "v3_tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "saved_reader_projection_sha256": "5c3f40d3813718c5f54b2f306e20ce84f78c6fa10fcd9433d4a77a3e008169e1",
+  "v3_projection_sha256": "5c3f40d3813718c5f54b2f306e20ce84f78c6fa10fcd9433d4a77a3e008169e1",
+  "vocabulary_entries": 4096,
+  "includes_ordered_merges": true
+}

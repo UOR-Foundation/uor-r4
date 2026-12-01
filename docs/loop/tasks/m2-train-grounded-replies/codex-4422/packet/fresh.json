@@ -1,0 +1,35 @@
+[
+  {
+    "family": "mill",
+    "passages": {
+      "original": "Mill records name Ada as the evening keeper. Clay was the material on the upper shelf. The yard had a blue gate.",
+      "edited": "Mill records name Ruth as the evening keeper. Clay was the material on the upper shelf. The yard had a blue gate."
+    },
+    "questions": [
+      {"key":"keeper","text":"Who was the evening keeper at the mill?","original":"Ada","edited":"Ruth"},
+      {"key":"shelf","text":"Which material was on the upper shelf?","original":"Clay","edited":"Clay"}
+    ]
+  },
+  {
+    "family": "ferry",
+    "passages": {
+      "original": "The ferry carried wool on its morning run. The clerk recorded Pier Nine as its destination. A bell rang at departure.",
+      "edited": "The ferry did not carry wool on its morning run. The clerk recorded Pier Nine as its destination. A bell rang at departure."
+    },
+    "questions": [
+      {"key":"cargo","text":"What cargo did the ferry carry on its morning run?","original":"wool","edited":null},
+      {"key":"destination","text":"What was the destination recorded by the clerk?","original":"Pier Nine","edited":"Pier Nine"}
+    ]
+  },
+  {
+    "family": "play",
+    "passages": {
+      "original": "The evening play was held in the barn. Iris drew its poster. The cast met before the show.",
+      "edited": "The evening play was held in the barn. Omar drew its poster. The cast met before the show."
+    },
+    "questions": [
+      {"key":"poster","text":"Who drew the poster for the evening play?","original":"Iris","edited":"Omar"},
+      {"key":"tickets","text":"Who printed the tickets for the evening play?","original":null,"edited":null}
+    ]
+  }
+]

@@ -15,8 +15,12 @@ pub mod bvgk_source;
 pub mod carrier;
 pub mod carrier_arms;
 pub mod carrier_fresh;
+pub mod conjunction;
 pub mod controller;
 pub mod corpus;
+pub mod corpus_overlap;
+pub mod corpus_slice;
+pub mod corpus_train;
 pub mod coverage_census;
 #[cfg(all(test, feature = "cuda"))]
 mod cpu_oracle_parity;
@@ -70,8 +74,13 @@ mod pick_read_cuda;
 pub mod position_mechanism;
 pub mod proposal_timing;
 pub mod q4_import;
+#[cfg(feature = "cuda")]
+pub mod reader_read_device;
+#[cfg(feature = "cuda")]
+pub mod reader_train_device;
 pub mod rows_source;
 pub mod rowsk_source;
+pub mod rowskb_source;
 pub mod s3_state_rows;
 pub mod snapshot;
 pub mod stage_t;
@@ -471,6 +480,51 @@ mod tests {
                         "(kind, index, chosen).expect(\"cpu apply\");",
                     ]
                     .concat(),
+                ),
+                1,
+            ),
+            // Two reads that share the method name and cannot update a model.
+            // The S4 source gate rescores a serving pick's scratch scores,
+            // and the Q31 first-pick read is the host reference for its CUDA
+            // read. Both take `&self` and hold no model, proposal or corpus
+            // admission.
+            (
+                (
+                    "kn_ceiling/runtime/p4_serving.rs".into(),
+                    ["gate", ".", "apply", "("].concat(),
+                ),
+                1,
+            ),
+            (
+                (
+                    "kn_ceiling/runtime/s4_source.rs".into(),
+                    [
+                        "let trace = gate",
+                        ".",
+                        "apply",
+                        "(mode, 1, role_scores, source_pos, &history, &mut scores);",
+                    ]
+                    .concat(),
+                ),
+                1,
+            ),
+            (
+                (
+                    "native_vector_device.rs".into(),
+                    [
+                        "Ok(read",
+                        ".",
+                        "apply",
+                        "(stream, ids, table, batch, time)?)",
+                    ]
+                    .concat(),
+                ),
+                1,
+            ),
+            (
+                (
+                    "native_vector_device.rs".into(),
+                    ["restored", ".", "apply", "(&stream, &ids, &table, 1, 4)?"].concat(),
                 ),
                 1,
             ),

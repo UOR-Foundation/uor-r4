@@ -1,0 +1,41 @@
+{
+  "M_exact": {
+    "adv": 33,
+    "ablated": 0,
+    "kv_ptr_462": 17,
+    "nokv_462": 0
+  },
+  "W_exact": {
+    "adv": 8,
+    "ablated": 0,
+    "kv_ptr_462": 2,
+    "nokv_462": 0
+  },
+  "P_copied": {
+    "adv": 0,
+    "ablated": 0,
+    "kv_ptr_462": 4,
+    "nokv_462": 0
+  },
+  "Q_copied": {
+    "adv": 0,
+    "ablated": 0,
+    "kv_ptr_462": 1,
+    "nokv_462": 0
+  },
+  "S_exact": {
+    "adv": 52,
+    "ablated": 0,
+    "kv_ptr_462": 41,
+    "nokv_462": 0
+  },
+  "rule_M": true,
+  "rule_W": false,
+  "rule_S": true,
+  "rule_ablation": true,
+  "R2_runon_margin": 3,
+  "R2_supported": false,
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending",
+  "wick_verdict": "FAIL"
+}

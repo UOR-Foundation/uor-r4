@@ -1,0 +1,55 @@
+{
+  "cohort": "4411 opened TRAIN articles only",
+  "candidate_pairs": 7,
+  "both_readers_exact_on_all_six_answers": 7,
+  "reader_answer_agreement_on_all_six": 7,
+  "all_three_versions_determinate_by_reader": [
+    4,
+    2
+  ],
+  "accepted_pairs": 2,
+  "accepted_edit_directions": 4,
+  "distinct_accepted_articles": 2,
+  "distinct_accepted_passages": 2,
+  "distinct_accepted_questions": 4,
+  "accepted": [
+    {
+      "pair_id": "12c00d390693a1f41215a3c8995cf057fdc446ebe04cd1d32f3a8a65027bc9ba",
+      "original_ids_per_prompt": 207,
+      "source_widths": [
+        4,
+        4
+      ],
+      "source_start_gap": 109,
+      "answer_ids_including_eos": 6,
+      "span_entirely_before_final_64": [
+        true,
+        true
+      ],
+      "overlap_with_4411_train_prompts": {
+        "normalized_questions": 0,
+        "passage": false,
+        "question_ids": 0
+      }
+    },
+    {
+      "pair_id": "0971efa554486337e5d61f4a45d8bb161ce017df22f907a94cbb660ce0ff4196",
+      "original_ids_per_prompt": 294,
+      "source_widths": [
+        4,
+        4
+      ],
+      "source_start_gap": 71,
+      "answer_ids_including_eos": 6,
+      "span_entirely_before_final_64": [
+        true,
+        true
+      ],
+      "overlap_with_4411_train_prompts": {
+        "normalized_questions": 0,
+        "passage": false,
+        "question_ids": 0
+      }
+    }
+  ]
+}

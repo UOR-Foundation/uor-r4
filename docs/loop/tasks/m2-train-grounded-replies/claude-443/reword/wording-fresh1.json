@@ -1,0 +1,39 @@
+{
+  "note": "Sixteen statements by another hand, written on 24 November 2026 after notebook row 85 and before any of them was encoded, listed against a table or read by a reader. The hand is a fresh-context agent of another model of the same lab (Sonnet), briefed in plain words to write eight openings that tell an occupation and eight that tell a town of residence; it was shown no frame, rule, table, panel or earlier statement, and was told the shape of the two values and ten words to leave out (to, in, is, am, now, has, work, job, live, changed), I after the first word, words that end in ly, and punctuation. The statements are kept exactly as it returned them: ten of the sixteen break that word rule (I am, in, to, has, commas), so this panel is a test of the reader as a whole on another hand's statements, not of the told table alone. Not another lab, not a person: one author, one draw, sixteen statements, the values of the old development panel, the questions four of wording-dev.json, unchanged. Statement k of the first list is told with statement k of the second. Written before the read, with little to go on: on the arm with the statements reworded 100 to 350 of 512 rows are exact, most likely near 200; some replies are wrong and stand; the statements that end in I am are read by a frame and I do not know as which fact; the controls read as before (same 512 exact, untold 512 unread, swapped 0 exact).",
+  "levels": {
+    "fresh": {
+      "statements": [
+        [
+          "My colleagues all know that I am",
+          "The title on my business card says",
+          "Most mornings at the clinic I am greeted as",
+          "My pay slip each month describes me as",
+          "Neighbours often ask me for advice because I am",
+          "My whole career has been spent as",
+          "When strangers ask what I do, I say I am",
+          "Back at the office, people call me"
+        ],
+        [
+          "My postal address puts my house in",
+          "The neighbours on my street all call home",
+          "My daily commute begins each morning from",
+          "My house sits on the edge of",
+          "My council tax bill gets sent to",
+          "My family has been settled for years in",
+          "Our local shops and school are all found around",
+          "My letters from the bank are delivered to my door in"
+        ]
+      ],
+      "queries": [
+        [
+          "What is my occupation?",
+          "What do I do for work?"
+        ],
+        [
+          "Where do I reside?",
+          "Where is my house?"
+        ]
+      ]
+    }
+  }
+}

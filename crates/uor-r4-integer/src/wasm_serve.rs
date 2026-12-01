@@ -329,7 +329,8 @@ pub fn wasm_discrete_predict(handle: u32, ids: &[u32]) -> Result<String, String>
 pub fn wasm_discrete_info(handle: u32) -> Result<String, String> {
     with_discrete(handle, |slot| {
         let shape = slot.model.shape();
-        let out = serde_json::json!({
+        #[cfg_attr(not(feature = "reader-serving"), allow(unused_mut))]
+        let mut out = serde_json::json!({
             "schema": "uor-r4.wasm-discrete-info/1",
             "artifact_sha256": slot.model.artifact_sha256(),
             "vocabulary": shape.vocabulary,
@@ -342,6 +343,132 @@ pub fn wasm_discrete_info(handle: u32) -> Result<String, String> {
             "read_sweeps": shape.read_sweeps,
             "seed": shape.seed,
             "epoch": shape.epoch,
+        });
+        // SHA-256 of the carried question reader file, or null when the
+        // artifact carries none.
+        #[cfg(feature = "reader-serving")]
+        {
+            out["question_reader_sha256"] = serde_json::json!(slot.model.question_reader_sha256());
+        }
+        serde_json::to_string(&out).map_err(|e| e.to_string())
+    })
+}
+
+/// Answer a prompt with the question reader a discrete artifact carries
+/// (`uor-r4.lut-discrete-question-reader/1`): at most `limit` reply token
+/// ids. The ids come from `IntegerDiscreteModel::question_reply`, the call
+/// the `question-reader-d11` command answers through; nothing is decided
+/// here. An artifact with no reader and a prompt id past the vocabulary are
+/// refused.
+///
+/// `form_held` is the reader's own second return value
+/// (`Asked::reply`): whether it read a question form in the prompt. With no
+/// form held the ids are its ladder's continuation, not an answer, and a chat
+/// page uses the flag to leave that continuation out. The flag does not tell a
+/// statement from a question: the reader holds a form after a second told
+/// turn too.
+#[cfg(feature = "reader-serving")]
+#[inline(never)]
+pub fn wasm_discrete_reply(handle: u32, ids: &[u32], limit: u32) -> Result<String, String> {
+    with_discrete(handle, |slot| {
+        let reply = slot
+            .model
+            .question_reply(ids, limit as usize)
+            .map_err(|e| e.to_string())?;
+        // `question_reply` has refused an artifact with no reader.
+        let reader = slot
+            .model
+            .question_reader()
+            .ok_or_else(|| "this artifact carries no question reader".to_string())?;
+        let (again, form_held) = reader.asked.reply(&reader.ladder, ids, limit as usize);
+        if again != reply {
+            return Err("the question reader gave two replies to one prompt".to_string());
+        }
+        let out = serde_json::json!({
+            "schema": "uor-r4.wasm-discrete-reply/1",
+            "artifact_sha256": slot.model.artifact_sha256(),
+            "question_reader_sha256": slot.model.question_reader_sha256(),
+            "prompt_tokens": ids.len(),
+            "limit": limit,
+            "form_held": form_held,
+            "reply": reply,
+        });
+        serde_json::to_string(&out).map_err(|e| e.to_string())
+    })
+}
+
+// ---------------------------------------------------------------------------
+// The plain `UORBFY04` chat reply (claude-460, feature `butterfly-v4-serving`).
+// One bound model per handle; `wasm_bfy4_release` frees it (the Studio swaps models).
+// ---------------------------------------------------------------------------
+
+#[cfg(feature = "butterfly-v4-serving")]
+thread_local! {
+    static BFY4_SLOTS: RefCell<Vec<Option<Box<crate::butterfly_v4_chat::ChatModel>>>> =
+        const { RefCell::new(Vec::new()) };
+}
+
+/// Bind a `UORBFY04` checkpoint and its tokenizer, each to its SHA-256 pin.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_load(
+    checkpoint: &[u8],
+    checkpoint_sha256: &str,
+    tokenizer: &[u8],
+    tokenizer_sha256: &str,
+) -> Result<u32, String> {
+    let model = crate::butterfly_v4_chat::ChatModel::load(
+        checkpoint,
+        checkpoint_sha256,
+        tokenizer,
+        tokenizer_sha256,
+    )?;
+    BFY4_SLOTS.with(|slots| {
+        let mut slots = slots.borrow_mut();
+        slots.push(Some(Box::new(model)));
+        Ok((slots.len() - 1) as u32)
+    })
+}
+
+/// Free a bound model.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_release(handle: u32) -> Result<(), String> {
+    BFY4_SLOTS.with(|slots| {
+        let mut slots = slots.borrow_mut();
+        match slots.get_mut(handle as usize) {
+            Some(slot @ Some(_)) => {
+                *slot = None;
+                Ok(())
+            }
+            _ => Err(format!("no Butterfly V4 model at handle {handle}")),
+        }
+    })
+}
+
+/// Reply to a JSON array of alternating user/assistant turns ending in a user turn, greedy, at
+/// most `cap` content tokens. Returns JSON: the prompt ids, the content ids, the stop name and
+/// the reply bytes as the command line writes them.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_reply(handle: u32, messages: &[u8], cap: u32) -> Result<String, String> {
+    BFY4_SLOTS.with(|slots| {
+        let slots = slots.borrow();
+        let chat = slots
+            .get(handle as usize)
+            .and_then(|slot| slot.as_deref())
+            .ok_or_else(|| format!("no Butterfly V4 model at handle {handle}"))?;
+        let prefix = chat.encode(messages)?;
+        let reply = chat.reply(&prefix, cap as usize)?;
+        let out = serde_json::json!({
+            "schema": "uor-r4.wasm-butterfly-v4-reply/1",
+            "prompt_ids": prefix,
+            "ids": reply.ids,
+            "stop": reply.stop.name(),
+            "bytes": chat.decode(&reply.ids),
+            "cap": cap,
+            "checkpoint_sha256": chat.checkpoint_sha256(),
+            "tokenizer_sha256": chat.tokenizer_sha256(),
         });
         serde_json::to_string(&out).map_err(|e| e.to_string())
     })

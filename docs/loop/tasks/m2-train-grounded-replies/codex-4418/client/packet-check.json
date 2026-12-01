@@ -1,0 +1,31 @@
+{
+  "controls": [
+    "fit truth supplied as internal input",
+    "internal input supplied as fit truth",
+    "unregistered seed"
+  ],
+  "fit_eos": 36,
+  "fit_licensed_rows": 18,
+  "fit_qualified_rows": 18,
+  "fit_rows": 36,
+  "fit_targets": 670,
+  "gpu_calls": 0,
+  "internal_input_rows": 8,
+  "internal_truth_access": false,
+  "model_calls": 0,
+  "schedules": [
+    {
+      "epochs": 8,
+      "events": 5360,
+      "flattened_schedule_sha256": "4026c8e6add4987932cefe92a0628fb63d7317ffa156502e3f4fb66d3e87f214",
+      "seed": 441600
+    },
+    {
+      "epochs": 8,
+      "events": 5360,
+      "flattened_schedule_sha256": "26b9cd28db1c9b128ddddbd85cd90980a8019281a9084d68141c35531be039e4",
+      "seed": 441601
+    }
+  ],
+  "schema": "uor-r4.p4-writer-packet-host-check/1"
+}

@@ -3,6 +3,29 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
+struct IndexDivision {
+    unsigned quotient;
+    unsigned remainder;
+};
+
+// The host admits positive window sizes and at most u32::MAX partial items.
+// Restoring division keeps variable index arithmetic off ptxas's floating
+// reciprocal lowering. For a single window the item is already a remainder.
+__device__ __forceinline__ IndexDivision divide_index(unsigned item, unsigned size) {
+    if (item < size) return {0, item};
+    int shift = __clz(size) - __clz(item);
+    unsigned trial = size << shift;
+    unsigned quotient = 0;
+    for (; shift >= 0; --shift) {
+        if (item >= trial) {
+            item -= trial;
+            quotient |= 1u << shift;
+        }
+        trial >>= 1;
+    }
+    return {quotient, item};
+}
+
 __device__ __forceinline__ u64 product(s64 a, s64 b) {
     return (u64)(a * b);
 }
@@ -200,7 +223,7 @@ extern "C" __global__ void native_q31_first_pick_read(
 ) {
     unsigned item = blockIdx.x * blockDim.x + threadIdx.x;
     if (item >= rows) return;
-    unsigned t = item % time;
+    unsigned t = divide_index(item, time).remainder;
     unsigned first = item - t;
     u64 at = (u64)item * (u64)width;
     for (unsigned l = 0; l < width; ++l) out[at + l] = stream[at + l];
@@ -246,14 +269,16 @@ __device__ __forceinline__ s64 sign_word(s64 value) {
     return (value > 0) - (value < 0);
 }
 
-// Kernel C: per row with a target, the rival (nearest other earlier key, a
-// tie to the latest row), the hinge `max(0, d(q, k*) + m - d(q, k_r))` with
+// Kernel C: per row with a target, the designated rival or nearest other
+// earlier key (latest on ties), the hinge `max(0, d(q, k*) + m - d(q, k_r))` with
 // `m >= 1` when the rival is later, as two u64 words, and the three sign
 // residuals (query, target key, rival key), zero when the hinge is zero.
 extern "C" __global__ void native_q31_read_pick_loss(
     const s64* queries,
     const s64* keys,
     const unsigned* targets,
+    const unsigned* designated_rivals,
+    unsigned use_designated,
     unsigned rows,
     unsigned time,
     u64 margin,
@@ -263,7 +288,7 @@ extern "C" __global__ void native_q31_read_pick_loss(
 ) {
     unsigned item = blockIdx.x * blockDim.x + threadIdx.x;
     if (item >= rows) return;
-    unsigned t = item % time;
+    unsigned t = divide_index(item, time).remainder;
     unsigned first = item - t;
     s64* residual = residuals + (u64)item * 48ull;
     for (unsigned c = 0; c < 48; ++c) residual[c] = 0;
@@ -277,16 +302,21 @@ extern "C" __global__ void native_q31_read_pick_loss(
     unsigned best = 0;
     bool found = false;
     u64 best_distance = ~0ull;
-    for (unsigned s = 0; s < t; ++s) {
-        if (s == a) continue;
-        u64 distance = address_distance(query, keys + (u64)(first + s) * 16ull);
-        if (distance <= best_distance) {
-            best_distance = distance;
-            best = s;
-            found = true;
+    if (use_designated) {
+        best = designated_rivals[item] - 1;
+        best_distance = address_distance(query, keys + (u64)(first + best) * 16ull);
+    } else {
+        for (unsigned s = 0; s < t; ++s) {
+            if (s == a) continue;
+            u64 distance = address_distance(query, keys + (u64)(first + s) * 16ull);
+            if (distance <= best_distance) {
+                best_distance = distance;
+                best = s;
+                found = true;
+            }
         }
+        if (!found) return;
     }
-    if (!found) return;
     rivals[item] = best + 1;
     u64 m = best > a && margin == 0 ? 1 : margin;
     const s64* target_key = keys + (u64)(first + a) * 16ull;
@@ -440,10 +470,12 @@ extern "C" __global__ void native_q31_read_gate_credit_partial(
     u64* partials
 ) {
     u64 item = (u64)blockIdx.x * (u64)blockDim.x + (u64)threadIdx.x;
-    u64 words = 2ull * (u64)width;
+    unsigned words = 2 * width;
     if (item >= words * (u64)windows) return;
-    unsigned window = (unsigned)(item / words);
-    unsigned slot = (unsigned)(item % words);
+    // The host checks this conversion via the partial item count.
+    IndexDivision division = divide_index((unsigned)item, words);
+    unsigned window = division.quotient;
+    unsigned slot = division.remainder;
     bool on_key = slot >= width;
     unsigned word = on_key ? slot - width : slot;
     unsigned j = word / 4;

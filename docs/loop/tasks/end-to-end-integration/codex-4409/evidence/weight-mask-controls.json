@@ -1,0 +1,18 @@
+{
+  "parent_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "physical_model_steps": 0,
+  "tests_passed": [
+    "unchanged_frozen",
+    "unchanged_pkm",
+    "only_values",
+    "key_and_value",
+    "pkm_as_head",
+    "pkm_as_frozen",
+    "earlier_layer_leak",
+    "only_keys",
+    "coarse_and_fine",
+    "head_leak_in_pkm",
+    "pkm_leak_in_head",
+    "bad_checksum"
+  ]
+}

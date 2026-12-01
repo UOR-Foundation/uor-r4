@@ -1,0 +1,606 @@
+[
+  {
+    "case": "single.cap1",
+    "ordinary": {
+      "bos_id": 0,
+      "checkpoint_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "emitted": [
+        223
+      ],
+      "eos_id": 1,
+      "manifest_sha256": "6318212581f3fe18f187662088454b75d7b366f4fb43685b893a24408640baaa",
+      "max_tokens": 1,
+      "prefix": [
+        0,
+        55,
+        2728,
+        28,
+        1601,
+        435,
+        261,
+        2527,
+        388,
+        33,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28
+      ],
+      "prefix_u16le_sha256": "58b14a98234d59c89505d87dfb4898ab06b43d2eb87463d0b1309ef14894694c",
+      "state_boundaries": [
+        {
+          "carry_i32le_sha256": "38a89091c52de327060acf8ede7015e216fc463b9c460451544cf85962ab17ac",
+          "shift_hist_i32le_sha256": "ec16b6c19c3c45fb7b15eb4db269edd65c6aa0ab96480d660772e4032e75c20a",
+          "tokens_seen": 16
+        },
+        {
+          "carry_i32le_sha256": "5c951602e9aedb20b3a65af94b265fa8f15d429eacdcd84e5f4899e7a6c3eaba",
+          "shift_hist_i32le_sha256": "c7b3d1821b07c9c00a70bb505bb113b592cae0adc21c6bc6118a71d026ef8b3d",
+          "tokens_seen": 17
+        }
+      ],
+      "stop": "cap",
+      "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+      "vocab_size": 4096
+    },
+    "physical": {
+      "prefix": [
+        0,
+        55,
+        2728,
+        28,
+        1601,
+        435,
+        261,
+        2527,
+        388,
+        33,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28
+      ],
+      "emitted": [
+        223
+      ],
+      "stop": "cap",
+      "state_boundaries": [
+        {
+          "tokens_seen": 16,
+          "carry_i32le_sha256": "38a89091c52de327060acf8ede7015e216fc463b9c460451544cf85962ab17ac",
+          "shift_hist_i32le_sha256": "ec16b6c19c3c45fb7b15eb4db269edd65c6aa0ab96480d660772e4032e75c20a"
+        },
+        {
+          "tokens_seen": 17,
+          "carry_i32le_sha256": "5c951602e9aedb20b3a65af94b265fa8f15d429eacdcd84e5f4899e7a6c3eaba",
+          "shift_hist_i32le_sha256": "c7b3d1821b07c9c00a70bb505bb113b592cae0adc21c6bc6118a71d026ef8b3d"
+        }
+      ],
+      "artifact_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5"
+    },
+    "stdout": " "
+  },
+  {
+    "case": "single.cap8",
+    "ordinary": {
+      "bos_id": 0,
+      "checkpoint_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "emitted": [
+        223,
+        62,
+        61,
+        201,
+        62,
+        2405,
+        266,
+        93
+      ],
+      "eos_id": 1,
+      "manifest_sha256": "6318212581f3fe18f187662088454b75d7b366f4fb43685b893a24408640baaa",
+      "max_tokens": 8,
+      "prefix": [
+        0,
+        55,
+        2728,
+        28,
+        1601,
+        435,
+        261,
+        2527,
+        388,
+        33,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28
+      ],
+      "prefix_u16le_sha256": "58b14a98234d59c89505d87dfb4898ab06b43d2eb87463d0b1309ef14894694c",
+      "state_boundaries": [
+        {
+          "carry_i32le_sha256": "38a89091c52de327060acf8ede7015e216fc463b9c460451544cf85962ab17ac",
+          "shift_hist_i32le_sha256": "ec16b6c19c3c45fb7b15eb4db269edd65c6aa0ab96480d660772e4032e75c20a",
+          "tokens_seen": 16
+        },
+        {
+          "carry_i32le_sha256": "5c951602e9aedb20b3a65af94b265fa8f15d429eacdcd84e5f4899e7a6c3eaba",
+          "shift_hist_i32le_sha256": "c7b3d1821b07c9c00a70bb505bb113b592cae0adc21c6bc6118a71d026ef8b3d",
+          "tokens_seen": 17
+        },
+        {
+          "carry_i32le_sha256": "b84bafb9c5829db3a08a4bfa3e27510fdb54637221459d225745134f4be1d920",
+          "shift_hist_i32le_sha256": "07ab2a14d618a8bd7be725dae5416df84dde40682430464fc8df764b36da51bc",
+          "tokens_seen": 18
+        },
+        {
+          "carry_i32le_sha256": "f98948bdb32066418e399a65e20f861f2b370b6804b5c73aac4d943e0276d32b",
+          "shift_hist_i32le_sha256": "69d9ee366bb2f4e92bf004db80935e03747838db931e04539d3d5aadf21a4e88",
+          "tokens_seen": 19
+        },
+        {
+          "carry_i32le_sha256": "08b2fb423e27ce454e6907a86907c28b443491b9b7de0861993cdd6c7e4c0627",
+          "shift_hist_i32le_sha256": "47eb4fb7b26680dd66d2742a50ee665185160dedfe4377c65f3f6aa8265c7595",
+          "tokens_seen": 20
+        },
+        {
+          "carry_i32le_sha256": "1ac476d82326eec95425f62eb0cdc4f3b8212e2e6a631408b4532b109a321091",
+          "shift_hist_i32le_sha256": "b043949e83224484419808d22e0226f2f5cdf32332ada4c48ff3c1ebd723d812",
+          "tokens_seen": 21
+        },
+        {
+          "carry_i32le_sha256": "98afe2ac0a0b6209581c2738a971f1bc32e75452c83a28d2eb7f013cc7e9f71c",
+          "shift_hist_i32le_sha256": "d38904cca25e222f3f755480acf88bfc4396717a2afd7ac6f77f16c2c033a44b",
+          "tokens_seen": 22
+        },
+        {
+          "carry_i32le_sha256": "ac25b49d515d62cde305fabb6c5842671ddcbe76b8a0f5450cd38dac4fb5a478",
+          "shift_hist_i32le_sha256": "57961e1cf219a886626ddef4c16dc2fea5b7e6b0551f52b958f3b9b6a9574ea9",
+          "tokens_seen": 23
+        },
+        {
+          "carry_i32le_sha256": "444e350a9718c64b99b7c0f69009ffedfd333998c02a0cc51d46fea26c9833f7",
+          "shift_hist_i32le_sha256": "6bd821f2a11c0b0b91e43a5ba689125b4de3ab98b12aa30818ec2da1154262f9",
+          "tokens_seen": 24
+        }
+      ],
+      "stop": "cap",
+      "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+      "vocab_size": 4096
+    },
+    "physical": {
+      "prefix": [
+        0,
+        55,
+        2728,
+        28,
+        1601,
+        435,
+        261,
+        2527,
+        388,
+        33,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28
+      ],
+      "emitted": [
+        223,
+        62,
+        61,
+        201,
+        62,
+        2405,
+        266,
+        93
+      ],
+      "stop": "cap",
+      "state_boundaries": [
+        {
+          "tokens_seen": 16,
+          "carry_i32le_sha256": "38a89091c52de327060acf8ede7015e216fc463b9c460451544cf85962ab17ac",
+          "shift_hist_i32le_sha256": "ec16b6c19c3c45fb7b15eb4db269edd65c6aa0ab96480d660772e4032e75c20a"
+        },
+        {
+          "tokens_seen": 17,
+          "carry_i32le_sha256": "5c951602e9aedb20b3a65af94b265fa8f15d429eacdcd84e5f4899e7a6c3eaba",
+          "shift_hist_i32le_sha256": "c7b3d1821b07c9c00a70bb505bb113b592cae0adc21c6bc6118a71d026ef8b3d"
+        },
+        {
+          "tokens_seen": 18,
+          "carry_i32le_sha256": "b84bafb9c5829db3a08a4bfa3e27510fdb54637221459d225745134f4be1d920",
+          "shift_hist_i32le_sha256": "07ab2a14d618a8bd7be725dae5416df84dde40682430464fc8df764b36da51bc"
+        },
+        {
+          "tokens_seen": 19,
+          "carry_i32le_sha256": "f98948bdb32066418e399a65e20f861f2b370b6804b5c73aac4d943e0276d32b",
+          "shift_hist_i32le_sha256": "69d9ee366bb2f4e92bf004db80935e03747838db931e04539d3d5aadf21a4e88"
+        },
+        {
+          "tokens_seen": 20,
+          "carry_i32le_sha256": "08b2fb423e27ce454e6907a86907c28b443491b9b7de0861993cdd6c7e4c0627",
+          "shift_hist_i32le_sha256": "47eb4fb7b26680dd66d2742a50ee665185160dedfe4377c65f3f6aa8265c7595"
+        },
+        {
+          "tokens_seen": 21,
+          "carry_i32le_sha256": "1ac476d82326eec95425f62eb0cdc4f3b8212e2e6a631408b4532b109a321091",
+          "shift_hist_i32le_sha256": "b043949e83224484419808d22e0226f2f5cdf32332ada4c48ff3c1ebd723d812"
+        },
+        {
+          "tokens_seen": 22,
+          "carry_i32le_sha256": "98afe2ac0a0b6209581c2738a971f1bc32e75452c83a28d2eb7f013cc7e9f71c",
+          "shift_hist_i32le_sha256": "d38904cca25e222f3f755480acf88bfc4396717a2afd7ac6f77f16c2c033a44b"
+        },
+        {
+          "tokens_seen": 23,
+          "carry_i32le_sha256": "ac25b49d515d62cde305fabb6c5842671ddcbe76b8a0f5450cd38dac4fb5a478",
+          "shift_hist_i32le_sha256": "57961e1cf219a886626ddef4c16dc2fea5b7e6b0551f52b958f3b9b6a9574ea9"
+        },
+        {
+          "tokens_seen": 24,
+          "carry_i32le_sha256": "444e350a9718c64b99b7c0f69009ffedfd333998c02a0cc51d46fea26c9833f7",
+          "shift_hist_i32le_sha256": "6bd821f2a11c0b0b91e43a5ba689125b4de3ab98b12aa30818ec2da1154262f9"
+        }
+      ],
+      "artifact_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5"
+    },
+    "stdout": " \\[\n\\boxed{"
+  },
+  {
+    "case": "history.cap1",
+    "ordinary": {
+      "bos_id": 0,
+      "checkpoint_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "emitted": [
+        223
+      ],
+      "eos_id": 1,
+      "manifest_sha256": "6318212581f3fe18f187662088454b75d7b366f4fb43685b893a24408640baaa",
+      "max_tokens": 1,
+      "prefix": [
+        0,
+        55,
+        2728,
+        28,
+        2496,
+        2527,
+        435,
+        1074,
+        16,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28,
+        617,
+        326,
+        265,
+        2527,
+        435,
+        1074,
+        16,
+        1,
+        201,
+        55,
+        2728,
+        28,
+        1601,
+        931,
+        435,
+        627,
+        2527,
+        33,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28
+      ],
+      "prefix_u16le_sha256": "b9f078d83f5e14767b4fe9853452849d5de19f98258102cf4cc566cdaa939364",
+      "state_boundaries": [
+        {
+          "carry_i32le_sha256": "7a98216c640e03b45be09801d51e9912413e760dfdbd46146f848c038dee5960",
+          "shift_hist_i32le_sha256": "dc87a5a3b29e8bff8508333cdb091f1223d7860b50b3014a8abdeabcbc4c926c",
+          "tokens_seen": 39
+        },
+        {
+          "carry_i32le_sha256": "435068f27f6c02a838b62a5fc1cb6643cae8d8b3169f964b4349f21a47b19689",
+          "shift_hist_i32le_sha256": "94e9658ea4fb339808ac9d2f9f0babac039837108028f38e14f4b6331b87d9f0",
+          "tokens_seen": 40
+        }
+      ],
+      "stop": "cap",
+      "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+      "vocab_size": 4096
+    },
+    "physical": {
+      "prefix": [
+        0,
+        55,
+        2728,
+        28,
+        2496,
+        2527,
+        435,
+        1074,
+        16,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28,
+        617,
+        326,
+        265,
+        2527,
+        435,
+        1074,
+        16,
+        1,
+        201,
+        55,
+        2728,
+        28,
+        1601,
+        931,
+        435,
+        627,
+        2527,
+        33,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28
+      ],
+      "emitted": [
+        223
+      ],
+      "stop": "cap",
+      "state_boundaries": [
+        {
+          "tokens_seen": 39,
+          "carry_i32le_sha256": "7a98216c640e03b45be09801d51e9912413e760dfdbd46146f848c038dee5960",
+          "shift_hist_i32le_sha256": "dc87a5a3b29e8bff8508333cdb091f1223d7860b50b3014a8abdeabcbc4c926c"
+        },
+        {
+          "tokens_seen": 40,
+          "carry_i32le_sha256": "435068f27f6c02a838b62a5fc1cb6643cae8d8b3169f964b4349f21a47b19689",
+          "shift_hist_i32le_sha256": "94e9658ea4fb339808ac9d2f9f0babac039837108028f38e14f4b6331b87d9f0"
+        }
+      ],
+      "artifact_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5"
+    },
+    "stdout": " "
+  },
+  {
+    "case": "history.cap8",
+    "ordinary": {
+      "bos_id": 0,
+      "checkpoint_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "emitted": [
+        223,
+        62,
+        61,
+        201,
+        62,
+        2405,
+        266,
+        93
+      ],
+      "eos_id": 1,
+      "manifest_sha256": "6318212581f3fe18f187662088454b75d7b366f4fb43685b893a24408640baaa",
+      "max_tokens": 8,
+      "prefix": [
+        0,
+        55,
+        2728,
+        28,
+        2496,
+        2527,
+        435,
+        1074,
+        16,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28,
+        617,
+        326,
+        265,
+        2527,
+        435,
+        1074,
+        16,
+        1,
+        201,
+        55,
+        2728,
+        28,
+        1601,
+        931,
+        435,
+        627,
+        2527,
+        33,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28
+      ],
+      "prefix_u16le_sha256": "b9f078d83f5e14767b4fe9853452849d5de19f98258102cf4cc566cdaa939364",
+      "state_boundaries": [
+        {
+          "carry_i32le_sha256": "7a98216c640e03b45be09801d51e9912413e760dfdbd46146f848c038dee5960",
+          "shift_hist_i32le_sha256": "dc87a5a3b29e8bff8508333cdb091f1223d7860b50b3014a8abdeabcbc4c926c",
+          "tokens_seen": 39
+        },
+        {
+          "carry_i32le_sha256": "435068f27f6c02a838b62a5fc1cb6643cae8d8b3169f964b4349f21a47b19689",
+          "shift_hist_i32le_sha256": "94e9658ea4fb339808ac9d2f9f0babac039837108028f38e14f4b6331b87d9f0",
+          "tokens_seen": 40
+        },
+        {
+          "carry_i32le_sha256": "090700de39f4ad6b7d9326683572ec2743ba9834bce9c4cd19aaa9cb2e186e02",
+          "shift_hist_i32le_sha256": "8bfd462490526e7dfd94d6224df8121f74715cb5a95b8637c6ef6cf467dd0cff",
+          "tokens_seen": 41
+        },
+        {
+          "carry_i32le_sha256": "c6d75ec2e39319ca9e6e981f17607911d8f0bf143857ceb2a16251108f1c4a22",
+          "shift_hist_i32le_sha256": "208c17b507fd1929f1e3794cbeef7809f0355c8f371938fb002873b331b069bf",
+          "tokens_seen": 42
+        },
+        {
+          "carry_i32le_sha256": "901a85ab1ab025cb31192f8dc5e0788ba70edf428e8350328ee34572461845b6",
+          "shift_hist_i32le_sha256": "0c0d125c268740b9d66e38352b5f9e456f0dc7e7c2d00565c40368a64c3549cc",
+          "tokens_seen": 43
+        },
+        {
+          "carry_i32le_sha256": "2ff2a7b20448a5ab0d2d18cd91909d0dbd0518150354e40375df7e78958e7e10",
+          "shift_hist_i32le_sha256": "4f2a81681f2e54be1c0650cf30313826ab4e434d798a13eb78c5cb8ab388f353",
+          "tokens_seen": 44
+        },
+        {
+          "carry_i32le_sha256": "ca99a0cfd7976a9384e54831ca796dbdc2e7999da77c0f7fd9636cae0f8c259d",
+          "shift_hist_i32le_sha256": "b8f7745c57d7c69792e78168bda6fb7b393aac3936f615b9f1672b2bcae5a829",
+          "tokens_seen": 45
+        },
+        {
+          "carry_i32le_sha256": "89b45b4ee3314f81497cba545eda3431494ea39f8765e209879698ba61038c48",
+          "shift_hist_i32le_sha256": "1181e56f0903c2a49f31d45f99fea90f9c5149f8cd168c68a5343bfce2b9a746",
+          "tokens_seen": 46
+        },
+        {
+          "carry_i32le_sha256": "3da5fc405770e5b7adf6edffa826a6db9c065f4d7d3d053e12e8c718587d7f71",
+          "shift_hist_i32le_sha256": "aec5c8b4d9f37c65ca88b623bb4bbd03fa00b83164a826cfa4c8d5bfb37e4500",
+          "tokens_seen": 47
+        }
+      ],
+      "stop": "cap",
+      "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+      "vocab_size": 4096
+    },
+    "physical": {
+      "prefix": [
+        0,
+        55,
+        2728,
+        28,
+        2496,
+        2527,
+        435,
+        1074,
+        16,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28,
+        617,
+        326,
+        265,
+        2527,
+        435,
+        1074,
+        16,
+        1,
+        201,
+        55,
+        2728,
+        28,
+        1601,
+        931,
+        435,
+        627,
+        2527,
+        33,
+        201,
+        35,
+        560,
+        652,
+        714,
+        28
+      ],
+      "emitted": [
+        223,
+        62,
+        61,
+        201,
+        62,
+        2405,
+        266,
+        93
+      ],
+      "stop": "cap",
+      "state_boundaries": [
+        {
+          "tokens_seen": 39,
+          "carry_i32le_sha256": "7a98216c640e03b45be09801d51e9912413e760dfdbd46146f848c038dee5960",
+          "shift_hist_i32le_sha256": "dc87a5a3b29e8bff8508333cdb091f1223d7860b50b3014a8abdeabcbc4c926c"
+        },
+        {
+          "tokens_seen": 40,
+          "carry_i32le_sha256": "435068f27f6c02a838b62a5fc1cb6643cae8d8b3169f964b4349f21a47b19689",
+          "shift_hist_i32le_sha256": "94e9658ea4fb339808ac9d2f9f0babac039837108028f38e14f4b6331b87d9f0"
+        },
+        {
+          "tokens_seen": 41,
+          "carry_i32le_sha256": "090700de39f4ad6b7d9326683572ec2743ba9834bce9c4cd19aaa9cb2e186e02",
+          "shift_hist_i32le_sha256": "8bfd462490526e7dfd94d6224df8121f74715cb5a95b8637c6ef6cf467dd0cff"
+        },
+        {
+          "tokens_seen": 42,
+          "carry_i32le_sha256": "c6d75ec2e39319ca9e6e981f17607911d8f0bf143857ceb2a16251108f1c4a22",
+          "shift_hist_i32le_sha256": "208c17b507fd1929f1e3794cbeef7809f0355c8f371938fb002873b331b069bf"
+        },
+        {
+          "tokens_seen": 43,
+          "carry_i32le_sha256": "901a85ab1ab025cb31192f8dc5e0788ba70edf428e8350328ee34572461845b6",
+          "shift_hist_i32le_sha256": "0c0d125c268740b9d66e38352b5f9e456f0dc7e7c2d00565c40368a64c3549cc"
+        },
+        {
+          "tokens_seen": 44,
+          "carry_i32le_sha256": "2ff2a7b20448a5ab0d2d18cd91909d0dbd0518150354e40375df7e78958e7e10",
+          "shift_hist_i32le_sha256": "4f2a81681f2e54be1c0650cf30313826ab4e434d798a13eb78c5cb8ab388f353"
+        },
+        {
+          "tokens_seen": 45,
+          "carry_i32le_sha256": "ca99a0cfd7976a9384e54831ca796dbdc2e7999da77c0f7fd9636cae0f8c259d",
+          "shift_hist_i32le_sha256": "b8f7745c57d7c69792e78168bda6fb7b393aac3936f615b9f1672b2bcae5a829"
+        },
+        {
+          "tokens_seen": 46,
+          "carry_i32le_sha256": "89b45b4ee3314f81497cba545eda3431494ea39f8765e209879698ba61038c48",
+          "shift_hist_i32le_sha256": "1181e56f0903c2a49f31d45f99fea90f9c5149f8cd168c68a5343bfce2b9a746"
+        },
+        {
+          "tokens_seen": 47,
+          "carry_i32le_sha256": "3da5fc405770e5b7adf6edffa826a6db9c065f4d7d3d053e12e8c718587d7f71",
+          "shift_hist_i32le_sha256": "aec5c8b4d9f37c65ca88b623bb4bbd03fa00b83164a826cfa4c8d5bfb37e4500"
+        }
+      ],
+      "artifact_sha256": "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8",
+      "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5"
+    },
+    "stdout": " \\[\n\\boxed{"
+  }
+]

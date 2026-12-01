@@ -1,0 +1,240 @@
+{
+  "fit": {
+    "pairs": 16,
+    "rows": 32,
+    "observed_ranks": 30,
+    "published_source_ranges": 30,
+    "rows_published_range_without_vectors": 0,
+    "rows_no_published_range": 2,
+    "gold_earlier_identical": 8,
+    "gold_first_of_duplicate_class": 4,
+    "gold_unique_vector": 18,
+    "gold_unique_defeated_in_observed_order": 15,
+    "gold_unique_nonpositive_in_observed_order": 9,
+    "observed_range_score_positive": 12,
+    "observed_gold_entry_selected": 4,
+    "observed_rank_histogram": [
+      {
+        "rank": 1,
+        "rows": 4
+      },
+      {
+        "rank": 4,
+        "rows": 1
+      },
+      {
+        "rank": 7,
+        "rows": 1
+      },
+      {
+        "rank": 8,
+        "rows": 1
+      },
+      {
+        "rank": 13,
+        "rows": 1
+      },
+      {
+        "rank": 14,
+        "rows": 1
+      },
+      {
+        "rank": 16,
+        "rows": 3
+      },
+      {
+        "rank": 17,
+        "rows": 1
+      },
+      {
+        "rank": 18,
+        "rows": 2
+      },
+      {
+        "rank": 20,
+        "rows": 1
+      },
+      {
+        "rank": 24,
+        "rows": 1
+      },
+      {
+        "rank": 27,
+        "rows": 1
+      },
+      {
+        "rank": 45,
+        "rows": 1
+      },
+      {
+        "rank": 51,
+        "rows": 1
+      },
+      {
+        "rank": 66,
+        "rows": 1
+      },
+      {
+        "rank": 68,
+        "rows": 1
+      },
+      {
+        "rank": 71,
+        "rows": 1
+      },
+      {
+        "rank": 73,
+        "rows": 1
+      },
+      {
+        "rank": 80,
+        "rows": 2
+      },
+      {
+        "rank": 82,
+        "rows": 1
+      },
+      {
+        "rank": 106,
+        "rows": 1
+      },
+      {
+        "rank": 123,
+        "rows": 1
+      },
+      {
+        "rank": 137,
+        "rows": 1
+      }
+    ],
+    "observed_rank_median": 19,
+    "observed_signed_margin_range": [
+      -30,
+      16
+    ],
+    "pairs_both_ranges": 15,
+    "pairs_any_earlier_identical": 7,
+    "pairs_same_nonempty_passage": 15,
+    "pairs_same_passage_same_entry_geometry": 0,
+    "pairs_same_passage_same_full_sites": 0,
+    "pairs_distinct_gold_same_entry_geometry": 0,
+    "pairs_distinct_gold_same_full_sites": 0,
+    "pairs_excluded_by_either_collision": 7,
+    "pairs_both_ranges_but_missing_vectors": 0,
+    "pairs_both_ranges_remaining_upper_bound": 8,
+    "pairs_observed_both_selected": 0
+  },
+  "development": {
+    "pairs": 16,
+    "rows": 32,
+    "observed_ranks": 24,
+    "published_source_ranges": 28,
+    "rows_published_range_without_vectors": 2,
+    "rows_no_published_range": 4,
+    "gold_earlier_identical": 5,
+    "gold_first_of_duplicate_class": 3,
+    "gold_unique_vector": 18,
+    "gold_unique_defeated_in_observed_order": 17,
+    "gold_unique_nonpositive_in_observed_order": 9,
+    "observed_range_score_positive": 9,
+    "observed_gold_entry_selected": 0,
+    "observed_rank_histogram": [
+      {
+        "rank": 1,
+        "rows": 1
+      },
+      {
+        "rank": 2,
+        "rows": 2
+      },
+      {
+        "rank": 3,
+        "rows": 1
+      },
+      {
+        "rank": 4,
+        "rows": 1
+      },
+      {
+        "rank": 5,
+        "rows": 1
+      },
+      {
+        "rank": 10,
+        "rows": 1
+      },
+      {
+        "rank": 12,
+        "rows": 2
+      },
+      {
+        "rank": 15,
+        "rows": 1
+      },
+      {
+        "rank": 17,
+        "rows": 1
+      },
+      {
+        "rank": 25,
+        "rows": 1
+      },
+      {
+        "rank": 52,
+        "rows": 1
+      },
+      {
+        "rank": 53,
+        "rows": 1
+      },
+      {
+        "rank": 61,
+        "rows": 1
+      },
+      {
+        "rank": 78,
+        "rows": 2
+      },
+      {
+        "rank": 82,
+        "rows": 1
+      },
+      {
+        "rank": 99,
+        "rows": 1
+      },
+      {
+        "rank": 101,
+        "rows": 1
+      },
+      {
+        "rank": 103,
+        "rows": 1
+      },
+      {
+        "rank": 111,
+        "rows": 2
+      },
+      {
+        "rank": 114,
+        "rows": 1
+      }
+    ],
+    "observed_rank_median": 38.5,
+    "observed_signed_margin_range": [
+      -22,
+      24
+    ],
+    "pairs_both_ranges": 14,
+    "pairs_any_earlier_identical": 5,
+    "pairs_same_nonempty_passage": 14,
+    "pairs_same_passage_same_entry_geometry": 0,
+    "pairs_same_passage_same_full_sites": 0,
+    "pairs_distinct_gold_same_entry_geometry": 0,
+    "pairs_distinct_gold_same_full_sites": 0,
+    "pairs_excluded_by_either_collision": 5,
+    "pairs_both_ranges_but_missing_vectors": 2,
+    "pairs_both_ranges_remaining_upper_bound": 8,
+    "pairs_observed_both_selected": 0
+  }
+}

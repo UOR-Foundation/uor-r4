@@ -1,0 +1,41 @@
+{
+  "note": "Eighteen statements and twenty-four values by another hand, written on 24 November 2026 after notebook row 90 and before any of them was listed against a table or read by a reader. The hand is a fresh-context agent of another model of the same lab (Opus; the hand of wording-fresh1.json was Sonnet), told to open no file and use no tool, and it used none. Its brief, in plain words, asked for nine sentence openings after which an occupation comes, nine after which a town of residence comes, twelve occupations and twelve town names, varied freely, some with small joining words inside (of, for, at were named as examples for occupations); it named no word to use or to leave out, and showed no frame, rule, table, panel or earlier statement. Form rules only: no closing punctuation, no full stop inside, plain letters. Everything is kept exactly as returned. Nine statements a kind, so that with the panel's alternating question every statement is asked of (row index mod 9 is the statement, the row's id names the fact asked). Statement k of the first list is told with statement k of the second. The questions are the four of wording-fresh1.json, mine, unchanged. The values are in values-blind1.json.",
+  "levels": {
+    "blind": {
+      "statements": [
+        [
+          "For the past few years I have worked as",
+          "Most people are surprised to hear that I make a living as",
+          "After leaving university I found work as",
+          "If anyone asks, I tell them I am employed as",
+          "My mother still cannot quite believe I ended up as",
+          "Right now I am working full time as",
+          "On my tax return I list my occupation as",
+          "Since last spring, I have been earning my keep as",
+          "At the moment I spend my weekdays working as"
+        ],
+        [
+          "These days I live in",
+          "For nearly ten years now my family and I have made our home in",
+          "After moving around a lot, I finally settled down in",
+          "My flat is on a quiet street in",
+          "If you ever want to visit, you will find me in",
+          "I rent a small house just outside the centre of",
+          "When I am not travelling for work, I am at home in",
+          "We bought our first place last year in",
+          "The town I call home is"
+        ]
+      ],
+      "queries": [
+        [
+          "What is my occupation?",
+          "What do I do for work?"
+        ],
+        [
+          "Where do I reside?",
+          "Where is my house?"
+        ]
+      ]
+    }
+  }
+}

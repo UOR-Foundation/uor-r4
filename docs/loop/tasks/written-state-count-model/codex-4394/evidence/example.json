@@ -1,0 +1,40 @@
+{
+  "all_continuations_certified": true,
+  "answer_ids": [
+    [
+      924,
+      3929,
+      1
+    ],
+    [
+      1074,
+      1697,
+      85,
+      1
+    ]
+  ],
+  "entry_depths": [
+    4,
+    4
+  ],
+  "first_reference_difference": {
+    "left": 924,
+    "offset": 0,
+    "right": 1074
+  },
+  "prefix_sha256": [
+    "393efa3ef6d6f6e3b0da0d65ee33dcd32a47689737881407cda7160fd465a0e4",
+    "3743bb1bbf0f6a1bdcdc066688db30c84640ad7b44509d01245b71d3c5b6660d"
+  ],
+  "row_ids": [
+    0,
+    30
+  ],
+  "same_entry_key": true,
+  "shared_suffix_ids": 42,
+  "source_onsets": [
+    13,
+    13
+  ],
+  "stratum": "value_direct"
+}

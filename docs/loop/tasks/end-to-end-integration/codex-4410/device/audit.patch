@@ -1,0 +1,29 @@
+--- audit-observer.sh
++++ audit-observer.sh
+@@ -11,7 +11,7 @@
+ cuobjdump=${CUOBJDUMP:-/usr/local/cuda/bin/cuobjdump}
+ mkdir "$out"
+ sha256sum "$cubin" "$fitter" > "$out/objects.sha256"
+-[[ $(awk 'NR == 1 {print $1}' "$out/objects.sha256") == 35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47 ]]
++[[ $(awk 'NR == 1 {print $1}' "$out/objects.sha256") == 169e40d4b6389c89b6976701ed57c213b79119747931d31f1245eb16624df071 ]]
+ readelf -h "$cubin" > "$out/header.txt"
+ readelf -SW "$cubin" > "$out/sections.txt" 2> "$out/readelf-warnings.txt"
+ rg -q 'Class:[[:space:]]+ELF64' "$out/header.txt"
+@@ -31,7 +31,7 @@
+     }
+ ' "$out/sections.txt" > "$out/text-layout.txt"
+ awk '{print $1}' "$out/text-layout.txt" | sort > "$out/symbols.txt"
+-diff -u <(printf '%s\n' bfy_v4_adamw_update_kernel bfy_v4_batch_fwd_bwd_kernel bfy_v4_eval_records_kernel) "$out/symbols.txt"
++diff -u <(printf '%s\n' bfy_v4_adamw_update_kernel bfy_v4_eval_records_kernel bfy_v4_observe_fwd_bwd_kernel) "$out/symbols.txt"
+ gawk '
+     NR == FNR { sizes[$1]=strtonum("0x" $2); next }
+     /Function : / {
+@@ -55,7 +55,7 @@
+ awk '{count[$3]++} END {for (form in count) print form,count[form]}' "$out/decoded.txt" | sort > "$out/opcodes.txt"
+ # Allowed SM89 families and their observed integer, register, memory and control modifiers.
+ # FLO.U32 is integer find-leading-one. CALL destinations remain inside the audited executable text.
+-awk '{print $1}' "$out/opcodes.txt" | rg -vx '(BAR\.SYNC\.DEFER_BLOCKING|BRA|BSSY|BSYNC|CALL\.REL\.NOINC|CS2R|EXIT|FLO\.U32|U?IADD3(\.X)?|U?IMAD(\.(IADD|MOV(\.U32)?|SHL\.U32|U32|WIDE(\.U32(\.X)?)?|X))?|IMNMX(\.U32)?|U?ISETP\.(EQ|GE|GT|LE|LT|NE)(\.U32)?\.(AND|OR)(\.EX)?|LDG\.E(\.(64|S16|U16|U8))?(\.CONSTANT)?|LDL(\.(128|64|LU\.64))?|LDS(\.(128|64))?|U?LEA(\.HI(\.X(\.SX32)?)?)?|U?LOP3\.LUT|NOP|P2R|PLOP3\.LUT|PRMT|R2UR|RED\.E\.ADD\.64\.STRONG\.GPU|S2R|S2UR|U?SEL|U?SHF\.(L\.(U32|U64\.HI)|R\.(S32\.HI|S64|U32\.HI|U64))|STG\.E(\.(64|U16))?|STL(\.(128|64))?|STS(\.(128|64))?|ULDC(\.64)?|UMOV|WARPSYNC|YIELD)' > "$out/rejected.txt" && result=0 || result=$?
++awk '{print $1}' "$out/opcodes.txt" | rg -vx '(BAR\.SYNC\.DEFER_BLOCKING|BRA|BSSY|BSYNC|CALL\.REL\.NOINC|CS2R|EXIT|FLO\.U32|U?IADD3(\.X)?|U?IMAD(\.(IADD|MOV(\.U32)?|SHL\.U32|U32|WIDE(\.U32(\.X)?)?|X))?|IMNMX(\.U32)?|U?ISETP\.(EQ|GE|GT|LE|LT|NE)(\.U32)?\.(AND|OR)(\.EX)?|LDG\.E(\.(64|S16|U16|U8))?(\.CONSTANT)?|LDL(\.LU|\.(128|64|LU\.64))?|LDS(\.(128|64))?|U?LEA(\.HI(\.X(\.SX32)?)?)?|U?LOP3\.LUT|NOP|P2R|PLOP3\.LUT|PRMT|R2UR|RED\.E\.ADD\.64\.STRONG\.GPU|S2R|S2UR|U?SEL|U?SHF\.(L\.(U32|U64\.HI)|R\.(S32\.HI|S64|U32\.HI|U64))|STG\.E(\.(64|U16))?|STL(\.(128|64))?|STS(\.(128|64))?|ULDC(\.64)?|UMOV|UP2UR|UPRMT|WARPSYNC|YIELD)' > "$out/rejected.txt" && result=0 || result=$?
+ [[ "$result" == 1 && ! -s "$out/rejected.txt" ]]
+ readelf -d "$fitter" > "$out/driver-dynamic.txt"
+ sed -nE 's/.*NEEDED.*\[(.*)\].*/\1/p' "$out/driver-dynamic.txt" | sort > "$out/driver-needed.txt"

@@ -1,0 +1,97 @@
+=== arm kv 2026-11-30T05:34:37Z
+[gate0-train] arm=kv base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10898944 convs=20 stride=143 supervised=553 steps=600 lr_q8=8192
+  [gate0-train kv 1/600] loss_q15=463886 lr_q8=2046
+  [gate0-train kv 25/600] loss_q15=49058 lr_q8=1974
+  [gate0-train kv 50/600] loss_q15=18162 lr_q8=1899
+  [gate0-train kv 75/600] loss_q15=9051 lr_q8=1824
+  [gate0-train kv 100/600] loss_q15=5455 lr_q8=1750
+  [gate0-train kv 125/600] loss_q15=3868 lr_q8=1675
+  [gate0-train kv 150/600] loss_q15=2701 lr_q8=1600
+  [gate0-train kv 175/600] loss_q15=2104 lr_q8=1526
+  [gate0-train kv 200/600] loss_q15=1778 lr_q8=1451
+  [gate0-train kv 225/600] loss_q15=1336 lr_q8=1376
+  [gate0-train kv 250/600] loss_q15=1120 lr_q8=1302
+  [gate0-train kv 275/600] loss_q15=1062 lr_q8=1227
+  [gate0-train kv 300/600] loss_q15=881 lr_q8=1152
+  [gate0-train kv 325/600] loss_q15=818 lr_q8=1078
+  [gate0-train kv 350/600] loss_q15=724 lr_q8=1003
+  [gate0-train kv 375/600] loss_q15=662 lr_q8=928
+  [gate0-train kv 400/600] loss_q15=621 lr_q8=854
+  [gate0-train kv 425/600] loss_q15=585 lr_q8=779
+  [gate0-train kv 450/600] loss_q15=520 lr_q8=704
+  [gate0-train kv 475/600] loss_q15=476 lr_q8=630
+  [gate0-train kv 500/600] loss_q15=440 lr_q8=555
+  [gate0-train kv 525/600] loss_q15=433 lr_q8=480
+  [gate0-train kv 550/600] loss_q15=391 lr_q8=406
+  [gate0-train kv 575/600] loss_q15=381 lr_q8=331
+  [gate0-train kv 600/600] loss_q15=429 lr_q8=256
+[gate0-train] saved kv.uorbfy04 sha256=8ae0534ee33bfdef4545af90070aaf76cf766c7ce9382945b865d95169392b74 seconds=1036
+[gate0-replay gpu] positions=4408 token_diffs=0 read_diffs=0
+[gate0-replay] ckpt=8ae0534ee33bfdef4545af90070aaf76cf766c7ce9382945b865d95169392b74 fact=20/20 partner=20/20 eos=40/40 digest=0122cbd409b61b44864e0f210f5620981c0f55613689a31bbb38a4171315c301 all_steps_tok/s=776.9 decode_tok/s=776.0
+[score kv] fact=20/20 partner=20/20 checkpoint=8ae0534ee33bfdef4545af90070aaf76cf766c7ce9382945b865d95169392b74
+[kv] client == replay
+=== arm nokv 2026-11-30T05:52:08Z
+[gate0-train] arm=nokv base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10863104 convs=20 stride=143 supervised=553 steps=600 lr_q8=8192
+  [gate0-train nokv 1/600] loss_q15=463886 lr_q8=2046
+  [gate0-train nokv 25/600] loss_q15=49605 lr_q8=1974
+  [gate0-train nokv 50/600] loss_q15=18524 lr_q8=1899
+  [gate0-train nokv 75/600] loss_q15=9576 lr_q8=1824
+  [gate0-train nokv 100/600] loss_q15=5918 lr_q8=1750
+  [gate0-train nokv 125/600] loss_q15=3938 lr_q8=1675
+  [gate0-train nokv 150/600] loss_q15=2852 lr_q8=1600
+  [gate0-train nokv 175/600] loss_q15=2298 lr_q8=1526
+  [gate0-train nokv 200/600] loss_q15=1725 lr_q8=1451
+  [gate0-train nokv 225/600] loss_q15=1440 lr_q8=1376
+  [gate0-train nokv 250/600] loss_q15=1484 lr_q8=1302
+  [gate0-train nokv 275/600] loss_q15=1279 lr_q8=1227
+  [gate0-train nokv 300/600] loss_q15=1017 lr_q8=1152
+  [gate0-train nokv 325/600] loss_q15=891 lr_q8=1078
+  [gate0-train nokv 350/600] loss_q15=802 lr_q8=1003
+  [gate0-train nokv 375/600] loss_q15=742 lr_q8=928
+  [gate0-train nokv 400/600] loss_q15=758 lr_q8=854
+  [gate0-train nokv 425/600] loss_q15=666 lr_q8=779
+  [gate0-train nokv 450/600] loss_q15=620 lr_q8=704
+  [gate0-train nokv 475/600] loss_q15=565 lr_q8=630
+  [gate0-train nokv 500/600] loss_q15=535 lr_q8=555
+  [gate0-train nokv 525/600] loss_q15=503 lr_q8=480
+  [gate0-train nokv 550/600] loss_q15=480 lr_q8=406
+  [gate0-train nokv 575/600] loss_q15=448 lr_q8=331
+  [gate0-train nokv 600/600] loss_q15=428 lr_q8=256
+[gate0-train] saved nokv.uorbfy04 sha256=01b6324ff3141bcf32f69091a49d2d6c7e614e9125c4f35520fe682d6d84cb05 seconds=1220
+[gate0-replay gpu] positions=4408 token_diffs=0 read_diffs=0
+[gate0-replay] ckpt=01b6324ff3141bcf32f69091a49d2d6c7e614e9125c4f35520fe682d6d84cb05 fact=20/20 partner=20/20 eos=40/40 digest=52ed1395cf458adeadf78f2e74b8197c0a084e519f0b81caa3ca9e7823d389d5 all_steps_tok/s=841.1 decode_tok/s=839.2
+[score nokv] fact=20/20 partner=20/20 checkpoint=01b6324ff3141bcf32f69091a49d2d6c7e614e9125c4f35520fe682d6d84cb05
+[nokv] client == replay
+=== arm swap 2026-11-30T06:12:42Z
+[gate0-train] arm=swap base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10898944 convs=20 stride=143 supervised=553 steps=600 lr_q8=8192
+  [gate0-train swap 1/600] loss_q15=463912 lr_q8=2046
+  [gate0-train swap 25/600] loss_q15=47574 lr_q8=1974
+  [gate0-train swap 50/600] loss_q15=18000 lr_q8=1899
+  [gate0-train swap 75/600] loss_q15=9298 lr_q8=1824
+  [gate0-train swap 100/600] loss_q15=5796 lr_q8=1750
+  [gate0-train swap 125/600] loss_q15=4003 lr_q8=1675
+  [gate0-train swap 150/600] loss_q15=2802 lr_q8=1600
+  [gate0-train swap 175/600] loss_q15=2187 lr_q8=1526
+  [gate0-train swap 200/600] loss_q15=1734 lr_q8=1451
+  [gate0-train swap 225/600] loss_q15=1632 lr_q8=1376
+  [gate0-train swap 250/600] loss_q15=1223 lr_q8=1302
+  [gate0-train swap 275/600] loss_q15=1056 lr_q8=1227
+  [gate0-train swap 300/600] loss_q15=972 lr_q8=1152
+  [gate0-train swap 325/600] loss_q15=899 lr_q8=1078
+  [gate0-train swap 350/600] loss_q15=810 lr_q8=1003
+  [gate0-train swap 375/600] loss_q15=740 lr_q8=928
+  [gate0-train swap 400/600] loss_q15=789 lr_q8=854
+  [gate0-train swap 425/600] loss_q15=656 lr_q8=779
+  [gate0-train swap 450/600] loss_q15=583 lr_q8=704
+  [gate0-train swap 475/600] loss_q15=553 lr_q8=630
+  [gate0-train swap 500/600] loss_q15=517 lr_q8=555
+  [gate0-train swap 525/600] loss_q15=497 lr_q8=480
+  [gate0-train swap 550/600] loss_q15=506 lr_q8=406
+  [gate0-train swap 575/600] loss_q15=454 lr_q8=331
+  [gate0-train swap 600/600] loss_q15=434 lr_q8=256
+[gate0-train] saved swap.uorbfy04 sha256=afba5d9e107ec05abef821c76796545b901a7f4e38e853d69b1de159fd12f22a seconds=1408
+[gate0-replay gpu] positions=4408 token_diffs=0 read_diffs=0
+[gate0-replay] ckpt=afba5d9e107ec05abef821c76796545b901a7f4e38e853d69b1de159fd12f22a fact=0/20 partner=20/20 eos=40/40 digest=96e0bae845684f4a1381f775e53cd3ef44a4165a49330306fdc9bf903bbed49e all_steps_tok/s=753.8 decode_tok/s=753.6
+[score swap] fact=0/20 partner=20/20 checkpoint=afba5d9e107ec05abef821c76796545b901a7f4e38e853d69b1de159fd12f22a
+[swap] client == replay
+GATE0_RUN_DONE 2026-11-30T06:36:26Z

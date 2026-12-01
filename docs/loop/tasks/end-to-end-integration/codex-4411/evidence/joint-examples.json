@@ -1,0 +1,113 @@
+{
+  "capture_sha256": "bf3faa7b6038b8d1326b866cd16264bd368802bb8e349b9f0495e97cdb0266a2",
+  "exact_rows": [
+    {
+      "id": 17,
+      "answer": "1873",
+      "version": 0,
+      "affected": false,
+      "was_write_correct": true
+    },
+    {
+      "id": 19,
+      "answer": "1873",
+      "version": 1,
+      "affected": false,
+      "was_write_correct": true
+    }
+  ],
+  "most_frequent": [
+    {
+      "count": 50,
+      "bytes": [
+        32,
+        49,
+        56,
+        55,
+        51
+      ]
+    },
+    {
+      "count": 40,
+      "bytes": [
+        32,
+        49,
+        56,
+        55,
+        53
+      ]
+    },
+    {
+      "count": 2,
+      "bytes": [
+        32,
+        49,
+        56,
+        55
+      ]
+    },
+    {
+      "count": 1,
+      "bytes": [
+        32,
+        49,
+        56,
+        53,
+        48
+      ]
+    },
+    {
+      "count": 1,
+      "bytes": [
+        32,
+        49,
+        56,
+        55,
+        48,
+        107
+      ]
+    }
+  ],
+  "year_pair": [
+    {
+      "id": 40,
+      "target": [
+        223,
+        19,
+        26,
+        25,
+        18,
+        1
+      ],
+      "emitted": [
+        223,
+        19,
+        26,
+        25,
+        23,
+        1
+      ],
+      "stop": "eos"
+    },
+    {
+      "id": 42,
+      "target": [
+        223,
+        19,
+        26,
+        25,
+        19,
+        1
+      ],
+      "emitted": [
+        223,
+        19,
+        26,
+        25,
+        23,
+        1
+      ],
+      "stop": "eos"
+    }
+  ]
+}

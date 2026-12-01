@@ -1,0 +1,16 @@
+[
+  {
+    "licensed": false,
+    "rows": 7,
+    "complete_contiguous": 0,
+    "all_ids_available": 0,
+    "first_id_available": 2
+  },
+  {
+    "licensed": true,
+    "rows": 21,
+    "complete_contiguous": 0,
+    "all_ids_available": 0,
+    "first_id_available": 12
+  }
+]

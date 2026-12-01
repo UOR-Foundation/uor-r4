@@ -1,0 +1,2 @@
+[v4 stage 0] chat-v0-p2=4920893 E1_all=7362138 E1_nov=4675180 params=10863104 bytes=21734468 D=1024 L=6 ReGLU=4 H=8 sk=16
+  [v4 stage 1/3 (pretrain_stage_1_all_non_bos) 100/1013 gstep=100] win_loss_q15=1154802 st_loss_q15=1154802 tok/s=10870 lr_q8=4352

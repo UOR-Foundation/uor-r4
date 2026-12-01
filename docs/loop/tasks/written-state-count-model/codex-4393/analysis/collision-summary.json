@@ -1,0 +1,1517 @@
+{
+  "controls": {
+    "constant_key_negative": {
+      "focal_pairs": {
+        "all_individually_feasible_pairs_simultaneous": true,
+        "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+        "all_pairs_simultaneous": false,
+        "conflicting_keys_across_individually_feasible_pairs": 0,
+        "conflicting_keys_across_individually_optimal_pairs": 0,
+        "individually_feasible": 0,
+        "individually_feasible_at_mention_optimum": 0,
+        "individually_impossible": 3072,
+        "max_simultaneous_pairs": 0,
+        "max_simultaneous_pairs_at_mention_optimum": 0,
+        "pairs": 3072
+      },
+      "max_exact_mentions": 4608,
+      "mixed_keys": 1
+    },
+    "gold_key_positive": {
+      "both_mentions_in_both_prompts": {
+        "all_individually_feasible_pairs_simultaneous": true,
+        "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+        "all_pairs_simultaneous": true,
+        "conflicting_keys_across_individually_feasible_pairs": 0,
+        "conflicting_keys_across_individually_optimal_pairs": 0,
+        "individually_feasible": 3072,
+        "individually_feasible_at_mention_optimum": 3072,
+        "individually_impossible": 0,
+        "max_simultaneous_pairs": 3072,
+        "max_simultaneous_pairs_at_mention_optimum": 3072,
+        "pairs": 3072
+      },
+      "max_exact_mentions": 7168
+    }
+  },
+  "grade_sha256": "4836856c2323ae5a699dad8cf559b1b7971391084af889a97d62d9a0629f15c8",
+  "graded_endpoints_matched": 7296,
+  "identity": {
+    "fact_order_only": {
+      "by_category": {
+        "ambiguous": {
+          "both_same": 32,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 32,
+          "pairs": 32,
+          "rival_changed": 0,
+          "rival_same": 32
+        },
+        "conflict": {
+          "both_same": 128,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 128,
+          "pairs": 128,
+          "rival_changed": 0,
+          "rival_same": 128
+        },
+        "corrective": {
+          "both_same": 128,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 128,
+          "pairs": 128,
+          "rival_changed": 0,
+          "rival_same": 128
+        },
+        "factorial": {
+          "both_same": 1536,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 1536,
+          "pairs": 1536,
+          "rival_changed": 0,
+          "rival_same": 1536
+        }
+      },
+      "factorial_by_focal_role": {
+        "excluded": {
+          "both_same": 512,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 512,
+          "pairs": 512,
+          "rival_changed": 0,
+          "rival_same": 512
+        },
+        "incidental": {
+          "both_same": 512,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 512,
+          "pairs": 512,
+          "rival_changed": 0,
+          "rival_same": 512
+        },
+        "requested": {
+          "both_same": 512,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 512,
+          "pairs": 512,
+          "rival_changed": 0,
+          "rival_same": 512
+        }
+      },
+      "three_role_overall": {
+        "both_same": 1792,
+        "either_changed": 0,
+        "focal_changed": 0,
+        "focal_same": 1792,
+        "pairs": 1792,
+        "rival_changed": 0,
+        "rival_same": 1792
+      }
+    },
+    "mention_order_only": {
+      "by_category": {
+        "ambiguous": {
+          "both_same": 0,
+          "either_changed": 32,
+          "focal_changed": 32,
+          "focal_same": 0,
+          "pairs": 32,
+          "rival_changed": 32,
+          "rival_same": 0
+        },
+        "conflict": {
+          "both_same": 0,
+          "either_changed": 128,
+          "focal_changed": 128,
+          "focal_same": 0,
+          "pairs": 128,
+          "rival_changed": 128,
+          "rival_same": 0
+        },
+        "corrective": {
+          "both_same": 0,
+          "either_changed": 128,
+          "focal_changed": 128,
+          "focal_same": 0,
+          "pairs": 128,
+          "rival_changed": 128,
+          "rival_same": 0
+        },
+        "factorial": {
+          "both_same": 0,
+          "either_changed": 1536,
+          "focal_changed": 1536,
+          "focal_same": 0,
+          "pairs": 1536,
+          "rival_changed": 1536,
+          "rival_same": 0
+        }
+      },
+      "factorial_by_focal_role": {
+        "excluded": {
+          "both_same": 0,
+          "either_changed": 512,
+          "focal_changed": 512,
+          "focal_same": 0,
+          "pairs": 512,
+          "rival_changed": 512,
+          "rival_same": 0
+        },
+        "incidental": {
+          "both_same": 0,
+          "either_changed": 512,
+          "focal_changed": 512,
+          "focal_same": 0,
+          "pairs": 512,
+          "rival_changed": 512,
+          "rival_same": 0
+        },
+        "requested": {
+          "both_same": 0,
+          "either_changed": 512,
+          "focal_changed": 512,
+          "focal_same": 0,
+          "pairs": 512,
+          "rival_changed": 512,
+          "rival_same": 0
+        }
+      },
+      "three_role_overall": {
+        "both_same": 0,
+        "either_changed": 1792,
+        "focal_changed": 1792,
+        "focal_same": 0,
+        "pairs": 1792,
+        "rival_changed": 1792,
+        "rival_same": 0
+      }
+    },
+    "mentions": {
+      "ambiguous": {
+        "ambiguous_only_keys": 24,
+        "keys": 24,
+        "mentions": 128,
+        "mentions_sharing_a_three_role_key": 0
+      },
+      "by_role": {
+        "excluded": {
+          "forced_misses_at_mention_optimum": 256,
+          "in_mixed_keys": 448,
+          "max_misses_at_mention_optimum": 448,
+          "min_misses_at_mention_optimum": 256,
+          "sites": 4608,
+          "tie_dependent_misses_at_mention_optimum": 192
+        },
+        "incidental": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 0,
+          "max_misses_at_mention_optimum": 0,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 1024,
+          "tie_dependent_misses_at_mention_optimum": 0
+        },
+        "requested": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 576,
+          "max_misses_at_mention_optimum": 192,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 1536,
+          "tie_dependent_misses_at_mention_optimum": 192
+        }
+      },
+      "collision_witness": {
+        "counts": [
+          192,
+          192,
+          0
+        ],
+        "examples": [
+          {
+            "category": "factorial",
+            "entity": "Alice",
+            "facts": [
+              [
+                "Alice",
+                "blue cups",
+                "direct"
+              ],
+              [
+                "Chris",
+                "small cup",
+                "direct"
+              ]
+            ],
+            "group": "far-0",
+            "role": "requested",
+            "row_index": 960,
+            "span": [
+              53,
+              55
+            ],
+            "variant": {
+              "fact_order": 0,
+              "mention_order": 0,
+              "name_order": 0,
+              "value_order": 0
+            }
+          },
+          {
+            "category": "factorial",
+            "entity": "Chris",
+            "facts": [
+              [
+                "Alice",
+                "blue cups",
+                "direct"
+              ],
+              [
+                "Chris",
+                "small cup",
+                "direct"
+              ]
+            ],
+            "group": "far-0",
+            "role": "excluded",
+            "row_index": 1072,
+            "span": [
+              53,
+              56
+            ],
+            "variant": {
+              "fact_order": 0,
+              "mention_order": 1,
+              "name_order": 0,
+              "value_order": 0
+            }
+          }
+        ],
+        "words": [
+          -6,
+          10,
+          2,
+          0,
+          6,
+          12,
+          -8,
+          0,
+          -6,
+          6,
+          6,
+          -4,
+          6,
+          -8,
+          4,
+          -4,
+          -6,
+          6,
+          6,
+          -4,
+          6,
+          -8,
+          4,
+          -4,
+          -8,
+          4,
+          -2,
+          2,
+          2,
+          0,
+          -8,
+          2
+        ]
+      },
+      "keys_with_three_role_gold": 197,
+      "max_exact_mentions": 6720,
+      "minimum_misses": 448,
+      "mixed_keys": 9,
+      "three_role_mentions": 7168,
+      "three_role_mentions_in_mixed_keys": 1024,
+      "tied_modal_keys": 1
+    },
+    "swapped_label_control": {
+      "by_role": {
+        "excluded": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 576,
+          "max_misses_at_mention_optimum": 192,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 1536,
+          "tie_dependent_misses_at_mention_optimum": 192
+        },
+        "incidental": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 0,
+          "max_misses_at_mention_optimum": 0,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 1024,
+          "tie_dependent_misses_at_mention_optimum": 0
+        },
+        "requested": {
+          "forced_misses_at_mention_optimum": 256,
+          "in_mixed_keys": 448,
+          "max_misses_at_mention_optimum": 448,
+          "min_misses_at_mention_optimum": 256,
+          "sites": 4608,
+          "tie_dependent_misses_at_mention_optimum": 192
+        }
+      },
+      "max_exact_mentions": 6720,
+      "status": "matches_invariants_and_exchanges_requested_excluded_counts"
+    },
+    "swaps": {
+      "both_mentions_in_both_prompts_all_contrasts": {
+        "all_individually_feasible_pairs_simultaneous": false,
+        "all_individually_optimal_pairs_simultaneous_at_mention_optimum": false,
+        "all_pairs_simultaneous": false,
+        "conflicting_keys_across_individually_feasible_pairs": 9,
+        "conflicting_keys_across_individually_optimal_pairs": 1,
+        "individually_feasible": 2816,
+        "individually_feasible_at_mention_optimum": 2560,
+        "individually_impossible": 256,
+        "max_simultaneous_pairs": 2304,
+        "max_simultaneous_pairs_at_mention_optimum": 2304,
+        "pairs": 3072
+      },
+      "both_prompt_impossibility_witness": [
+        {
+          "site": {
+            "category": "factorial",
+            "entity": "Alice",
+            "facts": [
+              [
+                "Alice",
+                "blue cups",
+                "direct"
+              ],
+              [
+                "Chris",
+                "small cup",
+                "direct"
+              ]
+            ],
+            "group": "root_order-0",
+            "role": "requested",
+            "row_index": 1856,
+            "span": [
+              46,
+              48
+            ],
+            "variant": {
+              "fact_order": 0,
+              "mention_order": 0,
+              "name_order": 0,
+              "value_order": 0
+            }
+          },
+          "words": [
+            2,
+            2,
+            -4,
+            -6,
+            -4,
+            -2,
+            -6,
+            -6,
+            -6,
+            18,
+            6,
+            -4,
+            10,
+            -6,
+            2,
+            0,
+            -10,
+            14,
+            6,
+            -4,
+            10,
+            -2,
+            6,
+            -4,
+            -10,
+            10,
+            -4,
+            4,
+            4,
+            4,
+            -4,
+            4
+          ]
+        },
+        {
+          "site": {
+            "category": "factorial",
+            "entity": "Chris",
+            "facts": [
+              [
+                "Alice",
+                "blue cups",
+                "direct"
+              ],
+              [
+                "Chris",
+                "small cup",
+                "direct"
+              ]
+            ],
+            "group": "root_order-0",
+            "role": "excluded",
+            "row_index": 1856,
+            "span": [
+              55,
+              58
+            ],
+            "variant": {
+              "fact_order": 0,
+              "mention_order": 0,
+              "name_order": 0,
+              "value_order": 0
+            }
+          },
+          "words": [
+            -2,
+            -6,
+            -2,
+            -4,
+            -2,
+            -2,
+            -2,
+            -4,
+            -4,
+            12,
+            6,
+            0,
+            6,
+            -8,
+            0,
+            0,
+            -6,
+            10,
+            6,
+            0,
+            6,
+            -6,
+            2,
+            0,
+            -10,
+            6,
+            -2,
+            0,
+            2,
+            2,
+            -6,
+            4
+          ]
+        },
+        {
+          "site": {
+            "category": "factorial",
+            "entity": "Alice",
+            "facts": [
+              [
+                "Alice",
+                "blue cups",
+                "direct"
+              ],
+              [
+                "Chris",
+                "small cup",
+                "direct"
+              ]
+            ],
+            "group": "root_order-0",
+            "role": "excluded",
+            "row_index": 1860,
+            "span": [
+              46,
+              48
+            ],
+            "variant": {
+              "fact_order": 0,
+              "mention_order": 0,
+              "name_order": 0,
+              "value_order": 0
+            }
+          },
+          "words": [
+            2,
+            2,
+            -4,
+            -6,
+            -4,
+            -2,
+            -6,
+            -6,
+            -6,
+            18,
+            6,
+            -4,
+            10,
+            -6,
+            2,
+            0,
+            -10,
+            14,
+            6,
+            -4,
+            10,
+            -2,
+            6,
+            -4,
+            -10,
+            10,
+            -4,
+            4,
+            4,
+            4,
+            -4,
+            4
+          ]
+        },
+        {
+          "site": {
+            "category": "factorial",
+            "entity": "Chris",
+            "facts": [
+              [
+                "Alice",
+                "blue cups",
+                "direct"
+              ],
+              [
+                "Chris",
+                "small cup",
+                "direct"
+              ]
+            ],
+            "group": "root_order-0",
+            "role": "excluded",
+            "row_index": 1860,
+            "span": [
+              55,
+              58
+            ],
+            "variant": {
+              "fact_order": 0,
+              "mention_order": 0,
+              "name_order": 0,
+              "value_order": 0
+            }
+          },
+          "words": [
+            0,
+            -4,
+            -2,
+            -4,
+            -2,
+            -4,
+            -4,
+            -4,
+            -4,
+            12,
+            4,
+            0,
+            4,
+            -10,
+            2,
+            0,
+            -6,
+            10,
+            4,
+            0,
+            4,
+            -8,
+            4,
+            0,
+            -10,
+            6,
+            -2,
+            0,
+            2,
+            6,
+            -2,
+            4
+          ]
+        }
+      ],
+      "by_original_contrast": {
+        "excluded_incidental": {
+          "both_mentions_in_both_prompts": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 768,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 768,
+            "pairs": 1024
+          },
+          "both_mentions_in_both_prompts_by_family": {
+            "far": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "near": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "right": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "root_order": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 0,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 0,
+              "pairs": 256
+            }
+          },
+          "focal": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 768,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 768,
+            "pairs": 1024
+          }
+        },
+        "requested_excluded": {
+          "both_mentions_in_both_prompts": {
+            "all_individually_feasible_pairs_simultaneous": false,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": false,
+            "all_pairs_simultaneous": false,
+            "conflicting_keys_across_individually_feasible_pairs": 1,
+            "conflicting_keys_across_individually_optimal_pairs": 1,
+            "individually_feasible": 768,
+            "individually_feasible_at_mention_optimum": 768,
+            "individually_impossible": 256,
+            "max_simultaneous_pairs": 640,
+            "max_simultaneous_pairs_at_mention_optimum": 640,
+            "pairs": 1024
+          },
+          "both_mentions_in_both_prompts_by_family": {
+            "far": {
+              "all_individually_feasible_pairs_simultaneous": false,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": false,
+              "all_pairs_simultaneous": false,
+              "conflicting_keys_across_individually_feasible_pairs": 1,
+              "conflicting_keys_across_individually_optimal_pairs": 1,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 128,
+              "max_simultaneous_pairs_at_mention_optimum": 128,
+              "pairs": 256
+            },
+            "near": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "right": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "root_order": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": false,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 0,
+              "individually_feasible_at_mention_optimum": 0,
+              "individually_impossible": 256,
+              "max_simultaneous_pairs": 0,
+              "max_simultaneous_pairs_at_mention_optimum": 0,
+              "pairs": 256
+            }
+          },
+          "focal": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": false,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 768,
+            "individually_feasible_at_mention_optimum": 768,
+            "individually_impossible": 256,
+            "max_simultaneous_pairs": 768,
+            "max_simultaneous_pairs_at_mention_optimum": 768,
+            "pairs": 1024
+          }
+        },
+        "requested_incidental": {
+          "both_mentions_in_both_prompts": {
+            "all_individually_feasible_pairs_simultaneous": false,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": false,
+            "all_pairs_simultaneous": false,
+            "conflicting_keys_across_individually_feasible_pairs": 1,
+            "conflicting_keys_across_individually_optimal_pairs": 1,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 1024,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 896,
+            "max_simultaneous_pairs_at_mention_optimum": 896,
+            "pairs": 1024
+          },
+          "both_mentions_in_both_prompts_by_family": {
+            "far": {
+              "all_individually_feasible_pairs_simultaneous": false,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": false,
+              "all_pairs_simultaneous": false,
+              "conflicting_keys_across_individually_feasible_pairs": 1,
+              "conflicting_keys_across_individually_optimal_pairs": 1,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 128,
+              "max_simultaneous_pairs_at_mention_optimum": 128,
+              "pairs": 256
+            },
+            "near": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "right": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "root_order": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            }
+          },
+          "focal": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 1024,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 1024,
+            "pairs": 1024
+          }
+        }
+      },
+      "focal_all_contrasts": {
+        "all_individually_feasible_pairs_simultaneous": false,
+        "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+        "all_pairs_simultaneous": false,
+        "conflicting_keys_across_individually_feasible_pairs": 8,
+        "conflicting_keys_across_individually_optimal_pairs": 0,
+        "individually_feasible": 2816,
+        "individually_feasible_at_mention_optimum": 2560,
+        "individually_impossible": 256,
+        "max_simultaneous_pairs": 2560,
+        "max_simultaneous_pairs_at_mention_optimum": 2560,
+        "pairs": 3072
+      },
+      "focal_impossibility_witness": {
+        "examples": [
+          {
+            "category": "factorial",
+            "entity": "Alice",
+            "facts": [
+              [
+                "Alice",
+                "blue cups",
+                "direct"
+              ],
+              [
+                "Chris",
+                "small cup",
+                "direct"
+              ]
+            ],
+            "group": "root_order-0",
+            "role": "requested",
+            "row_index": 1856,
+            "span": [
+              46,
+              48
+            ],
+            "variant": {
+              "fact_order": 0,
+              "mention_order": 0,
+              "name_order": 0,
+              "value_order": 0
+            }
+          },
+          {
+            "category": "factorial",
+            "entity": "Alice",
+            "facts": [
+              [
+                "Alice",
+                "blue cups",
+                "direct"
+              ],
+              [
+                "Chris",
+                "small cup",
+                "direct"
+              ]
+            ],
+            "group": "root_order-0",
+            "role": "excluded",
+            "row_index": 1860,
+            "span": [
+              46,
+              48
+            ],
+            "variant": {
+              "fact_order": 0,
+              "mention_order": 0,
+              "name_order": 0,
+              "value_order": 0
+            }
+          }
+        ],
+        "words": [
+          2,
+          2,
+          -4,
+          -6,
+          -4,
+          -2,
+          -6,
+          -6,
+          -6,
+          18,
+          6,
+          -4,
+          10,
+          -6,
+          2,
+          0,
+          -10,
+          14,
+          6,
+          -4,
+          10,
+          -2,
+          6,
+          -4,
+          -10,
+          10,
+          -4,
+          4,
+          4,
+          4,
+          -4,
+          4
+        ]
+      },
+      "matched_trios": 1024
+    }
+  },
+  "positional": {
+    "fact_order_only": {
+      "by_category": {
+        "ambiguous": {
+          "both_same": 32,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 32,
+          "pairs": 32,
+          "rival_changed": 0,
+          "rival_same": 32
+        },
+        "conflict": {
+          "both_same": 128,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 128,
+          "pairs": 128,
+          "rival_changed": 0,
+          "rival_same": 128
+        },
+        "corrective": {
+          "both_same": 128,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 128,
+          "pairs": 128,
+          "rival_changed": 0,
+          "rival_same": 128
+        },
+        "factorial": {
+          "both_same": 1536,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 1536,
+          "pairs": 1536,
+          "rival_changed": 0,
+          "rival_same": 1536
+        }
+      },
+      "factorial_by_focal_role": {
+        "excluded": {
+          "both_same": 512,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 512,
+          "pairs": 512,
+          "rival_changed": 0,
+          "rival_same": 512
+        },
+        "incidental": {
+          "both_same": 512,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 512,
+          "pairs": 512,
+          "rival_changed": 0,
+          "rival_same": 512
+        },
+        "requested": {
+          "both_same": 512,
+          "either_changed": 0,
+          "focal_changed": 0,
+          "focal_same": 512,
+          "pairs": 512,
+          "rival_changed": 0,
+          "rival_same": 512
+        }
+      },
+      "three_role_overall": {
+        "both_same": 1792,
+        "either_changed": 0,
+        "focal_changed": 0,
+        "focal_same": 1792,
+        "pairs": 1792,
+        "rival_changed": 0,
+        "rival_same": 1792
+      }
+    },
+    "mention_order_only": {
+      "by_category": {
+        "ambiguous": {
+          "both_same": 0,
+          "either_changed": 32,
+          "focal_changed": 32,
+          "focal_same": 0,
+          "pairs": 32,
+          "rival_changed": 32,
+          "rival_same": 0
+        },
+        "conflict": {
+          "both_same": 0,
+          "either_changed": 128,
+          "focal_changed": 128,
+          "focal_same": 0,
+          "pairs": 128,
+          "rival_changed": 128,
+          "rival_same": 0
+        },
+        "corrective": {
+          "both_same": 0,
+          "either_changed": 128,
+          "focal_changed": 128,
+          "focal_same": 0,
+          "pairs": 128,
+          "rival_changed": 128,
+          "rival_same": 0
+        },
+        "factorial": {
+          "both_same": 0,
+          "either_changed": 1536,
+          "focal_changed": 1536,
+          "focal_same": 0,
+          "pairs": 1536,
+          "rival_changed": 1536,
+          "rival_same": 0
+        }
+      },
+      "factorial_by_focal_role": {
+        "excluded": {
+          "both_same": 0,
+          "either_changed": 512,
+          "focal_changed": 512,
+          "focal_same": 0,
+          "pairs": 512,
+          "rival_changed": 512,
+          "rival_same": 0
+        },
+        "incidental": {
+          "both_same": 0,
+          "either_changed": 512,
+          "focal_changed": 512,
+          "focal_same": 0,
+          "pairs": 512,
+          "rival_changed": 512,
+          "rival_same": 0
+        },
+        "requested": {
+          "both_same": 0,
+          "either_changed": 512,
+          "focal_changed": 512,
+          "focal_same": 0,
+          "pairs": 512,
+          "rival_changed": 512,
+          "rival_same": 0
+        }
+      },
+      "three_role_overall": {
+        "both_same": 0,
+        "either_changed": 1792,
+        "focal_changed": 1792,
+        "focal_same": 0,
+        "pairs": 1792,
+        "rival_changed": 1792,
+        "rival_same": 0
+      }
+    },
+    "mentions": {
+      "ambiguous": {
+        "ambiguous_only_keys": 24,
+        "keys": 24,
+        "mentions": 128,
+        "mentions_sharing_a_three_role_key": 0
+      },
+      "by_role": {
+        "excluded": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 0,
+          "max_misses_at_mention_optimum": 0,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 4608,
+          "tie_dependent_misses_at_mention_optimum": 0
+        },
+        "incidental": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 0,
+          "max_misses_at_mention_optimum": 0,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 1024,
+          "tie_dependent_misses_at_mention_optimum": 0
+        },
+        "requested": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 0,
+          "max_misses_at_mention_optimum": 0,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 1536,
+          "tie_dependent_misses_at_mention_optimum": 0
+        }
+      },
+      "collision_witness": null,
+      "keys_with_three_role_gold": 214,
+      "max_exact_mentions": 7168,
+      "minimum_misses": 0,
+      "mixed_keys": 0,
+      "three_role_mentions": 7168,
+      "three_role_mentions_in_mixed_keys": 0,
+      "tied_modal_keys": 0
+    },
+    "swapped_label_control": {
+      "by_role": {
+        "excluded": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 0,
+          "max_misses_at_mention_optimum": 0,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 1536,
+          "tie_dependent_misses_at_mention_optimum": 0
+        },
+        "incidental": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 0,
+          "max_misses_at_mention_optimum": 0,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 1024,
+          "tie_dependent_misses_at_mention_optimum": 0
+        },
+        "requested": {
+          "forced_misses_at_mention_optimum": 0,
+          "in_mixed_keys": 0,
+          "max_misses_at_mention_optimum": 0,
+          "min_misses_at_mention_optimum": 0,
+          "sites": 4608,
+          "tie_dependent_misses_at_mention_optimum": 0
+        }
+      },
+      "max_exact_mentions": 7168,
+      "status": "matches_invariants_and_exchanges_requested_excluded_counts"
+    },
+    "swaps": {
+      "both_mentions_in_both_prompts_all_contrasts": {
+        "all_individually_feasible_pairs_simultaneous": true,
+        "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+        "all_pairs_simultaneous": true,
+        "conflicting_keys_across_individually_feasible_pairs": 0,
+        "conflicting_keys_across_individually_optimal_pairs": 0,
+        "individually_feasible": 3072,
+        "individually_feasible_at_mention_optimum": 3072,
+        "individually_impossible": 0,
+        "max_simultaneous_pairs": 3072,
+        "max_simultaneous_pairs_at_mention_optimum": 3072,
+        "pairs": 3072
+      },
+      "both_prompt_impossibility_witness": null,
+      "by_original_contrast": {
+        "excluded_incidental": {
+          "both_mentions_in_both_prompts": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 1024,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 1024,
+            "pairs": 1024
+          },
+          "both_mentions_in_both_prompts_by_family": {
+            "far": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "near": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "right": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "root_order": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            }
+          },
+          "focal": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 1024,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 1024,
+            "pairs": 1024
+          }
+        },
+        "requested_excluded": {
+          "both_mentions_in_both_prompts": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 1024,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 1024,
+            "pairs": 1024
+          },
+          "both_mentions_in_both_prompts_by_family": {
+            "far": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "near": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "right": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "root_order": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            }
+          },
+          "focal": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 1024,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 1024,
+            "pairs": 1024
+          }
+        },
+        "requested_incidental": {
+          "both_mentions_in_both_prompts": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 1024,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 1024,
+            "pairs": 1024
+          },
+          "both_mentions_in_both_prompts_by_family": {
+            "far": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "near": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "right": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            },
+            "root_order": {
+              "all_individually_feasible_pairs_simultaneous": true,
+              "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+              "all_pairs_simultaneous": true,
+              "conflicting_keys_across_individually_feasible_pairs": 0,
+              "conflicting_keys_across_individually_optimal_pairs": 0,
+              "individually_feasible": 256,
+              "individually_feasible_at_mention_optimum": 256,
+              "individually_impossible": 0,
+              "max_simultaneous_pairs": 256,
+              "max_simultaneous_pairs_at_mention_optimum": 256,
+              "pairs": 256
+            }
+          },
+          "focal": {
+            "all_individually_feasible_pairs_simultaneous": true,
+            "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+            "all_pairs_simultaneous": true,
+            "conflicting_keys_across_individually_feasible_pairs": 0,
+            "conflicting_keys_across_individually_optimal_pairs": 0,
+            "individually_feasible": 1024,
+            "individually_feasible_at_mention_optimum": 1024,
+            "individually_impossible": 0,
+            "max_simultaneous_pairs": 1024,
+            "max_simultaneous_pairs_at_mention_optimum": 1024,
+            "pairs": 1024
+          }
+        }
+      },
+      "focal_all_contrasts": {
+        "all_individually_feasible_pairs_simultaneous": true,
+        "all_individually_optimal_pairs_simultaneous_at_mention_optimum": true,
+        "all_pairs_simultaneous": true,
+        "conflicting_keys_across_individually_feasible_pairs": 0,
+        "conflicting_keys_across_individually_optimal_pairs": 0,
+        "individually_feasible": 3072,
+        "individually_feasible_at_mention_optimum": 3072,
+        "individually_impossible": 0,
+        "max_simultaneous_pairs": 3072,
+        "max_simultaneous_pairs_at_mention_optimum": 3072,
+        "pairs": 3072
+      },
+      "focal_impossibility_witness": null,
+      "matched_trios": 1024
+    }
+  },
+  "projection_sha256": "b61b368e1d7bc8dd546c4fd351066baa6a36daab09bd1c23435f4fb6b0fbd967",
+  "rows": 3648,
+  "schema": "uor-r4.4393-role-projection-collisions/1",
+  "split": "train"
+}

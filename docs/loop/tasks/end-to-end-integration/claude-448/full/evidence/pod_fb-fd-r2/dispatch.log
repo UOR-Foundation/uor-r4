@@ -1,0 +1,164 @@
+=== Detected GPU arch: sm_120 (compute_120), CUDA_DISABLE_PTX_JIT=1 ===
+=== Running host tests & building butterfly-v4 (--release --features cuda) ===
+   Compiling arrayref v0.3.9 (/workspace/c448/src/third_party/arrayref)
+   Compiling uor-r4-native-vector v0.1.0 (/workspace/c448/src/crates/uor-r4-native-vector)
+   Compiling butterfly-v4 v0.1.0 (/workspace/c448/src/docs/loop/tasks/end-to-end-integration/claude-448/butterfly-v4)
+   Compiling uor-r4-count-runtime v0.1.0 (/workspace/c448/src/crates/uor-r4-discrete/count-runtime)
+   Compiling uor-r4-source-interface v0.1.0 (/workspace/c448/src/crates/uor-r4-source-interface)
+   Compiling blake3 v1.5.0
+   Compiling uor-r4-vision v0.1.0 (/workspace/c448/src/crates/uor-r4-vision)
+   Compiling uor-r4-tokenizer v0.1.0 (/workspace/c448/src/crates/uor-r4-tokenizer)
+   Compiling uor-addr v0.2.0 (/workspace/c448/src/third_party/uor-addr-0.2.0)
+   Compiling uor-r4-integer v0.1.0 (/workspace/c448/src/crates/uor-r4-integer)
+   Compiling uor-r4-core v0.1.0 (/workspace/c448/src/crates/uor-r4-core)
+warning: constant `ASK_CURRENT` is never used
+  --> /workspace/c448/src/crates/uor-r4-core/src/native_geometric/learner/scoped_store.rs:41:7
+   |
+41 | const ASK_CURRENT: usize = 0;
+   |       ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ASK_PREVIOUS` is never used
+  --> /workspace/c448/src/crates/uor-r4-core/src/native_geometric/learner/scoped_store.rs:42:7
+   |
+42 | const ASK_PREVIOUS: usize = 1;
+   |       ^^^^^^^^^^^^
+
+warning: constant `ASK_INITIAL` is never used
+  --> /workspace/c448/src/crates/uor-r4-core/src/native_geometric/learner/scoped_store.rs:43:7
+   |
+43 | const ASK_INITIAL: usize = 2;
+   |       ^^^^^^^^^^^
+
+warning: associated function `from_question_intent` is never used
+  --> /workspace/c448/src/crates/uor-r4-core/src/native_geometric/learner/scoped_store.rs:57:8
+   |
+56 | impl HistoryView {
+   | ---------------- associated function in this implementation
+57 |     fn from_question_intent(intent: usize) -> Option<Self> {
+   |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: `uor-r4-core` (lib) generated 4 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.69s
+     Running unittests src/main.rs (/workspace/claude-448-target/debug/deps/butterfly_v4-bd41f03f4fc90571)
+
+running 17 tests
+test lawful_likelihood::tests::a_zero_count_is_unscorable_not_infinite ... ok
+test lawful_likelihood::tests::floor_mix_fixture_is_hand_computed ... ok
+test lawful_likelihood::tests::distinct_scores_permute_masses_exactly ... ok
+test lawful_likelihood::tests::floor_mix_gives_every_target_a_unit_and_finite_bits ... ok
+test lawful_likelihood::tests::floor_mix_with_count_weight_only_is_the_existing_mle ... ok
+test lawful_likelihood::tests::non_power_of_two_remainders_differ_by_at_most_one ... ok
+test lawful_likelihood::tests::tiny_alphabet_is_hand_computable ... ok
+test lawful_likelihood::tests::ties_are_keyed_by_the_lowest_index ... ok
+test lawful_likelihood::tests::uniform_count_baseline_scores_exactly_log2_vocabulary ... ok
+test tests::carry_stream_scheduler_packs_dialogues_and_lr_schedule_exact ... ok
+test tests::strict_e4_and_bar_a_pin_exact ... ok
+test lawful_likelihood::tests::uniform_power_of_two_vocabulary_is_exactly_uniform ... ok
+test lawful_likelihood::tests::order_and_argmax_are_preserved ... ok
+test lawful_likelihood::tests::worst_case_minimum_keeps_one_unit_and_forty_eight_bits ... ok
+test tests::vocab_table_perm_keeps_the_sorted_table_and_balances_the_other ... ok
+test tests::flat_v4_pack_unpack_and_slice_cursors_match_model_exactly ... ok
+test lawful_likelihood::tests::floor_mix_extremes_are_exact_or_refused_never_a_panic ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Compiling arrayref v0.3.9 (/workspace/c448/src/third_party/arrayref)
+   Compiling uor-r4-native-vector v0.1.0 (/workspace/c448/src/crates/uor-r4-native-vector)
+   Compiling cudarc v0.19.10 (/workspace/c448/src/third_party/cudarc-0.19.10)
+   Compiling butterfly-v4 v0.1.0 (/workspace/c448/src/docs/loop/tasks/end-to-end-integration/claude-448/butterfly-v4)
+   Compiling uor-r4-source-interface v0.1.0 (/workspace/c448/src/crates/uor-r4-source-interface)
+   Compiling uor-r4-count-runtime v0.1.0 (/workspace/c448/src/crates/uor-r4-discrete/count-runtime)
+   Compiling blake3 v1.5.0
+   Compiling uor-r4-tokenizer v0.1.0 (/workspace/c448/src/crates/uor-r4-tokenizer)
+   Compiling uor-r4-vision v0.1.0 (/workspace/c448/src/crates/uor-r4-vision)
+   Compiling uor-addr v0.2.0 (/workspace/c448/src/third_party/uor-addr-0.2.0)
+   Compiling uor-r4-integer v0.1.0 (/workspace/c448/src/crates/uor-r4-integer)
+   Compiling uor-r4-core v0.1.0 (/workspace/c448/src/crates/uor-r4-core)
+warning: constant `ASK_CURRENT` is never used
+  --> /workspace/c448/src/crates/uor-r4-core/src/native_geometric/learner/scoped_store.rs:41:7
+   |
+41 | const ASK_CURRENT: usize = 0;
+   |       ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ASK_PREVIOUS` is never used
+  --> /workspace/c448/src/crates/uor-r4-core/src/native_geometric/learner/scoped_store.rs:42:7
+   |
+42 | const ASK_PREVIOUS: usize = 1;
+   |       ^^^^^^^^^^^^
+
+warning: constant `ASK_INITIAL` is never used
+  --> /workspace/c448/src/crates/uor-r4-core/src/native_geometric/learner/scoped_store.rs:43:7
+   |
+43 | const ASK_INITIAL: usize = 2;
+   |       ^^^^^^^^^^^
+
+warning: associated function `from_question_intent` is never used
+  --> /workspace/c448/src/crates/uor-r4-core/src/native_geometric/learner/scoped_store.rs:57:8
+   |
+56 | impl HistoryView {
+   | ---------------- associated function in this implementation
+57 |     fn from_question_intent(intent: usize) -> Option<Self> {
+   |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: `uor-r4-core` (lib) generated 4 warnings
+    Finished `release` profile [optimized] target(s) in 31.53s
+{
+  "arch": "sm_120",
+  "gate1_pure_int_v4": {
+    "cubin_path": "/workspace/claude-448-target/release/build/butterfly-v4-757b61feec86490e/out/butterfly_kernels_v4.sm_120.cubin",
+    "cubin_sha256": "371688fc0a736b16b21bc18625e8cd5f7fc60097b5e6e4e1f4554edcd7bb6d22",
+    "required_kernels": [
+      "bfy_v4_batch_fwd_bwd_kernel",
+      "bfy_v4_adamw_update_kernel",
+      "bfy_v4_eval_records_kernel"
+    ],
+    "missing_ptx_kernels": [],
+    "missing_sass_kernels": [],
+    "ptx_float_hits": 0,
+    "ptx_div_hits": 0,
+    "ptx_mma_hits": 0,
+    "sass_sm120_mov_aliases": 3251,
+    "sass_float_hits": 0,
+    "sass_mma_hits": 0,
+    "static_smem_bytes": {
+      "bfy_v4_eval_records_kernel": 35372,
+      "bfy_v4_adamw_update_kernel": 0,
+      "bfy_v4_batch_fwd_bwd_kernel": 47536
+    },
+    "static_smem_le_48kb": true,
+    "pass": true
+  },
+  "pass": true
+}
+=== Gate 2: Finite GPU-vs-CPU Exact Parity (UORBFY04 D=32/64/256/512/1024 + carry + BOS + 4x-EOS) ===
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+  [finite v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0)
+Gate 2 V4 finite parity PASSED (0 diffs across all 5 configs including D=1024 & carry streaming)
+=== Detected 2 GPU(s); arms: GPU 0 = fb, GPU 1 = fd, batch 170 ===
+ARM_DONE: fb (GPU 0)
+ARM_DONE: fd (GPU 1)
+=== Sealing receipts.sha256 ===
+sealed 22 files
+CLAUDE_448_FULL_COMPLETE: /workspace/uor-r4/runs/20261129-claude-448-full-fb-fd-r2

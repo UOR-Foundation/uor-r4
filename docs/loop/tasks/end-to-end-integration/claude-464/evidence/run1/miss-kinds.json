@@ -1,0 +1,67 @@
+{
+  "what": "fact-reply kinds: exact; a strict prefix of the expected sentence ending mid-word or at a space; the expected sentence plus more text (run_on); other",
+  "rows": [
+    {
+      "arm": "kv-ptr",
+      "set": "S",
+      "kinds": {
+        "cut_at_word_boundary": 3,
+        "exact": 41,
+        "other": 13,
+        "run_on": 7
+      }
+    },
+    {
+      "arm": "kv-ptr",
+      "set": "M",
+      "kinds": {
+        "cut_at_word_boundary": 1,
+        "cut_mid_word": 11,
+        "exact": 17,
+        "other": 32,
+        "run_on": 3
+      }
+    },
+    {
+      "arm": "kv-ptr",
+      "set": "W",
+      "kinds": {
+        "cut_at_word_boundary": 7,
+        "cut_mid_word": 10,
+        "exact": 2,
+        "other": 45
+      }
+    },
+    {
+      "arm": "kv-ptr-adv",
+      "set": "S",
+      "kinds": {
+        "cut_at_word_boundary": 1,
+        "exact": 52,
+        "other": 7,
+        "run_on": 4
+      }
+    },
+    {
+      "arm": "kv-ptr-adv",
+      "set": "M",
+      "kinds": {
+        "cut_at_word_boundary": 1,
+        "cut_mid_word": 7,
+        "exact": 33,
+        "other": 19,
+        "run_on": 4
+      }
+    },
+    {
+      "arm": "kv-ptr-adv",
+      "set": "W",
+      "kinds": {
+        "cut_at_word_boundary": 17,
+        "cut_mid_word": 13,
+        "exact": 8,
+        "other": 26
+      }
+    }
+  ]
+}

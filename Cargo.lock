@@ -2500,6 +2500,7 @@ dependencies = [
  "sha2",
  "uor-r4-count-runtime",
  "uor-r4-native-vector",
+ "uor-r4-reader-runtime",
  "uor-r4-tokenizer",
  "uor-r4-vision",
  "wasm-bindgen",
@@ -2536,6 +2537,12 @@ dependencies = [
 [[package]]
 name = "uor-r4-native-vector"
 version = "0.1.0"
+dependencies = [
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+]
 
 [[package]]
 name = "uor-r4-object-store"
@@ -2567,6 +2574,15 @@ dependencies = [
  "uor-r4-graph-compiler",
  "uor-r4-graph-format",
  "uor-r4-graph-runtime",
+]
+
+[[package]]
+name = "uor-r4-reader-runtime"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]
@@ -2980,6 +2996,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "toml",
+ "uor-r4-harness",
 ]
 
 [[package]]

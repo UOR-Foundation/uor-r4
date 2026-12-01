@@ -1,0 +1,1 @@
+[codex] The 18 predictions locked before inference are part of the [pinned physical run sheet](SHEET.md). The private forecast is on Wick under `codex-4419-invariance-predictions.rADb5qIn`; its manifest is `a266f09d4da6e80c4046bdcfcc3e05f477f8c01ae27e3109e3f93aa6336e692f`.

@@ -1,0 +1,250 @@
+{
+  "schema": "uor-r4.4393-fact-side-admission/1",
+  "roster_rows": 3648,
+  "audited_quartets": 256,
+  "rows_with_fixed_request": 1024,
+  "matched_opposite_eligibility_pairs": 768,
+  "d24_paired_parent_sha256": "b78c4ddc9dfca0b0c0f7f6fcab84ad6c09bdcb3c9c404a817dda7fa2548b3c33",
+  "d24_paired_parent_delimiters": [
+    16,
+    28
+  ],
+  "by_provenance": {
+    "denied": {
+      "rows": 256,
+      "disposition": {
+        "present_unique_admitted": 256
+      },
+      "unique_exact_id_occurrence": 256,
+      "unique_exact_after_parent_delimiter": 256,
+      "unique_admitted": 256,
+      "unique_admitted_after_parent_delimiter": 256,
+      "observed_preceding_ids": {
+        "16": 256
+      }
+    },
+    "direct": {
+      "rows": 256,
+      "disposition": {
+        "present_unique_admitted": 256
+      },
+      "unique_exact_id_occurrence": 256,
+      "unique_exact_after_parent_delimiter": 256,
+      "unique_admitted": 256,
+      "unique_admitted_after_parent_delimiter": 256,
+      "observed_preceding_ids": {
+        "16": 256
+      }
+    },
+    "missing": {
+      "rows": 256,
+      "disposition": {
+        "missing_fact": 256
+      },
+      "unique_exact_id_occurrence": 0,
+      "unique_exact_after_parent_delimiter": 0,
+      "unique_admitted": 0,
+      "unique_admitted_after_parent_delimiter": 0,
+      "observed_preceding_ids": {}
+    },
+    "unendorsed_quote": {
+      "rows": 256,
+      "disposition": {
+        "present_no_exact_name_ids": 256
+      },
+      "unique_exact_id_occurrence": 0,
+      "unique_exact_after_parent_delimiter": 0,
+      "unique_admitted": 0,
+      "unique_admitted_after_parent_delimiter": 0,
+      "observed_preceding_ids": {}
+    }
+  },
+  "comparisons": {
+    "denied_vs_unendorsed_quote": {
+      "matched_pairs": 256,
+      "fact_disposition_pairs": {
+        "present_unique_admitted / present_no_exact_name_ids": 256
+      },
+      "among_both_admitted": {
+        "pairs": 0,
+        "positional_differ": 0,
+        "positional_equal": 0,
+        "identity_differ": 0,
+        "identity_equal": 0
+      },
+      "among_both_admitted_after_parent_delimiter": {
+        "pairs": 0,
+        "positional_differ": 0,
+        "positional_equal": 0,
+        "identity_differ": 0,
+        "identity_equal": 0
+      }
+    },
+    "direct_vs_denied": {
+      "matched_pairs": 256,
+      "fact_disposition_pairs": {
+        "present_unique_admitted / present_unique_admitted": 256
+      },
+      "among_both_admitted": {
+        "pairs": 256,
+        "positional_differ": 256,
+        "positional_equal": 0,
+        "identity_differ": 256,
+        "identity_equal": 0
+      },
+      "among_both_admitted_after_parent_delimiter": {
+        "pairs": 256,
+        "positional_differ": 256,
+        "positional_equal": 0,
+        "identity_differ": 256,
+        "identity_equal": 0
+      }
+    },
+    "direct_vs_missing": {
+      "matched_pairs": 256,
+      "fact_disposition_pairs": {
+        "present_unique_admitted / missing_fact": 256
+      },
+      "among_both_admitted": {
+        "pairs": 0,
+        "positional_differ": 0,
+        "positional_equal": 0,
+        "identity_differ": 0,
+        "identity_equal": 0
+      },
+      "among_both_admitted_after_parent_delimiter": {
+        "pairs": 0,
+        "positional_differ": 0,
+        "positional_equal": 0,
+        "identity_differ": 0,
+        "identity_equal": 0
+      }
+    },
+    "direct_vs_unendorsed_quote": {
+      "matched_pairs": 256,
+      "fact_disposition_pairs": {
+        "present_unique_admitted / present_no_exact_name_ids": 256
+      },
+      "among_both_admitted": {
+        "pairs": 0,
+        "positional_differ": 0,
+        "positional_equal": 0,
+        "identity_differ": 0,
+        "identity_equal": 0
+      },
+      "among_both_admitted_after_parent_delimiter": {
+        "pairs": 0,
+        "positional_differ": 0,
+        "positional_equal": 0,
+        "identity_differ": 0,
+        "identity_equal": 0
+      }
+    }
+  },
+  "first_witness_by_provenance_and_disposition": [
+    {
+      "index": 1,
+      "status": "denied",
+      "focal": "Alice",
+      "name_ids": [
+        2849,
+        552
+      ],
+      "fact_span": [
+        9,
+        16
+      ],
+      "disposition": "present_unique_admitted",
+      "exact_ranges": [
+        [
+          9,
+          11
+        ]
+      ],
+      "exact_candidate_counts": [
+        1
+      ],
+      "preceding_ids": [
+        16
+      ],
+      "after_parent_delimiter": [
+        true
+      ]
+    },
+    {
+      "index": 0,
+      "status": "direct",
+      "focal": "Alice",
+      "name_ids": [
+        2849,
+        552
+      ],
+      "fact_span": [
+        9,
+        15
+      ],
+      "disposition": "present_unique_admitted",
+      "exact_ranges": [
+        [
+          9,
+          11
+        ]
+      ],
+      "exact_candidate_counts": [
+        1
+      ],
+      "preceding_ids": [
+        16
+      ],
+      "after_parent_delimiter": [
+        true
+      ]
+    },
+    {
+      "index": 3,
+      "status": "missing",
+      "focal": "Alice",
+      "name_ids": [
+        2849,
+        552
+      ],
+      "fact_span": null,
+      "disposition": "missing_fact",
+      "exact_ranges": [],
+      "exact_candidate_counts": [],
+      "preceding_ids": [],
+      "after_parent_delimiter": []
+    },
+    {
+      "index": 2,
+      "status": "unendorsed_quote",
+      "focal": "Alice",
+      "name_ids": [
+        2849,
+        552
+      ],
+      "fact_span": [
+        9,
+        43
+      ],
+      "disposition": "present_no_exact_name_ids",
+      "exact_ranges": [],
+      "exact_candidate_counts": [],
+      "preceding_ids": [],
+      "after_parent_delimiter": []
+    }
+  ],
+  "first_witness_by_comparison_with_both_admitted": [
+    {
+      "comparison": "direct_vs_denied",
+      "left": 0,
+      "right": 1,
+      "left_disposition": "present_unique_admitted",
+      "right_disposition": "present_unique_admitted",
+      "both_admitted": true,
+      "both_admitted_after_delimiter": true,
+      "positional_differ": true,
+      "identity_differ": true
+    }
+  ]
+}

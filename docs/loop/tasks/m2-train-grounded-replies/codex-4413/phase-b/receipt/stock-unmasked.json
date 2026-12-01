@@ -1,0 +1,55 @@
+{
+  "schema": "uor-r4.real-kv-fitter/2",
+  "go_sha256": "b7174e025eaff0ff9cfc3103d4074fce148d100e7a2e5ec74ba07c57f47b731d",
+  "fit_sha256": "3083ee67bb07d247c22dca7f94ec75a623cc1fa2a91fdaf49dc7fd0812fafde3",
+  "binary_sha256": "463b8c022a162b45c07b2a327c01c9b9dd4617385337b9914e6b82641ed46fa9",
+  "parent_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "device_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "plan": "stock-unmasked",
+  "optimizer": "write",
+  "packet_members_sha256": "da32842570930d568c26a83349baf61d96001840583041dd0adbb3de722f95a5",
+  "steps": 128,
+  "supervised_ids": 3072,
+  "backward_passes": 128,
+  "changed_key_value_query_diag_shear": [
+    1023,
+    4094,
+    1022,
+    5118,
+    0,
+    0
+  ],
+  "protected_weights_sha256": "d6e285be142de51bdcd9e0141c163db08382d9a40c910249ef913f1b95f33642",
+  "protected_m_sha256": "74fe1c3ff55bd238645fc6ee5d72b0ad6f0d4a5748889bad352eb8d2c36b6c20",
+  "protected_v_sha256": "a414d2d7daeaddaa52a9ba3394c60143f9904706c8382be3d5d587c68433e519",
+  "init": {
+    "weight": [
+      "a740158d48bf2e9926c29bd69aec336f1b2365acf7d92d19a36ee5403c8e8f47",
+      "52d1a1779950035545c196c287dab54eb0b16e28d812419e9a7b34a7f6055ba9"
+    ],
+    "m": [
+      "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3",
+      "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3"
+    ],
+    "v": [
+      "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+      "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606"
+    ]
+  },
+  "final_state": {
+    "weight": [
+      "106a0b80f60dd6f7b049d4db58b7c4419e72d2feffdd8d36806c35d15fb914e2",
+      "8fba33994adbab887aa23dd60474d3a5bd70bc6b076eaab3956f87b72c631351"
+    ],
+    "m": [
+      "8856f3455e90d79cce18f0d3df9e9197c0122038f1040f3cd15e04389455e657",
+      "f118c2b623a6695a12d3c71b1160cd2dc15cfa0c709f41439c6a52406f535f79"
+    ],
+    "v": [
+      "ae5b056a8a70e4346cae75131146fde251ea0a7f58183a7d733deba7a5eea7c1",
+      "ba3882bbd8c2243cbd5ccabfa4a1362d9ec7dab78c767d7406a8222131028373"
+    ]
+  },
+  "checkpoint_sha256": "2ad99993e917b8a28ebc71486b3be5d824e66d2ad27cb9297d60aebccc9de1b5",
+  "step_ledger_sha256": "81258c7a3c17439a6c6bfd63c847e4d44ff9b217eeb846ecdbe6336a88cd69eb"
+}

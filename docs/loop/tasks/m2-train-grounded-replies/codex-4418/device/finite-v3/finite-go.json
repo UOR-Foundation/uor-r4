@@ -1,0 +1,16 @@
+{
+  "schema": "uor-r4.4418-source-writer-finite-go/1",
+  "decision": "GO",
+  "author": "codex",
+  "issued_by": "codex",
+  "gpu_uuid_hex": "673377324b39416013849dd0c4730815",
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-finite-pod63229579-v3",
+  "stage_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-device-v3.mkdHxekE/members.sha256",
+    "sha256": "fe86f27da3330be9464934bff94975a38064fefb19db399908efb1f93b8f4d7f"
+  },
+  "p4": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+    "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  }
+}

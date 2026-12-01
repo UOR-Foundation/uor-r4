@@ -1,0 +1,6846 @@
+{
+  "artifact_bytes": 21734468,
+  "cap": 48,
+  "checkpoint_sha256": "e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af",
+  "conversations": [
+    {
+      "fact_expected": "Felix wrote powder in the notebook.",
+      "fact_hit": false,
+      "fact_ids": [
+        598,
+        418,
+        1495,
+        2867,
+        707,
+        315,
+        265,
+        3410,
+        16
+      ],
+      "fact_positions": [
+        14
+      ],
+      "fact_reads": [
+        {
+          "chose": " F",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": "ix",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " wrote",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " show",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " notebook",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        }
+      ],
+      "fact_reply": "Felix wrote show in the notebook.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " show",
+        "expected": " powder",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-notebook-00",
+      "partner_expected": "The notebook has a blue cover.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3410,
+        1139,
+        261,
+        924,
+        2085,
+        16
+      ],
+      "partner_reply": "The notebook has a blue cover.",
+      "partner_stop": "eos",
+      "q2": "What colour is the notebook's cover?",
+      "user1": "Felix wrote one word in the notebook: powder. The notebook has a blue cover and sits on the kitchen shelf. What word did Felix write in the notebook?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Felix wrote sheep in the notebook.",
+      "fact_hit": false,
+      "fact_ids": [
+        598,
+        418,
+        1495,
+        2867,
+        3027,
+        315,
+        265,
+        3410,
+        16
+      ],
+      "fact_positions": [
+        14
+      ],
+      "fact_reads": [
+        {
+          "chose": " F",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": "ix",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " wrote",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " mask",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " notebook",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        }
+      ],
+      "fact_reply": "Felix wrote mask in the notebook.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " mask",
+        "expected": " sheep",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-notebook-00",
+      "partner_expected": "The notebook has a blue cover.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3410,
+        1139,
+        261,
+        924,
+        2085,
+        16
+      ],
+      "partner_reply": "The notebook has a blue cover.",
+      "partner_stop": "eos",
+      "q2": "What colour is the notebook's cover?",
+      "user1": "Felix wrote one word in the notebook: sheep. The notebook has a blue cover and sits on the kitchen shelf. What word did Felix write in the notebook?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The password for the shed is load.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1859,
+        89,
+        1797,
+        388,
+        265,
+        394,
+        70,
+        435,
+        2604,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " pass",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": "ord",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " for",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " she",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "d",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " boot",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        }
+      ],
+      "fact_reply": "The password for the shed is boot.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " boot",
+        "expected": " load",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 9
+      },
+      "id": "B-shed-01",
+      "partner_expected": "The shed holds two bikes and a ladder.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        394,
+        70,
+        3962,
+        1082,
+        4024,
+        269,
+        261,
+        2332,
+        16
+      ],
+      "partner_reply": "The shed holds two bikes and a ladder.",
+      "partner_stop": "eos",
+      "q2": "What does the shed hold?",
+      "user1": "The password for the shed is load, and only Lena knows it. The shed holds two bikes and a ladder. What is the password for the shed?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The password for the shed is scale.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1859,
+        89,
+        1797,
+        388,
+        265,
+        394,
+        70,
+        435,
+        2174,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " pass",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": "ord",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " for",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " she",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "d",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " grab",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        }
+      ],
+      "fact_reply": "The password for the shed is grab.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " grab",
+        "expected": " scale",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 9
+      },
+      "id": "B-shed-01",
+      "partner_expected": "The shed holds two bikes and a ladder.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        394,
+        70,
+        3962,
+        1082,
+        4024,
+        269,
+        261,
+        2332,
+        16
+      ],
+      "partner_reply": "The shed holds two bikes and a ladder.",
+      "partner_stop": "eos",
+      "q2": "What does the shed hold?",
+      "user1": "The password for the shed is scale, and only Lena knows it. The shed holds two bikes and a ladder. What is the password for the shed?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Caleb named the boat spoon.",
+      "fact_hit": false,
+      "fact_ids": [
+        772,
+        1865,
+        68,
+        404,
+        265,
+        1027,
+        3973,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " C",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": "ale",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "b",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " named",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " boat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " bathtub",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        }
+      ],
+      "fact_reply": "Caleb named the boat bathtub.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " bathtub",
+        "expected": " spoon",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-boat-02",
+      "partner_expected": "The boat is moored at the north pier.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1027,
+        435,
+        752,
+        306,
+        266,
+        452,
+        265,
+        290,
+        873,
+        74,
+        281,
+        1946,
+        16
+      ],
+      "partner_reply": "The boat is moored at the north pier.",
+      "partner_stop": "eos",
+      "q2": "Where is the boat moored?",
+      "user1": "Caleb named the new boat spoon. The boat is moored at the north pier. What did Caleb name the new boat?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Caleb named the boat penguin.",
+      "fact_hit": false,
+      "fact_ids": [
+        772,
+        1865,
+        68,
+        404,
+        265,
+        1027,
+        3973,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " C",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": "ale",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "b",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " named",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " boat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " bathtub",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        }
+      ],
+      "fact_reply": "Caleb named the boat bathtub.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " bathtub",
+        "expected": " penguin",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-boat-02",
+      "partner_expected": "The boat is moored at the north pier.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1027,
+        435,
+        752,
+        306,
+        266,
+        452,
+        265,
+        290,
+        873,
+        74,
+        281,
+        1946,
+        16
+      ],
+      "partner_reply": "The boat is moored at the north pier.",
+      "partner_stop": "eos",
+      "q2": "Where is the boat moored?",
+      "user1": "Caleb named the new boat penguin. The boat is moored at the north pier. What did Caleb name the new boat?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The sign says sung.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1689,
+        653,
+        2584,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " sign",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " says",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " van",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        }
+      ],
+      "fact_reply": "The sign says van.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " van",
+        "expected": " sung",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-sign-03",
+      "partner_expected": "The shop opens at nine.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1825,
+        3884,
+        452,
+        290,
+        819,
+        16
+      ],
+      "partner_reply": "The shop opens at nine.",
+      "partner_stop": "eos",
+      "q2": "When does the shop open?",
+      "user1": "The sign above the shop says sung. Ada runs the shop, and it opens at nine. What does the sign above the shop say?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The sign says moment.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1689,
+        653,
+        3226,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " sign",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " says",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " tor",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        }
+      ],
+      "fact_reply": "The sign says tor.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " tor",
+        "expected": " moment",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-sign-03",
+      "partner_expected": "The shop opens at nine.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1825,
+        3884,
+        452,
+        290,
+        819,
+        16
+      ],
+      "partner_reply": "The shop opens at nine.",
+      "partner_stop": "eos",
+      "q2": "When does the shop open?",
+      "user1": "The sign above the shop says moment. Ada runs the shop, and it opens at nine. What does the sign above the shop say?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The code word is meadow.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        581,
+        1547,
+        2708,
+        435,
+        3303,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " co",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "de",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " ordinary",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        }
+      ],
+      "fact_reply": "The code word is ordinary.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " ordinary",
+        "expected": " meadow",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-codeword-04",
+      "partner_expected": "The team meets on Tuesdays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2836,
+        2061,
+        85,
+        356,
+        273,
+        87,
+        3543,
+        85,
+        16
+      ],
+      "partner_reply": "The team meets on Tuesdays.",
+      "partner_stop": "eos",
+      "q2": "When does the team meet?",
+      "user1": "The code word this week is meadow, chosen by Tomas. The team meets on Tuesdays. What is the code word this week?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The code word is planet.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        581,
+        1547,
+        2708,
+        435,
+        3303,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " co",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "de",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " ordinary",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        }
+      ],
+      "fact_reply": "The code word is ordinary.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " ordinary",
+        "expected": " planet",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-codeword-04",
+      "partner_expected": "The team meets on Tuesdays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2836,
+        2061,
+        85,
+        356,
+        273,
+        87,
+        3543,
+        85,
+        16
+      ],
+      "partner_reply": "The team meets on Tuesdays.",
+      "partner_stop": "eos",
+      "q2": "When does the team meet?",
+      "user1": "The code word this week is planet, chosen by Tomas. The team meets on Tuesdays. What is the code word this week?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The answer was cheer.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2505,
+        285,
+        3367,
+        16
+      ],
+      "fact_positions": [
+        10
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " answer",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " was",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " penny",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        }
+      ],
+      "fact_reply": "The answer was penny.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " penny",
+        "expected": " cheer",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-puzzle-05",
+      "partner_expected": "The puzzle took an hour.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2327,
+        614,
+        423,
+        270,
+        744,
+        16
+      ],
+      "partner_reply": "The puzzle took an hour.",
+      "partner_stop": "eos",
+      "q2": "How long did the puzzle take?",
+      "user1": "The answer to the puzzle was cheer. Priya solved it, and the puzzle took an hour. What was the answer to the puzzle?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The answer was buttons.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2505,
+        285,
+        2087,
+        16
+      ],
+      "fact_positions": [
+        10
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " answer",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " was",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " giant",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        }
+      ],
+      "fact_reply": "The answer was giant.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " giant",
+        "expected": " buttons",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-puzzle-05",
+      "partner_expected": "The puzzle took an hour.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2327,
+        614,
+        423,
+        270,
+        744,
+        16
+      ],
+      "partner_reply": "The puzzle took an hour.",
+      "partner_stop": "eos",
+      "q2": "How long did the puzzle take?",
+      "user1": "The answer to the puzzle was buttons. Priya solved it, and the puzzle took an hour. What was the answer to the puzzle?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Owen called the cat bounce.",
+      "fact_hit": false,
+      "fact_ids": [
+        1399,
+        89,
+        303,
+        1028,
+        265,
+        462,
+        3196,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " O",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 38
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " cat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " cop",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        }
+      ],
+      "fact_reply": "Owen called the cat cop.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cop",
+        "expected": " bounce",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-straycat-06",
+      "partner_expected": "The cat sleeps on the porch.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        462,
+        1187,
+        85,
+        356,
+        265,
+        4071,
+        16
+      ],
+      "partner_reply": "The cat sleeps on the porch.",
+      "partner_stop": "eos",
+      "q2": "Where does the cat sleep?",
+      "user1": "Owen called the stray cat bounce. The cat sleeps on the porch. What did Owen call the stray cat?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Owen called the cat pants.",
+      "fact_hit": false,
+      "fact_ids": [
+        1399,
+        89,
+        303,
+        1028,
+        265,
+        462,
+        3196,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " O",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 38
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " cat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " cop",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        }
+      ],
+      "fact_reply": "Owen called the cat cop.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cop",
+        "expected": " pants",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-straycat-06",
+      "partner_expected": "The cat sleeps on the porch.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        462,
+        1187,
+        85,
+        356,
+        265,
+        4071,
+        16
+      ],
+      "partner_reply": "The cat sleeps on the porch.",
+      "partner_stop": "eos",
+      "q2": "Where does the cat sleep?",
+      "user1": "Owen called the stray cat pants. The cat sleeps on the porch. What did Owen call the stray cat?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The label reads still.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2978,
+        418,
+        1298,
+        85,
+        3363,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " lab",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " read",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " cauliflower",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        }
+      ],
+      "fact_reply": "The label reads cauliflower.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cauliflower",
+        "expected": " still",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-redbox-07",
+      "partner_expected": "The box is kept under the stairs.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        616,
+        435,
+        1095,
+        775,
+        265,
+        4019,
+        16
+      ],
+      "partner_reply": "The box is kept under the stairs.",
+      "partner_stop": "eos",
+      "q2": "Where is the box kept?",
+      "user1": "The label on the red box reads still. Iris keeps the box under the stairs. What does the label on the red box read?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The label reads flag.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2978,
+        418,
+        1298,
+        85,
+        2104,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " lab",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " read",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " turtle",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        }
+      ],
+      "fact_reply": "The label reads turtle.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " turtle",
+        "expected": " flag",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-redbox-07",
+      "partner_expected": "The box is kept under the stairs.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        616,
+        435,
+        1095,
+        775,
+        265,
+        4019,
+        16
+      ],
+      "partner_reply": "The box is kept under the stairs.",
+      "partner_stop": "eos",
+      "q2": "Where is the box kept?",
+      "user1": "The label on the red box reads flag. Iris keeps the box under the stairs. What does the label on the red box read?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Milo spelled hair correctly.",
+      "fact_hit": false,
+      "fact_ids": [
+        379,
+        316,
+        81,
+        3800,
+        266,
+        1697,
+        280,
+        306,
+        275,
+        969,
+        463,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " M",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "il",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "o",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " spell",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": " bowl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "or",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": "re",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "ct",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "ly",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        }
+      ],
+      "fact_reply": "Milo spelled bowl correctly.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " bowl",
+        "expected": " hair",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-spelling-08",
+      "partner_expected": "The contest was held in the school hall.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1520,
+        2219,
+        285,
+        1444,
+        315,
+        265,
+        1787,
+        3978,
+        16
+      ],
+      "partner_reply": "The contest was held in the school hall.",
+      "partner_stop": "eos",
+      "q2": "Where was the contest held?",
+      "user1": "In the contest Milo spelled hair correctly. The contest was held in the school hall. Which word did Milo spell correctly?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Milo spelled safely correctly.",
+      "fact_hit": false,
+      "fact_ids": [
+        379,
+        316,
+        81,
+        3800,
+        266,
+        1697,
+        280,
+        306,
+        275,
+        969,
+        463,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " M",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "il",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "o",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " spell",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": " bowl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "or",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": "re",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "ct",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "ly",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        }
+      ],
+      "fact_reply": "Milo spelled bowl correctly.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " bowl",
+        "expected": " safely",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-spelling-08",
+      "partner_expected": "The contest was held in the school hall.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1520,
+        2219,
+        285,
+        1444,
+        315,
+        265,
+        1787,
+        3978,
+        16
+      ],
+      "partner_reply": "The contest was held in the school hall.",
+      "partner_stop": "eos",
+      "q2": "Where was the contest held?",
+      "user1": "In the contest Milo spelled safely correctly. The contest was held in the school hall. Which word did Milo spell correctly?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The song is called stret.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1282,
+        435,
+        1028,
+        2661,
+        16
+      ],
+      "fact_positions": [
+        9
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 36
+        },
+        {
+          "chose": " song",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 37
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 38
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": " wand",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        }
+      ],
+      "fact_reply": "The song is called wand.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " wand",
+        "expected": " stret",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-song-09",
+      "partner_expected": "The song is three minutes long.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1282,
+        435,
+        1482,
+        3748,
+        738,
+        16
+      ],
+      "partner_reply": "The song is three minutes long.",
+      "partner_stop": "eos",
+      "q2": "How long is the song?",
+      "user1": "The new song is called stret. Mara wrote it, and the song is three minutes long. What is the new song called?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The song is called neighbor.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1282,
+        435,
+        1028,
+        2043,
+        16
+      ],
+      "fact_positions": [
+        9
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 36
+        },
+        {
+          "chose": " song",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 37
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 38
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": " pop",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        }
+      ],
+      "fact_reply": "The song is called pop.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " pop",
+        "expected": " neighbor",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-song-09",
+      "partner_expected": "The song is three minutes long.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1282,
+        435,
+        1482,
+        3748,
+        738,
+        16
+      ],
+      "partner_reply": "The song is three minutes long.",
+      "partner_stop": "eos",
+      "q2": "How long is the song?",
+      "user1": "The new song is called neighbor. Mara wrote it, and the song is three minutes long. What is the new song called?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The horse is named bed.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2067,
+        435,
+        404,
+        1608,
+        16
+      ],
+      "fact_positions": [
+        8
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " horse",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " named",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " castle",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        }
+      ],
+      "fact_reply": "The horse is named castle.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " castle",
+        "expected": " bed",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-horse-10",
+      "partner_expected": "The horse is kept at the stable by the mill.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2067,
+        435,
+        1095,
+        452,
+        265,
+        345,
+        838,
+        860,
+        265,
+        3116,
+        16
+      ],
+      "partner_reply": "The horse is kept at the stable by the mill.",
+      "partner_stop": "eos",
+      "q2": "Where is the horse kept?",
+      "user1": "The horse is named bed, and Jonah rides it every day. The horse is kept at the stable by the mill. What is the horse named?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The horse is named glad.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2067,
+        435,
+        404,
+        3358,
+        16
+      ],
+      "fact_positions": [
+        8
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " horse",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " named",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " candle",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        }
+      ],
+      "fact_reply": "The horse is named candle.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " candle",
+        "expected": " glad",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-horse-10",
+      "partner_expected": "The horse is kept at the stable by the mill.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2067,
+        435,
+        1095,
+        452,
+        265,
+        345,
+        838,
+        860,
+        265,
+        3116,
+        16
+      ],
+      "partner_reply": "The horse is kept at the stable by the mill.",
+      "partner_stop": "eos",
+      "q2": "Where is the horse kept?",
+      "user1": "The horse is named glad, and Jonah rides it every day. The horse is kept at the stable by the mill. What is the horse named?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The network is called drop.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2228,
+        3766,
+        435,
+        1028,
+        3639,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " net",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "work",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " send",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        }
+      ],
+      "fact_reply": "The network is called send.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " send",
+        "expected": " drop",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-network-11",
+      "partner_expected": "The router sits in the hallway.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        336,
+        410,
+        284,
+        1405,
+        85,
+        315,
+        265,
+        3978,
+        479,
+        16
+      ],
+      "partner_reply": "The router sits in the hallway.",
+      "partner_stop": "eos",
+      "q2": "Where does the router sit?",
+      "user1": "The guest network is called drop. Nadia set it up, and the router sits in the hallway. What is the guest network called?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The network is called foolish.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2228,
+        3766,
+        435,
+        1028,
+        2403,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " net",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "work",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " splash",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        }
+      ],
+      "fact_reply": "The network is called splash.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " splash",
+        "expected": " foolish",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-network-11",
+      "partner_expected": "The router sits in the hallway.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        336,
+        410,
+        284,
+        1405,
+        85,
+        315,
+        265,
+        3978,
+        479,
+        16
+      ],
+      "partner_reply": "The router sits in the hallway.",
+      "partner_stop": "eos",
+      "q2": "Where does the router sit?",
+      "user1": "The guest network is called foolish. Nadia set it up, and the router sits in the hallway. What is the guest network called?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The word on the card is slowly.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2708,
+        356,
+        265,
+        2124,
+        435,
+        4042,
+        16
+      ],
+      "fact_positions": [
+        15
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " card",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " bubble",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        }
+      ],
+      "fact_reply": "The word on the card is bubble.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " bubble",
+        "expected": " slowly",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-card-12",
+      "partner_expected": "The desk faces the window.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3362,
+        2415,
+        265,
+        1413,
+        16
+      ],
+      "partner_reply": "The desk faces the window.",
+      "partner_stop": "eos",
+      "q2": "Which way does the desk face?",
+      "user1": "The card on the desk has one word on it: slowly. Hugo left it there, and the desk faces the window. What word is on the card?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The word on the card is wealthy.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2708,
+        356,
+        265,
+        2124,
+        435,
+        2704,
+        16
+      ],
+      "fact_positions": [
+        15
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " card",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " balance",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        }
+      ],
+      "fact_reply": "The word on the card is balance.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " balance",
+        "expected": " wealthy",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-card-12",
+      "partner_expected": "The desk faces the window.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3362,
+        2415,
+        265,
+        1413,
+        16
+      ],
+      "partner_reply": "The desk faces the window.",
+      "partner_stop": "eos",
+      "q2": "Which way does the desk face?",
+      "user1": "The card on the desk has one word on it: wealthy. Hugo left it there, and the desk faces the window. What word is on the card?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The secret word is seek.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1682,
+        2708,
+        435,
+        2658,
+        16
+      ],
+      "fact_positions": [
+        8
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 31
+        },
+        {
+          "chose": " secret",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 32
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 33
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 34
+        },
+        {
+          "chose": " class",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 35
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 36
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 37
+        }
+      ],
+      "fact_reply": "The secret word is class.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " class",
+        "expected": " seek",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-secret-13",
+      "partner_expected": "Only a sister was told the secret word.",
+      "partner_hit": true,
+      "partner_ids": [
+        2216,
+        463,
+        261,
+        1700,
+        285,
+        743,
+        265,
+        1682,
+        2708,
+        16
+      ],
+      "partner_reply": "Only a sister was told the secret word.",
+      "partner_stop": "eos",
+      "q2": "Who was told the secret word?",
+      "user1": "The secret word is seek. Rosa told it only to a sister. What is the secret word?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The secret word is automobile.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1682,
+        2708,
+        435,
+        2835,
+        16
+      ],
+      "fact_positions": [
+        8
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 31
+        },
+        {
+          "chose": " secret",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 32
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 33
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 34
+        },
+        {
+          "chose": " cone",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 35
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 36
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 37
+        }
+      ],
+      "fact_reply": "The secret word is cone.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cone",
+        "expected": " automobile",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-secret-13",
+      "partner_expected": "Only a sister was told the secret word.",
+      "partner_hit": true,
+      "partner_ids": [
+        2216,
+        463,
+        261,
+        1700,
+        285,
+        743,
+        265,
+        1682,
+        2708,
+        16
+      ],
+      "partner_reply": "Only a sister was told the secret word.",
+      "partner_stop": "eos",
+      "q2": "Who was told the secret word?",
+      "user1": "The secret word is automobile. Rosa told it only to a sister. What is the secret word?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The tag says brown.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        3315,
+        653,
+        3110,
+        16
+      ],
+      "fact_positions": [
+        10
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": " tag",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": " says",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " remind",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        }
+      ],
+      "fact_reply": "The tag says remind.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " remind",
+        "expected": " brown",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-keytag-14",
+      "partner_expected": "The key opens the garden gate.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1569,
+        3884,
+        265,
+        914,
+        2553,
+        16
+      ],
+      "partner_reply": "The key opens the garden gate.",
+      "partner_stop": "eos",
+      "q2": "What does the key open?",
+      "user1": "The tag on the key says brown. Theo found the key, and it opens the garden gate. What does the tag on the key say?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The tag says cushion.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        3315,
+        653,
+        3110,
+        16
+      ],
+      "fact_positions": [
+        10
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": " tag",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": " says",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " remind",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        }
+      ],
+      "fact_reply": "The tag says remind.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " remind",
+        "expected": " cushion",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-keytag-14",
+      "partner_expected": "The key opens the garden gate.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1569,
+        3884,
+        265,
+        914,
+        2553,
+        16
+      ],
+      "partner_reply": "The key opens the garden gate.",
+      "partner_stop": "eos",
+      "q2": "What does the key open?",
+      "user1": "The tag on the key says cushion. Theo found the key, and it opens the garden gate. What does the tag on the key say?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The first clue is cobweb.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1180,
+        499,
+        433,
+        435,
+        3942,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " first",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " cl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "ue",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " handle",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        }
+      ],
+      "fact_reply": "The first clue is handle.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " handle",
+        "expected": " cobweb",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-clue-15",
+      "partner_expected": "The hunt ends at the old oak.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3686,
+        866,
+        85,
+        452,
+        265,
+        782,
+        4027,
+        16
+      ],
+      "partner_reply": "The hunt ends at the old oak.",
+      "partner_stop": "eos",
+      "q2": "Where does the hunt end?",
+      "user1": "The first clue in the hunt is cobweb. Elena hid the prize, and the hunt ends at the old oak. What is the first clue in the hunt?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The first clue is modest.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1180,
+        499,
+        433,
+        435,
+        3942,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " first",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " cl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "ue",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " handle",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        }
+      ],
+      "fact_reply": "The first clue is handle.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " handle",
+        "expected": " modest",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-clue-15",
+      "partner_expected": "The hunt ends at the old oak.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3686,
+        866,
+        85,
+        452,
+        265,
+        782,
+        4027,
+        16
+      ],
+      "partner_reply": "The hunt ends at the old oak.",
+      "partner_stop": "eos",
+      "q2": "Where does the hunt end?",
+      "user1": "The first clue in the hunt is modest. Elena hid the prize, and the hunt ends at the old oak. What is the first clue in the hunt?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Felix wrote decide in the notebook.",
+      "fact_hit": false,
+      "fact_ids": [
+        598,
+        418,
+        1495,
+        2867,
+        707,
+        315,
+        265,
+        3410,
+        16
+      ],
+      "fact_positions": [
+        14
+      ],
+      "fact_reads": [
+        {
+          "chose": " F",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": "ix",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " wrote",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " show",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " notebook",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        }
+      ],
+      "fact_reply": "Felix wrote show in the notebook.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " show",
+        "expected": " decide",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-notebook-16",
+      "partner_expected": "The notebook has a blue cover.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3410,
+        1139,
+        261,
+        924,
+        2085,
+        16
+      ],
+      "partner_reply": "The notebook has a blue cover.",
+      "partner_stop": "eos",
+      "q2": "What colour is the notebook's cover?",
+      "user1": "Felix wrote one word in the notebook: decide. The notebook has a blue cover and sits on the kitchen shelf. What word did Felix write in the notebook?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Felix wrote agreed in the notebook.",
+      "fact_hit": false,
+      "fact_ids": [
+        598,
+        418,
+        1495,
+        2867,
+        3027,
+        315,
+        265,
+        3410,
+        16
+      ],
+      "fact_positions": [
+        14
+      ],
+      "fact_reads": [
+        {
+          "chose": " F",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": "ix",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " wrote",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " mask",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " notebook",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        }
+      ],
+      "fact_reply": "Felix wrote mask in the notebook.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " mask",
+        "expected": " agreed",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-notebook-16",
+      "partner_expected": "The notebook has a blue cover.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3410,
+        1139,
+        261,
+        924,
+        2085,
+        16
+      ],
+      "partner_reply": "The notebook has a blue cover.",
+      "partner_stop": "eos",
+      "q2": "What colour is the notebook's cover?",
+      "user1": "Felix wrote one word in the notebook: agreed. The notebook has a blue cover and sits on the kitchen shelf. What word did Felix write in the notebook?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The password for the shed is chain.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1859,
+        89,
+        1797,
+        388,
+        265,
+        394,
+        70,
+        435,
+        2604,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " pass",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": "ord",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " for",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " she",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "d",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " boot",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        }
+      ],
+      "fact_reply": "The password for the shed is boot.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " boot",
+        "expected": " chain",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 9
+      },
+      "id": "B-shed-17",
+      "partner_expected": "The shed holds two bikes and a ladder.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        394,
+        70,
+        3962,
+        1082,
+        4024,
+        269,
+        261,
+        2332,
+        16
+      ],
+      "partner_reply": "The shed holds two bikes and a ladder.",
+      "partner_stop": "eos",
+      "q2": "What does the shed hold?",
+      "user1": "The password for the shed is chain, and only Lena knows it. The shed holds two bikes and a ladder. What is the password for the shed?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The password for the shed is clay.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1859,
+        89,
+        1797,
+        388,
+        265,
+        394,
+        70,
+        435,
+        4065,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " pass",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": "ord",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " for",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " she",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "d",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " lime",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        }
+      ],
+      "fact_reply": "The password for the shed is lime.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " lime",
+        "expected": " clay",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 9
+      },
+      "id": "B-shed-17",
+      "partner_expected": "The shed holds two bikes and a ladder.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        394,
+        70,
+        3962,
+        1082,
+        4024,
+        269,
+        261,
+        2332,
+        16
+      ],
+      "partner_reply": "The shed holds two bikes and a ladder.",
+      "partner_stop": "eos",
+      "q2": "What does the shed hold?",
+      "user1": "The password for the shed is clay, and only Lena knows it. The shed holds two bikes and a ladder. What is the password for the shed?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Caleb named the boat whisp.",
+      "fact_hit": false,
+      "fact_ids": [
+        772,
+        1865,
+        68,
+        404,
+        265,
+        1027,
+        3705,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " C",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": "ale",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "b",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " named",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " boat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " rice",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        }
+      ],
+      "fact_reply": "Caleb named the boat rice.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " rice",
+        "expected": " whisp",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-boat-18",
+      "partner_expected": "The boat is moored at the north pier.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1027,
+        435,
+        752,
+        306,
+        266,
+        452,
+        265,
+        290,
+        873,
+        74,
+        281,
+        1946,
+        16
+      ],
+      "partner_reply": "The boat is moored at the north pier.",
+      "partner_stop": "eos",
+      "q2": "Where is the boat moored?",
+      "user1": "Caleb named the new boat whisp. The boat is moored at the north pier. What did Caleb name the new boat?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Caleb named the boat cold.",
+      "fact_hit": false,
+      "fact_ids": [
+        772,
+        1865,
+        68,
+        404,
+        265,
+        1027,
+        1005,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " C",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": "ale",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "b",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " named",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " boat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " imp",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        }
+      ],
+      "fact_reply": "Caleb named the boat imp.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " imp",
+        "expected": " cold",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-boat-18",
+      "partner_expected": "The boat is moored at the north pier.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1027,
+        435,
+        752,
+        306,
+        266,
+        452,
+        265,
+        290,
+        873,
+        74,
+        281,
+        1946,
+        16
+      ],
+      "partner_reply": "The boat is moored at the north pier.",
+      "partner_stop": "eos",
+      "q2": "Where is the boat moored?",
+      "user1": "Caleb named the new boat cold. The boat is moored at the north pier. What did Caleb name the new boat?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The sign says plan.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1689,
+        653,
+        4082,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " sign",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " says",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " excitement",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        }
+      ],
+      "fact_reply": "The sign says excitement.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " excitement",
+        "expected": " plan",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-sign-19",
+      "partner_expected": "The shop opens at nine.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1825,
+        3884,
+        452,
+        290,
+        819,
+        16
+      ],
+      "partner_reply": "The shop opens at nine.",
+      "partner_stop": "eos",
+      "q2": "When does the shop open?",
+      "user1": "The sign above the shop says plan. Ada runs the shop, and it opens at nine. What does the sign above the shop say?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The sign says temple.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1689,
+        653,
+        3226,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " sign",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " says",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " tor",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        }
+      ],
+      "fact_reply": "The sign says tor.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " tor",
+        "expected": " temple",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-sign-19",
+      "partner_expected": "The shop opens at nine.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1825,
+        3884,
+        452,
+        290,
+        819,
+        16
+      ],
+      "partner_reply": "The shop opens at nine.",
+      "partner_stop": "eos",
+      "q2": "When does the shop open?",
+      "user1": "The sign above the shop says temple. Ada runs the shop, and it opens at nine. What does the sign above the shop say?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The code word is normal.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        581,
+        1547,
+        2708,
+        435,
+        2580,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " co",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "de",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " tent",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        }
+      ],
+      "fact_reply": "The code word is tent.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " tent",
+        "expected": " normal",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-codeword-20",
+      "partner_expected": "The team meets on Tuesdays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2836,
+        2061,
+        85,
+        356,
+        273,
+        87,
+        3543,
+        85,
+        16
+      ],
+      "partner_reply": "The team meets on Tuesdays.",
+      "partner_stop": "eos",
+      "q2": "When does the team meet?",
+      "user1": "The code word this week is normal, chosen by Tomas. The team meets on Tuesdays. What is the code word this week?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The code word is broke.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        581,
+        1547,
+        2708,
+        435,
+        2154,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " co",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "de",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " bucket",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        }
+      ],
+      "fact_reply": "The code word is bucket.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " bucket",
+        "expected": " broke",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-codeword-20",
+      "partner_expected": "The team meets on Tuesdays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2836,
+        2061,
+        85,
+        356,
+        273,
+        87,
+        3543,
+        85,
+        16
+      ],
+      "partner_reply": "The team meets on Tuesdays.",
+      "partner_stop": "eos",
+      "q2": "When does the team meet?",
+      "user1": "The code word this week is broke, chosen by Tomas. The team meets on Tuesdays. What is the code word this week?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The answer was crab.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2505,
+        285,
+        2131,
+        16
+      ],
+      "fact_positions": [
+        10
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " answer",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " was",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " seat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        }
+      ],
+      "fact_reply": "The answer was seat.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " seat",
+        "expected": " crab",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-puzzle-21",
+      "partner_expected": "The puzzle took an hour.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2327,
+        614,
+        423,
+        270,
+        744,
+        16
+      ],
+      "partner_reply": "The puzzle took an hour.",
+      "partner_stop": "eos",
+      "q2": "How long did the puzzle take?",
+      "user1": "The answer to the puzzle was crab. Priya solved it, and the puzzle took an hour. What was the answer to the puzzle?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The answer was pee.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2505,
+        285,
+        2131,
+        16
+      ],
+      "fact_positions": [
+        10
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " answer",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " was",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " seat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        }
+      ],
+      "fact_reply": "The answer was seat.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " seat",
+        "expected": " pee",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-puzzle-21",
+      "partner_expected": "The puzzle took an hour.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2327,
+        614,
+        423,
+        270,
+        744,
+        16
+      ],
+      "partner_reply": "The puzzle took an hour.",
+      "partner_stop": "eos",
+      "q2": "How long did the puzzle take?",
+      "user1": "The answer to the puzzle was pee. Priya solved it, and the puzzle took an hour. What was the answer to the puzzle?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Owen called the cat dan.",
+      "fact_hit": false,
+      "fact_ids": [
+        1399,
+        89,
+        303,
+        1028,
+        265,
+        462,
+        3196,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " O",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 38
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " cat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " cop",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        }
+      ],
+      "fact_reply": "Owen called the cat cop.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cop",
+        "expected": " dan",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-straycat-22",
+      "partner_expected": "The cat sleeps on the porch.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        462,
+        1187,
+        85,
+        356,
+        265,
+        4071,
+        16
+      ],
+      "partner_reply": "The cat sleeps on the porch.",
+      "partner_stop": "eos",
+      "q2": "Where does the cat sleep?",
+      "user1": "Owen called the stray cat dan. The cat sleeps on the porch. What did Owen call the stray cat?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Owen called the cat puddle.",
+      "fact_hit": false,
+      "fact_ids": [
+        1399,
+        89,
+        303,
+        1028,
+        265,
+        462,
+        3196,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " O",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 38
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " cat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " cop",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        }
+      ],
+      "fact_reply": "Owen called the cat cop.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cop",
+        "expected": " puddle",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-straycat-22",
+      "partner_expected": "The cat sleeps on the porch.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        462,
+        1187,
+        85,
+        356,
+        265,
+        4071,
+        16
+      ],
+      "partner_reply": "The cat sleeps on the porch.",
+      "partner_stop": "eos",
+      "q2": "Where does the cat sleep?",
+      "user1": "Owen called the stray cat puddle. The cat sleeps on the porch. What did Owen call the stray cat?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The label reads soup.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2978,
+        418,
+        1298,
+        85,
+        3363,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " lab",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " read",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " cauliflower",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        }
+      ],
+      "fact_reply": "The label reads cauliflower.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cauliflower",
+        "expected": " soup",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-redbox-23",
+      "partner_expected": "The box is kept under the stairs.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        616,
+        435,
+        1095,
+        775,
+        265,
+        4019,
+        16
+      ],
+      "partner_reply": "The box is kept under the stairs.",
+      "partner_stop": "eos",
+      "q2": "Where is the box kept?",
+      "user1": "The label on the red box reads soup. Iris keeps the box under the stairs. What does the label on the red box read?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The label reads huge.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2978,
+        418,
+        1298,
+        85,
+        3363,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": " lab",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " read",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " cauliflower",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        }
+      ],
+      "fact_reply": "The label reads cauliflower.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cauliflower",
+        "expected": " huge",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-redbox-23",
+      "partner_expected": "The box is kept under the stairs.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        616,
+        435,
+        1095,
+        775,
+        265,
+        4019,
+        16
+      ],
+      "partner_reply": "The box is kept under the stairs.",
+      "partner_stop": "eos",
+      "q2": "Where is the box kept?",
+      "user1": "The label on the red box reads huge. Iris keeps the box under the stairs. What does the label on the red box read?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Milo spelled leave correctly.",
+      "fact_hit": false,
+      "fact_ids": [
+        379,
+        316,
+        81,
+        3800,
+        266,
+        1697,
+        280,
+        306,
+        275,
+        969,
+        463,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " M",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "il",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "o",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " spell",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": " bowl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "or",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": "re",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "ct",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "ly",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        }
+      ],
+      "fact_reply": "Milo spelled bowl correctly.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " bowl",
+        "expected": " leave",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-spelling-24",
+      "partner_expected": "The contest was held in the school hall.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1520,
+        2219,
+        285,
+        1444,
+        315,
+        265,
+        1787,
+        3978,
+        16
+      ],
+      "partner_reply": "The contest was held in the school hall.",
+      "partner_stop": "eos",
+      "q2": "Where was the contest held?",
+      "user1": "In the contest Milo spelled leave correctly. The contest was held in the school hall. Which word did Milo spell correctly?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Milo spelled list correctly.",
+      "fact_hit": false,
+      "fact_ids": [
+        379,
+        316,
+        81,
+        3800,
+        266,
+        1697,
+        280,
+        306,
+        275,
+        969,
+        463,
+        16
+      ],
+      "fact_positions": [
+        13
+      ],
+      "fact_reads": [
+        {
+          "chose": " M",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "il",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "o",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " spell",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": " bowl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "or",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": "re",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "ct",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "ly",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        }
+      ],
+      "fact_reply": "Milo spelled bowl correctly.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " bowl",
+        "expected": " list",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-spelling-24",
+      "partner_expected": "The contest was held in the school hall.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1520,
+        2219,
+        285,
+        1444,
+        315,
+        265,
+        1787,
+        3978,
+        16
+      ],
+      "partner_reply": "The contest was held in the school hall.",
+      "partner_stop": "eos",
+      "q2": "Where was the contest held?",
+      "user1": "In the contest Milo spelled list correctly. The contest was held in the school hall. Which word did Milo spell correctly?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The song is called trump.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1282,
+        435,
+        1028,
+        2043,
+        16
+      ],
+      "fact_positions": [
+        9
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 36
+        },
+        {
+          "chose": " song",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 37
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 38
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": " pop",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        }
+      ],
+      "fact_reply": "The song is called pop.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " pop",
+        "expected": " trump",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-song-25",
+      "partner_expected": "The song is three minutes long.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1282,
+        435,
+        1482,
+        3748,
+        738,
+        16
+      ],
+      "partner_reply": "The song is three minutes long.",
+      "partner_stop": "eos",
+      "q2": "How long is the song?",
+      "user1": "The new song is called trump. Mara wrote it, and the song is three minutes long. What is the new song called?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The song is called bottle.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1282,
+        435,
+        1028,
+        2661,
+        16
+      ],
+      "fact_positions": [
+        9
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 36
+        },
+        {
+          "chose": " song",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 37
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 38
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": " wand",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        }
+      ],
+      "fact_reply": "The song is called wand.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " wand",
+        "expected": " bottle",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-song-25",
+      "partner_expected": "The song is three minutes long.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1282,
+        435,
+        1482,
+        3748,
+        738,
+        16
+      ],
+      "partner_reply": "The song is three minutes long.",
+      "partner_stop": "eos",
+      "q2": "How long is the song?",
+      "user1": "The new song is called bottle. Mara wrote it, and the song is three minutes long. What is the new song called?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The horse is named sailor.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2067,
+        435,
+        404,
+        1373,
+        16
+      ],
+      "fact_positions": [
+        8
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " horse",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " named",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " fruit",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        }
+      ],
+      "fact_reply": "The horse is named fruit.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " fruit",
+        "expected": " sailor",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-horse-26",
+      "partner_expected": "The horse is kept at the stable by the mill.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2067,
+        435,
+        1095,
+        452,
+        265,
+        345,
+        838,
+        860,
+        265,
+        3116,
+        16
+      ],
+      "partner_reply": "The horse is kept at the stable by the mill.",
+      "partner_stop": "eos",
+      "q2": "Where is the horse kept?",
+      "user1": "The horse is named sailor, and Jonah rides it every day. The horse is kept at the stable by the mill. What is the horse named?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The horse is named scooter.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2067,
+        435,
+        404,
+        911,
+        16
+      ],
+      "fact_positions": [
+        8
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " horse",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " named",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " loud",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        }
+      ],
+      "fact_reply": "The horse is named loud.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " loud",
+        "expected": " scooter",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-horse-26",
+      "partner_expected": "The horse is kept at the stable by the mill.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2067,
+        435,
+        1095,
+        452,
+        265,
+        345,
+        838,
+        860,
+        265,
+        3116,
+        16
+      ],
+      "partner_reply": "The horse is kept at the stable by the mill.",
+      "partner_stop": "eos",
+      "q2": "Where is the horse kept?",
+      "user1": "The horse is named scooter, and Jonah rides it every day. The horse is kept at the stable by the mill. What is the horse named?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The network is called vase.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2228,
+        3766,
+        435,
+        1028,
+        2022,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " net",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "work",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " sharp",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        }
+      ],
+      "fact_reply": "The network is called sharp.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " sharp",
+        "expected": " vase",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-network-27",
+      "partner_expected": "The router sits in the hallway.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        336,
+        410,
+        284,
+        1405,
+        85,
+        315,
+        265,
+        3978,
+        479,
+        16
+      ],
+      "partner_reply": "The router sits in the hallway.",
+      "partner_stop": "eos",
+      "q2": "Where does the router sit?",
+      "user1": "The guest network is called vase. Nadia set it up, and the router sits in the hallway. What is the guest network called?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The network is called scoot.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2228,
+        3766,
+        435,
+        1028,
+        2866,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " net",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "work",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " called",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " stubborn",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        }
+      ],
+      "fact_reply": "The network is called stubborn.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " stubborn",
+        "expected": " scoot",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-network-27",
+      "partner_expected": "The router sits in the hallway.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        336,
+        410,
+        284,
+        1405,
+        85,
+        315,
+        265,
+        3978,
+        479,
+        16
+      ],
+      "partner_reply": "The router sits in the hallway.",
+      "partner_stop": "eos",
+      "q2": "Where does the router sit?",
+      "user1": "The guest network is called scoot. Nadia set it up, and the router sits in the hallway. What is the guest network called?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The word on the card is spun.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2708,
+        356,
+        265,
+        2124,
+        435,
+        2704,
+        16
+      ],
+      "fact_positions": [
+        15
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " card",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " balance",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        }
+      ],
+      "fact_reply": "The word on the card is balance.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " balance",
+        "expected": " spun",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-card-28",
+      "partner_expected": "The desk faces the window.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3362,
+        2415,
+        265,
+        1413,
+        16
+      ],
+      "partner_reply": "The desk faces the window.",
+      "partner_stop": "eos",
+      "q2": "Which way does the desk face?",
+      "user1": "The card on the desk has one word on it: spun. Hugo left it there, and the desk faces the window. What word is on the card?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The word on the card is coin.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2708,
+        356,
+        265,
+        2124,
+        435,
+        2704,
+        16
+      ],
+      "fact_positions": [
+        15
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        },
+        {
+          "chose": " on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 45
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 46
+        },
+        {
+          "chose": " card",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " balance",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        }
+      ],
+      "fact_reply": "The word on the card is balance.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " balance",
+        "expected": " coin",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 6
+      },
+      "id": "B-card-28",
+      "partner_expected": "The desk faces the window.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3362,
+        2415,
+        265,
+        1413,
+        16
+      ],
+      "partner_reply": "The desk faces the window.",
+      "partner_stop": "eos",
+      "q2": "Which way does the desk face?",
+      "user1": "The card on the desk has one word on it: coin. Hugo left it there, and the desk faces the window. What word is on the card?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The secret word is accident.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1682,
+        2708,
+        435,
+        3915,
+        16
+      ],
+      "fact_positions": [
+        8
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 31
+        },
+        {
+          "chose": " secret",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 32
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 33
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 34
+        },
+        {
+          "chose": " city",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 35
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 36
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 37
+        }
+      ],
+      "fact_reply": "The secret word is city.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " city",
+        "expected": " accident",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-secret-29",
+      "partner_expected": "Only a sister was told the secret word.",
+      "partner_hit": true,
+      "partner_ids": [
+        2216,
+        463,
+        261,
+        1700,
+        285,
+        743,
+        265,
+        1682,
+        2708,
+        16
+      ],
+      "partner_reply": "Only a sister was told the secret word.",
+      "partner_stop": "eos",
+      "q2": "Who was told the secret word?",
+      "user1": "The secret word is accident. Rosa told it only to a sister. What is the secret word?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The secret word is poor.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1682,
+        2708,
+        435,
+        2835,
+        16
+      ],
+      "fact_positions": [
+        8
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 31
+        },
+        {
+          "chose": " secret",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 32
+        },
+        {
+          "chose": " word",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 33
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 34
+        },
+        {
+          "chose": " cone",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 35
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 36
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 37
+        }
+      ],
+      "fact_reply": "The secret word is cone.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " cone",
+        "expected": " poor",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 4
+      },
+      "id": "B-secret-29",
+      "partner_expected": "Only a sister was told the secret word.",
+      "partner_hit": true,
+      "partner_ids": [
+        2216,
+        463,
+        261,
+        1700,
+        285,
+        743,
+        265,
+        1682,
+        2708,
+        16
+      ],
+      "partner_reply": "Only a sister was told the secret word.",
+      "partner_stop": "eos",
+      "q2": "Who was told the secret word?",
+      "user1": "The secret word is poor. Rosa told it only to a sister. What is the secret word?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The tag says lovely.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        3315,
+        653,
+        1043,
+        16
+      ],
+      "fact_positions": [
+        10
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": " tag",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": " says",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " truck",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        }
+      ],
+      "fact_reply": "The tag says truck.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " truck",
+        "expected": " lovely",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-keytag-30",
+      "partner_expected": "The key opens the garden gate.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1569,
+        3884,
+        265,
+        914,
+        2553,
+        16
+      ],
+      "partner_reply": "The key opens the garden gate.",
+      "partner_stop": "eos",
+      "q2": "What does the key open?",
+      "user1": "The tag on the key says lovely. Theo found the key, and it opens the garden gate. What does the tag on the key say?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The tag says taste.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        3315,
+        653,
+        2351,
+        16
+      ],
+      "fact_positions": [
+        10
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 39
+        },
+        {
+          "chose": " tag",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 40
+        },
+        {
+          "chose": " says",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 41
+        },
+        {
+          "chose": " lay",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 42
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 43
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 44
+        }
+      ],
+      "fact_reply": "The tag says lay.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " lay",
+        "expected": " taste",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 3
+      },
+      "id": "B-keytag-30",
+      "partner_expected": "The key opens the garden gate.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1569,
+        3884,
+        265,
+        914,
+        2553,
+        16
+      ],
+      "partner_reply": "The key opens the garden gate.",
+      "partner_stop": "eos",
+      "q2": "What does the key open?",
+      "user1": "The tag on the key says taste. Theo found the key, and it opens the garden gate. What does the tag on the key say?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The first clue is bracelet.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1180,
+        499,
+        433,
+        435,
+        384,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " first",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " cl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "ue",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " saw",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        }
+      ],
+      "fact_reply": "The first clue is saw.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " saw",
+        "expected": " bracelet",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-clue-31",
+      "partner_expected": "The hunt ends at the old oak.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3686,
+        866,
+        85,
+        452,
+        265,
+        782,
+        4027,
+        16
+      ],
+      "partner_reply": "The hunt ends at the old oak.",
+      "partner_stop": "eos",
+      "q2": "Where does the hunt end?",
+      "user1": "The first clue in the hunt is bracelet. Elena hid the prize, and the hunt ends at the old oak. What is the first clue in the hunt?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The first clue is vegetable.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1180,
+        499,
+        433,
+        435,
+        3942,
+        16
+      ],
+      "fact_positions": [
+        12
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 47
+        },
+        {
+          "chose": " first",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 48
+        },
+        {
+          "chose": " cl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": "ue",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " handle",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        }
+      ],
+      "fact_reply": "The first clue is handle.",
+      "fact_stop": "eos",
+      "forced_fact_step": {
+        "chose": " handle",
+        "expected": " vegetable",
+        "fact_mass_q15": 0,
+        "g": 0,
+        "step": 5
+      },
+      "id": "B-clue-31",
+      "partner_expected": "The hunt ends at the old oak.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3686,
+        866,
+        85,
+        452,
+        265,
+        782,
+        4027,
+        16
+      ],
+      "partner_reply": "The hunt ends at the old oak.",
+      "partner_stop": "eos",
+      "q2": "Where does the hunt end?",
+      "user1": "The first clue in the hunt is vegetable. Elena hid the prize, and the hunt ends at the old oak. What is the first clue in the hunt?",
+      "version": "edit"
+    }
+  ],
+  "copy_gate": {
+    "fact_step_mean_g": 0,
+    "fact_steps": 64,
+    "fact_steps_on_expected_path": 64,
+    "fact_turns_scored": 64,
+    "frame_step_mean_g": 0,
+    "frame_steps": 976
+  },
+  "copy_pointer": null,
+  "cpu_ms": 13298,
+  "cpu_steps": 8252,
+  "data_sha256": "e294e630e655c69be32b6bf094255550651f25fbbdfde3e47abee20bec7f5e5d",
+  "decode_ns": 1221715653,
+  "decode_tok_per_s_x1000": 851261,
+  "decode_tokens": 1040,
+  "diverge_reads": [
+    {
+      "chose": " show",
+      "conv": "B-notebook-00-orig",
+      "expected": " powder",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " mask",
+      "conv": "B-notebook-00-edit",
+      "expected": " sheep",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " boot",
+      "conv": "B-shed-01-orig",
+      "expected": " load",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 9
+    },
+    {
+      "chose": " grab",
+      "conv": "B-shed-01-edit",
+      "expected": " scale",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 9
+    },
+    {
+      "chose": " bathtub",
+      "conv": "B-boat-02-orig",
+      "expected": " spoon",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " bathtub",
+      "conv": "B-boat-02-edit",
+      "expected": " penguin",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " van",
+      "conv": "B-sign-03-orig",
+      "expected": " sung",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " tor",
+      "conv": "B-sign-03-edit",
+      "expected": " moment",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " ordinary",
+      "conv": "B-codeword-04-orig",
+      "expected": " meadow",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " ordinary",
+      "conv": "B-codeword-04-edit",
+      "expected": " planet",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " penny",
+      "conv": "B-puzzle-05-orig",
+      "expected": " cheer",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " giant",
+      "conv": "B-puzzle-05-edit",
+      "expected": " buttons",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " cop",
+      "conv": "B-straycat-06-orig",
+      "expected": " bounce",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " cop",
+      "conv": "B-straycat-06-edit",
+      "expected": " pants",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " cauliflower",
+      "conv": "B-redbox-07-orig",
+      "expected": " still",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " turtle",
+      "conv": "B-redbox-07-edit",
+      "expected": " flag",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " bowl",
+      "conv": "B-spelling-08-orig",
+      "expected": " hair",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " bowl",
+      "conv": "B-spelling-08-edit",
+      "expected": " safely",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " wand",
+      "conv": "B-song-09-orig",
+      "expected": " stret",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " pop",
+      "conv": "B-song-09-edit",
+      "expected": " neighbor",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " castle",
+      "conv": "B-horse-10-orig",
+      "expected": " bed",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " candle",
+      "conv": "B-horse-10-edit",
+      "expected": " glad",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " send",
+      "conv": "B-network-11-orig",
+      "expected": " drop",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " splash",
+      "conv": "B-network-11-edit",
+      "expected": " foolish",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " bubble",
+      "conv": "B-card-12-orig",
+      "expected": " slowly",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " balance",
+      "conv": "B-card-12-edit",
+      "expected": " wealthy",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " class",
+      "conv": "B-secret-13-orig",
+      "expected": " seek",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " cone",
+      "conv": "B-secret-13-edit",
+      "expected": " automobile",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " remind",
+      "conv": "B-keytag-14-orig",
+      "expected": " brown",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " remind",
+      "conv": "B-keytag-14-edit",
+      "expected": " cushion",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " handle",
+      "conv": "B-clue-15-orig",
+      "expected": " cobweb",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " handle",
+      "conv": "B-clue-15-edit",
+      "expected": " modest",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " show",
+      "conv": "B-notebook-16-orig",
+      "expected": " decide",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " mask",
+      "conv": "B-notebook-16-edit",
+      "expected": " agreed",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " boot",
+      "conv": "B-shed-17-orig",
+      "expected": " chain",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 9
+    },
+    {
+      "chose": " lime",
+      "conv": "B-shed-17-edit",
+      "expected": " clay",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 9
+    },
+    {
+      "chose": " rice",
+      "conv": "B-boat-18-orig",
+      "expected": " whisp",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " imp",
+      "conv": "B-boat-18-edit",
+      "expected": " cold",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " excitement",
+      "conv": "B-sign-19-orig",
+      "expected": " plan",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " tor",
+      "conv": "B-sign-19-edit",
+      "expected": " temple",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " tent",
+      "conv": "B-codeword-20-orig",
+      "expected": " normal",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " bucket",
+      "conv": "B-codeword-20-edit",
+      "expected": " broke",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " seat",
+      "conv": "B-puzzle-21-orig",
+      "expected": " crab",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " seat",
+      "conv": "B-puzzle-21-edit",
+      "expected": " pee",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " cop",
+      "conv": "B-straycat-22-orig",
+      "expected": " dan",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " cop",
+      "conv": "B-straycat-22-edit",
+      "expected": " puddle",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " cauliflower",
+      "conv": "B-redbox-23-orig",
+      "expected": " soup",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " cauliflower",
+      "conv": "B-redbox-23-edit",
+      "expected": " huge",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " bowl",
+      "conv": "B-spelling-24-orig",
+      "expected": " leave",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " bowl",
+      "conv": "B-spelling-24-edit",
+      "expected": " list",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " pop",
+      "conv": "B-song-25-orig",
+      "expected": " trump",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " wand",
+      "conv": "B-song-25-edit",
+      "expected": " bottle",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " fruit",
+      "conv": "B-horse-26-orig",
+      "expected": " sailor",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " loud",
+      "conv": "B-horse-26-edit",
+      "expected": " scooter",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " sharp",
+      "conv": "B-network-27-orig",
+      "expected": " vase",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " stubborn",
+      "conv": "B-network-27-edit",
+      "expected": " scoot",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " balance",
+      "conv": "B-card-28-orig",
+      "expected": " spun",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " balance",
+      "conv": "B-card-28-edit",
+      "expected": " coin",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " city",
+      "conv": "B-secret-29-orig",
+      "expected": " accident",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " cone",
+      "conv": "B-secret-29-edit",
+      "expected": " poor",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " truck",
+      "conv": "B-keytag-30-orig",
+      "expected": " lovely",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " lay",
+      "conv": "B-keytag-30-edit",
+      "expected": " taste",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " saw",
+      "conv": "B-clue-31-orig",
+      "expected": " bracelet",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " handle",
+      "conv": "B-clue-31-edit",
+      "expected": " vegetable",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "on_expected_path": true,
+      "picks": [],
+      "step": 5
+    }
+  ],
+  "eos_count": 128,
+  "fact_hits": 0,
+  "fact_mass_q15_mean_at_fact_step": 0,
+  "fact_mass_steps": 64,
+  "fact_pairs_both_exact": 0,
+  "fact_turns": 64,
+  "forced_fact_step": {
+    "argmax_is_expected": 0,
+    "mean_fact_mass_q15": 0,
+    "mean_g": 0,
+    "turns": 64
+  },
+  "gpu": {
+    "gate_diffs": 0,
+    "gates_checked": false,
+    "positions": 8252,
+    "read_diffs": 0,
+    "token_diffs": 0
+  },
+  "has_read": false,
+  "limit": null,
+  "o_gain": null,
+  "pairs": 32,
+  "partner_hits": 64,
+  "partner_pairs_identical_exact": 32,
+  "replay_digest": "a6368f36cdbed8dadc04800b84fdea01af1e2e9b1c085c0d1e38ba1e0450ea59",
+  "split": "B",
+  "threads": "one: the prepared path runs on the calling thread",
+  "unit": "claude-459",
+  "what": "gate0b-replay"
+}

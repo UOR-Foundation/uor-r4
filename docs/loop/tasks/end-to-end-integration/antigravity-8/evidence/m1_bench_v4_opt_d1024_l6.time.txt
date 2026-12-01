@@ -1,0 +1,19 @@
+CPU bench V4 (Prepared D=1024 L=6 ReGLU=4 H=8 sk=16, 21734468 B): open=117ms (prep=3ms) prefill(2048)=1099ms decode(128)=1887 tok/s replay_diffs=0 cuda_replay_diffs=0
+        8.66 real         8.34 user         0.03 sys
+            70418432  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4464  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+                1506  involuntary context switches
+        129370782635  instructions retired
+         25887987047  cycles elapsed
+            69403032  peak memory footprint

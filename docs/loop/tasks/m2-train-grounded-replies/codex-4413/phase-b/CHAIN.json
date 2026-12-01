@@ -1,0 +1,28 @@
+{
+  "schema": "uor-r4.73-real-kv-chain-review/1",
+  "issue": 73,
+  "disposition": "PASS",
+  "reviewer": "codex-4413-independent-phase-b-fit",
+  "registration_members_sha256": "95ff39930be35fb5e3fab83179c111ab73e69b737ba058ff09323af9d15bef40",
+  "addendum_members_sha256": "101a60edafb3fcf103a1b223b099c514d8718ad02eb9990d3bf7a1bfdffaf151",
+  "train_go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-release.6pvoXlfO/GO.json",
+    "sha256": "b7174e025eaff0ff9cfc3103d4074fce148d100e7a2e5ec74ba07c57f47b731d"
+  },
+  "train_fit": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-real-release.6pvoXlfO/FIT.json",
+    "sha256": "3083ee67bb07d247c22dca7f94ec75a623cc1fa2a91fdaf49dc7fd0812fafde3"
+  },
+  "sequential_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-synthetic-run-efkwTvJV/members.sha256",
+    "sha256": "6ec88ab7c7719cc3ddd6833c38bb0acc5e243bf5564afb7e3e14c6f3aa407c6e"
+  },
+  "gradient_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-gradient-run-XKK1zs1a/members.sha256",
+    "sha256": "3e96377c80adbe90880567159af7dcd64aecf3951700c593c11aa94cfd904c96"
+  },
+  "readout_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-kv-linear-five-arm-v2.oXAmoa8Z/members.sha256",
+    "sha256": "1dae1e78e482f0eaeff52e0d962711f6d71ab3391d63addbed9f44adbc71fdef"
+  }
+}

@@ -9,14 +9,21 @@
 
 use std::fmt;
 #[cfg(feature = "butterfly-research")]
+pub mod butterfly_lookback;
+#[cfg(feature = "butterfly-research")]
 pub mod butterfly_rotor;
 #[cfg(feature = "butterfly-research")]
+pub mod butterfly_kvread;
+#[cfg(feature = "butterfly-research")]
 pub mod butterfly_rotor_v3;
+#[cfg(feature = "butterfly-research")]
+pub mod butterfly_rotor_v4;
 pub mod contract;
 pub mod read;
 pub mod read_dump;
 pub mod read_train;
 pub mod release_action;
+pub mod source_reader;
 #[cfg(feature = "butterfly-research")]
 pub use butterfly_rotor::*;
 pub use contract::*;

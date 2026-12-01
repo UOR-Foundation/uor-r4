@@ -1,0 +1,48 @@
+{
+  "schema": "uor-r4.codex-4384-rank-build/1",
+  "lab": "codex",
+  "scope": "portable planted controls and ahead-of-time build",
+  "dependency_archive_commit": "2e7d776ae1ec037742d8ba25c20eb3bfbcdddb30",
+  "wick_build_root": "/mnt/plexpool/uor-r4-corpus/runs/20261129-codex-4384-rank-build.8RUNpben",
+  "build_members_sha256": "7f592dc613323287de3aed4353a366e5fd555d121b0d730f08f00d08e1953a59",
+  "source_members_sha256": "c102f47d57de60854346866b0c7fe911ecf510b9a3c7a65018b699f395fbffe3",
+  "reader": {
+    "path": "target/release/source-rank",
+    "sha256": "676289f3ff9781958d8168ca3f349ab136bfe0f468654355332624f4b655410d",
+    "compatible_device": "RTX 4090 sm_89",
+    "requires_cuda_disable_ptx_jit": true
+  },
+  "stock_image": {
+    "path": "stock.cubin",
+    "sha256": "202537a115e088a36e299fb3af4eb5f767fbb989d49bc7a07723580f16177186",
+    "origin": "codex-4383 admitted sm89 native-vector cubin",
+    "sass_entries": 7,
+    "sass_instructions": 4888,
+    "sass_rejected_instructions": 0
+  },
+  "rank_image": {
+    "path": "rank.cubin",
+    "cubin_sha256": "066b072b39806948ee05d00b29d94af300f97554092b3d29430e5b3efb013f72",
+    "ptx_sha256": "a08ca7334e070fbb1577cae5e796730251cb4c21bb11446d9cbde6df2b066f5b",
+    "virtual_target": "compute_89",
+    "native_target": "sm_89",
+    "entry": "source_rank_l1",
+    "sass_entries": 1,
+    "sass_instructions": 200,
+    "sass_rejected_instructions": 0
+  },
+  "portable": {
+    "native_space_contract_passed": 1,
+    "tests_passed": 2,
+    "widths": [16, 48, 512],
+    "planted_windows": 18,
+    "exact_candidate_distances": 90,
+    "original_position_checks": 15,
+    "distinct_gate_windows": 3,
+    "corruption_cases_refused": 3
+  },
+  "physical_finite": "NOT_RUN",
+  "train_evaluation": "NOT_RUN",
+  "optimizer_execution": "NOT_RUN",
+  "reserve_opened": false
+}

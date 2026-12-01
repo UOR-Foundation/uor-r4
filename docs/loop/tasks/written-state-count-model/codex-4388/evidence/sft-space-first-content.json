@@ -1,0 +1,76 @@
+{
+  "all_observed": {
+    "denominator": 18725,
+    "formatting": [
+      {
+        "exact_id": 62,
+        "exact_id_count": 4814,
+        "first_nonwhitespace_byte_count": 4814,
+        "literal_first_byte_count": 4814,
+        "symbol": "backslash"
+      },
+      {
+        "exact_id": 5,
+        "exact_id_count": 2432,
+        "first_nonwhitespace_byte_count": 2432,
+        "literal_first_byte_count": 2432,
+        "symbol": "number_sign"
+      },
+      {
+        "exact_id": 12,
+        "exact_id_count": 2145,
+        "first_nonwhitespace_byte_count": 2145,
+        "literal_first_byte_count": 2145,
+        "symbol": "asterisk"
+      },
+      {
+        "exact_id": 66,
+        "exact_id_count": 1216,
+        "first_nonwhitespace_byte_count": 1216,
+        "literal_first_byte_count": 1216,
+        "symbol": "backtick"
+      }
+    ],
+    "missing_clip": 1,
+    "missing_eos": 0,
+    "with_content": 18724
+  },
+  "completed": {
+    "denominator": 18649,
+    "formatting": [
+      {
+        "exact_id": 62,
+        "exact_id_count": 4809,
+        "first_nonwhitespace_byte_count": 4809,
+        "literal_first_byte_count": 4809,
+        "symbol": "backslash"
+      },
+      {
+        "exact_id": 5,
+        "exact_id_count": 2407,
+        "first_nonwhitespace_byte_count": 2407,
+        "literal_first_byte_count": 2407,
+        "symbol": "number_sign"
+      },
+      {
+        "exact_id": 12,
+        "exact_id_count": 2137,
+        "first_nonwhitespace_byte_count": 2137,
+        "literal_first_byte_count": 2137,
+        "symbol": "asterisk"
+      },
+      {
+        "exact_id": 66,
+        "exact_id_count": 1212,
+        "first_nonwhitespace_byte_count": 1212,
+        "literal_first_byte_count": 1212,
+        "symbol": "backtick"
+      }
+    ],
+    "missing_clip": 0,
+    "missing_eos": 0,
+    "with_content": 18649
+  },
+  "wick_intake": "/mnt/plexpool/uor-r4-corpus/runs/codex-4387-sft-nonwhite.h04wwkje",
+  "members_sha256": "0f61031babe82bdc656d7fa58bebdb3d684adeb980396a1a9c3380f872adac8c"
+}

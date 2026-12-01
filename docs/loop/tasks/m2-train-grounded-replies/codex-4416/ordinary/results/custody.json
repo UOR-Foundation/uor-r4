@@ -1,0 +1,18 @@
+{
+  "schema": "uor-r4.4416-real-result-custody/1",
+  "disposition": "PASS",
+  "archive_root": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-result-custody.PWk74Mbd",
+  "restore_root": "/mnt/plexpool/uor-r4-corpus/runs/codex-4416-result-restore.FOZL5x3N",
+  "archive_sha256": "a1b8d34ad701b5c827b98c3a519c7196c18510bf5e2c8ad22a19e63c14ac635f",
+  "archive_bytes": 2450005,
+  "content_manifest_sha256": "ad7c6841ce6e36d59168cd0e16b86a57617cadd8ac350e350fa076a8c445141d",
+  "archived_members": 359,
+  "original_vs_restored_cmp": 359,
+  "member_seals_replayed": 13,
+  "ordinary_raw_processes": 72,
+  "ordinary_capture_manifest_sha256": "abba7425e64edf46e819ff4999fbd69fdcb3cf6dbf0dcbd200625c78bb4efce7",
+  "ordinary_grade_manifest_sha256": "a5938673ed38d6fe4d8055bcdf183402898a5874deb967f3de225b539775a430",
+  "blind_review_input_manifest_sha256": "427dbb753221501569919a6d0621ed26741d0c48b63e9286cb111aa3c0a65cdc",
+  "source_custody_manifest_sha256": "29b8ecc3940ddd0e22691dd378ee7f1fa0f9ce2e893660d8b81ad1db7d786d97",
+  "model_or_device_calls": false
+}

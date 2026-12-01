@@ -1,4 +1,18 @@
 {
+  "claude/452-release-question-reader": {
+    "branch": "claude/452-release-question-reader",
+    "claimed_at": "2026-11-29T19:17:49-05:00",
+    "head": "b78ef180f",
+    "lab": "claude",
+    "note": ""
+  },
+  "claude/460-studio-butterfly-v4": {
+    "branch": "claude/460-studio-butterfly-v4",
+    "claimed_at": "2026-11-30T10:23:32-05:00",
+    "head": "fb91b94d4",
+    "lab": "claude",
+    "note": ""
+  },
   "codex/active-s2-onset-contrast": {
     "branch": "codex/active-s2-onset-contrast",
     "claimed_at": "2026-11-19T17:17:22-05:00",
@@ -83,6 +97,20 @@
     "lab": "codex",
     "note": "Fresh geometric value ranking; retain all original eligible word starts and compare independent address decisions"
   },
+  "codex/native-corpus-continuation": {
+    "branch": "codex/native-corpus-continuation",
+    "claimed_at": "2026-11-29T23:01:39-05:00",
+    "head": "4857a232c",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/native-model-integration": {
+    "branch": "codex/native-model-integration",
+    "claimed_at": "2026-11-29T22:40:52-05:00",
+    "head": "998928ae9",
+    "lab": "codex",
+    "note": ""
+  },
   "codex/native-space-cycle": {
     "branch": "codex/native-space-cycle",
     "claimed_at": "2026-11-13T22:17:35-05:00",
@@ -115,6 +143,13 @@
     "branch": "codex/requested-occurrence-ranking",
     "claimed_at": "2026-11-19T14:05:18-05:00",
     "head": "50c9125ba",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/stable-cuda-restore-identity": {
+    "branch": "codex/stable-cuda-restore-identity",
+    "claimed_at": "2026-11-29T23:33:02-05:00",
+    "head": "d9bbd27df",
     "lab": "codex",
     "note": ""
   },

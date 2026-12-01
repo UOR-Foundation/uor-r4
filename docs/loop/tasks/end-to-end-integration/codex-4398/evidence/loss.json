@@ -1,0 +1,46 @@
+{
+  "true_fit": [
+    {
+      "pass": 1,
+      "sum_q15": 138192936,
+      "supervised": 122
+    },
+    {
+      "pass": 2,
+      "sum_q15": 94703074,
+      "supervised": 122
+    },
+    {
+      "pass": 3,
+      "sum_q15": 75319202,
+      "supervised": 122
+    },
+    {
+      "pass": 4,
+      "sum_q15": 65345149,
+      "supervised": 122
+    }
+  ],
+  "exchanged_fit": [
+    {
+      "pass": 1,
+      "sum_q15": 138942142,
+      "supervised": 122
+    },
+    {
+      "pass": 2,
+      "sum_q15": 97340565,
+      "supervised": 122
+    },
+    {
+      "pass": 3,
+      "sum_q15": 77491512,
+      "supervised": 122
+    },
+    {
+      "pass": 4,
+      "sum_q15": 67089142,
+      "supervised": 122
+    }
+  ]
+}

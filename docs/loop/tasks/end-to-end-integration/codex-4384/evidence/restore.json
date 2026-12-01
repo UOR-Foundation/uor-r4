@@ -1,0 +1,20 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-4384-native-source-rank/source-ranks.tar.zst",
+  "revision": "e896c33d237a25f8c6a69c6c944e181697aa5204",
+  "wick": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4384-rank.HvDzYpOC/custody-final",
+  "archive_sha256": "15ace2404fdaca8cc25ec0375d08ee65d9ed4dc2ad18b372e69d3368f65d7d29",
+  "members_sha256": "4e01856adc14f3ff3a89b313ecf119b48ebf49f7301e13f8e1534288743dd88d",
+  "members": 36,
+  "bytes": 28424799,
+  "forced_readback": true,
+  "control_revision": "6191a5da2d1e5a5c17e13a548056730e3e3d962c",
+  "control_archive_sha256": "3eafc4fca1983b7170842912b7e11198fb76516a9ae7e476a10a05ca0279e30a",
+  "control_members_sha256": "702700ad9d0ef48efd80b581dd16236e276fe6cc3146ce9743f95a91bce27d7b",
+  "grader_platform": "x86_64-linux-gnu",
+  "ranks_sha256": "58ad0d2df35fc45e0885ac510bfd7b639409d80882d2e178c862b821ba7fce5a",
+  "pair_ranks_sha256": "c00a5d7bd97951ce626047d19f18c2e5ed17c0ca7c12636f05418257ad5a870e",
+  "summary_sha256": "edc15c8728ec9304b6ee5f8ed3c1f64f892f585cd068eb99c7d54f151b561a51",
+  "credit_sha256": "a4658c872aed8a89bcb32798945ece936457367737d6b3d730e42bd6a5cb7575",
+  "byte_identical_regrade": true
+}

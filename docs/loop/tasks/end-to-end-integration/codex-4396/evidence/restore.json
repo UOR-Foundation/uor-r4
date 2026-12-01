@@ -1,0 +1,16 @@
+{
+  "wick_zfs": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4396-evidence.ZgLVEADB/custody.mhMOAgRZ/record.tar.zst",
+    "sha256": "0e71968bd3ddccd3ab3e88a3a728152f47caac26721a27f44d7722ec2a006686",
+    "bytes": 66453007,
+    "verified_extracted_capture_inventory": true
+  },
+  "hub_aggregate": {
+    "repository": "caseyallard/uor-r4-store",
+    "revision": "def511f0f87646f163a84828575a8201d88b2a72",
+    "path": "results/codex/20261129-frozen-evidence-4396/aggregate-c62ce1d71f14d8c60ce2dc72b3cd0f20b84edbf309de64773141554b40296d06.json",
+    "sha256": "c62ce1d71f14d8c60ce2dc72b3cd0f20b84edbf309de64773141554b40296d06",
+    "private": true,
+    "forced_readback": true
+  }
+}

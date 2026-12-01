@@ -1,0 +1,30 @@
+{
+  "schema": "uor-r4.4409-restore/1",
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4409-final-pkm.7IsK7QcU/custody-v1/final-pkm.tar.zst",
+    "sha256": "574436315ee078a5491ef7448c8189bb018b264066ba9b8515e43b7a55fc0d6f",
+    "bytes": 495719028,
+    "manifest": "codex-4409-final-pkm.7IsK7QcU/custody-v1/members.sha256",
+    "manifest_sha256": "30f4f215eaf2897d6c72ec5303c64cc998fbb4bdbc34ff3def6bbdc730d472fe",
+    "members_excluding_manifest": 4618,
+    "filesystem": "plexpool/uor-r4-corpus (ZFS)",
+    "fresh_extraction": "/mnt/plexpool/uor-r4-corpus/runs/codex-4409-final-pkm.7IsK7QcU/custody-v1/extract.T9njqYhD",
+    "verified_at_utc": "2026-11-29T12:27:03Z",
+    "verified_every_member": true,
+    "verified_go_pins_and_nested_manifests": true,
+    "verified_train_and_ordinary_parity_links": true,
+    "held_reassembly_byte_identical": true,
+    "ordinary_regrade_byte_identical": true
+  },
+  "go_sha256": "e7f0ff5b8c600e1c687e8093e71c5e0eb036367f9e3cbf0306212992238b91a7",
+  "fit_sha256": "f538dc9277f39ef16ca0d60ef2caca9a018ad504d682b86d6f20d01a63214df0",
+  "order_sha256": "0ba6d7fc87ac608cebf9800e1fa188cd4482ae0b0e5110d8bd9eaf2b7694ee0e",
+  "parent_checkpoint_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "raw_run_manifest_sha256": "e5beee039b4ae46189c3dec1036d604f0ec093443766e16f4816884ff49f1c83",
+  "previous_archive_sha256": "0c4f7febefeed6f3d50090f485e851d80a700b184e443fa6ceb7d5a0be71be82",
+  "finite_capture_manifest_sha256": "409e87fec3e62b98be5bf6eb0d58337a87238dc7bf5eadcdb0bbc46c4c6759e1",
+  "held_manifest_sha256": "8bd1c542f4e910e6ef74cefd1c2b1ffde11a05306567ebaebda721e15221f50b",
+  "run_started_utc": "2026-11-29T12:06:04Z",
+  "run_ended_utc": "2026-11-29T12:26:47Z",
+  "run_exit_code": 0
+}

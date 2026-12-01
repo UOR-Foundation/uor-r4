@@ -1,0 +1,24 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4406-native-answer-fit.6sW4mgan/custody-v1/native-answer-fit.tar.zst",
+    "sha256": "98f83b32a6c572a0187acfd13dda9f2a7373e798f4255f618f814160110e0a1d",
+    "manifest_sha256": "b57051f967e3c2385b9dc165c9ee900c4d62f999d7f6cc3eea26e889b1536d9b",
+    "members": 570,
+    "bytes": 64133172,
+    "verified_extraction": true
+  },
+  "required_parent_archive_sha256": "f7c1127ab91a6ff36fe65b48458711eb4f974a665bb652a7efb5bef5e3ace000",
+  "aborted_planted_go_sha256": "46411e6d975f52e1901e2702bda498ee8f3c02f8a30836d4f15293c272ad1c9d",
+  "physical_go_sha256": "bfdad6eb559579b90b5beaa462b94e11a9cf3f594d943da6bca5cc4fc1328288",
+  "primary_members_sha256": "ff3dc0a1e04279507aa49699bfe5845f94bc3d799ca980f6fa65c324455e047c",
+  "wording_go_sha256": "aeaccd9fde8648a11da29d365ee1c57ffa1f679450f254bc7654d56637554b83",
+  "wording_members_sha256": "4cea3f6bb111ce8bc436eca31b5714052f2fab5eb27f417ccd41ba9da605020e",
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "private": true,
+    "revision": "73b0bbd7f8b787659c4b4b7f1a5976436c16908d",
+    "key": "results/codex/20261129-native-answer-fit-4406/summary-6691fe25ea7d0c0b3b4715f6770f5ba71c54d8388047d128d42c85d54b41b77c.json",
+    "sha256": "6691fe25ea7d0c0b3b4715f6770f5ba71c54d8388047d128d42c85d54b41b77c",
+    "verified_download": true
+  }
+}
