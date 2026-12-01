@@ -41,7 +41,7 @@ use crate::geometric_stack::{
 use crate::hamilton_sheet::{self as hs, CausalWindow, HamiltonArm, SHEET_CONTEXT};
 use crate::query_cache::{CachedRows, QueryCacheWriter};
 use crate::spiralcore_fbs_arms::{self as arms, FbsArm};
-use crate::spiralcore_fbs_sheet::{build_fbs_model_at, panel_loss};
+use crate::spiralcore_fbs_sheet::{build_fbs_model_at, build_fbs_model_full, panel_loss};
 use crate::{invalid, sha256_bytes, Result};
 
 /// Written only after every checkpoint tensor and sidecar is closed. A controller may freeze
@@ -97,9 +97,18 @@ pub struct LongConfig {
     pub batch: usize,
     pub eval_every: usize,
     pub seed: u64,
+    /// Dense ternary core width per layer (`--dense-mlp`); 0 keeps the sheet mixer. Recorded so a
+    /// checkpoint describes the core it trained and the export can read it, instead of it living
+    /// only in a thread-local the saved config never mentions.
+    #[serde(default)]
+    pub dense_mlp: usize,
     pub lr: f64,
-    /// The learning rate falls linearly from `lr` at step 0 to `lr_end` at the last step.
+    /// The learning rate falls from `lr` at step 0 to `lr_end` at the last step: linearly, or on a
+    /// cosine when `lr_cosine` is set.
     pub lr_end: f64,
+    /// Cosine decay instead of linear. Both end at `lr_end`; only the path differs.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub lr_cosine: bool,
     /// The `rec.decay` parameters' rate as a multiple of the main rate (the sheet's is 20).
     pub decay_mult: f64,
     /// Read the recurrence's rate table as retention (`geometric_stack::set_retention_rates`).
@@ -117,6 +126,15 @@ pub struct LongConfig {
     /// Hamming flock attention with this many heads after layer 2 and on the readout; 0 is no read
     /// (`flock_read_hamming`).
     pub hamming_read: usize,
+    /// The token hinge's margin (`--token-margin`). `None` is the 1.0 default. Recorded because the
+    /// objective is part of what a run *is*: without it a run's margin can only be inferred from its
+    /// loss value, which is not reproducible (L-025).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub token_margin: Option<f64>,
+    /// The writer's address (`--writer-address`). `None` is the ports default, and "centroids" is
+    /// the geometric address. Recorded for the same reason as `token_margin`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub writer_address: Option<String>,
     /// The opening read (claude-154) after layer 2: the mean of up to this many opening token
     /// points; 0 is no read (`flock_read_opening`). Left out of `config.json` when 0.
     #[serde(skip_serializing_if = "is_zero")]
@@ -141,6 +159,20 @@ pub struct LongConfig {
     /// The trunk's width: the shared table's columns and every read's width (default 256,
     /// `hamilton_sheet::SHEET_WIDTH`); a multiple of 8.
     pub width: usize,
+    /// The shared table's rows: the token vocabulary (default 4,096,
+    /// `hamilton_sheet::SHEET_VOCAB`). Left out of `config.json` at the default, so a run at the
+    /// sheet's vocabulary writes the same file as before.
+    #[serde(skip_serializing_if = "is_sheet_vocab")]
+    pub vocab_size: usize,
+    /// The trunk's depth (default 6, the sheet's `"rrrrrr"`). Left out of `config.json` at the
+    /// default.
+    #[serde(skip_serializing_if = "is_six_layers")]
+    pub layers: usize,
+    /// The native writer's kept cells (1..=16; default 8, the sheet's). Left out of `config.json` at
+    /// the default. This is the writer's admission width: how many of its 256 cells can open before
+    /// the final pick (`codex-51`).
+    #[serde(skip_serializing_if = "is_sheet_kept_cells")]
+    pub kept_cells: usize,
     /// The Hamming read's type heads compare positions through SpiralCore's path-dependent
     /// icosian transport (`HammingReads::with_type_spin`, claude-151); off by default.
     pub type_spin: bool,
@@ -280,6 +312,19 @@ pub struct LongConfig {
     /// changes nothing. Left out of `config.json` when false.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub train_as_served: bool,
+    /// Harmonic mixing (`harmonic_mix::fnet_mix`): after each layer's recurrence every position
+    /// receives the real part of the transform along time, so mixing costs O(n log n) and carries no
+    /// learned weights. Left out of `config.json` when false.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub harmonic_mix: bool,
+    /// When non-zero, harmonic mixing uses a filtered transform that passes this many frequencies and
+    /// attenuates the rest, instead of the raw spectrum. Left out of `config.json` when zero.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_band: usize,
+    /// When non-zero, harmonic mixing is the causal convolution with this many taps. Left out of
+    /// `config.json` when zero.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_taps: usize,
     /// Anchored writer ports (claude-290): the shared table's two port blocks hold exactly the
     /// roots of each token's own cell, set at build and after every main step, and their
     /// gradient is masked before it ([`WriterAnchor`]). Left out of `config.json` when false.
@@ -291,6 +336,28 @@ pub struct LongConfig {
     /// [`SHEET_CONTEXT`], so a run at the default writes the same file as before.
     #[serde(skip_serializing_if = "is_sheet_context")]
     pub context: usize,
+    /// The TRAIN window length when it should differ from the model's `--context`. Zero means the
+    /// same as `context`. This lets two arms share one DEV panel and one model width while training
+    /// on different window lengths.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub train_window: usize,
+    /// When non-zero, harmonic mixing uses spherical harmonics up to this degree instead of a
+    /// convolution. Left out of `config.json` when zero.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_sh: usize,
+    /// Causal Walsh butterfly stages (0 = off).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_walsh: usize,
+    /// Cayley-Dickson transport mixing over this many dyadic lags (0 = off).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_transport: usize,
+    /// The readout's cell partition: 0 identity (token id mod 256), 1 geometric (k-means on the
+    /// table), 2 all cells (the exact reference, no index).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub writer_cells: usize,
+    /// The kernel's top degree when `writer_address` is the kernel. Shared with the mixer's bank.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub writer_degree: usize,
     /// The targets TRAIN's loss reads (claude-296): the text's own, or `mode:K`'s fixed targets
     /// ([`fixed_targets`]). Inputs, windows and masks are unchanged, and DEV and scoring read the
     /// text's own targets. Left out of `config.json` when observed, so a run without it writes
@@ -829,6 +896,7 @@ fn load_reads(directory: &Path, device: &Device) -> Result<()> {
         directory, device,
     )?);
     crate::vector_reads::set_vector_read(crate::vector_reads::VectorRead::load(directory, device)?);
+
     let pair = crate::pair_rows::PairRows::load(directory, device)?;
     if let Some(rows) = &pair {
         let (nonzero, rms) = rows.census()?;
@@ -1090,8 +1158,9 @@ fn check_checkpoint_model(model: &StackModel, config: &LongConfig) -> Result<()>
             "geometric".into(),
         ));
     }
-    if saved.pattern != "rrrrrr" {
-        return Err(mismatch("pattern", saved.pattern.clone(), "rrrrrr".into()));
+    let pattern = "r".repeat(config.layers);
+    if saved.pattern != pattern {
+        return Err(mismatch("pattern", saved.pattern.clone(), pattern));
     }
     if saved.gate != Gate::Hamilton || saved.rec_gates != RecGates::Geometric {
         return Err(invalid(format!(
@@ -1100,7 +1169,7 @@ fn check_checkpoint_model(model: &StackModel, config: &LongConfig) -> Result<()>
         )));
     }
     for (name, got, want) in [
-        ("vocabulary", saved.vocab_size, hs::SHEET_VOCAB),
+        ("vocabulary", saved.vocab_size, config.vocab_size),
         ("heads", saved.heads, hs::SHEET_HEADS),
         ("MLP width", saved.mlp_hidden, hs::SHEET_MLP_HIDDEN),
     ] {
@@ -1375,15 +1444,15 @@ fn start_hamming(
     }
     if config.hamming_ask {
         // One question row per token of the shared table (`build_fbs_model_at`'s vocabulary).
-        reads = reads.with_ask(hs::SHEET_VOCAB)?;
+        reads = reads.with_ask(config.vocab_size)?;
     }
     if config.hamming_hold > 0 {
         // One gain per token of the same shared table.
-        reads = reads.with_hold(config.hamming_hold, hs::SHEET_VOCAB)?;
+        reads = reads.with_hold(config.hamming_hold, config.vocab_size)?;
     }
     if config.hamming_carry_question > 0 {
         // claude-335: one carry gain per token of the same shared table.
-        reads = reads.with_carry(config.hamming_carry_question, hs::SHEET_VOCAB)?;
+        reads = reads.with_carry(config.hamming_carry_question, config.vocab_size)?;
     }
     let reads = start_place(config, reads)?;
     crate::flock_read_hamming::set_hamming_reads(Some(reads.clone()));
@@ -1527,7 +1596,8 @@ fn start_memory(
             "--turn-memory-leave-copied leaves keys to the copy read's latest exact match: it needs --hamming-copy-latest 1",
         ));
     }
-    let (windows, _) = hs::build_document_windows(&tokens, &mask, config.context, hs::SHEET_BOS_ID)?;
+    let window = if config.train_window > 0 { config.train_window } else { config.context };
+    let (windows, _) = hs::build_document_windows(&tokens, &mask, window, hs::SHEET_BOS_ID)?;
     // Each copy head's key, as the run's Hamming read is built: the leave rule asks every head.
     let leave_keys: Vec<usize> =
         config.hamming_copy_keys.clone().unwrap_or_else(|| vec![config.hamming_copy_key]);
@@ -1657,6 +1727,29 @@ fn is_sheet_context(n: &usize) -> bool {
     *n == SHEET_CONTEXT
 }
 
+/// `vocab_size` at the sheet's vocabulary ([`LongConfig::vocab_size`]).
+fn is_sheet_vocab(n: &usize) -> bool {
+    *n == hs::SHEET_VOCAB
+}
+
+/// `layers` at the sheet's six ([`LongConfig::layers`]).
+fn is_six_layers(n: &usize) -> bool {
+    *n == 6
+}
+
+/// `kept_cells` at the sheet's eight ([`LongConfig::kept_cells`]).
+fn is_false(b: &bool) -> bool {
+    !*b
+}
+
+fn is_zero_usize(n: &usize) -> bool {
+    *n == 0
+}
+
+fn is_sheet_kept_cells(n: &usize) -> bool {
+    *n == hs::SHEET_KEPT_CELLS
+}
+
 /// `context` as a training window ([`LongConfig::context`], claude-273): 2 to 4,096 tokens, the
 /// stack's own range, or an error.
 pub fn training_context(context: usize) -> Result<usize> {
@@ -1678,7 +1771,15 @@ fn build_long_model(arm: FbsArm, config: &LongConfig, device: &Device) -> Result
             check_checkpoint_model(&model, config)?;
             model
         }
-        None => build_fbs_model_at(arm, config.seed, config.width, device)?,
+        None => build_fbs_model_full(
+            arm,
+            config.seed,
+            config.width,
+            config.layers,
+            config.vocab_size,
+            config.kept_cells,
+            device,
+        )?,
     };
     model.set_context(training_context(config.context)?)?;
     Ok(model)
@@ -1913,6 +2014,9 @@ fn best_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tensor>
         }
         return Ok(crate::top8_positions::positions(scores, allowed, k)?);
     }
+    if rival_chunked() {
+        return chunked_positions(scores, allowed, k);
+    }
     let absent = Tensor::full(ABSENT, scores.shape(), scores.device())?;
     let mut left = allowed.where_cond(&scores.detach(), &absent)?;
     let columns = Tensor::arange(0u32, scores.dim(1)? as u32, scores.device())?
@@ -1927,9 +2031,55 @@ fn best_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tensor>
     Ok(Tensor::cat(&picks, 1)?)
 }
 
+/// The same selection the argmax loop makes, from `ceil(k/8)` calls of the fused 8-selector
+/// instead of three kernels per rival.
+///
+/// Each call returns the best 8 still eligible; masking them to `ABSENT` and calling again walks
+/// the order in blocks of 8. The kernel's order is score descending with ties to the lower token
+/// id, and concatenating those blocks preserves exactly that order, so the first `k` are the rows
+/// the loop would take.
+fn chunked_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tensor> {
+    let rows = scores.dim(0)?;
+    let vocab = scores.dim(1)?;
+    if k == 0 || k > vocab {
+        return Err(invalid(format!(
+            "{k} rival rows from a vocabulary of {vocab}"
+        )));
+    }
+    let device = scores.device();
+    let absent = Tensor::full(ABSENT, scores.shape(), device)?;
+    // The caller's eligibility only; ineligible entries are already out of the running.
+    let mut left = allowed.where_cond(&scores.detach(), &absent)?;
+    let eligible = allowed.to_dtype(DType::U8)?;
+    let fill = Tensor::full(ABSENT, (rows, crate::top8_positions::MAX_RIVALS), device)?;
+    let mut picks = Vec::with_capacity(k.div_ceil(crate::top8_positions::MAX_RIVALS));
+    let mut taken = 0;
+    while taken < k {
+        let want = (k - taken).min(crate::top8_positions::MAX_RIVALS);
+        let block = crate::top8_positions::positions(&left, &eligible, want)?;
+        let got = block.dim(1)?;
+        left.scatter_set(&block, &fill.narrow(1, 0, got)?.contiguous()?, 1)?;
+        picks.push(block);
+        taken += got;
+    }
+    Ok(Tensor::cat(&picks, 1)?)
+}
+
 /// The negative mean L1 displacement of each `query` row to every table row, without gradient,
 /// in row chunks: (rows, vocabulary).
 fn nearest_scores(query: &Tensor, table: &Tensor) -> Result<Tensor> {
+    if crate::ternary_dense::readout_int8() {
+        return Ok(crate::ternary_dense::l1_scores_int8(query, table)?);
+    }
+    if crate::ternary_dense::readout_popcount() {
+        // Same L1 metric, on ternary planes: 32 lanes per popcount instead of per multiplies.
+        return Ok(crate::ternary_dense::l1_scores(query, table)?);
+    }
+    if distances_fused() {
+        // Same values as the elementwise form below, from one kernel: the selection path never
+        // differentiates these scores.
+        return Ok(crate::l1_distances::l1(query, table)?);
+    }
     let (rows, width) = query.dims2()?;
     let chunk = (NEAREST_CHUNK_ELEMENTS / (table.dim(0)? * width)).max(1);
     let table = table.detach().unsqueeze(0)?;
@@ -1986,16 +2136,123 @@ fn voronoi_loss(
 /// [`PointObjective::Nearest`] (each of the `rival` scores' hinges, averaged) or
 /// [`PointObjective::Cell`] (only the hinge of the best-scoring rival), against `target`.
 fn rival_hinge(rival: &Tensor, target: &Tensor, cell: bool) -> Result<Tensor> {
+    // The margin must be in the score's units: the score is `-mean|q - v|` over `width` lanes, so a
+    // margin of 1.0 asks for a separation 512 times the per-lane gradient and can never saturate.
+    // `--token-margin` sets it to a reachable fraction of the score (codex-50).
+    rival_hinge_at(rival, target, cell, TOKEN_MARGIN.with(|cell| cell.get()))
+}
+
+fn rival_hinge_at(rival: &Tensor, target: &Tensor, cell: bool, margin: f64) -> Result<Tensor> {
     if cell {
-        Ok(hinge(&rival.max_keepdim(1)?, target, 1.0)?.mean_all()?)
+        Ok(hinge(&rival.max_keepdim(1)?, target, margin)?.mean_all()?)
     } else {
-        Ok(hinge(rival, target, 1.0)?.mean_all()?)
+        Ok(hinge(rival, target, margin)?.mean_all()?)
     }
+}
+
+thread_local! {
+    /// The token hinge's margin (`--token-margin`, default 1.0). The score is a mean over the
+    /// carrier's width, so its achievable separation is small; a margin above it leaves the hinge
+    /// permanently violated and its gradient a constant push.
+    static TOKEN_MARGIN: std::cell::Cell<f64> = const { std::cell::Cell::new(1.0) };
+}
+
+/// Set the token hinge's margin for this process.
+pub fn set_token_margin(margin: f64) {
+    TOKEN_MARGIN.with(|cell| cell.set(margin));
 }
 
 /// [`PointObjective::Nearest`] or [`PointObjective::Cell`]: the target against the whole table's
 /// `SHEET_RIVALS` nearest wrong tokens. Their choice carries no gradient; their displacement and
 /// the target's do.
+/// How many rivals the hinge reads; set from `--rivals`, defaulting to the historical eight.
+fn rivals() -> usize {
+    RIVALS.with(std::cell::Cell::get)
+}
+
+pub fn set_rivals(n: usize) {
+    RIVALS.with(|cell| cell.set(n.clamp(1, 256)));
+}
+
+/// Two-term objective: the nearest rival's hinge (the head) plus `w` times the mean hinge over all
+/// `RIVALS` (the tail). The head keeps the exact answer sharp; the tail orders the deep ranks that the
+/// rank code measures. `w = 0` (the default) is the historical single-term mean.
+pub fn set_tail_weight(w: f64) {
+    TAIL_WEIGHT.with(|cell| cell.set(w.max(0.0)));
+}
+
+fn tail_weight() -> f64 {
+    TAIL_WEIGHT.with(std::cell::Cell::get)
+}
+
+/// The head term's margin: `--head-margin` when set, else the token margin.
+pub fn set_head_margin(m: f64) {
+    HEAD_MARGIN.with(|cell| cell.set(m.max(0.0)));
+}
+
+/// Dense hinge: `mean_k relu(margin + s_k - s_target)` equals `sum_all relu(...) / k` whenever fewer
+/// than `k` scores lie within the margin of the target, because every other term is exactly zero.
+/// That is checked per step; a violated bound is refused rather than silently changing the loss.
+pub fn set_rival_dense(on: bool) {
+    RIVAL_DENSE.with(|cell| cell.set(on));
+}
+
+fn rival_dense() -> bool {
+    RIVAL_DENSE.with(std::cell::Cell::get)
+}
+
+/// Chunked selection: `ceil(k/8)` calls of the fused 8-selector, each masking what it took.
+pub fn set_rival_chunked(on: bool) {
+    RIVAL_CHUNKED.with(|cell| cell.set(on));
+}
+
+fn rival_chunked() -> bool {
+    RIVAL_CHUNKED.with(std::cell::Cell::get)
+}
+
+pub fn set_rival_probe(mode: u8) {
+    RIVAL_PROBE.with(|cell| cell.set(mode));
+}
+
+fn rival_probe() -> u8 {
+    RIVAL_PROBE.with(std::cell::Cell::get)
+}
+
+pub fn set_rival_gather(on: bool) {
+    RIVAL_GATHER.with(|cell| cell.set(on));
+}
+
+fn rival_gather() -> bool {
+    RIVAL_GATHER.with(std::cell::Cell::get)
+}
+
+/// Fused negative-mean-L1 distances for selection.
+pub fn set_distances_fused(on: bool) {
+    DISTANCES_FUSED.with(|cell| cell.set(on));
+}
+
+fn distances_fused() -> bool {
+    DISTANCES_FUSED.with(std::cell::Cell::get)
+}
+
+fn head_margin() -> f64 {
+    match HEAD_MARGIN.with(std::cell::Cell::get) {
+        m if m > 0.0 => m,
+        _ => TOKEN_MARGIN.with(|cell| cell.get()),
+    }
+}
+
+/// The scheduled learning rate at `progress` in 0..=1: linear, or cosine when asked. Both reach
+/// `lr_end`; the cosine keeps the rate higher through the middle and drops later.
+fn scheduled_lr(config: &LongConfig, progress: f64) -> f64 {
+    if config.lr_cosine {
+        config.lr_end
+            + (config.lr - config.lr_end) * 0.5 * (1.0 + (std::f64::consts::PI * progress).cos())
+    } else {
+        config.lr + (config.lr_end - config.lr) * progress
+    }
+}
+
 fn nearest_loss(model: &StackModel, query: &Tensor, targets: &[u32], cell: bool) -> Result<Tensor> {
     nearest_loss_on(&table(model)?, query, targets, cell)
 }
@@ -2024,17 +2281,53 @@ fn check_fused_targets(targets: &[u32], rows: usize, vocabulary: usize) -> Resul
 fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) -> Result<Tensor> {
     let (rows, width) = query.dims2()?;
     let device = query.device();
-    let (rivals, target_ids) = if FAST_RIVALS.with(|on| on.get()) && !cell {
+    // The dense form of the wide hinge: one pass over the score row, no top-k selection. Exact while
+    // the count of scores inside the margin stays under k, which is the condition checked below.
+    if rival_dense() && !cell {
+        let scores = nearest_scores(query, table)?;
+        let target_ids = Tensor::from_vec(targets.to_vec(), (rows, 1), device)?;
+        let target_score = query
+            .sub(&table.index_select(&target_ids.flatten_all()?, 0)?)?
+            .abs()?
+            .mean_keepdim(1)?
+            .neg()?;
+        let margin = TOKEN_MARGIN.with(|cell| cell.get()) as f32;
+        let inside = scores
+            .broadcast_sub(&target_score)?
+            .affine(1.0, f64::from(margin))?
+            .relu()?;
+        let k = rivals();
+        let over = inside
+            .gt(0f32)?
+            .to_dtype(DType::U32)?
+            .sum(1)?
+            .max(0)?
+            .to_scalar::<u32>()? as usize;
+        if over > k {
+            return Err(invalid(format!(
+                "the dense rival hinge found {over} scores inside the margin, more than --rivals {k}; \
+                 it would not equal the top-k mean, so run with selection instead"
+            )));
+        }
+        let loss = inside.sum_all()?.affine(1.0 / (rows * k) as f64, 0.0)?;
+        stage_clock::mark("objective.hinge");
+        return Ok(loss);
+    }
+    // The fused pass returns the table's `SHEET_RIVALS` nearest wrong positions, which is what both
+    // hinge forms read: the mean over them (nearest) and the nearest one alone (cell). It was
+    // gated off for the cell objective with no reason in the code; the cell form reads a subset of
+    // the same tensor, so it takes the same pass.
+    let (rival_rows, target_ids) = if FAST_RIVALS.with(|on| on.get()) {
         check_fused_targets(targets, rows, table.dim(0)?)?;
         let target_ids = Tensor::from_vec(targets.to_vec(), rows, device)?;
-        let rivals = crate::top8_positions::nearest_positions(
+        let rival_rows = crate::top8_positions::nearest_positions(
             query,
             table,
             &target_ids,
-            hs::SHEET_RIVALS,
+            rivals(),
         )?;
         stage_clock::mark("objective.table_search");
-        (rivals, target_ids)
+        (rival_rows, target_ids)
     } else {
         let scores = nearest_scores(query, table)?;
         let target_ids = Tensor::from_vec(targets.to_vec(), (rows, 1), device)?;
@@ -2042,31 +2335,77 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
             .unsqueeze(0)?
             .broadcast_as(scores.shape())?
             .broadcast_ne(&target_ids)?;
-        let rivals = best_positions(&scores, &allowed, hs::SHEET_RIVALS)?;
+        let rival_rows = best_positions(&scores, &allowed, rivals())?;
         stage_clock::mark("objective.table_search");
-        (rivals, target_ids)
+        (rival_rows, target_ids)
     };
-    let rival_vectors =
-        table
-            .index_select(&rivals.flatten_all()?, 0)?
-            .reshape((rows, hs::SHEET_RIVALS, width))?;
-    let rival = query
-        .unsqueeze(1)?
-        .broadcast_sub(&rival_vectors)?
-        .abs()?
-        .mean(2)?
-        .neg()?;
+    let flat_rivals = rival_rows.flatten_all()?;
+    let rival_vectors = if rival_gather() {
+        crate::rival_rows::gather(&table, &flat_rivals)?
+    } else {
+        table.index_select(&flat_rivals, 0)?
+    }
+    .reshape((rows, rivals(), width))?;
+    stage_clock::mark("loss.gather");
+    let rival = match rival_probe() {
+        1 => rival_vectors.mean(2)?,
+        3 => rival_vectors.narrow(2, 0, 1)?.squeeze(2)?,
+        2 => query.unsqueeze(1)?.broadcast_add(&rival_vectors)?.mean(2)?.neg()?,
+        _ => query
+            .unsqueeze(1)?
+            .broadcast_sub(&rival_vectors)?
+            .abs()?
+            .mean(2)?
+            .neg()?,
+    };
+    stage_clock::mark("loss.rival_distance");
     let target_score = query
         .sub(&table.index_select(&target_ids.flatten_all()?, 0)?)?
         .abs()?
         .mean_keepdim(1)?
         .neg()?;
-    let loss = rival_hinge(&rival, &target_score, cell)?;
+    // One mean hinge (historical), or head + weighted tail when `--tail-weight` is set. The head is
+    // the nearest rival alone: the term that keeps the exact answer sharp while the tail orders the
+    // deep ranks.
+    stage_clock::mark("loss.target");
+    let tail = rival_hinge(&rival, &target_score, cell)?;
+    stage_clock::mark("loss.tail_hinge");
+    let w = tail_weight();
+    let loss = if w > 0.0 && !cell {
+        // tail + w * head: the wide mean is the main term and the nearest rival is the addition.
+        // (The first version had this inverted, `head + w*tail`, which kept the hardest pair at full
+        // weight and made every weight worse than either end.)
+        let head = rival_hinge_at(&rival, &target_score, true, head_margin())?;
+        stage_clock::mark("loss.head_hinge");
+        tail.add(&head.affine(w, 0.0)?)?
+    } else {
+        tail
+    };
     stage_clock::mark("objective.hinge");
     Ok(loss)
 }
 
 thread_local! {
+    /// How many wrong tokens the hinge pushes the target above. `SHEET_RIVALS` was a compile-time 8,
+    /// so the ordering past rank 8 was never trained -- and the rank code measures exactly that tail.
+    static RIVALS: std::cell::Cell<usize> = const { std::cell::Cell::new(8) };
+    /// Weight of the wide tail term when the head term is present. Zero keeps the historical
+    /// objective (a mean hinge over `RIVALS` alone).
+    static TAIL_WEIGHT: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+    /// The head term's own margin. Zero means "the token margin", so nothing changes unless set.
+    static HEAD_MARGIN: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+    /// Score the wide hinge on the dense score row instead of selecting the top-k rivals.
+    static RIVAL_DENSE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// Find the k rival rows in blocks of the fused selector's 8, instead of k rounds of
+    /// argmax-plus-mask: `ceil(k/8)` launches instead of `3k`.
+    static RIVAL_CHUNKED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// Timing probe only: 1 drops the distance chain (keeps the gather), 2 keeps the broadcast
+    /// shape but not `abs`. The values are meaningless; it exists to attribute backward cost.
+    static RIVAL_PROBE: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    /// Gather rival rows with the hand-written kernel instead of `index_select`.
+    static RIVAL_GATHER: std::cell::Cell<bool> = const { std::cell::Cell::new(true) };
+    /// One fused kernel for the selection scores instead of three unfused elementwise passes.
+    static DISTANCES_FUSED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
     /// Use [`crate::top8_positions`] in place of repeated whole-table `argmax` rounds
     /// (`train-in-space --fast-rivals 1`).
     static FAST_RIVALS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
@@ -2879,7 +3218,7 @@ fn query_loss(
     targets: &[u32],
 ) -> Result<Tensor> {
     match objective {
-        PointObjective::Sheet => model.native_head_loss(query, targets, hs::SHEET_RIVALS),
+        PointObjective::Sheet => model.native_head_loss(query, targets, rivals()),
         PointObjective::Voronoi => voronoi_loss(model, query, targets, root_separation()?.0 / 2.0),
         PointObjective::Nearest => nearest_loss(model, query, targets, false),
         PointObjective::Cell => nearest_loss(model, query, targets, true),
@@ -2901,6 +3240,20 @@ pub struct NearestReading {
     /// averaged over dimensions: whether the prompt moves the opening point at all.
     pub opening_query_spread: f64,
     pub query_spread: f64,
+    /// The target's rank under the same metric as [`Self::hits`], expressed as a rank-code
+    /// length: `mean log2(rank + 1)` over the rows. A rank code ignores how much probability the
+    /// model puts on rank 1 rather than rank 2, so this is an **optimistic bound** on the model's
+    /// bits per token. That optimism is the point: it is an axis on which this line, which has no
+    /// likelihood, can be compared against a published dense model's *true* bits per token, and a
+    /// bound that is already worse than another model's truth settles the comparison (codex-57).
+    pub rank_bits: f64,
+    /// Rows whose dense argmin (the exact full-vocabulary answer) is among the reader's candidates.
+    #[serde(default)]
+    pub recall_hits: usize,
+    #[serde(default)]
+    pub recall_rows: usize,
+    /// The rows the rank sum covers.
+    pub rank_rows: usize,
     /// Reply rows that copy the prompt ([`copies_prompt`]): the reply's previous token and its
     /// target stand side by side in the window's prompt, as in a code word or a number the user
     /// gave. Only a model that reads the prompt names these above chance (claude-152).
@@ -2970,6 +3323,22 @@ struct RowPick {
 
 /// [`NearestReading`] over the DEV windows, and the writer's [`WriterReading`] of the same rows
 /// from the same points; `mask` is DEV's response mask, by corpus position.
+thread_local! {
+    /// `(sum, rows)` of `log2(rank + 1)` accumulated by [`row_picks`] for the reading that started
+    /// it: `nearest_reading` resets it before the pass and reads it back after.
+    static RANK_BITS: std::cell::Cell<(f64, usize)> = const { std::cell::Cell::new((0.0, 0)) };
+    /// (rows, bits) per rank band: rank 1, 2-8, 9-64, 65-256, 257-1024, >1024. The rank code is a sum
+    /// over rows, so this is where a deficit actually lives.
+    static RANK_BANDS: std::cell::RefCell<[(u64, f64); 6]> =
+        const { std::cell::RefCell::new([(0, 0.0); 6]) };
+    /// Where the head fails and by how much: for rows the target is not rank 1, the winner's lead
+    /// over the target as a share of the row's score span, in buckets, with the row count at [5].
+    static LEAD_BUCKETS: std::cell::RefCell<[u64; 6]> =
+        const { std::cell::RefCell::new([0; 6]) };
+    /// (rows, hits): the dense argmin is among the reader's candidates.
+    static SERVED_RECALL: std::cell::Cell<(usize, usize)> = const { std::cell::Cell::new((0, 0)) };
+}
+
 fn nearest_reading(
     model: &StackModel,
     dev: &[CausalWindow],
@@ -2978,6 +3347,10 @@ fn nearest_reading(
     step: usize,
     served: bool,
 ) -> Result<(NearestReading, WriterReading)> {
+    RANK_BITS.set((0.0, 0));
+    RANK_BANDS.with(|bands| *bands.borrow_mut() = [(0, 0.0); 6]);
+    LEAD_BUCKETS.with(|cell| *cell.borrow_mut() = [0; 6]);
+    SERVED_RECALL.set((0, 0));
     let (mut all_queries, mut opening_queries) = (Vec::new(), Vec::new());
     let picks = row_picks(
         model,
@@ -3000,6 +3373,48 @@ fn nearest_reading(
         },
     )?;
     let (mut reading, written) = fold_picks(&picks);
+    let (recall_rows, recall_hits) = SERVED_RECALL.get();
+    reading.recall_rows = recall_rows;
+    reading.recall_hits = recall_hits;
+    RANK_BANDS.with(|bands| {
+        let b = bands.borrow();
+        let total: u64 = b.iter().map(|x| x.0).sum();
+        if total > 0 {
+            let names = ["r1", "r2-8", "r9-64", "r65-256", "r257-1024", "r>1024"];
+            let row: Vec<String> = names
+                .iter()
+                .zip(b.iter())
+                .map(|(n, (rows, bits))| {
+                    let share = *rows as f64 / total as f64 * 100.0;
+                    let per_row = if *rows > 0 { bits / *rows as f64 } else { 0.0 };
+                    format!("{n} {share:.1}% ({per_row:.2} b/row)")
+                })
+                .collect();
+            println!("[ranks] rows {total}: {}", row.join("  "));
+        }
+    });
+    LEAD_BUCKETS.with(|cell| {
+        let b = cell.borrow();
+        if b[5] > 0 {
+            let total = b[5] as f64;
+            let share = |n: u64| n as f64 / total * 100.0;
+            println!(
+                "[heads] target not rank 1 in {} rows; winner's lead as a share of the row's span: \
+                 <0.1% {:.1}%  <1% {:.1}%  <5% {:.1}%  <20% {:.1}%  >=20% {:.1}%",
+                b[5],
+                share(b[0]),
+                share(b[1]),
+                share(b[2]),
+                share(b[3]),
+                share(b[4])
+            );
+        }
+    });
+    let (bits_sum, bits_rows) = RANK_BITS.get();
+    if bits_rows > 0 {
+        reading.rank_bits = bits_sum / bits_rows as f64;
+        reading.rank_rows = bits_rows;
+    }
     if !opening_queries.is_empty() {
         reading.opening_query_spread = spread(&Tensor::cat(&opening_queries, 0)?)?;
     }
@@ -3159,6 +3574,103 @@ fn row_picks(
             };
             let scores = nearest_scores(&query, &table)?;
             let best = scores.argmax(1)?.to_vec1::<u32>()?;
+            // Recall of the exact answer inside the reader's candidate set, over the rows the dense
+            // scores just ranked. A reader that cannot hold the answer scores zero here however good
+            // the model is.
+            {
+                let served = model.native_vector_writer()?.candidates(&query.detach())?;
+                let ids = served.token_ids().to_vec2::<u32>()?;
+                let valid = served.valid().to_vec2::<u8>()?;
+                let mut hits = 0usize;
+                for (row, &answer) in best.iter().enumerate() {
+                    if ids[row]
+                        .iter()
+                        .zip(valid[row].iter())
+                        .any(|(&id, &ok)| ok != 0 && id == answer)
+                    {
+                        hits += 1;
+                    }
+                }
+                let (rows, held) = SERVED_RECALL.get();
+                SERVED_RECALL.set((rows + best.len(), held + hits));
+            }
+            // The target's rank under the same metric as `nearest`, as a rank-code length
+            // (codex-57): one pass over the scores this eval already computed, so bits per token
+            // costs nothing extra, and reproducing `nearest` from it is the instrument's check.
+            let above = {
+                let target_idx = Tensor::from_vec(targets.clone(), targets.len(), model.device())?;
+                let target_score = scores.gather(&target_idx.unsqueeze(1)?, 1)?.squeeze(1)?;
+                let above = scores
+                    .broadcast_sub(&target_score.unsqueeze(1)?)?
+                    .gt(0.0)?
+                    .to_dtype(DType::F32)?
+                    .sum(1)?
+                    .to_vec1::<f32>()?;
+                let (mut sum, mut rows) = RANK_BITS.get();
+                RANK_BANDS.with(|bands| {
+                    let mut b = bands.borrow_mut();
+                    for count in &above {
+                        let bits = ((*count as f64) + 2.0).log2();
+                        sum += bits;
+                        let band = match *count as usize {
+                            0 => 0,
+                            1..=7 => 1,
+                            8..=63 => 2,
+                            64..=255 => 3,
+                            256..=1023 => 4,
+                            _ => 5,
+                        };
+                        b[band].0 += 1;
+                        b[band].1 += bits;
+                    }
+                });
+                rows += above.len();
+                RANK_BITS.set((sum, rows));
+                // A lead near zero means the ordering is nearly indifferent on that row, so a
+                // sharper metric could flip it; a large lead means the answer's vector is simply
+                // far from the query and no reordering of the same vectors recovers it.
+                let best = scores.max_keepdim(1)?.squeeze(1)?;
+                let span = best
+                    .sub(&scores.min_keepdim(1)?.squeeze(1)?)?
+                    .clamp(1e-12f32, f32::MAX)?;
+                let lead = best.sub(&target_score)?.div(&span)?.to_vec1::<f32>()?;
+                LEAD_BUCKETS.with(|cell| {
+                    let mut b = cell.borrow_mut();
+                    for (count, l) in above.iter().zip(lead.iter()) {
+                        if *count == 0.0 {
+                            continue;
+                        }
+                        b[5] += 1;
+                        let slot = if *l < 0.001 {
+                            0
+                        } else if *l < 0.01 {
+                            1
+                        } else if *l < 0.05 {
+                            2
+                        } else if *l < 0.2 {
+                            3
+                        } else {
+                            4
+                        };
+                        b[slot] += 1;
+                    }
+                });
+                above
+            };
+            // The count baseline's rows, written only when the instrument asks (`UOR4_DUMP_ROWS`):
+            // the token a bigram conditions on, the target it must rank, this model's rank of that
+            // target, and whether the row copies its prompt. Same rows, one file, so the baseline
+            // and the model are compared on identical rows and split by whether copying can help.
+            if let Ok(path) = std::env::var("UOR4_DUMP_ROWS") {
+                use std::io::Write as _;
+                let mut file = std::fs::OpenOptions::new().create(true).append(true).open(&path)?;
+                for (i, &target) in targets.iter().enumerate() {
+                    file.write_all(&ids[scored[i] as usize].to_le_bytes())?;
+                    file.write_all(&target.to_le_bytes())?;
+                    file.write_all(&((above[i] as u32) + 1).to_le_bytes())?;
+                    file.write_all(&u32::from(copies[i]).to_le_bytes())?;
+                }
+            }
             if let (Some(sink), Some((rows, reply)), Some((hamming, rates))) =
                 (trace.as_deref_mut(), named, captured)
             {
@@ -7059,9 +7571,10 @@ fn load_unpinned_uort(dir: &Path) -> Result<(Vec<u32>, Vec<u8>, String)> {
         .chunks_exact(2)
         .map(|w| u32::from(u16::from_le_bytes([w[0], w[1]])))
         .collect();
-    if tokens.first() != Some(&hs::SHEET_BOS_ID)
-        || tokens.iter().any(|&t| t as usize >= hs::SHEET_VOCAB)
-    {
+    // The split's own vocabulary (UORT header bytes 16..20); a zero is a legacy fixture.
+    let declared = u32::from_le_bytes(token_bytes[16..20].try_into().unwrap()) as usize;
+    let vocab_size = if declared == 0 { hs::SHEET_VOCAB } else { declared };
+    if tokens.first() != Some(&hs::SHEET_BOS_ID) || tokens.iter().any(|&t| t as usize >= vocab_size) {
         return Err(invalid(format!(
             "{}: the tokens are out of range or do not start with BOS",
             dir.display()
@@ -9132,8 +9645,37 @@ pub fn root_separation() -> Result<(f64, f64)> {
     Ok((nearest, farthest))
 }
 
+thread_local! {
+    /// A DEV split named on the command line (`--dev DIR`) in place of the pinned `ft/dev`. It is
+    /// unpinned but hashed at load, and it carries its own vocabulary in the UORT header, so a
+    /// corpus cut with another tokenizer can be scored. Cleared at process start.
+    static DEV_OVERRIDE: std::cell::RefCell<Option<PathBuf>> = const { std::cell::RefCell::new(None) };
+    /// Score at most this many DEV tokens (`--dev-tokens N`). The DEV panel is a whole held-out
+    /// corpus; every evaluation scores all of it at `rows × vocabulary`, which costs more than the
+    /// training step it reports on. A cap keeps the reading representative and the evaluation cheap.
+    static DEV_TOKENS: std::cell::Cell<Option<usize>> = const { std::cell::Cell::new(None) };
+}
+
+/// Cap the DEV split at `tokens` tokens for this process; `None` scores all of it.
+pub fn set_dev_tokens_cap(tokens: Option<usize>) {
+    DEV_TOKENS.with(|cell| cell.set(tokens));
+}
+
+/// Score `dir` as DEV for this process; `None` restores the pinned panel.
+pub fn set_dev_override(dir: Option<PathBuf>) {
+    DEV_OVERRIDE.with(|cell| *cell.borrow_mut() = dir);
+}
+
 /// The pinned DEV panel's windows and its response mask.
 fn load_dev_split(data_root: &Path) -> Result<(Vec<u32>, Vec<u8>)> {
+    if let Some(dir) = DEV_OVERRIDE.with(|cell| cell.borrow().clone()) {
+        let (mut tokens, mut mask, _) = load_unpinned_uort(&dir)?;
+        if let Some(cap) = DEV_TOKENS.with(|cell| cell.get()) {
+            tokens.truncate(cap.min(tokens.len()));
+            mask.truncate(tokens.len());
+        }
+        return Ok((tokens, mask));
+    }
     hs::load_pinned_uort_split(
         &data_root.join("ft/dev/tokens.u16"),
         &data_root.join("ft/dev/response_mask.u8"),
@@ -9146,10 +9688,28 @@ fn load_dev_split(data_root: &Path) -> Result<(Vec<u32>, Vec<u8>)> {
     )
 }
 
+/// The DEV window length. Defaults to [`SHEET_CONTEXT`]; the trainer sets it to `--context` so a run
+/// trains and is evaluated at the same n. Before this, TRAIN could read 512 positions while DEV read
+/// 192, which made any long-context gain invisible in the metric.
+static DEV_CONTEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+pub fn set_dev_context(context: usize) {
+    DEV_CONTEXT.store(context, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn dev_context() -> usize {
+    let set = DEV_CONTEXT.load(std::sync::atomic::Ordering::Relaxed);
+    if set == 0 {
+        SHEET_CONTEXT
+    } else {
+        set
+    }
+}
+
 fn load_dev(data_root: &Path) -> Result<(Vec<CausalWindow>, Vec<u8>)> {
     let (dev_tokens, dev_mask) = load_dev_split(data_root)?;
     let (dev_windows, _) =
-        hs::build_document_windows(&dev_tokens, &dev_mask, SHEET_CONTEXT, hs::SHEET_BOS_ID)?;
+        hs::build_document_windows(&dev_tokens, &dev_mask, dev_context(), hs::SHEET_BOS_ID)?;
     Ok((dev_windows, dev_mask))
 }
 
@@ -14990,7 +15550,7 @@ pub fn run_recall(
         } else {
             step as f64 / (config.steps - 1) as f64
         };
-        let lr = config.lr + (config.lr_end - config.lr) * progress;
+        let lr = scheduled_lr(config, progress);
         anchored_update(anchor.as_ref(), &model, &mut grads, |g| {
             opt_main.update_filtered(&model, g, lr, |name| !name.ends_with("rec.decay"))
         })?;
@@ -15206,6 +15766,11 @@ pub struct PayloadProbeSettings {
     /// `recall_query_window(seed, i, ..)` at the run's own seed, instead of the held-out ones;
     /// needs `native_dump`. The payload-probe passes stay on the held-out windows.
     pub native_train_windows: Option<u64>,
+    /// claude-398: pin the dump's stream scale `e_x` to the TRAIN dump's, so a
+    /// held dump and a TRAIN dump of the same state carry the same Q31 read;
+    /// needs `native_dump`. The held windows are a subset of the state's stream,
+    /// so the TRAIN scale leaves them headroom.
+    pub native_e_x: Option<i32>,
     /// claude-395: when set, a file of little-endian `u32` picks, one per held-out row in row
     /// order (window × context + offset, a window-local position + 1, 0 for none), that every
     /// pass with the read uses as the hard copy's first pick
@@ -15317,7 +15882,7 @@ pub fn write_recall_row_targets(dump: &std::path::Path, targets: &RecallRowTarge
 /// read captured ([`crate::vector_reads::capturing_replay`]) and split into windows of the sheet's
 /// context, with the held-out query rows marked. Every forward must be one Flock read of all its
 /// rows, under one read state.
-fn native_replay_pass(
+pub(crate) fn native_replay_pass(
     model: &StackModel,
     held: &[(CausalWindow, Vec<RecallQuery>)],
     seed: u64,
@@ -15691,7 +16256,8 @@ pub fn recall_payload_probe(
         };
         let replayed = train.as_deref().unwrap_or(&held[..]);
         let (state, windows) = native_replay_pass(&model, replayed, settings.seed)?;
-        let (summary, dump) = crate::native_replay::replay_with_dump(&state, &windows)?;
+        let (summary, dump) =
+            crate::native_replay::replay_with_dump_at(&state, &windows, settings.native_e_x)?;
         if let Some(path) = &settings.native_dump {
             let dump = dump.ok_or_else(|| invalid("a refused state has no read to dump"))?;
             if dump.batch != replayed.len() || dump.time != SHEET_CONTEXT {
@@ -15751,10 +16317,18 @@ pub fn recall_payload_probe(
 /// The pinned tokenizer.
 fn pinned_tokenizer(data_root: &Path) -> Result<ByteBpeTokenizer> {
     let tokenizer_bytes = fs::read(data_root.join("tokenizer.json"))?;
-    if sha256_bytes(&tokenizer_bytes) != hs::PINNED_TOKENIZER_SHA256 {
-        return Err(invalid(
-            "tokenizer.json differs from the pinned d36d3e87 tokenizer",
-        ));
+    let actual = sha256_bytes(&tokenizer_bytes);
+    // The constant is the 2026-10-25 sheet tokenizer. A later corpus may be built on a later
+    // tokenizer — `tokens-8k-clean-2026-11-17` is (`7d1d0ce2…`), and decoding its rows with the
+    // 2026-10-25 vocabulary produced gibberish in every printed sample. A run that names that
+    // tokenizer explicitly through `UOR4_TOKENIZER_SHA256` may decode with it; without the variable
+    // the pinned behaviour is unchanged, so no existing checkpoint or sheet moves.
+    let expected = std::env::var("UOR4_TOKENIZER_SHA256")
+        .unwrap_or_else(|_| hs::PINNED_TOKENIZER_SHA256.to_owned());
+    if actual != expected {
+        return Err(invalid(format!(
+            "tokenizer.json differs from the pinned {expected} tokenizer (got {actual})"
+        )));
     }
     ByteBpeTokenizer::from_tokenizer_json_bytes(&tokenizer_bytes)
         .ok_or_else(|| invalid("tokenizer.json is not a byte-level BPE tokenizer"))
@@ -15810,8 +16384,18 @@ fn load_named_split(split: &TrainSplit) -> Result<(Vec<u32>, Vec<u8>)> {
         .chunks_exact(2)
         .map(|w| u32::from(u16::from_le_bytes([w[0], w[1]])))
         .collect();
-    if tokens.first() != Some(&hs::SHEET_BOS_ID)
-        || tokens.iter().any(|&t| t as usize >= hs::SHEET_VOCAB)
+    // The split declares its own vocabulary in the UORT header (bytes 16..20), so a corpus built
+    // with a larger tokenizer loads without being mistaken for the sheet's 4,096.
+    let declared = u32::from_le_bytes(
+        token_bytes[16..20]
+            .try_into()
+            .map_err(|_| invalid("a short UORT header"))?,
+    ) as usize;
+    // A header written without a vocabulary (0) is a legacy fixture and means the sheet's.
+    let vocab_size = if declared == 0 { hs::SHEET_VOCAB } else { declared };
+    if vocab_size == 0
+        || tokens.first() != Some(&hs::SHEET_BOS_ID)
+        || tokens.iter().any(|&t| t as usize >= vocab_size)
     {
         return Err(invalid(
             "the split does not open with BOS, or has an id past the vocabulary",
@@ -16466,13 +17050,43 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
     let (dev_windows, dev_mask) = load_dev(data_root)?;
     check_run_markers(data_root, config)?;
     let prompts = sample_windows(&dev_windows, &dev_mask, config.samples);
+    // The window lengths are printed, not implied: the DEV panel was pinned at 192 for three separate
+    // rounds while TRAIN read more, and each time the metric could not show a long-context gain.
     println!(
-        "[in-space] usable TRAIN windows {} (batch {}, {} steps = {:.2} epochs), DEV windows {}",
+        "[in-space] usable TRAIN windows {} (batch {}, {} steps = {:.2} epochs), TRAIN n {}, DEV windows {} at n {}",
         usable.len(),
         config.batch,
         config.steps,
         (config.steps * config.batch) as f64 / usable.len() as f64,
-        dev_windows.len()
+        usable.first().map_or(0, |w| w.input_ids.len()),
+        dev_windows.len(),
+        dev_windows.first().map_or(0, |w| w.input_ids.len())
+    );
+
+    // Which mixer the arm actually is, printed not assumed: an arm that silently fell back to the
+    // control would read as "the operator did nothing", which is the wrong conclusion entirely.
+    println!(
+        "[in-space] mixing: enabled {}, operator {}, sh degree {}, taps {}, band {}, walsh {}, transport {}",
+        config.harmonic_mix,
+        crate::harmonic_mix::harmonic_mode_name(),
+        config.harmonic_sh,
+        config.harmonic_taps,
+        config.harmonic_band,
+        config.harmonic_walsh,
+        config.harmonic_transport
+    );
+
+    // The contract in one line: what is trained, what is graded, what is served. The reader was
+    // measured with a spec built from a constant while the head was trained with another, and that
+    // mismatch was invisible for the whole project.
+    println!(
+        "[in-space] contract: objective {:?}, cells {}, keep {}, address {}, score {}, degree {}, metric served+dense",
+        config.objective,
+        crate::native_vector_writer::writer_cells_name(),
+        crate::native_vector_writer::readout_keep(config.kept_cells),
+        config.writer_address.as_deref().unwrap_or("ports"),
+        crate::native_vector_writer::writer_score_name(),
+        crate::native_vector_writer::writer_score_degree()
     );
 
     arms::set_fbs_arm(Some(config.fbs_arm));
@@ -16711,13 +17325,31 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
             crate::flock_read_hamming::hamming_reads().as_ref(),
             crate::flock_read_memory::turn_memory().as_ref(),
         )?;
+        // UOR_EVAL_TRACE=1 names the pass that is running and the rows it holds. An out-of-memory
+        // during evaluation otherwise reports only "out of memory", after a startup line, with no
+        // way to tell the panel loss from the vocabulary readout.
+        // The readout's geometric partition follows the table: rebuilt once per reported step.
+        crate::native_vector_writer::set_writer_generation(step as u64);
+        let eval_trace = std::env::var_os("UOR_EVAL_TRACE").is_some();
+        let trace = |what: &str, rows: usize| {
+            if eval_trace {
+                eprintln!("[eval-trace] step {step} {what} rows {rows}");
+            }
+        };
+        // Evaluation builds no graph: the writer's candidate score would otherwise retain one
+        // through the table for every column chunk it scores.
+        crate::native_vector_writer::set_writer_detached(true);
         let (dev, dev_loss, nearest, written) = if config.train_as_served {
             hs::with_served_surrogate_training(config.seed, step, || {
+                trace("panel-d11 start", dev_windows.len());
                 let (dev, _) = hs::evaluate_dev_panel_d11(model, &dev_windows)?;
+                trace("panel-d11 done", dev.scored_rows);
                 let dev_loss =
                     crate::spiralcore_fbs_sheet::panel_loss_d11(model, &dev_windows)?;
+                trace("panel-loss-d11 done", 0);
                 let (nearest, written) =
                     nearest_reading(model, &dev_windows, &dev_mask, config.seed, step, true)?;
+                trace("nearest done", 0);
                 Ok((dev, dev_loss, nearest, written))
             })?
         } else {
@@ -16735,6 +17367,7 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
                 nearest_reading(model, &dev_windows, &dev_mask, config.seed, step, false)?;
             (dev, dev_loss, nearest, written)
         };
+        crate::native_vector_writer::set_writer_detached(false);
         let point = Checkpoint {
             step,
             epoch: (step * config.batch) as f64 / usable.len() as f64,
@@ -16754,7 +17387,7 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
         };
         append_line(&progress, &serde_json::to_string(&point)?)?;
         println!(
-            "[in-space] step {} epoch {:.2} train_loss {} dev top-1 {}/{} nearest {} (openings {}/{}, commonest {}) top-8 {} admitted {} dev_loss {:.5} (token {:.5} address {:.5}) train {:.0}s",
+            "[in-space] step {} epoch {:.2} train_loss {} dev top-1 {}/{} nearest {} (openings {}/{}, commonest {}) top-8 {} admitted {} bits {:.4} recall {}/{} dev_loss {:.5} (token {:.5} address {:.5}) train {:.0}s",
             step,
             point.epoch,
             train_loss_mean.map_or("-".to_owned(), |v| format!("{v:.5}")),
@@ -16766,6 +17399,9 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
             nearest.commonest_opening_rows,
             dev.top8_hits,
             dev.admitted_target_hits,
+            nearest.rank_bits,
+            nearest.recall_hits,
+            nearest.recall_rows,
             dev_loss,
             dev.token_margin,
             dev.address_margin,
@@ -17045,7 +17681,7 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
         } else {
             step as f64 / (config.steps - 1) as f64
         };
-        let lr = config.lr + (config.lr_end - config.lr) * progress;
+        let lr = scheduled_lr(config, progress);
         anchored_update(anchor.as_ref(), &model, &mut grads, |g| {
             opt_main.update_filtered(&model, g, lr, |name| {
                 main_optimizer_updates(name, config.fbs_arm)
@@ -18787,7 +19423,19 @@ mod tests {
 
     fn config(opening_read: usize, opening_anchor: Option<OpeningAnchor>) -> LongConfig {
         LongConfig {
+            harmonic_mix: false,
+            harmonic_band: 0,
+            harmonic_taps: 0,
+            harmonic_sh: 0,
+            harmonic_walsh: 0,
+            harmonic_transport: 0,
+            writer_cells: 0,
+            writer_degree: 0,
+            train_window: 0,
+            lr_cosine: false,
             objective: PointObjective::Sheet,
+            token_margin: None,
+            writer_address: None,
             steps: 1,
             batch: 1,
             eval_every: 1,
@@ -18807,6 +19455,9 @@ mod tests {
             register_picks: None,
             register_select: None,
             width: hs::SHEET_WIDTH,
+            vocab_size: hs::SHEET_VOCAB,
+            layers: 6,
+            kept_cells: hs::SHEET_KEPT_CELLS,
             type_spin: false,
             hamming_copy_key: 1,
             hamming_copy_keys: None,
@@ -26555,4 +27206,79 @@ mod copy_longest_tests {
         assert!(check_reply_marker("toy", &tokens, &mask[..9], [7, 8]).is_err(), "lengths differ");
         assert_eq!(check_reply_marker("toy", &[1, 2], &[0, 0], [7, 8]).unwrap(), 0);
     }
+}
+
+/// The first-reply-token probe (20 Nov 2026): does the trunk condition on the prompt?
+///
+/// The generation collapse has two possible causes and they need different fixes: the trunk may
+/// ignore the prompt (its whole-table top-k is the same for every prompt), or the writer's pick may
+/// be constant while the trunk's ranking moves. This prints, for several prompts, the target, the
+/// trunk's top-5 and the writer's pick, so the cause is read rather than guessed.
+pub fn first_token_probe(checkpoint: &Path, prompts: usize) -> Result<String> {
+    let device = Device::cuda_if_available(0)?;
+    let mut model = StackModel::load(checkpoint, &device)?;
+    model.set_context(training_context(hs::SHEET_CONTEXT)?)?;
+    let (windows, mask) = load_dev(Path::new("."))?;
+    let table = table(&model)?;
+    let writer = model.native_vector_writer()?;
+
+    let stride = (windows.len() / prompts.max(1)).max(1);
+    let mut out = String::new();
+    let mut shown = 0usize;
+    let mut distinct_top1: std::collections::BTreeSet<u32> = std::collections::BTreeSet::new();
+    let mut distinct_writer: std::collections::BTreeSet<u32> = std::collections::BTreeSet::new();
+    for window in windows.iter().step_by(stride) {
+        if shown >= prompts {
+            break;
+        }
+        let (Some(&offset), Some(&position), Some(&target)) = (
+            window.scored_offsets.first(),
+            window.scored_corpus_positions.first(),
+            window.scored_targets.first(),
+        ) else {
+            continue;
+        };
+        if !opens_reply(&mask, position) {
+            continue;
+        }
+        let hidden = model.hidden(&window.input_ids, 1, window.input_ids.len())?;
+        let query = hidden.squeeze(0)?.narrow(0, offset, 1)?;
+        let scores = nearest_scores(&query, &table)?.squeeze(0)?.to_vec1::<f32>()?;
+        let mut order: Vec<(u32, f32)> = scores
+            .iter()
+            .enumerate()
+            .map(|(i, &s)| (i as u32, s))
+            .collect();
+        order.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+        let top: Vec<u32> = order.iter().take(5).map(|&(t, _)| t).collect();
+        let chosen = writer
+            .write(&query)?
+            .flatten_all()?
+            .to_dtype(DType::U32)?
+            .to_vec1::<u32>()?
+            .first()
+            .copied()
+            .unwrap_or(u32::MAX);
+        distinct_top1.insert(top[0]);
+        distinct_writer.insert(chosen);
+        out.push_str(&format!(
+            "prompt {shown:2}: target {target:5}  trunk top-5 {top:?}  writer {chosen:5}\n"
+        ));
+        shown += 1;
+    }
+    out.push_str(&format!(
+        "\ndistinct trunk top-1: {} of {}   distinct writer picks: {} of {}\n",
+        distinct_top1.len(),
+        shown,
+        distinct_writer.len(),
+        shown
+    ));
+    out.push_str(if distinct_top1.len() <= 1 {
+        "CAUSE: the trunk ignores the prompt (one top-1 for every prompt). Capacity or objective; no readout change helps.\n"
+    } else if distinct_writer.len() <= 1 {
+        "CAUSE: the writer's pick is constant while the trunk's ranking moves. A readout defect.\n"
+    } else {
+        "CAUSE: neither is constant here; the collapse must come from a later decode step.\n"
+    });
+    Ok(out)
 }

@@ -30,6 +30,11 @@ uor-r4-tokenizer = { path = "../uor-r4-tokenizer" }
 uor-r4-native-vector = { path = "../uor-r4-native-vector" }
 uor-r4-cpu-train = { path = "../uor-r4-cpu-train", optional = true }
 
+[[bin]]
+name = "first-token-probe"
+path = "src/bin/first-token-probe.rs"
+required-features = ["cuda"]
+
 # Auto-discovered bins ignore `required-features`, so this one compiled without the optional
 # `uor-r4-cpu-train` dependency and failed. The entry is what the `packet-parity` feature implies.
 [[bin]]

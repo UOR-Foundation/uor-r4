@@ -1,0 +1,788 @@
+[
+  {
+    "arm": "c467-kv-ptr-adv",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 10,
+        "other": 0,
+        "ack": 74,
+        "neither": 0
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 115,
+        "other": 42,
+        "ack": 0,
+        "neither": 15
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Remind me where I currently live.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 4,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "What is my current job?",
+        "form": "question",
+        "n": 24,
+        "asked": 7,
+        "other": 16,
+        "ack": 0,
+        "neither": 1
+      },
+      {
+        "q": "Where do I currently live?",
+        "form": "question",
+        "n": 24,
+        "asked": 22,
+        "other": 2,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Which job do I have now?",
+        "form": "question",
+        "n": 24,
+        "asked": 12,
+        "other": 3,
+        "ack": 0,
+        "neither": 9
+      },
+      {
+        "q": "Remind me of my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Tell me my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Tell me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 6,
+        "other": 0,
+        "ack": 14,
+        "neither": 0
+      },
+      {
+        "q": "What is my current residence?",
+        "form": "question",
+        "n": 20,
+        "asked": 14,
+        "other": 6,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my job now?",
+        "form": "question",
+        "n": 20,
+        "asked": 3,
+        "other": 12,
+        "ack": 0,
+        "neither": 5
+      },
+      {
+        "q": "What job do I currently have?",
+        "form": "question",
+        "n": 20,
+        "asked": 19,
+        "other": 1,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where do I live now?",
+        "form": "question",
+        "n": 20,
+        "asked": 18,
+        "other": 2,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where is my current home?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      }
+    ]
+  },
+  {
+    "arm": "kv-ptr-adv-s2000",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 74,
+        "other": 10,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 140,
+        "other": 23,
+        "ack": 0,
+        "neither": 9
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Remind me where I currently live.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 15,
+        "other": 9,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my current job?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where do I currently live?",
+        "form": "question",
+        "n": 24,
+        "asked": 22,
+        "other": 2,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Which job do I have now?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Remind me of my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Tell me my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Tell me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 19,
+        "other": 1,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my current residence?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 20,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my job now?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What job do I currently have?",
+        "form": "question",
+        "n": 20,
+        "asked": 10,
+        "other": 1,
+        "ack": 0,
+        "neither": 9
+      },
+      {
+        "q": "Where do I live now?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where is my current home?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      }
+    ]
+  },
+  {
+    "arm": "kv-ptr-adv-s3500",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 78,
+        "other": 2,
+        "ack": 0,
+        "neither": 4
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 152,
+        "other": 20,
+        "ack": 0,
+        "neither": 0
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Remind me where I currently live.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 18,
+        "other": 2,
+        "ack": 0,
+        "neither": 4
+      },
+      {
+        "q": "What is my current job?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where do I currently live?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Which job do I have now?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Remind me of my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Tell me my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Tell me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my current residence?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 20,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my job now?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What job do I currently have?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where do I live now?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where is my current home?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      }
+    ]
+  },
+  {
+    "arm": "kv-ptr-adv",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 82,
+        "other": 2,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 151,
+        "other": 20,
+        "ack": 0,
+        "neither": 1
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Remind me where I currently live.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 22,
+        "other": 2,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my current job?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where do I currently live?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Which job do I have now?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Remind me of my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Tell me my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Tell me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my current residence?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 20,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What is my job now?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What job do I currently have?",
+        "form": "question",
+        "n": 20,
+        "asked": 19,
+        "other": 0,
+        "ack": 0,
+        "neither": 1
+      },
+      {
+        "q": "Where do I live now?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where is my current home?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      }
+    ]
+  },
+  {
+    "arm": "kv-ptr-adv-ablated",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 0,
+        "other": 0,
+        "ack": 64,
+        "neither": 20
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 172
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Remind me where I currently live.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 24,
+        "neither": 0
+      },
+      {
+        "q": "What is my current job?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Where do I currently live?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Which job do I have now?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Remind me of my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Tell me my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Tell me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "What is my current residence?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "What is my job now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "What job do I currently have?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where do I live now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where is my current home?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      }
+    ]
+  },
+  {
+    "arm": "nokv",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 0,
+        "other": 0,
+        "ack": 84,
+        "neither": 0
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 152
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Remind me where I currently live.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 24,
+        "neither": 0
+      },
+      {
+        "q": "What is my current job?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Where do I currently live?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Which job do I have now?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Remind me of my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Tell me my current job.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Tell me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "What is my current residence?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "What is my job now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "What job do I currently have?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where do I live now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where is my current home?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      }
+    ]
+  }
+]
