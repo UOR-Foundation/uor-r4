@@ -40,8 +40,18 @@ A pair counts only when both questions get their own complete answer, distinct f
   - **Built** by the `m2-fresh256` generator, extended so a literal file may carry the drawer's own wordings. The told turns keep the generator's fixed forms ("My current job is …", "I currently live in …" and the update forms). Only the values and the questions are new.
   - **Tokenizer:** the generator encodes with `tokenizer.json` `d36d3e87…`. It has the same vocabulary, merges, added tokens and pre-tokenizer as the serving `a9fb13f7…` (checked section by section on Wick). The two differ only in the decoder block, so the ids are identical.
   - **Disjointness, fail-closed, before the generator runs** ([../draw/check.sh](../draw/check.sh), committed with the brief before the draw). It refuses:
-    - any value word found, whole word and any case, in `gate0f_data.rs` (it writes v1 and v2), the v1 and v2 training files, the `m2-fresh256` generator (its 34 literals and 12 questions), the historical curricula, or claude-451's two drawn sets;
-    - any wording found, lower-cased and without its final mark, inside `gate0f_data.rs`, the training files or the `m2-fresh256` generator.
+    - any value word found, whole word and any case, in `gate0f_data.rs` (it holds the v1 and v2 values), the `m2-fresh256` generator (its 34 literals and 12 questions), the historical curricula, or claude-451's two drawn sets;
+    - any value found as a whole phrase in the v1 or v2 training file;
+    - any wording that names a word of a value;
+    - any wording found, lower-cased and without its final mark, inside `gate0f_data.rs`, the training files or the `m2-fresh256` generator;
+    - any check that cannot run: a missing reference file, or a jq or grep error.
+  - **Amended during the draw, before anything was sealed.** The first check refused every value word found anywhere in the training files, which hold most everyday English. The first drawer reached the generator once and was refused on the token budget: conversation 152/128, because rare words cost many tokens. It stopped at its context budget with nothing sealed. The training files are now checked by whole value phrase. Every other check stands, and the owner's "0 overlap with `gate0f_data.rs` (v1/v2) and `m2-fresh256`" is still checked word by word against the source of those values.
+  - **FIT fixes applied before the draw finished** (non-author FIT, below):
+    - wordings that name a value are refused;
+    - jq and grep errors refuse;
+    - an uncommitted nearest-phrase hint is dropped;
+    - the source commit and the generator's sha256 are printed with the pins.
+  - **The drawers.** The second drawer, also blind and fresh-context, finishes the first one's `literals.json` under the amended check. Neither drawer's words are seen by the top session.
     - The generator then adds its own checks: exact, n-gram and edit-distance disjointness against the 74 historical and 34 `m2-fresh256` literals; balance; the token budget; seals; and a refusal of any `m2-fresh256` question.
   - **Pins:** on acceptance, `check.sh` makes `sealed/inputs.json`, `sealed/labels.json` and `literals.json` read-only and prints their sha256. The drawer reports only those and its run counts. The shas are copied into [`run.sh`](run.sh) and this sheet in a reviewed commit; until then `run.sh` refuses to start. The top session never opens the panel's files or the drawer's transcript before the verdict.
 - **Files, frozen, from claude-468's run1 on Wick:**

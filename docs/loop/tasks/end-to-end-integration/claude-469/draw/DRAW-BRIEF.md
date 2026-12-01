@@ -49,7 +49,9 @@ Lab: claude. Committed before the draw; the drawer receives this text as its who
 
 `check.sh` (committed beside this brief) refuses, fail-closed:
 
-- a value word found in `gate0f_data.rs` (it writes the v1 and v2 training data), the v1 or v2 training file, the `m2-fresh256` generator, the historical curriculum files, or claude-451's drawn sets;
+- a value word found in `gate0f_data.rs` (it holds the v1 and v2 values), the `m2-fresh256` generator, the historical curriculum files, or claude-451's drawn sets;
+- a value found as a whole phrase in the v1 or v2 training file (amended during the draw: the first check refused single words found anywhere in the training files; see the SHEET);
+- a wording that names a word of a value;
 - a wording found inside `gate0f_data.rs`, the training files or the `m2-fresh256` generator (lower-cased, without its final mark);
 - a wording equal to an `m2-fresh256` question;
 - anything the panel generator refuses: shape, balance, tokenizer, the token budget, and exact, n-gram and edit-distance closeness to the 74 historical and 34 `m2-fresh256` literals.
