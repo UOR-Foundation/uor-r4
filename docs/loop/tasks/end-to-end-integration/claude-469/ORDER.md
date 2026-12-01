@@ -67,7 +67,7 @@ At `2026-12-01T21:53:49Z` Casey sent a second message in the same chat, as one p
 
 ## Native-space contract (D85)
 
-- **State, operator, file:** unchanged. No training, no code change.
+- **State, operator, file:** unchanged. No training. The only scorer change is which panel pins `fresh256-replay` accepts; its default output on `m2-fresh256` equals claude-468's field for field (unit name aside).
 - **Replay oracle:**
   - the CUDA replay has 0 token, read and gate diffs;
   - the client equals the replay on every scored row;
@@ -77,6 +77,7 @@ At `2026-12-01T21:53:49Z` Casey sent a second message in the same chat, as one p
 
 - `docs/loop/tasks/end-to-end-integration/claude-469/**`
 - `docs/labs/m2-fresh-heldout-panel/instrument/src/{lib,main}.rs` (the drawer's own wordings; release 2)
+- `docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/src/{fresh256,gate0f_data}.rs` (`fresh256-replay` reads another sealed panel only under its own explicit pins; the default stays `m2-fresh256`'s)
 - `docs/research/notebook/m4-serving.md` (one row)
 
 ## Stop list

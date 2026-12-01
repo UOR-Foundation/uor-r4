@@ -35,7 +35,7 @@ if [[ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ]] \
   echo "THE GPU IS IN USE OR LACKS 16 GB FREE; not starting:" >&2
   nvidia-smi --query-compute-apps=pid,used_memory --format=csv >&2; exit 9
 fi
-for pair in "$B PENDING_BUILD" \
+for pair in "$B 3b9f59a33fd39c4cb10040b0c84ad4e0777af9385be3663f53147c29ed03ba2b" \
             "$UOR_462_CHAT 213238951bd5bb5618c59254e4c1ca91f0c35d00a330cde5d3b64c59b99d30c5" \
             "$T a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377" \
             "$DIALOGS d438b71c3e64c62cb5bbf563601d256539096e0c50bef40288f72ba17243d9fd" \
