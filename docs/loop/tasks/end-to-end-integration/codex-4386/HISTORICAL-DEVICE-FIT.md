@@ -1,0 +1,5 @@
+# Independent fitness for the 222-conversation device pass
+
+[codex] Non-author historical_fit verified the registration and private projection. FIT for the physical stage in HISTORICAL-DEVICE-SHEET.md (3d2adab5072614ad1bb01dd343d922ad5edc47f445d2801ceb7f775b9b2b4cd4). The Wick build manifest b7c2480fb32c41599b6c01acc6ad61122e34b093eaf8de195940254a7ee8520e passed 5/5 checks. The tested executable matched the staged file at 783169e331830fce6a2861e16ef1b33fa46aa47fbce04489521084d8e5c2cec5. The reviewer checked the immutable SM89 cubin, all 222 projected rows (452–1042 IDs, no labels), release script and rented-host watcher. Two finite Rust tests and eight synthetic release refusal cases passed. The watcher has bounded host setup and verifies the archive on Wick before teardown.
+
+[codex] Conditional on exclusive desktop RTX 4090 hardware and top-session GO binding actual UUID, projection, image, executable, script and review companions. Require all public controls in three record layouts before historical replay. This assessment authorizes device inference only. The client comparison, fresh cohorts and human evaluation have separate gates.

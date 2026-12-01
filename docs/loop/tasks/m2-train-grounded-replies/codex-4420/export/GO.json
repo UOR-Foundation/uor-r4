@@ -1,0 +1,42 @@
+{
+  "schema": "uor-r4.4420-full-prior-go/1",
+  "author": "codex",
+  "gpu_uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41",
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4420-full-prior-O9OLfuGj",
+  "stage_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4420-full-prior.O9OLfuGj/members.sha256",
+    "sha256": "8fd51027000f453aa66207f6f1f3632a9493a86d5d7c884205dea7a5d9048dd1"
+  },
+  "order": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4420-full-prior-scope.k2wgJZhW/ORDER.md",
+    "sha256": "574f01bf7991fd9ccdf9dd1da53d8dfc6294fff87ba0157d3295b6d97d8090bc"
+  },
+  "sheet": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4420-full-prior-scope.k2wgJZhW/SHEET.md",
+    "sha256": "23522b0e349a1c188aa873a58f978584859719b63ec83e584a9071eb8e65ba94"
+  },
+  "p4": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+    "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "tokenizer": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4395-full-reply.BU5MmM4b/dispatch/inputs/tokenizer.json",
+    "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "fit_input": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-writer-target-admission.Cznrkyir/packet/fit.input.jsonl",
+    "sha256": "6e15614ff0039ce788d89858c7ec6c10f85c192c04606b46b136f6bdbcf060d8"
+  },
+  "fit_truth": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-writer-target-admission.Cznrkyir/packet/fit.truth.jsonl",
+    "sha256": "696c59fbb0c3f0873b0b22861988e794b72bbf0d99b55e7f4007732a8dbfd9e1"
+  },
+  "registered_blind": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-ordinary-packet.6jxiCAfj/blind.jsonl",
+    "sha256": "a5b3ec8bcec9f62da535902d5c8ee4a3b39d7914f70ec43feffac422b35245d6"
+  },
+  "parent_members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4418-writer-run-pod63229579-v6/members.sha256",
+    "sha256": "e9af64fa9d0fe89dcf05312a4aeff8ccd7dff1890d92d246ca5a8978cffe1f07"
+  }
+}

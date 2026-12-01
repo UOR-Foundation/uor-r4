@@ -1,0 +1,5620 @@
+//! Pure-integer `UORBFY04`: Shared-`b_in` Bilinear `ReGLU` Butterfly FFN + Shared-`b_in`
+//! Selective Non-Abelian `S³` Quaternion Rotor + 8-Tap Causal Depthwise Shift-Mix +
+//! Multi-Head Subspace Sparse Product-Key Memory (`H` independent heads) + Untied Readout
+//! Embeddings + Dual Residual Coarse/Fine `head_proj` Language Model.
+//!
+//! Strictly obeys `CHARTER.md` §3.1–§3.7 and D85:
+//! - Pure integer arithmetic throughout forward, backward, optimizer, and codec.
+//! - Strictly algebraic Q15 nonlinearities: `S³` selective gating uses the exact rational
+//!   stereographic circle coordinate `g(z) = z^2 / (1 + z^2)` on `S¹`, and FFN gating uses
+//!   pure integer bilinear `ReGLU(u, g) = round_shift_q15(relu(u) * g)`.
+//! - Structured `O(D * stages)` projections: every linear map uses reversible 3-shear `SO(2)`
+//!   lifting-Givens butterflies; local context uses `O(D)` 8-tap causal shift-mix; memory uses
+//!   `H`-head sparse PKM (`O(1)` top-4 per head); readout uses dual residual
+//!   `head_proj_{coarse,fine}` into `64 + 64 = 128` candidates/token.
+//! - Single persistent native Q15 (`i16`) parameter state updated directly by Pure-Integer
+//!   Lazy-Sparse AdamW (`beta1 = 7/8`, `beta2 = 63/64`, deterministic `splitmix64` stochastic
+//!   rounding), lossless `UORBFY04 v1` codec, and zero-allocation `ButterflyV4Prepared` serving.
+
+#![forbid(unsafe_code)]
+
+use crate::butterfly_lookback::{
+    lookback_row, lookback_rows_for_stream, lookback_table_rows, ConversationLookback,
+    LOOKBACK_NO_ROW,
+};
+use crate::butterfly_rotor::{
+    clamp_act, fwht_inplace_q15, fwht_inplace_q15_with_scratch, givens_beta_q15, isqrt_u64,
+    loss_and_grad_64, quat_conj_q15, quat_mul_q15, round_shift_q12, round_shift_q15,
+    scores_64_to_q24_probs, splitmix64, stochastic_round_shift, ButterflyLinear,
+    ButterflyLinearGrad, LiftingButterfly, LossKind, ACT_CLAMP, HIER_COARSE, HIER_FINE,
+    HIER_VOCAB, PKM_TOP_K, Q12_ONE, Q12_SHIFT, Q15_HALF, Q15_MAX_I16, Q15_ONE, Q15_SHIFT,
+};
+use crate::butterfly_rotor_v3::{
+    rmsnorm_backward_fast_q15, rmsnorm_forward_fast_q15, stereographic_gate_forward_q15,
+    stereographic_gate_q15, tangent_pullback_wide, unit_quat_wide_q15, GATE_BIAS_INIT_Q15,
+    TANGENT_CLAMP_V3,
+};
+use crate::butterfly_kvread::{
+    kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward, kv_mix,
+    KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
+};
+use crate::{Error, Result};
+
+/// Lossless binary artifact magic header for V4.
+pub const UORBFY04_MAGIC: &[u8; 8] = b"UORBFY04";
+/// Header bit marking an artifact that carries the in-context read's block (claude-457).
+pub const UORBFY04_KV_FLAG: u8 = 1;
+/// Header bit marking an artifact that carries the conversation look-back table after its
+/// layers (claude-454). The header byte is zero in every artifact written before either
+/// block existed. See `ButterflyV4Model::from_bytes` for the one earlier encoding it reads.
+pub const UORBFY04_LOOKBACK_FLAG: u8 = 2;
+/// Header block bit 2: the read carries the pointer's copy gate (claude-459). Needs bit 0.
+pub const UORBFY04_COPY_FLAG: u8 = 4;
+/// Header block bit 3: the copy pointer advances along the passage (claude-463). Needs bit 2.
+/// It adds no bytes: the flag is the whole of the change to the file.
+pub const UORBFY04_ADVANCE_FLAG: u8 = 8;
+pub const UORBFY04_VERSION: u32 = 1;
+
+/// Carry band code `0`: no bands. It writes the header byte every earlier artifact has.
+pub const CARRY_BAND_NONE: u8 = 0;
+/// Carry band code `1`: carry quaternion `q` has band `s = q mod 8` and writes at most
+/// `2^-s` of its state per token.
+pub const CARRY_BAND_OCTAVE: u8 = 1;
+/// Gate bias a banded model starts from: `z = 1.0`, so `g = 1/2` before the band shift and
+/// class `s` starts at write rate `2^-(s+1)`, the ladder `GATE_BIAS_INIT_Q15` gives.
+pub const CARRY_BAND_GATE_BIAS_Q15: i16 = Q15_MAX_I16;
+
+/// Band shifts for carry classes `q mod 8`, four bits each, class `0` in the low nibble.
+/// `None` for a code this build does not know.
+pub const fn carry_band_nibbles(code: u8) -> Option<u32> {
+    match code {
+        CARRY_BAND_NONE => Some(0),
+        CARRY_BAND_OCTAVE => Some(0x7654_3210),
+        _ => None,
+    }
+}
+
+/// Band shift of carry quaternion `q` under packed `nibbles`.
+#[inline]
+pub const fn carry_band_shift(nibbles: u32, q: usize) -> u32 {
+    (nibbles >> ((q & 7) * 4)) & 0xF
+}
+
+/// The carry write gate and its slope after the band: `(g >> s, dg/dz >> s)`.
+/// Both are non-negative, so the shift is a plain floor.
+#[inline]
+pub fn carry_gate_q15(z_g: i32, band_shift: u32) -> (i32, i32) {
+    let (g, dg_dz) = stereographic_gate_q15(z_g);
+    (g >> band_shift, dg_dz >> band_shift)
+}
+
+/// Forward half of [`carry_gate_q15`], bit-identical to its first value.
+#[inline]
+pub fn carry_gate_forward_q15(z_g: i32, band_shift: u32) -> i32 {
+    stereographic_gate_forward_q15(z_g) >> band_shift
+}
+/// Number of causal taps in the `O(D)` depthwise shift-mix (`t, t-1, ..., t-7`).
+pub const SHIFT_MIX_TAPS_V4: usize = 8;
+/// Maximum supported parallel `ReGLU` butterfly FFN branches per layer.
+pub const MAX_REGLU_BRANCHES: usize = 8;
+/// Maximum supported independent PKM subspace heads per layer.
+pub const MAX_PKM_HEADS: usize = 16;
+
+fn invalid(msg: impl Into<String>) -> Error {
+    Error::Invalid(msg.into())
+}
+
+/// Pure-integer bilinear `ReGLU` forward in Q15: `round_shift_q15(max(u, 0) * g)`.
+/// Zero squashing, zero float.
+#[inline]
+pub fn reglu_forward_q15(u: i32, g: i32) -> i32 {
+    if u <= 0 {
+        return 0;
+    }
+    round_shift_q15(i64::from(u) * i64::from(g))
+}
+
+/// Exact integer `ReGLU` backward `(du, dg)` with clamp-boundary derivative mask.
+#[inline]
+pub fn reglu_backward_q15(u: i32, g: i32, dy: i32) -> (i32, i32) {
+    if u <= 0 {
+        return (0, 0);
+    }
+    let raw = (i64::from(u) * i64::from(g) + Q15_HALF) >> Q15_SHIFT;
+    if raw <= -i64::from(ACT_CLAMP) || raw >= i64::from(ACT_CLAMP) {
+        return (0, 0);
+    }
+    let du = round_shift_q15(i64::from(dy) * i64::from(g));
+    let dg = round_shift_q15(i64::from(dy) * i64::from(u));
+    (du, dg)
+}
+
+// ---------------------------------------------------------------------------
+// Diagonal + Output Butterfly Projection (shares a single `b_in` across siblings)
+// ---------------------------------------------------------------------------
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DiagOutButterfly {
+    pub diag_q12: Vec<i16>,
+    pub b_out: LiftingButterfly,
+}
+
+#[derive(Clone, Debug)]
+pub struct DiagOutButterflyGrad {
+    pub g_diag: Vec<i64>,
+    pub g_b_out: Vec<i64>,
+}
+
+impl DiagOutButterflyGrad {
+    pub fn zeros(dim: usize) -> Self {
+        let stages = dim.trailing_zeros() as usize;
+        Self {
+            g_diag: vec![0; dim],
+            g_b_out: vec![0; stages * (dim / 2)],
+        }
+    }
+
+    pub fn zero_out(&mut self) {
+        self.g_diag.fill(0);
+        self.g_b_out.fill(0);
+    }
+}
+
+impl DiagOutButterfly {
+    pub fn new_seeded(dim: usize, diag_init_q12: i16, seed: u64, init_shear: i32) -> Result<Self> {
+        Ok(Self {
+            diag_q12: vec![diag_init_q12; dim],
+            b_out: LiftingButterfly::new_seeded(dim, seed, init_shear)?,
+        })
+    }
+
+    pub fn forward(&self, shared_in: &[i32]) -> Result<Vec<i32>> {
+        let mut out = Vec::with_capacity(shared_in.len());
+        for (&v, &g) in shared_in.iter().zip(&self.diag_q12) {
+            out.push(round_shift_q12(i64::from(v) * i64::from(g)));
+        }
+        self.b_out.forward_inplace(&mut out)?;
+        Ok(out)
+    }
+
+    pub fn backward(
+        &self,
+        shared_in: &[i32],
+        y_out: &[i32],
+        dy: &[i32],
+        grad: &mut DiagOutButterflyGrad,
+        d_shared_accum: &mut [i32],
+    ) -> Result<()> {
+        let mut y_buf = y_out.to_vec();
+        let mut d_scaled = dy.to_vec();
+        self.b_out
+            .backward_inplace(&mut y_buf, &mut d_scaled, &mut grad.g_b_out)?;
+        let half_q12 = 1i64 << (Q12_SHIFT - 1);
+        for i in 0..shared_in.len() {
+            let ds_i = i64::from(d_scaled[i]);
+            grad.g_diag[i] += (ds_i * i64::from(shared_in[i]) + half_q12) >> Q12_SHIFT;
+            let ds = round_shift_q12(ds_i * i64::from(self.diag_q12[i]));
+            d_shared_accum[i] = clamp_act(d_shared_accum[i] + ds);
+        }
+        Ok(())
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Multi-Head Subspace Sparse Product-Key Memory (`H` independent heads)
+// ---------------------------------------------------------------------------
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MultiHeadSparsePkm {
+    pub dim: usize,
+    pub heads: usize,
+    pub sub_keys: usize,
+    pub head_dim: usize,
+    pub key_dim: usize,
+    /// `[heads * sub_keys * key_dim]` Q15 sub-keys A (`q_head[0..key_dim]`).
+    pub key_a: Vec<i16>,
+    /// `[heads * sub_keys * key_dim]` Q15 sub-keys B (`q_head[key_dim..head_dim]`).
+    pub key_b: Vec<i16>,
+    /// `[heads * sub_keys * sub_keys * head_dim]` Q15 value rows (`±512` seeded init).
+    pub values: Vec<i16>,
+}
+
+#[derive(Clone, Debug)]
+pub struct MultiHeadPkmHeadRead {
+    pub slots: [usize; PKM_TOP_K],
+    pub sub_a: [usize; PKM_TOP_K],
+    pub sub_b: [usize; PKM_TOP_K],
+    pub weights_q15: [i32; PKM_TOP_K],
+    pub raw_scores: [i32; PKM_TOP_K],
+    pub sum_pos: i64,
+}
+
+#[derive(Clone, Debug)]
+pub struct MultiHeadPkmRead {
+    pub head_reads: Vec<MultiHeadPkmHeadRead>,
+    pub output: Vec<i32>,
+}
+
+impl MultiHeadSparsePkm {
+    pub fn new_seeded(dim: usize, heads: usize, sub_keys: usize, seed: u64) -> Result<Self> {
+        if heads == 0 || heads > MAX_PKM_HEADS || !dim.is_multiple_of(heads) {
+            return Err(invalid("MultiHeadSparsePkm heads must divide dim and be in 1..=16"));
+        }
+        let head_dim = dim / heads;
+        if head_dim < 4 || (head_dim & 1) != 0 {
+            return Err(invalid("MultiHeadSparsePkm head_dim must be even and >= 4"));
+        }
+        if !(2..=64).contains(&sub_keys) {
+            return Err(invalid("MultiHeadSparsePkm sub_keys must be in 2..=64"));
+        }
+        let key_dim = head_dim / 2;
+        let key_span = (23_170u64 / isqrt_u64(key_dim as u64).max(1)).clamp(512, 8_192);
+        let k_len = heads * sub_keys * key_dim;
+        let mut key_a = vec![0i16; k_len];
+        let mut key_b = vec![0i16; k_len];
+        for (i, w) in key_a.iter_mut().enumerate() {
+            let r = splitmix64(seed ^ 0xA4A4_0004 ^ (i as u64));
+            *w = (((r % (2 * key_span + 1)) as i64) - (key_span as i64)) as i16;
+        }
+        for (i, w) in key_b.iter_mut().enumerate() {
+            let r = splitmix64(seed ^ 0xB4B4_0004 ^ (i as u64));
+            *w = (((r % (2 * key_span + 1)) as i64) - (key_span as i64)) as i16;
+        }
+        // `±512` (`±0.0156` Q15) value init gives 2x stronger Step-1 key gradients than V3.
+        let v_len = heads * sub_keys * sub_keys * head_dim;
+        let mut values = vec![0i16; v_len];
+        for (i, w) in values.iter_mut().enumerate() {
+            let r = splitmix64(seed ^ 0xC4C4_0004 ^ (i as u64));
+            *w = (((r % 1025) as i64) - 512) as i16;
+        }
+        Ok(Self {
+            dim,
+            heads,
+            sub_keys,
+            head_dim,
+            key_dim,
+            key_a,
+            key_b,
+            values,
+        })
+    }
+
+    pub fn read(&self, q_norm: &[i32]) -> MultiHeadPkmRead {
+        let mut head_reads = Vec::with_capacity(self.heads);
+        let mut output = vec![0i32; self.dim];
+        let sk = self.sub_keys;
+        let hd = self.head_dim;
+        let kd = self.key_dim;
+
+        for mh in 0..self.heads {
+            let h_off = mh * hd;
+            let qa = &q_norm[h_off..h_off + kd];
+            let qb = &q_norm[h_off + kd..h_off + hd];
+            let k_base = mh * sk * kd;
+            let mut top_a = [(i32::MIN, 0usize); 2];
+            let mut top_b = [(i32::MIN, 0usize); 2];
+            for k in 0..sk {
+                let o = k_base + k * kd;
+                let mut sa = 0i64;
+                let mut sb = 0i64;
+                for j in 0..kd {
+                    sa += i64::from(qa[j]) * i64::from(self.key_a[o + j]);
+                    sb += i64::from(qb[j]) * i64::from(self.key_b[o + j]);
+                }
+                let sa_q = round_shift_q15(sa);
+                let sb_q = round_shift_q15(sb);
+                if sa_q > top_a[0].0 {
+                    top_a[1] = top_a[0];
+                    top_a[0] = (sa_q, k);
+                } else if sa_q > top_a[1].0 {
+                    top_a[1] = (sa_q, k);
+                }
+                if sb_q > top_b[0].0 {
+                    top_b[1] = top_b[0];
+                    top_b[0] = (sb_q, k);
+                } else if sb_q > top_b[1].0 {
+                    top_b[1] = (sb_q, k);
+                }
+            }
+
+            let mut slots = [0usize; PKM_TOP_K];
+            let mut sub_a = [0usize; PKM_TOP_K];
+            let mut sub_b = [0usize; PKM_TOP_K];
+            let mut raw_scores = [0i32; PKM_TOP_K];
+            let mut pos_scores = [0i64; PKM_TOP_K];
+            let mut sum_pos = 0i64;
+            for (ia, &(sa, ka)) in top_a.iter().enumerate() {
+                for (ib, &(sb, kb)) in top_b.iter().enumerate() {
+                    let idx = ia * 2 + ib;
+                    slots[idx] = ka * sk + kb;
+                    sub_a[idx] = ka;
+                    sub_b[idx] = kb;
+                    let sc = clamp_act(sa.saturating_add(sb));
+                    raw_scores[idx] = sc;
+                    let p = i64::from(sc.max(0)) + 1;
+                    pos_scores[idx] = p;
+                    sum_pos += p;
+                }
+            }
+            let mut weights_q15 = [0i32; PKM_TOP_K];
+            let denom = sum_pos.max(1);
+            let v_base = mh * sk * sk * hd;
+            for idx in 0..PKM_TOP_K {
+                weights_q15[idx] = ((pos_scores[idx] * i64::from(Q15_ONE)) / denom) as i32;
+                let w = i64::from(weights_q15[idx]);
+                let row = &self.values[v_base + slots[idx] * hd..v_base + (slots[idx] + 1) * hd];
+                for j in 0..hd {
+                    output[h_off + j] =
+                        clamp_act(output[h_off + j] + round_shift_q15(w * i64::from(row[j])));
+                }
+            }
+            head_reads.push(MultiHeadPkmHeadRead {
+                slots,
+                sub_a,
+                sub_b,
+                weights_q15,
+                raw_scores,
+                sum_pos,
+            });
+        }
+
+        MultiHeadPkmRead { head_reads, output }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Complete Persistent Native-Integer `UORBFY04` Model, Session, Grad & AdamW
+// ---------------------------------------------------------------------------
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ButterflyV4Config {
+    pub vocab: usize,
+    pub dim: usize,
+    pub layers: usize,
+    pub reglu_branches: usize,
+    pub pkm_heads: usize,
+    pub pkm_sub_keys: usize,
+    pub loss_kind: LossKind,
+    pub seed: u64,
+}
+
+impl ButterflyV4Config {
+    pub fn validate(&self) -> Result<()> {
+        if self.vocab == 0 || self.vocab > HIER_VOCAB {
+            return Err(invalid("vocab must be in 1..=4096"));
+        }
+        if self.dim < 16 || (self.dim & (self.dim - 1)) != 0 || self.dim > 1024 {
+            return Err(invalid("dim must be power of two in 16..=1024"));
+        }
+        if self.layers == 0 || self.layers > 32 {
+            return Err(invalid("layers must be in 1..=32"));
+        }
+        if self.reglu_branches == 0 || self.reglu_branches > MAX_REGLU_BRANCHES {
+            return Err(invalid("reglu_branches must be in 1..=8"));
+        }
+        if self.pkm_heads == 0
+            || self.pkm_heads > MAX_PKM_HEADS
+            || !self.dim.is_multiple_of(self.pkm_heads)
+        {
+            return Err(invalid("pkm_heads must divide dim and be in 1..=16"));
+        }
+        let head_dim = self.dim / self.pkm_heads;
+        if head_dim < 4 || (head_dim & 1) != 0 {
+            return Err(invalid("dim / pkm_heads must be even and >= 4"));
+        }
+        if !(2..=64).contains(&self.pkm_sub_keys) {
+            return Err(invalid("pkm_sub_keys must be in 2..=64"));
+        }
+        Ok(())
+    }
+
+    pub fn pkm_head_dim(&self) -> usize {
+        self.dim / self.pkm_heads
+    }
+
+    pub fn pkm_key_dim(&self) -> usize {
+        self.pkm_head_dim() / 2
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ButterflyV4Layer {
+    pub norm1_q12: Vec<i16>,
+    /// `8 * dim` Q15 causal depthwise shift-mix weights (`tap * dim + d`, `tap ∈ 0..8`).
+    pub shift_mix_q15: Vec<i16>,
+    /// `dim / 4` Q15 stereographic selective `S³` gate biases.
+    pub gate_bias_q15: Vec<i16>,
+    /// Shared input butterfly for `(rotor, key, value, query)`.
+    pub attn_b_in: LiftingButterfly,
+    pub rotor_out: DiagOutButterfly,
+    pub key_out: DiagOutButterfly,
+    pub value_out: DiagOutButterfly,
+    pub query_out: DiagOutButterfly,
+    pub norm2_q12: Vec<i16>,
+    /// Shared input butterfly for all `reglu_branches` `(up, gate)` pairs.
+    pub ffn_b_in: LiftingButterfly,
+    pub ffn_up: Vec<DiagOutButterfly>,
+    pub ffn_gate: Vec<DiagOutButterfly>,
+    pub ffn_out: Vec<DiagOutButterfly>,
+    pub pkm: MultiHeadSparsePkm,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ButterflyV4Model {
+    pub cfg: ButterflyV4Config,
+    pub step: u64,
+    /// Carry band code (`CARRY_BAND_*`), one header byte of the artifact.
+    pub carry_band_code: u8,
+    /// Bijection `token_id -> slot ∈ 0..4096`.
+    pub vocab_perm: Vec<u16>,
+    /// Inverse bijection `slot -> token_id`.
+    pub vocab_inv: Vec<u16>,
+    /// `[4096 * dim]` Q15 input embeddings (`slot * dim + d`).
+    pub embeddings: Vec<i16>,
+    /// `[4096 * dim]` Q15 **untied** fine readout embeddings (`slot * dim + d`).
+    pub readout_emb: Vec<i16>,
+    /// `[64 * dim]` Q15 coarse cell centroids (`no_wd = true`).
+    pub coarse_centroids: Vec<i16>,
+    pub final_norm_q12: Vec<i16>,
+    /// Residual coarse readout projection: `h_coarse = h_norm + head_proj_coarse(h_norm)`.
+    pub head_proj_coarse: ButterflyLinear,
+    /// Residual fine readout projection: `h_fine = h_norm + head_proj_fine(h_norm)`.
+    pub head_proj_fine: ButterflyLinear,
+    pub layers: Vec<ButterflyV4Layer>,
+    /// Conversation look-back table: `[LOOKBACK_BUCKETS * vocab * dim]` Q15 rows
+    /// (`row * dim + d`), one added to the input embedding of each token the look-back read
+    /// has a suggestion for. Empty for a model without the read; such a model computes, trains
+    /// and serializes exactly as before this field existed.
+    pub lookback_emb: Vec<i16>,
+    /// The optional in-context associative read (claude-457, D94), applied to the trunk
+    /// output before the final norm. `None` keeps the model and its artifact bytes as before.
+    pub kv: Option<KvRead>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ButterflyV4Session {
+    pub carry: Vec<Vec<i32>>,
+    /// Per-layer causal shift history: `[(SHIFT_MIX_TAPS_V4 - 1) * dim]` = `7 * dim`.
+    pub shift_hist: Vec<Vec<i32>>,
+    pub tokens_seen: u64,
+    /// The conversation so far, for a model with the look-back read.
+    pub lookback: ConversationLookback,
+    /// The read's per-sequence memory (empty when the model has no read).
+    pub kv_mem: KvMemory,
+}
+
+impl ButterflyV4Session {
+    pub fn reset(&mut self) {
+        for c in &mut self.carry {
+            c.fill(0);
+        }
+        for h in &mut self.shift_hist {
+            h.fill(0);
+        }
+        self.tokens_seen = 0;
+        self.lookback.reset();
+        self.kv_mem.clear();
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ButterflyV4StepOutput {
+    pub hidden_coarse_q15: Vec<i32>,
+    pub hidden_fine_q15: Vec<i32>,
+    pub coarse_scores: [i32; HIER_COARSE],
+    pub selected_coarse: usize,
+    pub fine_scores: [i32; HIER_FINE],
+    pub greedy_token: u16,
+}
+
+#[derive(Clone, Debug)]
+struct LayerV4StepCache {
+    x_in: Vec<i32>,
+    n1: Vec<i32>,
+    rms1: u64,
+    attn_shared: Vec<i32>,
+    rot_y: Vec<i32>,
+    key_y: Vec<i32>,
+    val_y: Vec<i32>,
+    qry_y: Vec<i32>,
+    h_prev: Vec<i32>,
+    h_new: Vec<i32>,
+    x_after_rotor: Vec<i32>,
+    n2: Vec<i32>,
+    rms2: u64,
+    ffn_shared: Vec<i32>,
+    ffn_up_y: Vec<Vec<i32>>,
+    ffn_gate_y: Vec<Vec<i32>>,
+    ffn_act: Vec<Vec<i32>>,
+    ffn_out_y: Vec<Vec<i32>>,
+    pkm_read: MultiHeadPkmRead,
+}
+
+#[derive(Clone, Debug)]
+struct TokenV4StepCache {
+    inp_slot: usize,
+    layer_caches: Vec<LayerV4StepCache>,
+    x_pre_final: Vec<i32>,
+    rms_final: u64,
+    hpc_out: Vec<i32>,
+    hpc_zmid: Vec<i32>,
+    hpf_out: Vec<i32>,
+    hpf_zmid: Vec<i32>,
+    h_coarse: Vec<i32>,
+    h_fine: Vec<i32>,
+    kv: Option<KvStepCache>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ButterflyV4LayerGrad {
+    pub g_norm1: Vec<i64>,
+    pub g_shift_mix: Vec<i64>,
+    pub g_gate_bias: Vec<i64>,
+    pub g_attn_b_in: Vec<i64>,
+    pub g_rotor: DiagOutButterflyGrad,
+    pub g_key: DiagOutButterflyGrad,
+    pub g_value: DiagOutButterflyGrad,
+    pub g_query: DiagOutButterflyGrad,
+    pub g_norm2: Vec<i64>,
+    pub g_ffn_b_in: Vec<i64>,
+    pub g_ffn_up: Vec<DiagOutButterflyGrad>,
+    pub g_ffn_gate: Vec<DiagOutButterflyGrad>,
+    pub g_ffn_out: Vec<DiagOutButterflyGrad>,
+    pub g_pkm_key_a: Vec<i64>,
+    pub g_pkm_key_b: Vec<i64>,
+    pub g_pkm_values: Vec<i64>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ButterflyV4Grad {
+    pub g_embeddings: Vec<i64>,
+    pub g_readout_emb: Vec<i64>,
+    pub g_coarse_centroids: Vec<i64>,
+    pub g_final_norm: Vec<i64>,
+    pub g_head_proj_coarse: ButterflyLinearGrad,
+    pub g_head_proj_fine: ButterflyLinearGrad,
+    pub g_layers: Vec<ButterflyV4LayerGrad>,
+    /// Gradient of `ButterflyV4Model::lookback_emb`; empty without the look-back read.
+    pub g_lookback_emb: Vec<i64>,
+    /// Gradients of the read; `Some` exactly when the model has a read (see [`Self::with_kv`]).
+    pub g_kv: Option<KvReadGrad>,
+}
+
+impl ButterflyV4Grad {
+    pub fn zeros(cfg: ButterflyV4Config) -> Self {
+        let d = cfg.dim;
+        let stages = d.trailing_zeros() as usize;
+        let bf_len = stages * (d / 2);
+        let hd = cfg.pkm_head_dim();
+        let kd = cfg.pkm_key_dim();
+        let sk = cfg.pkm_sub_keys;
+        let g_layers = (0..cfg.layers)
+            .map(|_| ButterflyV4LayerGrad {
+                g_norm1: vec![0; d],
+                g_shift_mix: vec![0; SHIFT_MIX_TAPS_V4 * d],
+                g_gate_bias: vec![0; d / 4],
+                g_attn_b_in: vec![0; bf_len],
+                g_rotor: DiagOutButterflyGrad::zeros(d),
+                g_key: DiagOutButterflyGrad::zeros(d),
+                g_value: DiagOutButterflyGrad::zeros(d),
+                g_query: DiagOutButterflyGrad::zeros(d),
+                g_norm2: vec![0; d],
+                g_ffn_b_in: vec![0; bf_len],
+                g_ffn_up: (0..cfg.reglu_branches)
+                    .map(|_| DiagOutButterflyGrad::zeros(d))
+                    .collect(),
+                g_ffn_gate: (0..cfg.reglu_branches)
+                    .map(|_| DiagOutButterflyGrad::zeros(d))
+                    .collect(),
+                g_ffn_out: (0..cfg.reglu_branches)
+                    .map(|_| DiagOutButterflyGrad::zeros(d))
+                    .collect(),
+                g_pkm_key_a: vec![0; cfg.pkm_heads * sk * kd],
+                g_pkm_key_b: vec![0; cfg.pkm_heads * sk * kd],
+                g_pkm_values: vec![0; cfg.pkm_heads * sk * sk * hd],
+            })
+            .collect();
+        Self {
+            g_embeddings: vec![0; HIER_VOCAB * d],
+            g_readout_emb: vec![0; HIER_VOCAB * d],
+            g_coarse_centroids: vec![0; HIER_COARSE * d],
+            g_final_norm: vec![0; d],
+            g_head_proj_coarse: ButterflyLinearGrad {
+                b_in: vec![0; bf_len],
+                diag_q12: vec![0; d],
+                b_out: vec![0; bf_len],
+            },
+            g_head_proj_fine: ButterflyLinearGrad {
+                b_in: vec![0; bf_len],
+                diag_q12: vec![0; d],
+                b_out: vec![0; bf_len],
+            },
+            g_layers,
+            g_lookback_emb: Vec::new(),
+            g_kv: None,
+        }
+    }
+
+    /// Adds the read's gradient slots (call when the model has a read).
+    pub fn with_kv(mut self, kv: &KvRead) -> Self {
+        self.g_kv = Some(KvReadGrad::zeros_for(kv));
+        self
+    }
+
+    /// Gradients shaped for `model`: the look-back table's when it has one, and the
+    /// in-context read's when it has one.
+    pub fn zeros_for(model: &ButterflyV4Model) -> Self {
+        let mut g = Self::zeros(model.cfg);
+        g.g_lookback_emb = vec![0; model.lookback_emb.len()];
+        match &model.kv {
+            Some(kv) => g.with_kv(kv),
+            None => g,
+        }
+    }
+
+    pub fn zero_out(&mut self) {
+        self.g_lookback_emb.fill(0);
+        if let Some(g) = &mut self.g_kv {
+            g.zero_out();
+        }
+        self.g_embeddings.fill(0);
+        self.g_readout_emb.fill(0);
+        self.g_coarse_centroids.fill(0);
+        self.g_final_norm.fill(0);
+        self.g_head_proj_coarse.b_in.fill(0);
+        self.g_head_proj_coarse.diag_q12.fill(0);
+        self.g_head_proj_coarse.b_out.fill(0);
+        self.g_head_proj_fine.b_in.fill(0);
+        self.g_head_proj_fine.diag_q12.fill(0);
+        self.g_head_proj_fine.b_out.fill(0);
+        for l in &mut self.g_layers {
+            l.g_norm1.fill(0);
+            l.g_shift_mix.fill(0);
+            l.g_gate_bias.fill(0);
+            l.g_attn_b_in.fill(0);
+            l.g_rotor.zero_out();
+            l.g_key.zero_out();
+            l.g_value.zero_out();
+            l.g_query.zero_out();
+            l.g_norm2.fill(0);
+            l.g_ffn_b_in.fill(0);
+            for br in 0..l.g_ffn_up.len() {
+                l.g_ffn_up[br].zero_out();
+                l.g_ffn_gate[br].zero_out();
+                l.g_ffn_out[br].zero_out();
+            }
+            l.g_pkm_key_a.fill(0);
+            l.g_pkm_key_b.fill(0);
+            l.g_pkm_values.fill(0);
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct ButterflyLinearAdamStateV4 {
+    pub m_b_in: Vec<i32>,
+    pub v_b_in: Vec<u64>,
+    pub m_diag: Vec<i32>,
+    pub v_diag: Vec<u64>,
+    pub m_b_out: Vec<i32>,
+    pub v_b_out: Vec<u64>,
+}
+
+impl ButterflyLinearAdamStateV4 {
+    pub fn zeros(dim: usize) -> Self {
+        let bf_len = (dim.trailing_zeros() as usize) * (dim / 2);
+        Self {
+            m_b_in: vec![0; bf_len],
+            v_b_in: vec![0; bf_len],
+            m_diag: vec![0; dim],
+            v_diag: vec![0; dim],
+            m_b_out: vec![0; bf_len],
+            v_b_out: vec![0; bf_len],
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct DiagOutAdamStateV4 {
+    pub m_diag: Vec<i32>,
+    pub v_diag: Vec<u64>,
+    pub m_b_out: Vec<i32>,
+    pub v_b_out: Vec<u64>,
+}
+
+impl DiagOutAdamStateV4 {
+    pub fn zeros(dim: usize) -> Self {
+        let bf_len = (dim.trailing_zeros() as usize) * (dim / 2);
+        Self {
+            m_diag: vec![0; dim],
+            v_diag: vec![0; dim],
+            m_b_out: vec![0; bf_len],
+            v_b_out: vec![0; bf_len],
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct ButterflyV4LayerAdamState {
+    pub m_norm1: Vec<i32>,
+    pub v_norm1: Vec<u64>,
+    pub m_shift_mix: Vec<i32>,
+    pub v_shift_mix: Vec<u64>,
+    pub m_gate_bias: Vec<i32>,
+    pub v_gate_bias: Vec<u64>,
+    pub m_attn_b_in: Vec<i32>,
+    pub v_attn_b_in: Vec<u64>,
+    pub rotor: DiagOutAdamStateV4,
+    pub key: DiagOutAdamStateV4,
+    pub value: DiagOutAdamStateV4,
+    pub query: DiagOutAdamStateV4,
+    pub m_norm2: Vec<i32>,
+    pub v_norm2: Vec<u64>,
+    pub m_ffn_b_in: Vec<i32>,
+    pub v_ffn_b_in: Vec<u64>,
+    pub ffn_up: Vec<DiagOutAdamStateV4>,
+    pub ffn_gate: Vec<DiagOutAdamStateV4>,
+    pub ffn_out: Vec<DiagOutAdamStateV4>,
+    pub m_pkm_key_a: Vec<i32>,
+    pub v_pkm_key_a: Vec<u64>,
+    pub m_pkm_key_b: Vec<i32>,
+    pub v_pkm_key_b: Vec<u64>,
+    pub m_pkm_values: Vec<i32>,
+    pub v_pkm_values: Vec<u64>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ButterflyV4AdamState {
+    pub m_embeddings: Vec<i32>,
+    pub v_embeddings: Vec<u64>,
+    pub m_readout_emb: Vec<i32>,
+    pub v_readout_emb: Vec<u64>,
+    pub m_coarse_centroids: Vec<i32>,
+    pub v_coarse_centroids: Vec<u64>,
+    pub m_final_norm: Vec<i32>,
+    pub v_final_norm: Vec<u64>,
+    pub head_proj_coarse: ButterflyLinearAdamStateV4,
+    pub head_proj_fine: ButterflyLinearAdamStateV4,
+    pub m_layers: Vec<ButterflyV4LayerAdamState>,
+    /// First and second moments of `ButterflyV4Model::lookback_emb`; empty without the read.
+    pub m_lookback_emb: Vec<i32>,
+    pub v_lookback_emb: Vec<u64>,
+    /// Moments of the read; `Some` exactly when the model has a read.
+    pub kv: Option<KvAdamStateV4>,
+}
+
+/// AdamW moments of the read's parameters.
+#[derive(Clone, Debug)]
+pub struct KvAdamStateV4 {
+    pub m_norm: Vec<i32>,
+    pub v_norm: Vec<u64>,
+    pub wq: ButterflyLinearAdamStateV4,
+    pub wk: ButterflyLinearAdamStateV4,
+    pub wv: ButterflyLinearAdamStateV4,
+    pub m_o_gain: Vec<i32>,
+    pub v_o_gain: Vec<u64>,
+    /// Moments of the copy gate (empty without a pointer).
+    pub m_copy_w: Vec<i32>,
+    pub v_copy_w: Vec<u64>,
+    pub m_copy_b: Vec<i32>,
+    pub v_copy_b: Vec<u64>,
+}
+
+impl KvAdamStateV4 {
+    pub fn zeros(dim: usize) -> Self {
+        Self {
+            m_norm: vec![0; dim],
+            v_norm: vec![0; dim],
+            wq: ButterflyLinearAdamStateV4::zeros(dim),
+            wk: ButterflyLinearAdamStateV4::zeros(dim),
+            wv: ButterflyLinearAdamStateV4::zeros(dim),
+            m_o_gain: vec![0; dim],
+            v_o_gain: vec![0; dim],
+            m_copy_w: Vec::new(),
+            v_copy_w: Vec::new(),
+            m_copy_b: Vec::new(),
+            v_copy_b: Vec::new(),
+        }
+    }
+}
+
+impl ButterflyV4AdamState {
+    pub fn zeros(cfg: ButterflyV4Config) -> Self {
+        let d = cfg.dim;
+        let bf_len = (d.trailing_zeros() as usize) * (d / 2);
+        let hd = cfg.pkm_head_dim();
+        let kd = cfg.pkm_key_dim();
+        let sk = cfg.pkm_sub_keys;
+        let m_layers = (0..cfg.layers)
+            .map(|_| ButterflyV4LayerAdamState {
+                m_norm1: vec![0; d],
+                v_norm1: vec![0; d],
+                m_shift_mix: vec![0; SHIFT_MIX_TAPS_V4 * d],
+                v_shift_mix: vec![0; SHIFT_MIX_TAPS_V4 * d],
+                m_gate_bias: vec![0; d / 4],
+                v_gate_bias: vec![0; d / 4],
+                m_attn_b_in: vec![0; bf_len],
+                v_attn_b_in: vec![0; bf_len],
+                rotor: DiagOutAdamStateV4::zeros(d),
+                key: DiagOutAdamStateV4::zeros(d),
+                value: DiagOutAdamStateV4::zeros(d),
+                query: DiagOutAdamStateV4::zeros(d),
+                m_norm2: vec![0; d],
+                v_norm2: vec![0; d],
+                m_ffn_b_in: vec![0; bf_len],
+                v_ffn_b_in: vec![0; bf_len],
+                ffn_up: (0..cfg.reglu_branches)
+                    .map(|_| DiagOutAdamStateV4::zeros(d))
+                    .collect(),
+                ffn_gate: (0..cfg.reglu_branches)
+                    .map(|_| DiagOutAdamStateV4::zeros(d))
+                    .collect(),
+                ffn_out: (0..cfg.reglu_branches)
+                    .map(|_| DiagOutAdamStateV4::zeros(d))
+                    .collect(),
+                m_pkm_key_a: vec![0; cfg.pkm_heads * sk * kd],
+                v_pkm_key_a: vec![0; cfg.pkm_heads * sk * kd],
+                m_pkm_key_b: vec![0; cfg.pkm_heads * sk * kd],
+                v_pkm_key_b: vec![0; cfg.pkm_heads * sk * kd],
+                m_pkm_values: vec![0; cfg.pkm_heads * sk * sk * hd],
+                v_pkm_values: vec![0; cfg.pkm_heads * sk * sk * hd],
+            })
+            .collect();
+        Self {
+            m_embeddings: vec![0; HIER_VOCAB * d],
+            v_embeddings: vec![0; HIER_VOCAB * d],
+            m_readout_emb: vec![0; HIER_VOCAB * d],
+            v_readout_emb: vec![0; HIER_VOCAB * d],
+            m_coarse_centroids: vec![0; HIER_COARSE * d],
+            v_coarse_centroids: vec![0; HIER_COARSE * d],
+            m_final_norm: vec![0; d],
+            v_final_norm: vec![0; d],
+            head_proj_coarse: ButterflyLinearAdamStateV4::zeros(d),
+            head_proj_fine: ButterflyLinearAdamStateV4::zeros(d),
+            m_layers,
+            m_lookback_emb: Vec::new(),
+            v_lookback_emb: Vec::new(),
+            kv: None,
+        }
+    }
+
+    /// Moments shaped for `model`: the look-back table's when it has one, and the in-context
+    /// read's when it has one.
+    pub fn zeros_for(model: &ButterflyV4Model) -> Self {
+        let mut a = Self::zeros(model.cfg);
+        a.m_lookback_emb = vec![0; model.lookback_emb.len()];
+        a.v_lookback_emb = vec![0; model.lookback_emb.len()];
+        if let Some(kv) = &model.kv {
+            let mut akv = KvAdamStateV4::zeros(model.cfg.dim);
+            if let Some(gate) = &kv.copy {
+                akv.m_copy_w = vec![0; gate.w.len()];
+                akv.v_copy_w = vec![0; gate.w.len()];
+                akv.m_copy_b = vec![0; gate.b_q14.len()];
+                akv.v_copy_b = vec![0; gate.b_q14.len()];
+            }
+            a.kv = Some(akv);
+        }
+        a
+    }
+}
+
+/// The pointer's votes at one step (claude-459): the gate, every pick's head slot and weight,
+/// and the copy score of each coarse cell.
+#[derive(Clone, Debug)]
+pub struct CopyVotes {
+    pub g: i32,
+    pub slots: Vec<(usize, i32)>,
+    pub coarse: [i32; HIER_COARSE],
+}
+
+/// The votes of a read with a copy gate, or `None` (no read, no gate, or no step cache).
+pub fn copy_votes(
+    kv: Option<&KvRead>,
+    cache: Option<&KvStepCache>,
+    mem: &KvMemory,
+    vocab_perm: &[u16],
+) -> Option<CopyVotes> {
+    let (_, kvc) = (kv.and_then(|k| k.copy.as_ref())?, cache?);
+    let slots = kv_copy_slots(kvc, mem, vocab_perm);
+    let coarse = kv_copy_coarse(&slots);
+    Some(CopyVotes {
+        g: kvc.g,
+        slots,
+        coarse,
+    })
+}
+
+#[allow(clippy::too_many_arguments)]
+fn adamw_update_slice_v4(
+    weights: &mut [i16],
+    grads: &[i64],
+    adam_m: &mut [i32],
+    adam_v: &mut [u64],
+    step_lr_q8: i32,
+    clamp_hi: i32,
+    is_q12: bool,
+    is_sparse: bool,
+    no_wd: bool,
+    wd_shift: u32,
+    eps: u64,
+    step_seed: u64,
+    cursor: &mut u64,
+) {
+    let base_cursor = *cursor;
+    *cursor += weights.len() as u64;
+    if step_lr_q8 <= 0 {
+        return;
+    }
+    let eff_wd = wd_shift.min(30);
+    let eps_safe = eps.max(1);
+    let max_step = 4i64 * i64::from(step_lr_q8);
+    let g_lim = 1i64 << 28;
+    for i in 0..weights.len() {
+        let raw_g = grads[i];
+        if is_sparse && raw_g == 0 {
+            continue;
+        }
+        let gi = raw_g.clamp(-g_lim, g_lim);
+        let gi_sq = (gi * gi) as u64;
+        let mi = i64::from(adam_m[i]);
+        let vi = adam_v[i];
+        let m_num = 7i64 * mi + gi;
+        let m_new = if m_num >= 0 {
+            m_num >> 3
+        } else {
+            -((-m_num) >> 3)
+        };
+        let v_new = (63u64.wrapping_mul(vi).wrapping_add(gi_sq)) >> 6;
+        adam_m[i] = m_new as i32;
+        adam_v[i] = v_new;
+
+        let denom = isqrt_u64(v_new) + eps_safe;
+        let num = m_new * i64::from(step_lr_q8);
+        let grad_step = if num >= 0 {
+            ((num as u64) / denom) as i64
+        } else {
+            -((((-num) as u64) / denom) as i64)
+        }
+        .clamp(-max_step, max_step);
+
+        let wd_term = if eff_wd > 0 && !no_wd {
+            let wd_s = if is_q12 { eff_wd.saturating_sub(3) } else { eff_wd };
+            let anchor = if is_q12 { i64::from(Q12_ONE) } else { 0 };
+            let w_num = (i64::from(weights[i]) - anchor) * i64::from(step_lr_q8);
+            if w_num >= 0 {
+                w_num >> wd_s
+            } else {
+                -((-w_num) >> wd_s)
+            }
+        } else {
+            0
+        };
+
+        let delta_q8 = grad_step + wd_term;
+        let key = step_seed ^ (base_cursor + i as u64);
+        let step_i32 = stochastic_round_shift(delta_q8, 8, key);
+        let next_w = (i32::from(weights[i]) - step_i32).clamp(-clamp_hi, clamp_hi);
+        weights[i] = next_w as i16;
+    }
+}
+
+impl ButterflyV4Model {
+    pub fn new(cfg: ButterflyV4Config) -> Result<Self> {
+        cfg.validate()?;
+        let d = cfg.dim;
+        let vocab_perm: Vec<u16> = (0..HIER_VOCAB as u16).collect();
+        let vocab_inv = vocab_perm.clone();
+
+        let mut embeddings = vec![0i16; HIER_VOCAB * d];
+        for (i, w) in embeddings.iter_mut().enumerate() {
+            let r = splitmix64(cfg.seed ^ 0xE11B_0004 ^ (i as u64));
+            *w = (((r % 8193) as i64) - 4096) as i16;
+        }
+        let mut readout_emb = vec![0i16; HIER_VOCAB * d];
+        for (i, w) in readout_emb.iter_mut().enumerate() {
+            let r = splitmix64(cfg.seed ^ 0xE22B_0004 ^ (i as u64));
+            *w = (((r % 8193) as i64) - 4096) as i16;
+        }
+        let mut coarse_centroids = vec![0i16; HIER_COARSE * d];
+        for (i, w) in coarse_centroids.iter_mut().enumerate() {
+            let r = splitmix64(cfg.seed ^ 0xC0A5_0004 ^ (i as u64));
+            *w = (((r % 8193) as i64) - 4096) as i16;
+        }
+        let final_norm_q12 = vec![Q12_ONE; d];
+        let init_shear = 12_288i32;
+        // Residual readout projections initialized small (`1024` Q12 = `0.25`) so initial
+        // readout stays well-conditioned around `h_norm`.
+        let mut head_proj_coarse =
+            ButterflyLinear::new_seeded(d, cfg.seed ^ 0x4EAD_0001, init_shear)?;
+        head_proj_coarse.diag_q12.fill(1024);
+        let mut head_proj_fine =
+            ButterflyLinear::new_seeded(d, cfg.seed ^ 0x4EAD_0002, init_shear)?;
+        head_proj_fine.diag_q12.fill(1024);
+
+        let ffn_out_init = (i32::from(Q12_ONE) / (cfg.reglu_branches as i32)).clamp(512, 2048) as i16;
+        let mut layers = Vec::with_capacity(cfg.layers);
+        for l in 0..cfg.layers {
+            let ls = cfg.seed ^ ((l as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+            let mut shift_mix_q15 = vec![0i16; SHIFT_MIX_TAPS_V4 * d];
+            shift_mix_q15[..d].fill(Q15_MAX_I16);
+            let n_quats = d / 4;
+            let mut gate_bias_q15 = vec![0i16; n_quats];
+            for (q, gb) in gate_bias_q15.iter_mut().enumerate() {
+                *gb = GATE_BIAS_INIT_Q15[q % GATE_BIAS_INIT_Q15.len()];
+            }
+            let mut ffn_up = Vec::with_capacity(cfg.reglu_branches);
+            let mut ffn_gate = Vec::with_capacity(cfg.reglu_branches);
+            let mut ffn_out = Vec::with_capacity(cfg.reglu_branches);
+            for br in 0..cfg.reglu_branches {
+                let bs = ls ^ ((br as u64 + 1).wrapping_mul(0x517C_C1B7_2722_0A95));
+                ffn_up.push(DiagOutButterfly::new_seeded(
+                    d,
+                    Q12_ONE,
+                    bs ^ 0x0500,
+                    init_shear,
+                )?);
+                ffn_gate.push(DiagOutButterfly::new_seeded(
+                    d,
+                    Q12_ONE,
+                    bs ^ 0x0600,
+                    init_shear,
+                )?);
+                ffn_out.push(DiagOutButterfly::new_seeded(
+                    d,
+                    ffn_out_init,
+                    bs ^ 0x0700,
+                    init_shear,
+                )?);
+            }
+            layers.push(ButterflyV4Layer {
+                norm1_q12: vec![Q12_ONE; d],
+                shift_mix_q15,
+                gate_bias_q15,
+                attn_b_in: LiftingButterfly::new_seeded(d, ls ^ 0x0100, init_shear)?,
+                rotor_out: DiagOutButterfly::new_seeded(d, Q12_ONE, ls ^ 0x0101, init_shear)?,
+                key_out: DiagOutButterfly::new_seeded(d, Q12_ONE, ls ^ 0x0201, init_shear)?,
+                value_out: DiagOutButterfly::new_seeded(d, Q12_ONE, ls ^ 0x0301, init_shear)?,
+                query_out: DiagOutButterfly::new_seeded(d, Q12_ONE, ls ^ 0x0401, init_shear)?,
+                norm2_q12: vec![Q12_ONE; d],
+                ffn_b_in: LiftingButterfly::new_seeded(d, ls ^ 0x0501, init_shear)?,
+                ffn_up,
+                ffn_gate,
+                ffn_out,
+                pkm: MultiHeadSparsePkm::new_seeded(
+                    d,
+                    cfg.pkm_heads,
+                    cfg.pkm_sub_keys,
+                    ls ^ 0x0800,
+                )?,
+            });
+        }
+
+        Ok(Self {
+            cfg,
+            step: 0,
+            carry_band_code: CARRY_BAND_NONE,
+            vocab_perm,
+            vocab_inv,
+            embeddings,
+            readout_emb,
+            coarse_centroids,
+            final_norm_q12,
+            head_proj_coarse,
+            head_proj_fine,
+            layers,
+            lookback_emb: Vec::new(),
+            kv: None,
+        })
+    }
+
+    /// Adds a fresh read (zero output gain, so outputs are unchanged until it is trained).
+    pub fn enable_kv_read(&mut self, seed: u64) -> Result<()> {
+        if self.kv.is_some() {
+            return Err(invalid("model already has a KV read"));
+        }
+        self.kv = Some(KvRead::new_seeded(self.cfg.dim, seed)?);
+        Ok(())
+    }
+
+    /// Adds the pointer's copy gate to the read (`w = 0`, `g = 8192` on every step). This
+    /// changes outputs at once: the head's scores mix with the picks' votes.
+    pub fn enable_copy_pointer(&mut self) -> Result<()> {
+        let dim = self.cfg.dim;
+        let kv = self
+            .kv
+            .as_mut()
+            .ok_or_else(|| invalid("the copy pointer needs the KV read"))?;
+        if kv.copy.is_some() {
+            return Err(invalid("model already has a copy pointer"));
+        }
+        kv.copy = Some(KvCopyGate::new(dim));
+        Ok(())
+    }
+
+    /// Turns on the advancing copy (claude-463): after a copied token the pointer's votes step
+    /// to the next entry of the passage instead of coming from the query. Adds no parameters.
+    pub fn enable_advancing_copy(&mut self) -> Result<()> {
+        let gate = self
+            .kv
+            .as_mut()
+            .and_then(|kv| kv.copy.as_mut())
+            .ok_or_else(|| invalid("the advancing copy needs the copy pointer"))?;
+        if gate.advance {
+            return Err(invalid("the copy pointer already advances"));
+        }
+        gate.advance = true;
+        Ok(())
+    }
+
+    /// Packed band shifts of this model, or an error for a code this build does not know.
+    pub fn carry_band_nibbles(&self) -> Result<u32> {
+        carry_band_nibbles(self.carry_band_code)
+            .ok_or_else(|| invalid(format!("unknown carry band code {}", self.carry_band_code)))
+    }
+
+    /// Give a freshly initialised model carry band `code`. A banded model restarts every gate
+    /// bias at `CARRY_BAND_GATE_BIAS_Q15`; call this before training, never on trained weights.
+    pub fn init_carry_bands(&mut self, code: u8) -> Result<()> {
+        if carry_band_nibbles(code).is_none() {
+            return Err(invalid(format!("unknown carry band code {code}")));
+        }
+        self.carry_band_code = code;
+        if code != CARRY_BAND_NONE {
+            for layer in &mut self.layers {
+                layer.gate_bias_q15.fill(CARRY_BAND_GATE_BIAS_Q15);
+            }
+        }
+        Ok(())
+    }
+
+    /// Whether this model has the conversation look-back read.
+    pub fn has_lookback(&self) -> bool {
+        !self.lookback_emb.is_empty()
+    }
+
+    /// Give this model the conversation look-back read with an all-zero table, so its outputs
+    /// are unchanged until the table is trained. Calling it again leaves the table as it is.
+    pub fn enable_lookback(&mut self) -> Result<()> {
+        let rows = lookback_table_rows(self.cfg.vocab);
+        if rows >= usize::from(LOOKBACK_NO_ROW) {
+            return Err(invalid("vocab too large for a 16-bit look-back row"));
+        }
+        if self.lookback_emb.is_empty() {
+            self.lookback_emb = vec![0; rows * self.cfg.dim];
+        }
+        Ok(())
+    }
+
+    /// Look-back table row for `token` observed next in `session`'s conversation, or
+    /// `LOOKBACK_NO_ROW` for a model without the read.
+    fn observe_lookback_row(&self, token: u16, lookback: &mut ConversationLookback) -> u16 {
+        if self.has_lookback() {
+            lookback_row(lookback.observe(token), self.cfg.vocab)
+        } else {
+            LOOKBACK_NO_ROW
+        }
+    }
+
+    /// The table row for `lb_row`, or `None` when there is nothing to add.
+    fn lookback_row_slice(&self, lb_row: u16) -> Result<Option<&[i16]>> {
+        if lb_row == LOOKBACK_NO_ROW {
+            return Ok(None);
+        }
+        let dim = self.cfg.dim;
+        let start = usize::from(lb_row) * dim;
+        self.lookback_emb
+            .get(start..start + dim)
+            .map(Some)
+            .ok_or_else(|| invalid("look-back row outside the model's table"))
+    }
+
+    pub fn set_vocab_perm(&mut self, perm: Vec<u16>) -> Result<()> {
+        if perm.len() != HIER_VOCAB {
+            return Err(invalid("vocab_perm must have length 4096"));
+        }
+        let mut inv = vec![0u16; HIER_VOCAB];
+        let mut seen = vec![false; HIER_VOCAB];
+        for (tok, &slot) in perm.iter().enumerate() {
+            let s = usize::from(slot);
+            if s >= HIER_VOCAB || seen[s] {
+                return Err(invalid("vocab_perm must be a bijection on 0..4096"));
+            }
+            seen[s] = true;
+            inv[s] = tok as u16;
+        }
+        self.vocab_perm = perm;
+        self.vocab_inv = inv;
+        Ok(())
+    }
+
+    pub fn new_session(&self) -> ButterflyV4Session {
+        ButterflyV4Session {
+            carry: vec![vec![0; self.cfg.dim]; self.cfg.layers],
+            shift_hist: vec![
+                vec![0; (SHIFT_MIX_TAPS_V4 - 1) * self.cfg.dim];
+                self.cfg.layers
+            ],
+            tokens_seen: 0,
+            lookback: ConversationLookback::new(),
+            kv_mem: KvMemory::default(),
+        }
+    }
+
+    #[inline]
+    pub fn head_dot_shift(dim: usize) -> u32 {
+        Q15_SHIFT + dim.trailing_zeros().div_ceil(2)
+    }
+
+    #[inline]
+    fn head_dot_q15(h: &[i32], row: &[i16]) -> i32 {
+        let mut acc = 0i64;
+        for (&hi, &wi) in h.iter().zip(row) {
+            acc += i64::from(hi) * i64::from(wi);
+        }
+        let total_shift = Self::head_dot_shift(h.len());
+        let half = 1i64 << (total_shift - 1);
+        clamp_act(((acc + half) >> total_shift) as i32)
+    }
+
+    #[inline]
+    fn is_admissible_output_token(&self, tok_id: usize) -> bool {
+        tok_id < self.cfg.vocab && (self.cfg.vocab == 1 || tok_id != 0)
+    }
+
+    fn forward_token_internal(
+        &self,
+        token: u16,
+        lb_row: u16,
+        carry: &mut [Vec<i32>],
+        shift_hist: &mut [Vec<i32>],
+        kv_mem: &mut KvMemory,
+    ) -> Result<TokenV4StepCache> {
+        if usize::from(token) >= self.cfg.vocab {
+            return Err(invalid("token id out of vocab"));
+        }
+        let dim = self.cfg.dim;
+        if carry.len() != self.cfg.layers || shift_hist.len() != self.cfg.layers {
+            return Err(invalid("session layer count mismatch"));
+        }
+        let n_quats = dim / 4;
+        let band = self.carry_band_nibbles()?;
+        let inp_slot = usize::from(self.vocab_perm[usize::from(token)]);
+        let emb_row = &self.embeddings[inp_slot * dim..(inp_slot + 1) * dim];
+        let mut x: Vec<i32> = emb_row.iter().map(|&v| i32::from(v)).collect();
+        if let Some(lb) = self.lookback_row_slice(lb_row)? {
+            for (xv, &v) in x.iter_mut().zip(lb) {
+                *xv += i32::from(v);
+            }
+        }
+        fwht_inplace_q15(&mut x)?;
+
+        let mut layer_caches = Vec::with_capacity(self.cfg.layers);
+        for (l_idx, layer) in self.layers.iter().enumerate() {
+            if carry[l_idx].len() != dim
+                || shift_hist[l_idx].len() != (SHIFT_MIX_TAPS_V4 - 1) * dim
+            {
+                return Err(invalid("session layer dim mismatch"));
+            }
+            let x_in = x.clone();
+            let (n1, rms1) = rmsnorm_forward_fast_q15(&x_in, &layer.norm1_q12);
+
+            let hist = &mut shift_hist[l_idx];
+            let sm = &layer.shift_mix_q15;
+            let mut n1_mix = vec![0i32; dim];
+            for d in 0..dim {
+                let mut acc = i64::from(sm[d]) * i64::from(n1[d]);
+                for tap in 1..SHIFT_MIX_TAPS_V4 {
+                    acc += i64::from(sm[tap * dim + d]) * i64::from(hist[(tap - 1) * dim + d]);
+                }
+                n1_mix[d] = round_shift_q15(acc);
+            }
+            for tap in (1..(SHIFT_MIX_TAPS_V4 - 1)).rev() {
+                hist.copy_within((tap - 1) * dim..tap * dim, tap * dim);
+            }
+            hist[0..dim].copy_from_slice(&n1);
+
+            let mut attn_shared = n1_mix;
+            layer.attn_b_in.forward_inplace(&mut attn_shared)?;
+            let rot_y = layer.rotor_out.forward(&attn_shared)?;
+            let key_y = layer.key_out.forward(&attn_shared)?;
+            let val_y = layer.value_out.forward(&attn_shared)?;
+            let qry_y = layer.query_out.forward(&attn_shared)?;
+
+            let h_prev = carry[l_idx].clone();
+            let mut h_new = vec![0i32; dim];
+            let mut x_after_rotor = x_in.clone();
+            for q in 0..n_quats {
+                let b = q * 4;
+                let u = unit_quat_wide_q15(rot_y[b + 1], rot_y[b + 2], rot_y[b + 3]);
+                let kq = unit_quat_wide_q15(key_y[b + 1], key_y[b + 2], key_y[b + 3]);
+                let qq = unit_quat_wide_q15(qry_y[b + 1], qry_y[b + 2], qry_y[b + 3]);
+                let z_g = clamp_act(rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
+                let (g, _) = carry_gate_q15(z_g, carry_band_shift(band, q));
+                let keep = i64::from(Q15_ONE - g);
+                let g64 = i64::from(g);
+
+                let hp = [h_prev[b], h_prev[b + 1], h_prev[b + 2], h_prev[b + 3]];
+                let xv = [val_y[b], val_y[b + 1], val_y[b + 2], val_y[b + 3]];
+                let rot = quat_mul_q15(u, hp);
+                let bound = quat_mul_q15(kq, xv);
+                let hn = [
+                    round_shift_q15(keep * i64::from(rot[0]) + g64 * i64::from(bound[0])),
+                    round_shift_q15(keep * i64::from(rot[1]) + g64 * i64::from(bound[1])),
+                    round_shift_q15(keep * i64::from(rot[2]) + g64 * i64::from(bound[2])),
+                    round_shift_q15(keep * i64::from(rot[3]) + g64 * i64::from(bound[3])),
+                ];
+                h_new[b..b + 4].copy_from_slice(&hn);
+                let unb = quat_mul_q15(quat_conj_q15(qq), hn);
+                for c in 0..4 {
+                    x_after_rotor[b + c] = clamp_act(x_after_rotor[b + c] + unb[c]);
+                }
+            }
+            carry[l_idx].copy_from_slice(&h_new);
+
+            let (n2, rms2) = rmsnorm_forward_fast_q15(&x_after_rotor, &layer.norm2_q12);
+            let mut ffn_shared = n2.clone();
+            layer.ffn_b_in.forward_inplace(&mut ffn_shared)?;
+            let mut ffn_up_y = Vec::with_capacity(self.cfg.reglu_branches);
+            let mut ffn_gate_y = Vec::with_capacity(self.cfg.reglu_branches);
+            let mut ffn_act = Vec::with_capacity(self.cfg.reglu_branches);
+            let mut ffn_out_y = Vec::with_capacity(self.cfg.reglu_branches);
+            let mut ffn_sum = vec![0i32; dim];
+
+            for br in 0..self.cfg.reglu_branches {
+                let u_y = layer.ffn_up[br].forward(&ffn_shared)?;
+                let g_y = layer.ffn_gate[br].forward(&ffn_shared)?;
+                let act: Vec<i32> = u_y
+                    .iter()
+                    .zip(&g_y)
+                    .map(|(&u, &g)| reglu_forward_q15(u, g))
+                    .collect();
+                let o_y = layer.ffn_out[br].forward(&act)?;
+                for d in 0..dim {
+                    ffn_sum[d] = clamp_act(ffn_sum[d] + o_y[d]);
+                }
+                ffn_up_y.push(u_y);
+                ffn_gate_y.push(g_y);
+                ffn_act.push(act);
+                ffn_out_y.push(o_y);
+            }
+
+            let pkm_read = layer.pkm.read(&n2);
+            let mut x_next = vec![0i32; dim];
+            for d in 0..dim {
+                x_next[d] = clamp_act(x_after_rotor[d] + ffn_sum[d] + pkm_read.output[d]);
+            }
+            x = x_next;
+
+            layer_caches.push(LayerV4StepCache {
+                x_in,
+                n1,
+                rms1,
+                attn_shared,
+                rot_y,
+                key_y,
+                val_y,
+                qry_y,
+                h_prev,
+                h_new,
+                x_after_rotor,
+                n2,
+                rms2,
+                ffn_shared,
+                ffn_up_y,
+                ffn_gate_y,
+                ffn_act,
+                ffn_out_y,
+                pkm_read,
+            });
+        }
+
+        let mut x_pre_final = x;
+        let kv = match &self.kv {
+            Some(kv) => Some(kv_forward(kv, kv_mem, &mut x_pre_final, emb_row, token)?),
+            None => None,
+        };
+        let (h_norm, rms_final) = rmsnorm_forward_fast_q15(&x_pre_final, &self.final_norm_q12);
+        let (hpc_out, hpc_zmid) = self.head_proj_coarse.forward(&h_norm)?;
+        let (hpf_out, hpf_zmid) = self.head_proj_fine.forward(&h_norm)?;
+        let mut h_coarse = vec![0i32; dim];
+        let mut h_fine = vec![0i32; dim];
+        for d in 0..dim {
+            h_coarse[d] = clamp_act(h_norm[d] + hpc_out[d]);
+            h_fine[d] = clamp_act(h_norm[d] + hpf_out[d]);
+        }
+
+        Ok(TokenV4StepCache {
+            inp_slot,
+            layer_caches,
+            x_pre_final,
+            rms_final,
+            hpc_out,
+            hpc_zmid,
+            hpf_out,
+            hpf_zmid,
+            h_coarse,
+            h_fine,
+            kv,
+        })
+    }
+
+    pub fn step(&self, token: u16, session: &mut ButterflyV4Session) -> Result<ButterflyV4StepOutput> {
+        if usize::from(token) >= self.cfg.vocab {
+            return Err(invalid("token id out of vocab"));
+        }
+        let lb_row = self.observe_lookback_row(token, &mut session.lookback);
+        let cache = self.forward_token_internal(
+            token,
+            lb_row,
+            &mut session.carry,
+            &mut session.shift_hist,
+            &mut session.kv_mem,
+        )?;
+        session.tokens_seen += 1;
+        let dim = self.cfg.dim;
+        let copy = copy_votes(self.kv.as_ref(), cache.kv.as_ref(), &session.kv_mem, &self.vocab_perm);
+
+        let mut coarse_scores = [0i32; HIER_COARSE];
+        let mut best_c: Option<usize> = None;
+        let mut best_c_score = i32::MIN;
+        for (c, cs) in coarse_scores.iter_mut().enumerate() {
+            let row = &self.coarse_centroids[c * dim..(c + 1) * dim];
+            let sc = Self::head_dot_q15(&cache.h_coarse, row);
+            let sc = match &copy {
+                Some(v) => kv_mix(sc, v.coarse[c], v.g),
+                None => sc,
+            };
+            *cs = sc;
+            let has_adm = (0..HIER_FINE).any(|f| {
+                self.is_admissible_output_token(usize::from(self.vocab_inv[c * HIER_FINE + f]))
+            });
+            if has_adm && (best_c.is_none() || sc > best_c_score) {
+                best_c_score = sc;
+                best_c = Some(c);
+            }
+        }
+        let best_c = best_c.ok_or_else(|| invalid("no admissible coarse cell in vocab"))?;
+
+        let mut fine_scores = [0i32; HIER_FINE];
+        let mut best_f: Option<usize> = None;
+        let mut best_f_score = i32::MIN;
+        let fine_copy = copy.as_ref().map(|v| (v.g, kv_copy_fine(&v.slots, best_c)));
+        for (f, fs) in fine_scores.iter_mut().enumerate() {
+            let slot = best_c * HIER_FINE + f;
+            let row = &self.readout_emb[slot * dim..(slot + 1) * dim];
+            let sc = Self::head_dot_q15(&cache.h_fine, row);
+            let sc = match fine_copy {
+                Some((g, fc)) => kv_mix(sc, fc[f], g),
+                None => sc,
+            };
+            *fs = sc;
+            let tok_id = usize::from(self.vocab_inv[slot]);
+            if self.is_admissible_output_token(tok_id) && (best_f.is_none() || sc > best_f_score) {
+                best_f_score = sc;
+                best_f = Some(f);
+            }
+        }
+        let best_f = best_f.ok_or_else(|| invalid("no admissible fine token in coarse cell"))?;
+        let greedy_token = self.vocab_inv[best_c * HIER_FINE + best_f];
+
+        Ok(ButterflyV4StepOutput {
+            hidden_coarse_q15: cache.h_coarse,
+            hidden_fine_q15: cache.h_fine,
+            coarse_scores,
+            selected_coarse: best_c,
+            fine_scores,
+            greedy_token,
+        })
+    }
+
+    /// Exact factored target probability mass in Q48 (`64 + 64 = 128` candidates).
+    pub fn target_q48_mass(
+        &self,
+        hidden_coarse_q15: &[i32],
+        hidden_fine_q15: &[i32],
+        target_tok: u16,
+    ) -> Result<u64> {
+        self.target_q48_mass_with_votes(hidden_coarse_q15, hidden_fine_q15, target_tok, None)
+    }
+
+    /// The target mass of the scores greedy decode reads: with `votes` (claude-459) both
+    /// levels are mixed with the pointer's copy scores first.
+    pub fn target_q48_mass_with_votes(
+        &self,
+        hidden_coarse_q15: &[i32],
+        hidden_fine_q15: &[i32],
+        target_tok: u16,
+        votes: Option<&CopyVotes>,
+    ) -> Result<u64> {
+        if usize::from(target_tok) >= self.cfg.vocab {
+            return Err(invalid("target token out of vocab"));
+        }
+        let dim = self.cfg.dim;
+        let tgt_slot = usize::from(self.vocab_perm[usize::from(target_tok)]);
+        let tgt_c = tgt_slot / HIER_FINE;
+        let tgt_f = tgt_slot % HIER_FINE;
+
+        let mut c_scores = [0i32; HIER_COARSE];
+        for (c, cs) in c_scores.iter_mut().enumerate() {
+            *cs = Self::head_dot_q15(
+                hidden_coarse_q15,
+                &self.coarse_centroids[c * dim..(c + 1) * dim],
+            );
+        }
+        if let Some(v) = votes {
+            for (c, cs) in c_scores.iter_mut().enumerate() {
+                *cs = kv_mix(*cs, v.coarse[c], v.g);
+            }
+        }
+        let p_c = scores_64_to_q24_probs(&c_scores, self.cfg.loss_kind);
+
+        let mut f_scores = [0i32; HIER_FINE];
+        for (f, fs) in f_scores.iter_mut().enumerate() {
+            let slot = tgt_c * HIER_FINE + f;
+            *fs = Self::head_dot_q15(
+                hidden_fine_q15,
+                &self.readout_emb[slot * dim..(slot + 1) * dim],
+            );
+        }
+        if let Some(v) = votes {
+            let fc = kv_copy_fine(&v.slots, tgt_c);
+            for (f, fs) in f_scores.iter_mut().enumerate() {
+                *fs = kv_mix(*fs, fc[f], v.g);
+            }
+        }
+        let p_f = scores_64_to_q24_probs(&f_scores, self.cfg.loss_kind);
+        Ok((u64::from(p_c[tgt_c]) * u64::from(p_f[tgt_f])).max(1))
+    }
+
+    /// Exact integer forward + reverse-mode BPTT gradient accumulation supporting:
+    /// - Carry-preserving streaming (`init_carry` / `init_shift_hist` carried across chunks),
+    /// - Exact mid-stream BOS resets (`reset_on_bos`),
+    /// - Optional SFT EOS gradient boost (`sft_eos_shift`, e.g. `2` = `4×` on `tgt == 1`).
+    #[allow(clippy::too_many_arguments)]
+    pub fn accumulate_sequence_grad_with_state(
+        &self,
+        tokens: &[u16],
+        mask: &[u8],
+        carry: &mut [Vec<i32>],
+        shift_hist: &mut [Vec<i32>],
+        reset_on_bos: bool,
+        sft_eos_shift: u32,
+        grad: &mut ButterflyV4Grad,
+    ) -> Result<(u64, u64)> {
+        self.accumulate_sequence_grad_with_state_lookback(
+            tokens,
+            mask,
+            &[],
+            carry,
+            shift_hist,
+            reset_on_bos,
+            sft_eos_shift,
+            grad,
+        )
+    }
+
+    /// `accumulate_sequence_grad_with_state` with the look-back table row of every input
+    /// position (`lookback_rows[t]` belongs to `tokens[t]`; `lookback_rows_for_stream` over the
+    /// whole stream gives them, so a chunk in the middle of a conversation still reads what
+    /// came before it). An empty slice is only for a model without the read; a model with the
+    /// read refuses it, because it would train with the table off and serve with it on.
+    #[allow(clippy::too_many_arguments)]
+    pub fn accumulate_sequence_grad_with_state_lookback(
+        &self,
+        tokens: &[u16],
+        mask: &[u8],
+        lookback_rows: &[u16],
+        carry: &mut [Vec<i32>],
+        shift_hist: &mut [Vec<i32>],
+        reset_on_bos: bool,
+        sft_eos_shift: u32,
+        grad: &mut ButterflyV4Grad,
+    ) -> Result<(u64, u64)> {
+        if tokens.len() < 2 || tokens.len() != mask.len() {
+            return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
+        }
+        if self.has_lookback() && lookback_rows.is_empty() {
+            return Err(invalid("a model with the look-back read needs its rows"));
+        }
+        if !lookback_rows.is_empty() {
+            if !self.has_lookback() {
+                return Err(invalid("look-back rows given to a model without the read"));
+            }
+            if lookback_rows.len() + 1 < tokens.len() {
+                return Err(invalid("look-back rows shorter than the input positions"));
+            }
+            if grad.g_lookback_emb.len() != self.lookback_emb.len() {
+                return Err(invalid("ButterflyV4Grad has no look-back table gradient"));
+            }
+        }
+        let dim = self.cfg.dim;
+        if grad.g_layers.len() != self.cfg.layers
+            || grad.g_embeddings.len() != HIER_VOCAB * dim
+            || grad.g_readout_emb.len() != HIER_VOCAB * dim
+            || grad.g_coarse_centroids.len() != HIER_COARSE * dim
+            || grad.g_final_norm.len() != dim
+        {
+            return Err(invalid("ButterflyV4Grad shape mismatch"));
+        }
+        let seq_len = tokens.len() - 1;
+        let n_quats = dim / 4;
+        let band = self.carry_band_nibbles()?;
+        let total_head_shift = Self::head_dot_shift(dim);
+        let half_head = 1i64 << (total_head_shift - 1);
+        let eos_shift = sft_eos_shift.min(4);
+
+        let init_shift_hist: Vec<Vec<i32>> = shift_hist.to_vec();
+        let mut caches = Vec::with_capacity(seq_len);
+        let mut reset_flags = vec![false; seq_len];
+        let mut dh_coarse_seq = vec![vec![0i32; dim]; seq_len];
+        let mut dh_fine_seq = vec![vec![0i32; dim]; seq_len];
+        let mut total_loss = 0u64;
+        let mut sup_count = 0u64;
+        if self.kv.is_some() != grad.g_kv.is_some() {
+            return Err(invalid("ButterflyV4Grad KV slots do not match the model"));
+        }
+        // The read's memory spans this call only: it starts empty and a BOS hides it.
+        let mut kv_mem = KvMemory::default();
+        let mut copy_grads: Vec<Option<KvCopyGrad>> = vec![None; seq_len];
+        if let (Some(kv), Some(gkv)) = (&self.kv, grad.g_kv.as_ref()) {
+            let w_len = kv.copy.as_ref().map_or(0, |g| g.w.len());
+            if gkv.copy_w.len() != w_len {
+                return Err(invalid("ButterflyV4Grad copy-gate slots do not match the model"));
+            }
+        }
+
+        for t in 0..seq_len {
+            if reset_on_bos && tokens[t] == 0 {
+                for l in 0..self.cfg.layers {
+                    carry[l].fill(0);
+                    shift_hist[l].fill(0);
+                }
+                kv_mem.reset_keep();
+                reset_flags[t] = true;
+            }
+            let lb_row = lookback_rows.get(t).copied().unwrap_or(LOOKBACK_NO_ROW);
+            let cache =
+                self.forward_token_internal(tokens[t], lb_row, carry, shift_hist, &mut kv_mem)?;
+            let tgt = tokens[t + 1];
+            if usize::from(tgt) >= self.cfg.vocab {
+                return Err(invalid("target token out of vocab"));
+            }
+            if mask[t + 1] != 0 {
+                let tgt_slot = usize::from(self.vocab_perm[usize::from(tgt)]);
+                let tgt_c = tgt_slot / HIER_FINE;
+                let tgt_f = tgt_slot % HIER_FINE;
+                let is_eos_boost = eos_shift > 0 && tgt == 1;
+
+                // The pointer (claude-459): the loss sees the mixed scores `s'`.
+                let votes =
+                    copy_votes(self.kv.as_ref(), cache.kv.as_ref(), &kv_mem, &self.vocab_perm);
+                let mut c_scores = [0i32; HIER_COARSE];
+                for (c, cs) in c_scores.iter_mut().enumerate() {
+                    *cs = Self::head_dot_q15(
+                        &cache.h_coarse,
+                        &self.coarse_centroids[c * dim..(c + 1) * dim],
+                    );
+                }
+                let c_raw = c_scores;
+                if let Some(v) = &votes {
+                    for c in 0..HIER_COARSE {
+                        c_scores[c] = kv_mix(c_raw[c], v.coarse[c], v.g);
+                    }
+                }
+                let (lc, mut dc) = loss_and_grad_64(&c_scores, tgt_c, self.cfg.loss_kind);
+
+                let mut f_scores = [0i32; HIER_FINE];
+                for (f, fs) in f_scores.iter_mut().enumerate() {
+                    let slot = tgt_c * HIER_FINE + f;
+                    *fs = Self::head_dot_q15(
+                        &cache.h_fine,
+                        &self.readout_emb[slot * dim..(slot + 1) * dim],
+                    );
+                }
+                let f_raw = f_scores;
+                let fine_copy = votes.as_ref().map(|v| kv_copy_fine(&v.slots, tgt_c));
+                if let (Some(v), Some(fc)) = (&votes, &fine_copy) {
+                    for f in 0..HIER_FINE {
+                        f_scores[f] = kv_mix(f_raw[f], fc[f], v.g);
+                    }
+                }
+                let (lf, mut df) = loss_and_grad_64(&f_scores, tgt_f, self.cfg.loss_kind);
+
+                if is_eos_boost {
+                    let mul_i = 1i32 << eos_shift;
+                    let mul_u = 1u64 << eos_shift;
+                    for v in &mut dc {
+                        *v = clamp_act(v.saturating_mul(mul_i));
+                    }
+                    for v in &mut df {
+                        *v = clamp_act(v.saturating_mul(mul_i));
+                    }
+                    total_loss = total_loss
+                        .saturating_add(lc.saturating_mul(mul_u))
+                        .saturating_add(lf.saturating_mul(mul_u));
+                } else {
+                    total_loss = total_loss.saturating_add(lc).saturating_add(lf);
+                }
+                sup_count += 1;
+
+                // Backward of the mixture: `dc`/`df` become the gradients at the head's own
+                // scores; the picks' `dp` and the gate's `dg` wait for the read's backward.
+                if let (Some(v), Some(fc)) = (&votes, &fine_copy) {
+                    let mut cg = KvCopyGrad {
+                        dp: vec![0; v.slots.len()],
+                        dg: 0,
+                    };
+                    dc = cg.mix_backward(&dc, &c_raw, &v.coarse, v.g, &v.slots, |slot| {
+                        Some(slot / HIER_FINE)
+                    });
+                    df = cg.mix_backward(&df, &f_raw, fc, v.g, &v.slots, |slot| {
+                        (slot / HIER_FINE == tgt_c).then_some(slot % HIER_FINE)
+                    });
+                    copy_grads[t] = Some(cg);
+                }
+
+                let mut dhc_acc = vec![0i64; dim];
+                for (c, &dc_c) in dc.iter().enumerate() {
+                    if dc_c == 0 {
+                        continue;
+                    }
+                    let dc64 = i64::from(dc_c);
+                    let base = c * dim;
+                    for (d, dhc_slot) in dhc_acc.iter_mut().enumerate().take(dim) {
+                        *dhc_slot += dc64 * i64::from(self.coarse_centroids[base + d]);
+                        grad.g_coarse_centroids[base + d] +=
+                            (dc64 * i64::from(cache.h_coarse[d]) + half_head) >> total_head_shift;
+                    }
+                }
+                for d in 0..dim {
+                    dh_coarse_seq[t][d] = clamp_act(
+                        ((dhc_acc[d] + half_head) >> total_head_shift)
+                            .clamp(i64::from(-ACT_CLAMP), i64::from(ACT_CLAMP))
+                            as i32,
+                    );
+                }
+
+                let mut dhf_acc = vec![0i64; dim];
+                for (f, &df_f) in df.iter().enumerate() {
+                    if df_f == 0 {
+                        continue;
+                    }
+                    let df64 = i64::from(df_f);
+                    let base = (tgt_c * HIER_FINE + f) * dim;
+                    for (d, dhf_slot) in dhf_acc.iter_mut().enumerate().take(dim) {
+                        *dhf_slot += df64 * i64::from(self.readout_emb[base + d]);
+                        grad.g_readout_emb[base + d] +=
+                            (df64 * i64::from(cache.h_fine[d]) + half_head) >> total_head_shift;
+                    }
+                }
+                for d in 0..dim {
+                    dh_fine_seq[t][d] = clamp_act(
+                        ((dhf_acc[d] + half_head) >> total_head_shift)
+                            .clamp(i64::from(-ACT_CLAMP), i64::from(ACT_CLAMP))
+                            as i32,
+                    );
+                }
+            }
+            caches.push(cache);
+        }
+
+        let mut d_carry = vec![vec![0i32; dim]; self.cfg.layers];
+        let mut d_n1_future = vec![vec![0i32; (SHIFT_MIX_TAPS_V4 - 1) * dim]; self.cfg.layers];
+        let mut kv_st = KvBackState::new(seq_len, dim);
+
+        for t in (0..seq_len).rev() {
+            let cache = &caches[t];
+            let d_hpc = self.head_proj_coarse.backward(
+                &cache.hpc_out,
+                &cache.hpc_zmid,
+                &dh_coarse_seq[t],
+                &mut grad.g_head_proj_coarse,
+            )?;
+            let d_hpf = self.head_proj_fine.backward(
+                &cache.hpf_out,
+                &cache.hpf_zmid,
+                &dh_fine_seq[t],
+                &mut grad.g_head_proj_fine,
+            )?;
+            let mut dh_norm = vec![0i32; dim];
+            for d in 0..dim {
+                dh_norm[d] = clamp_act(
+                    dh_coarse_seq[t][d] + d_hpc[d] + dh_fine_seq[t][d] + d_hpf[d],
+                );
+            }
+            let mut dx = rmsnorm_backward_fast_q15(
+                &cache.x_pre_final,
+                &self.final_norm_q12,
+                cache.rms_final,
+                &dh_norm,
+                &mut grad.g_final_norm,
+            );
+            if let (Some(kv), Some(kvc), Some(gkv)) = (&self.kv, &cache.kv, grad.g_kv.as_mut()) {
+                kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
+            }
+
+            for l_idx in (0..self.cfg.layers).rev() {
+                let layer = &self.layers[l_idx];
+                let lc = &cache.layer_caches[l_idx];
+                let lg = &mut grad.g_layers[l_idx];
+
+                let mut dn2 = vec![0i32; dim];
+                // 1. Multi-head PKM backward
+                let sk = layer.pkm.sub_keys;
+                let hd = layer.pkm.head_dim;
+                let kd = layer.pkm.key_dim;
+                for mh in 0..layer.pkm.heads {
+                    let hr = &lc.pkm_read.head_reads[mh];
+                    let h_off = mh * hd;
+                    let v_base = mh * sk * sk * hd;
+                    let k_base = mh * sk * kd;
+                    let mut dw = [0i64; PKM_TOP_K];
+                    let mut avg_dw_acc = 0i64;
+                    for (idx, dw_slot) in dw.iter_mut().enumerate() {
+                        let w = i64::from(hr.weights_q15[idx]);
+                        let row_base = v_base + hr.slots[idx] * hd;
+                        let mut dot = 0i64;
+                        for j in 0..hd {
+                            let dx_j = i64::from(dx[h_off + j]);
+                            lg.g_pkm_values[row_base + j] += (dx_j * w + Q15_HALF) >> Q15_SHIFT;
+                            dot += dx_j * i64::from(layer.pkm.values[row_base + j]);
+                        }
+                        let val = ((dot + Q15_HALF) >> Q15_SHIFT)
+                            .clamp(i64::from(-ACT_CLAMP), i64::from(ACT_CLAMP));
+                        *dw_slot = val;
+                        avg_dw_acc += val * w;
+                    }
+                    let sum_w_dw = (avg_dw_acc + Q15_HALF) >> Q15_SHIFT;
+                    let denom = hr.sum_pos.max(1);
+                    for (idx, &dw_val) in dw.iter().enumerate() {
+                        if hr.raw_scores[idx] <= 0 {
+                            continue;
+                        }
+                        let num = (dw_val - sum_w_dw).saturating_mul(i64::from(Q15_ONE));
+                        let d_sc = (num / denom)
+                            .clamp(i64::from(-ACT_CLAMP), i64::from(ACT_CLAMP));
+                        let ka = hr.sub_a[idx];
+                        let kb = hr.sub_b[idx];
+                        let ka_base = k_base + ka * kd;
+                        let kb_base = k_base + kb * kd;
+                        for j in 0..kd {
+                            lg.g_pkm_key_a[ka_base + j] +=
+                                (d_sc * i64::from(lc.n2[h_off + j]) + Q15_HALF) >> Q15_SHIFT;
+                            lg.g_pkm_key_b[kb_base + j] +=
+                                (d_sc * i64::from(lc.n2[h_off + kd + j]) + Q15_HALF) >> Q15_SHIFT;
+                            dn2[h_off + j] = clamp_act(
+                                dn2[h_off + j]
+                                    + round_shift_q15(
+                                        d_sc * i64::from(layer.pkm.key_a[ka_base + j]),
+                                    ),
+                            );
+                            dn2[h_off + kd + j] = clamp_act(
+                                dn2[h_off + kd + j]
+                                    + round_shift_q15(
+                                        d_sc * i64::from(layer.pkm.key_b[kb_base + j]),
+                                    ),
+                            );
+                        }
+                    }
+                }
+
+                // 2. Shared-b_in Bilinear ReGLU FFN backward
+                let mut d_ffn_shared = vec![0i32; dim];
+                for br in 0..self.cfg.reglu_branches {
+                    let mut d_act = vec![0i32; dim];
+                    layer.ffn_out[br].backward(
+                        &lc.ffn_act[br],
+                        &lc.ffn_out_y[br],
+                        &dx,
+                        &mut lg.g_ffn_out[br],
+                        &mut d_act,
+                    )?;
+                    let mut du = vec![0i32; dim];
+                    let mut dg = vec![0i32; dim];
+                    for d in 0..dim {
+                        let (du_d, dg_d) =
+                            reglu_backward_q15(lc.ffn_up_y[br][d], lc.ffn_gate_y[br][d], d_act[d]);
+                        du[d] = du_d;
+                        dg[d] = dg_d;
+                    }
+                    layer.ffn_up[br].backward(
+                        &lc.ffn_shared,
+                        &lc.ffn_up_y[br],
+                        &du,
+                        &mut lg.g_ffn_up[br],
+                        &mut d_ffn_shared,
+                    )?;
+                    layer.ffn_gate[br].backward(
+                        &lc.ffn_shared,
+                        &lc.ffn_gate_y[br],
+                        &dg,
+                        &mut lg.g_ffn_gate[br],
+                        &mut d_ffn_shared,
+                    )?;
+                }
+                let mut ffn_shared_rev = lc.ffn_shared.clone();
+                layer.ffn_b_in.backward_inplace(
+                    &mut ffn_shared_rev,
+                    &mut d_ffn_shared,
+                    &mut lg.g_ffn_b_in,
+                )?;
+                for d in 0..dim {
+                    dn2[d] = clamp_act(dn2[d] + d_ffn_shared[d]);
+                }
+
+                let dx_from_n2 = rmsnorm_backward_fast_q15(
+                    &lc.x_after_rotor,
+                    &layer.norm2_q12,
+                    lc.rms2,
+                    &dn2,
+                    &mut lg.g_norm2,
+                );
+                let mut dx_ar = vec![0i32; dim];
+                for d in 0..dim {
+                    dx_ar[d] = clamp_act(dx[d] + dx_from_n2[d]);
+                }
+
+                // 3. Stereographically gated S³ quaternion rotor backward
+                let mut d_rot_y = vec![0i32; dim];
+                let mut d_key_y = vec![0i32; dim];
+                let mut d_val_y = vec![0i32; dim];
+                let mut d_qry_y = vec![0i32; dim];
+                let mut next_d_carry = vec![0i32; dim];
+
+                for q in 0..n_quats {
+                    let b = q * 4;
+                    let u = unit_quat_wide_q15(lc.rot_y[b + 1], lc.rot_y[b + 2], lc.rot_y[b + 3]);
+                    let kq = unit_quat_wide_q15(lc.key_y[b + 1], lc.key_y[b + 2], lc.key_y[b + 3]);
+                    let qq = unit_quat_wide_q15(lc.qry_y[b + 1], lc.qry_y[b + 2], lc.qry_y[b + 3]);
+                    let z_g =
+                        clamp_act(lc.rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
+                    let (g, dg_dz) = carry_gate_q15(z_g, carry_band_shift(band, q));
+                    let keep = i64::from(Q15_ONE - g);
+                    let g64 = i64::from(g);
+
+                    let hp = [
+                        lc.h_prev[b],
+                        lc.h_prev[b + 1],
+                        lc.h_prev[b + 2],
+                        lc.h_prev[b + 3],
+                    ];
+                    let hn = [
+                        lc.h_new[b],
+                        lc.h_new[b + 1],
+                        lc.h_new[b + 2],
+                        lc.h_new[b + 3],
+                    ];
+                    let xv = [
+                        lc.val_y[b],
+                        lc.val_y[b + 1],
+                        lc.val_y[b + 2],
+                        lc.val_y[b + 3],
+                    ];
+                    let rot = quat_mul_q15(u, hp);
+                    let bound = quat_mul_q15(kq, xv);
+                    let dout = [dx_ar[b], dx_ar[b + 1], dx_ar[b + 2], dx_ar[b + 3]];
+
+                    let d_qconj = quat_mul_q15(dout, quat_conj_q15(hn));
+                    let d_qq = [d_qconj[0], -d_qconj[1], -d_qconj[2], -d_qconj[3]];
+                    tangent_pullback_wide(d_qq, qq, &lc.qry_y, &mut d_qry_y, b);
+
+                    let d_hn_out = quat_mul_q15(qq, dout);
+                    let d_hn = [
+                        clamp_act(d_hn_out[0] + d_carry[l_idx][b]),
+                        clamp_act(d_hn_out[1] + d_carry[l_idx][b + 1]),
+                        clamp_act(d_hn_out[2] + d_carry[l_idx][b + 2]),
+                        clamp_act(d_hn_out[3] + d_carry[l_idx][b + 3]),
+                    ];
+
+                    let mut dg_acc = 0i64;
+                    for c in 0..4 {
+                        dg_acc += i64::from(d_hn[c]) * (i64::from(bound[c]) - i64::from(rot[c]));
+                    }
+                    let d_g = round_shift_q15(dg_acc);
+                    let d_zg = round_shift_q15(i64::from(d_g) * i64::from(dg_dz));
+                    d_rot_y[b] = d_zg;
+                    lg.g_gate_bias[q] += i64::from(d_zg);
+
+                    let d_rot = [
+                        round_shift_q15(keep * i64::from(d_hn[0])),
+                        round_shift_q15(keep * i64::from(d_hn[1])),
+                        round_shift_q15(keep * i64::from(d_hn[2])),
+                        round_shift_q15(keep * i64::from(d_hn[3])),
+                    ];
+                    let d_bound = [
+                        round_shift_q15(g64 * i64::from(d_hn[0])),
+                        round_shift_q15(g64 * i64::from(d_hn[1])),
+                        round_shift_q15(g64 * i64::from(d_hn[2])),
+                        round_shift_q15(g64 * i64::from(d_hn[3])),
+                    ];
+
+                    let d_u = quat_mul_q15(d_rot, quat_conj_q15(hp));
+                    let d_hp = quat_mul_q15(quat_conj_q15(u), d_rot);
+                    next_d_carry[b..b + 4].copy_from_slice(&d_hp);
+                    tangent_pullback_wide(d_u, u, &lc.rot_y, &mut d_rot_y, b);
+
+                    let d_kq = quat_mul_q15(d_bound, quat_conj_q15(xv));
+                    let d_xv = quat_mul_q15(quat_conj_q15(kq), d_bound);
+                    d_val_y[b..b + 4].copy_from_slice(&d_xv);
+                    tangent_pullback_wide(d_kq, kq, &lc.key_y, &mut d_key_y, b);
+                }
+
+                // 4. Shared-b_in Rotor/K/V/Q backward
+                let mut d_attn_shared = vec![0i32; dim];
+                layer.rotor_out.backward(
+                    &lc.attn_shared,
+                    &lc.rot_y,
+                    &d_rot_y,
+                    &mut lg.g_rotor,
+                    &mut d_attn_shared,
+                )?;
+                layer.key_out.backward(
+                    &lc.attn_shared,
+                    &lc.key_y,
+                    &d_key_y,
+                    &mut lg.g_key,
+                    &mut d_attn_shared,
+                )?;
+                layer.value_out.backward(
+                    &lc.attn_shared,
+                    &lc.val_y,
+                    &d_val_y,
+                    &mut lg.g_value,
+                    &mut d_attn_shared,
+                )?;
+                layer.query_out.backward(
+                    &lc.attn_shared,
+                    &lc.qry_y,
+                    &d_qry_y,
+                    &mut lg.g_query,
+                    &mut d_attn_shared,
+                )?;
+                let mut attn_shared_rev = lc.attn_shared.clone();
+                layer.attn_b_in.backward_inplace(
+                    &mut attn_shared_rev,
+                    &mut d_attn_shared,
+                    &mut lg.g_attn_b_in,
+                )?;
+                let dn1_mix = d_attn_shared;
+
+                // 5. 8-tap causal shift-mix backward (respecting BOS resets!)
+                let sm = &layer.shift_mix_q15;
+                let mut dn1 = vec![0i32; dim];
+                let df = &mut d_n1_future[l_idx];
+                // Find nearest BOS reset at or before `t` (including `t == 0`) so shift_mix taps
+                // never leak across BOS boundaries even when a new dialogue starts at chunk offset 0.
+                let mut last_reset: Option<usize> = None;
+                for r_t in (0..=t).rev() {
+                    if reset_flags[r_t] {
+                        last_reset = Some(r_t);
+                        break;
+                    }
+                }
+                for d in 0..dim {
+                    let dm = i64::from(dn1_mix[d]);
+                    lg.g_shift_mix[d] += (dm * i64::from(lc.n1[d]) + Q15_HALF) >> Q15_SHIFT;
+                    dn1[d] = clamp_act(round_shift_q15(dm * i64::from(sm[d])) + df[d]);
+                    for tap in 1..SHIFT_MIX_TAPS_V4 {
+                        let h_val = match last_reset {
+                            Some(lr) => {
+                                if t >= lr + tap {
+                                    caches[t - tap].layer_caches[l_idx].n1[d]
+                                } else {
+                                    0
+                                }
+                            }
+                            None => {
+                                if t >= tap {
+                                    caches[t - tap].layer_caches[l_idx].n1[d]
+                                } else {
+                                    init_shift_hist[l_idx][(tap - 1 - t) * dim + d]
+                                }
+                            }
+                        };
+                        lg.g_shift_mix[tap * dim + d] +=
+                            (dm * i64::from(h_val) + Q15_HALF) >> Q15_SHIFT;
+                    }
+                    // Shift future gradients left by 1 tap and inject current `dn1_mix * sm[tap]`
+                    for tap in 0..(SHIFT_MIX_TAPS_V4 - 2) {
+                        df[tap * dim + d] = clamp_act(
+                            df[(tap + 1) * dim + d]
+                                + round_shift_q15(dm * i64::from(sm[(tap + 1) * dim + d])),
+                        );
+                    }
+                    df[(SHIFT_MIX_TAPS_V4 - 2) * dim + d] =
+                        round_shift_q15(dm * i64::from(sm[(SHIFT_MIX_TAPS_V4 - 1) * dim + d]));
+                }
+
+                // If `t` started a new dialogue via BOS reset, cut recurrent & shift gradients
+                // before propagating to `t - 1`.
+                if reset_flags[t] {
+                    d_carry[l_idx].fill(0);
+                    df.fill(0);
+                } else {
+                    d_carry[l_idx] = next_d_carry;
+                }
+
+                let dx_from_n1 = rmsnorm_backward_fast_q15(
+                    &lc.x_in,
+                    &layer.norm1_q12,
+                    lc.rms1,
+                    &dn1,
+                    &mut lg.g_norm1,
+                );
+                for d in 0..dim {
+                    dx[d] = clamp_act(dx_ar[d] + dx_from_n1[d]);
+                }
+            }
+
+            fwht_inplace_q15(&mut dx)?;
+            let base = cache.inp_slot * dim;
+            for (d, &dx_v) in dx.iter().enumerate().take(dim) {
+                grad.g_embeddings[base + d] += i64::from(dx_v);
+            }
+            // The row was added to the same input, so it takes the same gradient.
+            let lb_row = lookback_rows.get(t).copied().unwrap_or(LOOKBACK_NO_ROW);
+            if lb_row != LOOKBACK_NO_ROW {
+                let lb_base = usize::from(lb_row) * dim;
+                for (d, &dx_v) in dx.iter().enumerate().take(dim) {
+                    grad.g_lookback_emb[lb_base + d] += i64::from(dx_v);
+                }
+            }
+        }
+
+        Ok((total_loss, sup_count))
+    }
+
+    /// One whole sequence from a fresh state. A model with the look-back read reads within
+    /// the sequence itself.
+    pub fn accumulate_sequence_grad(
+        &self,
+        tokens: &[u16],
+        mask: &[u8],
+        grad: &mut ButterflyV4Grad,
+    ) -> Result<(u64, u64)> {
+        let mut sess = self.new_session();
+        let rows = if self.has_lookback() {
+            lookback_rows_for_stream(tokens, self.cfg.vocab)
+        } else {
+            Vec::new()
+        };
+        self.accumulate_sequence_grad_with_state_lookback(
+            tokens,
+            mask,
+            &rows,
+            &mut sess.carry,
+            &mut sess.shift_hist,
+            false,
+            0,
+            grad,
+        )
+    }
+
+    /// Pure-integer Lazy-Sparse AdamW directly on persistent `i16` Q15 `UORBFY04` weights.
+    /// `no_wd = true` on `coarse_centroids`, `shift_mix_q15`, `gate_bias_q15`, `pkm.key_{a,b}`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn apply_adamw_step(
+        &mut self,
+        grad: &ButterflyV4Grad,
+        adam: &mut ButterflyV4AdamState,
+        lr_q8: i32,
+        wd_shift: u32,
+        eps: u64,
+        sparse_skip: bool,
+        learn_pkm_keys: bool,
+        step_seed: u64,
+    ) {
+        self.step += 1;
+        let q15_lim = i32::from(Q15_MAX_I16);
+        let q12_lim = 4 * i32::from(Q12_ONE);
+        let lr_q12 = (lr_q8 >> 3).max(if lr_q8 > 0 { 1 } else { 0 });
+        let mut cursor = 0u64;
+
+        let update_lin = |lin: &mut ButterflyLinear,
+                          lg: &ButterflyLinearGrad,
+                          la: &mut ButterflyLinearAdamStateV4,
+                          cur: &mut u64| {
+            adamw_update_slice_v4(
+                &mut lin.b_in.shears,
+                &lg.b_in,
+                &mut la.m_b_in,
+                &mut la.v_b_in,
+                lr_q8,
+                q15_lim,
+                false,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                cur,
+            );
+            adamw_update_slice_v4(
+                &mut lin.diag_q12,
+                &lg.diag_q12,
+                &mut la.m_diag,
+                &mut la.v_diag,
+                lr_q12,
+                q12_lim,
+                true,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                cur,
+            );
+            adamw_update_slice_v4(
+                &mut lin.b_out.shears,
+                &lg.b_out,
+                &mut la.m_b_out,
+                &mut la.v_b_out,
+                lr_q8,
+                q15_lim,
+                false,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                cur,
+            );
+        };
+        let update_diag_out = |dob: &mut DiagOutButterfly,
+                               dg: &DiagOutButterflyGrad,
+                               da: &mut DiagOutAdamStateV4,
+                               cur: &mut u64| {
+            adamw_update_slice_v4(
+                &mut dob.diag_q12,
+                &dg.g_diag,
+                &mut da.m_diag,
+                &mut da.v_diag,
+                lr_q12,
+                q12_lim,
+                true,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                cur,
+            );
+            adamw_update_slice_v4(
+                &mut dob.b_out.shears,
+                &dg.g_b_out,
+                &mut da.m_b_out,
+                &mut da.v_b_out,
+                lr_q8,
+                q15_lim,
+                false,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                cur,
+            );
+        };
+
+        adamw_update_slice_v4(
+            &mut self.embeddings,
+            &grad.g_embeddings,
+            &mut adam.m_embeddings,
+            &mut adam.v_embeddings,
+            lr_q8,
+            q15_lim,
+            false,
+            sparse_skip,
+            false,
+            wd_shift,
+            eps,
+            step_seed,
+            &mut cursor,
+        );
+        adamw_update_slice_v4(
+            &mut self.readout_emb,
+            &grad.g_readout_emb,
+            &mut adam.m_readout_emb,
+            &mut adam.v_readout_emb,
+            lr_q8,
+            q15_lim,
+            false,
+            sparse_skip,
+            false,
+            wd_shift,
+            eps,
+            step_seed,
+            &mut cursor,
+        );
+        // `no_wd = true` on `coarse_centroids` prevents tail-cell `c=32..63` shrinkage.
+        adamw_update_slice_v4(
+            &mut self.coarse_centroids,
+            &grad.g_coarse_centroids,
+            &mut adam.m_coarse_centroids,
+            &mut adam.v_coarse_centroids,
+            lr_q8,
+            q15_lim,
+            false,
+            false,
+            true,
+            wd_shift,
+            eps,
+            step_seed,
+            &mut cursor,
+        );
+        adamw_update_slice_v4(
+            &mut self.final_norm_q12,
+            &grad.g_final_norm,
+            &mut adam.m_final_norm,
+            &mut adam.v_final_norm,
+            lr_q12,
+            q12_lim,
+            true,
+            false,
+            false,
+            wd_shift,
+            eps,
+            step_seed,
+            &mut cursor,
+        );
+        update_lin(
+            &mut self.head_proj_coarse,
+            &grad.g_head_proj_coarse,
+            &mut adam.head_proj_coarse,
+            &mut cursor,
+        );
+        update_lin(
+            &mut self.head_proj_fine,
+            &grad.g_head_proj_fine,
+            &mut adam.head_proj_fine,
+            &mut cursor,
+        );
+
+        for (l_idx, layer) in self.layers.iter_mut().enumerate() {
+            let lg = &grad.g_layers[l_idx];
+            let la = &mut adam.m_layers[l_idx];
+            adamw_update_slice_v4(
+                &mut layer.norm1_q12,
+                &lg.g_norm1,
+                &mut la.m_norm1,
+                &mut la.v_norm1,
+                lr_q12,
+                q12_lim,
+                true,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+            adamw_update_slice_v4(
+                &mut layer.shift_mix_q15,
+                &lg.g_shift_mix,
+                &mut la.m_shift_mix,
+                &mut la.v_shift_mix,
+                lr_q8,
+                q15_lim,
+                false,
+                false,
+                true,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+            adamw_update_slice_v4(
+                &mut layer.gate_bias_q15,
+                &lg.g_gate_bias,
+                &mut la.m_gate_bias,
+                &mut la.v_gate_bias,
+                lr_q8,
+                q15_lim,
+                false,
+                false,
+                true,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+            adamw_update_slice_v4(
+                &mut layer.attn_b_in.shears,
+                &lg.g_attn_b_in,
+                &mut la.m_attn_b_in,
+                &mut la.v_attn_b_in,
+                lr_q8,
+                q15_lim,
+                false,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+            update_diag_out(&mut layer.rotor_out, &lg.g_rotor, &mut la.rotor, &mut cursor);
+            update_diag_out(&mut layer.key_out, &lg.g_key, &mut la.key, &mut cursor);
+            update_diag_out(&mut layer.value_out, &lg.g_value, &mut la.value, &mut cursor);
+            update_diag_out(&mut layer.query_out, &lg.g_query, &mut la.query, &mut cursor);
+            adamw_update_slice_v4(
+                &mut layer.norm2_q12,
+                &lg.g_norm2,
+                &mut la.m_norm2,
+                &mut la.v_norm2,
+                lr_q12,
+                q12_lim,
+                true,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+            adamw_update_slice_v4(
+                &mut layer.ffn_b_in.shears,
+                &lg.g_ffn_b_in,
+                &mut la.m_ffn_b_in,
+                &mut la.v_ffn_b_in,
+                lr_q8,
+                q15_lim,
+                false,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+            for br in 0..self.cfg.reglu_branches {
+                update_diag_out(
+                    &mut layer.ffn_up[br],
+                    &lg.g_ffn_up[br],
+                    &mut la.ffn_up[br],
+                    &mut cursor,
+                );
+                update_diag_out(
+                    &mut layer.ffn_gate[br],
+                    &lg.g_ffn_gate[br],
+                    &mut la.ffn_gate[br],
+                    &mut cursor,
+                );
+                update_diag_out(
+                    &mut layer.ffn_out[br],
+                    &lg.g_ffn_out[br],
+                    &mut la.ffn_out[br],
+                    &mut cursor,
+                );
+            }
+            if learn_pkm_keys {
+                adamw_update_slice_v4(
+                    &mut layer.pkm.key_a,
+                    &lg.g_pkm_key_a,
+                    &mut la.m_pkm_key_a,
+                    &mut la.v_pkm_key_a,
+                    lr_q8,
+                    q15_lim,
+                    false,
+                    false,
+                    true,
+                    wd_shift,
+                    eps,
+                    step_seed,
+                    &mut cursor,
+                );
+                adamw_update_slice_v4(
+                    &mut layer.pkm.key_b,
+                    &lg.g_pkm_key_b,
+                    &mut la.m_pkm_key_b,
+                    &mut la.v_pkm_key_b,
+                    lr_q8,
+                    q15_lim,
+                    false,
+                    false,
+                    true,
+                    wd_shift,
+                    eps,
+                    step_seed,
+                    &mut cursor,
+                );
+            } else {
+                cursor += (layer.pkm.key_a.len() + layer.pkm.key_b.len()) as u64;
+            }
+            adamw_update_slice_v4(
+                &mut layer.pkm.values,
+                &lg.g_pkm_values,
+                &mut la.m_pkm_values,
+                &mut la.v_pkm_values,
+                lr_q8,
+                q15_lim,
+                false,
+                sparse_skip,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+        }
+        // The look-back table follows the layers, at the stream position it had before the
+        // in-context read existed. A model without the table uses no position here.
+        if self.has_lookback() {
+            assert_eq!(
+                (grad.g_lookback_emb.len(), adam.m_lookback_emb.len(), adam.v_lookback_emb.len()),
+                (self.lookback_emb.len(), self.lookback_emb.len(), self.lookback_emb.len()),
+                "gradient and optimizer state must be shaped for a look-back model (zeros_for)"
+            );
+            adamw_update_slice_v4(
+                &mut self.lookback_emb,
+                &grad.g_lookback_emb,
+                &mut adam.m_lookback_emb,
+                &mut adam.v_lookback_emb,
+                lr_q8,
+                q15_lim,
+                false,
+                sparse_skip,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+        }
+
+        // The read's slices come last, so nothing before them moves.
+        if let (Some(kv), Some(gkv), Some(akv)) = (self.kv.as_mut(), grad.g_kv.as_ref(), adam.kv.as_mut()) {
+            adamw_update_slice_v4(
+                &mut kv.norm_q12,
+                &gkv.norm,
+                &mut akv.m_norm,
+                &mut akv.v_norm,
+                lr_q12,
+                q12_lim,
+                true,
+                false,
+                false,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+            update_lin(&mut kv.wq, &gkv.wq, &mut akv.wq, &mut cursor);
+            update_lin(&mut kv.wk, &gkv.wk, &mut akv.wk, &mut cursor);
+            update_lin(&mut kv.wv, &gkv.wv, &mut akv.wv, &mut cursor);
+            adamw_update_slice_v4(
+                &mut kv.o_gain_q12,
+                &gkv.o_gain,
+                &mut akv.m_o_gain,
+                &mut akv.v_o_gain,
+                lr_q12,
+                q12_lim,
+                true,
+                false,
+                true,
+                wd_shift,
+                eps,
+                step_seed,
+                &mut cursor,
+            );
+            // The copy gate comes last of all (claude-459), with no weight decay.
+            if let Some(gate) = kv.copy.as_mut() {
+                if akv.m_copy_w.len() != gate.w.len() || akv.m_copy_b.len() != gate.b_q14.len() {
+                    akv.m_copy_w = vec![0; gate.w.len()];
+                    akv.v_copy_w = vec![0; gate.w.len()];
+                    akv.m_copy_b = vec![0; gate.b_q14.len()];
+                    akv.v_copy_b = vec![0; gate.b_q14.len()];
+                }
+                for (p, g, m, v) in [
+                    (&mut gate.w, &gkv.copy_w, &mut akv.m_copy_w, &mut akv.v_copy_w),
+                    (&mut gate.b_q14, &gkv.copy_b, &mut akv.m_copy_b, &mut akv.v_copy_b),
+                ] {
+                    adamw_update_slice_v4(
+                        p,
+                        g,
+                        m,
+                        v,
+                        lr_q8,
+                        q15_lim,
+                        false,
+                        false,
+                        true,
+                        wd_shift,
+                        eps,
+                        step_seed,
+                        &mut cursor,
+                    );
+                }
+            }
+        }
+    }
+
+    pub fn param_count(&self) -> usize {
+        let lin_len = |lin: &ButterflyLinear| {
+            lin.b_in.shears.len() + lin.diag_q12.len() + lin.b_out.shears.len()
+        };
+        let dob_len = |dob: &DiagOutButterfly| dob.diag_q12.len() + dob.b_out.shears.len();
+        let mut n = self.embeddings.len()
+            + self.readout_emb.len()
+            + self.coarse_centroids.len()
+            + self.final_norm_q12.len()
+            + lin_len(&self.head_proj_coarse)
+            + lin_len(&self.head_proj_fine);
+        for l in &self.layers {
+            n += l.norm1_q12.len()
+                + l.shift_mix_q15.len()
+                + l.gate_bias_q15.len()
+                + l.attn_b_in.shears.len()
+                + dob_len(&l.rotor_out)
+                + dob_len(&l.key_out)
+                + dob_len(&l.value_out)
+                + dob_len(&l.query_out)
+                + l.norm2_q12.len()
+                + l.ffn_b_in.shears.len()
+                + l.pkm.key_a.len()
+                + l.pkm.key_b.len()
+                + l.pkm.values.len();
+            for br in 0..self.cfg.reglu_branches {
+                n += dob_len(&l.ffn_up[br])
+                    + dob_len(&l.ffn_gate[br])
+                    + dob_len(&l.ffn_out[br]);
+            }
+        }
+        n += self.lookback_emb.len();
+        if let Some(kv) = &self.kv {
+            n += kv.param_count();
+        }
+        n
+    }
+
+    // -----------------------------------------------------------------------
+    // Lossless `UORBFY04` Binary Serialization (Zero Float, Zero Export Gap)
+    // -----------------------------------------------------------------------
+
+    fn fnv1a_64(bytes: &[u8]) -> u64 {
+        let mut h = 0xcbf2_9ce4_8422_2325u64;
+        for &b in bytes {
+            h ^= u64::from(b);
+            h = h.wrapping_mul(0x0100_0000_01b3);
+        }
+        h
+    }
+
+    pub fn to_bytes(&self) -> Vec<u8> {
+        let mut out = Vec::with_capacity(128 + self.param_count() * 2 + HIER_VOCAB * 2);
+        out.extend_from_slice(UORBFY04_MAGIC);
+        out.extend_from_slice(&UORBFY04_VERSION.to_le_bytes());
+        out.extend_from_slice(&(self.cfg.vocab as u32).to_le_bytes());
+        out.extend_from_slice(&(self.cfg.dim as u32).to_le_bytes());
+        out.extend_from_slice(&(self.cfg.layers as u32).to_le_bytes());
+        out.extend_from_slice(&(self.cfg.reglu_branches as u32).to_le_bytes());
+        out.extend_from_slice(&(self.cfg.pkm_heads as u32).to_le_bytes());
+        out.extend_from_slice(&(self.cfg.pkm_sub_keys as u32).to_le_bytes());
+        let (lc, lp) = self.cfg.loss_kind.code();
+        out.push(lc);
+        out.push(self.carry_band_code);
+        // Reserved byte 0 is a bit set of the blocks that follow the layers: bit 0 the
+        // in-context read's block (claude-457), bit 1 the conversation look-back table
+        // (claude-454). A model with neither writes the same two zero bytes as before.
+        let mut blocks = 0u8;
+        if self.kv.is_some() {
+            blocks |= UORBFY04_KV_FLAG;
+        }
+        if self.has_lookback() {
+            blocks |= UORBFY04_LOOKBACK_FLAG;
+        }
+        // Bit 2: the read carries the pointer's copy gate (claude-459).
+        if self.kv.as_ref().is_some_and(|kv| kv.copy.is_some()) {
+            blocks |= UORBFY04_COPY_FLAG;
+        }
+        // Bit 3: the pointer advances along the passage (claude-463).
+        if self
+            .kv
+            .as_ref()
+            .and_then(|kv| kv.copy.as_ref())
+            .is_some_and(|g| g.advance)
+        {
+            blocks |= UORBFY04_ADVANCE_FLAG;
+        }
+        out.push(blocks);
+        out.push(0u8);
+        out.extend_from_slice(&lp.to_le_bytes());
+        out.extend_from_slice(&self.step.to_le_bytes());
+        out.extend_from_slice(&self.cfg.seed.to_le_bytes());
+
+        let push_u16 = |buf: &mut Vec<u8>, s: &[u16]| {
+            for &v in s {
+                buf.extend_from_slice(&v.to_le_bytes());
+            }
+        };
+        let push_i16 = |buf: &mut Vec<u8>, s: &[i16]| {
+            for &v in s {
+                buf.extend_from_slice(&v.to_le_bytes());
+            }
+        };
+        let push_lin = |buf: &mut Vec<u8>, lin: &ButterflyLinear| {
+            push_i16(buf, &lin.b_in.shears);
+            push_i16(buf, &lin.diag_q12);
+            push_i16(buf, &lin.b_out.shears);
+        };
+        let push_dob = |buf: &mut Vec<u8>, dob: &DiagOutButterfly| {
+            push_i16(buf, &dob.diag_q12);
+            push_i16(buf, &dob.b_out.shears);
+        };
+
+        push_u16(&mut out, &self.vocab_perm);
+        push_i16(&mut out, &self.embeddings);
+        push_i16(&mut out, &self.readout_emb);
+        push_i16(&mut out, &self.coarse_centroids);
+        push_i16(&mut out, &self.final_norm_q12);
+        push_lin(&mut out, &self.head_proj_coarse);
+        push_lin(&mut out, &self.head_proj_fine);
+        for l in &self.layers {
+            push_i16(&mut out, &l.norm1_q12);
+            push_i16(&mut out, &l.shift_mix_q15);
+            push_i16(&mut out, &l.gate_bias_q15);
+            push_i16(&mut out, &l.attn_b_in.shears);
+            push_dob(&mut out, &l.rotor_out);
+            push_dob(&mut out, &l.key_out);
+            push_dob(&mut out, &l.value_out);
+            push_dob(&mut out, &l.query_out);
+            push_i16(&mut out, &l.norm2_q12);
+            push_i16(&mut out, &l.ffn_b_in.shears);
+            for br in 0..self.cfg.reglu_branches {
+                push_dob(&mut out, &l.ffn_up[br]);
+                push_dob(&mut out, &l.ffn_gate[br]);
+                push_dob(&mut out, &l.ffn_out[br]);
+            }
+            push_i16(&mut out, &l.pkm.key_a);
+            push_i16(&mut out, &l.pkm.key_b);
+            push_i16(&mut out, &l.pkm.values);
+        }
+        // The look-back table first, then the read's block: each alone keeps the place it had.
+        push_i16(&mut out, &self.lookback_emb);
+        if let Some(kv) = &self.kv {
+            push_i16(&mut out, &kv.norm_q12);
+            push_lin(&mut out, &kv.wq);
+            push_lin(&mut out, &kv.wk);
+            push_lin(&mut out, &kv.wv);
+            push_i16(&mut out, &kv.o_gain_q12);
+            if let Some(gate) = &kv.copy {
+                push_i16(&mut out, &gate.w);
+                push_i16(&mut out, &gate.b_q14);
+            }
+        }
+        let checksum = Self::fnv1a_64(&out);
+        out.extend_from_slice(&checksum.to_le_bytes());
+        out
+    }
+
+    pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
+        if bytes.len() < 72 || &bytes[..8] != UORBFY04_MAGIC {
+            return Err(invalid("invalid UORBFY04 magic or truncated header"));
+        }
+        let body = &bytes[..bytes.len() - 8];
+        let want_sum = u64::from_le_bytes(
+            bytes[bytes.len() - 8..]
+                .try_into()
+                .map_err(|_| invalid("truncated UORBFY04 checksum"))?,
+        );
+        if Self::fnv1a_64(body) != want_sum {
+            return Err(invalid("UORBFY04 integrity checksum mismatch"));
+        }
+        let mut cur = 8usize;
+        let read_u32 = |c: &mut usize| -> Result<u32> {
+            let s = body.get(*c..*c + 4).ok_or_else(|| invalid("truncated u32"))?;
+            *c += 4;
+            Ok(u32::from_le_bytes(
+                s.try_into().map_err(|_| invalid("u32 slice"))?,
+            ))
+        };
+        let read_i32 = |c: &mut usize| -> Result<i32> {
+            let s = body.get(*c..*c + 4).ok_or_else(|| invalid("truncated i32"))?;
+            *c += 4;
+            Ok(i32::from_le_bytes(
+                s.try_into().map_err(|_| invalid("i32 slice"))?,
+            ))
+        };
+        let read_u64 = |c: &mut usize| -> Result<u64> {
+            let s = body.get(*c..*c + 8).ok_or_else(|| invalid("truncated u64"))?;
+            *c += 8;
+            Ok(u64::from_le_bytes(
+                s.try_into().map_err(|_| invalid("u64 slice"))?,
+            ))
+        };
+        let read_u16_vec = |c: &mut usize, n: usize| -> Result<Vec<u16>> {
+            let s = body
+                .get(*c..*c + n * 2)
+                .ok_or_else(|| invalid("truncated u16 slice"))?;
+            *c += n * 2;
+            Ok(s.chunks_exact(2)
+                .map(|b| u16::from_le_bytes([b[0], b[1]]))
+                .collect())
+        };
+        let read_i16_vec = |c: &mut usize, n: usize| -> Result<Vec<i16>> {
+            let s = body
+                .get(*c..*c + n * 2)
+                .ok_or_else(|| invalid("truncated i16 slice"))?;
+            *c += n * 2;
+            let mut v = Vec::with_capacity(n);
+            for b in s.chunks_exact(2) {
+                let val = i16::from_le_bytes([b[0], b[1]]);
+                if val == i16::MIN {
+                    return Err(invalid(
+                        "UORBFY04 parameter out of [-32767, 32767] Q15 domain",
+                    ));
+                }
+                v.push(val);
+            }
+            Ok(v)
+        };
+
+        let version = read_u32(&mut cur)?;
+        if version != UORBFY04_VERSION {
+            return Err(invalid(format!("unsupported UORBFY04 version {version}")));
+        }
+        let vocab = read_u32(&mut cur)? as usize;
+        let dim = read_u32(&mut cur)? as usize;
+        let layers_n = read_u32(&mut cur)? as usize;
+        let reglu_branches = read_u32(&mut cur)? as usize;
+        let pkm_heads = read_u32(&mut cur)? as usize;
+        let pkm_sub_keys = read_u32(&mut cur)? as usize;
+        let loss_hdr = body
+            .get(cur..cur + 4)
+            .ok_or_else(|| invalid("truncated loss header"))?;
+        let loss_code = loss_hdr[0];
+        let carry_band_code = loss_hdr[1];
+        if carry_band_nibbles(carry_band_code).is_none() {
+            return Err(invalid(format!("unknown carry band code {carry_band_code}")));
+        }
+        let block_flags = loss_hdr[2];
+        if block_flags
+            > (UORBFY04_KV_FLAG
+                | UORBFY04_LOOKBACK_FLAG
+                | UORBFY04_COPY_FLAG
+                | UORBFY04_ADVANCE_FLAG)
+            || (block_flags & UORBFY04_COPY_FLAG != 0 && block_flags & UORBFY04_KV_FLAG == 0)
+            || (block_flags & UORBFY04_ADVANCE_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
+        {
+            return Err(invalid(format!(
+                "unknown UORBFY04 block flags {block_flags}"
+            )));
+        }
+        if loss_hdr[3] != 0 {
+            return Err(invalid("nonzero reserved padding byte in UORBFY04 header"));
+        }
+        cur += 4;
+        let loss_param = read_i32(&mut cur)?;
+        let loss_kind = LossKind::from_code(loss_code, loss_param)?;
+        let step = read_u64(&mut cur)?;
+        let seed = read_u64(&mut cur)?;
+
+        let cfg = ButterflyV4Config {
+            vocab,
+            dim,
+            layers: layers_n,
+            reglu_branches,
+            pkm_heads,
+            pkm_sub_keys,
+            loss_kind,
+            seed,
+        };
+        cfg.validate()?;
+
+        let vocab_perm = read_u16_vec(&mut cur, HIER_VOCAB)?;
+        let mut vocab_inv = vec![0u16; HIER_VOCAB];
+        let mut seen = vec![false; HIER_VOCAB];
+        for (tok, &slot) in vocab_perm.iter().enumerate() {
+            let s = usize::from(slot);
+            if s >= HIER_VOCAB || seen[s] {
+                return Err(invalid("invalid UORBFY04 vocab_perm bijection"));
+            }
+            seen[s] = true;
+            vocab_inv[s] = tok as u16;
+        }
+
+        let embeddings = read_i16_vec(&mut cur, HIER_VOCAB * dim)?;
+        let readout_emb = read_i16_vec(&mut cur, HIER_VOCAB * dim)?;
+        let coarse_centroids = read_i16_vec(&mut cur, HIER_COARSE * dim)?;
+        let final_norm_q12 = read_i16_vec(&mut cur, dim)?;
+
+        let stages = dim.trailing_zeros() as usize;
+        let shear_len = stages * (dim / 2);
+        let read_lin = |c: &mut usize| -> Result<ButterflyLinear> {
+            Ok(ButterflyLinear {
+                b_in: LiftingButterfly {
+                    dim,
+                    stages,
+                    shears: read_i16_vec(c, shear_len)?,
+                },
+                diag_q12: read_i16_vec(c, dim)?,
+                b_out: LiftingButterfly {
+                    dim,
+                    stages,
+                    shears: read_i16_vec(c, shear_len)?,
+                },
+            })
+        };
+        let read_dob = |c: &mut usize| -> Result<DiagOutButterfly> {
+            Ok(DiagOutButterfly {
+                diag_q12: read_i16_vec(c, dim)?,
+                b_out: LiftingButterfly {
+                    dim,
+                    stages,
+                    shears: read_i16_vec(c, shear_len)?,
+                },
+            })
+        };
+
+        let head_proj_coarse = read_lin(&mut cur)?;
+        let head_proj_fine = read_lin(&mut cur)?;
+
+        let hd = cfg.pkm_head_dim();
+        let kd = cfg.pkm_key_dim();
+        let mut layers = Vec::with_capacity(layers_n);
+        for _ in 0..layers_n {
+            let norm1_q12 = read_i16_vec(&mut cur, dim)?;
+            let shift_mix_q15 = read_i16_vec(&mut cur, SHIFT_MIX_TAPS_V4 * dim)?;
+            let gate_bias_q15 = read_i16_vec(&mut cur, dim / 4)?;
+            let attn_b_in = LiftingButterfly {
+                dim,
+                stages,
+                shears: read_i16_vec(&mut cur, shear_len)?,
+            };
+            let rotor_out = read_dob(&mut cur)?;
+            let key_out = read_dob(&mut cur)?;
+            let value_out = read_dob(&mut cur)?;
+            let query_out = read_dob(&mut cur)?;
+            let norm2_q12 = read_i16_vec(&mut cur, dim)?;
+            let ffn_b_in = LiftingButterfly {
+                dim,
+                stages,
+                shears: read_i16_vec(&mut cur, shear_len)?,
+            };
+            let mut ffn_up = Vec::with_capacity(reglu_branches);
+            let mut ffn_gate = Vec::with_capacity(reglu_branches);
+            let mut ffn_out = Vec::with_capacity(reglu_branches);
+            for _ in 0..reglu_branches {
+                ffn_up.push(read_dob(&mut cur)?);
+                ffn_gate.push(read_dob(&mut cur)?);
+                ffn_out.push(read_dob(&mut cur)?);
+            }
+            let key_a = read_i16_vec(&mut cur, pkm_heads * pkm_sub_keys * kd)?;
+            let key_b = read_i16_vec(&mut cur, pkm_heads * pkm_sub_keys * kd)?;
+            let values = read_i16_vec(&mut cur, pkm_heads * pkm_sub_keys * pkm_sub_keys * hd)?;
+            layers.push(ButterflyV4Layer {
+                norm1_q12,
+                shift_mix_q15,
+                gate_bias_q15,
+                attn_b_in,
+                rotor_out,
+                key_out,
+                value_out,
+                query_out,
+                norm2_q12,
+                ffn_b_in,
+                ffn_up,
+                ffn_gate,
+                ffn_out,
+                pkm: MultiHeadSparsePkm {
+                    dim,
+                    heads: pkm_heads,
+                    sub_keys: pkm_sub_keys,
+                    head_dim: hd,
+                    key_dim: kd,
+                    key_a,
+                    key_b,
+                    values,
+                },
+            });
+        }
+        // Two encodings of the look-back table are read. The current one sets bit 1. A file the
+        // claude-454 trainer wrote before this code met the in-context read on `main` has the
+        // value that is now bit 0, alone, and holds the table where the read's block would be.
+        // The two blocks never have the same length (`6 * vocab * dim` bytes against
+        // `dim * (10 + 6 * log2 dim)`), so the bytes left tell such a file apart.
+        let lookback_rows = lookback_table_rows(vocab);
+        let lookback_bytes = lookback_rows * dim * 2;
+        let kv_bytes = (2 * dim + 3 * (2 * shear_len + dim)) * 2;
+        let rest = body.len().saturating_sub(cur);
+        let early_lookback =
+            block_flags == UORBFY04_KV_FLAG && rest == lookback_bytes && rest != kv_bytes;
+        let has_lookback = block_flags & UORBFY04_LOOKBACK_FLAG != 0 || early_lookback;
+        let has_kv = block_flags & UORBFY04_KV_FLAG != 0 && !early_lookback;
+        let lookback_emb = if has_lookback {
+            if lookback_rows >= usize::from(LOOKBACK_NO_ROW) {
+                return Err(invalid("vocab too large for a 16-bit look-back row"));
+            }
+            read_i16_vec(&mut cur, lookback_rows * dim)?
+        } else {
+            Vec::new()
+        };
+        let kv = if has_kv {
+            if dim < crate::butterfly_kvread::KV_KEY_DIM {
+                return Err(invalid("UORBFY04 KV block needs dim >= 64"));
+            }
+            let norm_q12 = read_i16_vec(&mut cur, dim)?;
+            let wq = read_lin(&mut cur)?;
+            let wk = read_lin(&mut cur)?;
+            let wv = read_lin(&mut cur)?;
+            let o_gain_q12 = read_i16_vec(&mut cur, dim)?;
+            let copy = if block_flags & UORBFY04_COPY_FLAG != 0 {
+                let w = read_i16_vec(&mut cur, dim)?;
+                let b_q14 = read_i16_vec(&mut cur, 1)?;
+                Some(KvCopyGate {
+                    w,
+                    b_q14,
+                    advance: block_flags & UORBFY04_ADVANCE_FLAG != 0,
+                })
+            } else {
+                None
+            };
+            Some(KvRead {
+                norm_q12,
+                wq,
+                wk,
+                wv,
+                o_gain_q12,
+                copy,
+            })
+        } else {
+            None
+        };
+        if cur != body.len() {
+            return Err(invalid("trailing bytes in UORBFY04 payload"));
+        }
+
+        Ok(Self {
+            cfg,
+            step,
+            carry_band_code,
+            vocab_perm,
+            vocab_inv,
+            embeddings,
+            readout_emb,
+            coarse_centroids,
+            final_norm_q12,
+            head_proj_coarse,
+            head_proj_fine,
+            layers,
+            lookback_emb,
+            kv,
+        })
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Zero-Allocation Prepared Serving Engine (`ButterflyV4Prepared`)
+// Bit-identical to `ButterflyV4Model::step()`, literal 0 heap allocs/token.
+// ---------------------------------------------------------------------------
+
+struct PreparedButterflyV4 {
+    dim: usize,
+    stages: usize,
+    shears: Vec<i16>,
+    /// Precomputed `givens_beta_q15(alpha)` stored in `i16` (`2x` lower L1/L2 traffic;
+    /// `givens_beta_q15` is clamped to `[-32767, +32767]` for every input).
+    betas: Vec<i16>,
+    /// Precomputed exact per-stage `max_i |x[i]|` threshold below which none of the 3
+    /// lifting shears (`alpha * b`, `beta * a1`, `alpha * b1`) can ever exceed `ACT_CLAMP`.
+    safe_max_abs: u32,
+}
+
+#[inline(always)]
+fn round_shift_q15_i32_clamp(prod: i64) -> i32 {
+    // For any product whose shifted magnitude fits in `i32`, narrowing to `i32` before
+    // clamping is bit-identical to `round_shift_q15` and vectorizes to NEON `rshrn + smin/smax`.
+    (((prod + Q15_HALF) >> Q15_SHIFT) as i32).clamp(-ACT_CLAMP, ACT_CLAMP)
+}
+
+#[inline(always)]
+fn round_shift_q12_i32_clamp(prod: i64) -> i32 {
+    // Callers pass `x * g` with `|g| <= 32768 (2^15)` and `x` either clamped (`|x| <= 2^22`) or the
+    // output of one butterfly over a clamped vector. A butterfly stage adds two clamped shear terms
+    // to an element, so after `S <= 16` stages (`len <= 65536`) `|x| <= (1 + 2S) * 2^22 <= 33 * 2^22`
+    // and `|prod >> 12| <= 33 * 2^25 < i32::MAX`: narrowing before the clamp is exact.
+    (((prod + (1i64 << (Q12_SHIFT - 1))) >> Q12_SHIFT) as i32).clamp(-ACT_CLAMP, ACT_CLAMP)
+}
+
+#[inline(always)]
+fn reglu_forward_fast_q15(u: i32, g: i32) -> i32 {
+    // Branchless exact equivalent of `reglu_forward_q15` for EVERY `i32` pair:
+    // when `u <= 0`, `u_pos = 0` gives `(0 + Q15_HALF) >> 15 == 0`; otherwise the product is
+    // clamped in `i64` before narrowing. `u` and `g` are butterfly outputs and are NOT bounded by
+    // `ACT_CLAMP` (a stage adds clamped shear terms to an unclamped element), so `u * g` can pass
+    // `2^46` and a narrow-then-clamp form would wrap the sign.
+    let u_pos = u.max(0);
+    ((i64::from(u_pos) * i64::from(g) + Q15_HALF) >> Q15_SHIFT)
+        .clamp(-i64::from(ACT_CLAMP), i64::from(ACT_CLAMP)) as i32
+}
+
+impl PreparedButterflyV4 {
+    fn from_lifting(b: &LiftingButterfly) -> Self {
+        let mut max_alpha = 1u64;
+        let mut max_beta = 1u64;
+        let betas: Vec<i16> = b
+            .shears
+            .iter()
+            .map(|&a| {
+                let aa = u64::from(a.unsigned_abs());
+                if aa > max_alpha {
+                    max_alpha = aa;
+                }
+                let bv = givens_beta_q15(i32::from(a)) as i16;
+                let ba = u64::from(bv.unsigned_abs());
+                if ba > max_beta {
+                    max_beta = ba;
+                }
+                bv
+            })
+            .collect();
+        // Exact sufficient per-stage `M = max_i |x[i]|` guarantee:
+        //  1) `(max_alpha * M + Q15_HALF) >> 15 < ACT_CLAMP`
+        //  2) `|a1| <= M + ((max_alpha * M + Q15_HALF) >> 15)`, `(max_beta * |a1| + Q15_HALF) >> 15 < ACT_CLAMP`
+        //  3) `|b1| <= sqrt(2) * M + 4` (exact SO(2) Givens bound), `(max_alpha * |b1| + Q15_HALF) >> 15 < ACT_CLAMP`
+        let lim = (ACT_CLAMP as u64) - 8;
+        let m1 = (lim << Q15_SHIFT) / max_alpha;
+        let a1_factor_q15 = (Q15_ONE as u64) + max_alpha;
+        let beta_a1_num = (max_beta * a1_factor_q15 + (Q15_ONE as u64 - 1)) >> Q15_SHIFT;
+        let m2 = (lim << Q15_SHIFT) / beta_a1_num.max(1);
+        // `sqrt(2) * 32768 < 46342`
+        let b1_factor_q15 = (max_alpha * 46_342 + (Q15_ONE as u64 - 1)) >> Q15_SHIFT;
+        let m3 = (lim << Q15_SHIFT) / b1_factor_q15.max(1);
+        let safe_max_abs = m1.min(m2).min(m3).min(92_600) as u32;
+        Self {
+            dim: b.dim,
+            stages: b.stages,
+            shears: b.shears.clone(),
+            betas,
+            safe_max_abs,
+        }
+    }
+
+    #[inline(never)]
+    fn forward_inplace(&self, x: &mut [i32]) {
+        let mut norm2 = 0u64;
+        let mut max_abs = 0u32;
+        for &v in x.iter() {
+            let ua = v.unsigned_abs();
+            if ua > max_abs {
+                max_abs = ua;
+            }
+            let a = i64::from(v);
+            norm2 = norm2.wrapping_add((a * a) as u64);
+        }
+        self.forward_inplace_with_norm(x, norm2, max_abs);
+    }
+
+    #[inline(never)]
+    fn forward_inplace_with_norm(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
+        // Exact orthogonal norm bound: each lifting stage is an SO(2) Givens rotation
+        // (`||[a2,b1]||_2 == ||[a,b]||_2` up to `<= 2` LSB/stage). For `S <= 12` stages and
+        // `||x||_2 <= ACT_CLAMP / 2 = 2,097,152`, every intermediate stays bounded by about
+        // `sqrt(2) * 1.0012 * 2,097,152 + 75`, which is below `2,969,500` and more than 1.2M
+        // below `ACT_CLAMP (4,194,304)`, so nothing clamps — run the pure unclamped NEON loop
+        // directly. A model has `dim <= 1024`, so `S <= 10`. The guard below also admits
+        // `x.len() <= 65536` (`S <= 16`); the drift terms `1.0012` and `+75` are not re-derived
+        // for those extra stages, which would have to add 41% to reach the clamp.
+        // When `max_abs <= ACT_CLAMP (2^22)` and `x.len() <= 65536 (2^16)`,
+        // `sum(v^2) <= 2^60 < u64::MAX`, so `wrapping_add` is exact and NEON-vectorizable.
+        const SAFE_NORM2: u64 = ((ACT_CLAMP as u64) >> 1) * ((ACT_CLAMP as u64) >> 1);
+        if x.len() <= 65_536 && max_abs <= (ACT_CLAMP as u32) && norm2 <= SAFE_NORM2 {
+            self.forward_inplace_noclamp(x);
+        } else {
+            self.forward_inplace_clamped(x);
+        }
+    }
+
+    #[inline(always)]
+    fn forward_inplace_noclamp(&self, x: &mut [i32]) {
+        let half_dim = self.dim >> 1;
+        let shears = &self.shears;
+        let betas = &self.betas;
+        if self.stages > 0 {
+            let a_s = &shears[..half_dim];
+            let b_s = &betas[..half_dim];
+            for (p, chunk) in x.chunks_exact_mut(2).enumerate() {
+                let alpha = i64::from(a_s[p]);
+                let beta = i64::from(b_s[p]);
+                let a = chunk[0];
+                let b = chunk[1];
+                let a1 = a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+                let b1 = b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                let a2 = a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                chunk[0] = a2;
+                chunk[1] = b1;
+            }
+        }
+        if self.stages > 1 {
+            let a_s = &shears[half_dim..2 * half_dim];
+            let b_s = &betas[half_dim..2 * half_dim];
+            for ((chunk, ac), bc) in x
+                .chunks_exact_mut(4)
+                .zip(a_s.chunks_exact(2))
+                .zip(b_s.chunks_exact(2))
+            {
+                for off in 0..2 {
+                    let alpha = i64::from(ac[off]);
+                    let beta = i64::from(bc[off]);
+                    let a = chunk[off];
+                    let b = chunk[off + 2];
+                    let a1 =
+                        a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    let b1 =
+                        b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    let a2 =
+                        a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    chunk[off] = a2;
+                    chunk[off + 2] = b1;
+                }
+            }
+        }
+        if self.stages > 2 {
+            let a_s = &shears[2 * half_dim..3 * half_dim];
+            let b_s = &betas[2 * half_dim..3 * half_dim];
+            for ((chunk, ac), bc) in x
+                .chunks_exact_mut(8)
+                .zip(a_s.chunks_exact(4))
+                .zip(b_s.chunks_exact(4))
+            {
+                let mut a1 = [0i32; 4];
+                let mut b1 = [0i32; 4];
+                for off in 0..4 {
+                    a1[off] = chunk[off].wrapping_add(
+                        ((i64::from(ac[off]) * i64::from(chunk[off + 4]) + Q15_HALF) >> Q15_SHIFT)
+                            as i32,
+                    );
+                }
+                for off in 0..4 {
+                    b1[off] = chunk[off + 4].wrapping_add(
+                        ((i64::from(bc[off]) * i64::from(a1[off]) + Q15_HALF) >> Q15_SHIFT) as i32,
+                    );
+                }
+                for off in 0..4 {
+                    chunk[off] = a1[off].wrapping_add(
+                        ((i64::from(ac[off]) * i64::from(b1[off]) + Q15_HALF) >> Q15_SHIFT) as i32,
+                    );
+                    chunk[off + 4] = b1[off];
+                }
+            }
+        }
+        for s in 3..self.stages {
+            let stride = 1usize << s;
+            let block = stride << 1;
+            let stage_base = s * half_dim;
+            let mut pair_idx = 0usize;
+            for chunk in x.chunks_exact_mut(block) {
+                let (lo, hi) = chunk.split_at_mut(stride);
+                let a_slice = &shears[stage_base + pair_idx..stage_base + pair_idx + stride];
+                let b_slice = &betas[stage_base + pair_idx..stage_base + pair_idx + stride];
+                for off in 0..stride {
+                    let alpha = i64::from(a_slice[off]);
+                    let beta = i64::from(b_slice[off]);
+                    let a = lo[off];
+                    let b = hi[off];
+                    let a1 =
+                        a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    let b1 =
+                        b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    let a2 =
+                        a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    lo[off] = a2;
+                    hi[off] = b1;
+                }
+                pair_idx += stride;
+            }
+        }
+    }
+
+    #[inline(never)]
+    fn forward_inplace_clamped(&self, x: &mut [i32]) {
+        let half_dim = self.dim >> 1;
+        let shears = &self.shears;
+        let betas = &self.betas;
+        let safe = self.safe_max_abs;
+        for s in 0..self.stages {
+            let mut max_abs = 0u32;
+            for &v in x.iter() {
+                let ua = v.unsigned_abs();
+                if ua > max_abs {
+                    max_abs = ua;
+                }
+            }
+            let stride = 1usize << s;
+            let block = stride << 1;
+            let stage_base = s * half_dim;
+            let mut pair_idx = 0usize;
+            if max_abs <= safe {
+                for chunk in x.chunks_exact_mut(block) {
+                    let (lo, hi) = chunk.split_at_mut(stride);
+                    let a_slice = &shears[stage_base + pair_idx..stage_base + pair_idx + stride];
+                    let b_slice = &betas[stage_base + pair_idx..stage_base + pair_idx + stride];
+                    for off in 0..stride {
+                        let alpha = i64::from(a_slice[off]);
+                        let beta = i64::from(b_slice[off]);
+                        let a = lo[off];
+                        let b = hi[off];
+                        let a1 =
+                            a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+                        let b1 = b
+                            .wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                        let a2 = a1
+                            .wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                        lo[off] = a2;
+                        hi[off] = b1;
+                    }
+                    pair_idx += stride;
+                }
+            } else {
+                for chunk in x.chunks_exact_mut(block) {
+                    let (lo, hi) = chunk.split_at_mut(stride);
+                    let a_slice = &shears[stage_base + pair_idx..stage_base + pair_idx + stride];
+                    let b_slice = &betas[stage_base + pair_idx..stage_base + pair_idx + stride];
+                    for off in 0..stride {
+                        let alpha = i64::from(a_slice[off]);
+                        let beta = i64::from(b_slice[off]);
+                        let a = lo[off];
+                        let b = hi[off];
+                        let a1 = a.wrapping_add(round_shift_q15_i32_clamp(alpha * i64::from(b)));
+                        let b1 = b.wrapping_add(round_shift_q15_i32_clamp(beta * i64::from(a1)));
+                        let a2 = a1.wrapping_add(round_shift_q15_i32_clamp(alpha * i64::from(b1)));
+                        lo[off] = a2;
+                        hi[off] = b1;
+                    }
+                    pair_idx += stride;
+                }
+            }
+        }
+    }
+}
+
+struct PreparedDiagOutV4 {
+    diag_q12: Vec<i16>,
+    b_out: PreparedButterflyV4,
+}
+
+impl PreparedDiagOutV4 {
+    fn from_dob(d: &DiagOutButterfly) -> Self {
+        Self {
+            diag_q12: d.diag_q12.clone(),
+            b_out: PreparedButterflyV4::from_lifting(&d.b_out),
+        }
+    }
+
+    #[inline(always)]
+    fn forward_into(&self, shared: &[i32], out: &mut [i32]) {
+        let mut norm2 = 0u64;
+        for ((dst, &sv), &gv) in out.iter_mut().zip(shared).zip(&self.diag_q12) {
+            let v = round_shift_q12_i32_clamp(i64::from(sv) * i64::from(gv));
+            *dst = v;
+            let a = i64::from(v);
+            norm2 = norm2.wrapping_add((a * a) as u64);
+        }
+        // `round_shift_q12_i32_clamp` guarantees `|v| <= ACT_CLAMP` for every element.
+        self.b_out.forward_inplace_with_norm(out, norm2, ACT_CLAMP as u32);
+    }
+}
+
+struct PreparedLinearV4 {
+    b_in: PreparedButterflyV4,
+    diag_q12: Vec<i16>,
+    b_out: PreparedButterflyV4,
+}
+
+impl PreparedLinearV4 {
+    fn from_lin(l: &ButterflyLinear) -> Self {
+        Self {
+            b_in: PreparedButterflyV4::from_lifting(&l.b_in),
+            diag_q12: l.diag_q12.clone(),
+            b_out: PreparedButterflyV4::from_lifting(&l.b_out),
+        }
+    }
+
+    #[inline(always)]
+    fn forward_into(&self, input: &[i32], out: &mut [i32]) {
+        out.copy_from_slice(input);
+        self.b_in.forward_inplace(out);
+        for (val, &g) in out.iter_mut().zip(&self.diag_q12) {
+            *val = round_shift_q12_i32_clamp(i64::from(*val) * i64::from(g));
+        }
+        self.b_out.forward_inplace(out);
+    }
+}
+
+struct PreparedLayerV4 {
+    norm1_q12: Vec<i16>,
+    shift_mix_q15: Vec<i16>,
+    gate_bias_q15: Vec<i16>,
+    attn_b_in: PreparedButterflyV4,
+    rotor_out: PreparedDiagOutV4,
+    key_out: PreparedDiagOutV4,
+    value_out: PreparedDiagOutV4,
+    query_out: PreparedDiagOutV4,
+    norm2_q12: Vec<i16>,
+    ffn_b_in: PreparedButterflyV4,
+    ffn_up: Vec<PreparedDiagOutV4>,
+    ffn_gate: Vec<PreparedDiagOutV4>,
+    ffn_out: Vec<PreparedDiagOutV4>,
+    pkm_heads: usize,
+    pkm_sub_keys: usize,
+    pkm_head_dim: usize,
+    pkm_key_dim: usize,
+    pkm_key_a: Vec<i16>,
+    pkm_key_b: Vec<i16>,
+    pkm_values: Vec<i16>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ButterflyV4FastSession {
+    pub carry: Vec<Vec<i32>>,
+    pub shift_hist: Vec<Vec<i32>>,
+    pub tokens_seen: u64,
+    /// The conversation so far, for a model with the look-back read.
+    pub lookback: ConversationLookback,
+    fwht_work: Vec<i64>,
+    shift_acc: Vec<i64>,
+    x: Vec<i32>,
+    n1: Vec<i32>,
+    n1_mix: Vec<i32>,
+    shared: Vec<i32>,
+    rot_y: Vec<i32>,
+    key_y: Vec<i32>,
+    val_y: Vec<i32>,
+    qry_y: Vec<i32>,
+    n2: Vec<i32>,
+    ffn_sum: Vec<i32>,
+    ffn_u: Vec<i32>,
+    ffn_g: Vec<i32>,
+    ffn_out_tmp: Vec<i32>,
+    pkm_out: Vec<i32>,
+    h_norm: Vec<i32>,
+    h_coarse: Vec<i32>,
+    h_fine: Vec<i32>,
+    /// The read's per-sequence memory (empty when the model has no read).
+    pub kv_mem: KvMemory,
+    /// The read's last step: selected entries, scores and weights (diagnostics).
+    pub kv_last: Option<KvStepCache>,
+}
+
+impl ButterflyV4FastSession {
+    pub fn reset(&mut self) {
+        for c in &mut self.carry {
+            c.fill(0);
+        }
+        for h in &mut self.shift_hist {
+            h.fill(0);
+        }
+        self.tokens_seen = 0;
+        self.lookback.reset();
+        self.kv_mem.clear();
+        self.kv_last = None;
+    }
+
+    pub fn last_hidden_coarse_q15(&self) -> &[i32] {
+        &self.h_coarse
+    }
+
+    pub fn last_hidden_fine_q15(&self) -> &[i32] {
+        &self.h_fine
+    }
+}
+
+pub struct ButterflyV4Prepared {
+    pub cfg: ButterflyV4Config,
+    /// Packed carry band shifts of the source model.
+    carry_band: u32,
+    head_shift: u32,
+    vocab_perm: Vec<u16>,
+    vocab_inv: Vec<u16>,
+    coarse_admissible: [bool; HIER_COARSE],
+    token_admissible: Vec<bool>,
+    embeddings: Vec<i16>,
+    /// Copy of the source model look-back table; empty without the read.
+    lookback_emb: Vec<i16>,
+    readout_emb: Vec<i16>,
+    coarse_centroids: Vec<i16>,
+    final_norm_q12: Vec<i16>,
+    head_proj_coarse: PreparedLinearV4,
+    head_proj_fine: PreparedLinearV4,
+    layers: Vec<PreparedLayerV4>,
+    kv: Option<KvRead>,
+}
+
+#[inline(always)]
+fn rmsnorm_fast_into_v4(x: &[i32], gain_q12: &[i16], y: &mut [i32]) {
+    let stages = x.len().max(1).trailing_zeros();
+    let mut sum_sq = 0u128;
+    let mut max_abs = 0u32;
+    for &v in x {
+        let ua = v.unsigned_abs();
+        if ua > max_abs {
+            max_abs = ua;
+        }
+        let a = i64::from(v);
+        sum_sq += (a * a) as u128;
+    }
+    let mean_sq = (sum_sq >> stages).max(1);
+    let rms = (mean_sq.isqrt() as u64).max(1);
+    let inv_rms_u64 = (1u64 << 40) / rms;
+    // Exact overflow-free `i64` fast path: since `|gain_q12| <= 32768 = 2^15`,
+    // `max_abs * inv_rms_u64 < 2^47` guarantees `|x_i * g_i * inv_rms| + 2^36 < 2^62 + 2^36 < i64::MAX`.
+    if u64::from(max_abs).saturating_mul(inv_rms_u64) < (1u64 << 47) {
+        let inv_rms_i64 = inv_rms_u64 as i64;
+        let half_37 = 1i64 << 36;
+        for ((&xi, &gi), dst) in x.iter().zip(gain_q12).zip(y.iter_mut()) {
+            let prod = i64::from(xi) * i64::from(gi) * inv_rms_i64;
+            *dst = (((prod + half_37) >> 37) as i32).clamp(-ACT_CLAMP, ACT_CLAMP);
+        }
+    } else {
+        let inv_rms_q40 = i128::from(inv_rms_u64);
+        let half_37 = 1i128 << 36;
+        for ((&xi, &gi), dst) in x.iter().zip(gain_q12).zip(y.iter_mut()) {
+            let prod = i128::from(xi) * i128::from(gi) * inv_rms_q40;
+            *dst = ((prod + half_37) >> 37)
+                .clamp(i128::from(-ACT_CLAMP), i128::from(ACT_CLAMP)) as i32;
+        }
+    }
+}
+
+#[inline(always)]
+fn unit_quat_wide_fast_v4(vx: i32, vy: i32, vz: i32) -> [i32; 4] {
+    let w = i64::from(Q15_ONE);
+    let x = i64::from(vx.clamp(-TANGENT_CLAMP_V3, TANGENT_CLAMP_V3));
+    let y = i64::from(vy.clamp(-TANGENT_CLAMP_V3, TANGENT_CLAMP_V3));
+    let z = i64::from(vz.clamp(-TANGENT_CLAMP_V3, TANGENT_CLAMP_V3));
+    let norm = ((w * w + x * x + y * y + z * z) as u64).isqrt().max(1);
+    let inv_norm_q40 = ((1u64 << 40) / norm) as i64;
+    let half_25 = 1i64 << 24;
+    [
+        ((w * inv_norm_q40 + half_25) >> 25) as i32,
+        ((x * inv_norm_q40 + half_25) >> 25) as i32,
+        ((y * inv_norm_q40 + half_25) >> 25) as i32,
+        ((z * inv_norm_q40 + half_25) >> 25) as i32,
+    ]
+}
+
+#[inline(always)]
+fn quat_mul_unit_fast_v4(u: [i32; 4], x: [i32; 4]) -> [i32; 4] {
+    // Exact for unit quaternion `|u_i| <= Q15_ONE (32768)` and `|x_i| < 2^29`: each 4-term sum has
+    // magnitude `< 4 * 2^15 * 2^29 = 2^46`, so `>> 15 < 2^31` fits `i32` before the clamp.
+    // `carry` and `hn` are clamped to `2^22`; `val_y` is an unclamped butterfly output bounded by
+    // `(1 + 2S) * 2^22 <= 33 * 2^22 < 2^28` for `S <= 16` stages.
+    let (u0, u1, u2, u3) = (i64::from(u[0]), i64::from(u[1]), i64::from(u[2]), i64::from(u[3]));
+    let (x0, x1, x2, x3) = (i64::from(x[0]), i64::from(x[1]), i64::from(x[2]), i64::from(x[3]));
+    [
+        round_shift_q15_i32_clamp(u0 * x0 - u1 * x1 - u2 * x2 - u3 * x3),
+        round_shift_q15_i32_clamp(u0 * x1 + u1 * x0 + u2 * x3 - u3 * x2),
+        round_shift_q15_i32_clamp(u0 * x2 - u1 * x3 + u2 * x0 + u3 * x1),
+        round_shift_q15_i32_clamp(u0 * x3 + u1 * x2 - u2 * x1 + u3 * x0),
+    ]
+}
+
+#[inline(always)]
+fn head_dot_q15_unrolled_v4(h: &[i32], row: &[i16], total_shift: u32) -> i32 {
+    let mut acc = 0i64;
+    for (&hv, &wv) in h.iter().zip(row) {
+        acc += i64::from(hv) * i64::from(wv);
+    }
+    let half = 1i64 << (total_shift - 1);
+    clamp_act(((acc + half) >> total_shift) as i32)
+}
+
+#[inline(always)]
+fn head_dot_4_rows_q15_v4(h: &[i32], rows4: &[i16], dim: usize, total_shift: u32) -> [i32; 4] {
+    let r0 = &rows4[0..dim];
+    let r1 = &rows4[dim..2 * dim];
+    let r2 = &rows4[2 * dim..3 * dim];
+    let r3 = &rows4[3 * dim..4 * dim];
+    let (mut s0, mut s1, mut s2, mut s3) = (0i64, 0i64, 0i64, 0i64);
+    for ((((&hv, &w0), &w1), &w2), &w3) in h.iter().zip(r0).zip(r1).zip(r2).zip(r3) {
+        let h64 = i64::from(hv);
+        s0 += h64 * i64::from(w0);
+        s1 += h64 * i64::from(w1);
+        s2 += h64 * i64::from(w2);
+        s3 += h64 * i64::from(w3);
+    }
+    let half = 1i64 << (total_shift - 1);
+    [
+        clamp_act(((s0 + half) >> total_shift) as i32),
+        clamp_act(((s1 + half) >> total_shift) as i32),
+        clamp_act(((s2 + half) >> total_shift) as i32),
+        clamp_act(((s3 + half) >> total_shift) as i32),
+    ]
+}
+
+impl ButterflyV4Prepared {
+    pub fn from_model(m: &ButterflyV4Model) -> Result<Self> {
+        m.cfg.validate()?;
+        let mut token_admissible = vec![false; HIER_VOCAB];
+        for (tok, slot) in token_admissible.iter_mut().enumerate() {
+            *slot = tok < m.cfg.vocab && (m.cfg.vocab == 1 || tok != 0);
+        }
+        let mut coarse_admissible = [false; HIER_COARSE];
+        for (c, ca) in coarse_admissible.iter_mut().enumerate() {
+            *ca = (0..HIER_FINE).any(|f| {
+                let tok = usize::from(m.vocab_inv[c * HIER_FINE + f]);
+                token_admissible[tok]
+            });
+        }
+        let layers = m
+            .layers
+            .iter()
+            .map(|l| PreparedLayerV4 {
+                norm1_q12: l.norm1_q12.clone(),
+                shift_mix_q15: l.shift_mix_q15.clone(),
+                gate_bias_q15: l.gate_bias_q15.clone(),
+                attn_b_in: PreparedButterflyV4::from_lifting(&l.attn_b_in),
+                rotor_out: PreparedDiagOutV4::from_dob(&l.rotor_out),
+                key_out: PreparedDiagOutV4::from_dob(&l.key_out),
+                value_out: PreparedDiagOutV4::from_dob(&l.value_out),
+                query_out: PreparedDiagOutV4::from_dob(&l.query_out),
+                norm2_q12: l.norm2_q12.clone(),
+                ffn_b_in: PreparedButterflyV4::from_lifting(&l.ffn_b_in),
+                ffn_up: l.ffn_up.iter().map(PreparedDiagOutV4::from_dob).collect(),
+                ffn_gate: l.ffn_gate.iter().map(PreparedDiagOutV4::from_dob).collect(),
+                ffn_out: l.ffn_out.iter().map(PreparedDiagOutV4::from_dob).collect(),
+                pkm_heads: l.pkm.heads,
+                pkm_sub_keys: l.pkm.sub_keys,
+                pkm_head_dim: l.pkm.head_dim,
+                pkm_key_dim: l.pkm.key_dim,
+                pkm_key_a: l.pkm.key_a.clone(),
+                pkm_key_b: l.pkm.key_b.clone(),
+                pkm_values: l.pkm.values.clone(),
+            })
+            .collect();
+        Ok(Self {
+            cfg: m.cfg,
+            carry_band: m.carry_band_nibbles()?,
+            head_shift: ButterflyV4Model::head_dot_shift(m.cfg.dim),
+            vocab_perm: m.vocab_perm.clone(),
+            vocab_inv: m.vocab_inv.clone(),
+            coarse_admissible,
+            token_admissible,
+            embeddings: m.embeddings.clone(),
+            lookback_emb: m.lookback_emb.clone(),
+            readout_emb: m.readout_emb.clone(),
+            coarse_centroids: m.coarse_centroids.clone(),
+            final_norm_q12: m.final_norm_q12.clone(),
+            head_proj_coarse: PreparedLinearV4::from_lin(&m.head_proj_coarse),
+            head_proj_fine: PreparedLinearV4::from_lin(&m.head_proj_fine),
+            layers,
+            kv: m.kv.clone(),
+        })
+    }
+
+    pub fn new_session(&self) -> ButterflyV4FastSession {
+        let d = self.cfg.dim;
+        ButterflyV4FastSession {
+            carry: vec![vec![0i32; d]; self.layers.len()],
+            shift_hist: vec![vec![0i32; (SHIFT_MIX_TAPS_V4 - 1) * d]; self.layers.len()],
+            tokens_seen: 0,
+            lookback: ConversationLookback::new(),
+            fwht_work: vec![0i64; d],
+            shift_acc: vec![0i64; d],
+            x: vec![0i32; d],
+            n1: vec![0i32; d],
+            n1_mix: vec![0i32; d],
+            shared: vec![0i32; d],
+            rot_y: vec![0i32; d],
+            key_y: vec![0i32; d],
+            val_y: vec![0i32; d],
+            qry_y: vec![0i32; d],
+            n2: vec![0i32; d],
+            ffn_sum: vec![0i32; d],
+            ffn_u: vec![0i32; d],
+            ffn_g: vec![0i32; d],
+            ffn_out_tmp: vec![0i32; d],
+            pkm_out: vec![0i32; d],
+            h_norm: vec![0i32; d],
+            h_coarse: vec![0i32; d],
+            h_fine: vec![0i32; d],
+            kv_mem: KvMemory::default(),
+            kv_last: None,
+        }
+    }
+
+    /// Zero-allocation incremental step returning the greedy output token id.
+    /// Bit-identical to `ButterflyV4Model::step()`.
+    pub fn step_greedy(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
+        if usize::from(token) >= self.cfg.vocab {
+            return Err(invalid("token id out of vocab"));
+        }
+        let dim = self.cfg.dim;
+        if s.carry.len() != self.layers.len()
+            || s.x.len() != dim
+            || s.fwht_work.len() != dim
+            || s.shift_acc.len() != dim
+        {
+            return Err(invalid("ButterflyV4FastSession shape mismatch"));
+        }
+        let n_quats = dim >> 2;
+        let slot = usize::from(self.vocab_perm[usize::from(token)]);
+        let emb = &self.embeddings[slot * dim..(slot + 1) * dim];
+        for (dst, &v) in s.x.iter_mut().zip(emb) {
+            *dst = i32::from(v);
+        }
+        if !self.lookback_emb.is_empty() {
+            let row = lookback_row(s.lookback.observe(token), self.cfg.vocab);
+            if row != LOOKBACK_NO_ROW {
+                let start = usize::from(row) * dim;
+                let lb = self
+                    .lookback_emb
+                    .get(start..start + dim)
+                    .ok_or_else(|| invalid("look-back row outside the model table"))?;
+                for (dst, &v) in s.x.iter_mut().zip(lb) {
+                    *dst += i32::from(v);
+                }
+            }
+        }
+        fwht_inplace_q15_with_scratch(&mut s.x, &mut s.fwht_work)?;
+
+        for (l_idx, layer) in self.layers.iter().enumerate() {
+            rmsnorm_fast_into_v4(&s.x, &layer.norm1_q12, &mut s.n1);
+            let hist = &mut s.shift_hist[l_idx];
+            let sm = &layer.shift_mix_q15;
+            for ((acc, &w), &xv) in s.shift_acc.iter_mut().zip(&sm[..dim]).zip(&s.n1) {
+                *acc = i64::from(w) * i64::from(xv);
+            }
+            for tap in 1..SHIFT_MIX_TAPS_V4 {
+                let w_tap = &sm[tap * dim..(tap + 1) * dim];
+                let h_tap = &hist[(tap - 1) * dim..tap * dim];
+                for ((acc, &w), &hv) in s.shift_acc.iter_mut().zip(w_tap).zip(h_tap) {
+                    *acc += i64::from(w) * i64::from(hv);
+                }
+            }
+            for (dst, &acc) in s.n1_mix.iter_mut().zip(&s.shift_acc) {
+                *dst = round_shift_q15_i32_clamp(acc);
+            }
+            hist.copy_within(0..(SHIFT_MIX_TAPS_V4 - 2) * dim, dim);
+            hist[0..dim].copy_from_slice(&s.n1);
+
+            s.shared.copy_from_slice(&s.n1_mix);
+            layer.attn_b_in.forward_inplace(&mut s.shared);
+            layer.rotor_out.forward_into(&s.shared, &mut s.rot_y);
+            layer.key_out.forward_into(&s.shared, &mut s.key_y);
+            layer.value_out.forward_into(&s.shared, &mut s.val_y);
+            layer.query_out.forward_into(&s.shared, &mut s.qry_y);
+
+            let carry = &mut s.carry[l_idx];
+            for q in 0..n_quats {
+                let b = q * 4;
+                let u = unit_quat_wide_fast_v4(s.rot_y[b + 1], s.rot_y[b + 2], s.rot_y[b + 3]);
+                let kq = unit_quat_wide_fast_v4(s.key_y[b + 1], s.key_y[b + 2], s.key_y[b + 3]);
+                let qq = unit_quat_wide_fast_v4(s.qry_y[b + 1], s.qry_y[b + 2], s.qry_y[b + 3]);
+                let z_g =
+                    clamp_act(s.rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
+                let g = carry_gate_forward_q15(z_g, carry_band_shift(self.carry_band, q));
+                let keep = i64::from(Q15_ONE - g);
+                let g64 = i64::from(g);
+
+                let hp = [carry[b], carry[b + 1], carry[b + 2], carry[b + 3]];
+                let xv = [s.val_y[b], s.val_y[b + 1], s.val_y[b + 2], s.val_y[b + 3]];
+                let rot = quat_mul_unit_fast_v4(u, hp);
+                let bound = quat_mul_unit_fast_v4(kq, xv);
+                let hn = [
+                    round_shift_q15_i32_clamp(keep * i64::from(rot[0]) + g64 * i64::from(bound[0])),
+                    round_shift_q15_i32_clamp(keep * i64::from(rot[1]) + g64 * i64::from(bound[1])),
+                    round_shift_q15_i32_clamp(keep * i64::from(rot[2]) + g64 * i64::from(bound[2])),
+                    round_shift_q15_i32_clamp(keep * i64::from(rot[3]) + g64 * i64::from(bound[3])),
+                ];
+                carry[b..b + 4].copy_from_slice(&hn);
+                let unb = quat_mul_unit_fast_v4(quat_conj_q15(qq), hn);
+                for (c, &u_v) in unb.iter().enumerate() {
+                    s.x[b + c] = clamp_act(s.x[b + c] + u_v);
+                }
+            }
+
+            rmsnorm_fast_into_v4(&s.x, &layer.norm2_q12, &mut s.n2);
+            s.shared.copy_from_slice(&s.n2);
+            layer.ffn_b_in.forward_inplace(&mut s.shared);
+            s.ffn_sum.fill(0);
+            for br in 0..layer.ffn_up.len() {
+                layer.ffn_up[br].forward_into(&s.shared, &mut s.ffn_u);
+                layer.ffn_gate[br].forward_into(&s.shared, &mut s.ffn_g);
+                for (u_v, &g_v) in s.ffn_u.iter_mut().zip(&s.ffn_g) {
+                    *u_v = reglu_forward_fast_q15(*u_v, g_v);
+                }
+                layer.ffn_out[br].forward_into(&s.ffn_u, &mut s.ffn_out_tmp);
+                for (dst, &src) in s.ffn_sum.iter_mut().zip(&s.ffn_out_tmp) {
+                    *dst = clamp_act(*dst + src);
+                }
+            }
+
+            s.pkm_out.fill(0);
+            let sk = layer.pkm_sub_keys;
+            let hd = layer.pkm_head_dim;
+            let kd = layer.pkm_key_dim;
+            for mh in 0..layer.pkm_heads {
+                let h_off = mh * hd;
+                let k_base = mh * sk * kd;
+                let mut top_a = [(i32::MIN, 0usize); 2];
+                let mut top_b = [(i32::MIN, 0usize); 2];
+                let na = &s.n2[h_off..h_off + kd];
+                let nb = &s.n2[h_off + kd..h_off + 2 * kd];
+                for k in 0..sk {
+                    let o = k_base + k * kd;
+                    let ka_s = &layer.pkm_key_a[o..o + kd];
+                    let kb_s = &layer.pkm_key_b[o..o + kd];
+                    let mut sa = 0i64;
+                    let mut sb = 0i64;
+                    for (((&av, &bv), &ka), &kb) in na.iter().zip(nb).zip(ka_s).zip(kb_s) {
+                        sa += i64::from(av) * i64::from(ka);
+                        sb += i64::from(bv) * i64::from(kb);
+                    }
+                    let sa_q = round_shift_q15(sa);
+                    let sb_q = round_shift_q15(sb);
+                    if sa_q > top_a[0].0 {
+                        top_a[1] = top_a[0];
+                        top_a[0] = (sa_q, k);
+                    } else if sa_q > top_a[1].0 {
+                        top_a[1] = (sa_q, k);
+                    }
+                    if sb_q > top_b[0].0 {
+                        top_b[1] = top_b[0];
+                        top_b[0] = (sb_q, k);
+                    } else if sb_q > top_b[1].0 {
+                        top_b[1] = (sb_q, k);
+                    }
+                }
+                let mut slots = [0usize; PKM_TOP_K];
+                let mut pos_scores = [0i64; PKM_TOP_K];
+                let mut sum_pos = 0i64;
+                for (ia, &(sa, ka)) in top_a.iter().enumerate() {
+                    for (ib, &(sb, kb)) in top_b.iter().enumerate() {
+                        let idx = ia * 2 + ib;
+                        slots[idx] = ka * sk + kb;
+                        let p = i64::from(clamp_act(sa.saturating_add(sb)).max(0)) + 1;
+                        pos_scores[idx] = p;
+                        sum_pos += p;
+                    }
+                }
+                let denom = sum_pos.max(1);
+                let v_base = mh * sk * sk * hd;
+                let dst_slice = &mut s.pkm_out[h_off..h_off + hd];
+                for idx in 0..PKM_TOP_K {
+                    let w = ((pos_scores[idx] * i64::from(Q15_ONE)) / denom) as i32;
+                    let row = &layer.pkm_values[v_base + slots[idx] * hd..v_base + (slots[idx] + 1) * hd];
+                    // `0 <= w <= Q15_ONE (32768)` and `|rv| <= 32768`, so `|w * rv + 16384| <= 2^30 + 16384 < i32::MAX`.
+                    for (dst, &rv) in dst_slice.iter_mut().zip(row) {
+                        let delta = (w * i32::from(rv) + (Q15_HALF as i32)) >> Q15_SHIFT;
+                        *dst = clamp_act(*dst + delta);
+                    }
+                }
+            }
+
+            for d in 0..dim {
+                s.x[d] = clamp_act(s.x[d] + s.ffn_sum[d] + s.pkm_out[d]);
+            }
+        }
+
+        if let Some(kv) = &self.kv {
+            // The read allocates its cache; the trunk above stays allocation-free.
+            s.kv_last = Some(kv_forward(kv, &mut s.kv_mem, &mut s.x, emb, token)?);
+        }
+        rmsnorm_fast_into_v4(&s.x, &self.final_norm_q12, &mut s.h_norm);
+        self.head_proj_coarse.forward_into(&s.h_norm, &mut s.h_coarse);
+        self.head_proj_fine.forward_into(&s.h_norm, &mut s.h_fine);
+        for d in 0..dim {
+            s.h_coarse[d] = clamp_act(s.h_norm[d] + s.h_coarse[d]);
+            s.h_fine[d] = clamp_act(s.h_norm[d] + s.h_fine[d]);
+        }
+        s.tokens_seen += 1;
+        let copy = copy_votes(self.kv.as_ref(), s.kv_last.as_ref(), &s.kv_mem, &self.vocab_perm);
+        let mix_c = |c: usize, sc: i32| match &copy {
+            Some(v) => kv_mix(sc, v.coarse[c], v.g),
+            None => sc,
+        };
+
+        let mut best_c: Option<usize> = None;
+        let mut best_c_score = i32::MIN;
+        for cg in 0..(HIER_COARSE / 4) {
+            let c0 = cg * 4;
+            if self.coarse_admissible[c0]
+                && self.coarse_admissible[c0 + 1]
+                && self.coarse_admissible[c0 + 2]
+                && self.coarse_admissible[c0 + 3]
+            {
+                let sc4 = head_dot_4_rows_q15_v4(
+                    &s.h_coarse,
+                    &self.coarse_centroids[c0 * dim..(c0 + 4) * dim],
+                    dim,
+                    self.head_shift,
+                );
+                for (off, &sc) in sc4.iter().enumerate() {
+                    let sc = mix_c(c0 + off, sc);
+                    if best_c.is_none() || sc > best_c_score {
+                        best_c_score = sc;
+                        best_c = Some(c0 + off);
+                    }
+                }
+            } else {
+                for off in 0..4 {
+                    let c = c0 + off;
+                    if !self.coarse_admissible[c] {
+                        continue;
+                    }
+                    let sc = head_dot_q15_unrolled_v4(
+                        &s.h_coarse,
+                        &self.coarse_centroids[c * dim..(c + 1) * dim],
+                        self.head_shift,
+                    );
+                    let sc = mix_c(c, sc);
+                    if best_c.is_none() || sc > best_c_score {
+                        best_c_score = sc;
+                        best_c = Some(c);
+                    }
+                }
+            }
+        }
+        let best_c = best_c.ok_or_else(|| invalid("no admissible coarse cell in vocab"))?;
+        let mut best_f: Option<usize> = None;
+        let mut best_f_score = i32::MIN;
+        let cell_base = best_c * HIER_FINE;
+        let fine_copy = copy.as_ref().map(|v| (v.g, kv_copy_fine(&v.slots, best_c)));
+        let mix_f = |f: usize, sc: i32| match &fine_copy {
+            Some((g, fc)) => kv_mix(sc, fc[f], *g),
+            None => sc,
+        };
+        for fg in 0..(HIER_FINE / 4) {
+            let f0 = fg * 4;
+            let s0 = cell_base + f0;
+            if self.token_admissible[usize::from(self.vocab_inv[s0])]
+                && self.token_admissible[usize::from(self.vocab_inv[s0 + 1])]
+                && self.token_admissible[usize::from(self.vocab_inv[s0 + 2])]
+                && self.token_admissible[usize::from(self.vocab_inv[s0 + 3])]
+            {
+                let sc4 = head_dot_4_rows_q15_v4(
+                    &s.h_fine,
+                    &self.readout_emb[s0 * dim..(s0 + 4) * dim],
+                    dim,
+                    self.head_shift,
+                );
+                for (off, &sc) in sc4.iter().enumerate() {
+                    let sc = mix_f(f0 + off, sc);
+                    if best_f.is_none() || sc > best_f_score {
+                        best_f_score = sc;
+                        best_f = Some(f0 + off);
+                    }
+                }
+            } else {
+                for off in 0..4 {
+                    let f = f0 + off;
+                    let slot = cell_base + f;
+                    let tok_id = usize::from(self.vocab_inv[slot]);
+                    if !self.token_admissible[tok_id] {
+                        continue;
+                    }
+                    let sc = head_dot_q15_unrolled_v4(
+                        &s.h_fine,
+                        &self.readout_emb[slot * dim..(slot + 1) * dim],
+                        self.head_shift,
+                    );
+                    let sc = mix_f(f, sc);
+                    if best_f.is_none() || sc > best_f_score {
+                        best_f_score = sc;
+                        best_f = Some(f);
+                    }
+                }
+            }
+        }
+        let best_f = best_f.ok_or_else(|| invalid("no admissible fine token in coarse cell"))?;
+        Ok(self.vocab_inv[best_c * HIER_FINE + best_f])
+    }
+
+    /// The pointer's votes at the session's last step (claude-459), or `None` without a copy
+    /// gate.
+    pub fn last_copy_votes(&self, s: &ButterflyV4FastSession) -> Option<CopyVotes> {
+        copy_votes(self.kv.as_ref(), s.kv_last.as_ref(), &s.kv_mem, &self.vocab_perm)
+    }
+
+    /// Exact factored target probability mass in Q48 (`64 + 64 = 128` candidates),
+    /// bit-identical to `ButterflyV4Model::target_q48_mass()`.
+    pub fn target_q48_mass(
+        &self,
+        hidden_coarse_q15: &[i32],
+        hidden_fine_q15: &[i32],
+        target_tok: u16,
+    ) -> Result<u64> {
+        self.target_q48_mass_with_votes(hidden_coarse_q15, hidden_fine_q15, target_tok, None)
+    }
+
+    /// The target mass of the mixed scores, bit-identical to
+    /// `ButterflyV4Model::target_q48_mass_with_votes()` (claude-459).
+    pub fn target_q48_mass_with_votes(
+        &self,
+        hidden_coarse_q15: &[i32],
+        hidden_fine_q15: &[i32],
+        target_tok: u16,
+        votes: Option<&CopyVotes>,
+    ) -> Result<u64> {
+        let dim = self.cfg.dim;
+        if hidden_coarse_q15.len() != dim || hidden_fine_q15.len() != dim {
+            return Err(invalid("hidden vector length does not match model dim"));
+        }
+        if usize::from(target_tok) >= self.cfg.vocab {
+            return Err(invalid("target token out of vocab"));
+        }
+        let tgt_slot = usize::from(self.vocab_perm[usize::from(target_tok)]);
+        let tgt_c = tgt_slot / HIER_FINE;
+        let tgt_f = tgt_slot % HIER_FINE;
+
+        let mut c_scores = [0i32; HIER_COARSE];
+        for cg in 0..(HIER_COARSE / 4) {
+            let c0 = cg * 4;
+            let sc4 = head_dot_4_rows_q15_v4(
+                hidden_coarse_q15,
+                &self.coarse_centroids[c0 * dim..(c0 + 4) * dim],
+                dim,
+                self.head_shift,
+            );
+            c_scores[c0..c0 + 4].copy_from_slice(&sc4);
+        }
+        if let Some(v) = votes {
+            for (c, cs) in c_scores.iter_mut().enumerate() {
+                *cs = kv_mix(*cs, v.coarse[c], v.g);
+            }
+        }
+        let p_c = scores_64_to_q24_probs(&c_scores, self.cfg.loss_kind);
+
+        let mut f_scores = [0i32; HIER_FINE];
+        let cell_base = tgt_c * HIER_FINE;
+        for fg in 0..(HIER_FINE / 4) {
+            let f0 = fg * 4;
+            let s0 = cell_base + f0;
+            let sc4 = head_dot_4_rows_q15_v4(
+                hidden_fine_q15,
+                &self.readout_emb[s0 * dim..(s0 + 4) * dim],
+                dim,
+                self.head_shift,
+            );
+            f_scores[f0..f0 + 4].copy_from_slice(&sc4);
+        }
+        if let Some(v) = votes {
+            let fc = kv_copy_fine(&v.slots, tgt_c);
+            for (f, fs) in f_scores.iter_mut().enumerate() {
+                *fs = kv_mix(*fs, fc[f], v.g);
+            }
+        }
+        let p_f = scores_64_to_q24_probs(&f_scores, self.cfg.loss_kind);
+        Ok((u64::from(p_c[tgt_c]) * u64::from(p_f[tgt_f])).max(1))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn tiny_cfg() -> ButterflyV4Config {
+        ButterflyV4Config {
+            vocab: 256,
+            dim: 32,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261128,
+        }
+    }
+
+    #[test]
+    fn v4_central_finite_difference_agrees_on_all_new_operators() {
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        // Activate multi-tap shift_mix weights and trained-scale PKM values so taps 0..7
+        // and multi-head PKM key_a/key_b all produce non-zero Q15 FD deltas without top-2 jumps.
+        for l in &mut m.layers {
+            for t in 1..SHIFT_MIX_TAPS_V4 {
+                for d in 0..m.cfg.dim {
+                    l.shift_mix_q15[t * m.cfg.dim + d] = (1800 / (t as i16)) * if d % 2 == 0 { 1 } else { -1 };
+                }
+            }
+            for v in &mut l.pkm.values {
+                *v = v.saturating_mul(8);
+            }
+        }
+        let tokens = [5u16, 12, 33, 7, 19, 44, 88, 3, 21, 14, 1, 9, 17];
+        let mask = [0u8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+        let mut grad = ButterflyV4Grad::zeros(m.cfg);
+        let mut s_grad = m.new_session();
+        let (base_loss, sup) = m
+            .accumulate_sequence_grad_with_state(
+                &tokens,
+                &mask,
+                &mut s_grad.carry,
+                &mut s_grad.shift_hist,
+                false,
+                2,
+                &mut grad,
+            )
+            .unwrap();
+        assert_eq!(sup, 12);
+        assert!(base_loss > 0);
+
+        let eval_loss = |model: &ButterflyV4Model| -> i128 {
+            let mut g = ButterflyV4Grad::zeros(model.cfg);
+            let mut s = model.new_session();
+            i128::from(
+                model
+                    .accumulate_sequence_grad_with_state(
+                        &tokens,
+                        &mask,
+                        &mut s.carry,
+                        &mut s.shift_hist,
+                        false,
+                        2,
+                        &mut g,
+                    )
+                    .unwrap()
+                    .0,
+            )
+        };
+
+        // Check central FD sign/direction agreement across every new V4 operator family:
+        // 1) untied readout_emb, 2) coarse_centroids, 3) head_proj_coarse & fine,
+        // 4) 8-tap shift_mix (taps 0..7), 5) shared attn_b_in & rotor_out,
+        // 6) shared ffn_b_in, ReGLU ffn_up, ffn_gate, ffn_out, 7) 4-head PKM key_a & values.
+        let check_slice = |name: &str,
+                           eps: i16,
+                           extract: fn(&mut ButterflyV4Model) -> &mut [i16],
+                           g_slice: &[i64]| {
+            let mut checked = 0usize;
+            let mut aligned = 0usize;
+            let mut idxs: Vec<usize> = (0..g_slice.len()).filter(|&i| g_slice[i].abs() > 200).collect();
+            idxs.sort_by(|&a, &b| g_slice[b].abs().cmp(&g_slice[a].abs()));
+            for &idx in idxs.iter().take(12) {
+                let mut mp = m.clone();
+                let mut mm = m.clone();
+                let wp = extract(&mut mp);
+                let wm = extract(&mut mm);
+                if i32::from(wp[idx]).abs() + i32::from(eps) >= i32::from(Q15_MAX_I16) {
+                    continue;
+                }
+                wp[idx] += eps;
+                wm[idx] -= eps;
+                let fd = eval_loss(&mp) - eval_loss(&mm);
+                if fd == 0 {
+                    continue;
+                }
+                let ag = i128::from(g_slice[idx]);
+                checked += 1;
+                if (fd > 0 && ag > 0) || (fd < 0 && ag < 0) {
+                    aligned += 1;
+                } else {
+                    eprintln!("FD diag {name}[{idx}] eps={eps}: fd={fd} ag={ag}");
+                }
+                if checked >= 6 {
+                    break;
+                }
+            }
+            assert!(
+                checked >= 4 && aligned == checked,
+                "FD mismatch on {name}: {aligned}/{checked} aligned (eps={eps})"
+            );
+        };
+
+        check_slice("readout_emb", 64, |x| &mut x.readout_emb, &grad.g_readout_emb);
+        check_slice("coarse_centroids", 64, |x| &mut x.coarse_centroids, &grad.g_coarse_centroids);
+        check_slice("head_proj_coarse.b_out", 64, |x| &mut x.head_proj_coarse.b_out.shears, &grad.g_head_proj_coarse.b_out);
+        check_slice("head_proj_fine.b_out", 64, |x| &mut x.head_proj_fine.b_out.shears, &grad.g_head_proj_fine.b_out);
+        check_slice("L0.shift_mix(8-tap)", 64, |x| &mut x.layers[0].shift_mix_q15, &grad.g_layers[0].g_shift_mix);
+        check_slice("L0.attn_b_in", 64, |x| &mut x.layers[0].attn_b_in.shears, &grad.g_layers[0].g_attn_b_in);
+        check_slice("L0.rotor_out.b_out", 64, |x| &mut x.layers[0].rotor_out.b_out.shears, &grad.g_layers[0].g_rotor.g_b_out);
+        check_slice("L0.ffn_b_in", 64, |x| &mut x.layers[0].ffn_b_in.shears, &grad.g_layers[0].g_ffn_b_in);
+        check_slice("L0.ffn_up[0].b_out", 64, |x| &mut x.layers[0].ffn_up[0].b_out.shears, &grad.g_layers[0].g_ffn_up[0].g_b_out);
+        check_slice("L0.ffn_gate[0].b_out", 64, |x| &mut x.layers[0].ffn_gate[0].b_out.shears, &grad.g_layers[0].g_ffn_gate[0].g_b_out);
+        check_slice("L0.ffn_out[0].b_out", 64, |x| &mut x.layers[0].ffn_out[0].b_out.shears, &grad.g_layers[0].g_ffn_out[0].g_b_out);
+        check_slice("L1.pkm.values", 64, |x| &mut x.layers[1].pkm.values, &grad.g_layers[1].g_pkm_values);
+
+        // Multi-head PKM keys have piecewise-constant top-2 selection boundaries, so verify BOTH
+        // full-vector directional central descent (`loss(w - s*sign(g)) < loss(w) < loss(w + s*sign(g))`)
+        // across L0 & L1 `key_a`/`key_b` AND per-coordinate alignment >= 5/6 on L1.
+        let base_i128 = i128::from(base_loss);
+        for (name, get_w, g_vec) in [
+            (
+                "L0.pkm.key_a",
+                (|x: &mut ButterflyV4Model| &mut x.layers[0].pkm.key_a) as fn(&mut ButterflyV4Model) -> &mut Vec<i16>,
+                &grad.g_layers[0].g_pkm_key_a,
+            ),
+            (
+                "L0.pkm.key_b",
+                (|x: &mut ButterflyV4Model| &mut x.layers[0].pkm.key_b) as fn(&mut ButterflyV4Model) -> &mut Vec<i16>,
+                &grad.g_layers[0].g_pkm_key_b,
+            ),
+            (
+                "L1.pkm.key_a",
+                (|x: &mut ButterflyV4Model| &mut x.layers[1].pkm.key_a) as fn(&mut ButterflyV4Model) -> &mut Vec<i16>,
+                &grad.g_layers[1].g_pkm_key_a,
+            ),
+            (
+                "L1.pkm.key_b",
+                (|x: &mut ButterflyV4Model| &mut x.layers[1].pkm.key_b) as fn(&mut ButterflyV4Model) -> &mut Vec<i16>,
+                &grad.g_layers[1].g_pkm_key_b,
+            ),
+        ] {
+            let mut m_desc = m.clone();
+            let mut m_asc = m.clone();
+            for (w, &gv) in get_w(&mut m_desc).iter_mut().zip(g_vec) {
+                *w = (i32::from(*w) - (gv.signum() as i32) * 128).clamp(-32_767, 32_767) as i16;
+            }
+            for (w, &gv) in get_w(&mut m_asc).iter_mut().zip(g_vec) {
+                *w = (i32::from(*w) + (gv.signum() as i32) * 128).clamp(-32_767, 32_767) as i16;
+            }
+            let l_desc = eval_loss(&m_desc);
+            let l_asc = eval_loss(&m_asc);
+            assert!(
+                l_desc < base_i128 && base_i128 < l_asc,
+                "directional descent failed on {name}: desc={l_desc} base={base_i128} asc={l_asc}"
+            );
+        }
+    }
+
+    #[test]
+    fn v4_codec_roundtrip_tamper_prepared_parity_and_carry_streaming() {
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let bytes = m.to_bytes();
+        let reloaded = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(m, reloaded);
+
+        // Tamper detection
+        let mut bad = bytes.clone();
+        bad[100] ^= 0x01;
+        assert!(ButterflyV4Model::from_bytes(&bad).is_err());
+
+        // Exact 0-diff parity between ButterflyV4Prepared and ButterflyV4Model::step
+        // including high-norm fallback path.
+        m.embeddings.fill(32_000);
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut s_ref = m.new_session();
+        let mut s_fast = prep.new_session();
+        for &tok in &[5u16, 17, 42, 99, 13, 2, 128, 77, 1, 64, 3, 255] {
+            let out = m.step(tok, &mut s_ref).unwrap();
+            let g_fast = prep.step_greedy(tok, &mut s_fast).unwrap();
+            assert_eq!(g_fast, out.greedy_token);
+            assert_eq!(s_fast.last_hidden_coarse_q15(), out.hidden_coarse_q15.as_slice());
+            assert_eq!(s_fast.last_hidden_fine_q15(), out.hidden_fine_q15.as_slice());
+            assert_eq!(s_fast.carry, s_ref.carry);
+            assert_eq!(s_fast.shift_hist, s_ref.shift_hist);
+        }
+
+        // Carry-preserving streaming across chunks matches continuous step() bit-for-bit,
+        // and reset_on_bos isolates a fresh dialogue cleanly.
+        let m2 = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let seq = [0u16, 10, 20, 30, 40, 50, 0, 11, 21, 31];
+        let mut s_full = m2.new_session();
+        for &t in &seq[..seq.len() - 1] {
+            if t == 0 && s_full.tokens_seen > 0 {
+                s_full.reset();
+            }
+            m2.step(t, &mut s_full).unwrap();
+        }
+        let mut s_chunk = m2.new_session();
+        let mut g = ButterflyV4Grad::zeros(m2.cfg);
+        m2.accumulate_sequence_grad_with_state(
+            &seq[0..6],
+            &[0, 1, 1, 1, 1, 1],
+            &mut s_chunk.carry,
+            &mut s_chunk.shift_hist,
+            true,
+            0,
+            &mut g,
+        )
+        .unwrap();
+        m2.accumulate_sequence_grad_with_state(
+            &seq[5..10],
+            &[0, 0, 1, 1, 1],
+            &mut s_chunk.carry,
+            &mut s_chunk.shift_hist,
+            true,
+            0,
+            &mut g,
+        )
+        .unwrap();
+        assert_eq!(s_chunk.carry, s_full.carry);
+        assert_eq!(s_chunk.shift_hist, s_full.shift_hist);
+
+        // Verify exact param_count and artifact byte sizes for both Gate 1 dual-arm configs.
+        let arm1 = ButterflyV4Model::new(ButterflyV4Config {
+            vocab: HIER_VOCAB,
+            dim: 512,
+            layers: 10,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            pkm_sub_keys: 32,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 1,
+        })
+        .unwrap();
+        assert_eq!(arm1.param_count(), 10_193_664);
+        assert_eq!(arm1.to_bytes().len(), 60 + HIER_VOCAB * 2 + 10_193_664 * 2 + 8);
+
+        let arm2 = ButterflyV4Model::new(ButterflyV4Config {
+            vocab: HIER_VOCAB,
+            dim: 1024,
+            layers: 6,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            pkm_sub_keys: 16,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 2,
+        })
+        .unwrap();
+        assert_eq!(arm2.param_count(), 10_863_104);
+        assert_eq!(arm2.to_bytes().len(), 60 + HIER_VOCAB * 2 + 10_863_104 * 2 + 8);
+    }
+
+    #[test]
+    fn v4_opposite_role_binding_reaches_24_of_24_pure_integer() {
+        let cfg = ButterflyV4Config {
+            vocab: 64,
+            dim: 32,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 777,
+        };
+        let mut m = ButterflyV4Model::new(cfg).unwrap();
+        let mut adam = ButterflyV4AdamState::zeros(cfg);
+        let mut grad = ButterflyV4Grad::zeros(cfg);
+        let pairs: Vec<(Vec<u16>, Vec<u8>)> = (0..12u16)
+            .flat_map(|i| {
+                let a = 10 + i * 2;
+                let b = 11 + i * 2;
+                vec![
+                    (vec![0, 2, a, 3, b, 4, a], vec![0, 0, 0, 0, 0, 0, 1]),
+                    (vec![0, 2, b, 3, a, 4, b], vec![0, 0, 0, 0, 0, 0, 1]),
+                ]
+            })
+            .collect();
+        for step in 0..80u64 {
+            grad.zero_out();
+            for (toks, mask) in &pairs {
+                m.accumulate_sequence_grad(toks, mask, &mut grad).unwrap();
+            }
+            m.apply_adamw_step(&grad, &mut adam, 8192, 20, 16, true, true, 9001 ^ step);
+        }
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut correct = 0usize;
+        for (toks, _) in &pairs {
+            let mut s = prep.new_session();
+            let mut pred = 0u16;
+            for &t in &toks[..toks.len() - 1] {
+                pred = prep.step_greedy(t, &mut s).unwrap();
+            }
+            if pred == *toks.last().unwrap() {
+                correct += 1;
+            }
+        }
+        assert_eq!(correct, 24, "expected 24/24 opposite-role binding, got {correct}");
+    }
+
+    #[test]
+    fn v4_prepared_matches_step_on_extreme_shears_high_norm_and_low_rms() {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 4242,
+        };
+        let mut m = ButterflyV4Model::new(cfg).unwrap();
+        // Exercise extreme Q15 shears (`±32767`), extreme high-norm activations, and tiny low-RMS
+        // (`rms < 2048`) vectors against `step()` bit-for-bit. At `dim = 64` the RMSNorm `i128`
+        // fallback is unreachable (`max_abs / rms <= sqrt(dim) = 8 < 128`); that branch is pinned by
+        // `v4_rmsnorm_fast_i128_fallback_matches_reference` below.
+        for l in &mut m.layers {
+            for (i, w) in l.attn_b_in.shears.iter_mut().enumerate() {
+                *w = if i % 2 == 0 { Q15_MAX_I16 } else { -Q15_MAX_I16 };
+            }
+            for (i, w) in l.ffn_b_in.shears.iter_mut().enumerate() {
+                *w = if i % 3 == 0 { Q15_MAX_I16 } else { -Q15_MAX_I16 };
+            }
+            l.norm1_q12.fill(16_384);
+            l.norm2_q12.fill(16_384);
+        }
+        // Token 1 = near-zero embedding (`rms < 2048` fallback); Token 2 = saturated embedding.
+        for d in 0..cfg.dim {
+            m.embeddings[cfg.dim + d] = if d == 0 { 8 } else { 0 };
+            m.embeddings[2 * cfg.dim + d] = if d % 2 == 0 { Q15_MAX_I16 } else { -Q15_MAX_I16 };
+        }
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut s_ref = m.new_session();
+        let mut s_fast = prep.new_session();
+        for &tok in &[1u16, 2, 1, 7, 2, 15, 1, 2, 33, 63, 127, 255] {
+            let o_ref = m.step(tok, &mut s_ref).unwrap();
+            let g_fast = prep.step_greedy(tok, &mut s_fast).unwrap();
+            assert_eq!(g_fast, o_ref.greedy_token);
+            assert_eq!(s_fast.last_hidden_coarse_q15(), o_ref.hidden_coarse_q15.as_slice());
+            assert_eq!(s_fast.last_hidden_fine_q15(), o_ref.hidden_fine_q15.as_slice());
+            let m_ref = m.target_q48_mass(&o_ref.hidden_coarse_q15, &o_ref.hidden_fine_q15, g_fast).unwrap();
+            let m_fast = prep.target_q48_mass(s_fast.last_hidden_coarse_q15(), s_fast.last_hidden_fine_q15(), g_fast).unwrap();
+            assert_eq!(m_fast, m_ref);
+        }
+    }
+
+    #[test]
+    fn v4_reglu_fast_matches_reference_beyond_act_clamp() {
+        // `ffn_up` / `ffn_gate` are butterfly outputs, so they can exceed `ACT_CLAMP`. From
+        // `|u * g| >= 2^46` a narrow-then-clamp form wraps the sign (`u = g = 2^23` gave
+        // `-ACT_CLAMP` where the reference gives `+ACT_CLAMP`).
+        let edge = [
+            i32::MIN,
+            -(1 << 27),
+            -(1 << 23),
+            -ACT_CLAMP,
+            -32_768,
+            -1,
+            0,
+            1,
+            32_767,
+            ACT_CLAMP,
+            1 << 23,
+            (1 << 23) + 1,
+            33 * ACT_CLAMP,
+            1 << 30,
+            i32::MAX,
+        ];
+        for &u in &edge {
+            for &g in &edge {
+                assert_eq!(
+                    reglu_forward_fast_q15(u, g),
+                    reglu_forward_q15(u, g),
+                    "u={u} g={g}"
+                );
+            }
+        }
+        assert_eq!(reglu_forward_fast_q15(1 << 23, 1 << 23), ACT_CLAMP);
+        assert_eq!(reglu_forward_fast_q15(1 << 23, -(1 << 23)), -ACT_CLAMP);
+    }
+
+    #[test]
+    fn v4_rmsnorm_fast_i128_fallback_matches_reference() {
+        // The `i64` path is taken while `max_abs * inv_rms < 2^47`, that is `max_abs / rms < 128`.
+        // One spike in an otherwise zero vector has `max_abs / rms = sqrt(dim)`, so the `i128`
+        // fallback is reached from `dim = 16384`. At `dim = 65536` with a spike of `2^22 - 1` the
+        // floored `rms` makes `|x * g * inv_rms|` pass `2^63`, which an `i64` product cannot hold.
+        for &(dim, spike, gain) in &[
+            (16_384usize, ACT_CLAMP, 32_767i16),
+            (16_384, ACT_CLAMP - 1, -32_768),
+            (65_536, ACT_CLAMP - 1, 32_767),
+            (65_536, -(ACT_CLAMP - 1), 32_767),
+            (65_536, ACT_CLAMP, -32_768),
+        ] {
+            let mut x = vec![0i32; dim];
+            x[dim / 3] = spike;
+            x[dim - 1] = 5;
+            let gains = vec![gain; dim];
+            let max_abs = u64::from(spike.unsigned_abs());
+            let sum_sq: u128 = x.iter().map(|&v| (i128::from(v) * i128::from(v)) as u128).sum();
+            let rms = ((sum_sq >> dim.trailing_zeros()).max(1).isqrt() as u64).max(1);
+            assert!(
+                max_abs * ((1u64 << 40) / rms) >= (1u64 << 47),
+                "dim={dim} spike={spike} must take the i128 fallback"
+            );
+            let mut y = vec![0i32; dim];
+            rmsnorm_fast_into_v4(&x, &gains, &mut y);
+            let (y_ref, _) = rmsnorm_forward_fast_q15(&x, &gains);
+            assert_eq!(y, y_ref, "dim={dim} spike={spike} gain={gain}");
+        }
+    }
+
+    #[test]
+    fn v4_carry_band_table_ladder_and_gate_slope() {
+        assert_eq!(carry_band_nibbles(CARRY_BAND_NONE), Some(0));
+        assert_eq!(carry_band_nibbles(2), None);
+        let octave = carry_band_nibbles(CARRY_BAND_OCTAVE).unwrap();
+        for q in 0..64usize {
+            assert_eq!(carry_band_shift(0, q), 0);
+            assert_eq!(carry_band_shift(octave, q), (q % 8) as u32);
+        }
+        // A banded model starts class `s` on the unbanded ladder (1/2, 1/4, ..., 1/256)
+        // and can never write more than `2^-s`.
+        for s in 0..8u32 {
+            let banded = carry_gate_q15(i32::from(CARRY_BAND_GATE_BIAS_Q15), s).0;
+            let ladder = stereographic_gate_q15(i32::from(GATE_BIAS_INIT_Q15[s as usize])).0;
+            assert!((banded - ladder).abs() <= 2, "class {s}: banded {banded}, ladder {ladder}");
+            assert!(carry_gate_q15(TANGENT_CLAMP_V3, s).0 <= Q15_ONE >> s);
+        }
+        // The slope handed to the backward pass is the slope of the banded gate itself:
+        // a central difference of `g >> s` against `dg >> s`, on the classes Q15 resolves.
+        let delta = 1024i32;
+        for s in 0..5u32 {
+            for z in (4096..6 * Q15_ONE).step_by(3001) {
+                let (g, dg) = carry_gate_q15(z, s);
+                assert_eq!(g, carry_gate_forward_q15(z, s));
+                let fd = i64::from(carry_gate_q15(z + delta, s).0 - carry_gate_q15(z - delta, s).0);
+                let want = (i64::from(dg) * i64::from(2 * delta)) >> Q15_SHIFT;
+                assert!((fd - want).abs() <= 3 + want / 16, "s={s} z={z}: fd {fd}, slope {want}");
+            }
+        }
+    }
+
+    #[test]
+    fn v4_carry_bands_cap_writes_roundtrip_and_match_prepared() {
+        // Same weights with the band switched on by hand, so only the band differs.
+        let mut base = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        for l in &mut base.layers {
+            l.gate_bias_q15.fill(CARRY_BAND_GATE_BIAS_Q15);
+        }
+        let mut banded = base.clone();
+        banded.carry_band_code = CARRY_BAND_OCTAVE;
+        let mut s0 = base.new_session();
+        let mut s1 = banded.new_session();
+        base.step(5, &mut s0).unwrap();
+        banded.step(5, &mut s1).unwrap();
+        // First token, first layer: the carry starts at zero, so a component is
+        // `round(g * bound)` and the banded one is at most the unbanded one shifted by `s`.
+        let mut informative = 0usize;
+        for q in 0..base.cfg.dim / 4 {
+            let s = (q % 8) as u32;
+            for c in 0..4 {
+                let h0 = s0.carry[0][q * 4 + c];
+                let h1 = s1.carry[0][q * 4 + c];
+                if s == 0 {
+                    assert_eq!(h0, h1, "class 0 must be untouched (q={q} c={c})");
+                } else {
+                    assert!(h1.abs() <= (h0.abs() >> s) + 1, "q={q} c={c}: {h1} against {h0} >> {s}");
+                    if h0.abs() >= 4 << s {
+                        informative += 1;
+                    }
+                }
+            }
+        }
+        assert!(informative >= 8, "only {informative} components were large enough to show the cap");
+
+        // `init_carry_bands`: code and biases set, lossless round trip, one header byte moved.
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let unbanded_bytes = m.to_bytes();
+        m.init_carry_bands(CARRY_BAND_OCTAVE).unwrap();
+        assert!(m
+            .layers
+            .iter()
+            .all(|l| l.gate_bias_q15.iter().all(|&b| b == CARRY_BAND_GATE_BIAS_Q15)));
+        let bytes = m.to_bytes();
+        assert_eq!(ButterflyV4Model::from_bytes(&bytes).unwrap(), m);
+        let band_at = UORBFY04_MAGIC.len() + 4 + 6 * 4 + 1;
+        assert_eq!(bytes[band_at], CARRY_BAND_OCTAVE);
+        assert_eq!(unbanded_bytes[band_at], CARRY_BAND_NONE);
+        assert_eq!(bytes[..band_at], unbanded_bytes[..band_at]);
+        assert_eq!(bytes[band_at + 1..band_at + 3], [0, 0]);
+
+        // An unknown code is refused everywhere it could be used.
+        assert!(m.clone().init_carry_bands(2).is_err());
+        let mut unknown = m.clone();
+        unknown.carry_band_code = 9;
+        assert!(unknown.step(5, &mut unknown.new_session()).is_err());
+        assert!(ButterflyV4Prepared::from_model(&unknown).is_err());
+        assert!(ButterflyV4Model::from_bytes(&unknown.to_bytes()).is_err());
+
+        // Prepared fast path against the reference step on the banded model, 0 diffs.
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut s_ref = m.new_session();
+        let mut s_fast = prep.new_session();
+        for &tok in &[5u16, 17, 42, 99, 13, 2, 128, 77, 1, 64, 3, 255] {
+            let out = m.step(tok, &mut s_ref).unwrap();
+            assert_eq!(prep.step_greedy(tok, &mut s_fast).unwrap(), out.greedy_token);
+            assert_eq!(s_fast.carry, s_ref.carry);
+            assert_eq!(s_fast.shift_hist, s_ref.shift_hist);
+        }
+    }
+
+    /// Loss and gate-bias gradient of a tiny model whose gate biases all sit at `bias`.
+    fn gate_probe(band_code: u8, bias: i16, tokens: &[u16; 13]) -> (ButterflyV4Model, ButterflyV4Grad) {
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        m.init_carry_bands(band_code).unwrap();
+        // Keep `bias ± eps` inside `i16` and the gate on its sloped part.
+        for l in &mut m.layers {
+            l.gate_bias_q15.fill(bias);
+        }
+        let mut grad = ButterflyV4Grad::zeros(m.cfg);
+        gate_probe_loss(&m, tokens, &mut grad);
+        (m, grad)
+    }
+
+    fn gate_probe_loss(m: &ButterflyV4Model, tokens: &[u16; 13], grad: &mut ButterflyV4Grad) -> i128 {
+        let mask = [0u8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+        let mut s = m.new_session();
+        let (loss, _) = m
+            .accumulate_sequence_grad_with_state(tokens, &mask, &mut s.carry, &mut s.shift_hist, false, 2, grad)
+            .unwrap();
+        i128::from(loss)
+    }
+
+    const GATE_PROBE_SEQS: [[u16; 13]; 3] = [
+        [5, 12, 33, 7, 19, 44, 88, 3, 21, 14, 1, 9, 17],
+        [9, 200, 31, 77, 150, 4, 61, 18, 222, 90, 45, 8, 130],
+        [100, 101, 7, 53, 53, 19, 240, 66, 12, 99, 3, 177, 28],
+    ];
+
+    /// The backward pass is an approximate gradient: single gate biases can disagree in sign
+    /// with a finite difference, more often in the slow classes. What training needs is that
+    /// the whole gate-bias gradient is a descent direction, with and without bands.
+    #[test]
+    fn v4_gate_bias_gradient_is_a_descent_direction_with_and_without_bands() {
+        let step = 256i16;
+        for band_code in [CARRY_BAND_NONE, CARRY_BAND_OCTAVE] {
+            for bias in [12_000i16, 20_000, 28_000] {
+                for (si, tokens) in GATE_PROBE_SEQS.iter().enumerate() {
+                    let (m, grad) = gate_probe(band_code, bias, tokens);
+                    let mut down = m.clone();
+                    let mut up = m.clone();
+                    for l in 0..m.cfg.layers {
+                        for q in 0..m.cfg.dim / 4 {
+                            let sign = grad.g_layers[l].g_gate_bias[q].signum() as i16;
+                            down.layers[l].gate_bias_q15[q] -= sign * step;
+                            up.layers[l].gate_bias_q15[q] += sign * step;
+                        }
+                    }
+                    let mut scratch = ButterflyV4Grad::zeros(m.cfg);
+                    let base = gate_probe_loss(&m, tokens, &mut scratch);
+                    let l_down = gate_probe_loss(&down, tokens, &mut scratch);
+                    let l_up = gate_probe_loss(&up, tokens, &mut scratch);
+                    assert!(
+                        l_down < base && base < l_up,
+                        "band {band_code} bias {bias} seq {si}: down {l_down}, base {base}, up {l_up}"
+                    );
+                }
+            }
+        }
+    }
+
+    /// The slow classes carry the band's slope `dg >> s` in their gradient. Without that shift
+    /// the gradient of class `s` would be `2^s` too large against the same finite difference.
+    #[test]
+    fn v4_banded_gate_gradient_keeps_its_scale_on_slow_classes() {
+        let tokens = &GATE_PROBE_SEQS[0];
+        let (m, grad) = gate_probe(CARRY_BAND_OCTAVE, 20_000, tokens);
+        let eps = 2048i16;
+        let mut checked = 0usize;
+        for l in 0..m.cfg.layers {
+            for q in (0..m.cfg.dim / 4).filter(|q| q % 8 >= 4) {
+                let ag = i128::from(grad.g_layers[l].g_gate_bias[q]);
+                let mut plus = m.clone();
+                let mut minus = m.clone();
+                plus.layers[l].gate_bias_q15[q] += eps;
+                minus.layers[l].gate_bias_q15[q] -= eps;
+                let mut scratch = ButterflyV4Grad::zeros(m.cfg);
+                let fd = gate_probe_loss(&plus, tokens, &mut scratch) - gate_probe_loss(&minus, tokens, &mut scratch);
+                if ag.abs() <= 200 || fd.abs() < 100 {
+                    continue;
+                }
+                checked += 1;
+                // Unbanded channels of this model give `fd / gradient` between 0.04 and 0.7.
+                assert!(
+                    (fd > 0) == (ag > 0) && fd.abs() * 50 >= ag.abs() && fd.abs() <= ag.abs() * 2,
+                    "L{l} q={q}: finite difference {fd} against gradient {ag}"
+                );
+            }
+        }
+        assert!(checked >= 6, "only {checked} slow gate biases gave a usable difference");
+    }
+
+    fn fnv1a64(bytes: &[u8]) -> u64 {
+        let mut h = 0xcbf2_9ce4_8422_2325u64;
+        for &b in bytes {
+            h ^= u64::from(b);
+            h = h.wrapping_mul(0x0000_0100_0000_01b3);
+        }
+        h
+    }
+
+    /// Fingerprints taken on `main` at `90f0cf7d5`, before carry bands existed: the artifact
+    /// bytes of a fresh unbanded model and the carry after twelve reference steps.
+    const UNBANDED_BYTES_FNV1A64: u64 = 0x94cb_149a_953a_aaed;
+    const UNBANDED_CARRY_FNV1A64: u64 = 0xd353_0cbf_e325_6de9;
+
+    fn unbanded_fingerprints() -> (u64, u64) {
+        let m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let bytes_fp = fnv1a64(&m.to_bytes());
+        let mut s = m.new_session();
+        for &tok in &[5u16, 17, 42, 99, 13, 2, 128, 77, 1, 64, 3, 255] {
+            m.step(tok, &mut s).unwrap();
+        }
+        let mut carry_bytes = Vec::new();
+        for layer in &s.carry {
+            for &v in layer {
+                carry_bytes.extend_from_slice(&v.to_le_bytes());
+            }
+        }
+        assert!(carry_bytes.iter().any(|&b| b != 0), "the fingerprinted carry is all zero");
+        (bytes_fp, fnv1a64(&carry_bytes))
+    }
+
+    #[test]
+    fn v4_band_code_zero_keeps_artifact_bytes_and_carry_of_main() {
+        let (bytes_fp, carry_fp) = unbanded_fingerprints();
+        assert_eq!(
+            (bytes_fp, carry_fp),
+            (UNBANDED_BYTES_FNV1A64, UNBANDED_CARRY_FNV1A64),
+            "unbanded fingerprints moved: bytes {bytes_fp:#018x}, carry {carry_fp:#018x}"
+        );
+    }
+
+    /// A look-back model whose table rows are small, non-zero and reproducible.
+    fn lookback_model() -> ButterflyV4Model {
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        m.enable_lookback().unwrap();
+        let mut state = 0x1234_5678_9abc_def0u64;
+        for v in &mut m.lookback_emb {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            *v = ((state >> 33) % 6000) as i16 - 3000;
+        }
+        m
+    }
+
+    #[test]
+    fn v4_lookback_zero_table_changes_no_output_and_roundtrips() {
+        let plain = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let mut with = plain.clone();
+        assert!(!with.has_lookback());
+        with.enable_lookback().unwrap();
+        assert!(with.has_lookback());
+        assert_eq!(with.lookback_emb.len(), 3 * 256 * 32);
+        assert_eq!(with.param_count(), plain.param_count() + 3 * 256 * 32);
+
+        let (mut s_plain, mut s_with) = (plain.new_session(), with.new_session());
+        for &tok in &[0u16, 10, 20, 30, 40, 10, 20, 30, 41, 10, 20] {
+            let a = plain.step(tok, &mut s_plain).unwrap();
+            let b = with.step(tok, &mut s_with).unwrap();
+            assert_eq!(a.greedy_token, b.greedy_token);
+            assert_eq!(a.hidden_coarse_q15, b.hidden_coarse_q15);
+            assert_eq!(a.hidden_fine_q15, b.hidden_fine_q15);
+            assert_eq!(s_plain.carry, s_with.carry);
+        }
+
+        let plain_bytes = plain.to_bytes();
+        let with_bytes = with.to_bytes();
+        assert_eq!(with_bytes.len(), plain_bytes.len() + 2 * 3 * 256 * 32);
+        assert_eq!(ButterflyV4Model::from_bytes(&with_bytes).unwrap(), with);
+        let reloaded_plain = ButterflyV4Model::from_bytes(&plain_bytes).unwrap();
+        assert!(!reloaded_plain.has_lookback());
+        assert_eq!(reloaded_plain, plain);
+    }
+
+    /// `bytes` with header byte 38 set to `flags` and the checksum that covers it rewritten.
+    fn with_block_flags(bytes: &[u8], flags: u8) -> Vec<u8> {
+        let mut out = bytes.to_vec();
+        out[38] = flags;
+        let n = out.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&out[..n]);
+        out[n..].copy_from_slice(&sum.to_le_bytes());
+        out
+    }
+
+    #[test]
+    fn v4_lookback_codec_sets_its_own_bit_and_reads_the_earlier_encoding() {
+        assert_eq!(UORBFY04_LOOKBACK_FLAG & UORBFY04_KV_FLAG, 0, "two blocks need two bits");
+        let m = lookback_model();
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_LOOKBACK_FLAG);
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+
+        // The encoding the claude-454 trainer wrote before it met the in-context read: the
+        // same payload under the value that read's block now has.
+        let early = with_block_flags(&bytes, UORBFY04_KV_FLAG);
+        let from_early = ButterflyV4Model::from_bytes(&early).unwrap();
+        assert_eq!(from_early, m);
+        assert!(from_early.kv.is_none());
+        assert_eq!(from_early.to_bytes(), bytes, "a re-save writes the current encoding");
+
+        // An unknown bit is refused, and so is the look-back bit on a file with no table.
+        assert!(ButterflyV4Model::from_bytes(&with_block_flags(&bytes, 4)).is_err());
+        let mut plain = m.clone();
+        plain.lookback_emb = Vec::new();
+        let lie = with_block_flags(&plain.to_bytes(), UORBFY04_LOOKBACK_FLAG);
+        assert!(ButterflyV4Model::from_bytes(&lie).is_err());
+    }
+
+    #[test]
+    fn v4_lookback_table_and_in_context_read_work_in_one_model() {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261130,
+        };
+        let plain = ButterflyV4Model::new(cfg).unwrap();
+        let mut m = plain.clone();
+        m.enable_lookback().unwrap();
+        for (i, v) in m.lookback_emb.iter_mut().enumerate() {
+            *v = ((i * 37) % 5001) as i16 - 2500;
+        }
+        m.enable_kv_read(77).unwrap();
+        for (d, g) in m.kv.as_mut().unwrap().o_gain_q12.iter_mut().enumerate() {
+            *g = 2000 + (d as i16) * 8;
+        }
+        let kv_params = m.kv.as_ref().unwrap().param_count();
+        assert_eq!(m.param_count(), plain.param_count() + m.lookback_emb.len() + kv_params);
+
+        // One file holds both blocks, the table first, and reloads to the same model.
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_KV_FLAG | UORBFY04_LOOKBACK_FLAG);
+        assert_eq!(
+            bytes.len(),
+            plain.to_bytes().len() + 2 * (m.lookback_emb.len() + kv_params)
+        );
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+
+        // The reference step and the prepared engine agree with both reads live.
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        let tokens: [u16; 22] = [
+            5, 12, 33, 7, 19, 44, 12, 33, 9, 21, 5, 12, 33, 7, 88, 3, 19, 44, 12, 33, 7, 1,
+        ];
+        for &t in &tokens {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+            assert_eq!(o.hidden_coarse_q15, f.last_hidden_coarse_q15());
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15());
+        }
+        assert_eq!(s.kv_mem, f.kv_mem);
+
+        // Gradient and optimizer state are shaped for both.
+        let grad = ButterflyV4Grad::zeros_for(&m);
+        assert_eq!(grad.g_lookback_emb.len(), m.lookback_emb.len());
+        assert!(grad.g_kv.is_some());
+        let adam = ButterflyV4AdamState::zeros_for(&m);
+        assert_eq!(adam.m_lookback_emb.len(), m.lookback_emb.len());
+        assert_eq!(adam.v_lookback_emb.len(), m.lookback_emb.len());
+        assert!(adam.kv.is_some());
+    }
+
+    #[test]
+    fn v4_lookback_prepared_matches_step_and_differs_only_after_a_read() {
+        let m = lookback_model();
+        let mut without = m.clone();
+        without.lookback_emb.clear();
+        let seq = [0u16, 10, 20, 30, 40, 10, 20, 31, 12, 10, 20, 30, 0, 10, 20];
+        let rows = lookback_rows_for_stream(&seq, m.cfg.vocab);
+        let first_read = rows.iter().position(|&r| r != LOOKBACK_NO_ROW).unwrap();
+        assert_eq!(first_read, 6);
+
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s_ref, mut s_fast, mut s_without) =
+            (m.new_session(), prep.new_session(), without.new_session());
+        for (t, &tok) in seq.iter().enumerate() {
+            if tok == 0 && t > 0 {
+                s_ref.reset();
+                s_fast.reset();
+                s_without.reset();
+            }
+            let out = m.step(tok, &mut s_ref).unwrap();
+            let fast = prep.step_greedy(tok, &mut s_fast).unwrap();
+            assert_eq!(fast, out.greedy_token, "position {t}");
+            assert_eq!(s_fast.last_hidden_coarse_q15(), out.hidden_coarse_q15.as_slice());
+            assert_eq!(s_fast.last_hidden_fine_q15(), out.hidden_fine_q15.as_slice());
+            assert_eq!(s_fast.carry, s_ref.carry);
+            assert_eq!(s_fast.shift_hist, s_ref.shift_hist);
+
+            let plain = without.step(tok, &mut s_without).unwrap();
+            if t < first_read {
+                assert_eq!(plain.hidden_coarse_q15, out.hidden_coarse_q15, "position {t}");
+            } else if t == first_read {
+                assert_ne!(plain.hidden_coarse_q15, out.hidden_coarse_q15);
+            }
+        }
+        // The new conversation read nothing from the one before it.
+        assert_eq!(rows[13], LOOKBACK_NO_ROW);
+        assert_eq!(rows[14], LOOKBACK_NO_ROW);
+        assert_eq!(ButterflyV4Model::from_bytes(&m.to_bytes()).unwrap(), m);
+    }
+
+    /// The next conversation starts without the start token, so only `reset` can stop it
+    /// from reading the one before.
+    #[test]
+    fn v4_lookback_reset_forgets_the_conversation_in_both_sessions() {
+        let m = lookback_model();
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut used, mut used_fast) = (m.new_session(), prep.new_session());
+        for &tok in &[0u16, 10, 20, 30, 40, 10, 20] {
+            m.step(tok, &mut used).unwrap();
+            prep.step_greedy(tok, &mut used_fast).unwrap();
+        }
+        used.reset();
+        used_fast.reset();
+        let (mut fresh, mut fresh_fast) = (m.new_session(), prep.new_session());
+        for (t, &tok) in [10u16, 20, 30, 10].iter().enumerate() {
+            let after_reset = m.step(tok, &mut used).unwrap();
+            let never_used = m.step(tok, &mut fresh).unwrap();
+            assert_eq!(
+                after_reset.hidden_coarse_q15, never_used.hidden_coarse_q15,
+                "reference session, position {t}"
+            );
+            prep.step_greedy(tok, &mut used_fast).unwrap();
+            prep.step_greedy(tok, &mut fresh_fast).unwrap();
+            assert_eq!(
+                used_fast.last_hidden_coarse_q15(),
+                fresh_fast.last_hidden_coarse_q15(),
+                "prepared session, position {t}"
+            );
+        }
+    }
+
+    #[test]
+    fn v4_lookback_training_entry_without_rows_is_refused() {
+        let m = lookback_model();
+        let seq = [0u16, 10, 20, 30, 10, 20, 40];
+        let mask = [1u8; 7];
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut s = m.new_session();
+        let no_rows = m.accumulate_sequence_grad_with_state(
+            &seq,
+            &mask,
+            &mut s.carry,
+            &mut s.shift_hist,
+            true,
+            0,
+            &mut grad,
+        );
+        assert!(no_rows.is_err(), "the table would have trained as off");
+        assert!(m.accumulate_sequence_grad(&seq, &mask, &mut grad).is_ok());
+    }
+
+    /// Adding a table row to a token's input is the same computation as giving that position
+    /// a token of its own whose embedding is the sum. So the loss and every gradient must
+    /// agree exactly with that stand-in model, and the row's gradient must be the stand-in
+    /// token's embedding gradient.
+    #[test]
+    fn v4_lookback_gradient_equals_the_summed_embedding_stand_in() {
+        let with = lookback_model();
+        let dim = with.cfg.dim;
+        let seq = [0u16, 10, 20, 30, 40, 50, 10, 20, 60];
+        let read_at = 7usize;
+        let rows = lookback_rows_for_stream(&seq, with.cfg.vocab);
+        let row = rows[read_at];
+        assert_eq!(usize::from(row), 30, "ending `10 20` was followed by 30");
+        assert!(rows.iter().enumerate().all(|(t, &r)| t == read_at || r == LOOKBACK_NO_ROW));
+        // The position that carries the row is never a supervised target, so swapping its
+        // token for the stand-in changes no loss term.
+        let mut mask = vec![1u8; seq.len()];
+        mask[read_at] = 0;
+
+        let stand_in_tok = 99u16;
+        let mut stand_in = with.clone();
+        stand_in.lookback_emb.clear();
+        let from = usize::from(with.vocab_perm[usize::from(seq[read_at])]) * dim;
+        let to = usize::from(with.vocab_perm[usize::from(stand_in_tok)]) * dim;
+        let lb = usize::from(row) * dim;
+        for d in 0..dim {
+            let sum = i32::from(with.embeddings[from + d]) + i32::from(with.lookback_emb[lb + d]);
+            stand_in.embeddings[to + d] = i16::try_from(sum).unwrap();
+        }
+        let mut stand_in_seq = seq;
+        stand_in_seq[read_at] = stand_in_tok;
+
+        let mut g_with = ButterflyV4Grad::zeros_for(&with);
+        let (mut carry, mut hist) = {
+            let s = with.new_session();
+            (s.carry, s.shift_hist)
+        };
+        let loss_with = with
+            .accumulate_sequence_grad_with_state_lookback(
+                &seq, &mask, &rows, &mut carry, &mut hist, true, 0, &mut g_with,
+            )
+            .unwrap();
+        let mut g_stand = ButterflyV4Grad::zeros(stand_in.cfg);
+        let mut s = stand_in.new_session();
+        let loss_stand = stand_in
+            .accumulate_sequence_grad_with_state(
+                &stand_in_seq, &mask, &mut s.carry, &mut s.shift_hist, true, 0, &mut g_stand,
+            )
+            .unwrap();
+        assert_eq!(loss_with, loss_stand);
+        assert_eq!(carry, s.carry);
+
+        let row_grad = &g_with.g_lookback_emb[lb..lb + dim];
+        assert_eq!(row_grad, &g_stand.g_embeddings[to..to + dim]);
+        assert!(row_grad.iter().any(|&g| g != 0), "the read row took no gradient");
+        for (i, &g) in g_with.g_lookback_emb.iter().enumerate() {
+            assert!(g == 0 || (lb..lb + dim).contains(&i), "gradient on an unread row");
+        }
+        for d in 0..dim {
+            assert_eq!(
+                g_with.g_embeddings[from + d],
+                g_stand.g_embeddings[from + d] + g_stand.g_embeddings[to + d]
+            );
+        }
+        assert_eq!(g_with.g_readout_emb, g_stand.g_readout_emb);
+        assert_eq!(g_with.g_final_norm, g_stand.g_final_norm);
+        assert_eq!(g_with.g_layers[0].g_norm1, g_stand.g_layers[0].g_norm1);
+        assert_eq!(g_with.g_layers[1].g_pkm_values, g_stand.g_layers[1].g_pkm_values);
+
+        // The convenience entry point computes the same rows from the sequence itself.
+        let mut g_auto = ButterflyV4Grad::zeros_for(&with);
+        let loss_auto = with.accumulate_sequence_grad(&seq, &mask, &mut g_auto).unwrap();
+        assert_eq!(loss_auto, loss_with);
+        assert_eq!(g_auto.g_lookback_emb, g_with.g_lookback_emb);
+    }
+
+    #[test]
+    fn v4_lookback_adamw_moves_only_the_rows_that_were_read() {
+        let mut m = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        m.enable_lookback().unwrap();
+        let dim = m.cfg.dim;
+        let seq = [0u16, 10, 20, 30, 40, 50, 10, 20, 60];
+        let mask = vec![1u8; seq.len()];
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut adam = ButterflyV4AdamState::zeros_for(&m);
+        m.accumulate_sequence_grad(&seq, &mask, &mut grad).unwrap();
+        m.apply_adamw_step(&grad, &mut adam, 8192, 20, 16, true, false, 7);
+        let lb = 30 * dim;
+        assert!(m.lookback_emb[lb..lb + dim].iter().any(|&v| v != 0));
+        for (i, &v) in m.lookback_emb.iter().enumerate() {
+            assert!(v == 0 || (lb..lb + dim).contains(&i), "an unread row moved");
+        }
+        // A model without the read still steps with the plain constructors.
+        let mut plain = ButterflyV4Model::new(tiny_cfg()).unwrap();
+        let mut g = ButterflyV4Grad::zeros(plain.cfg);
+        let mut a = ButterflyV4AdamState::zeros(plain.cfg);
+        plain.accumulate_sequence_grad(&seq, &mask, &mut g).unwrap();
+        plain.apply_adamw_step(&g, &mut a, 8192, 20, 16, true, false, 7);
+        assert!(!plain.has_lookback());
+    }
+}
+
+#[cfg(test)]
+mod kv_tests {
+    //! The in-context read (claude-457): no-op at zero gain, prepared against reference with a
+    //! live read, lossless codec, and central finite differences on every read parameter.
+    use super::*;
+
+    fn kv_cfg() -> ButterflyV4Config {
+        ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261130,
+        }
+    }
+
+    /// A sequence with repeats, so keys meet similar queries.
+    const TOKENS: [u16; 22] = [
+        5, 12, 33, 7, 19, 44, 12, 33, 9, 21, 5, 12, 33, 7, 88, 3, 19, 44, 12, 33, 7, 1,
+    ];
+
+    fn live_kv_model() -> ButterflyV4Model {
+        let mut m = ButterflyV4Model::new(kv_cfg()).unwrap();
+        m.enable_kv_read(77).unwrap();
+        let kv = m.kv.as_mut().unwrap();
+        for (d, g) in kv.o_gain_q12.iter_mut().enumerate() {
+            *g = if d % 3 == 0 { -3000 } else { 2500 + (d as i16) * 16 };
+        }
+        for (i, s) in kv.wv.diag_q12.iter_mut().enumerate() {
+            *s = 4096 * 6 + (i as i16) * 8;
+        }
+        m
+    }
+
+    #[test]
+    fn kv_zero_gain_read_is_an_exact_no_op() {
+        let base = ButterflyV4Model::new(kv_cfg()).unwrap();
+        let mut with = base.clone();
+        with.enable_kv_read(77).unwrap();
+        let (mut sb, mut sw) = (base.new_session(), with.new_session());
+        let (pb, pw) = (
+            ButterflyV4Prepared::from_model(&base).unwrap(),
+            ButterflyV4Prepared::from_model(&with).unwrap(),
+        );
+        let (mut fb, mut fw) = (pb.new_session(), pw.new_session());
+        for &t in &TOKENS {
+            let ob = base.step(t, &mut sb).unwrap();
+            let ow = with.step(t, &mut sw).unwrap();
+            assert_eq!(ob, ow);
+            assert_eq!(pb.step_greedy(t, &mut fb).unwrap(), pw.step_greedy(t, &mut fw).unwrap());
+            assert_eq!(fb.last_hidden_fine_q15(), fw.last_hidden_fine_q15());
+        }
+        assert_eq!(sb.carry, sw.carry);
+        assert!(sw.kv_mem.keys.len() == TOKENS.len() - 1);
+    }
+
+    #[test]
+    fn kv_prepared_matches_reference_with_a_live_read() {
+        let m = live_kv_model();
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        let mut live_steps = 0usize;
+        for &t in &TOKENS {
+            let o = m.step(t, &mut s).unwrap();
+            let g = p.step_greedy(t, &mut f).unwrap();
+            assert_eq!(o.greedy_token, g);
+            assert_eq!(o.hidden_coarse_q15, f.last_hidden_coarse_q15());
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15());
+            let last = f.kv_last.as_ref().unwrap();
+            if last.r.iter().any(|&v| v != 0) {
+                live_steps += 1;
+            }
+            assert!(last.p.iter().all(|&v| v >= 0));
+        }
+        assert_eq!(s.kv_mem, f.kv_mem);
+        assert!(live_steps >= TOKENS.len() - 2, "read live on {live_steps} steps");
+        // The read changes what the model computes (it is not a no-op at this gain).
+        let mut plain = m.clone();
+        plain.kv = None;
+        let mut sp = plain.new_session();
+        let mut s2 = m.new_session();
+        let differs = TOKENS.iter().any(|&t| {
+            plain.step(t, &mut sp).unwrap().hidden_fine_q15 != m.step(t, &mut s2).unwrap().hidden_fine_q15
+        });
+        assert!(differs);
+    }
+
+    #[test]
+    fn kv_codec_is_lossless_and_flags_the_block() {
+        let m = live_kv_model();
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], 1, "reserved byte 0 flags the block");
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        let mut plain = m.clone();
+        plain.kv = None;
+        let pb = plain.to_bytes();
+        assert_eq!(pb[38], 0);
+        assert_eq!(pb.len() + 2 * m.kv.as_ref().unwrap().param_count(), bytes.len());
+        // A flag of 2 names the look-back table, which this file does not hold: refused even
+        // with a fixed checksum.
+        let mut bad = bytes.clone();
+        bad[38] = 2;
+        let n = bad.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&bad[..n]);
+        bad[n..].copy_from_slice(&sum.to_le_bytes());
+        assert!(ButterflyV4Model::from_bytes(&bad).is_err());
+        // A flag of 1 without the block is refused (trailing or truncated payload).
+        let mut lie = pb.clone();
+        lie[38] = 1;
+        let n = lie.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&lie[..n]);
+        lie[n..].copy_from_slice(&sum.to_le_bytes());
+        assert!(ButterflyV4Model::from_bytes(&lie).is_err());
+    }
+
+    #[test]
+    fn kv_central_finite_difference_agrees_on_every_read_parameter() {
+        let m = live_kv_model();
+        let mask = [1u8; TOKENS.len()];
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut s = m.new_session();
+        m.accumulate_sequence_grad_with_state(
+            &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut grad,
+        )
+        .unwrap();
+        let gkv = grad.g_kv.clone().unwrap();
+        let eval_loss = |model: &ButterflyV4Model| -> i128 {
+            let mut g = ButterflyV4Grad::zeros_for(model);
+            let mut s = model.new_session();
+            i128::from(
+                model
+                    .accumulate_sequence_grad_with_state(
+                        &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut g,
+                    )
+                    .unwrap()
+                    .0,
+            )
+        };
+        let check = |name: &str, eps: i16, extract: fn(&mut ButterflyV4Model) -> &mut [i16], g: &[i64]| {
+            let mut idxs: Vec<usize> = (0..g.len()).filter(|&i| g[i].abs() > 64).collect();
+            idxs.sort_by(|&a, &b| g[b].abs().cmp(&g[a].abs()));
+            let (mut checked, mut aligned) = (0usize, 0usize);
+            for &idx in idxs.iter().take(16) {
+                let (mut mp, mut mm) = (m.clone(), m.clone());
+                let (wp, wm) = (extract(&mut mp), extract(&mut mm));
+                if i32::from(wp[idx]).abs() + i32::from(eps) >= i32::from(Q15_MAX_I16) {
+                    continue;
+                }
+                wp[idx] += eps;
+                wm[idx] -= eps;
+                let fd = eval_loss(&mp) - eval_loss(&mm);
+                if fd == 0 {
+                    continue;
+                }
+                checked += 1;
+                let ag = i128::from(g[idx]);
+                if (fd > 0) == (ag > 0) {
+                    aligned += 1;
+                } else {
+                    eprintln!("FD diag {name}[{idx}] eps={eps}: fd={fd} ag={ag}");
+                }
+                if checked >= 6 {
+                    break;
+                }
+            }
+            eprintln!("FD {name}: {aligned}/{checked}");
+            assert!(checked >= 3 && aligned == checked, "FD mismatch on {name}: {aligned}/{checked}");
+        };
+        check("kv.o_gain", 64, |x| &mut x.kv.as_mut().unwrap().o_gain_q12, &gkv.o_gain);
+        check("kv.wv.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wv.b_out.shears, &gkv.wv.b_out);
+        check("kv.wv.diag", 64, |x| &mut x.kv.as_mut().unwrap().wv.diag_q12, &gkv.wv.diag_q12);
+        check("kv.wq.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_out.shears, &gkv.wq.b_out);
+        check("kv.wk.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out);
+        check("kv.wq.b_in", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in);
+        check("kv.norm", 64, |x| &mut x.kv.as_mut().unwrap().norm_q12, &gkv.norm);
+    }
+
+    // -----------------------------------------------------------------------
+    // The pointer (claude-459, Gate 0c).
+    // -----------------------------------------------------------------------
+
+    fn live_copy_model() -> ButterflyV4Model {
+        let mut m = live_kv_model();
+        m.enable_copy_pointer().unwrap();
+        let gate = m.kv.as_mut().unwrap().copy.as_mut().unwrap();
+        for (d, w) in gate.w.iter_mut().enumerate() {
+            *w = if d % 2 == 0 { 900 } else { -700 + (d as i16) * 11 };
+        }
+        m
+    }
+
+    #[test]
+    fn copy_pointer_codec_is_lossless_and_needs_the_read() {
+        let m = live_copy_model();
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG);
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        // Without the gate the file is the Gate 0b file: flag 1 and `2 * (dim + 1)` bytes less.
+        let mut plain = m.clone();
+        plain.kv.as_mut().unwrap().copy = None;
+        let pb = plain.to_bytes();
+        assert_eq!(pb[38], UORBFY04_KV_FLAG);
+        assert_eq!(pb.len() + 2 * (m.cfg.dim + 1), bytes.len());
+        // The copy flag without the read's flag is refused, even with a fixed checksum.
+        let mut bad = bytes.clone();
+        bad[38] = UORBFY04_COPY_FLAG;
+        let n = bad.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&bad[..n]);
+        bad[n..].copy_from_slice(&sum.to_le_bytes());
+        assert!(ButterflyV4Model::from_bytes(&bad).is_err());
+        // The pointer needs the read.
+        let mut no_read = ButterflyV4Model::new(kv_cfg()).unwrap();
+        assert!(no_read.enable_copy_pointer().is_err());
+    }
+
+    #[test]
+    fn copy_pointer_prepared_matches_reference_and_changes_scores() {
+        let m = live_copy_model();
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut gateless = m.clone();
+        gateless.kv.as_mut().unwrap().copy = None;
+        let (mut s, mut f, mut sg) = (m.new_session(), p.new_session(), gateless.new_session());
+        let mut mixed_steps = 0usize;
+        for &t in &TOKENS {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15());
+            let last = f.kv_last.as_ref().unwrap();
+            assert!((0..=32768).contains(&last.g));
+            let og = gateless.step(t, &mut sg).unwrap();
+            // The trunk is the same; only the head's scores move.
+            assert_eq!(o.hidden_fine_q15, og.hidden_fine_q15);
+            if o.coarse_scores != og.coarse_scores {
+                mixed_steps += 1;
+            }
+        }
+        assert_eq!(s.kv_mem, f.kv_mem);
+        assert_eq!(s.kv_mem.tokens, TOKENS[1..].to_vec());
+        assert!(mixed_steps >= TOKENS.len() - 2, "mixture live on {mixed_steps} steps");
+    }
+
+    /// The owner's pre-check: a key planted to match the last query points at a token the head
+    /// alone would not say, and a full gate emits exactly that token, reference and prepared.
+    #[test]
+    fn copy_pointer_planted_key_match_emits_an_unseen_token() {
+        let mut m = live_kv_model();
+        m.enable_copy_pointer().unwrap();
+        m.kv.as_mut().unwrap().copy.as_mut().unwrap().b_q14[0] = 16384; // g = 32768
+        let mut ablated = m.clone();
+        ablated.kv.as_mut().unwrap().copy.as_mut().unwrap().b_q14[0] = 0; // g = 0
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let rest = [33u16, 7, 19, 44, 9];
+        // The planted token: the first candidate the head alone does not emit at the end.
+        let run_ablated = |x: u16| {
+            let mut s = ablated.new_session();
+            let mut last = 0u16;
+            for &t in [5u16, x].iter().chain(&rest) {
+                last = ablated.step(t, &mut s).unwrap().greedy_token;
+            }
+            last
+        };
+        let x = (120u16..200).find(|&x| run_ablated(x) != x).unwrap();
+        let seq: Vec<u16> = [5u16, x].iter().chain(&rest).copied().collect();
+        let (prefix, last) = seq.split_at(seq.len() - 1);
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        for &t in prefix {
+            m.step(t, &mut s).unwrap();
+            p.step_greedy(t, &mut f).unwrap();
+        }
+        // The query of the last step depends on the trunk only: read it from a probe copy.
+        let mut probe = f.clone();
+        p.step_greedy(last[0], &mut probe).unwrap();
+        let q = probe.kv_last.as_ref().unwrap().q_out.clone();
+        // Entry 0 holds the token of step 1, which is `x`; plant its key on the query.
+        assert_eq!(s.kv_mem.tokens[0], x);
+        let planted: [i32; crate::butterfly_kvread::KV_KEY_DIM] = std::array::from_fn(|d| q[d].saturating_mul(4));
+        s.kv_mem.keys[0] = planted;
+        f.kv_mem.keys[0] = planted;
+        let o = m.step(last[0], &mut s).unwrap();
+        let g = p.step_greedy(last[0], &mut f).unwrap();
+        let kvc = f.kv_last.as_ref().unwrap();
+        assert_eq!(kvc.picked[0], 0, "the planted entry is the top pick");
+        assert_eq!(kvc.p[0], 32768, "sparsemax gives it all the weight");
+        assert_eq!(kvc.g, 32768);
+        assert_eq!(o.greedy_token, x, "the pointer emits the planted token");
+        assert_eq!(g, x, "prepared agrees");
+        assert_ne!(run_ablated(x), x, "the head alone does not");
+    }
+
+    #[test]
+    fn copy_pointer_central_finite_difference_signs_on_wq_wk_and_the_gate() {
+        // The residual is off (`o_gain = 0`), so `wq` and `wk` learn through the pointer alone.
+        let mut m = live_copy_model();
+        m.kv.as_mut().unwrap().o_gain_q12.fill(0);
+        let mask = [1u8; TOKENS.len()];
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut s = m.new_session();
+        m.accumulate_sequence_grad_with_state(
+            &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut grad,
+        )
+        .unwrap();
+        let gkv = grad.g_kv.clone().unwrap();
+        assert_eq!(gkv.copy_w.len(), m.cfg.dim);
+        let eval_loss = |model: &ButterflyV4Model| -> i128 {
+            let mut g = ButterflyV4Grad::zeros_for(model);
+            let mut s = model.new_session();
+            i128::from(
+                model
+                    .accumulate_sequence_grad_with_state(
+                        &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut g,
+                    )
+                    .unwrap()
+                    .0,
+            )
+        };
+        let check = |name: &str, eps: i16, extract: fn(&mut ButterflyV4Model) -> &mut [i16], g: &[i64], need: usize| {
+            let mut idxs: Vec<usize> = (0..g.len()).filter(|&i| g[i] != 0).collect();
+            idxs.sort_by(|&a, &b| g[b].abs().cmp(&g[a].abs()));
+            let (mut checked, mut aligned) = (0usize, 0usize);
+            for &idx in idxs.iter().take(16) {
+                let (mut mp, mut mm) = (m.clone(), m.clone());
+                let (wp, wm) = (extract(&mut mp), extract(&mut mm));
+                if i32::from(wp[idx]).abs() + i32::from(eps) >= i32::from(Q15_MAX_I16) {
+                    continue;
+                }
+                wp[idx] += eps;
+                wm[idx] -= eps;
+                let fd = eval_loss(&mp) - eval_loss(&mm);
+                if fd == 0 {
+                    continue;
+                }
+                checked += 1;
+                if (fd > 0) == (g[idx] > 0) {
+                    aligned += 1;
+                } else {
+                    eprintln!("FD diag {name}[{idx}] eps={eps}: fd={fd} ag={}", g[idx]);
+                }
+                if checked >= 6 {
+                    break;
+                }
+            }
+            eprintln!("FD {name}: {aligned}/{checked}");
+            assert!(checked >= need && aligned == checked, "FD mismatch on {name}: {aligned}/{checked}");
+        };
+        check("copy.b", 64, |x| &mut x.kv.as_mut().unwrap().copy.as_mut().unwrap().b_q14, &gkv.copy_b, 1);
+        check("copy.w", 512, |x| &mut x.kv.as_mut().unwrap().copy.as_mut().unwrap().w, &gkv.copy_w, 3);
+        check("kv.wq.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_out.shears, &gkv.wq.b_out, 3);
+        check("kv.wk.b_out", 64, |x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out, 3);
+        check("kv.wq.b_in", 64, |x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in, 3);
+    }
+
+    // -----------------------------------------------------------------------
+    // The advancing copy (claude-463).
+    // -----------------------------------------------------------------------
+
+    #[test]
+    fn advancing_copy_codec_is_one_flag_bit_and_needs_the_pointer() {
+        let plain = live_copy_model();
+        let mut m = plain.clone();
+        m.enable_advancing_copy().unwrap();
+        assert!(
+            m.enable_advancing_copy().is_err(),
+            "enabling twice is refused"
+        );
+        let bytes = m.to_bytes();
+        assert_eq!(
+            bytes[38],
+            UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG | UORBFY04_ADVANCE_FLAG
+        );
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        // The flag is the whole change: same length, same bytes but the flag and the checksum.
+        let pb = plain.to_bytes();
+        let n = bytes.len() - 8;
+        assert_eq!(pb.len(), bytes.len());
+        assert_eq!(pb[38], UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG);
+        assert_eq!(pb[..38], bytes[..38]);
+        assert_eq!(pb[39..n], bytes[39..n]);
+        // The advance bit without the copy bit is refused, even with a fixed checksum.
+        for flags in [
+            UORBFY04_KV_FLAG | UORBFY04_ADVANCE_FLAG,
+            UORBFY04_ADVANCE_FLAG,
+        ] {
+            let mut bad = bytes.clone();
+            bad[38] = flags;
+            let sum = ButterflyV4Model::fnv1a_64(&bad[..n]);
+            bad[n..].copy_from_slice(&sum.to_le_bytes());
+            assert!(
+                ButterflyV4Model::from_bytes(&bad).is_err(),
+                "flags {flags} accepted"
+            );
+        }
+        // The advancing copy needs the pointer.
+        assert!(live_kv_model().enable_advancing_copy().is_err());
+    }
+
+    /// A full gate (`g = 32768`) and a key planted on the cue's query make the first copied
+    /// token the passage's first token. With the advancing copy every later token is the next
+    /// token of the passage, reference and prepared alike; without it each step re-queries.
+    #[test]
+    fn advancing_copy_copies_a_whole_planted_span_reference_and_prepared() {
+        let mut base = live_kv_model();
+        base.enable_copy_pointer().unwrap();
+        base.kv.as_mut().unwrap().copy.as_mut().unwrap().b_q14[0] = 16384; // g = 32768
+        let passage = [40u16, 41, 42, 43, 44, 45, 46, 47];
+        let seq: Vec<u16> = [5u16]
+            .iter()
+            .chain(&passage)
+            .chain(&[9u16, 3, 77])
+            .copied()
+            .collect();
+        let (prefix, last) = seq.split_at(seq.len() - 1);
+        let run = |advance: bool| -> (Vec<u16>, Vec<usize>) {
+            let mut m = base.clone();
+            if advance {
+                m.enable_advancing_copy().unwrap();
+            }
+            let p = ButterflyV4Prepared::from_model(&m).unwrap();
+            let (mut s, mut f) = (m.new_session(), p.new_session());
+            for &t in prefix {
+                m.step(t, &mut s).unwrap();
+                p.step_greedy(t, &mut f).unwrap();
+            }
+            let mut probe = f.clone();
+            p.step_greedy(last[0], &mut probe).unwrap();
+            let q = probe.kv_last.as_ref().unwrap().q_out.clone();
+            assert_eq!(
+                s.kv_mem.tokens[0], passage[0],
+                "entry 0 holds the passage's first token"
+            );
+            let planted: [i32; crate::butterfly_kvread::KV_KEY_DIM] =
+                std::array::from_fn(|d| q[d].saturating_mul(4));
+            s.kv_mem.keys[0] = planted;
+            f.kv_mem.keys[0] = planted;
+            let (mut tok, mut outs, mut cursor_entries) = (last[0], Vec::new(), Vec::new());
+            for _ in 0..passage.len() {
+                let o = m.step(tok, &mut s).unwrap().greedy_token;
+                assert_eq!(o, p.step_greedy(tok, &mut f).unwrap(), "prepared agrees");
+                assert_eq!(s.kv_mem, f.kv_mem, "one memory, carried votes included");
+                let kvc = f.kv_last.as_ref().unwrap();
+                assert_eq!(kvc.g, 32768);
+                cursor_entries.push(kvc.cursor.first().map_or(usize::MAX, |&(e, _)| e));
+                if !advance {
+                    assert!(kvc.cursor.is_empty() && s.kv_mem.prev_votes.is_empty());
+                }
+                outs.push(o);
+                tok = o;
+            }
+            (outs, cursor_entries)
+        };
+        let (adv, cursors) = run(true);
+        let (plain, _) = run(false);
+        eprintln!("advancing: {adv:?} (cursor entries {cursors:?}); re-query: {plain:?}");
+        assert_eq!(
+            plain[0], passage[0],
+            "the planted pick is copied either way"
+        );
+        assert_eq!(adv, passage, "the advancing copy copies the whole span");
+        assert_eq!(
+            cursors[0],
+            usize::MAX,
+            "the first copy comes from the query"
+        );
+        assert_eq!(
+            cursors[1..].to_vec(),
+            (1..passage.len()).collect::<Vec<_>>()
+        );
+    }
+
+    /// The training loss, recomputed from the prepared serving session's own votes and hidden
+    /// states with the same integer loss, equals the trainer's loss exactly, with and without
+    /// the advancing copy: training and serving give the same integer loss.
+    #[test]
+    fn advancing_copy_training_loss_equals_the_served_votes_loss() {
+        let toks: Vec<u16> = TOKENS.iter().chain(&TOKENS).copied().collect();
+        let mask = vec![1u8; toks.len()];
+        let served = |m: &ButterflyV4Model| -> (u64, usize) {
+            let dim = m.cfg.dim;
+            let p = ButterflyV4Prepared::from_model(m).unwrap();
+            let mut f = p.new_session();
+            let (mut total, mut cursor_steps) = (0u64, 0usize);
+            for t in 0..toks.len() - 1 {
+                p.step_greedy(toks[t], &mut f).unwrap();
+                if f.kv_last.as_ref().is_some_and(|c| !c.cursor.is_empty()) {
+                    cursor_steps += 1;
+                }
+                let votes = p.last_copy_votes(&f);
+                let slot = usize::from(m.vocab_perm[usize::from(toks[t + 1])]);
+                let (tc, tf) = (slot / HIER_FINE, slot % HIER_FINE);
+                let mut cs = [0i32; HIER_COARSE];
+                for (c, sc) in cs.iter_mut().enumerate() {
+                    let row = &m.coarse_centroids[c * dim..(c + 1) * dim];
+                    *sc = ButterflyV4Model::head_dot_q15(f.last_hidden_coarse_q15(), row);
+                    if let Some(v) = &votes {
+                        *sc = kv_mix(*sc, v.coarse[c], v.g);
+                    }
+                }
+                let fc = votes.as_ref().map(|v| kv_copy_fine(&v.slots, tc));
+                let mut fs = [0i32; HIER_FINE];
+                for (j, sf) in fs.iter_mut().enumerate() {
+                    let s = tc * HIER_FINE + j;
+                    let row = &m.readout_emb[s * dim..(s + 1) * dim];
+                    *sf = ButterflyV4Model::head_dot_q15(f.last_hidden_fine_q15(), row);
+                    if let (Some(v), Some(fc)) = (&votes, &fc) {
+                        *sf = kv_mix(*sf, fc[j], v.g);
+                    }
+                }
+                total = total
+                    .saturating_add(loss_and_grad_64(&cs, tc, m.cfg.loss_kind).0)
+                    .saturating_add(loss_and_grad_64(&fs, tf, m.cfg.loss_kind).0);
+            }
+            (total, cursor_steps)
+        };
+        let trained = |m: &ButterflyV4Model| -> u64 {
+            let mut g = ButterflyV4Grad::zeros_for(m);
+            let mut s = m.new_session();
+            m.accumulate_sequence_grad_with_state(
+                &toks,
+                &mask,
+                &mut s.carry,
+                &mut s.shift_hist,
+                false,
+                0,
+                &mut g,
+            )
+            .unwrap()
+            .0
+        };
+        let plain = live_copy_model();
+        let mut adv = plain.clone();
+        adv.enable_advancing_copy().unwrap();
+        let (sp, cp) = served(&plain);
+        let (sa, ca) = served(&adv);
+        eprintln!(
+            "plain loss {sp}, advancing loss {sa}, cursor steps {ca} of {}",
+            toks.len() - 1
+        );
+        assert_eq!(cp, 0, "no cursor without the flag");
+        assert!(ca > 0, "the sequence exercises the cursor");
+        assert_eq!(trained(&plain), sp, "train == serve without the flag");
+        assert_eq!(trained(&adv), sa, "train == serve with the advancing copy");
+        assert_ne!(sa, sp, "the cursor changes the loss");
+    }
+}

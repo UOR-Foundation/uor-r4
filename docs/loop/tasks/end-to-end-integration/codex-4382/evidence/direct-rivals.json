@@ -1,0 +1,30 @@
+{
+  "rows": 178,
+  "routes": {
+    "abstain": 1,
+    "direct": 161,
+    "whole_token_emission": 16
+  },
+  "direct": 161,
+  "occurrences_touching_annotated_passages": 108653,
+  "direct_full_copy_in_window": 2,
+  "direct_rival_occurrences": 826,
+  "direct_rivals_touching_passage_bytes": 554,
+  "direct_rivals_elsewhere_in_passage_turn": 194,
+  "direct_rows_with_same_first_id_elsewhere": 126,
+  "direct_rows_with_full_reply_at_wrong_address": 3,
+  "shortest_unique_gold_prefix_ids_across_all_content": {
+    "1": 35,
+    "11": 1,
+    "2": 65,
+    "26": 1,
+    "3": 10,
+    "4": 11,
+    "5": 12,
+    "6": 17,
+    "7": 4,
+    "8": 1,
+    "9": 1,
+    "ambiguous_through_end": 3
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "originals_matched": 4,
+  "originals": [
+    {
+      "pair": 33,
+      "side": "A",
+      "prior_row_id": 1,
+      "prefix_u16le_sha256": "5ccb0636180caa37ed6f22ebff4ba8ea6bedeb6b8003b3b7c5b85ab764889c06",
+      "coarse_words_matched": 64,
+      "elected_fine_words_matched": 64,
+      "elected_coarse_cell": 0,
+      "elected_fine_slot": 0,
+      "actual_opening_id": 223
+    },
+    {
+      "pair": 33,
+      "side": "B",
+      "prior_row_id": 2,
+      "prefix_u16le_sha256": "767429c74486c0718a5e0eb10fccfc8871e7f95846db286763bf2b7e62a2f540",
+      "coarse_words_matched": 64,
+      "elected_fine_words_matched": 64,
+      "elected_coarse_cell": 3,
+      "elected_fine_slot": 14,
+      "actual_opening_id": 287
+    },
+    {
+      "pair": 120,
+      "side": "A",
+      "prior_row_id": 3,
+      "prefix_u16le_sha256": "381bbe24412f9bddefcd572a8081406dcfc8b3d8860038a88647bcfa150da755",
+      "coarse_words_matched": 64,
+      "elected_fine_words_matched": 64,
+      "elected_coarse_cell": 0,
+      "elected_fine_slot": 0,
+      "actual_opening_id": 223
+    },
+    {
+      "pair": 120,
+      "side": "B",
+      "prior_row_id": 4,
+      "prefix_u16le_sha256": "38e9ec9ed00df874400059c48b639e0500246e69f9bf82a109bd34423315ac7d",
+      "coarse_words_matched": 64,
+      "elected_fine_words_matched": 64,
+      "elected_coarse_cell": 3,
+      "elected_fine_slot": 14,
+      "actual_opening_id": 287
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "rows": 294,
+  "pairs": 147,
+  "supported": 234,
+  "no_source_without_canonical_reply": 60,
+  "correct_first_id_given_exact_start": 212,
+  "exact_reference_body_given_gold_span": 212,
+  "reference_body_needs_single_leading_id": 22,
+  "multiple_user_sites_with_same_source_first_id": 0,
+  "multiple_user_sites_with_same_whole_span": 0,
+  "two_supported_pairs": 87,
+  "different_reference_first_ids": 87,
+  "both_first_ids_correct_given_exact_starts": 72,
+  "both_reference_bodies_exact_given_spans": 72
+}

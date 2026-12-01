@@ -1,0 +1,25 @@
+{
+  "schema": "uor-r4.question-span-client-parity/1",
+  "stage": "/mnt/plexpool/uor-r4-corpus/runs/private-question-span-client-parity.first",
+  "members_sha256": "15b0db45f66d23aed88de0462561eed9dfc5f8a30f5cd6177f8b2ac4d72b7455",
+  "restored_executable_sha256": "0b9a76d9b1fd0fd1856f10f72bd38d1b2bce807c580f60af55dbfa1e368336b5",
+  "device_inputs_sha256": "1ab4283b551142c2a97a2df9b7743f73791233be4e6e3d99b7ec7c66ad89909b",
+  "device_results_sha256": "124e771cb4b7c2e5a0dbc263854212820db4de2c22cd9ad9bddc5e7181849275",
+  "attachments": {
+    "aligned": "0b12307221686e9a2317056f918ed0191d5fecc3f5b3b96f9e6e49be09d07e32",
+    "permuted": "e92b86f9c4fcb3d7245cd0fbc5267cdc654e304ee55417dacf60c299c9c6fee2",
+    "zero": "33d9d46facb374fcf3998201c5f8f720690cf8e8be1438da53548b7f480465bd"
+  },
+  "arms": 3,
+  "train_rows_per_arm": 288,
+  "fixture_rows_per_arm": 4,
+  "train_score_words_per_arm": 47742,
+  "fixture_score_words_per_arm": 850,
+  "exact_score_words": 145776,
+  "all_original_candidate_addresses_and_keys_equal": true,
+  "all_no_read_scores_and_selected_spans_equal": true,
+  "host_lib_passed": 88,
+  "host_cli_passed": 5,
+  "incumbent_cursor_raw_records_passed": 14,
+  "planted_cursor_corruptions_rejected": 5
+}

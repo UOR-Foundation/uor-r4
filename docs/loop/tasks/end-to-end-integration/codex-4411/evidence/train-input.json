@@ -1,0 +1,25 @@
+{
+  "schema": "uor-r4.4411-train-input-receipt/1",
+  "source_sha256": "b64ccfdf68a2440b86908b7f6de7fa2218f953a5a5f61a1f1669fb59f80254a0",
+  "source_members_sha256": "8094bd760c89db9a423fa0d9c3298f01f09483eb52ad3319e0fe9e75293879fc",
+  "packet_members_sha256": "e0981a016038053231a5818f27d6ac5c3b354c470d0435fe0e43041f30b6a9a1",
+  "builder_sha256": "74fb2d59a88d12fb028b4af25e87872ac0ab5e6048988d0e4de312c65945f8e4",
+  "independent_matched_receipt_sha256": "e8ceb4ef4cc0cbdf0574b14876da558a05ab74a95a7430c1ed63a5e328cfd198",
+  "independent_verifier_sha256": "dd49657ab1e86b664b7cc0bf2292093dc1e10aee5c407c9da24ab5e1e4909a80",
+  "packet_members_reproduced_byte_for_byte": true,
+  "group_count": 24,
+  "early_late_edits": [
+    12,
+    12
+  ],
+  "maximum_complete_ids": 480,
+  "maximum_prompt_ids": 465,
+  "maximum_response_ids": 15,
+  "matched_exposure": {
+    "groups": 24,
+    "lanes": 96,
+    "supervised_original_ids": 654,
+    "natural_eos": 96,
+    "same_prompt_identities_and_exact_complete_target_exchange": true
+  }
+}

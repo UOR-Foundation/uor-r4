@@ -1,0 +1,27 @@
+{
+  "schema": "uor-r4.4391-hf-aggregate-restore/1",
+  "disposition": "complete",
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261129-v4-paired-contrast-4391/aggregate-13384ebdc1d0719d3b8c0027e1417a14165e27ee33a812cd61a6107f92bbe897.tar.zst",
+  "archive_sha256": "13384ebdc1d0719d3b8c0027e1417a14165e27ee33a812cd61a6107f92bbe897",
+  "members_sha256": "c3cf115001c055b4db5bdf2abb3590008e93f37c5d2bdc28e107238d05358565",
+  "members": 2,
+  "bytes": 1286,
+  "wick_prepared": "/mnt/plexpool/uor-r4-corpus/runs/codex-4391-paired-contrast.RL5Usdhj/private-custody/aggregate.jmljSpv5",
+  "wick_full": {
+    "schema": "uor-r4.4391-local-archive/1",
+    "disposition": "complete",
+    "archive_sha256": "2b3a17d69b58659f5ac4bf8e6e8d8fa2a3095bcfcc4561abb5f0af39ab0089a4",
+    "members_sha256": "1c82f139804c7ca73de0ce8f7509114547318e5dc679bab017e13c27011334d8",
+    "members": 64,
+    "bytes": 56066198,
+    "wick": "/mnt/plexpool/uor-r4-corpus/runs/codex-4391-paired-contrast.RL5Usdhj/private-custody/pack.5HUt8xv8",
+    "wick_raw_return": "/mnt/plexpool/uor-r4-corpus/runs/codex-4391-paired-contrast.RL5Usdhj/rental-readback.FUbaFKUM",
+    "local_readback": true
+  },
+  "revision": "a56fef7820896b10f9157e7665204abe454d77fa",
+  "repository_private": true,
+  "forced_readback": true,
+  "local_readback": true,
+  "wick_hf_publication": "/mnt/plexpool/uor-r4-corpus/runs/codex-4391-paired-contrast.RL5Usdhj/private-custody/aggregate.jmljSpv5/publication.qG8j5KWw"
+}

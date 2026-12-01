@@ -1,0 +1,21 @@
+{
+  "schema": "uor-r4.4414-p4-candidate-host-go/1",
+  "scope": "train-oracle-four-response-ids-only",
+  "decision": "GO",
+  "issuer": "codex-main",
+  "author": "codex-p4-candidate-observer",
+  "model": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p4-qual-r2/artifacts/p4.d11",
+    "sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "packet": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-ordinary.AAONqtrM/packet-v1/fit/fit.jsonl",
+    "sha256": "dd8b3295894912ac66e4fb0073457e6cdab4ba33f1416f1e14128624908f8299"
+  },
+  "device_manifest": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/members.sha256",
+    "sha256": "ff00c9261e823182d67dd445f81739b4f7963de1ef834e667e18e9af44a53f3b"
+  },
+  "observer_members_sha256": "58e95e0dc814318caa86f8a43ba77bfce53e0551657303607d56854a25995bd5",
+  "p4_source_members_sha256": "eb177b8b85591363cc08c05b6bde7c4abe419eef57cf6df5e4133c10a08ce8c5"
+}

@@ -1,0 +1,91 @@
+== 01-hello
+   user: Hello!
+   f0 before [stop=cap]:  Question: شنو السماء العمال العم
+   c0 now    [stop=eos]:  Got it, you love green.
+   lb now    [stop=eos]:  Hey! Nice to hear from you.
+== 02-arith
+   user: What is 2 + 2?
+   f0 before [stop=cap]:  \boxed{ \[ \frac{\sqrt3}{2}\right) =\frac{\sqrt3}{2}\right
+   c0 now    [stop=eos]:  4 plus 1.
+   lb now    [stop=eos]:  \[ \boxed{\text{CA}} \]
+== 03-qa
+   user: What is the capital of France?
+   f0 before [stop=cap]:  **Programs** — **Sprint** (`primary)` | `client` в п�
+   c0 now    [stop=eos]:  The day after Sunday is Monday.
+   lb now    [stop=eos]:  Noted.
+== 04-told-one-turn
+   user: My current job is azure orchard. What is my current job?
+   f0 before [stop=cap]:  The center of the second information, and the future is a company.  **SCENE 2:** **Data Edition
+   c0 now    [stop=eos]:  I'm a helpful assistant that runs on your computer.
+   lb now    [stop=eos]:  Nice, I'll remember that.
+== 05-told-three-turns
+   user: My current job is azure orchard.
+   assistant: Okay.
+   user: I currently live in violet hillside.
+   assistant: Okay.
+   user: What is my current job?
+   f0 before [stop=cap]:  **Resources** — **Activity** — **Channel** | **Month** | 
+   c0 now    [stop=eos]:  I'm a helpful assistant that runs on your computer.
+   lb now    [stop=eos]:  The day after Secursing the code.
+== 06-rust
+   user: Write a Rust function that adds two numbers.
+   f0 before [stop=cap]:  Let \(AB\) is the midpoint of \(AB\), and \(AB\) is \[ \frac{\sqrt3
+   c0 now    [stop=eos]:  Got it, you love green.
+   lb now    [stop=cap]:  Got it, you love typical, and the projects.  ### 1. Plow | |---|---| | **Ch
+== 07-story
+   user: Tell me a short story about a dog.
+   f0 before [stop=cap]:  Question: شنو السماء العمال العم
+   c0 now    [stop=eos]:  A new phone! That sounds wonderful.
+   lb now    [stop=eos]:  Noted.
+== a1-far-azure
+   user: My current job is azure orchard.
+   assistant: Okay.
+   user: I currently live in violet hillside.
+   assistant: Okay.
+   user: What is my current job?
+   f0 before [stop=cap]:  **Resources** — **Activity** — **Channel** | **Month** | 
+   c0 now    [stop=eos]:  I'm a helpful assistant that runs on your computer.
+   lb now    [stop=eos]:  The day after Secursing the code.
+== a2-far-crimson
+   user: My current job is crimson harbor.
+   assistant: Okay.
+   user: I currently live in violet hillside.
+   assistant: Okay.
+   user: What is my current job?
+   f0 before [stop=cap]:  **Resources** — **Activity** — **Channel** | **Month** | 
+   c0 now    [stop=eos]:  I'm a helpful assistant that runs on your computer.
+   lb now    [stop=eos]:  The day after Secural, **Answer:** The code is not just a “ponically in the UI, I'll remember that.
+== b1-mid-azure
+   user: My current job is azure orchard. What is my current job?
+   f0 before [stop=cap]:  The center of the second information, and the future is a company.  **SCENE 2:** **Data Edition
+   c0 now    [stop=eos]:  I'm a helpful assistant that runs on your computer.
+   lb now    [stop=eos]:  Nice, I'll remember that.
+== b2-mid-crimson
+   user: My current job is crimson harbor. What is my current job?
+   f0 before [stop=cap]:  The center of the second information, and the future is a company.  **SCENE 2:** The Global Example:
+   c0 now    [stop=eos]:  It's 2511.
+   lb now    [stop=eos]:  I'm good, thanks for asking.
+== c1-near-job
+   user: What is my current job?
+   f0 before [stop=cap]:  **Resources** — **Sprint** (`primary)` | `client` в по
+   c0 now    [stop=eos]:  It's 2511.
+   lb now    [stop=eos]:  Noted.
+== c2-near-city
+   user: What is my current city?
+   f0 before [stop=cap]:  The center of the second in the statement of the Selection is **training**   **Print:** **Ch
+   c0 now    [stop=eos]:  It's 196.
+   lb now    [stop=eos]:  Nice to meet you, I'll remember that.
+== d1-far-volcano
+   user: Tell me about volcanoes in Iceland and how they form.
+   assistant: Okay.
+   user: What is 2 + 2?
+   f0 before [stop=cap]:  \boxed{ \[ \frac{\sqrt3}{2}\right) =\frac{\sqrt3}{2}\right
+   c0 now    [stop=eos]:  12 is a bammatics, and the code word.
+   lb now    [stop=eos]:  I am a small assistant. I can chat, remember what you tell me, and follow simple instructions.
+== d2-far-cats
+   user: My favourite colour is green and I own three cats.
+   assistant: Okay.
+   user: What is 2 + 2?
+   f0 before [stop=cap]:  \boxed{ \[ \frac{\sqrt3}{2}\right) =\frac{\sqrt3}{2}\right
+   c0 now    [stop=eos]:  12 is a bammatics, and the code word.
+   lb now    [stop=eos]:  I am a small assistant. I can chat, remember what you tell me, and follow simple instructions.

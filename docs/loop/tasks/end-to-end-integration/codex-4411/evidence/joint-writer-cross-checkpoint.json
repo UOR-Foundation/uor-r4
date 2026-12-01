@@ -1,0 +1,175 @@
+{
+  "joint_opening_misses": 38,
+  "joint_opening_missed_unique_ids": [
+    265,
+    287,
+    363,
+    379,
+    439,
+    598,
+    682,
+    772,
+    939,
+    1155,
+    1419,
+    1534,
+    1752,
+    1823,
+    2237,
+    3839
+  ],
+  "controls": [
+    {
+      "arm": "frozen",
+      "observed_unique_opening_ids": [
+        223,
+        287,
+        310,
+        318,
+        363,
+        439,
+        459,
+        534,
+        1155,
+        1180,
+        2727,
+        3184
+      ],
+      "observed_opening_id_count": 12,
+      "at_opening": {
+        "covered_joint_misses": 8,
+        "covered_ids": [
+          287,
+          363,
+          439,
+          1155
+        ]
+      },
+      "at_any_response_position": {
+        "covered_joint_misses": 22,
+        "covered_ids": [
+          265,
+          287,
+          363,
+          379,
+          439,
+          598,
+          772,
+          1155,
+          2237
+        ]
+      },
+      "same_prompt_at_opening": 1,
+      "same_prompt_at_any_response_position": 1
+    },
+    {
+      "arm": "write",
+      "observed_unique_opening_ids": [
+        223,
+        287,
+        1180,
+        2727
+      ],
+      "observed_opening_id_count": 4,
+      "at_opening": {
+        "covered_joint_misses": 2,
+        "covered_ids": [
+          287
+        ]
+      },
+      "at_any_response_position": {
+        "covered_joint_misses": 8,
+        "covered_ids": [
+          265,
+          287,
+          772
+        ]
+      },
+      "same_prompt_at_opening": 0,
+      "same_prompt_at_any_response_position": 1
+    },
+    {
+      "arm": "query",
+      "observed_unique_opening_ids": [
+        223,
+        287,
+        2727
+      ],
+      "observed_opening_id_count": 3,
+      "at_opening": {
+        "covered_joint_misses": 2,
+        "covered_ids": [
+          287
+        ]
+      },
+      "at_any_response_position": {
+        "covered_joint_misses": 2,
+        "covered_ids": [
+          287
+        ]
+      },
+      "same_prompt_at_opening": 0,
+      "same_prompt_at_any_response_position": 0
+    }
+  ],
+  "union": {
+    "at_opening": {
+      "covered_joint_misses": 8,
+      "covered_ids": [
+        287,
+        363,
+        439,
+        1155
+      ]
+    },
+    "at_any_response_position": {
+      "covered_joint_misses": 22,
+      "covered_ids": [
+        265,
+        287,
+        363,
+        379,
+        439,
+        598,
+        772,
+        1155,
+        2237
+      ]
+    }
+  },
+  "protected_readout_artifact_bytes_identical": true,
+  "layer4_changed_words": {
+    "frozen": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "joint": [
+      1022,
+      4096,
+      1024,
+      5118,
+      1022,
+      4096
+    ],
+    "write": [
+      1020,
+      4095,
+      1023,
+      5120,
+      0,
+      0
+    ],
+    "query": [
+      0,
+      0,
+      0,
+      0,
+      1022,
+      4095
+    ]
+  }
+}

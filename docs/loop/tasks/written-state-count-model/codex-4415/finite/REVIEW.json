@@ -1,0 +1,39 @@
+{
+  "schema": "uor-r4.4415-frequency-finite-fit-receipt/1",
+  "signed_by": "codex/panel4410",
+  "utc": "2026-11-29T19:46:48+00:00",
+  "disposition": "FIT_FOR_EXACT_SYNTHETIC_SCOPE",
+  "fit": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-finite-fit-review.ahcqRS3v/FIT.json",
+    "sha256": "71b1300e7291883768913964bb5d48bce1720f08a56b763c246d676aa3155ff5"
+  },
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-finite-release.JGEyXy3Z/GO.json",
+    "sha256": "e6a2a3f25f4c34066d537ee4af6205cf750bdd0d8965143fcadab972d8669338"
+  },
+  "members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-finite-v2.kXLpehfx/members.sha256",
+    "sha256": "20f70a8074c0c96ee6e53608383276a1e8458271a00562abb6fe43963056d791"
+  },
+  "finite_order_sha256": "fe4a5a9a913b28543f38250dd3eb58cdafff9601b3ae984cc114c08533265d79",
+  "finite_sheet_sha256": "b39044c9cde03ee1cbbdc8c45d23699c55fd1f8deb4728ab30a33a16fd130362",
+  "binary_sha256": "306697f3caf66096f6684586137449c4a4e8e10349d8c71067bae18320cec3b6",
+  "host_replay_sha256": "408f533292488fa2f5a73c5f1e9d7aa6ffd3deb3b28d281c61d8fdb667da3e94",
+  "gpu_identity_receipt": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4414-p4-run-K74RhyGS/gpu-identity.json",
+    "sha256": "b0d42a44eac2b0c57666e10786386dd1ab6fa485fff4e58d4ef6f9f88976d0ea",
+    "uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41"
+  },
+  "fresh_output_at_review": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-finite-run-JGEyXy3Z",
+  "lease": "/tmp/uor-r4-wick-gpu0.lock",
+  "device_launched_or_leased_by_reviewer": false,
+  "model_train_or_held_opened_by_reviewer": false,
+  "prior_work_disclosure": "Reviewer authored the existing pinned Rust host comparator specification. Reviewer did not author the reviewed finite bridge, independent SM89 AOT adapter/cubins or issue GO.",
+  "evidence": [
+    "Exact released and copied rebuilt host outputs agree.",
+    "Four independent AOT host tests pass, including 180180 raw C++/Rust address field comparisons.",
+    "Corrected paired 289, identical 288, common-prior disabled and active BOS/EOS controls reviewed.",
+    "Atomic overflow, pooled collision, raw elections, full candidate fields, rank/ties and EOS/cap check the prospective sheet.",
+    "Corrected binary refuses missing release before device work. Execution, live identity and physical parity remain unmeasured."
+  ]
+}

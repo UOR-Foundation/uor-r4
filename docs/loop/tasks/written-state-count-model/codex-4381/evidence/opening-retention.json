@@ -1,0 +1,12 @@
+{
+  "rows": 178,
+  "classes": {
+    "both_correct": 22,
+    "lost_after_retention": 156
+  },
+  "unpruned_orders": {
+    "64": 178
+  },
+  "served_pairs": 0,
+  "unpruned_pairs": 89
+}

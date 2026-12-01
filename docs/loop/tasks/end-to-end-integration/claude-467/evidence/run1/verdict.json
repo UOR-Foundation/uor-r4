@@ -1,0 +1,55 @@
+{
+  "P_exact": {
+    "before_c466": 0,
+    "adv": 7,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "before_c466": 0,
+    "adv": 8,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "before_c466": 85,
+    "adv": 121,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "before_c466": 0,
+    "adv": 22,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "before_c466": 0,
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_role_swapped_complete": {
+    "before_c466": 79,
+    "adv": 33,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "ablation_drop": {
+    "P": 7,
+    "Q": 8,
+    "m2": 121,
+    "m2_pairs": 22
+  },
+  "role_drop": {
+    "adv": 88,
+    "before_c466": 6
+  },
+  "SELECTS": true,
+  "M2_bar_52_pairs": false,
+  "NEAR_ZERO_run_separation_diagnostic": false,
+  "H1_prose": false,
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending"
+}

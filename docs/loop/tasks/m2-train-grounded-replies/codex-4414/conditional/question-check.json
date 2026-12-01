@@ -1,0 +1,44 @@
+[
+  {
+    "arm": "frozen",
+    "same_passage_and_prefix_pairs": 3,
+    "identical_winners": 3,
+    "both_requested_digits_win": 0,
+    "all_outputs_compatible_with_ignoring_question": true
+  },
+  {
+    "arm": "geometry-441400",
+    "same_passage_and_prefix_pairs": 3,
+    "identical_winners": 1,
+    "both_requested_digits_win": 1,
+    "all_outputs_compatible_with_ignoring_question": false
+  },
+  {
+    "arm": "geometry-441401",
+    "same_passage_and_prefix_pairs": 3,
+    "identical_winners": 1,
+    "both_requested_digits_win": 0,
+    "all_outputs_compatible_with_ignoring_question": false
+  },
+  {
+    "arm": "ordered-441400",
+    "same_passage_and_prefix_pairs": 3,
+    "identical_winners": 0,
+    "both_requested_digits_win": 1,
+    "all_outputs_compatible_with_ignoring_question": false
+  },
+  {
+    "arm": "ordered-441401",
+    "same_passage_and_prefix_pairs": 3,
+    "identical_winners": 0,
+    "both_requested_digits_win": 1,
+    "all_outputs_compatible_with_ignoring_question": false
+  },
+  {
+    "arm": "zero",
+    "same_passage_and_prefix_pairs": 3,
+    "identical_winners": 3,
+    "both_requested_digits_win": 0,
+    "all_outputs_compatible_with_ignoring_question": true
+  }
+]

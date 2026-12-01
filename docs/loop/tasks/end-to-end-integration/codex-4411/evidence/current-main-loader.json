@@ -1,0 +1,11 @@
+{
+  "main": "2faf1f6ef1a5a5a98a3dfae860b94669b2381b11",
+  "cli_sha256": "f9004ddc0feee25ecca36f61c1bd352108f10f337b2a45f8ab1ed6b4b74bd7d0",
+  "model_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "synthetic_messages_sha256": "0e53616677e547ed90d5b4c2d305a58c5c0f61f6449d70ceeebcc9df82875ed1",
+  "band0_exit": 0,
+  "band0_trace": true,
+  "band1_exit": 1,
+  "band1_trace": false,
+  "error": "Butterfly V4: nonzero reserved padding bytes in UORBFY04 header"
+}

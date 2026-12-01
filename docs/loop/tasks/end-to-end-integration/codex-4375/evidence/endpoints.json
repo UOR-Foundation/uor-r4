@@ -1,0 +1,46 @@
+{
+  "aligned": {
+    "adam_m_sha256": "28a70b50e83bb7d637485957e64dfc9bc8917cb78273f186aa0f2bda4c46a550",
+    "adam_v_sha256": "775c5a71ea0f2771f896281ceaf71a04232a8b06b846a2963b51a65c735343be",
+    "identity": {
+      "aot_sha256": "d7594dab97fd490bee2cad35d595a12054f64b2cdebe1eb628ac96ac8f56328a",
+      "arm": "aligned",
+      "epsilon": 16,
+      "executable_sha256": "dc12168384691fe5104adead51381d842e1e5b143eb1e3dc765a0f4a1b4d8c19",
+      "fit_sha256": "57b9cd92403fe1387a46b42bde5309c9447d5d69a4cdaa857aaf62c5a2747415",
+      "init_m_sha256": "8b5f9d72b33a8760e37bc8853018a56502def0ec500ed38877c9d2385b19a24b",
+      "init_model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "init_v_sha256": "3c775b924badf035d034696b7f8e7c8e3b4256f2accabea9cc4c9df883763ecd",
+      "learn_pkm_keys": true,
+      "learning_rate_q8": 512,
+      "max_transitions": 3769,
+      "schema": "uor-r4.v3-release-paired-fit/1",
+      "sparse_skip": true,
+      "weight_decay_shift": 19
+    },
+    "model_sha256": "13ee4ca62aa07cf24367b22634ea4d5ddc26247a71dc45930c9662f83ebe361c",
+    "step": 3425
+  },
+  "exchanged": {
+    "adam_m_sha256": "410fe93b09d8dc92e5e6dcf02a5fd6ba86d5e813bc31b3840fabcd037c2d7caf",
+    "adam_v_sha256": "91bc0c88a41325ffb35b55272635f617438985357aec40840441697236ac7149",
+    "identity": {
+      "aot_sha256": "d7594dab97fd490bee2cad35d595a12054f64b2cdebe1eb628ac96ac8f56328a",
+      "arm": "exchanged",
+      "epsilon": 16,
+      "executable_sha256": "dc12168384691fe5104adead51381d842e1e5b143eb1e3dc765a0f4a1b4d8c19",
+      "fit_sha256": "57b9cd92403fe1387a46b42bde5309c9447d5d69a4cdaa857aaf62c5a2747415",
+      "init_m_sha256": "8b5f9d72b33a8760e37bc8853018a56502def0ec500ed38877c9d2385b19a24b",
+      "init_model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "init_v_sha256": "3c775b924badf035d034696b7f8e7c8e3b4256f2accabea9cc4c9df883763ecd",
+      "learn_pkm_keys": true,
+      "learning_rate_q8": 512,
+      "max_transitions": 3769,
+      "schema": "uor-r4.v3-release-paired-fit/1",
+      "sparse_skip": true,
+      "weight_decay_shift": 19
+    },
+    "model_sha256": "4c909feb04e037e07bf9d04f632e0c5b0628905325ad2df2c536441c73936e5d",
+    "step": 3425
+  }
+}

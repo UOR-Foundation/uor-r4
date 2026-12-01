@@ -1,0 +1,10 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "revision": "2532ce54d74a396ce2f607e19cde038923349768",
+  "path": "results/codex/20261129-v4-count-exposure-4387/train-reconstruction.tar.zst",
+  "sha256": "588e3356de6c8c7e3c73c43a2ff9ef268fc8213e303aa52dabd8f983b06fe362",
+  "bytes": 2255811,
+  "wick": "/mnt/plexpool/uor-r4-corpus/runs/codex-4387-exposure.PlFpHmdd",
+  "private_dataset": true,
+  "forced_readback_and_members": "PASS"
+}

@@ -1,0 +1,89 @@
+[
+  {
+    "arm": "exchanged",
+    "by_assignment": {
+      "exchanged": {
+        "all_teacher_correct": 0,
+        "common_history_steps_verified": 18,
+        "correct": 80,
+        "eos_correct": 8,
+        "first_correct": 2,
+        "interior_correct": 70,
+        "interior_targets": 371,
+        "replies": 16,
+        "targets": 403
+      },
+      "own": {
+        "all_teacher_correct": 0,
+        "common_history_steps_verified": 18,
+        "correct": 78,
+        "eos_correct": 7,
+        "first_correct": 2,
+        "interior_correct": 69,
+        "interior_targets": 371,
+        "replies": 16,
+        "targets": 403
+      }
+    },
+    "ordinary_sha256": "f32ce76ada64d7342ede646400f1b1721feab28a24f5517b3951eb8697b1e988",
+    "trace_sha256": "9e4f1008a164f8383233f527f2bec061add643d7b344e1b690c86864bbd402f4"
+  },
+  {
+    "arm": "frozen",
+    "by_assignment": {
+      "exchanged": {
+        "all_teacher_correct": 0,
+        "common_history_steps_verified": 16,
+        "correct": 56,
+        "eos_correct": 3,
+        "first_correct": 0,
+        "interior_correct": 53,
+        "interior_targets": 371,
+        "replies": 16,
+        "targets": 403
+      },
+      "own": {
+        "all_teacher_correct": 0,
+        "common_history_steps_verified": 16,
+        "correct": 54,
+        "eos_correct": 4,
+        "first_correct": 0,
+        "interior_correct": 50,
+        "interior_targets": 371,
+        "replies": 16,
+        "targets": 403
+      }
+    },
+    "ordinary_sha256": "334e807dd387fd319571e645cb778a2401bbd4c6b25fb6351cb3b92793cb2f0d",
+    "trace_sha256": "8255dd238b1905040502ec995bc1e493526e3468054c493ed5985cc1ff4ab049"
+  },
+  {
+    "arm": "true",
+    "by_assignment": {
+      "exchanged": {
+        "all_teacher_correct": 0,
+        "common_history_steps_verified": 18,
+        "correct": 79,
+        "eos_correct": 7,
+        "first_correct": 2,
+        "interior_correct": 70,
+        "interior_targets": 371,
+        "replies": 16,
+        "targets": 403
+      },
+      "own": {
+        "all_teacher_correct": 0,
+        "common_history_steps_verified": 18,
+        "correct": 81,
+        "eos_correct": 7,
+        "first_correct": 2,
+        "interior_correct": 72,
+        "interior_targets": 371,
+        "replies": 16,
+        "targets": 403
+      }
+    },
+    "ordinary_sha256": "872f003052252a4354f9f6ac785bdec30360f1cb3810f8797f0715bf81445efc",
+    "trace_sha256": "5c89a820997bc068dd5e587114bb3b93e796675d9e99ff1468ab97f28493e234"
+  }
+]

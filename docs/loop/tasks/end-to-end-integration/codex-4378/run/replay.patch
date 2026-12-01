@@ -1,0 +1,33 @@
+--- replay.rs
++++ replay.rs
+@@ -90,2 +90,8 @@
+-fn case_arms() -> [&'static str; 3] {
+-    ["native", "aligned", "exchanged"]
++fn case_arms() -> [&'static str; 5] {
++    [
++        "native",
++        "early-aligned",
++        "early-exchanged",
++        "late-aligned",
++        "late-exchanged",
++    ]
+@@ -156 +162 @@
+-                if pair.pair_id != index + 1
++                if pair.pair_id != index + 33
+@@ -158 +164 @@
+-                    || case.id != 2 * index + side + 1
++                    || case.id != 2 * index + side + 65
+@@ -282 +288 @@
+-        "contrast",
++        "reserve",
+@@ -284 +290 @@
+-            "contrast",
++            "reserve",
+@@ -288 +294 @@
+-            &Path::new(served).join("contrast"),
++            &Path::new(served).join("reserve"),
+@@ -297,2 +303,2 @@
+-    if arms != 96 {
+-        return Err(format!("expected 96 ordinary arms, got {arms}").into());
++    if arms != 160 {
++        return Err(format!("expected 160 ordinary arms, got {arms}").into());

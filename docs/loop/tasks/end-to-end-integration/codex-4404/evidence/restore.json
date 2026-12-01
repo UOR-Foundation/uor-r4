@@ -1,0 +1,19 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4404-carry-question.lZ8zI7Zr/custody-v1/carry-question.tar.zst",
+    "sha256": "f7c1127ab91a6ff36fe65b48458711eb4f974a665bb652a7efb5bef5e3ace000",
+    "members": 682,
+    "bytes": 79450952,
+    "verified_extraction": true
+  },
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "private": true,
+    "key": "results/codex/20261129-carry-question-4404/summary-a2c951d531dd971b811fed0252e9fdabeb76748a6deefa9e594eff96fc7a00cb.json",
+    "revision": "1e06dd21e06cb24fe03c7f2d9183a134daf29d34",
+    "sha256": "a2c951d531dd971b811fed0252e9fdabeb76748a6deefa9e594eff96fc7a00cb",
+    "verified_download": true
+  },
+  "measure_go_sha256": "01cc8cd9be86753518578f72f425ef5af3505c9b260bf57f86ceb3f0968bf8f3",
+  "members_sha256": "f491141225fddcb803f523995fd7fe3aff68860c6fec7dc9b44b05a6f2e01d8a"
+}

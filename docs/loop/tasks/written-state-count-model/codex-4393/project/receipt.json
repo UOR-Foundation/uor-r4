@@ -1,0 +1,45 @@
+{
+  "blind_sha256": "d4ba4771faa2ae269b669b2700fd4aed59f1e262fcb1871e0115660fe7d6cea4",
+  "candidates": 122880,
+  "d24_seed1_tables_sha256": "f011a0e7823f8f62634597fa0a5ce9947c0e6400080a4bb53a24847a7241634d",
+  "eligibility_region": "0..prefix.len()",
+  "feature_content_mask": "literal protocol-2 user content",
+  "finite_control": {
+    "candidate": [
+      3,
+      5
+    ],
+    "identity_changed_words": 0,
+    "incomplete_span_rejected": true,
+    "malformed_tape_rejected": true,
+    "original": [
+      0,
+      5,
+      6,
+      3,
+      4,
+      7,
+      5
+    ],
+    "positional_changed_words": 32,
+    "swapped": [
+      0,
+      5,
+      7,
+      3,
+      4,
+      6,
+      5
+    ]
+  },
+  "framing_operator_sha256": "f061c307923b1979b1d1175df5ececbe045d00d50513b4afbe2b929c0ef72131",
+  "longest_prefix_ids": 110,
+  "raw_bytes": 26326220,
+  "raw_sha256": "b61b368e1d7bc8dd546c4fd351066baa6a36daab09bd1c23435f4fb6b0fbd967",
+  "rows": 3648,
+  "schema": "uor-r4.4393-d24-stock-feature-words/1",
+  "shipping_orbit_action_sha256": "f6dd2e034c68bcd8708a0619ad1ea0f6822060a56394e5cce9aae930a8f9e7b2",
+  "split": "train",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "words_per_candidate_per_mode": 32
+}

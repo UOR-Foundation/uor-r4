@@ -111,6 +111,31 @@ fn row_margin(margin: u64, target: usize, rival: usize) -> u64 {
     }
 }
 
+/// Validate one-based designated rivals against a validated target mask.
+/// Used by the portable and device training entry points.
+pub fn q31_validate_designated_rivals(
+    targets: &[u32],
+    time: usize,
+    designated_rivals: &[u32],
+) -> Result<()> {
+    if designated_rivals.len() != targets.len() {
+        return Err(invalid(
+            "native Q31 read training needs batch * time designated rivals",
+        ));
+    }
+    for (row, (&target, &rival)) in targets.iter().zip(designated_rivals).enumerate() {
+        if (target == 0 && rival != 0)
+            || (target != 0
+                && (rival == 0 || rival == target || time == 0 || rival as usize > row % time))
+        {
+            return Err(invalid(
+                "native Q31 read training designated rival must be a distinct earlier row for each target",
+            ));
+        }
+    }
+    Ok(())
+}
+
 /// The batch hinge loss, and each row's rival as `r + 1` (or `0`).
 fn batch_loss(
     queries: &[[i64; ADDRESS_LANES]],
@@ -119,6 +144,7 @@ fn batch_loss(
     batch: usize,
     time: usize,
     margin: u64,
+    designated_rivals: Option<&[u32]>,
 ) -> (u128, Vec<u32>) {
     let mut total = 0u128;
     let mut rivals = vec![0u32; targets.len()];
@@ -130,7 +156,11 @@ fn batch_loss(
                 continue;
             }
             let target = targets[row] as usize - 1;
-            if let Some(r) = rival(&queries[row], &keys[first..row], target) {
+            let opponent = match designated_rivals {
+                Some(rivals) => Some(rivals[row] as usize - 1),
+                None => rival(&queries[row], &keys[first..row], target),
+            };
+            if let Some(r) = opponent {
                 // `r < t < 2^30`, so `r + 1` fits `u32`.
                 rivals[row] = (r + 1) as u32;
                 total += hinge(
@@ -244,6 +274,55 @@ impl Q31FirstPickRead {
         step_shift: u32,
     ) -> Result<Q31ReadTrainStep> {
         // `apply` refuses every shape and word that the read itself refuses.
+        self.train_pick_step_impl(
+            stream, ids, table, batch, time, targets, margin, step_shift, None,
+        )
+    }
+
+    /// Update the native gates against an explicit earlier rival for each target.
+    ///
+    /// The one-based rival mask has the target mask's shape, with zero on masked rows.
+    #[allow(clippy::too_many_arguments)]
+    pub fn train_pick_step_with_rivals(
+        &self,
+        stream: &[i64],
+        ids: &[u32],
+        table: &[i64],
+        batch: usize,
+        time: usize,
+        targets: &[u32],
+        margin: u64,
+        step_shift: u32,
+        designated_rivals: &[u32],
+    ) -> Result<Q31ReadTrainStep> {
+        // `apply` refuses every shape and word that the read itself refuses.
+        self.train_pick_step_impl(
+            stream,
+            ids,
+            table,
+            batch,
+            time,
+            targets,
+            margin,
+            step_shift,
+            Some(designated_rivals),
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn train_pick_step_impl(
+        &self,
+        stream: &[i64],
+        ids: &[u32],
+        table: &[i64],
+        batch: usize,
+        time: usize,
+        targets: &[u32],
+        margin: u64,
+        step_shift: u32,
+        designated_rivals: Option<&[u32]>,
+    ) -> Result<Q31ReadTrainStep> {
+        // `apply` refuses every shape and word that the read itself refuses.
         let picks_before = self.apply(stream, ids, table, batch, time)?.picks;
         if targets.len() != picks_before.len() {
             return Err(invalid(
@@ -263,9 +342,21 @@ impl Q31FirstPickRead {
             }
         }
 
+        if let Some(rivals) = designated_rivals {
+            q31_validate_designated_rivals(targets, time, rivals)?;
+        }
+
         let width = self.width();
         let (queries, keys) = addresses(self, stream)?;
-        let (loss_before, rivals) = batch_loss(&queries, &keys, targets, batch, time, margin);
+        let (loss_before, rivals) = batch_loss(
+            &queries,
+            &keys,
+            targets,
+            batch,
+            time,
+            margin,
+            designated_rivals,
+        );
         let credit_shift = q31_read_credit_shift(stream);
 
         let mut query_credits = vec![[0i128; 4]; width / 4];
@@ -314,6 +405,7 @@ impl Q31FirstPickRead {
             batch,
             time,
             margin,
+            designated_rivals,
         );
         let accepted = loss_after < loss_before;
         let read = if accepted { candidate } else { self.clone() };
@@ -446,6 +538,88 @@ mod tests {
         assert_eq!(q31_read_credit_shift(&[1 << 30]), 0);
         assert_eq!(q31_read_credit_shift(&[ONE]), 0);
         assert_eq!(q31_read_credit_shift(&[1]), 30);
+    }
+
+    #[test]
+    fn designated_rivals_use_addresses_in_both_directions() {
+        let read = identity_read();
+        let ids = [0, 0, 1, 2];
+        let table = [0; 48];
+        for (target, rival, query) in [(2, 1, row(3 * S / 4, S / 2)), (1, 2, row(S / 2, 3 * S / 4))]
+        {
+            // The third site equals the query and wins stock selection.
+            let stream = [row(S, 0), row(0, S), query.clone(), query].concat();
+            let targets = [0, 0, 0, target];
+            let rivals = [0, 0, 0, rival];
+            let stock = read
+                .train_pick_step(&stream, &ids, &table, 1, 4, &targets, 0, 4)
+                .unwrap();
+            assert_eq!(stock.rivals, [0, 0, 0, 3]);
+            let mut fitted = read.clone();
+            for _ in 0..64 {
+                let step = fitted
+                    .train_pick_step_with_rivals(
+                        &stream, &ids, &table, 1, 4, &targets, 2, 4, &rivals,
+                    )
+                    .unwrap();
+                assert_eq!(step.rivals, rivals);
+                if !step.accepted {
+                    break;
+                }
+                let (queries, keys) = addresses(&step.read, &stream).unwrap();
+                assert_eq!(
+                    step.loss_after,
+                    hinge(
+                        &queries[3],
+                        &keys[target as usize - 1],
+                        &keys[rival as usize - 1],
+                        2,
+                    ),
+                );
+                fitted = step.read;
+            }
+            let restored = Q31FirstPickRead::from_bytes(&fitted.to_bytes()).unwrap();
+            let (queries, keys) = addresses(&restored, &stream).unwrap();
+            assert!(
+                read_distance(&queries[3], &keys[target as usize - 1])
+                    < read_distance(&queries[3], &keys[rival as usize - 1])
+            );
+        }
+    }
+
+    #[test]
+    fn designated_credit_keeps_the_largest_word_from_the_full_stream() {
+        let (base, _, _) = fixture(S);
+        let stream = [base[..32].to_vec(), row(ONE, 0), base[32..].to_vec()].concat();
+        let read = identity_read();
+        let step = read
+            .train_pick_step_with_rivals(
+                &stream,
+                &[0, 1, 2, 2],
+                &[0; 48],
+                1,
+                4,
+                &[0, 0, 0, 2],
+                0,
+                4,
+                &[0, 0, 0, 1],
+            )
+            .unwrap();
+        assert_eq!(q31_read_credit_shift(&stream), 0);
+        assert_eq!(step.loss_before, S as u128 / 2);
+        assert!(step.accepted);
+        assert_eq!(step.read.query_gates()[0][0], ONE - S / 64);
+    }
+
+    #[test]
+    fn designated_rivals_refuse_bad_masks() {
+        let (stream, ids, table) = fixture(S);
+        let read = identity_read();
+        for rivals in [&[0, 0][..], &[1, 0, 1], &[0, 0, 0], &[0, 0, 2], &[0, 0, 3]] {
+            assert!(read
+                .train_pick_step_with_rivals(&stream, &ids, &table, 1, 3, &[0, 0, 2], 0, 4, rivals,)
+                .is_err());
+        }
     }
 
     #[test]

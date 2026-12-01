@@ -1,0 +1,233 @@
+{
+  "arm": "nokv",
+  "artifact_bytes": 21734468,
+  "base_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "batch": 32,
+  "batch_order_sha256": "3c83a97bf7a50906c64b8c213c29bd9d42dee5dda878768cb70bedc9f1a5587b",
+  "checkpoint_sha256": "e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af",
+  "copy_pointer": null,
+  "curve": [
+    {
+      "loss_q15": 530099,
+      "lr_q8": 2048,
+      "step": 1
+    },
+    {
+      "loss_q15": 120885,
+      "lr_q8": 2004,
+      "step": 50
+    },
+    {
+      "loss_q15": 77187,
+      "lr_q8": 1959,
+      "step": 100
+    },
+    {
+      "loss_q15": 58658,
+      "lr_q8": 1914,
+      "step": 150
+    },
+    {
+      "loss_q15": 52319,
+      "lr_q8": 1869,
+      "step": 200
+    },
+    {
+      "loss_q15": 48030,
+      "lr_q8": 1824,
+      "step": 250
+    },
+    {
+      "loss_q15": 43993,
+      "lr_q8": 1780,
+      "step": 300
+    },
+    {
+      "loss_q15": 36778,
+      "lr_q8": 1735,
+      "step": 350
+    },
+    {
+      "loss_q15": 36122,
+      "lr_q8": 1690,
+      "step": 400
+    },
+    {
+      "loss_q15": 34095,
+      "lr_q8": 1645,
+      "step": 450
+    },
+    {
+      "loss_q15": 34340,
+      "lr_q8": 1600,
+      "step": 500
+    },
+    {
+      "loss_q15": 31748,
+      "lr_q8": 1556,
+      "step": 550
+    },
+    {
+      "loss_q15": 31506,
+      "lr_q8": 1511,
+      "step": 600
+    },
+    {
+      "loss_q15": 28046,
+      "lr_q8": 1466,
+      "step": 650
+    },
+    {
+      "loss_q15": 29390,
+      "lr_q8": 1421,
+      "step": 700
+    },
+    {
+      "loss_q15": 28054,
+      "lr_q8": 1376,
+      "step": 750
+    },
+    {
+      "loss_q15": 25557,
+      "lr_q8": 1332,
+      "step": 800
+    },
+    {
+      "loss_q15": 26221,
+      "lr_q8": 1287,
+      "step": 850
+    },
+    {
+      "loss_q15": 25865,
+      "lr_q8": 1242,
+      "step": 900
+    },
+    {
+      "loss_q15": 27114,
+      "lr_q8": 1197,
+      "step": 950
+    },
+    {
+      "loss_q15": 23396,
+      "lr_q8": 1152,
+      "step": 1000
+    },
+    {
+      "loss_q15": 24423,
+      "lr_q8": 1108,
+      "step": 1050
+    },
+    {
+      "loss_q15": 23791,
+      "lr_q8": 1063,
+      "step": 1100
+    },
+    {
+      "loss_q15": 23359,
+      "lr_q8": 1018,
+      "step": 1150
+    },
+    {
+      "loss_q15": 22753,
+      "lr_q8": 973,
+      "step": 1200
+    },
+    {
+      "loss_q15": 21348,
+      "lr_q8": 928,
+      "step": 1250
+    },
+    {
+      "loss_q15": 21838,
+      "lr_q8": 884,
+      "step": 1300
+    },
+    {
+      "loss_q15": 19712,
+      "lr_q8": 839,
+      "step": 1350
+    },
+    {
+      "loss_q15": 19602,
+      "lr_q8": 794,
+      "step": 1400
+    },
+    {
+      "loss_q15": 20738,
+      "lr_q8": 749,
+      "step": 1450
+    },
+    {
+      "loss_q15": 17851,
+      "lr_q8": 704,
+      "step": 1500
+    },
+    {
+      "loss_q15": 19383,
+      "lr_q8": 660,
+      "step": 1550
+    },
+    {
+      "loss_q15": 19241,
+      "lr_q8": 615,
+      "step": 1600
+    },
+    {
+      "loss_q15": 18705,
+      "lr_q8": 570,
+      "step": 1650
+    },
+    {
+      "loss_q15": 17178,
+      "lr_q8": 525,
+      "step": 1700
+    },
+    {
+      "loss_q15": 17716,
+      "lr_q8": 480,
+      "step": 1750
+    },
+    {
+      "loss_q15": 17733,
+      "lr_q8": 436,
+      "step": 1800
+    },
+    {
+      "loss_q15": 17526,
+      "lr_q8": 391,
+      "step": 1850
+    },
+    {
+      "loss_q15": 15402,
+      "lr_q8": 346,
+      "step": 1900
+    },
+    {
+      "loss_q15": 15687,
+      "lr_q8": 301,
+      "step": 1950
+    },
+    {
+      "loss_q15": 14814,
+      "lr_q8": 256,
+      "step": 2000
+    }
+  ],
+  "data_sha256": "e294e630e655c69be32b6bf094255550651f25fbbdfde3e47abee20bec7f5e5d",
+  "documents": 1652,
+  "epochs_started": 39,
+  "eps": 16,
+  "lr_q8_init": 8192,
+  "o_gain": null,
+  "o_gain_init_q12": 0,
+  "params": 10863104,
+  "seconds": 3012,
+  "seed": 20261130,
+  "sft_eos_shift": 2,
+  "steps": 2000,
+  "stride": 95,
+  "supervised_tokens": 30150,
+  "unit": "claude-459",
+  "wd_shift": 20,
+  "what": "gate0b-train"
+}

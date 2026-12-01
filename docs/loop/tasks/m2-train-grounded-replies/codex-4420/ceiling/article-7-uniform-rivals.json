@@ -1,0 +1,146 @@
+[
+  {
+    "arm": "441601-exposed",
+    "kind": "article_7_uniform_rivals",
+    "reference_first_piece": " It",
+    "reference_start": " It translates the Hebre",
+    "rivals": [
+      {
+        "compatible_id": 223,
+        "minimum_rival_minus_compatible_q48": -57131577726788,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -57131577726789,
+        "piece": " ",
+        "rival_id": 799,
+        "rival_piece": " We",
+        "uniform_blocker": false
+      },
+      {
+        "compatible_id": 340,
+        "minimum_rival_minus_compatible_q48": -23390109946468,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -23390109946469,
+        "piece": " I",
+        "rival_id": 388,
+        "rival_piece": " for",
+        "uniform_blocker": false
+      },
+      {
+        "compatible_id": 427,
+        "minimum_rival_minus_compatible_q48": -54395573735769,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -54395573735770,
+        "piece": " It",
+        "rival_id": 1481,
+        "rival_piece": " pink",
+        "uniform_blocker": false
+      }
+    ],
+    "variant": "constructed_edit"
+  },
+  {
+    "arm": "441601-exposed",
+    "kind": "article_7_uniform_rivals",
+    "reference_first_piece": " It",
+    "reference_start": " It translates the Bibli",
+    "rivals": [
+      {
+        "compatible_id": 223,
+        "minimum_rival_minus_compatible_q48": -57131368296886,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -57131368296887,
+        "piece": " ",
+        "rival_id": 799,
+        "rival_piece": " We",
+        "uniform_blocker": false
+      },
+      {
+        "compatible_id": 340,
+        "minimum_rival_minus_compatible_q48": -23390109946468,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -23390109946469,
+        "piece": " I",
+        "rival_id": 388,
+        "rival_piece": " for",
+        "uniform_blocker": false
+      },
+      {
+        "compatible_id": 427,
+        "minimum_rival_minus_compatible_q48": -54395573735769,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -54395573735770,
+        "piece": " It",
+        "rival_id": 1481,
+        "rival_piece": " pink",
+        "uniform_blocker": false
+      }
+    ],
+    "variant": "original"
+  },
+  {
+    "arm": "441601-masked",
+    "kind": "article_7_uniform_rivals",
+    "reference_first_piece": " It",
+    "reference_start": " It translates the Hebre",
+    "rivals": [
+      {
+        "compatible_id": 223,
+        "minimum_rival_minus_compatible_q48": -52883866296398,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -52883866296399,
+        "piece": " ",
+        "rival_id": 2471,
+        "rival_piece": " number",
+        "uniform_blocker": false
+      },
+      {
+        "compatible_id": 340,
+        "minimum_rival_minus_compatible_q48": -34544140014180,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -34544140014181,
+        "piece": " I",
+        "rival_id": 388,
+        "rival_piece": " for",
+        "uniform_blocker": false
+      },
+      {
+        "compatible_id": 427,
+        "minimum_rival_minus_compatible_q48": -35231429661017,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -35231429661018,
+        "piece": " It",
+        "rival_id": 1481,
+        "rival_piece": " pink",
+        "uniform_blocker": false
+      }
+    ],
+    "variant": "constructed_edit"
+  },
+  {
+    "arm": "441601-masked",
+    "kind": "article_7_uniform_rivals",
+    "reference_first_piece": " It",
+    "reference_start": " It translates the Bibli",
+    "rivals": [
+      {
+        "compatible_id": 223,
+        "minimum_rival_minus_compatible_q48": -52883656866496,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -52883656866497,
+        "piece": " ",
+        "rival_id": 2471,
+        "rival_piece": " number",
+        "uniform_blocker": false
+      },
+      {
+        "compatible_id": 340,
+        "minimum_rival_minus_compatible_q48": -34544140014180,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -34544140014181,
+        "piece": " I",
+        "rival_id": 388,
+        "rival_piece": " for",
+        "uniform_blocker": false
+      },
+      {
+        "compatible_id": 427,
+        "minimum_rival_minus_compatible_q48": -35231429661017,
+        "minimum_tie_adjusted_rival_minus_compatible_q48": -35231429661018,
+        "piece": " It",
+        "rival_id": 1481,
+        "rival_piece": " pink",
+        "uniform_blocker": false
+      }
+    ],
+    "variant": "original"
+  }
+]

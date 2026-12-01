@@ -1,0 +1,36 @@
+--- stock.cu
++++ omit-kv.cu
+@@ -1128,7 +1128,7 @@
+ // Kernel 1: Exact Carry-Preserving Reversible-Checkpointed `UORBFY04` Fwd+Bwd
+ // Static shared memory: `45.5 KB <= 48 KB` at `MAX_DIM = 1024`.
+ // ---------------------------------------------------------------------------
+-extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
++extern "C" __global__ void bfy_v4_omit_kv_fwd_bwd_kernel(
+     const int16_t* __restrict__ weights,
+     const uint16_t* __restrict__ vocab_perm,
+     const uint16_t* __restrict__ batch_tokens,   // [batch_size * stride_tok]
+@@ -1156,7 +1156,9 @@
+     uint32_t max_seq_len,
+     int64_t* __restrict__ grads,                 // same flat length as `weights`
+     uint64_t* __restrict__ out_seq_loss,         // [batch_size]
+-    uint64_t* __restrict__ out_seq_sup           // [batch_size]
++    uint64_t* __restrict__ out_seq_sup,          // [batch_size]
++    const uint8_t* __restrict__ omit_kv_mask,    // [batch_size * stride_tok], source input t
++    int64_t* __restrict__ removed_kv             // [batch_size * 2 * dob_sz], host-zeroed, K then V
+ ) {
+     uint32_t b_idx = blockIdx.x;
+     uint32_t tid = threadIdx.x;
+@@ -1865,8 +1867,11 @@
+ 
+             // 4. Shared-`b_in` Rotor/K/V/Q backward (exact Rust order: rotor -> key -> value -> query -> attn_b_in!).
+             block_diag_out_backward(s_buf1, s_buf2, s_buf8, weights + lo.rotor_out, grads + lo.rotor_out, s_buf8, true, dim, stages);
+-            block_diag_out_backward(s_buf1, s_buf3, s_dx, weights + lo.key_out, grads + lo.key_out, s_buf8, false, dim, stages);
+-            block_diag_out_backward(s_buf1, s_buf4, s_tmp_dy, weights + lo.value_out, grads + lo.value_out, s_buf8, false, dim, stages);
++            const bool omit_kv = li == 4 && omit_kv_mask[(size_t)b_idx * stride_tok + t] != 0U;
++            int64_t* key_grad = omit_kv ? removed_kv + (size_t)b_idx * 2U * lo.dob_sz : grads + lo.key_out;
++            int64_t* value_grad = omit_kv ? key_grad + lo.dob_sz : grads + lo.value_out;
++            block_diag_out_backward(s_buf1, s_buf3, s_dx, weights + lo.key_out, key_grad, s_buf8, false, dim, stages);
++            block_diag_out_backward(s_buf1, s_buf4, s_tmp_dy, weights + lo.value_out, value_grad, s_buf8, false, dim, stages);
+             block_diag_out_backward(s_buf1, s_buf5, s_buf7, weights + lo.query_out, grads + lo.query_out, s_buf8, false, dim, stages);
+             block_lifting_backward(s_buf1, s_buf8, weights + lo.attn_b_in, grads + lo.attn_b_in, dim, stages);
+             // `s_buf8` now holds `dn1_mix`!

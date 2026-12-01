@@ -1,0 +1,4 @@
+[fresh256-replay] arm=active complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=no_memory complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] arm=role_swapped complete=0/256 pairs=0/128 eos=256 value_in_reply=0
+[fresh256-replay] digest=0ee403361322fc71b691108c399a341471f62dc4496dde88207c9e69337b15b4

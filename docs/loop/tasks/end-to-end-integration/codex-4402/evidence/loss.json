@@ -1,0 +1,46 @@
+{
+  "aligned1x": [
+    {
+      "pass": 1,
+      "loss_q15_sum": 370560183,
+      "positions": 1095
+    },
+    {
+      "pass": 2,
+      "loss_q15_sum": 347596997,
+      "positions": 1095
+    },
+    {
+      "pass": 3,
+      "loss_q15_sum": 334829547,
+      "positions": 1095
+    },
+    {
+      "pass": 4,
+      "loss_q15_sum": 324506876,
+      "positions": 1095
+    }
+  ],
+  "aligned4x": [
+    {
+      "pass": 1,
+      "loss_q15_sum": 448993899,
+      "positions": 1095
+    },
+    {
+      "pass": 2,
+      "loss_q15_sum": 405795843,
+      "positions": 1095
+    },
+    {
+      "pass": 3,
+      "loss_q15_sum": 383707390,
+      "positions": 1095
+    },
+    {
+      "pass": 4,
+      "loss_q15_sum": 368225439,
+      "positions": 1095
+    }
+  ]
+}

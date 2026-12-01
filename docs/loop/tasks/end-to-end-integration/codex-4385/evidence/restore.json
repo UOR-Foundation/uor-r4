@@ -1,0 +1,23 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-4385-paired-source-credit/native-fit.tar.zst",
+  "revision": "6421e62d1af5ed77d801690cb2b06557344ef66a",
+  "wick": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4385-partner.I5vghw4f/custody-final",
+  "archive_sha256": "92dda7fbfb9fa225e1dc504c2e3e738bad3a621e20745738017335cbd53a7bca",
+  "members_sha256": "abed5ce01ca9279fdcefa2bea62edaeb25c21b74dab50676985af0f83a5861e2",
+  "members": 75,
+  "bytes": 28022731,
+  "forced_readback": true,
+  "control_revision": "6191a5da2d1e5a5c17e13a548056730e3e3d962c",
+  "control_members_sha256": "702700ad9d0ef48efd80b581dd16236e276fe6cc3146ce9743f95a91bce27d7b",
+  "historical_revision": "e896c33d237a25f8c6a69c6c944e181697aa5204",
+  "historical_members_sha256": "4e01856adc14f3ff3a89b313ecf119b48ebf49f7301e13f8e1534288743dd88d",
+  "historical_ranks_sha256": "58ad0d2df35fc45e0885ac510bfd7b639409d80882d2e178c862b821ba7fce5a",
+  "grade_script_commit": "c5d2372ce6183a62b404e1639615906c4117ac35",
+  "grader_platform": "x86_64-linux-gnu",
+  "grade_input_sha256": "68d406b99b880676e8319f99ad852e298e025075f9f0f2355cf76f5be1eca895",
+  "summary_sha256": "c4b7bafc7d567eae68152915eb38eb263d0258e0c0347a996bcaf84079d7a138",
+  "pair_ranks_sha256": "c9a3e242978b532ff0b3b89eb400785641d8fc95db087e8907287042173b288c",
+  "pair_transitions_sha256": "8cca4f23fd5cbc065dd79a23c863a9ac8bac4d7ca3ff6acece689e0f2d7f9df4",
+  "byte_identical_regrade": true
+}

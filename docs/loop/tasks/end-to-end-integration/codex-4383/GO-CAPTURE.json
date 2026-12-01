@@ -1,0 +1,16 @@
+{
+  "unit": 4383,
+  "lab": "codex",
+  "decision": "capture-fit-only",
+  "reviewed_head": "1c56ecc1498d20ae0cb4201f061886ec66833d66",
+  "decision_at": "2026-11-28T22:13:21Z",
+  "script_sha256": "831fb3d30d4e0b0fe6e3f62ece315182326e3f6c88b9486ebba93bbf0879bf63",
+  "bundle_members_sha256": "c557493173316c2dd3da92a021834a221dc0b3b2a864dba5086ac7dc4bce4994",
+  "fit_review_sha256": "6e1ab49e21e56369dd671bc03cf71401afc3d2cedc128186d93cba506b62f85f",
+  "sheet_sha256": "21cfb3e6cf4c157e0a28f51136b7eb4216c8a346a6e7d706282f111d3e610e15",
+  "gpu_uuid": "GPU-7f5ea8ee-82fc-db80-cec8-9bd4e8cc4c08",
+  "lease": "codex/cap4383",
+  "rate_usd_per_hour": 0.869,
+  "prompts": 287,
+  "scope": "One physical capture and portable parity on fit questions only. No optimizer or reserved scoring."
+}

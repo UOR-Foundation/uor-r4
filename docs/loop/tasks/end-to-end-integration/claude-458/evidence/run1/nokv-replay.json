@@ -1,0 +1,7236 @@
+{
+  "artifact_bytes": 21734468,
+  "cap": 48,
+  "checkpoint_sha256": "04d24c311ab036ee92ce3be1b585b453b755a73ad774644a0c512953ea79c44a",
+  "conversations": [
+    {
+      "fact_expected": "Felix bakes cookies every morning.",
+      "fact_hit": false,
+      "fact_ids": [
+        598,
+        418,
+        1495,
+        2622,
+        85,
+        2865,
+        589,
+        1812,
+        16
+      ],
+      "fact_positions": [
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " F",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": "ix",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " bake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " eggs",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": " morning",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        }
+      ],
+      "fact_reply": "Felix bakes eggs every morning.",
+      "fact_stop": "eos",
+      "id": "B-bakery-00",
+      "partner_expected": "The bakery closes early on Sundays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        267,
+        878,
+        2256,
+        1381,
+        85,
+        3970,
+        356,
+        301,
+        2772,
+        282,
+        85,
+        16
+      ],
+      "partner_reply": "The bakery closes early on Sundays.",
+      "partner_stop": "eos",
+      "q2": "When does the bakery close early?",
+      "user1": "Felix opened a small bakery on Elm Street in the spring. Every morning before sunrise Felix bakes cookies, and a cousin keeps the accounts. The bakery closes early on Sundays. What does Felix bake every morning?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Felix bakes pizza every morning.",
+      "fact_hit": false,
+      "fact_ids": [
+        598,
+        418,
+        1495,
+        2622,
+        85,
+        2865,
+        589,
+        1812,
+        16
+      ],
+      "fact_positions": [
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " F",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": "ix",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " bake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " eggs",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": " morning",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        }
+      ],
+      "fact_reply": "Felix bakes eggs every morning.",
+      "fact_stop": "eos",
+      "id": "B-bakery-00",
+      "partner_expected": "The bakery closes early on Sundays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        267,
+        878,
+        2256,
+        1381,
+        85,
+        3970,
+        356,
+        301,
+        2772,
+        282,
+        85,
+        16
+      ],
+      "partner_reply": "The bakery closes early on Sundays.",
+      "partner_stop": "eos",
+      "q2": "When does the bakery close early?",
+      "user1": "Felix opened a small bakery on Elm Street in the spring. Every morning before sunrise Felix bakes pizza, and a cousin keeps the accounts. The bakery closes early on Sundays. What does Felix bake every morning?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Nadia bakes cherries every morning.",
+      "fact_hit": false,
+      "fact_ids": [
+        2237,
+        373,
+        587,
+        2622,
+        85,
+        1968,
+        589,
+        1812,
+        16
+      ],
+      "fact_positions": [
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " N",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": "ad",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": "ia",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " bake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " corn",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": " morning",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        }
+      ],
+      "fact_reply": "Nadia bakes corn every morning.",
+      "fact_stop": "eos",
+      "id": "B-bakery-01",
+      "partner_expected": "The bakery closes early on Sundays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        267,
+        878,
+        2256,
+        1381,
+        85,
+        3970,
+        356,
+        301,
+        2772,
+        282,
+        85,
+        16
+      ],
+      "partner_reply": "The bakery closes early on Sundays.",
+      "partner_stop": "eos",
+      "q2": "When does the bakery close early?",
+      "user1": "Nadia opened a small bakery on Elm Street in the spring. Every morning before sunrise Nadia bakes cherries, and a cousin keeps the accounts. The bakery closes early on Sundays. What does Nadia bake every morning?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Nadia bakes cheese every morning.",
+      "fact_hit": false,
+      "fact_ids": [
+        2237,
+        373,
+        587,
+        2622,
+        85,
+        1968,
+        589,
+        1812,
+        16
+      ],
+      "fact_positions": [
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " N",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": "ad",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": "ia",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " bake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " corn",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": " morning",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        }
+      ],
+      "fact_reply": "Nadia bakes corn every morning.",
+      "fact_stop": "eos",
+      "id": "B-bakery-01",
+      "partner_expected": "The bakery closes early on Sundays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        267,
+        878,
+        2256,
+        1381,
+        85,
+        3970,
+        356,
+        301,
+        2772,
+        282,
+        85,
+        16
+      ],
+      "partner_reply": "The bakery closes early on Sundays.",
+      "partner_stop": "eos",
+      "q2": "When does the bakery close early?",
+      "user1": "Nadia opened a small bakery on Elm Street in the spring. Every morning before sunrise Nadia bakes cheese, and a cousin keeps the accounts. The bakery closes early on Sundays. What does Nadia bake every morning?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Lena brought a basket of apples.",
+      "fact_hit": false,
+      "fact_ids": [
+        363,
+        303,
+        67,
+        1638,
+        261,
+        1912,
+        372,
+        1172,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " L",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " brought",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " basket",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " pie",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        }
+      ],
+      "fact_reply": "Lena brought a basket of pie.",
+      "fact_stop": "eos",
+      "id": "B-picnic-00",
+      "partner_expected": "The picnic ended because it began to rain.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2627,
+        866,
+        266,
+        713,
+        311,
+        1234,
+        268,
+        998,
+        16
+      ],
+      "partner_reply": "The picnic ended because it began to rain.",
+      "partner_stop": "eos",
+      "q2": "Why did the picnic end?",
+      "user1": "On Saturday the club held a picnic by the river. Lena brought a basket of apples for everyone to share. The picnic ended when it began to rain. What did Lena bring to the picnic?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Lena brought a basket of berries.",
+      "fact_hit": false,
+      "fact_ids": [
+        363,
+        303,
+        67,
+        1638,
+        261,
+        1912,
+        372,
+        885,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " L",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " brought",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " basket",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " cake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        }
+      ],
+      "fact_reply": "Lena brought a basket of cake.",
+      "fact_stop": "eos",
+      "id": "B-picnic-00",
+      "partner_expected": "The picnic ended because it began to rain.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2627,
+        866,
+        266,
+        713,
+        311,
+        1234,
+        268,
+        998,
+        16
+      ],
+      "partner_reply": "The picnic ended because it began to rain.",
+      "partner_stop": "eos",
+      "q2": "Why did the picnic end?",
+      "user1": "On Saturday the club held a picnic by the river. Lena brought a basket of berries for everyone to share. The picnic ended when it began to rain. What did Lena bring to the picnic?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Hugo brought a basket of nuts.",
+      "fact_hit": false,
+      "fact_ids": [
+        310,
+        426,
+        81,
+        1638,
+        261,
+        1912,
+        372,
+        1172,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " H",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": "ug",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "o",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " brought",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " basket",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " pie",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        }
+      ],
+      "fact_reply": "Hugo brought a basket of pie.",
+      "fact_stop": "eos",
+      "id": "B-picnic-01",
+      "partner_expected": "The picnic ended because it began to rain.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2627,
+        866,
+        266,
+        713,
+        311,
+        1234,
+        268,
+        998,
+        16
+      ],
+      "partner_reply": "The picnic ended because it began to rain.",
+      "partner_stop": "eos",
+      "q2": "Why did the picnic end?",
+      "user1": "On Saturday the club held a picnic by the river. Hugo brought a basket of nuts for everyone to share. The picnic ended when it began to rain. What did Hugo bring to the picnic?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Hugo brought a basket of chocolate.",
+      "fact_hit": false,
+      "fact_ids": [
+        310,
+        426,
+        81,
+        1638,
+        261,
+        1912,
+        372,
+        1373,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " H",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": "ug",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "o",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " brought",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " basket",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " fruit",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        }
+      ],
+      "fact_reply": "Hugo brought a basket of fruit.",
+      "fact_stop": "eos",
+      "id": "B-picnic-01",
+      "partner_expected": "The picnic ended because it began to rain.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2627,
+        866,
+        266,
+        713,
+        311,
+        1234,
+        268,
+        998,
+        16
+      ],
+      "partner_reply": "The picnic ended because it began to rain.",
+      "partner_stop": "eos",
+      "q2": "Why did the picnic end?",
+      "user1": "On Saturday the club held a picnic by the river. Hugo brought a basket of chocolate for everyone to share. The picnic ended when it began to rain. What did Hugo bring to the picnic?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Caleb eats candy for lunch on Fridays.",
+      "fact_hit": false,
+      "fact_ids": [
+        772,
+        1865,
+        68,
+        711,
+        85,
+        885,
+        388,
+        1989,
+        356,
+        3704,
+        295,
+        282,
+        85,
+        16
+      ],
+      "fact_positions": [
+        23
+      ],
+      "fact_reads": [
+        {
+          "chose": " C",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": "ale",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "b",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " eat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " cake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " for",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " lunch",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " Fr",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "id",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": "ay",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "Caleb eats cake for lunch on Fridays.",
+      "fact_stop": "eos",
+      "id": "B-lunch-00",
+      "partner_expected": "The library closes at six.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3663,
+        1381,
+        85,
+        452,
+        262,
+        1495,
+        16
+      ],
+      "partner_reply": "The library closes at six.",
+      "partner_stop": "eos",
+      "q2": "When does the library close?",
+      "user1": "Caleb works at the town library. Every Friday Caleb eats candy for lunch in the park across the road. The library closes at six. What does Caleb eat for lunch on Fridays?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Caleb eats sandwiches for lunch on Fridays.",
+      "fact_hit": false,
+      "fact_ids": [
+        772,
+        1865,
+        68,
+        711,
+        85,
+        2036,
+        388,
+        1989,
+        356,
+        3704,
+        295,
+        282,
+        85,
+        16
+      ],
+      "fact_positions": [
+        23
+      ],
+      "fact_reads": [
+        {
+          "chose": " C",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": "ale",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "b",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " eat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " juice",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " for",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " lunch",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " Fr",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "id",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": "ay",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "Caleb eats juice for lunch on Fridays.",
+      "fact_stop": "eos",
+      "id": "B-lunch-00",
+      "partner_expected": "The library closes at six.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3663,
+        1381,
+        85,
+        452,
+        262,
+        1495,
+        16
+      ],
+      "partner_reply": "The library closes at six.",
+      "partner_stop": "eos",
+      "q2": "When does the library close?",
+      "user1": "Caleb works at the town library. Every Friday Caleb eats sandwiches for lunch in the park across the road. The library closes at six. What does Caleb eat for lunch on Fridays?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Rosa eats salad for lunch on Fridays.",
+      "fact_hit": false,
+      "fact_ids": [
+        1049,
+        1647,
+        67,
+        711,
+        85,
+        1172,
+        388,
+        1989,
+        356,
+        3704,
+        295,
+        282,
+        85,
+        16
+      ],
+      "fact_positions": [
+        23
+      ],
+      "fact_reads": [
+        {
+          "chose": " R",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": "os",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " eat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " pie",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " for",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " lunch",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " Fr",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "id",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": "ay",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "Rosa eats pie for lunch on Fridays.",
+      "fact_stop": "eos",
+      "id": "B-lunch-01",
+      "partner_expected": "The library closes at six.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3663,
+        1381,
+        85,
+        452,
+        262,
+        1495,
+        16
+      ],
+      "partner_reply": "The library closes at six.",
+      "partner_stop": "eos",
+      "q2": "When does the library close?",
+      "user1": "Rosa works at the town library. Every Friday Rosa eats salad for lunch in the park across the road. The library closes at six. What does Rosa eat for lunch on Fridays?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Rosa eats carrots for lunch on Fridays.",
+      "fact_hit": false,
+      "fact_ids": [
+        1049,
+        1647,
+        67,
+        711,
+        85,
+        2865,
+        388,
+        1989,
+        356,
+        3704,
+        295,
+        282,
+        85,
+        16
+      ],
+      "fact_positions": [
+        23
+      ],
+      "fact_reads": [
+        {
+          "chose": " R",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": "os",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " eat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " eggs",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " for",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " lunch",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " Fr",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "id",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": "ay",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "Rosa eats eggs for lunch on Fridays.",
+      "fact_stop": "eos",
+      "id": "B-lunch-01",
+      "partner_expected": "The library closes at six.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3663,
+        1381,
+        85,
+        452,
+        262,
+        1495,
+        16
+      ],
+      "partner_reply": "The library closes at six.",
+      "partner_stop": "eos",
+      "q2": "When does the library close?",
+      "user1": "Rosa works at the town library. Every Friday Rosa eats carrots for lunch in the park across the road. The library closes at six. What does Rosa eat for lunch on Fridays?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "A plate of chicken won the first prize.",
+      "fact_hit": false,
+      "fact_ids": [
+        439,
+        2394,
+        372,
+        885,
+        1611,
+        265,
+        1180,
+        3147,
+        16
+      ],
+      "fact_positions": [
+        26
+      ],
+      "fact_reads": [
+        {
+          "chose": " A",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": " plate",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " cake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " won",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " first",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " prize",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        }
+      ],
+      "fact_reply": "A plate of cake won the first prize.",
+      "fact_stop": "eos",
+      "id": "B-fair-00",
+      "partner_expected": "The fair ended with fireworks.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1449,
+        866,
+        266,
+        331,
+        3508,
+        85,
+        16
+      ],
+      "partner_reply": "The fair ended with fireworks.",
+      "partner_stop": "eos",
+      "q2": "How did the fair end?",
+      "user1": "The village fair was held in the meadow last weekend. The first prize went to a plate of chicken made by Ada. The fair ended with fireworks. What won the first prize at the fair?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "A plate of jam won the first prize.",
+      "fact_hit": false,
+      "fact_ids": [
+        439,
+        2394,
+        372,
+        2294,
+        1611,
+        265,
+        1180,
+        3147,
+        16
+      ],
+      "fact_positions": [
+        26
+      ],
+      "fact_reads": [
+        {
+          "chose": " A",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": " plate",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " tea",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " won",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " first",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " prize",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        }
+      ],
+      "fact_reply": "A plate of tea won the first prize.",
+      "fact_stop": "eos",
+      "id": "B-fair-00",
+      "partner_expected": "The fair ended with fireworks.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1449,
+        866,
+        266,
+        331,
+        3508,
+        85,
+        16
+      ],
+      "partner_reply": "The fair ended with fireworks.",
+      "partner_stop": "eos",
+      "q2": "How did the fair end?",
+      "user1": "The village fair was held in the meadow last weekend. The first prize went to a plate of jam made by Ada. The fair ended with fireworks. What won the first prize at the fair?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "A plate of butter won the first prize.",
+      "fact_hit": false,
+      "fact_ids": [
+        439,
+        2394,
+        372,
+        2122,
+        1611,
+        265,
+        1180,
+        3147,
+        16
+      ],
+      "fact_positions": [
+        26
+      ],
+      "fact_reads": [
+        {
+          "chose": " A",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " plate",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " milk",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " won",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " first",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " prize",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        }
+      ],
+      "fact_reply": "A plate of milk won the first prize.",
+      "fact_stop": "eos",
+      "id": "B-fair-01",
+      "partner_expected": "The fair ended with fireworks.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1449,
+        866,
+        266,
+        331,
+        3508,
+        85,
+        16
+      ],
+      "partner_reply": "The fair ended with fireworks.",
+      "partner_stop": "eos",
+      "q2": "How did the fair end?",
+      "user1": "The village fair was held in the meadow last weekend. The first prize went to a plate of butter made by Theo. The fair ended with fireworks. What won the first prize at the fair?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "A plate of pasta won the first prize.",
+      "fact_hit": false,
+      "fact_ids": [
+        439,
+        2394,
+        372,
+        2294,
+        1611,
+        265,
+        1180,
+        3147,
+        16
+      ],
+      "fact_positions": [
+        26
+      ],
+      "fact_reads": [
+        {
+          "chose": " A",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " plate",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " tea",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " won",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " first",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " prize",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        }
+      ],
+      "fact_reply": "A plate of tea won the first prize.",
+      "fact_stop": "eos",
+      "id": "B-fair-01",
+      "partner_expected": "The fair ended with fireworks.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1449,
+        866,
+        266,
+        331,
+        3508,
+        85,
+        16
+      ],
+      "partner_reply": "The fair ended with fireworks.",
+      "partner_stop": "eos",
+      "q2": "How did the fair end?",
+      "user1": "The village fair was held in the meadow last weekend. The first prize went to a plate of pasta made by Theo. The fair ended with fireworks. What won the first prize at the fair?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The ferry's hull is painted pink.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        271,
+        1934,
+        386,
+        270,
+        746,
+        435,
+        2617,
+        1199,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " f",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "erry",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": "'s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": " h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "ull",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": " painted",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " bright",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        }
+      ],
+      "fact_reply": "The ferry's hull is painted bright.",
+      "fact_stop": "eos",
+      "id": "B-ferry-00",
+      "partner_expected": "The ferry does not run in winter storms.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        271,
+        1934,
+        1303,
+        367,
+        734,
+        315,
+        1465,
+        442,
+        2091,
+        85,
+        16
+      ],
+      "partner_reply": "The ferry does not run in winter storms.",
+      "partner_stop": "eos",
+      "q2": "When does the ferry not run?",
+      "user1": "The old ferry crosses the bay twice a day. Its hull is painted pink, and Tomas has been its captain for ten years. The ferry does not run in winter storms. What colour is the ferry's hull painted?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The ferry's hull is painted purple.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        271,
+        1934,
+        386,
+        270,
+        746,
+        435,
+        2617,
+        1730,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " f",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "erry",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": "'s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": " h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "ull",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": " painted",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " brown",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        }
+      ],
+      "fact_reply": "The ferry's hull is painted brown.",
+      "fact_stop": "eos",
+      "id": "B-ferry-00",
+      "partner_expected": "The ferry does not run in winter storms.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        271,
+        1934,
+        1303,
+        367,
+        734,
+        315,
+        1465,
+        442,
+        2091,
+        85,
+        16
+      ],
+      "partner_reply": "The ferry does not run in winter storms.",
+      "partner_stop": "eos",
+      "q2": "When does the ferry not run?",
+      "user1": "The old ferry crosses the bay twice a day. Its hull is painted purple, and Tomas has been its captain for ten years. The ferry does not run in winter storms. What colour is the ferry's hull painted?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The ferry's hull is painted orange.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        271,
+        1934,
+        386,
+        270,
+        746,
+        435,
+        2617,
+        1730,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": " f",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "erry",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "'s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": " h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": "ull",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": " painted",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " brown",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        }
+      ],
+      "fact_reply": "The ferry's hull is painted brown.",
+      "fact_stop": "eos",
+      "id": "B-ferry-01",
+      "partner_expected": "The ferry does not run in winter storms.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        271,
+        1934,
+        1303,
+        367,
+        734,
+        315,
+        1465,
+        442,
+        2091,
+        85,
+        16
+      ],
+      "partner_reply": "The ferry does not run in winter storms.",
+      "partner_stop": "eos",
+      "q2": "When does the ferry not run?",
+      "user1": "The old ferry crosses the bay twice a day. Its hull is painted orange, and Elena has been its captain for ten years. The ferry does not run in winter storms. What colour is the ferry's hull painted?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The ferry's hull is painted gray.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        271,
+        1934,
+        386,
+        270,
+        746,
+        435,
+        2617,
+        1730,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": " f",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "erry",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "'s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": " h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": "ull",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": " painted",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " brown",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        }
+      ],
+      "fact_reply": "The ferry's hull is painted brown.",
+      "fact_stop": "eos",
+      "id": "B-ferry-01",
+      "partner_expected": "The ferry does not run in winter storms.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        271,
+        1934,
+        1303,
+        367,
+        734,
+        315,
+        1465,
+        442,
+        2091,
+        85,
+        16
+      ],
+      "partner_reply": "The ferry does not run in winter storms.",
+      "partner_stop": "eos",
+      "q2": "When does the ferry not run?",
+      "user1": "The old ferry crosses the bay twice a day. Its hull is painted gray, and Elena has been its captain for ten years. The ferry does not run in winter storms. What colour is the ferry's hull painted?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The front door is cream.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2444,
+        888,
+        435,
+        1730,
+        16
+      ],
+      "fact_positions": [
+        32
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " front",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " door",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": " brown",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        }
+      ],
+      "fact_reply": "The front door is brown.",
+      "fact_stop": "eos",
+      "id": "B-door-00",
+      "partner_expected": "Priya walks to work every day.",
+      "partner_hit": true,
+      "partner_ids": [
+        971,
+        321,
+        91,
+        67,
+        3331,
+        268,
+        1146,
+        589,
+        329,
+        16
+      ],
+      "partner_reply": "Priya walks to work every day.",
+      "partner_stop": "eos",
+      "q2": "How does Priya get to work?",
+      "user1": "Priya lives in a narrow house at the end of Mill Lane. The front door of the house is cream, and a lemon tree grows beside it. Priya walks to work every day. What colour is the front door?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The front door is olive.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2444,
+        888,
+        435,
+        1074,
+        16
+      ],
+      "fact_positions": [
+        32
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " front",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " door",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": " green",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        }
+      ],
+      "fact_reply": "The front door is green.",
+      "fact_stop": "eos",
+      "id": "B-door-00",
+      "partner_expected": "Priya walks to work every day.",
+      "partner_hit": true,
+      "partner_ids": [
+        971,
+        321,
+        91,
+        67,
+        3331,
+        268,
+        1146,
+        589,
+        329,
+        16
+      ],
+      "partner_reply": "Priya walks to work every day.",
+      "partner_stop": "eos",
+      "q2": "How does Priya get to work?",
+      "user1": "Priya lives in a narrow house at the end of Mill Lane. The front door of the house is olive, and a lemon tree grows beside it. Priya walks to work every day. What colour is the front door?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The front door is peach.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2444,
+        888,
+        435,
+        2695,
+        16
+      ],
+      "fact_positions": [
+        31
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " front",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " door",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " rose",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The front door is rose.",
+      "fact_stop": "eos",
+      "id": "B-door-01",
+      "partner_expected": "Felix walks to work every day.",
+      "partner_hit": true,
+      "partner_ids": [
+        598,
+        418,
+        1495,
+        3331,
+        268,
+        1146,
+        589,
+        329,
+        16
+      ],
+      "partner_reply": "Felix walks to work every day.",
+      "partner_stop": "eos",
+      "q2": "How does Felix get to work?",
+      "user1": "Felix lives in a narrow house at the end of Mill Lane. The front door of the house is peach, and a lemon tree grows beside it. Felix walks to work every day. What colour is the front door?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The front door is lime.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2444,
+        888,
+        435,
+        1730,
+        16
+      ],
+      "fact_positions": [
+        31
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " front",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " door",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " brown",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The front door is brown.",
+      "fact_stop": "eos",
+      "id": "B-door-01",
+      "partner_expected": "Felix walks to work every day.",
+      "partner_hit": true,
+      "partner_ids": [
+        598,
+        418,
+        1495,
+        3331,
+        268,
+        1146,
+        589,
+        329,
+        16
+      ],
+      "partner_reply": "Felix walks to work every day.",
+      "partner_stop": "eos",
+      "q2": "How does Felix get to work?",
+      "user1": "Felix lives in a narrow house at the end of Mill Lane. The front door of the house is lime, and a lemon tree grows beside it. Felix walks to work every day. What colour is the front door?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Pip is an old fox.",
+      "fact_hit": false,
+      "fact_ids": [
+        971,
+        943,
+        435,
+        423,
+        782,
+        2942,
+        16
+      ],
+      "fact_positions": [
+        30
+      ],
+      "fact_reads": [
+        {
+          "chose": " P",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "ip",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " an",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        }
+      ],
+      "fact_reply": "Pip is an old goat.",
+      "fact_stop": "eos",
+      "id": "B-farm-00",
+      "partner_expected": "The farm sells eggs at the Saturday market.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1285,
+        2869,
+        85,
+        2865,
+        452,
+        265,
+        301,
+        299,
+        456,
+        1119,
+        2914,
+        16
+      ],
+      "partner_reply": "The farm sells eggs at the Saturday market.",
+      "partner_stop": "eos",
+      "q2": "What does the farm sell at the market?",
+      "user1": "Owen runs a small farm at the edge of the valley. The animal Owen loves most is an old fox named Pip. The farm sells eggs at the Saturday market. What kind of animal is Pip?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Pip is an old wolf.",
+      "fact_hit": false,
+      "fact_ids": [
+        971,
+        943,
+        435,
+        423,
+        782,
+        2040,
+        16
+      ],
+      "fact_positions": [
+        30
+      ],
+      "fact_reads": [
+        {
+          "chose": " P",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "ip",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " an",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " puppy",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        }
+      ],
+      "fact_reply": "Pip is an old puppy.",
+      "fact_stop": "eos",
+      "id": "B-farm-00",
+      "partner_expected": "The farm sells eggs at the Saturday market.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1285,
+        2869,
+        85,
+        2865,
+        452,
+        265,
+        301,
+        299,
+        456,
+        1119,
+        2914,
+        16
+      ],
+      "partner_reply": "The farm sells eggs at the Saturday market.",
+      "partner_stop": "eos",
+      "q2": "What does the farm sell at the market?",
+      "user1": "Owen runs a small farm at the edge of the valley. The animal Owen loves most is an old wolf named Pip. The farm sells eggs at the Saturday market. What kind of animal is Pip?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Pip is an old bear.",
+      "fact_hit": false,
+      "fact_ids": [
+        971,
+        943,
+        435,
+        423,
+        782,
+        2242,
+        16
+      ],
+      "fact_positions": [
+        30
+      ],
+      "fact_reads": [
+        {
+          "chose": " P",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "ip",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " an",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " spider",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        }
+      ],
+      "fact_reply": "Pip is an old spider.",
+      "fact_stop": "eos",
+      "id": "B-farm-01",
+      "partner_expected": "The farm sells eggs at the Saturday market.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1285,
+        2869,
+        85,
+        2865,
+        452,
+        265,
+        301,
+        299,
+        456,
+        1119,
+        2914,
+        16
+      ],
+      "partner_reply": "The farm sells eggs at the Saturday market.",
+      "partner_stop": "eos",
+      "q2": "What does the farm sell at the market?",
+      "user1": "Lena runs a small farm at the edge of the valley. The animal Lena loves most is an old bear named Pip. The farm sells eggs at the Saturday market. What kind of animal is Pip?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Pip is an old mouse.",
+      "fact_hit": false,
+      "fact_ids": [
+        971,
+        943,
+        435,
+        423,
+        782,
+        2942,
+        16
+      ],
+      "fact_positions": [
+        30
+      ],
+      "fact_reads": [
+        {
+          "chose": " P",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "ip",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " an",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        }
+      ],
+      "fact_reply": "Pip is an old goat.",
+      "fact_stop": "eos",
+      "id": "B-farm-01",
+      "partner_expected": "The farm sells eggs at the Saturday market.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1285,
+        2869,
+        85,
+        2865,
+        452,
+        265,
+        301,
+        299,
+        456,
+        1119,
+        2914,
+        16
+      ],
+      "partner_reply": "The farm sells eggs at the Saturday market.",
+      "partner_stop": "eos",
+      "q2": "What does the farm sell at the market?",
+      "user1": "Lena runs a small farm at the edge of the valley. The animal Lena loves most is an old mouse named Pip. The farm sells eggs at the Saturday market. What kind of animal is Pip?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The owl visits the garden every evening.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2942,
+        1679,
+        85,
+        265,
+        914,
+        589,
+        868,
+        300,
+        16
+      ],
+      "fact_positions": [
+        9
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " visit",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " garden",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " even",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": "ing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The goat visits the garden every evening.",
+      "fact_stop": "eos",
+      "id": "B-schoolgarden-00",
+      "partner_expected": "The garden is locked at night.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        914,
+        435,
+        3353,
+        452,
+        1258,
+        16
+      ],
+      "partner_reply": "The garden is locked at night.",
+      "partner_stop": "eos",
+      "q2": "When is the garden locked?",
+      "user1": "Every evening the same owl visits the garden behind the school. Iris first saw it in the autumn and now leaves water by the gate. The garden is locked at night. Which animal visits the garden every evening?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The deer visits the garden every evening.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        3872,
+        1679,
+        85,
+        265,
+        914,
+        589,
+        868,
+        300,
+        16
+      ],
+      "fact_positions": [
+        9
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " mule",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " visit",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " garden",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " even",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": "ing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The mule visits the garden every evening.",
+      "fact_stop": "eos",
+      "id": "B-schoolgarden-00",
+      "partner_expected": "The garden is locked at night.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        914,
+        435,
+        3353,
+        452,
+        1258,
+        16
+      ],
+      "partner_reply": "The garden is locked at night.",
+      "partner_stop": "eos",
+      "q2": "When is the garden locked?",
+      "user1": "Every evening the same deer visits the garden behind the school. Iris first saw it in the autumn and now leaves water by the gate. The garden is locked at night. Which animal visits the garden every evening?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The pig visits the garden every evening.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        3872,
+        1679,
+        85,
+        265,
+        914,
+        589,
+        868,
+        300,
+        16
+      ],
+      "fact_positions": [
+        9
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " mule",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " visit",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " garden",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " even",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": "ing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The mule visits the garden every evening.",
+      "fact_stop": "eos",
+      "id": "B-schoolgarden-01",
+      "partner_expected": "The garden is locked at night.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        914,
+        435,
+        3353,
+        452,
+        1258,
+        16
+      ],
+      "partner_reply": "The garden is locked at night.",
+      "partner_stop": "eos",
+      "q2": "When is the garden locked?",
+      "user1": "Every evening the same pig visits the garden behind the school. Caleb first saw it in the autumn and now leaves water by the gate. The garden is locked at night. Which animal visits the garden every evening?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The cow visits the garden every evening.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2242,
+        1679,
+        85,
+        265,
+        914,
+        589,
+        868,
+        300,
+        16
+      ],
+      "fact_positions": [
+        9
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " spider",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " visit",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " garden",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " even",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": "ing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The spider visits the garden every evening.",
+      "fact_stop": "eos",
+      "id": "B-schoolgarden-01",
+      "partner_expected": "The garden is locked at night.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        914,
+        435,
+        3353,
+        452,
+        1258,
+        16
+      ],
+      "partner_reply": "The garden is locked at night.",
+      "partner_stop": "eos",
+      "q2": "When is the garden locked?",
+      "user1": "Every evening the same cow visits the garden behind the school. Caleb first saw it in the autumn and now leaves water by the gate. The garden is locked at night. Which animal visits the garden every evening?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The children crowd around the frog most.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1712,
+        1339,
+        320,
+        70,
+        622,
+        265,
+        3158,
+        1996,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " children",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " cr",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "ow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "d",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " around",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " parrot",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " most",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        }
+      ],
+      "fact_reply": "The children crowd around the parrot most.",
+      "fact_stop": "eos",
+      "id": "B-zoo-00",
+      "partner_expected": "The zoo opens at nine.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2311,
+        3884,
+        452,
+        290,
+        819,
+        16
+      ],
+      "partner_reply": "The zoo opens at nine.",
+      "partner_stop": "eos",
+      "q2": "When does the zoo open?",
+      "user1": "The new keeper at the city zoo is Milo. Children crowd around the frog more than any other animal. The zoo opens at nine. Which animal do the children crowd around most?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The children crowd around the snake most.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1712,
+        1339,
+        320,
+        70,
+        622,
+        265,
+        2199,
+        1996,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " children",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " cr",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "ow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "d",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " around",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " sheep",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " most",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        }
+      ],
+      "fact_reply": "The children crowd around the sheep most.",
+      "fact_stop": "eos",
+      "id": "B-zoo-00",
+      "partner_expected": "The zoo opens at nine.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2311,
+        3884,
+        452,
+        290,
+        819,
+        16
+      ],
+      "partner_reply": "The zoo opens at nine.",
+      "partner_stop": "eos",
+      "q2": "When does the zoo open?",
+      "user1": "The new keeper at the city zoo is Milo. Children crowd around the snake more than any other animal. The zoo opens at nine. Which animal do the children crowd around most?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The children crowd around the swan most.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1712,
+        1339,
+        320,
+        70,
+        622,
+        265,
+        2040,
+        1996,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " children",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " cr",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "ow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "d",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " around",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " puppy",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " most",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        }
+      ],
+      "fact_reply": "The children crowd around the puppy most.",
+      "fact_stop": "eos",
+      "id": "B-zoo-01",
+      "partner_expected": "The zoo opens at nine.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2311,
+        3884,
+        452,
+        290,
+        819,
+        16
+      ],
+      "partner_reply": "The zoo opens at nine.",
+      "partner_stop": "eos",
+      "q2": "When does the zoo open?",
+      "user1": "The new keeper at the city zoo is Ada. Children crowd around the swan more than any other animal. The zoo opens at nine. Which animal do the children crowd around most?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The children crowd around the lion most.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1712,
+        1339,
+        320,
+        70,
+        622,
+        265,
+        2942,
+        1996,
+        16
+      ],
+      "fact_positions": [
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " children",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " cr",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "ow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "d",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " around",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " most",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        }
+      ],
+      "fact_reply": "The children crowd around the goat most.",
+      "fact_stop": "eos",
+      "id": "B-zoo-01",
+      "partner_expected": "The zoo opens at nine.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2311,
+        3884,
+        452,
+        290,
+        819,
+        16
+      ],
+      "partner_reply": "The zoo opens at nine.",
+      "partner_stop": "eos",
+      "q2": "When does the zoo open?",
+      "user1": "The new keeper at the city zoo is Ada. Children crowd around the lion more than any other animal. The zoo opens at nine. Which animal do the children crowd around most?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The picture shows a single tiger in the snow.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        994,
+        3166,
+        261,
+        1130,
+        305,
+        2040,
+        315,
+        265,
+        1400,
+        16
+      ],
+      "fact_positions": [
+        19
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " picture",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " shows",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " sing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": "le",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " puppy",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " snow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        }
+      ],
+      "fact_reply": "The picture shows a single puppy in the snow.",
+      "fact_stop": "eos",
+      "id": "B-painting-00",
+      "partner_expected": "The picture hangs near the front desk.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        994,
+        2576,
+        85,
+        820,
+        265,
+        2444,
+        3362,
+        16
+      ],
+      "partner_reply": "The picture hangs near the front desk.",
+      "partner_stop": "eos",
+      "q2": "Where does the picture hang?",
+      "user1": "Mara painted a large picture for the hotel. It shows a single tiger in the snow under a grey sky. The picture hangs near the front desk. What does the picture show?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The picture shows a single seal in the snow.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        994,
+        3166,
+        261,
+        1130,
+        305,
+        3384,
+        315,
+        265,
+        1400,
+        16
+      ],
+      "fact_positions": [
+        19
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " picture",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " shows",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " sing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": "le",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " turkey",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " snow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        }
+      ],
+      "fact_reply": "The picture shows a single turkey in the snow.",
+      "fact_stop": "eos",
+      "id": "B-painting-00",
+      "partner_expected": "The picture hangs near the front desk.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        994,
+        2576,
+        85,
+        820,
+        265,
+        2444,
+        3362,
+        16
+      ],
+      "partner_reply": "The picture hangs near the front desk.",
+      "partner_stop": "eos",
+      "q2": "Where does the picture hang?",
+      "user1": "Mara painted a large picture for the hotel. It shows a single seal in the snow under a grey sky. The picture hangs near the front desk. What does the picture show?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The picture shows a single whale in the snow.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        994,
+        3166,
+        261,
+        1130,
+        305,
+        2942,
+        315,
+        265,
+        1400,
+        16
+      ],
+      "fact_positions": [
+        19
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " picture",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " shows",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " sing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": "le",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " snow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        }
+      ],
+      "fact_reply": "The picture shows a single goat in the snow.",
+      "fact_stop": "eos",
+      "id": "B-painting-01",
+      "partner_expected": "The picture hangs near the front desk.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        994,
+        2576,
+        85,
+        820,
+        265,
+        2444,
+        3362,
+        16
+      ],
+      "partner_reply": "The picture hangs near the front desk.",
+      "partner_stop": "eos",
+      "q2": "Where does the picture hang?",
+      "user1": "Tomas painted a large picture for the hotel. It shows a single whale in the snow under a grey sky. The picture hangs near the front desk. What does the picture show?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The picture shows a single shark in the snow.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        994,
+        3166,
+        261,
+        1130,
+        305,
+        2942,
+        315,
+        265,
+        1400,
+        16
+      ],
+      "fact_positions": [
+        19
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 49
+        },
+        {
+          "chose": " picture",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 50
+        },
+        {
+          "chose": " shows",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 51
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 52
+        },
+        {
+          "chose": " sing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 53
+        },
+        {
+          "chose": "le",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 54
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " snow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        }
+      ],
+      "fact_reply": "The picture shows a single goat in the snow.",
+      "fact_stop": "eos",
+      "id": "B-painting-01",
+      "partner_expected": "The picture hangs near the front desk.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        994,
+        2576,
+        85,
+        820,
+        265,
+        2444,
+        3362,
+        16
+      ],
+      "partner_reply": "The picture hangs near the front desk.",
+      "partner_stop": "eos",
+      "q2": "Where does the picture hang?",
+      "user1": "Tomas painted a large picture for the hotel. It shows a single shark in the snow under a grey sky. The picture hangs near the front desk. What does the picture show?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The hero is a brave little monkey.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2613,
+        435,
+        261,
+        1051,
+        393,
+        2942,
+        16
+      ],
+      "fact_positions": [
+        26
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " hero",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " brave",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " little",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        }
+      ],
+      "fact_reply": "The hero is a brave little goat.",
+      "fact_stop": "eos",
+      "id": "B-book-00",
+      "partner_expected": "The book has forty pages.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        889,
+        1139,
+        388,
+        576,
+        281,
+        3288,
+        16
+      ],
+      "partner_reply": "The book has forty pages.",
+      "partner_stop": "eos",
+      "q2": "How many pages does the book have?",
+      "user1": "Jonah wrote a children's book last winter. The hero of the book is a brave little monkey who lives under a bridge. The book has forty pages. Who is the hero of the book?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The hero is a brave little pony.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2613,
+        435,
+        261,
+        1051,
+        393,
+        2040,
+        16
+      ],
+      "fact_positions": [
+        26
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " hero",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " brave",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " little",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " puppy",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        }
+      ],
+      "fact_reply": "The hero is a brave little puppy.",
+      "fact_stop": "eos",
+      "id": "B-book-00",
+      "partner_expected": "The book has forty pages.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        889,
+        1139,
+        388,
+        576,
+        281,
+        3288,
+        16
+      ],
+      "partner_reply": "The book has forty pages.",
+      "partner_stop": "eos",
+      "q2": "How many pages does the book have?",
+      "user1": "Jonah wrote a children's book last winter. The hero of the book is a brave little pony who lives under a bridge. The book has forty pages. Who is the hero of the book?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The hero is a brave little zebra.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2613,
+        435,
+        261,
+        1051,
+        393,
+        2942,
+        16
+      ],
+      "fact_positions": [
+        26
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " hero",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " brave",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " little",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        }
+      ],
+      "fact_reply": "The hero is a brave little goat.",
+      "fact_stop": "eos",
+      "id": "B-book-01",
+      "partner_expected": "The book has forty pages.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        889,
+        1139,
+        388,
+        576,
+        281,
+        3288,
+        16
+      ],
+      "partner_reply": "The book has forty pages.",
+      "partner_stop": "eos",
+      "q2": "How many pages does the book have?",
+      "user1": "Priya wrote a children's book last winter. The hero of the book is a brave little zebra who lives under a bridge. The book has forty pages. Who is the hero of the book?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The hero is a brave little panda.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        2613,
+        435,
+        261,
+        1051,
+        393,
+        2942,
+        16
+      ],
+      "fact_positions": [
+        26
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " hero",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " brave",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " little",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " goat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        }
+      ],
+      "fact_reply": "The hero is a brave little goat.",
+      "fact_stop": "eos",
+      "id": "B-book-01",
+      "partner_expected": "The book has forty pages.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        889,
+        1139,
+        388,
+        576,
+        281,
+        3288,
+        16
+      ],
+      "partner_reply": "The book has forty pages.",
+      "partner_stop": "eos",
+      "q2": "How many pages does the book have?",
+      "user1": "Priya wrote a children's book last winter. The hero of the book is a brave little panda who lives under a bridge. The book has forty pages. Who is the hero of the book?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Nadia treated a sick crab.",
+      "fact_hit": false,
+      "fact_ids": [
+        2237,
+        373,
+        587,
+        1545,
+        266,
+        261,
+        2198,
+        3398,
+        16
+      ],
+      "fact_positions": [
+        31
+      ],
+      "fact_reads": [
+        {
+          "chose": " N",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "ad",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "ia",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": " treat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": " sick",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " bull",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        }
+      ],
+      "fact_reply": "Nadia treated a sick bull.",
+      "fact_stop": "eos",
+      "id": "B-vet-00",
+      "partner_expected": "The clinic is open until noon on Saturdays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        499,
+        272,
+        465,
+        435,
+        1037,
+        978,
+        542,
+        292,
+        356,
+        301,
+        299,
+        456,
+        1119,
+        85,
+        16
+      ],
+      "partner_reply": "The clinic is open until noon on Saturdays.",
+      "partner_stop": "eos",
+      "q2": "When is the clinic open on Saturdays?",
+      "user1": "Nadia is a vet in a small town by the sea. Yesterday Nadia treated a sick crab that a farmer brought in. The clinic is open until noon on Saturdays. What animal did Nadia treat yesterday?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Nadia treated a sick dove.",
+      "fact_hit": false,
+      "fact_ids": [
+        2237,
+        373,
+        587,
+        1545,
+        266,
+        261,
+        2198,
+        3398,
+        16
+      ],
+      "fact_positions": [
+        31
+      ],
+      "fact_reads": [
+        {
+          "chose": " N",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "ad",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "ia",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": " treat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": " sick",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " bull",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        }
+      ],
+      "fact_reply": "Nadia treated a sick bull.",
+      "fact_stop": "eos",
+      "id": "B-vet-00",
+      "partner_expected": "The clinic is open until noon on Saturdays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        499,
+        272,
+        465,
+        435,
+        1037,
+        978,
+        542,
+        292,
+        356,
+        301,
+        299,
+        456,
+        1119,
+        85,
+        16
+      ],
+      "partner_reply": "The clinic is open until noon on Saturdays.",
+      "partner_stop": "eos",
+      "q2": "When is the clinic open on Saturdays?",
+      "user1": "Nadia is a vet in a small town by the sea. Yesterday Nadia treated a sick dove that a farmer brought in. The clinic is open until noon on Saturdays. What animal did Nadia treat yesterday?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Owen treated a sick goose.",
+      "fact_hit": false,
+      "fact_ids": [
+        1399,
+        89,
+        303,
+        1545,
+        266,
+        261,
+        2198,
+        2829,
+        16
+      ],
+      "fact_positions": [
+        31
+      ],
+      "fact_reads": [
+        {
+          "chose": " O",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": " treat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": " sick",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " rat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        }
+      ],
+      "fact_reply": "Owen treated a sick rat.",
+      "fact_stop": "eos",
+      "id": "B-vet-01",
+      "partner_expected": "The clinic is open until noon on Saturdays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        499,
+        272,
+        465,
+        435,
+        1037,
+        978,
+        542,
+        292,
+        356,
+        301,
+        299,
+        456,
+        1119,
+        85,
+        16
+      ],
+      "partner_reply": "The clinic is open until noon on Saturdays.",
+      "partner_stop": "eos",
+      "q2": "When is the clinic open on Saturdays?",
+      "user1": "Owen is a vet in a small town by the sea. Yesterday Owen treated a sick goose that a farmer brought in. The clinic is open until noon on Saturdays. What animal did Owen treat yesterday?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Owen treated a sick squirrel.",
+      "fact_hit": false,
+      "fact_ids": [
+        1399,
+        89,
+        303,
+        1545,
+        266,
+        261,
+        2198,
+        1943,
+        16
+      ],
+      "fact_positions": [
+        31
+      ],
+      "fact_reads": [
+        {
+          "chose": " O",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": " treat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": " sick",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " bat",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        }
+      ],
+      "fact_reply": "Owen treated a sick bat.",
+      "fact_stop": "eos",
+      "id": "B-vet-01",
+      "partner_expected": "The clinic is open until noon on Saturdays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        499,
+        272,
+        465,
+        435,
+        1037,
+        978,
+        542,
+        292,
+        356,
+        301,
+        299,
+        456,
+        1119,
+        85,
+        16
+      ],
+      "partner_reply": "The clinic is open until noon on Saturdays.",
+      "partner_stop": "eos",
+      "q2": "When is the clinic open on Saturdays?",
+      "user1": "Owen is a vet in a small town by the sea. Yesterday Owen treated a sick squirrel that a farmer brought in. The clinic is open until noon on Saturdays. What animal did Owen treat yesterday?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The favourite clock is made of gold.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1174,
+        744,
+        718,
+        2692,
+        435,
+        578,
+        372,
+        4027,
+        16
+      ],
+      "fact_positions": [
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " fav",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "our",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": "ite",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " clock",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": " oak",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "The favourite clock is made of oak.",
+      "fact_stop": "eos",
+      "id": "B-clock-00",
+      "partner_expected": "The workshop is closed on Mondays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1146,
+        1389,
+        529,
+        435,
+        1772,
+        356,
+        379,
+        2795,
+        282,
+        85,
+        16
+      ],
+      "partner_reply": "The workshop is closed on Mondays.",
+      "partner_stop": "eos",
+      "q2": "When is the workshop closed?",
+      "user1": "Hugo repairs clocks in a workshop near the harbour. The favourite clock in the workshop is made of gold. The workshop is closed on Mondays. What is the favourite clock made of?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The favourite clock is made of metal.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1174,
+        744,
+        718,
+        2692,
+        435,
+        578,
+        372,
+        4027,
+        16
+      ],
+      "fact_positions": [
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " fav",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "our",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": "ite",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " clock",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": " oak",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "The favourite clock is made of oak.",
+      "fact_stop": "eos",
+      "id": "B-clock-00",
+      "partner_expected": "The workshop is closed on Mondays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1146,
+        1389,
+        529,
+        435,
+        1772,
+        356,
+        379,
+        2795,
+        282,
+        85,
+        16
+      ],
+      "partner_reply": "The workshop is closed on Mondays.",
+      "partner_stop": "eos",
+      "q2": "When is the workshop closed?",
+      "user1": "Hugo repairs clocks in a workshop near the harbour. The favourite clock in the workshop is made of metal. The workshop is closed on Mondays. What is the favourite clock made of?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The favourite clock is made of pine.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1174,
+        744,
+        718,
+        2692,
+        435,
+        578,
+        372,
+        4027,
+        16
+      ],
+      "fact_positions": [
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " fav",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "our",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": "ite",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " clock",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": " oak",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "The favourite clock is made of oak.",
+      "fact_stop": "eos",
+      "id": "B-clock-01",
+      "partner_expected": "The workshop is closed on Mondays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1146,
+        1389,
+        529,
+        435,
+        1772,
+        356,
+        379,
+        2795,
+        282,
+        85,
+        16
+      ],
+      "partner_reply": "The workshop is closed on Mondays.",
+      "partner_stop": "eos",
+      "q2": "When is the workshop closed?",
+      "user1": "Iris repairs clocks in a workshop near the harbour. The favourite clock in the workshop is made of pine. The workshop is closed on Mondays. What is the favourite clock made of?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The favourite clock is made of clay.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        1174,
+        744,
+        718,
+        2692,
+        435,
+        578,
+        372,
+        4027,
+        16
+      ],
+      "fact_positions": [
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " fav",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "our",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": "ite",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " clock",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": " oak",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "The favourite clock is made of oak.",
+      "fact_stop": "eos",
+      "id": "B-clock-01",
+      "partner_expected": "The workshop is closed on Mondays.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1146,
+        1389,
+        529,
+        435,
+        1772,
+        356,
+        379,
+        2795,
+        282,
+        85,
+        16
+      ],
+      "partner_reply": "The workshop is closed on Mondays.",
+      "partner_stop": "eos",
+      "q2": "When is the workshop closed?",
+      "user1": "Iris repairs clocks in a workshop near the harbour. The favourite clock in the workshop is made of clay. The workshop is closed on Mondays. What is the favourite clock made of?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The railings are made of bone.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        336,
+        933,
+        568,
+        484,
+        578,
+        372,
+        1881,
+        16
+      ],
+      "fact_positions": [
+        24
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "ail",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "ings",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " are",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " stone",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The railings are made of stone.",
+      "fact_stop": "eos",
+      "id": "B-bridge-00",
+      "partner_expected": "Cyclists must walk across the bridge.",
+      "partner_hit": true,
+      "partner_ids": [
+        772,
+        91,
+        69,
+        78,
+        652,
+        85,
+        1434,
+        947,
+        2318,
+        265,
+        2701,
+        16
+      ],
+      "partner_reply": "Cyclists must walk across the bridge.",
+      "partner_stop": "eos",
+      "q2": "What must cyclists do?",
+      "user1": "The footbridge over the stream was built last year. Its railings are made of bone, and Rosa painted the sign at one end. Cyclists must walk across. What are the railings made of?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The railings are made of lead.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        336,
+        933,
+        568,
+        484,
+        578,
+        372,
+        4027,
+        16
+      ],
+      "fact_positions": [
+        24
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "ail",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "ings",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " are",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " oak",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The railings are made of oak.",
+      "fact_stop": "eos",
+      "id": "B-bridge-00",
+      "partner_expected": "Cyclists must walk across the bridge.",
+      "partner_hit": true,
+      "partner_ids": [
+        772,
+        91,
+        69,
+        78,
+        652,
+        85,
+        1434,
+        947,
+        2318,
+        265,
+        2701,
+        16
+      ],
+      "partner_reply": "Cyclists must walk across the bridge.",
+      "partner_stop": "eos",
+      "q2": "What must cyclists do?",
+      "user1": "The footbridge over the stream was built last year. Its railings are made of lead, and Rosa painted the sign at one end. Cyclists must walk across. What are the railings made of?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The railings are made of wool.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        336,
+        933,
+        568,
+        484,
+        578,
+        372,
+        2330,
+        16
+      ],
+      "fact_positions": [
+        24
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "ail",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "ings",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " are",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " ash",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The railings are made of ash.",
+      "fact_stop": "eos",
+      "id": "B-bridge-01",
+      "partner_expected": "Cyclists must walk across the bridge.",
+      "partner_hit": true,
+      "partner_ids": [
+        772,
+        91,
+        69,
+        78,
+        652,
+        85,
+        1434,
+        947,
+        2318,
+        265,
+        2701,
+        16
+      ],
+      "partner_reply": "Cyclists must walk across the bridge.",
+      "partner_stop": "eos",
+      "q2": "What must cyclists do?",
+      "user1": "The footbridge over the stream was built last year. Its railings are made of wool, and Milo painted the sign at one end. Cyclists must walk across. What are the railings made of?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The railings are made of paper.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        336,
+        933,
+        568,
+        484,
+        578,
+        372,
+        1881,
+        16
+      ],
+      "fact_positions": [
+        24
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": "ail",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": "ings",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": " are",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " stone",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        }
+      ],
+      "fact_reply": "The railings are made of stone.",
+      "fact_stop": "eos",
+      "id": "B-bridge-01",
+      "partner_expected": "Cyclists must walk across the bridge.",
+      "partner_hit": true,
+      "partner_ids": [
+        772,
+        91,
+        69,
+        78,
+        652,
+        85,
+        1434,
+        947,
+        2318,
+        265,
+        2701,
+        16
+      ],
+      "partner_reply": "Cyclists must walk across the bridge.",
+      "partner_stop": "eos",
+      "q2": "What must cyclists do?",
+      "user1": "The footbridge over the stream was built last year. Its railings are made of paper, and Milo painted the sign at one end. Cyclists must walk across. What are the railings made of?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Theo will play the flute.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        81,
+        619,
+        327,
+        265,
+        3811,
+        16
+      ],
+      "fact_positions": [
+        20
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "o",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " will",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " play",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " violin",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        }
+      ],
+      "fact_reply": "Theo will play the violin.",
+      "fact_stop": "eos",
+      "id": "B-concert-00",
+      "partner_expected": "The hall holds two hundred people.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3978,
+        3962,
+        1082,
+        270,
+        2772,
+        1423,
+        919,
+        16
+      ],
+      "partner_reply": "The hall holds two hundred people.",
+      "partner_stop": "eos",
+      "q2": "How many people does the hall hold?",
+      "user1": "The school concert begins after lunch. Theo will play the flute in the second half, after the choir sings. The hall holds two hundred people. What will Theo play?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Theo will play the drum.",
+      "fact_hit": false,
+      "fact_ids": [
+        287,
+        81,
+        619,
+        327,
+        265,
+        3811,
+        16
+      ],
+      "fact_positions": [
+        20
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "o",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " will",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " play",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " violin",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        }
+      ],
+      "fact_reply": "Theo will play the violin.",
+      "fact_stop": "eos",
+      "id": "B-concert-00",
+      "partner_expected": "The hall holds two hundred people.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3978,
+        3962,
+        1082,
+        270,
+        2772,
+        1423,
+        919,
+        16
+      ],
+      "partner_reply": "The hall holds two hundred people.",
+      "partner_stop": "eos",
+      "q2": "How many people does the hall hold?",
+      "user1": "The school concert begins after lunch. Theo will play the drum in the second half, after the choir sings. The hall holds two hundred people. What will Theo play?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Mara will play the trumpet.",
+      "fact_hit": false,
+      "fact_ids": [
+        379,
+        774,
+        619,
+        327,
+        265,
+        3811,
+        16
+      ],
+      "fact_positions": [
+        20
+      ],
+      "fact_reads": [
+        {
+          "chose": " M",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "ara",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " will",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " play",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " violin",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        }
+      ],
+      "fact_reply": "Mara will play the violin.",
+      "fact_stop": "eos",
+      "id": "B-concert-01",
+      "partner_expected": "The hall holds two hundred people.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3978,
+        3962,
+        1082,
+        270,
+        2772,
+        1423,
+        919,
+        16
+      ],
+      "partner_reply": "The hall holds two hundred people.",
+      "partner_stop": "eos",
+      "q2": "How many people does the hall hold?",
+      "user1": "The school concert begins after lunch. Mara will play the trumpet in the second half, after the choir sings. The hall holds two hundred people. What will Mara play?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Mara will play the horn.",
+      "fact_hit": false,
+      "fact_ids": [
+        379,
+        774,
+        619,
+        327,
+        265,
+        3811,
+        16
+      ],
+      "fact_positions": [
+        20
+      ],
+      "fact_reads": [
+        {
+          "chose": " M",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 55
+        },
+        {
+          "chose": "ara",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 56
+        },
+        {
+          "chose": " will",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": " play",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": " violin",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        }
+      ],
+      "fact_reply": "Mara will play the violin.",
+      "fact_stop": "eos",
+      "id": "B-concert-01",
+      "partner_expected": "The hall holds two hundred people.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3978,
+        3962,
+        1082,
+        270,
+        2772,
+        1423,
+        919,
+        16
+      ],
+      "partner_reply": "The hall holds two hundred people.",
+      "partner_stop": "eos",
+      "q2": "How many people does the hall hold?",
+      "user1": "The school concert begins after lunch. Mara will play the horn in the second half, after the choir sings. The hall holds two hundred people. What will Mara play?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Elena found an old organ.",
+      "fact_hit": false,
+      "fact_ids": [
+        737,
+        78,
+        303,
+        67,
+        505,
+        423,
+        782,
+        3169,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " E",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "l",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " found",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " an",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " guitar",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        }
+      ],
+      "fact_reply": "Elena found an old guitar.",
+      "fact_stop": "eos",
+      "id": "B-attic-00",
+      "partner_expected": "The attic also holds a box of letters.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3684,
+        1067,
+        3962,
+        261,
+        616,
+        372,
+        1849,
+        85,
+        16
+      ],
+      "partner_reply": "The attic also holds a box of letters.",
+      "partner_stop": "eos",
+      "q2": "What else does the attic hold?",
+      "user1": "Elena found an old organ in the attic of the farmhouse. It belonged to a great aunt who taught music. The attic also holds a box of letters. What did Elena find in the attic?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Elena found an old bell.",
+      "fact_hit": false,
+      "fact_ids": [
+        737,
+        78,
+        303,
+        67,
+        505,
+        423,
+        782,
+        3169,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " E",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "l",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " found",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " an",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " guitar",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        }
+      ],
+      "fact_reply": "Elena found an old guitar.",
+      "fact_stop": "eos",
+      "id": "B-attic-00",
+      "partner_expected": "The attic also holds a box of letters.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3684,
+        1067,
+        3962,
+        261,
+        616,
+        372,
+        1849,
+        85,
+        16
+      ],
+      "partner_reply": "The attic also holds a box of letters.",
+      "partner_stop": "eos",
+      "q2": "What else does the attic hold?",
+      "user1": "Elena found an old bell in the attic of the farmhouse. It belonged to a great aunt who taught music. The attic also holds a box of letters. What did Elena find in the attic?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Jonah found an old pipe.",
+      "fact_hit": false,
+      "fact_ids": [
+        595,
+        292,
+        67,
+        74,
+        505,
+        423,
+        782,
+        3218,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " J",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " found",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " an",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " piano",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        }
+      ],
+      "fact_reply": "Jonah found an old piano.",
+      "fact_stop": "eos",
+      "id": "B-attic-01",
+      "partner_expected": "The attic also holds a box of letters.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3684,
+        1067,
+        3962,
+        261,
+        616,
+        372,
+        1849,
+        85,
+        16
+      ],
+      "partner_reply": "The attic also holds a box of letters.",
+      "partner_stop": "eos",
+      "q2": "What else does the attic hold?",
+      "user1": "Jonah found an old pipe in the attic of the farmhouse. It belonged to a great aunt who taught music. The attic also holds a box of letters. What did Jonah find in the attic?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Jonah found an old whistle.",
+      "fact_hit": false,
+      "fact_ids": [
+        595,
+        292,
+        67,
+        74,
+        505,
+        423,
+        782,
+        3218,
+        16
+      ],
+      "fact_positions": [
+        11
+      ],
+      "fact_reads": [
+        {
+          "chose": " J",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 57
+        },
+        {
+          "chose": "on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 58
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 59
+        },
+        {
+          "chose": "h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 60
+        },
+        {
+          "chose": " found",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 61
+        },
+        {
+          "chose": " an",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 62
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 63
+        },
+        {
+          "chose": " piano",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 64
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 65
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 66
+        }
+      ],
+      "fact_reply": "Jonah found an old piano.",
+      "fact_stop": "eos",
+      "id": "B-attic-01",
+      "partner_expected": "The attic also holds a box of letters.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        3684,
+        1067,
+        3962,
+        261,
+        616,
+        372,
+        1849,
+        85,
+        16
+      ],
+      "partner_reply": "The attic also holds a box of letters.",
+      "partner_stop": "eos",
+      "q2": "What else does the attic hold?",
+      "user1": "Jonah found an old whistle in the attic of the farmhouse. It belonged to a great aunt who taught music. The attic also holds a box of letters. What did Jonah find in the attic?",
+      "version": "edit"
+    }
+  ],
+  "cpu_ms": 12824,
+  "cpu_steps": 10948,
+  "data_sha256": "7fcdbf27a57861aa9360b3ce4aaafba1233ebc8ed43d3d456998b1ddb7bf81d3",
+  "decode_ns": 1457235920,
+  "decode_tok_per_s_x1000": 852298,
+  "decode_tokens": 1242,
+  "diverge_reads": [
+    {
+      "chose": " eggs",
+      "conv": "B-bakery-00-orig",
+      "expected": " cookies",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " eggs",
+      "conv": "B-bakery-00-edit",
+      "expected": " pizza",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " corn",
+      "conv": "B-bakery-01-orig",
+      "expected": " cherries",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " corn",
+      "conv": "B-bakery-01-edit",
+      "expected": " cheese",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " pie",
+      "conv": "B-picnic-00-orig",
+      "expected": " apples",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " cake",
+      "conv": "B-picnic-00-edit",
+      "expected": " berries",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " pie",
+      "conv": "B-picnic-01-orig",
+      "expected": " nuts",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " fruit",
+      "conv": "B-picnic-01-edit",
+      "expected": " chocolate",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " cake",
+      "conv": "B-lunch-00-orig",
+      "expected": " candy",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " juice",
+      "conv": "B-lunch-00-edit",
+      "expected": " sandwiches",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " pie",
+      "conv": "B-lunch-01-orig",
+      "expected": " salad",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " eggs",
+      "conv": "B-lunch-01-edit",
+      "expected": " carrots",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " cake",
+      "conv": "B-fair-00-orig",
+      "expected": " chicken",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " tea",
+      "conv": "B-fair-00-edit",
+      "expected": " jam",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " milk",
+      "conv": "B-fair-01-orig",
+      "expected": " butter",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " tea",
+      "conv": "B-fair-01-edit",
+      "expected": " pasta",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 3
+    },
+    {
+      "chose": " bright",
+      "conv": "B-ferry-00-orig",
+      "expected": " pink",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 8
+    },
+    {
+      "chose": " brown",
+      "conv": "B-ferry-00-edit",
+      "expected": " purple",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 8
+    },
+    {
+      "chose": " brown",
+      "conv": "B-ferry-01-orig",
+      "expected": " orange",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 8
+    },
+    {
+      "chose": " brown",
+      "conv": "B-ferry-01-edit",
+      "expected": " gray",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 8
+    },
+    {
+      "chose": " brown",
+      "conv": "B-door-00-orig",
+      "expected": " cream",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " green",
+      "conv": "B-door-00-edit",
+      "expected": " olive",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " rose",
+      "conv": "B-door-01-orig",
+      "expected": " peach",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " brown",
+      "conv": "B-door-01-edit",
+      "expected": " lime",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 4
+    },
+    {
+      "chose": " goat",
+      "conv": "B-farm-00-orig",
+      "expected": " fox",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " puppy",
+      "conv": "B-farm-00-edit",
+      "expected": " wolf",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " spider",
+      "conv": "B-farm-01-orig",
+      "expected": " bear",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " goat",
+      "conv": "B-farm-01-edit",
+      "expected": " mouse",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " goat",
+      "conv": "B-schoolgarden-00-orig",
+      "expected": " owl",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 1
+    },
+    {
+      "chose": " mule",
+      "conv": "B-schoolgarden-00-edit",
+      "expected": " deer",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 1
+    },
+    {
+      "chose": " mule",
+      "conv": "B-schoolgarden-01-orig",
+      "expected": " pig",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 1
+    },
+    {
+      "chose": " spider",
+      "conv": "B-schoolgarden-01-edit",
+      "expected": " cow",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 1
+    },
+    {
+      "chose": " parrot",
+      "conv": "B-zoo-00-orig",
+      "expected": " frog",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " sheep",
+      "conv": "B-zoo-00-edit",
+      "expected": " snake",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " puppy",
+      "conv": "B-zoo-01-orig",
+      "expected": " swan",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " goat",
+      "conv": "B-zoo-01-edit",
+      "expected": " lion",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " puppy",
+      "conv": "B-painting-00-orig",
+      "expected": " tiger",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " turkey",
+      "conv": "B-painting-00-edit",
+      "expected": " seal",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " goat",
+      "conv": "B-painting-01-orig",
+      "expected": " whale",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " goat",
+      "conv": "B-painting-01-edit",
+      "expected": " shark",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " goat",
+      "conv": "B-book-00-orig",
+      "expected": " monkey",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " puppy",
+      "conv": "B-book-00-edit",
+      "expected": " pony",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " goat",
+      "conv": "B-book-01-orig",
+      "expected": " zebra",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " goat",
+      "conv": "B-book-01-edit",
+      "expected": " panda",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 6
+    },
+    {
+      "chose": " bull",
+      "conv": "B-vet-00-orig",
+      "expected": " crab",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " bull",
+      "conv": "B-vet-00-edit",
+      "expected": " dove",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " rat",
+      "conv": "B-vet-01-orig",
+      "expected": " goose",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " bat",
+      "conv": "B-vet-01-edit",
+      "expected": " squirrel",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " oak",
+      "conv": "B-clock-00-orig",
+      "expected": " gold",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 8
+    },
+    {
+      "chose": " oak",
+      "conv": "B-clock-00-edit",
+      "expected": " metal",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 8
+    },
+    {
+      "chose": " oak",
+      "conv": "B-clock-01-orig",
+      "expected": " pine",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 8
+    },
+    {
+      "chose": " oak",
+      "conv": "B-clock-01-edit",
+      "expected": " clay",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 8
+    },
+    {
+      "chose": " stone",
+      "conv": "B-bridge-00-orig",
+      "expected": " bone",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " oak",
+      "conv": "B-bridge-00-edit",
+      "expected": " lead",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " ash",
+      "conv": "B-bridge-01-orig",
+      "expected": " wool",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " stone",
+      "conv": "B-bridge-01-edit",
+      "expected": " paper",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " violin",
+      "conv": "B-concert-00-orig",
+      "expected": " flute",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " violin",
+      "conv": "B-concert-00-edit",
+      "expected": " drum",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " violin",
+      "conv": "B-concert-01-orig",
+      "expected": " trumpet",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " violin",
+      "conv": "B-concert-01-edit",
+      "expected": " horn",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 5
+    },
+    {
+      "chose": " guitar",
+      "conv": "B-attic-00-orig",
+      "expected": " organ",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " guitar",
+      "conv": "B-attic-00-edit",
+      "expected": " bell",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " piano",
+      "conv": "B-attic-01-orig",
+      "expected": " pipe",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    },
+    {
+      "chose": " piano",
+      "conv": "B-attic-01-edit",
+      "expected": " whistle",
+      "fact_mass_q15": 0,
+      "matches_expected": false,
+      "picks": [],
+      "step": 7
+    }
+  ],
+  "eos_count": 128,
+  "fact_hits": 0,
+  "fact_pairs_both_exact": 0,
+  "fact_turns": 64,
+  "gpu": {
+    "positions": 10948,
+    "read_diffs": 0,
+    "token_diffs": 0
+  },
+  "has_read": false,
+  "o_gain": null,
+  "pairs": 32,
+  "partner_hits": 64,
+  "partner_pairs_identical_exact": 32,
+  "replay_digest": "09f8093271ca53b5b01ceb437d3eeb172028473f8c8cf784fd849cc4d8e34475",
+  "split": "B",
+  "threads": "one: the prepared path runs on the calling thread",
+  "unit": "claude-458",
+  "what": "gate0b-replay"
+}

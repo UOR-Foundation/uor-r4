@@ -1,0 +1,428 @@
+[
+  {
+    "arm": "aligned",
+    "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+    "read_sha256": "54e38b183bda71539a9b40daeaaa6bcf4eb4b997b011764c04dffdba8512b4b0",
+    "unique_questions": 287,
+    "correct_original_start": 4,
+    "right_id_wrong_address": 1,
+    "pairs": 371,
+    "both_own": 0,
+    "both_partner": 0,
+    "pairs_changing_address": 181,
+    "same_first_id_pairs": 9,
+    "both_own_same_first_id": 0,
+    "components": [
+      {
+        "component": "16f469dff677346a8294df097e82bd84e65a75e27b8b889a55cccff811793c22",
+        "pairs": 10,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "271aecdcf61a64ca48b003c664730614c2105e825e8bccc3ccb38f12222b4c93",
+        "pairs": 27,
+        "passages": 7,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "33accccfbd126f0dfdb6fe8ad1a8a8b0c8f9b35eefcebb690cc92fbde5ff434e",
+        "pairs": 44,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "56f8e7e7211582477e2ec426aee7e697f0ba3f74fc0ae93a6d55691b832d66bb",
+        "pairs": 10,
+        "passages": 6,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "5cfc77c75fca75eb9e8c10dcdb05aec35ad243a0251c46856c1dd88c0b6c100b",
+        "pairs": 9,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "5f4416affcec9cfe2663b63e12e8f207fc85a1c4d8f899995d6cc70be9afc772",
+        "pairs": 45,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "8238aa2fe2cc193d5559c1030a7ae1afacf5405e6234c087cf675bb5e4f2741b",
+        "pairs": 36,
+        "passages": 8,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "856326cb886e779d5447015966b960ee7694fb05b94cba07709afc6a6e461d5b",
+        "pairs": 4,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "8b54047eb19e5f9bacc8a3e693c7e1e0fa5199b04837f7581be2011cc3dbb3f0",
+        "pairs": 22,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "946dd7bc78495b782e50db0fd2a12b1044b580157aebfc28e6bdc655eb12931d",
+        "pairs": 28,
+        "passages": 8,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "9a45c840ba67318e2fa477c423a8ca3160f7ac06d258c8ce7f072518194ca182",
+        "pairs": 19,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "9e5df4eb69d2d165bdbc398e7dc057cc0f9ebc705b9ada73066dfc6885fb7317",
+        "pairs": 6,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "b43c6c8eddbeaa9c03eea08c0d397e0164c3264ab11bd257004c85fe0405ea88",
+        "pairs": 10,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "ba17af802dde2ac9d2de79539b74881cb40acca77b816b9885c2e85639ca5e26",
+        "pairs": 54,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "c17d1b8a0ea33a326dc9c7f97f6f5305deacfa3fd850fcb9b02a57d4e272fd83",
+        "pairs": 6,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "d22b955a5ec7d8e4ded24d06c65e4d2d0b1fa53c2cd70063fa453d1f9243390c",
+        "pairs": 3,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "dbb48174d318baf26b464219d6f9d682a45cdefdb53a92ac733a0d30c3ed02c7",
+        "pairs": 32,
+        "passages": 5,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "dc7a2ea79fcaa41b2b8b9116dcffd44af1f7b521f3748f347d9c291c497bc067",
+        "pairs": 6,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      }
+    ]
+  },
+  {
+    "arm": "exchanged",
+    "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+    "read_sha256": "f652b02bff208ba8cf16fe13242ab52679118d8b8a19921e96638d24d7b568fc",
+    "unique_questions": 287,
+    "correct_original_start": 3,
+    "right_id_wrong_address": 1,
+    "pairs": 371,
+    "both_own": 0,
+    "both_partner": 0,
+    "pairs_changing_address": 175,
+    "same_first_id_pairs": 9,
+    "both_own_same_first_id": 0,
+    "components": [
+      {
+        "component": "16f469dff677346a8294df097e82bd84e65a75e27b8b889a55cccff811793c22",
+        "pairs": 10,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "271aecdcf61a64ca48b003c664730614c2105e825e8bccc3ccb38f12222b4c93",
+        "pairs": 27,
+        "passages": 7,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "33accccfbd126f0dfdb6fe8ad1a8a8b0c8f9b35eefcebb690cc92fbde5ff434e",
+        "pairs": 44,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "56f8e7e7211582477e2ec426aee7e697f0ba3f74fc0ae93a6d55691b832d66bb",
+        "pairs": 10,
+        "passages": 6,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "5cfc77c75fca75eb9e8c10dcdb05aec35ad243a0251c46856c1dd88c0b6c100b",
+        "pairs": 9,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "5f4416affcec9cfe2663b63e12e8f207fc85a1c4d8f899995d6cc70be9afc772",
+        "pairs": 45,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "8238aa2fe2cc193d5559c1030a7ae1afacf5405e6234c087cf675bb5e4f2741b",
+        "pairs": 36,
+        "passages": 8,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "856326cb886e779d5447015966b960ee7694fb05b94cba07709afc6a6e461d5b",
+        "pairs": 4,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "8b54047eb19e5f9bacc8a3e693c7e1e0fa5199b04837f7581be2011cc3dbb3f0",
+        "pairs": 22,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "946dd7bc78495b782e50db0fd2a12b1044b580157aebfc28e6bdc655eb12931d",
+        "pairs": 28,
+        "passages": 8,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "9a45c840ba67318e2fa477c423a8ca3160f7ac06d258c8ce7f072518194ca182",
+        "pairs": 19,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "9e5df4eb69d2d165bdbc398e7dc057cc0f9ebc705b9ada73066dfc6885fb7317",
+        "pairs": 6,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "b43c6c8eddbeaa9c03eea08c0d397e0164c3264ab11bd257004c85fe0405ea88",
+        "pairs": 10,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "ba17af802dde2ac9d2de79539b74881cb40acca77b816b9885c2e85639ca5e26",
+        "pairs": 54,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "c17d1b8a0ea33a326dc9c7f97f6f5305deacfa3fd850fcb9b02a57d4e272fd83",
+        "pairs": 6,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "d22b955a5ec7d8e4ded24d06c65e4d2d0b1fa53c2cd70063fa453d1f9243390c",
+        "pairs": 3,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "dbb48174d318baf26b464219d6f9d682a45cdefdb53a92ac733a0d30c3ed02c7",
+        "pairs": 32,
+        "passages": 5,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "dc7a2ea79fcaa41b2b8b9116dcffd44af1f7b521f3748f347d9c291c497bc067",
+        "pairs": 6,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      }
+    ]
+  },
+  {
+    "arm": "frozen",
+    "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+    "read_sha256": "ab25ed8e5d04cfb2e375ef4474d27bfaded5233d6b8d37e02a0ffe7185e9042e",
+    "unique_questions": 287,
+    "correct_original_start": 1,
+    "right_id_wrong_address": 1,
+    "pairs": 371,
+    "both_own": 0,
+    "both_partner": 0,
+    "pairs_changing_address": 181,
+    "same_first_id_pairs": 9,
+    "both_own_same_first_id": 0,
+    "components": [
+      {
+        "component": "16f469dff677346a8294df097e82bd84e65a75e27b8b889a55cccff811793c22",
+        "pairs": 10,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "271aecdcf61a64ca48b003c664730614c2105e825e8bccc3ccb38f12222b4c93",
+        "pairs": 27,
+        "passages": 7,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "33accccfbd126f0dfdb6fe8ad1a8a8b0c8f9b35eefcebb690cc92fbde5ff434e",
+        "pairs": 44,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "56f8e7e7211582477e2ec426aee7e697f0ba3f74fc0ae93a6d55691b832d66bb",
+        "pairs": 10,
+        "passages": 6,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "5cfc77c75fca75eb9e8c10dcdb05aec35ad243a0251c46856c1dd88c0b6c100b",
+        "pairs": 9,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "5f4416affcec9cfe2663b63e12e8f207fc85a1c4d8f899995d6cc70be9afc772",
+        "pairs": 45,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "8238aa2fe2cc193d5559c1030a7ae1afacf5405e6234c087cf675bb5e4f2741b",
+        "pairs": 36,
+        "passages": 8,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "856326cb886e779d5447015966b960ee7694fb05b94cba07709afc6a6e461d5b",
+        "pairs": 4,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "8b54047eb19e5f9bacc8a3e693c7e1e0fa5199b04837f7581be2011cc3dbb3f0",
+        "pairs": 22,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "946dd7bc78495b782e50db0fd2a12b1044b580157aebfc28e6bdc655eb12931d",
+        "pairs": 28,
+        "passages": 8,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "9a45c840ba67318e2fa477c423a8ca3160f7ac06d258c8ce7f072518194ca182",
+        "pairs": 19,
+        "passages": 2,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "9e5df4eb69d2d165bdbc398e7dc057cc0f9ebc705b9ada73066dfc6885fb7317",
+        "pairs": 6,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "b43c6c8eddbeaa9c03eea08c0d397e0164c3264ab11bd257004c85fe0405ea88",
+        "pairs": 10,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "ba17af802dde2ac9d2de79539b74881cb40acca77b816b9885c2e85639ca5e26",
+        "pairs": 54,
+        "passages": 10,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "c17d1b8a0ea33a326dc9c7f97f6f5305deacfa3fd850fcb9b02a57d4e272fd83",
+        "pairs": 6,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "d22b955a5ec7d8e4ded24d06c65e4d2d0b1fa53c2cd70063fa453d1f9243390c",
+        "pairs": 3,
+        "passages": 1,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "dbb48174d318baf26b464219d6f9d682a45cdefdb53a92ac733a0d30c3ed02c7",
+        "pairs": 32,
+        "passages": 5,
+        "both_own": 0,
+        "both_partner": 0
+      },
+      {
+        "component": "dc7a2ea79fcaa41b2b8b9116dcffd44af1f7b521f3748f347d9c291c497bc067",
+        "pairs": 6,
+        "passages": 4,
+        "both_own": 0,
+        "both_partner": 0
+      }
+    ]
+  }
+]

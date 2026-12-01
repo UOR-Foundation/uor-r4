@@ -1,0 +1,10 @@
+--- a/docs/loop/tasks/end-to-end-integration/codex-4404/client/src/main.rs
++++ b/docs/loop/tasks/end-to-end-integration/codex-4404/client/src/main.rs
+@@ -258,4 +258,6 @@
+     require(
+-        matches!(model_pin.as_str(), CONTROL | BANDED) || (mode == "guard" && model_pin == GUARD),
++        matches!(model_pin.as_str(), CONTROL | BANDED)
++            || (mode == "guard" && model_pin == GUARD)
++            || std::env::var("UOR_4406_VERIFIED_CHECKPOINT").as_deref() == Ok(model_pin.as_str()),
+         "unregistered model",
+     )?;

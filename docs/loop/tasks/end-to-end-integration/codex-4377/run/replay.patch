@@ -1,0 +1,67 @@
+--- replay.rs
++++ replay.rs
+@@ -40 +39,0 @@
+-    split: Option<String>,
+@@ -43 +41,0 @@
+-    wrong_occurrence: Option<Value>,
+@@ -92,11 +90,2 @@
+-fn case_arms(panel: &str, case: &Case) -> Vec<&'static str> {
+-    let mut arms = vec!["native", "aligned", "disabled"];
+-    if panel == "natural" {
+-        if case.split.as_deref() == Some("reserved_from_public_train") {
+-            arms.push("exchanged");
+-        }
+-        if case.wrong_occurrence.is_some() {
+-            arms.push("wrong");
+-        }
+-    }
+-    arms
++fn case_arms() -> [&'static str; 3] {
++    ["native", "aligned", "exchanged"]
+@@ -148 +137 @@
+-        for arm in case_arms(panel, case) {
++        for arm in case_arms() {
+@@ -182 +171 @@
+-                for arm in case_arms(panel, case) {
++                for arm in case_arms() {
+@@ -289,3 +278,2 @@
+-    let [cubin, model, served, natural, explicit, previous, natural_cuda, prior_frozen] = args
+-    else {
+-        return Err("usage: replay [--check] CUBIN MODEL SERVED NATURAL_CASES EXPLICIT_CASES PREVIOUS_CASES NATURAL_CUDA PRIOR_FROZEN".into());
++    let [cubin, model, served, cases, cuda] = args else {
++        return Err("usage: replay [--check] CUBIN MODEL SERVED CASES CUDA".into());
+@@ -293,19 +281,10 @@
+-    let frozen = Path::new(prior_frozen);
+-    let served = Path::new(served);
+-    let panels = [
+-        ("natural", 72, natural, Path::new(natural_cuda).to_owned()),
+-        (
+-            "explicit",
+-            16,
+-            explicit,
+-            frozen.join("regression/cuda.jsonl"),
+-        ),
+-        ("previous", 12, previous, frozen.join("natural/cuda.jsonl")),
+-    ];
+-    let mut inputs = Vec::new();
+-    for (panel, size, cases, cuda) in panels {
+-        inputs.push((
+-            panel,
+-            read_panel(panel, size, Path::new(cases), &cuda, &served.join(panel))?,
+-        ));
+-    }
++    let inputs = [(
++        "contrast",
++        read_panel(
++            "contrast",
++            32,
++            Path::new(cases),
++            Path::new(cuda),
++            &Path::new(served).join("contrast"),
++        )?,
++    )];
+@@ -318,2 +297,2 @@
+-    if arms != 373 {
+-        return Err(format!("expected 373 ordinary arms, got {arms}").into());
++    if arms != 96 {
++        return Err(format!("expected 96 ordinary arms, got {arms}").into());

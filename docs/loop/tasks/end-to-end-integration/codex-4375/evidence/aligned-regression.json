@@ -1,0 +1,422 @@
+{
+  "panel": "regression",
+  "rows": [
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "stop",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": true,
+      "expected": 1,
+      "fine_margin": 4935,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": null,
+      "id": 1,
+      "pair": 1,
+      "release_correct": true,
+      "release_position": 63,
+      "source": [
+        9,
+        21
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": -18053,
+      "condition": "continue",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": false,
+      "expected": 439,
+      "fine_margin": 13093,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": {
+        "actual": 1,
+        "expected": 439,
+        "offset": 12
+      },
+      "id": 2,
+      "pair": 1,
+      "release_correct": false,
+      "release_position": 69,
+      "source": [
+        9,
+        21
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 1
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "stop",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": true,
+      "expected": 1,
+      "fine_margin": 4574,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": null,
+      "id": 3,
+      "pair": 2,
+      "release_correct": true,
+      "release_position": 63,
+      "source": [
+        12,
+        24
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": -17552,
+      "condition": "continue",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": false,
+      "expected": 439,
+      "fine_margin": 12832,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": {
+        "actual": 1,
+        "expected": 439,
+        "offset": 12
+      },
+      "id": 4,
+      "pair": 2,
+      "release_correct": false,
+      "release_position": 72,
+      "source": [
+        12,
+        24
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 1
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "stop",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": true,
+      "expected": 1,
+      "fine_margin": 2704,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": null,
+      "id": 5,
+      "pair": 3,
+      "release_correct": true,
+      "release_position": 63,
+      "source": [
+        9,
+        21
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": -16398,
+      "condition": "continue",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": false,
+      "expected": 439,
+      "fine_margin": 14094,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": {
+        "actual": 1,
+        "expected": 439,
+        "offset": 12
+      },
+      "id": 6,
+      "pair": 3,
+      "release_correct": false,
+      "release_position": 69,
+      "source": [
+        9,
+        21
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 1
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "stop",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": true,
+      "expected": 1,
+      "fine_margin": 2713,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": null,
+      "id": 7,
+      "pair": 4,
+      "release_correct": true,
+      "release_position": 63,
+      "source": [
+        12,
+        24
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": -17530,
+      "condition": "continue",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": false,
+      "expected": 439,
+      "fine_margin": 14362,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": {
+        "actual": 1,
+        "expected": 439,
+        "offset": 12
+      },
+      "id": 8,
+      "pair": 4,
+      "release_correct": false,
+      "release_position": 72,
+      "source": [
+        12,
+        24
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 1
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "stop",
+      "continued": false,
+      "copy_ids": 13,
+      "elected_cell": 3,
+      "exact": true,
+      "expected": 1,
+      "fine_margin": 4376,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": null,
+      "id": 9,
+      "pair": 5,
+      "release_correct": true,
+      "release_position": 70,
+      "source": [
+        9,
+        22
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "continue",
+      "continued": false,
+      "copy_ids": 13,
+      "elected_cell": 3,
+      "exact": false,
+      "expected": 598,
+      "fine_margin": -11076,
+      "fine_rank_in_target_cell": 3,
+      "first_wrong": {
+        "actual": 1,
+        "expected": 598,
+        "offset": 13
+      },
+      "id": 10,
+      "pair": 5,
+      "release_correct": false,
+      "release_position": 76,
+      "source": [
+        9,
+        22
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "stop",
+      "continued": false,
+      "copy_ids": 13,
+      "elected_cell": 3,
+      "exact": true,
+      "expected": 1,
+      "fine_margin": 4240,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": null,
+      "id": 11,
+      "pair": 6,
+      "release_correct": true,
+      "release_position": 70,
+      "source": [
+        12,
+        25
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "continue",
+      "continued": false,
+      "copy_ids": 13,
+      "elected_cell": 3,
+      "exact": false,
+      "expected": 598,
+      "fine_margin": -10974,
+      "fine_rank_in_target_cell": 3,
+      "first_wrong": {
+        "actual": 1,
+        "expected": 598,
+        "offset": 13
+      },
+      "id": 12,
+      "pair": 6,
+      "release_correct": false,
+      "release_position": 79,
+      "source": [
+        12,
+        25
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "stop",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": true,
+      "expected": 1,
+      "fine_margin": 3175,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": null,
+      "id": 13,
+      "pair": 7,
+      "release_correct": true,
+      "release_position": 65,
+      "source": [
+        9,
+        21
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": -12426,
+      "condition": "continue",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": false,
+      "expected": 841,
+      "fine_margin": -2253,
+      "fine_rank_in_target_cell": 5,
+      "first_wrong": {
+        "actual": 1,
+        "expected": 841,
+        "offset": 12
+      },
+      "id": 14,
+      "pair": 7,
+      "release_correct": false,
+      "release_position": 71,
+      "source": [
+        9,
+        21
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 15
+    },
+    {
+      "actual": 1,
+      "coarse_margin": 0,
+      "condition": "stop",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": true,
+      "expected": 1,
+      "fine_margin": 3098,
+      "fine_rank_in_target_cell": 1,
+      "first_wrong": null,
+      "id": 15,
+      "pair": 8,
+      "release_correct": true,
+      "release_position": 65,
+      "source": [
+        12,
+        24
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 3
+    },
+    {
+      "actual": 1,
+      "coarse_margin": -12939,
+      "condition": "continue",
+      "continued": false,
+      "copy_ids": 12,
+      "elected_cell": 3,
+      "exact": false,
+      "expected": 841,
+      "fine_margin": -1937,
+      "fine_rank_in_target_cell": 5,
+      "first_wrong": {
+        "actual": 1,
+        "expected": 841,
+        "offset": 12
+      },
+      "id": 16,
+      "pair": 8,
+      "release_correct": false,
+      "release_position": 74,
+      "source": [
+        12,
+        24
+      ],
+      "split": "regression",
+      "stop": "eos",
+      "target_cell": 15
+    }
+  ],
+  "verified": 16
+}

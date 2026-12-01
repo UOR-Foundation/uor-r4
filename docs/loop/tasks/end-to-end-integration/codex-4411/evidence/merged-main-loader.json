@@ -1,0 +1,67 @@
+{
+  "schema": "uor-r4.4411-merged-main-ordinary-client/1",
+  "main_commit": "98e9745686a8ca796ff9bf3e1a7452bd988982b2",
+  "main_tree": "3ed7e28f884c53a27119c8f7b1a5a70a5f7065a2",
+  "binary_sha256": "b4d2dd0d835941642398cd841699c9c5e8453b323ca72c1426b6a7a42275d3b9",
+  "build_scope": "unmodified Git package sources in a trimmed six-member Cargo workspace, butterfly-v4-client",
+  "lock": {
+    "all_trimmed_package_identities_present_in_main_lock": true,
+    "main_lock_packages": 323,
+    "trimmed_lock_packages": 48
+  },
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "joint_checkpoint_sha256": "e77f2011e4d991eeb399dcd70694e585940aff61ae0b044727a032b5efe528c9",
+  "joint_manifest_sha256": "1cb801b5353621ca577bc0030ea6fcdad4d26334499a09a3e1df6f11ccca30fc",
+  "locked_browser_native_member_manifest_sha256": "6a4a23e8f10c6cad3d1546891ea6b523bf9ae9d0a913a6ad8875eba9873c42ba",
+  "joint_orchard": [
+    {
+      "orchard_history": 0,
+      "prefix_sha256": "d440f40f224be7cf942b4f3b90b7db006d6c8f3e23774f6da900292f4ff62e63",
+      "emitted": [
+        223,
+        19,
+        26,
+        25,
+        21,
+        1
+      ],
+      "stop": "eos",
+      "state_boundaries": 6,
+      "stdout_hex": "2031383733",
+      "exact_locked_native_trace_bytes": true,
+      "exact_locked_browser_trace_and_stdout_bytes": true
+    },
+    {
+      "orchard_history": 1,
+      "prefix_sha256": "778dee518dd462bcab129cd4e443126ea7e578336cbfe75147e729a00a4947ba",
+      "emitted": [
+        223,
+        19,
+        26,
+        25,
+        21,
+        1
+      ],
+      "stop": "eos",
+      "state_boundaries": 6,
+      "stdout_hex": "2031383733",
+      "exact_locked_native_trace_bytes": true,
+      "exact_locked_browser_trace_and_stdout_bytes": true
+    }
+  ],
+  "legacy_band_zero": {
+    "checkpoint_sha256": "e0100cc7b03bbeb7a39f9080816f03221ec13f87740ff7c0a5b32f18f8f5e871",
+    "manifest_sha256": "81e95d46a6247128d62f3f70a56d130562c6f0e21416c4d08d1fc6e159891c3e",
+    "emitted": [
+      223
+    ],
+    "stop": "cap",
+    "state_boundaries": 2,
+    "exact_previous_trace_and_stdout_bytes": true
+  },
+  "wrong_trusted_manifest": {
+    "exit": 1,
+    "trace_created": false,
+    "stdout_bytes": 0
+  }
+}

@@ -1,0 +1,12 @@
+1a6c110bd4df6a586aaa3e4af709084e597312bd6cdc869d295f34f86fc18896  Cargo.toml
+7b18711588869c0fcb5bb365b09bab565b8e3937e44fc9df44ed811d84c9d1b5  Cargo.lock
+dade54c36ce9d52c365158db0766767944a8fd9d2af8b736dde651a940208a41  crates/uor-r4-integer/src/bin/uor-chat-butterfly-v4.rs
+993cd080050db0e42b466e7c03f09beedf83a793a1a1bfb97f93a1ebd8e27c02  crates/uor-r4-integer/src/bin/uor-chat-butterfly-common.rs
+dd84a1bd56705fb868f2d499b7b44fe4f00f86bc3c2ee7d5c567d5367f3786f7  crates/uor-r4-integer/src/ordinary_p4.rs
+502e7cdc9076821fdf5f853d321bf580ba672d7dc766b0d0371cf7b36a2b5111  crates/uor-r4-tokenizer/src/dialogue.rs
+889b046d44cdedecf7683819a0229aafd5919cdc0bcf40606456c1e35bf32c6e  crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+d70083a123196660229b8652b2399ef82832e163cfb4dcf670c25298a34ee201  docs/loop/tasks/end-to-end-integration/claude-448/butterfly-v4/src/cuda_backend.rs
+b10d60428ff6666cec017d60e2921cf237f8b99bb05f752fd2664955bc4bc44c  docs/loop/tasks/end-to-end-integration/codex-4404/client/Cargo.toml
+c311a9e6684dfb082e8f21980964c59ef64af6e428bc71ba038956442cb3e81d  docs/loop/tasks/end-to-end-integration/codex-4404/client/Cargo.lock
+ea3468fe78428de8cb075d9a1524438f2b96eef6a4beeac6ac86197dbb2f6534  docs/loop/tasks/end-to-end-integration/codex-4404/client/src/main.rs
+b302d3f5069b7614c6b2eec2cd6dfafd520cdab4fd11c791f596626334b2b511  docs/loop/tasks/end-to-end-integration/codex-4404/client/src/device.rs

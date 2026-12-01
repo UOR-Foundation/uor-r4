@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "byte_identical_files": 404,
+  "ordinary_argvs_equal_after_output_root_normalization": 96,
+  "stages_verified_per_coordinator": 6,
+  "repeat_start": "2026-11-28T19:07:15Z",
+  "repeat_end": "2026-11-28T19:09:09Z",
+  "repeat_seconds": 114
+}

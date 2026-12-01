@@ -1,0 +1,150 @@
+--- a/merge.cu
++++ b/merge.cu
+@@ -241,9 +241,13 @@
+ constexpr TierCounts exact_4387_rows{1, 4068, 182102, 141634, 98056, 60700, 43956, 34451, 36595};
+ constexpr TierCounts observed_4387{1, 4068, 364205, 283271, 196111, 121402, 87912, 68904, 36949};
+ 
++constexpr size_t exact_4411_budget = 21734384;
++constexpr TierCounts exact_4411_rows{1, 4068, 182110, 141634, 98056, 60700, 43956, 34451, 46296};
++
+ class Pack {
+     const size_t budget;
+     const bool exact;
++    const bool matched_4411;
+     TierCounts observed{};
+     std::array<std::priority_queue<Cell, std::vector<Cell>, Better>, orders.size()> tiers;
+ 
+@@ -256,7 +260,11 @@
+     }
+ 
+ public:
+-    explicit Pack(size_t bytes, bool exact = false) : budget(bytes), exact(exact) {
++    explicit Pack(size_t bytes, bool exact = false, bool matched_4411 = false)
++        : budget(bytes), exact(exact), matched_4411(matched_4411) {
++        if (matched_4411 && (exact || budget != exact_4411_budget)) {
++            throw std::runtime_error("exact-4411 requires the registered table budget");
++        }
+         if (exact && budget != exact_4387_budget) {
+             throw std::runtime_error("exact-4387 requires the frozen table budget");
+         }
+@@ -264,7 +272,8 @@
+ 
+     void offer(const Cell& cell) {
+         size_t tier = std::find(orders.begin(), orders.end(), cell.key.order) - orders.begin();
+-        size_t cap = tier == 0 ? 1 : (budget - header_bytes) / (10 + 2 * cell.key.order);
++        size_t cap = matched_4411 ? exact_4411_rows[tier] :
++            (tier == 0 ? 1 : (budget - header_bytes) / (10 + 2 * cell.key.order));
+         if (exact) ++observed[tier];
+         auto& rows = tiers[tier];
+         if (!cap) return;
+@@ -296,6 +305,20 @@
+             remaining -= added * width;
+         }
+ 
++        if (matched_4411) {
++            kept = exact_4411_rows;
++            size_t used = header_bytes;
++            for (size_t i = 0; i < tiers.size(); ++i) {
++                if (tiers[i].size() != kept[i]) {
++                    throw std::runtime_error("insufficient winner supply for exact-4411");
++                }
++                used += kept[i] * (10 + 2 * orders[i]);
++            }
++            if (used != budget) {
++                throw std::runtime_error("exact-4411 retention does not fill the budget");
++            }
++            remaining = 0;
++        }
+         if (exact != (exact_out != nullptr)) {
+             throw std::runtime_error("inconsistent exact-4387 output");
+         }
+@@ -506,9 +529,9 @@
+ }
+ 
+ void run(size_t budget, const fs::path& output, const fs::path& list,
+-         const fs::path& global_output, const fs::path& exact_output) {
++         const fs::path& global_output, const fs::path& exact_output, bool matched_4411) {
+     auto start = Clock::now();
+-    Pack pack(budget, !exact_output.empty());
++    Pack pack(budget, !exact_output.empty(), matched_4411);
+     auto paths = read_paths(list);
+     size_t shard_count = paths.size();
+     if (fs::exists(output) || (!global_output.empty() &&
+@@ -635,16 +658,66 @@
+     exact_out.close();
+ }
+ 
++void finite_pack_4411(const fs::path& dir) {
++    if (!fs::create_directory(dir)) throw std::runtime_error("finite pack directory must be new");
++    Pack exact(exact_4411_budget, false, true);
++    Pack deficient(exact_4411_budget, false, true);
++    auto global = open_output(dir / "global.cells");
++    for (size_t tier = 0; tier < orders.size(); ++tier) {
++        const size_t supply = exact_4411_rows[tier] + (tier < 2 ? 0 : 1);
++        for (size_t index = 0; index < supply; ++index) {
++            Cell cell;
++            cell.key.order = orders[tier];
++            if (tier == 1) cell.key.ids[0] = index;
++            if (tier >= 2) {
++                cell.key.ids[0] = index / 1024;
++                cell.key.ids[1] = index % 1024;
++            }
++            cell.id = 100;
++            cell.count = 1 + index % 7;
++            write_cell(global, cell, true);
++            Cell tie = cell;
++            ++tie.id;
++            write_cell(global, tie, true);
++            exact.offer(cell);
++            if (tier != 1 || index != 0) deficient.offer(cell);
++        }
++    }
++    global.close();
++
++    Metrics metrics;
++    bool rejected = false;
++    try {
++        std::ostringstream out;
++        deficient.write(out, metrics);
++    } catch (const std::runtime_error& error) {
++        rejected = std::string(error.what()) == "insufficient winner supply for exact-4411";
++    }
++    if (!rejected) throw std::runtime_error("finite exact-4411 accepted deficient inventory");
++    auto out = open_output(dir / "table.bin");
++    exact.write(out, metrics);
++    out.close();
++    if (metrics.artifact_bytes != exact_4411_budget ||
++        fs::file_size(dir / "table.bin") != exact_4411_budget) {
++        throw std::runtime_error("finite exact-4411 did not fill the table budget");
++    }
++}
++
+ int main(int argc, char** argv) {
+     try {
+         if (argc == 3 && std::string(argv[1]) == "--finite-pack") {
+             finite_pack(argv[2]);
+             return 0;
+         }
++        if (argc == 3 && std::string(argv[1]) == "--finite-pack-4411") {
++            finite_pack_4411(argv[2]);
++            return 0;
++        }
+         bool exact = argc == 7 && std::string(argv[5]) == "--exact-4387" && argv[6][0] != '\0' &&
+                      argv[4][0] != '\0';
+-        if (argc != 4 && argc != 5 && !exact) {
+-            throw std::runtime_error("usage: merge MAX_TABLE_BYTES OUTPUT.bin SHARDS.list [GLOBAL.cells [--exact-4387 EXACT.bin]]");
++        bool matched_4411 = argc == 6 && std::string(argv[5]) == "--exact-4411" && argv[4][0] != '\0';
++        if (argc != 4 && argc != 5 && !exact && !matched_4411) {
++            throw std::runtime_error("usage: merge MAX_TABLE_BYTES OUTPUT.bin SHARDS.list [GLOBAL.cells [--exact-4387 EXACT.bin | --exact-4411]]");
+         }
+         size_t budget = 0;
+         std::string text(argv[1]);
+@@ -653,7 +726,7 @@
+             budget < header_bytes) {
+             throw std::runtime_error("invalid table budget");
+         }
+-        run(budget, argv[2], argv[3], argc >= 5 ? argv[4] : "", exact ? argv[6] : "");
++        run(budget, argv[2], argv[3], argc >= 5 ? argv[4] : "", exact ? argv[6] : "", matched_4411);
+         return 0;
+     } catch (const std::exception& e) {
+         std::cerr << "merge: " << e.what() << '\n';

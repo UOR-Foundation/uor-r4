@@ -211,8 +211,25 @@ pub fn validate_redirect_config(config: &DriverConfig) -> Result<()> {
     }
     Ok(())
 }
+/// Where a receipt may live: the project's home since 28 Nov 2026, then the hidden legacy
+/// home, whose links every earlier record keeps.
+const RECEIPT_HOMES: [&str; 2] = [
+    "https://github.com/R4-Laboratories/uor-r4/",
+    "https://github.com/UOR-Foundation/uor-r4/",
+];
 fn valid_receipt_url(s: &str) -> bool {
-    s.starts_with("https://github.com/UOR-Foundation/uor-r4/") && s.contains("#issuecomment-")
+    RECEIPT_HOMES.iter().any(|home| s.starts_with(home)) && s.contains("#issuecomment-")
+}
+/// The comment id in a link to a comment on one issue, which is `legacy` on the legacy home
+/// and `moved` on the home it was copied to on 28 Nov 2026. `None` unless the id is a
+/// non-empty run of ASCII digits.
+pub(crate) fn issue_comment_id(url: &str, legacy: u64, moved: u64) -> Option<&str> {
+    let [home, legacy_home] = RECEIPT_HOMES;
+    url.strip_prefix(format!("{home}issues/{moved}#issuecomment-").as_str())
+        .or_else(|| {
+            url.strip_prefix(format!("{legacy_home}issues/{legacy}#issuecomment-").as_str())
+        })
+        .filter(|id| !id.is_empty() && id.bytes().all(|b| b.is_ascii_digit()))
 }
 /// Pure admission metadata. `compiled` must come from the compiled CUDA identity, not a file.
 fn validate_release(
@@ -807,6 +824,31 @@ mod tests {
         assert!(!valid_receipt_url("https://example.org/#issuecomment-1"));
     }
     #[test]
+    fn receipts_live_on_either_home_and_moved_issues_keep_both_numbers() {
+        let new = "https://github.com/R4-Laboratories/uor-r4/issues/25#issuecomment-7";
+        let old = "https://github.com/UOR-Foundation/uor-r4/issues/2029#issuecomment-6";
+        assert!(valid_receipt_url(new) && valid_receipt_url(old));
+        assert!(!valid_receipt_url(
+            "https://github.com/R4-Laboratories/uor-r4/issues/25"
+        ));
+        assert!(!valid_receipt_url(
+            "https://github.com/someone/uor-r4/issues/25#issuecomment-7"
+        ));
+        assert_eq!(issue_comment_id(new, 2029, 25), Some("7"));
+        assert_eq!(issue_comment_id(old, 2029, 25), Some("6"));
+        // Each home takes only its own number for the issue: the same number on the other
+        // home is a different issue.
+        for crossed in [
+            "https://github.com/R4-Laboratories/uor-r4/issues/2029#issuecomment-7",
+            "https://github.com/UOR-Foundation/uor-r4/issues/25#issuecomment-6",
+            "https://github.com/R4-Laboratories/uor-r4/issues/25#issuecomment-",
+            "https://github.com/R4-Laboratories/uor-r4/issues/25#issuecomment-7x",
+            "https://github.com/R4-Laboratories/uor-r4/issues/250#issuecomment-7",
+        ] {
+            assert_eq!(issue_comment_id(crossed, 2029, 25), None, "{crossed}");
+        }
+    }
+    #[test]
     fn release_actor_is_owner_terminal_or_d33_delegate_only() {
         assert!(release_actor_permitted(None, true));
         assert!(!release_actor_permitted(None, false));
@@ -921,6 +963,7 @@ mod tests {
             config: c.clone(),
             train: binding(c.train.clone()),
             dev: binding(c.dev.clone()),
+            parent_checkpoint_sha256: None,
         };
         let p = PilotCheckpoint {
             schema: "uor-r4.pilot-checkpoint/1".into(),

@@ -1,0 +1,36 @@
+{
+  "M_exact": {
+    "kv": 17,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "W_exact": {
+    "kv": 2,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "P_copied": {
+    "kv": 4,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "Q_copied": {
+    "kv": 1,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "S_exact": {
+    "kv": 41,
+    "nokv": 0,
+    "ablated": 0
+  },
+  "rule_M": false,
+  "rule_W": false,
+  "rule_P": false,
+  "rule_Q": false,
+  "rule_S": false,
+  "rule_ablation": true,
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending",
+  "wick_verdict": "FAIL"
+}

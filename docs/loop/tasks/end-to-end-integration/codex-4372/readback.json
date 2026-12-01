@@ -1,0 +1,52 @@
+{
+  "control_classes": {
+    "diagnostic_sham": 13,
+    "other_row_interior": 148,
+    "same_row_interior": 16
+  },
+  "distinct_genuine_interior_sites": 78,
+  "genuine_interior_sites_reused": 17,
+  "genuine_site_use_histogram": {
+    "1": 61,
+    "5": 1,
+    "6": 14,
+    "7": 2
+  },
+  "model_executions": 0,
+  "original_train_rows": 178,
+  "pinned_sha256": {
+    "audit": "9841c35cf7aeb5b42087f85440b5a27025f1ff5191bd352ab4d9aeed8d863132",
+    "roles": "23ee79414e0b8dca87cd3c81df8e71e2d5077973908f2ee77afac4b8cfffc92c",
+    "tokenizer": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "train": "04bd9afa81b3add647bfcd7d3db38ddfea4c5f5b404f74dd31aa7a1e09158072"
+  },
+  "planted_faults_rejected": [
+    "duplicate final content",
+    "missing final content",
+    "extra final content",
+    "premature EOS prefix marker",
+    "altered EOS target"
+  ],
+  "release_pair_rows": 177,
+  "routes": {
+    "abstain": 1,
+    "direct": 161,
+    "whole_token_emission": 16
+  },
+  "sham_eligible": 0,
+  "sham_row_ids": [
+    3,
+    11,
+    22,
+    41,
+    66,
+    80,
+    91,
+    114,
+    117,
+    128,
+    147,
+    164,
+    167
+  ]
+}

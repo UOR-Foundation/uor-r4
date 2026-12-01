@@ -1,0 +1,14 @@
+budget-30269936
+stage=merge device="NVIDIA GeForce RTX 4090" shard_files=8 merge_levels=1 fan_in=128 source_cells=397362 intermediate_cells=0 global_cells=376613 global_winners=332480 reduction_batches=7 election_batches=6 retained=332480 artifact_bytes=18352804 working_output_bytes=19350455 gpu_allocated_bytes=3407880 gpu_free_before_bytes=24838406144 gpu_free_after_bytes=24834211840 gpu_total_bytes=25252724736 wall_us=192903 device_transfer_and_compute_us=2326
+18352804 table.bin
+  265393 tokenizer.json
+     358 manifest.json
+18618555 total
+82ac5d423a60f02380a3fe390ab6609942a67a4d008c092a5e24d095af7ef017  budget-30269936/table.bin
+budget-524288
+stage=merge device="NVIDIA GeForce RTX 4090" shard_files=8 merge_levels=1 fan_in=128 source_cells=397362 intermediate_cells=0 global_cells=376613 global_winners=332480 reduction_batches=7 election_batches=6 retained=17572 artifact_bytes=524280 working_output_bytes=0 gpu_allocated_bytes=3407880 gpu_free_before_bytes=24838406144 gpu_free_after_bytes=24834211840 gpu_total_bytes=25252724736 wall_us=122380 device_transfer_and_compute_us=2191
+524280 table.bin
+265393 tokenizer.json
+   358 manifest.json
+790031 total
+3fe77a0ca1346a91ed2304c518da56cec6900443da039f0cf35a1538e7363d03  budget-524288/table.bin

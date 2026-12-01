@@ -1,0 +1,7 @@
+{
+  "strict_pass": true,
+  "negative_cycle": true,
+  "dual_tie": true,
+  "stable_only_win": true,
+  "group_63_rival": true
+}

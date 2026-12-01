@@ -1,0 +1,392 @@
+{
+  "base_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "cases": 16,
+  "cpu_prepared_hits": 16,
+  "cpu_reads_single_full_weight": 16,
+  "cpu_reference_hits": 16,
+  "detail": [
+    {
+      "at": 1,
+      "cpu_prepared": 4095,
+      "cpu_reference": 4095,
+      "g": 32768,
+      "gpu": 4095,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4095,
+      "pointer_off": 268,
+      "sequence": [
+        0,
+        4095,
+        2
+      ]
+    },
+    {
+      "at": 6,
+      "cpu_prepared": 4095,
+      "cpu_reference": 4095,
+      "g": 32768,
+      "gpu": 4095,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4095,
+      "pointer_off": 268,
+      "sequence": [
+        0,
+        300,
+        301,
+        302,
+        303,
+        0,
+        4095,
+        2
+      ]
+    },
+    {
+      "at": 1,
+      "cpu_prepared": 4094,
+      "cpu_reference": 4094,
+      "g": 32768,
+      "gpu": 4094,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4094,
+      "pointer_off": 14,
+      "sequence": [
+        0,
+        4094,
+        2
+      ]
+    },
+    {
+      "at": 6,
+      "cpu_prepared": 4094,
+      "cpu_reference": 4094,
+      "g": 32768,
+      "gpu": 4094,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4094,
+      "pointer_off": 14,
+      "sequence": [
+        0,
+        300,
+        301,
+        302,
+        303,
+        0,
+        4094,
+        2
+      ]
+    },
+    {
+      "at": 1,
+      "cpu_prepared": 4093,
+      "cpu_reference": 4093,
+      "g": 32768,
+      "gpu": 4093,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4093,
+      "pointer_off": 331,
+      "sequence": [
+        0,
+        4093,
+        2
+      ]
+    },
+    {
+      "at": 6,
+      "cpu_prepared": 4093,
+      "cpu_reference": 4093,
+      "g": 32768,
+      "gpu": 4093,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4093,
+      "pointer_off": 331,
+      "sequence": [
+        0,
+        300,
+        301,
+        302,
+        303,
+        0,
+        4093,
+        2
+      ]
+    },
+    {
+      "at": 1,
+      "cpu_prepared": 4092,
+      "cpu_reference": 4092,
+      "g": 32768,
+      "gpu": 4092,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4092,
+      "pointer_off": 14,
+      "sequence": [
+        0,
+        4092,
+        2
+      ]
+    },
+    {
+      "at": 6,
+      "cpu_prepared": 4092,
+      "cpu_reference": 4092,
+      "g": 32768,
+      "gpu": 4092,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4092,
+      "pointer_off": 14,
+      "sequence": [
+        0,
+        300,
+        301,
+        302,
+        303,
+        0,
+        4092,
+        2
+      ]
+    },
+    {
+      "at": 1,
+      "cpu_prepared": 4091,
+      "cpu_reference": 4091,
+      "g": 32768,
+      "gpu": 4091,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4091,
+      "pointer_off": 85,
+      "sequence": [
+        0,
+        4091,
+        2
+      ]
+    },
+    {
+      "at": 6,
+      "cpu_prepared": 4091,
+      "cpu_reference": 4091,
+      "g": 32768,
+      "gpu": 4091,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4091,
+      "pointer_off": 85,
+      "sequence": [
+        0,
+        300,
+        301,
+        302,
+        303,
+        0,
+        4091,
+        2
+      ]
+    },
+    {
+      "at": 1,
+      "cpu_prepared": 4090,
+      "cpu_reference": 4090,
+      "g": 32768,
+      "gpu": 4090,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4090,
+      "pointer_off": 16,
+      "sequence": [
+        0,
+        4090,
+        2
+      ]
+    },
+    {
+      "at": 6,
+      "cpu_prepared": 4090,
+      "cpu_reference": 4090,
+      "g": 32768,
+      "gpu": 4090,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4090,
+      "pointer_off": 16,
+      "sequence": [
+        0,
+        300,
+        301,
+        302,
+        303,
+        0,
+        4090,
+        2
+      ]
+    },
+    {
+      "at": 1,
+      "cpu_prepared": 4089,
+      "cpu_reference": 4089,
+      "g": 32768,
+      "gpu": 4089,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4089,
+      "pointer_off": 268,
+      "sequence": [
+        0,
+        4089,
+        2
+      ]
+    },
+    {
+      "at": 6,
+      "cpu_prepared": 4089,
+      "cpu_reference": 4089,
+      "g": 32768,
+      "gpu": 4089,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4089,
+      "pointer_off": 268,
+      "sequence": [
+        0,
+        300,
+        301,
+        302,
+        303,
+        0,
+        4089,
+        2
+      ]
+    },
+    {
+      "at": 1,
+      "cpu_prepared": 4088,
+      "cpu_reference": 4088,
+      "g": 32768,
+      "gpu": 4088,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4088,
+      "pointer_off": 14,
+      "sequence": [
+        0,
+        4088,
+        2
+      ]
+    },
+    {
+      "at": 6,
+      "cpu_prepared": 4088,
+      "cpu_reference": 4088,
+      "g": 32768,
+      "gpu": 4088,
+      "picks": [
+        [
+          0,
+          32768
+        ]
+      ],
+      "planted": 4088,
+      "pointer_off": 14,
+      "sequence": [
+        0,
+        300,
+        301,
+        302,
+        303,
+        0,
+        4088,
+        2
+      ]
+    }
+  ],
+  "gpu_cpu_gate_diffs": 0,
+  "gpu_cpu_token_diffs": 0,
+  "gpu_hits": 16,
+  "gpu_reads_single_full_weight": 16,
+  "pass": true,
+  "plant_bias_q14": 16384,
+  "planted_tokens": [
+    4095,
+    4094,
+    4093,
+    4092,
+    4091,
+    4090,
+    4089,
+    4088
+  ],
+  "pointer_file_sha256": "a3fbe02c3f85b335679facab0c3719926a9e44098133e16c6d191efe8a6ba791",
+  "pointer_off_hits": 0,
+  "positions_checked": 72,
+  "seed": 20261130,
+  "skipped_emitted_without_pointer": [],
+  "unit": "claude-459",
+  "what": "gate0c-plant"
+}

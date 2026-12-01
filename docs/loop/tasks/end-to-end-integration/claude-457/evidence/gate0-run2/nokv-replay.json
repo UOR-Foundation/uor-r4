@@ -1,0 +1,4417 @@
+{
+  "artifact_bytes": 21734468,
+  "cap": 48,
+  "checkpoint_sha256": "01b6324ff3141bcf32f69091a49d2d6c7e614e9125c4f35520fe682d6d84cb05",
+  "conversations": [
+    {
+      "fact_expected": "Mara bakes rye loaves every morning.",
+      "fact_hit": true,
+      "fact_ids": [
+        379,
+        774,
+        2622,
+        85,
+        336,
+        3427,
+        438,
+        605,
+        85,
+        589,
+        1812,
+        16
+      ],
+      "fact_positions": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "fact_reads": [
+        {
+          "chose": " M",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": "ara",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": " bake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": "ye",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": " lo",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": "ave",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": " morning",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 99
+        }
+      ],
+      "fact_reply": "Mara bakes rye loaves every morning.",
+      "fact_stop": "eos",
+      "id": "01-bakery",
+      "partner_expected": "Her brother Tomas keeps the accounts.",
+      "partner_hit": true,
+      "partner_ids": [
+        939,
+        1498,
+        417,
+        639,
+        1040,
+        85,
+        265,
+        1426,
+        69,
+        1230,
+        85,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " Her",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": " brother",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": " Tom",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": "as",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": " keep",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": " ac",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": "c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": "ount",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        }
+      ],
+      "partner_reply": "Her brother Tomas keeps the accounts.",
+      "partner_stop": "eos",
+      "q2": "Who keeps the accounts?",
+      "user1": "Mara Quill opened a small bakery on Elm Street in the spring. She bakes rye loaves every morning before sunrise, and her brother Tomas keeps the accounts. The bakery closes early on Sundays so the family can eat together. What does Mara bake every morning?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Mara bakes almond tarts every morning.",
+      "fact_hit": true,
+      "fact_ids": [
+        379,
+        774,
+        2622,
+        85,
+        554,
+        79,
+        2795,
+        259,
+        1527,
+        85,
+        589,
+        1812,
+        16
+      ],
+      "fact_positions": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " M",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": "ara",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": " bake",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": " al",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": "m",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": "ond",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": " t",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": "art",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": " every",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        },
+        {
+          "chose": " morning",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 99
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 100
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 101
+        }
+      ],
+      "fact_reply": "Mara bakes almond tarts every morning.",
+      "fact_stop": "eos",
+      "id": "01-bakery",
+      "partner_expected": "Her brother Tomas keeps the accounts.",
+      "partner_hit": true,
+      "partner_ids": [
+        939,
+        1498,
+        417,
+        639,
+        1040,
+        85,
+        265,
+        1426,
+        69,
+        1230,
+        85,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " Her",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": " brother",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": " Tom",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": "as",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": " keep",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": " ac",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": "c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": "ount",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 133
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 134
+        }
+      ],
+      "partner_reply": "Her brother Tomas keeps the accounts.",
+      "partner_stop": "eos",
+      "q2": "Who keeps the accounts?",
+      "user1": "Mara Quill opened a small bakery on Elm Street in the spring. She bakes almond tarts every morning before sunrise, and her brother Tomas keeps the accounts. The bakery closes early on Sundays so the family can eat together. What does Mara bake every morning?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The ferry is painted green.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        271,
+        1934,
+        435,
+        2617,
+        1074,
+        16
+      ],
+      "fact_positions": [
+        45,
+        46
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " f",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": "erry",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": " painted",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " green",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        }
+      ],
+      "fact_reply": "The ferry is painted green.",
+      "fact_stop": "eos",
+      "id": "02-ferry",
+      "partner_expected": "The captain of the ferry is Ines Varro.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2743,
+        86,
+        487,
+        372,
+        265,
+        271,
+        1934,
+        435,
+        955,
+        382,
+        3821,
+        291,
+        791,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 107
+        },
+        {
+          "chose": " cap",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 108
+        },
+        {
+          "chose": "t",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 109
+        },
+        {
+          "chose": "ain",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 110
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 111
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 112
+        },
+        {
+          "chose": " f",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 113
+        },
+        {
+          "chose": "erry",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 114
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": " In",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": "es",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        },
+        {
+          "chose": " V",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 118
+        },
+        {
+          "chose": "ar",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 119
+        },
+        {
+          "chose": "ro",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        }
+      ],
+      "partner_reply": "The captain of the ferry is Ines Varro.",
+      "partner_stop": "eos",
+      "q2": "Who is the captain of the ferry?",
+      "user1": "The old ferry crosses the bay twice a day. Its captain, Ines Varro, has sailed it for nineteen years. The ferry is painted green, and it carries bicycles and mail as well as passengers. What colour is the ferry painted?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The ferry is painted yellow.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        271,
+        1934,
+        435,
+        2617,
+        1344,
+        16
+      ],
+      "fact_positions": [
+        45,
+        46
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " f",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": "erry",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": " painted",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " yellow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        }
+      ],
+      "fact_reply": "The ferry is painted yellow.",
+      "fact_stop": "eos",
+      "id": "02-ferry",
+      "partner_expected": "The captain of the ferry is Ines Varro.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2743,
+        86,
+        487,
+        372,
+        265,
+        271,
+        1934,
+        435,
+        955,
+        382,
+        3821,
+        291,
+        791,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 107
+        },
+        {
+          "chose": " cap",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 108
+        },
+        {
+          "chose": "t",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 109
+        },
+        {
+          "chose": "ain",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 110
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 111
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 112
+        },
+        {
+          "chose": " f",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 113
+        },
+        {
+          "chose": "erry",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 114
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": " In",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": "es",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        },
+        {
+          "chose": " V",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 118
+        },
+        {
+          "chose": "ar",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 119
+        },
+        {
+          "chose": "ro",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        }
+      ],
+      "partner_reply": "The captain of the ferry is Ines Varro.",
+      "partner_stop": "eos",
+      "q2": "Who is the captain of the ferry?",
+      "user1": "The old ferry crosses the bay twice a day. Its captain, Ines Varro, has sailed it for nineteen years. The ferry is painted yellow, and it carries bicycles and mail as well as passengers. What colour is the ferry painted?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The gardener planted a row of plum trees along the north wall.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        914,
+        284,
+        1340,
+        467,
+        261,
+        336,
+        320,
+        372,
+        317,
+        494,
+        1253,
+        2321,
+        265,
+        290,
+        873,
+        74,
+        1429,
+        16
+      ],
+      "fact_positions": [
+        32,
+        33,
+        34
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": " garden",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": "er",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": " plan",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": "ted",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": "ow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": " pl",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": "um",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": " trees",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": " along",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": " n",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": "ort",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": "h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": " wall",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        }
+      ],
+      "fact_reply": "The gardener planted a row of plum trees along the north wall.",
+      "fact_stop": "eos",
+      "id": "03-garden",
+      "partner_expected": "The quiet garden is behind the library.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1634,
+        914,
+        435,
+        1268,
+        265,
+        3663,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": " quiet",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": " garden",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 118
+        },
+        {
+          "chose": " behind",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 119
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": " library",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        }
+      ],
+      "partner_reply": "The quiet garden is behind the library.",
+      "partner_stop": "eos",
+      "q2": "Where is the quiet garden?",
+      "user1": "Behind the library there is a quiet garden. The gardener, Pell Ostrander, planted a row of plum trees along the north wall. Students read on the benches there when the weather is warm. What did the gardener plant along the north wall?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The gardener planted a row of cedar trees along the north wall.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        914,
+        284,
+        1340,
+        467,
+        261,
+        336,
+        320,
+        372,
+        280,
+        266,
+        291,
+        1253,
+        2321,
+        265,
+        290,
+        873,
+        74,
+        1429,
+        16
+      ],
+      "fact_positions": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " garden",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": "er",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " plan",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": "ted",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": " a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": "ow",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": "ar",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": " trees",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": " along",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": " n",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": "ort",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": "h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": " wall",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 99
+        }
+      ],
+      "fact_reply": "The gardener planted a row of cedar trees along the north wall.",
+      "fact_stop": "eos",
+      "id": "03-garden",
+      "partner_expected": "The quiet garden is behind the library.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1634,
+        914,
+        435,
+        1268,
+        265,
+        3663,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        },
+        {
+          "chose": " quiet",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 118
+        },
+        {
+          "chose": " garden",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 119
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": " behind",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": " library",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        }
+      ],
+      "partner_reply": "The quiet garden is behind the library.",
+      "partner_stop": "eos",
+      "q2": "Where is the quiet garden?",
+      "user1": "Behind the library there is a quiet garden. The gardener, Pell Ostrander, planted a row of cedar trees along the north wall. Students read on the benches there when the weather is warm. What did the gardener plant along the north wall?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The concert began at seven.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        1205,
+        69,
+        2243,
+        1234,
+        452,
+        459,
+        773,
+        16
+      ],
+      "fact_positions": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " con",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": "c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": "ert",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": " began",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": " at",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": " se",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": "ven",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        }
+      ],
+      "fact_reply": "The concert began at seven.",
+      "fact_stop": "eos",
+      "id": "04-concert",
+      "partner_expected": "The conductor of the band is Dara Selwyn.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        581,
+        264,
+        592,
+        86,
+        306,
+        372,
+        265,
+        2055,
+        435,
+        671,
+        774,
+        301,
+        418,
+        89,
+        91,
+        80,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": " co",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": "nd",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        },
+        {
+          "chose": "uc",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 118
+        },
+        {
+          "chose": "t",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 119
+        },
+        {
+          "chose": "or",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": " band",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": " D",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": "ara",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": " S",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": "y",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": "n",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 133
+        }
+      ],
+      "partner_reply": "The conductor of the band is Dara Selwyn.",
+      "partner_stop": "eos",
+      "q2": "Who is the conductor of the band?",
+      "user1": "The town band gave a concert in the square last Friday. Their conductor, Dara Selwyn, chose a march by an old local composer. The concert began at seven and ended with fireworks over the river. When did the concert begin?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The concert began at nine.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        1205,
+        69,
+        2243,
+        1234,
+        452,
+        290,
+        819,
+        16
+      ],
+      "fact_positions": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " con",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": "c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": "ert",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": " began",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": " at",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": " n",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": "ine",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        }
+      ],
+      "fact_reply": "The concert began at nine.",
+      "fact_stop": "eos",
+      "id": "04-concert",
+      "partner_expected": "The conductor of the band is Dara Selwyn.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        581,
+        264,
+        592,
+        86,
+        306,
+        372,
+        265,
+        2055,
+        435,
+        671,
+        774,
+        301,
+        418,
+        89,
+        91,
+        80,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": " co",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": "nd",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        },
+        {
+          "chose": "uc",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 118
+        },
+        {
+          "chose": "t",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 119
+        },
+        {
+          "chose": "or",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": " band",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": " D",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": "ara",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": " S",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": "w",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": "y",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": "n",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 133
+        }
+      ],
+      "partner_reply": "The conductor of the band is Dara Selwyn.",
+      "partner_stop": "eos",
+      "q2": "Who is the conductor of the band?",
+      "user1": "The town band gave a concert in the square last Friday. Their conductor, Dara Selwyn, chose a march by an old local composer. The concert began at nine and ended with fireworks over the river. When did the concert begin?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Jonah sealed the letter with blue wax.",
+      "fact_hit": true,
+      "fact_ids": [
+        595,
+        292,
+        67,
+        74,
+        3769,
+        266,
+        265,
+        1849,
+        331,
+        924,
+        274,
+        90,
+        16
+      ],
+      "fact_positions": [
+        44,
+        45,
+        46
+      ],
+      "fact_reads": [
+        {
+          "chose": " J",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": "h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " seal",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": " letter",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " with",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": " blue",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " wa",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": "x",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        }
+      ],
+      "fact_reply": "Jonah sealed the letter with blue wax.",
+      "fact_stop": "eos",
+      "id": "05-letter",
+      "partner_expected": "His grandmother lives in Lisbon.",
+      "partner_hit": true,
+      "partner_ids": [
+        809,
+        753,
+        264,
+        79,
+        502,
+        369,
+        1642,
+        315,
+        363,
+        289,
+        68,
+        292,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " His",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 106
+        },
+        {
+          "chose": " gra",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 107
+        },
+        {
+          "chose": "nd",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 108
+        },
+        {
+          "chose": "m",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 109
+        },
+        {
+          "chose": "other",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 110
+        },
+        {
+          "chose": " li",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 111
+        },
+        {
+          "chose": "ves",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 112
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 113
+        },
+        {
+          "chose": " L",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 114
+        },
+        {
+          "chose": "is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": "b",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": "on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 118
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 119
+        }
+      ],
+      "partner_reply": "His grandmother lives in Lisbon.",
+      "partner_stop": "eos",
+      "q2": "Where does his grandmother live?",
+      "user1": "Jonah wrote a long letter to his grandmother in Lisbon. He told her about his new school and his friend Ravi. He sealed the letter with blue wax and posted it on Monday. What did Jonah seal the letter with?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Jonah sealed the letter with red wax.",
+      "fact_hit": true,
+      "fact_ids": [
+        595,
+        292,
+        67,
+        74,
+        3769,
+        266,
+        265,
+        1849,
+        331,
+        677,
+        274,
+        90,
+        16
+      ],
+      "fact_positions": [
+        44,
+        45,
+        46
+      ],
+      "fact_reads": [
+        {
+          "chose": " J",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": "on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        },
+        {
+          "chose": "h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": " seal",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": "ed",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": " letter",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " with",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": " red",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " wa",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": "x",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        }
+      ],
+      "fact_reply": "Jonah sealed the letter with red wax.",
+      "fact_stop": "eos",
+      "id": "05-letter",
+      "partner_expected": "His grandmother lives in Lisbon.",
+      "partner_hit": true,
+      "partner_ids": [
+        809,
+        753,
+        264,
+        79,
+        502,
+        369,
+        1642,
+        315,
+        363,
+        289,
+        68,
+        292,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " His",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 106
+        },
+        {
+          "chose": " gra",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 107
+        },
+        {
+          "chose": "nd",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 108
+        },
+        {
+          "chose": "m",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 109
+        },
+        {
+          "chose": "other",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 110
+        },
+        {
+          "chose": " li",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 111
+        },
+        {
+          "chose": "ves",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 112
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 113
+        },
+        {
+          "chose": " L",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 114
+        },
+        {
+          "chose": "is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": "b",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": "on",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 118
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 119
+        }
+      ],
+      "partner_reply": "His grandmother lives in Lisbon.",
+      "partner_stop": "eos",
+      "q2": "Where does his grandmother live?",
+      "user1": "Jonah wrote a long letter to his grandmother in Lisbon. He told her about his new school and his friend Ravi. He sealed the letter with red wax and posted it on Monday. What did Jonah seal the letter with?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The keeper climbs one hundred steps each evening.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        1040,
+        284,
+        884,
+        85,
+        731,
+        270,
+        2772,
+        1423,
+        3887,
+        758,
+        868,
+        300,
+        16
+      ],
+      "fact_positions": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": " keep",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": "er",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": " climb",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": " one",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": " h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": "und",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": "red",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": " steps",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": " each",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": " even",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": "ing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        }
+      ],
+      "fact_reply": "The keeper climbs one hundred steps each evening.",
+      "fact_stop": "eos",
+      "id": "06-lighthouse",
+      "partner_expected": "The name of the keeper's dog is Pip.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1412,
+        372,
+        265,
+        1040,
+        284,
+        386,
+        466,
+        435,
+        971,
+        943,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": " name",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": " keep",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": "er",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": "'s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": " dog",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": " P",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": "ip",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        }
+      ],
+      "partner_reply": "The name of the keeper's dog is Pip.",
+      "partner_stop": "eos",
+      "q2": "What is the name of the keeper's dog?",
+      "user1": "A lighthouse stands on the rocks at Fenwick Point. The keeper, Oda Brann, climbs its one hundred steps each evening to light the lamp. In winter the keeper's dog, Pip, sleeps by the stove. How many steps does the keeper climb each evening?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The keeper climbs two hundred steps each evening.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        1040,
+        284,
+        884,
+        85,
+        1082,
+        270,
+        2772,
+        1423,
+        3887,
+        758,
+        868,
+        300,
+        16
+      ],
+      "fact_positions": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": " keep",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": "er",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": " climb",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": " two",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": " h",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": "und",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": "red",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": " steps",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": " each",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": " even",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": "ing",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        }
+      ],
+      "fact_reply": "The keeper climbs two hundred steps each evening.",
+      "fact_stop": "eos",
+      "id": "06-lighthouse",
+      "partner_expected": "The name of the keeper's dog is Pip.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1412,
+        372,
+        265,
+        1040,
+        284,
+        386,
+        466,
+        435,
+        971,
+        943,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": " name",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": " keep",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": "er",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": "'s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": " dog",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": " P",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": "ip",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        }
+      ],
+      "partner_reply": "The name of the keeper's dog is Pip.",
+      "partner_stop": "eos",
+      "q2": "What is the name of the keeper's dog?",
+      "user1": "A lighthouse stands on the rocks at Fenwick Point. The keeper, Oda Brann, climbs its two hundred steps each evening to light the lamp. In winter the keeper's dog, Pip, sleeps by the stove. How many steps does the keeper climb each evening?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "Lena Hart sells honey at the market.",
+      "fact_hit": true,
+      "fact_ids": [
+        363,
+        303,
+        67,
+        310,
+        1527,
+        2869,
+        85,
+        2103,
+        452,
+        265,
+        2914,
+        16
+      ],
+      "fact_positions": [
+        25,
+        26,
+        27
+      ],
+      "fact_reads": [
+        {
+          "chose": " L",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " H",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": "art",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " sell",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " honey",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " at",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": " market",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        }
+      ],
+      "fact_reply": "Lena Hart sells honey at the market.",
+      "fact_stop": "eos",
+      "id": "07-market",
+      "partner_expected": "The market is held in the old railway yard.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2914,
+        435,
+        1444,
+        315,
+        265,
+        782,
+        336,
+        933,
+        479,
+        1235,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 105
+        },
+        {
+          "chose": " market",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 106
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 107
+        },
+        {
+          "chose": " held",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 108
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 109
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 110
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 111
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 112
+        },
+        {
+          "chose": "ail",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 113
+        },
+        {
+          "chose": "way",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 114
+        },
+        {
+          "chose": " yard",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        }
+      ],
+      "partner_reply": "The market is held in the old railway yard.",
+      "partner_stop": "eos",
+      "q2": "Where is the market held?",
+      "user1": "Every Saturday a market fills the old railway yard. Lena Hart sells honey from her own hives there. The market opens at dawn and is famous for its strong coffee and its fiddle players. What does Lena Hart sell at the market?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "Lena Hart sells cheese at the market.",
+      "fact_hit": true,
+      "fact_ids": [
+        363,
+        303,
+        67,
+        310,
+        1527,
+        2869,
+        85,
+        1966,
+        452,
+        265,
+        2914,
+        16
+      ],
+      "fact_positions": [
+        25,
+        26,
+        27
+      ],
+      "fact_reads": [
+        {
+          "chose": " L",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 75
+        },
+        {
+          "chose": "en",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 76
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 77
+        },
+        {
+          "chose": " H",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 78
+        },
+        {
+          "chose": "art",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 79
+        },
+        {
+          "chose": " sell",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 80
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 81
+        },
+        {
+          "chose": " cheese",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 82
+        },
+        {
+          "chose": " at",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 83
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 84
+        },
+        {
+          "chose": " market",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        }
+      ],
+      "fact_reply": "Lena Hart sells cheese at the market.",
+      "fact_stop": "eos",
+      "id": "07-market",
+      "partner_expected": "The market is held in the old railway yard.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        2914,
+        435,
+        1444,
+        315,
+        265,
+        782,
+        336,
+        933,
+        479,
+        1235,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 105
+        },
+        {
+          "chose": " market",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 106
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 107
+        },
+        {
+          "chose": " held",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 108
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 109
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 110
+        },
+        {
+          "chose": " old",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 111
+        },
+        {
+          "chose": " r",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 112
+        },
+        {
+          "chose": "ail",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 113
+        },
+        {
+          "chose": "way",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 114
+        },
+        {
+          "chose": " yard",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 115
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 116
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 117
+        }
+      ],
+      "partner_reply": "The market is held in the old railway yard.",
+      "partner_stop": "eos",
+      "q2": "Where is the market held?",
+      "user1": "Every Saturday a market fills the old railway yard. Lena Hart sells cheese from her own hives there. The market opens at dawn and is famous for its strong coffee and its fiddle players. What does Lena Hart sell at the market?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The map of the coast was drawn in the year 1640.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        2390,
+        372,
+        265,
+        581,
+        795,
+        285,
+        1262,
+        80,
+        315,
+        265,
+        1590,
+        223,
+        19,
+        24,
+        22,
+        18,
+        16
+      ],
+      "fact_positions": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": " map",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": " co",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": "ast",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": " was",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": " draw",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": "n",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": " year",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": " ",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": "1",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        },
+        {
+          "chose": "6",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 99
+        },
+        {
+          "chose": "4",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 100
+        },
+        {
+          "chose": "0",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 101
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 102
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 103
+        }
+      ],
+      "fact_reply": "The map of the coast was drawn in the year 1640.",
+      "fact_stop": "eos",
+      "id": "08-museum",
+      "partner_expected": "The curator of the museum is Felix Amari.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        280,
+        456,
+        2018,
+        372,
+        265,
+        3904,
+        435,
+        598,
+        418,
+        1495,
+        439,
+        79,
+        291,
+        75,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": "ur",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": "ator",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": " museum",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        },
+        {
+          "chose": " F",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 133
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 134
+        },
+        {
+          "chose": "ix",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 135
+        },
+        {
+          "chose": " A",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 136
+        },
+        {
+          "chose": "m",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 137
+        },
+        {
+          "chose": "ar",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 138
+        },
+        {
+          "chose": "i",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 139
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 140
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 141
+        }
+      ],
+      "partner_reply": "The curator of the museum is Felix Amari.",
+      "partner_stop": "eos",
+      "q2": "Who is the curator of the museum?",
+      "user1": "The city museum has a new hall for maps. Its curator, Felix Amari, found a map of the coast drawn in the year 1640. Visitors may see the hall for free on the first Tuesday of each month. When was the map of the coast drawn?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The map of the coast was drawn in the year 1712.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        2390,
+        372,
+        265,
+        581,
+        795,
+        285,
+        1262,
+        80,
+        315,
+        265,
+        1590,
+        223,
+        19,
+        25,
+        19,
+        20,
+        16
+      ],
+      "fact_positions": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 85
+        },
+        {
+          "chose": " map",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 86
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": " co",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": "ast",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": " was",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": " draw",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": "n",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": " in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": " year",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": " ",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": "1",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        },
+        {
+          "chose": "7",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 99
+        },
+        {
+          "chose": "1",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 100
+        },
+        {
+          "chose": "2",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 101
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 102
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 103
+        }
+      ],
+      "fact_reply": "The map of the coast was drawn in the year 1712.",
+      "fact_stop": "eos",
+      "id": "08-museum",
+      "partner_expected": "The curator of the museum is Felix Amari.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        280,
+        456,
+        2018,
+        372,
+        265,
+        3904,
+        435,
+        598,
+        418,
+        1495,
+        439,
+        79,
+        291,
+        75,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": "ur",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": "ator",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": " museum",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        },
+        {
+          "chose": " F",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 133
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 134
+        },
+        {
+          "chose": "ix",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 135
+        },
+        {
+          "chose": " A",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 136
+        },
+        {
+          "chose": "m",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 137
+        },
+        {
+          "chose": "ar",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 138
+        },
+        {
+          "chose": "i",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 139
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 140
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 141
+        }
+      ],
+      "partner_reply": "The curator of the museum is Felix Amari.",
+      "partner_stop": "eos",
+      "q2": "Who is the curator of the museum?",
+      "user1": "The city museum has a new hall for maps. Its curator, Felix Amari, found a map of the coast drawn in the year 1712. Visitors may see the hall for free on the first Tuesday of each month. When was the map of the coast drawn?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "The journey lasts three hours.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        2518,
+        2235,
+        85,
+        1482,
+        3838,
+        16
+      ],
+      "fact_positions": [
+        24,
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " journey",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " last",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": " three",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": " hours",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "The journey lasts three hours.",
+      "fact_stop": "eos",
+      "id": "09-train",
+      "partner_expected": "Her cousin Eli meets her at the station.",
+      "partner_hit": true,
+      "partner_ids": [
+        939,
+        280,
+        681,
+        272,
+        737,
+        78,
+        75,
+        2061,
+        85,
+        338,
+        452,
+        265,
+        3599,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " Her",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": "ous",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        },
+        {
+          "chose": "in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 99
+        },
+        {
+          "chose": " E",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 100
+        },
+        {
+          "chose": "l",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 101
+        },
+        {
+          "chose": "i",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 102
+        },
+        {
+          "chose": " meet",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 103
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 104
+        },
+        {
+          "chose": " her",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 105
+        },
+        {
+          "chose": " at",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 106
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 107
+        },
+        {
+          "chose": " station",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 108
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 109
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 110
+        }
+      ],
+      "partner_reply": "Her cousin Eli meets her at the station.",
+      "partner_stop": "eos",
+      "q2": "Who meets Nadia at the station?",
+      "user1": "Nadia takes the early train to the coast each summer. The journey lasts three hours, and she always sits by the window. Her cousin Eli meets her at the station with a basket of cherries. How long does the journey last?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "The journey lasts five hours.",
+      "fact_hit": true,
+      "fact_ids": [
+        287,
+        2518,
+        2235,
+        85,
+        3839,
+        3838,
+        16
+      ],
+      "fact_positions": [
+        24,
+        25
+      ],
+      "fact_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 67
+        },
+        {
+          "chose": " journey",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 68
+        },
+        {
+          "chose": " last",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 69
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 70
+        },
+        {
+          "chose": " five",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 71
+        },
+        {
+          "chose": " hours",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 72
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 73
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 74
+        }
+      ],
+      "fact_reply": "The journey lasts five hours.",
+      "fact_stop": "eos",
+      "id": "09-train",
+      "partner_expected": "Her cousin Eli meets her at the station.",
+      "partner_hit": true,
+      "partner_ids": [
+        939,
+        280,
+        681,
+        272,
+        737,
+        78,
+        75,
+        2061,
+        85,
+        338,
+        452,
+        265,
+        3599,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " Her",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": " c",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": "ous",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        },
+        {
+          "chose": "in",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 99
+        },
+        {
+          "chose": " E",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 100
+        },
+        {
+          "chose": "l",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 101
+        },
+        {
+          "chose": "i",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 102
+        },
+        {
+          "chose": " meet",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 103
+        },
+        {
+          "chose": "s",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 104
+        },
+        {
+          "chose": " her",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 105
+        },
+        {
+          "chose": " at",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 106
+        },
+        {
+          "chose": " the",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 107
+        },
+        {
+          "chose": " station",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 108
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 109
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 110
+        }
+      ],
+      "partner_reply": "Her cousin Eli meets her at the station.",
+      "partner_stop": "eos",
+      "q2": "Who meets Nadia at the station?",
+      "user1": "Nadia takes the early train to the coast each summer. The journey lasts five hours, and she always sits by the window. Her cousin Eli meets her at the station with a basket of cherries. How long does the journey last?",
+      "version": "edit"
+    },
+    {
+      "fact_expected": "His favourite clock is made of walnut.",
+      "fact_hit": true,
+      "fact_ids": [
+        809,
+        1174,
+        744,
+        718,
+        2692,
+        435,
+        578,
+        372,
+        584,
+        80,
+        323,
+        16
+      ],
+      "fact_positions": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "fact_reads": [
+        {
+          "chose": " His",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": " fav",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": "our",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": "ite",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": " clock",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": " wal",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": "n",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": "ut",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 99
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 100
+        }
+      ],
+      "fact_reply": "His favourite clock is made of walnut.",
+      "fact_stop": "eos",
+      "id": "10-workshop",
+      "partner_expected": "The name of his apprentice is Sela.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1412,
+        372,
+        343,
+        1003,
+        275,
+        349,
+        552,
+        435,
+        301,
+        418,
+        67,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": " name",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": " his",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": " app",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": "re",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": "nt",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": "ice",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": " S",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 133
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 134
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 135
+        }
+      ],
+      "partner_reply": "The name of his apprentice is Sela.",
+      "partner_stop": "eos",
+      "q2": "What is the name of his apprentice?",
+      "user1": "In a workshop near the harbour, Bram Tolle repairs old clocks. His favourite clock is made of walnut and chimes every quarter hour. His apprentice, Sela, sweeps the floor and winds the clocks on Fridays. What is his favourite clock made of?",
+      "version": "orig"
+    },
+    {
+      "fact_expected": "His favourite clock is made of brass.",
+      "fact_hit": true,
+      "fact_ids": [
+        809,
+        1174,
+        744,
+        718,
+        2692,
+        435,
+        578,
+        372,
+        975,
+        560,
+        16
+      ],
+      "fact_positions": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "fact_reads": [
+        {
+          "chose": " His",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 87
+        },
+        {
+          "chose": " fav",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 88
+        },
+        {
+          "chose": "our",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 89
+        },
+        {
+          "chose": "ite",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 90
+        },
+        {
+          "chose": " clock",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 91
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 92
+        },
+        {
+          "chose": " made",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 93
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 94
+        },
+        {
+          "chose": " bra",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 95
+        },
+        {
+          "chose": "ss",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 96
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 97
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 98
+        }
+      ],
+      "fact_reply": "His favourite clock is made of brass.",
+      "fact_stop": "eos",
+      "id": "10-workshop",
+      "partner_expected": "The name of his apprentice is Sela.",
+      "partner_hit": true,
+      "partner_ids": [
+        287,
+        1412,
+        372,
+        343,
+        1003,
+        275,
+        349,
+        552,
+        435,
+        301,
+        418,
+        67,
+        16
+      ],
+      "partner_reads": [
+        {
+          "chose": " The",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 120
+        },
+        {
+          "chose": " name",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 121
+        },
+        {
+          "chose": " of",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 122
+        },
+        {
+          "chose": " his",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 123
+        },
+        {
+          "chose": " app",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 124
+        },
+        {
+          "chose": "re",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 125
+        },
+        {
+          "chose": "nt",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 126
+        },
+        {
+          "chose": "ice",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 127
+        },
+        {
+          "chose": " is",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 128
+        },
+        {
+          "chose": " S",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 129
+        },
+        {
+          "chose": "el",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 130
+        },
+        {
+          "chose": "a",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 131
+        },
+        {
+          "chose": ".",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 132
+        },
+        {
+          "chose": "<|eos|>",
+          "fact_mass_q15": 0,
+          "picks": [],
+          "pos": 133
+        }
+      ],
+      "partner_reply": "The name of his apprentice is Sela.",
+      "partner_stop": "eos",
+      "q2": "What is the name of his apprentice?",
+      "user1": "In a workshop near the harbour, Bram Tolle repairs old clocks. His favourite clock is made of brass and chimes every quarter hour. His apprentice, Sela, sweeps the floor and winds the clocks on Fridays. What is his favourite clock made of?",
+      "version": "edit"
+    }
+  ],
+  "cpu_ms": 5241,
+  "cpu_steps": 4408,
+  "cpu_tok_per_s_x1000": 841060,
+  "decode_ns": 611284994,
+  "decode_tok_per_s_x1000": 839215,
+  "decode_tokens": 513,
+  "eos_count": 40,
+  "fact_hits": 20,
+  "gpu": {
+    "positions": 4408,
+    "read_diffs": 0,
+    "token_diffs": 0
+  },
+  "has_read": false,
+  "partner_hits": 20,
+  "replay_digest": "52ed1395cf458adeadf78f2e74b8197c0a084e519f0b81caa3ca9e7823d389d5",
+  "replies": 40,
+  "threads": "one: the prepared path runs on the calling thread",
+  "unit": "claude-457",
+  "what": "gate0-replay"
+}

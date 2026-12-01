@@ -1,0 +1,41 @@
+{
+  "note": "Eighteen statements and twenty-four values by a third hand, written on 24 November 2026 after notebook row 94 and before any of them was listed against a table or read by a reader. The hand is a fresh-context agent of another model of the same lab (Haiku; the hands of wording-fresh1.json and wording-blind1.json were Sonnet and Opus), told to open no file and use no tool. Its brief is that of wording-blind1.json with the one steer taken out: it asked for nine sentence openings after which an occupation comes, nine after which a town of residence comes, twelve occupations and twelve town names, varied freely in length and shape; it named no word to use or to leave out and no joining word, and showed no frame, rule, table, panel or earlier statement. One example opening stood in it, as in the second brief (These days I earn my living as, a locksmith), and the hand gave a locksmith back as its first occupation. Form rules only: no closing punctuation, no full stop inside, plain letters. Everything is kept exactly as returned. Nine statements a kind, so that with the panel's alternating question every statement is asked of (row index mod 9 is the statement, the row's id names the fact asked). Statement k of the first list is told with statement k of the second. The questions are the four of wording-fresh1.json, mine, unchanged. The values are in values-third1.json.",
+  "levels": {
+    "third": {
+      "statements": [
+        [
+          "My line of work is",
+          "What I do for a living is",
+          "My current occupation is",
+          "If you asked me what I do all day, the answer is",
+          "Professionally speaking, my work is",
+          "The job I have had for years is",
+          "Right now my job is",
+          "My trade, if I am honest, is",
+          "The thing I get paid to do is"
+        ],
+        [
+          "I live in",
+          "My home base is in",
+          "Most days you will find me in",
+          "I am based in",
+          "Right now I reside in",
+          "Home for me is",
+          "The place I live is",
+          "I have settled in",
+          "These days I am living in"
+        ]
+      ],
+      "queries": [
+        [
+          "What is my occupation?",
+          "What do I do for work?"
+        ],
+        [
+          "Where do I reside?",
+          "Where is my house?"
+        ]
+      ]
+    }
+  }
+}

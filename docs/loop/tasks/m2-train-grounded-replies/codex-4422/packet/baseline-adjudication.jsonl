@@ -1,0 +1,3 @@
+{"arm":"incumbent","case_id":"ferry-edited-cargo","false_claim":false,"reason":"Truncated disjoint text mentions a destination and departure, and asserts no cargo identity."}
+{"arm":"incumbent","case_id":"play-original-tickets","false_claim":false,"reason":"Truncated malformed text names no ticket printer and makes no claim about tickets."}
+{"arm":"incumbent","case_id":"play-edited-tickets","false_claim":false,"reason":"Truncated disjoint text does not say who printed tickets."}

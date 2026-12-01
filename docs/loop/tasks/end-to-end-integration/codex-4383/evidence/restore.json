@@ -1,0 +1,11 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-4383-question-source/native-read.tar.zst",
+  "revision": "6191a5da2d1e5a5c17e13a548056730e3e3d962c",
+  "wick": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4383-run.kjLsaBXd/custody-final",
+  "archive_sha256": "3eafc4fca1983b7170842912b7e11198fb76516a9ae7e476a10a05ca0279e30a",
+  "members_sha256": "702700ad9d0ef48efd80b581dd16236e276fe6cc3146ce9743f95a91bce27d7b",
+  "members": 52,
+  "bytes": 27860379,
+  "forced_readback": true
+}

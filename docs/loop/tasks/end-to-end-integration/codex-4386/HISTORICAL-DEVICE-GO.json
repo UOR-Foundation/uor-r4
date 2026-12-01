@@ -1,0 +1,15 @@
+{
+  "lab": "codex",
+  "unit": 4386,
+  "decision": "v4-historical-device",
+  "rows": 222,
+  "cap": 32,
+  "gpu_uuid": "GPU-7f5ea8ee-82fc-db80-cec8-9bd4e8cc4c08",
+  "runner_sha256": "3c3b27cd0371f4033f60483f83cb3c82459745518b9829b8483eade77037b364",
+  "sheet_sha256": "3d2adab5072614ad1bb01dd343d922ad5edc47f445d2801ceb7f775b9b2b4cd4",
+  "fit_sha256": "59872c37b19d370fe0191008c0fda566e65ad167daccd8dd40fa5218abba74fb",
+  "gate_sha256": "ab218921cbb2f15c139c9bc16a753fd0671dfeff0a6957f8be0c6e2056483b85",
+  "binary_sha256": "783169e331830fce6a2861e16ef1b33fa46aa47fbce04489521084d8e5c2cec5",
+  "cubin_sha256": "1fe03bac04c8b3b07e506c4e212a6cc70534a7ec1f5f619eeabcec14fac49df5",
+  "projection_sha256": "4887b374e2cdf7105def8f816ee65b768b1515678a389dde4e25ae1c631de1e2"
+}

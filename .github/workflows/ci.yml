@@ -6,7 +6,9 @@ name: ci
 # five historical status acknowledgements, all published by one job
 # (required-transport) so each run needs one shared runner slot. Native
 # verification is available through explicit native_checks dispatch; broader
-# product/release workflows remain separately selectable.
+# product/release workflows remain separately selectable. Crate-scoped advisory
+# tests run in their own path-filtered workflows (harness.yml, discrete.yml), so
+# they take a runner slot only on PRs that change those crates.
 on:
   pull_request:
   merge_group:

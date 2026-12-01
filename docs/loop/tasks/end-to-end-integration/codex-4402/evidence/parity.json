@@ -1,0 +1,9 @@
+{
+  "capture_members": 782,
+  "seal": "bf9f7dc6eb98288f15d9caab343db0fe312052d01b30dc1117272ede37e91c7a",
+  "full_grade_sha256": "ddcb68681fea30f23f31ced3fad2e6d4ac510a045e8266116f6f0e10c62660b2",
+  "ordinary_device_pairs": 384,
+  "teacher_probes_per_arm": 256,
+  "target_positions_per_arm": 4344,
+  "scored_human_ballots": 0
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "uor-r4.kv-linear-ordinary-fit/1",
+  "scope": "two-article-natural-train-only",
+  "disposition": "PASS",
+  "reviewer": "codex-independent-4411",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4413-readout-release.6yUh0qb3/GO.json",
+    "sha256": "1af524409b11b1935abfdeb72c28cdc93bdb1c6786f6d55c97f24b12a496a785"
+  },
+  "members_sha256": "1dae1e78e482f0eaeff52e0d962711f6d71ab3391d63addbed9f44adbc71fdef"
+}

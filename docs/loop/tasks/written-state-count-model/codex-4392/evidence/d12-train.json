@@ -1,0 +1,27 @@
+{
+  "prompts": 1824,
+  "mentions": 2304,
+  "roles": {
+    "excluded": {
+      "absent": 64,
+      "asserted": 576,
+      "conflict": 64,
+      "negated": 64,
+      "quoted": 0
+    },
+    "incidental": {
+      "absent": 16,
+      "asserted": 144,
+      "conflict": 16,
+      "negated": 16,
+      "quoted": 0
+    },
+    "requested": {
+      "absent": 336,
+      "asserted": 784,
+      "conflict": 112,
+      "negated": 112,
+      "quoted": 0
+    }
+  }
+}
