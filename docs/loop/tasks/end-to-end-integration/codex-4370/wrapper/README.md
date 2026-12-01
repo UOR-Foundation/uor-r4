@@ -2,15 +2,6 @@
 
 Use `build.sh REPO NEW_STAGE` to materialize a private build tree. It extracts the original driver, #4364 patch, #4369 build and guarded launch, and their Rust dependencies from commit `13b5fb4e6ccfbe9eb3df8d74840433969d41dfd7`. The #4370 wrapper supplies the executable entry, source receipt parser, and readout. The generated Cargo manifest and lock retain the pinned dependencies.
 
-In a fresh checkout, fetch the pinned source object before running the build script.
-
-```sh
-git fetch origin 13b5fb4e6ccfbe9eb3df8d74840433969d41dfd7
-git cat-file -e '13b5fb4e6ccfbe9eb3df8d74840433969d41dfd7^{commit}'
-```
-
-If the new remote no longer serves the object after branch cleanup, recover it from the read-only historical PR with `git fetch https://github.com/UOR-Foundation/uor-r4.git refs/pull/4369/head` and verify the same pinned commit.
-
 On the Linux staging host, build with the independently checked #4364 strongest-rival cubin.
 
 ```sh
