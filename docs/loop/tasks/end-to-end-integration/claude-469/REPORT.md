@@ -93,7 +93,7 @@ Every `s5000` number fell inside its predicted range. The pass missed by one pai
   - client equal to the replay on 256/256 rows, text and stop, for all three files;
   - the ablated gate 0;
   - the M1 digest equal to Wick's (above).
-  - `verdict.json` was sealed with `m1_digest: "pending"`; the M1 lines above close it.
+  - `verdict.json` was sealed with `m1_digest: "pending"` and so with `instrument_complete: false` and `M2_PASS_before_M1_check`, as the SHEET specifies: `run.sh` cannot see the laptop. The M1 lines above close that rule, so every instrument rule now holds. The verdict would read the same either way: 51 is below 52.
 - **Blindness:**
   - the top session read nothing from the panel or the drawers' transcripts before the verdict;
   - `panel-jq.err` is empty (0 bytes);
@@ -107,7 +107,7 @@ Every `s5000` number fell inside its predicted range. The pass missed by one pai
 ## Skills used
 
 - `native-space-cycle`: the state, operator and file are unchanged. GPU, Wick CPU and laptop CPU replays are bit-identical, and the ordinary client equals the replay on Wick and on the laptop.
-- L-007: run1 was classed as an instrument failure and fixed in the scorer; no model result was read from it. The one read came only after every instrument rule passed.
+- L-007: run1 was classed as an instrument failure and fixed in the scorer; no model result was read from it. The counts were read only after every Wick instrument rule passed; the M1 rule, which runs on the laptop, was checked right after and passed.
 - L-010: the no-memory, ablated and `nokv` controls are all at 0, so the 51 pairs come from the read of told facts.
 - Sealed draw: the brief and the fail-closed check were committed before the draw; the drawer reported only shas and counts.
 

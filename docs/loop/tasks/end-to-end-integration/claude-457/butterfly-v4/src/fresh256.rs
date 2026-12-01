@@ -139,8 +139,6 @@ fn turns<'a>(context: &'a [String], query: &'a str) -> Vec<(&'static str, &'a st
         .collect()
 }
 
-/// `fresh256-replay --ckpt F --inputs inputs.json --labels labels.json --tokenizer T --out O
-/// [--conv-dir D] [--gpu] [--unit U]`.
 /// The panel's pins and name. Another sealed panel in the same schema is read only under
 /// its own explicit pins (claude-469); with none of the three flags they are m2-fresh256's.
 fn panel_pins(args: &[String]) -> Res<(String, String, String)> {
@@ -168,6 +166,10 @@ fn panel_pins(args: &[String]) -> Res<(String, String, String)> {
     }
 }
 
+/// `fresh256-replay --ckpt F --inputs inputs.json --labels labels.json --tokenizer T --out O
+/// [--conv-dir D] [--gpu] [--unit U]`.
+/// [--pin-inputs SHA --pin-labels SHA --panel-name NAME] reads another panel in the same
+/// schema under its own pins (all three or none).
 pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
     let ckpt = PathBuf::from(flag_val(args, "--ckpt")?);
     let tok = load_tokenizer(&PathBuf::from(flag_val(args, "--tokenizer")?))?;
