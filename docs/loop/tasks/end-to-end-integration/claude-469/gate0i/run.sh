@@ -47,6 +47,9 @@ for pair in "$B ed3c51441ac47556013c7d3819378870fe2b2556fb7339517d9d0818bc7bca16
   [[ "$(sha256sum "$f" | cut -c1-64)" == "$want" ]] || { echo "INPUT OFF ITS PIN: $f" >&2; exit 10; }
 done
 mkdir -p "$RUN"; cd "$RUN"
+# Blindness (FIT should-fix 1): every jq that reads panel text sends its stderr to panel-jq.err, so an
+# error message quoting a literal never reaches the terminal; a failure prints only this fixed line.
+trap 'echo "FAILED at run.sh line $LINENO; panel-reading errors are in $RUN/panel-jq.err, not printed" >&2' ERR
 sha256sum "$T" "$DIALOGS" "$PANEL/inputs.json" "$PANEL/labels.json" "$HERE/run.sh" "$WORDING" "$FRESH" \
   "$B" "$UOR_462_CHAT" "$R468"/kv-ptr-adv.uorbfy04 "$R468"/kv-ptr-adv-ablated.uorbfy04 "$R468"/nokv.uorbfy04 > inputs.sha256
 nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv > gpu-before.csv
@@ -65,16 +68,21 @@ fresh() { # label checkpoint
   jq -cS --slurpfile tk "$T" '($tk[0].model.vocab | to_entries | map({key: (.value|tostring), value: .key}) | from_entries) as $v
     | def dec: map($v[tostring]) | join("") | gsub("Ġ"; " ") | ltrimstr(" ");
     [(.cases // .)[] | [(.segments[] | select(.kind == "Context") | {role: "user", content: (.token_ids | dec)}), {role: "user", content: (.query_ids | dec)}]]' \
-    "$PANEL/inputs.json" > "$L-fresh-panel-turns.json"
-  for k in $(seq 0 255); do jq -c . "$(printf '%s/%03d.json' "$L-fresh-conv" "$k")"; done | jq -cSs . > "$L-fresh-exported-turns.json"
+    "$PANEL/inputs.json" > "$L-fresh-panel-turns.json" 2>> panel-jq.err
+  for k in $(seq 0 255); do jq -c . "$(printf '%s/%03d.json' "$L-fresh-conv" "$k")" 2>> panel-jq.err; done \
+    | jq -cSs . > "$L-fresh-exported-turns.json" 2>> panel-jq.err
   cmp -s "$L-fresh-panel-turns.json" "$L-fresh-exported-turns.json" \
     || { echo "[$L] THE EXPORTED CONVERSATIONS ARE NOT THE PANEL'S TURNS" >&2; exit 7; }
+  # 128 pairs (FIT should-fix 2): rows 2i and 2i+1 share every told turn and ask different questions.
+  jq -e 'length == 256 and ([range(128) as $i | (.[2*$i][:-1] == .[2*$i+1][:-1]) and (.[2*$i][-1] != .[2*$i+1][-1])] | all)' \
+    "$L-fresh-exported-turns.json" > /dev/null 2>> panel-jq.err \
+    || { echo "[$L] THE PANEL IS NOT 128 PAIRS OF ONE CONTEXT AND TWO QUESTIONS" >&2; exit 7; }
   bash "$FRESH" "$C" "$L-fresh-conv" "$L-fresh-client" > "$L-fresh-client.log" 2>&1
-  jq -c '[.[] | [.k, .reply, .stop]]' "$L-fresh-client/replies.json" > "$L-fresh-client-replies.json"
-  jq -c '[.arms.active.replies[] | [.k, .reply, .stop]]' "$R" > "$L-fresh-replay-replies.json"
+  jq -c '[.[] | [.k, .reply, .stop]]' "$L-fresh-client/replies.json" > "$L-fresh-client-replies.json" 2>> panel-jq.err
+  jq -c '[.arms.active.replies[] | [.k, .reply, .stop]]' "$R" > "$L-fresh-replay-replies.json" 2>> panel-jq.err
   cmp -s "$L-fresh-client-replies.json" "$L-fresh-replay-replies.json" \
     || { echo "[$L] CLIENT DIFFERS FROM REPLAY" >&2; exit 6; }
-  jq -s -f "$WORDING" "$R" "$L-fresh-exported-turns.json" > "$L-fresh-wording.json"
+  jq -s -f "$WORDING" "$R" "$L-fresh-exported-turns.json" > "$L-fresh-wording.json" 2>> panel-jq.err
   echo "[$L] client == replay on 256/256 (text and stop); gpu diffs 0"
 }
 
@@ -88,10 +96,10 @@ nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv > g
 
 # Overlap with the training file, counts only (no literal printed): panel turns (told facts and
 # questions) whose exact text occurs anywhere in the v2 dialogs file.
-jq -r '.[][] | .content' s5000-fresh-exported-turns.json | sort -u > panel-turn-texts.txt
+jq -r '.[][] | .content' s5000-fresh-exported-turns.json 2>> panel-jq.err | sort -u > panel-turn-texts.txt
 n_turns=$(wc -l < panel-turn-texts.txt); n_hit=0
 while IFS= read -r line; do grep -qF -- "$line" "$DIALOGS" && n_hit=$((n_hit + 1)); done < panel-turn-texts.txt
-q_texts=$(jq -r '.[] | .[-1].content' s5000-fresh-exported-turns.json | sort -u)
+q_texts=$(jq -r '.[] | .[-1].content' s5000-fresh-exported-turns.json 2>> panel-jq.err | sort -u)
 n_q=$(printf '%s\n' "$q_texts" | wc -l); n_qhit=0
 while IFS= read -r line; do grep -qF -- "$line" "$DIALOGS" && n_qhit=$((n_qhit + 1)); done <<< "$q_texts"
 jq -n --argjson t "$n_turns" --argjson th "$n_hit" --argjson q "$n_q" --argjson qh "$n_qhit" \
@@ -118,7 +126,8 @@ jq --slurpfile ov overlap.json '
    nokv_pairs: v("nokv"; "pairs"), nokv_complete: v("nokv"; "complete")} as $x
   | if ($x | map(type == "number") | all) then . else error("a verdict input is not a number") end
   | $x + {
-   M2_PASS: ($x.pairs >= 52 and $x.role_swapped_complete <= ($x.complete / 4) and $x.ablated_pairs <= 4 and $x.no_memory_complete <= 4),
+   instrument_complete: false,
+   M2_PASS_before_M1_check: ($x.pairs >= 52 and $x.role_swapped_complete <= ($x.complete / 4) and $x.ablated_pairs <= 4 and $x.no_memory_complete <= 4),
    pairs_at_52_but_controls_high: ($x.pairs >= 52 and ($x.role_swapped_complete > ($x.complete / 4) or $x.ablated_pairs > 4 or $x.no_memory_complete > 4)),
    overlap: $ov[0], client_equals_replay: "all scored rows", replay_diffs_wick: 0, m1_digest: "pending"}' summary.json > verdict.json
 cat verdict.json

@@ -43,8 +43,8 @@ A pair counts only when both questions get their own complete answer, distinct f
 - **Scoring:** claude-468's `fresh()` unchanged ([`run.sh`](run.sh)). It uses claude-468's pinned CUDA kit (`ed3c5144…`) and `uor-chat` (`21323895…`).
   - Every row goes through the replay (`--gpu`, 0 token, read and gate diffs) and the ordinary client. The two must agree on text and stop.
   - The panel reports pairs, complete, `no_memory` and `role_swapped` (computed by `fresh256-replay` from the panel itself), plus the per-wording table ([`wording.jq`](../../claude-468/gate0h/wording.jq), which groups by each asked turn's exact text).
-- **Overlap count (counts only, no literal printed):** how many distinct panel turns, and how many distinct panel questions, occur verbatim in claude-468's v2 training file (`d438b71c…`). This is reported, not gated: the draw is DeepSeek's, and a chance repeat of a common phrase is not a leak. A told value repeated verbatim would show up in the turn count.
-- **Blindness:** `run.sh` prints only the verdict, the counts and the overlap counts. The per-row files are read after the verdict, for the REPORT.
+- **Overlap count (counts only, no literal printed; approximate):** how many distinct panel turns, and how many distinct panel questions, occur verbatim in claude-468's v2 training file (`d438b71c…`). This is reported, not gated: the draw is DeepSeek's, and a chance repeat of a common phrase is not a leak. A told value repeated verbatim would show up in the turn count.
+- **Blindness:** `run.sh` prints only the verdict, the counts and the overlap counts. Every jq that reads panel text writes its errors to `panel-jq.err`, never to the terminal; a failure prints a fixed line. The per-row files are read after the verdict, for the REPORT.
 - **GPU:** `run.sh` refuses to start if any other process is on the GPU or less than 16 GB is free.
 - **M1:** the laptop's non-CUDA `fresh256-replay` digest of `s5000` on this panel must equal Wick's, and the laptop's `uor-chat` replies must equal Wick's client replies (`cmp`).
 
@@ -61,7 +61,7 @@ The `s5000` range is wide on purpose. On the development panel, one wording whos
 
 1. **Instrument first (L-007).** The run is read only if all of these hold; anything else is an instrument failure, never a model result:
    - every input is on its pin, the panel's two included;
-   - the panel is 256 rows in `k` order;
+   - the panel is 256 rows in `k` order, and rows 2i and 2i+1 share every told turn and ask different questions (128 pairs);
    - the exported conversations are the panel's own turns;
    - 0 GPU diffs;
    - the client equals the replay on every scored row;
@@ -94,4 +94,4 @@ The `s5000` range is wide on purpose. On the development panel, one wording whos
 - Scoring three files through replay and client: about 15 minutes. No training.
 - A completion watcher is armed on the run.
 
-TEST FITNESS: PENDING
+TEST FITNESS: FIT (claude-469 non-author reviewer, fresh context, 2026-12-01, on the first commit of this branch. No blockers. Fixed before the run: every jq that reads panel text sends stderr to `panel-jq.err` and a failure prints a fixed line, so a schema mismatch cannot print a literal (should-fix 1); the panel must be 128 pairs of one context and two different questions, checked from the exported turns (should-fix 2; passes on `m2-fresh256`); the verdict field is `M2_PASS_before_M1_check` with `instrument_complete: false` until the M1 digest is checked (nit). Left as is: `wording.jq` is recorded, not pinned (it feeds reported numbers, not the verdict); the overlap count is substring-based and called approximate.)
