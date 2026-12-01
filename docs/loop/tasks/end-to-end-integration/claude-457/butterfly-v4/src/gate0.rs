@@ -178,6 +178,10 @@ pub(crate) struct Reply {
     pub reads: Vec<Vec<(usize, i32)>>,
     /// Per position: the copy gate `g` (Q15; `0` without a pointer, claude-459).
     pub gates: Vec<i32>,
+    /// Per position: the advancing copy's cursor as passage positions and weights, the votes
+    /// the copy used at that step when non-empty (claude-465). Diagnostic only: it is a pure
+    /// function of the state the digest already pins, and it is kept out of the digest.
+    pub cursors: Vec<Vec<(usize, i32)>>,
     pub steps: usize,
     /// Wall time of the emission loop only (decode, not prompt prefill).
     pub decode_ns: u128,
@@ -188,6 +192,7 @@ pub(crate) fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prom
     let mut greedy = Vec::new();
     let mut reads = Vec::new();
     let mut gates = Vec::new();
+    let mut cursors = Vec::new();
     let mut record = |s: &uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4FastSession, g: u16| {
         greedy.push(g);
         reads.push(match s.kv_last.as_ref() {
@@ -195,6 +200,10 @@ pub(crate) fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prom
             None => Vec::new(),
         });
         gates.push(s.kv_last.as_ref().map_or(0, |k| k.g));
+        cursors.push(match s.kv_last.as_ref() {
+            Some(k) => k.cursor.iter().map(|&(e, w)| (s.kv_mem.entry_step[e], w)).collect(),
+            None => Vec::new(),
+        });
     };
     let mut next = 0u16;
     for &t in &prompt {
@@ -222,7 +231,7 @@ pub(crate) fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prom
     let raw = tok.decode(&ids);
     let text = raw.strip_prefix(' ').unwrap_or(&raw).to_owned();
     let steps = prompt.len() + emitted.len();
-    Ok(Reply { prompt, emitted, stop, text, greedy, reads, gates, steps, decode_ns })
+    Ok(Reply { prompt, emitted, stop, text, greedy, reads, gates, cursors, steps, decode_ns })
 }
 
 pub(crate) fn reads_json(r: &Reply, tok: &ByteBpeTokenizer, fact_pos: &[usize]) -> Value {
@@ -238,6 +247,8 @@ pub(crate) fn reads_json(r: &Reply, tok: &ByteBpeTokenizer, fact_pos: &[usize]) 
                 "chose": tok.decode(&[u32::from(r.greedy[pos])]),
                 "fact_mass_q15": fact_mass,
                 "picks": picks.iter().map(|&(v, p)| json!([v, tok.decode(&[u32::from(seq[v])]), p])).collect::<Vec<_>>(),
+                "gate": r.gates[pos],
+                "cursor": r.cursors[pos].iter().map(|&(v, w)| json!([v, tok.decode(&[u32::from(seq[v])]), w])).collect::<Vec<_>>(),
             })
         })
         .collect();
