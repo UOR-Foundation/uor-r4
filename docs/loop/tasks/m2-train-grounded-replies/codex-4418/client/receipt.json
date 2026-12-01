@@ -1,0 +1,48 @@
+{
+  "schema": "uor-r4.p4-source-writer-client-receipt/1",
+  "lab": "codex",
+  "stage": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-source-writer-client.Bn3bYQhg",
+  "ordinary_binary": "release-target/release/uor-chat",
+  "feature": "p4-source-writer-client",
+  "source_members": {"4416_baseline": 439, "4418_restored": 441},
+  "shared_operator_revision": "2b4a6bb5f8cac2048257674989c0a29543ceec4f",
+  "checks": {
+    "bundle_and_route_unit_tests": 3,
+    "ordinary_client_unit_tests": 5,
+    "release_cli_refusals": 7
+  },
+  "bundle_bytes": 66160,
+  "model_calls": 0,
+  "data_rows": 0,
+  "gpu_calls": 0,
+  "zero_writer_controls": {
+    "stage": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-zero-writer-bundles.dkxveX0g",
+    "count": 4,
+    "receipt_sha256": "53aa58dd2d8eab5caea3f104c3f4895e7926cbee2214dfdcbb4b9c4ce49b3dc3",
+    "members_sha256": "c9d2204aa5906475411e4935f537a5f55ba28212cefe243282e405f8d590c640",
+    "byte_identical_replay_stage": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-zero-writer-replay.aCGAtkQf",
+    "replay_members_sha256": "5bf3cba7671360cc1a4b7a9f2b4d65426cf6ea432f5a243658191a52f212c167"
+  },
+  "host_packet_adapter": {
+    "stage": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-writer-packet-check.74e8mty3",
+    "source_sha256": "9965da612dd46220433b104381c0cf868aefecaae2213e29d00e7d299f8fc2c1",
+    "host_binary_sha256": "27abc1f0312e128144e6e2cb36925d29843d048ed654ee70dac78b726292e476",
+    "result_sha256": "b16d1678f75a6011afc8c68eed0178f00c60c36747d9846f786afc28f545e0b6",
+    "members_sha256": "161781446acfc999cfa1598d65434bfca5fb71cd77be5bdf0ffe424d2084fa4c",
+    "fit_rows": 36,
+    "fit_targets": 670,
+    "fit_eos": 36,
+    "internal_blind_rows": 8,
+    "internal_truth_access": false,
+    "synthetic_checks": 3,
+    "pinned_file_and_seed_controls": 3,
+    "byte_identical_replay_stage": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-writer-packet-check.hRqwPaU1",
+    "replay_members_sha256": "4349bb5f63de264bd3a0b0a3038ab41b983ccdf55b2dcb42c5fc6ba588e617cd"
+  },
+  "sha256": {
+    "p4-source-writer.patch": "7eb278165ea83444c1af7aed3df9529c9d8dd72cb5632d09c46a352dab3cdfdf",
+    "shared-operator.sha256": "2d07e1e872b65680551406d9754244a5844c57f25735f99e7dc9cff263976f19",
+    "source-closure.sha256": "4870af41dd04458a8cbe2ae9c94208928ca98101dd10ba5d8e97f1661698b845",
+    "release-target/release/uor-chat": "fd8433b1b12d0b91ea95d740fd1c67c470dd97eee754bc1e0a0de3fc6de2649c"
+  }
+}

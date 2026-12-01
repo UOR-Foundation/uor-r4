@@ -1,0 +1,33 @@
+{
+  "schema": "uor-r4.p4-source-writer-transfer-readiness/1",
+  "lab": "codex",
+  "scope": "offline transport and custody controls",
+  "wrapper_sha256": "ae99c794340291c123a0fe8fac5fe6a7ad1960c1928bed68f53538f63a64f364",
+  "wrapper_fixture_wick": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-transfer-control.LVyOxGou",
+  "wrapper_checks": {
+    "mock_noninteractive_ssh_control_bytes": 30,
+    "detached_run_receives_eof": true,
+    "detached_run_binds_gpu_and_lock": true
+  },
+  "static_input_fixture_wick": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-transfer-fixture.74DCu25n",
+  "static_input_members": 9,
+  "stream_inputs_sha256": "a76e5b370dbbab7046f965333fc0afe381449f763a8a6b12cba2ae66ad45046d",
+  "p4_transport": {
+    "compressed_bytes": 2437633564,
+    "compressed_sha256": "61289d855285f03be225d1f26d0df2417034ccb15dc77acf1f9acb031300ca83",
+    "restored_bytes": 3987940843,
+    "independently_streamed_restored_sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776"
+  },
+  "small_archive_checks": {
+    "exact_bytes_round_trip": true,
+    "unlisted_truth_not_transferred": true,
+    "existing_destination_refused": true,
+    "corrupt_input_refused": true
+  },
+  "custody_fixture_readback_wick": "/mnt/plexpool/uor-r4-corpus/runs/private-4418-custody-readback.xlVnDdvU",
+  "physical_runtime_and_release_approved_in_this_receipt": false,
+  "provider_calls": 0,
+  "pods_created": 0,
+  "model_calls": 0,
+  "gpu_workloads": 0
+}

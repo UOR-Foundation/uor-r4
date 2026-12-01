@@ -1,0 +1,21 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4405-evidence-state.yqqsrafo/custody-v1/state-exchange.tar.zst",
+    "sha256": "af116690584ddfcbdab50e87501b3e4f80ff3fe083ff41d15a0880442cbfab25",
+    "bytes": 2724392,
+    "members": 35,
+    "verified_extraction": true,
+    "custody_members_sha256": "d8919dfc3a57b5f4522914a06193a2cf615c1be32de4edf16c059e926a3882a7"
+  },
+  "base_archive_sha256": "f7c1127ab91a6ff36fe65b48458711eb4f974a665bb652a7efb5bef5e3ace000",
+  "run_go_sha256": "b2bddae84f1cced84868d373ff8aaf8ee2cb1eca0c373ffa935983094d34c463",
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "private": true,
+    "revision": "8795d4066fb6eeeefadd6219371e1e5fc7292afd",
+    "key": "results/codex/20261129-evidence-state-4405/summary-83527c38e1eb74cfc8f539486936fcba14a3f3430f18770b2bdb540cd67424ab.json",
+    "sha256": "83527c38e1eb74cfc8f539486936fcba14a3f3430f18770b2bdb540cd67424ab",
+    "verified_download": true
+  },
+  "measurement_members_sha256": "5db88cf97bbe57c7d4ae2c7e61c2bc1db111986bfa39538a5eb6969e413253e0"
+}

@@ -1,0 +1,97 @@
+{
+  "stages": [
+    {
+      "stage": 1,
+      "lanes": 192,
+      "dialogues": 70333,
+      "steps": 1013,
+      "input_positions": 99581952,
+      "targets": 99511869,
+      "eos_targets": 74862,
+      "weighted_target_units": 99511869,
+      "eligible": [
+        99511869,
+        99511869,
+        99441594,
+        99301044,
+        99019944,
+        98457754,
+        97895586,
+        97333513,
+        95090987
+      ]
+    },
+    {
+      "stage": 2,
+      "lanes": 192,
+      "dialogues": 71328,
+      "steps": 1013,
+      "input_positions": 99581952,
+      "targets": 99510877,
+      "eos_targets": 75701,
+      "weighted_target_units": 99510877,
+      "eligible": [
+        99510877,
+        99510877,
+        99439611,
+        99297079,
+        99012015,
+        98441893,
+        97871805,
+        97301898,
+        95028751
+      ]
+    },
+    {
+      "stage": 3,
+      "lanes": 192,
+      "dialogues": 35008,
+      "steps": 505,
+      "input_positions": 49643520,
+      "targets": 32214358,
+      "eos_targets": 37092,
+      "weighted_target_units": 32325634,
+      "eligible": [
+        32214358,
+        32214358,
+        32214358,
+        32214358,
+        32214358,
+        32214298,
+        32209937,
+        32194797,
+        32043484
+      ]
+    }
+  ],
+  "orders": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32,
+    64
+  ],
+  "eligible": [
+    231237104,
+    231237104,
+    231095563,
+    230812481,
+    230246317,
+    229113945,
+    227977328,
+    226830208,
+    222163222
+  ],
+  "shards": 1920,
+  "actual_shard_bytes": 995576064,
+  "original_source_verified_lanes": 576,
+  "ordered_token_and_mask_digest_comparisons": 2304,
+  "intermediate_bound_per_level": 90813727084,
+  "three_simultaneous_levels_bound": 272441181252,
+  "full_input_tape_sha256": "ea40987e4f2f26c466156952d3e2ed27b8de021d83f09eabfe12f3ed7cf28210",
+  "inventory_sha256": "6e3a84cd956c697089248d184e7ee3976e14dee8e57456858645751e02a18f71"
+}

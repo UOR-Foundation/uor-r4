@@ -1,0 +1,27 @@
+{
+  "lab": "codex",
+  "unit": 4380,
+  "repository": "caseyallard/uor-r4-store",
+  "repository_type": "dataset",
+  "repository_private": true,
+  "path": "results/codex/20261128-4380-suffix-count-pilot/suffix-count-pilot.tar.zst",
+  "revision": "c72e65441abef6179fe9c368ce08fa9e37239ec7",
+  "bytes": 26872166,
+  "sha256": "504f148505944d58089ecd8de0ba84a24bcffb425ac269b57d020e2ac9f564dc",
+  "manifest_sha256": "5793d863fae2e19e160e1d4224c253a96d1fe2380e29462c6fd62b64a151624b",
+  "members": 615,
+  "measured_members": 83,
+  "measured_manifest_sha256": "4217b29af275077bb3add5644805f3483c80ee6c83929618931978cfe10a5f55",
+  "release_source_manifest_sha256": "098e9d136237561562c1a87eb8e2f03c5217b5838d3c35edc0b9044836d9190d",
+  "release_binary_manifest_sha256": "9d86a19008b57eee0ce38ba339984a966fa2877615e0a713fe95ad67de755062",
+  "release_intake_manifest_sha256": "df450fd4e8b0b02ff93e86b5edc5b5450586fc309d4ad98de206e3f7f6fc44c3",
+  "wick": {
+    "snapshot": "plexpool/uor-r4-corpus@codex-4380-suffix-count-pilot",
+    "guid": "12356407606607534751",
+    "hold": "codex-4380-custody",
+    "path": "/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/codex-4380-suffix-count-pilot/archives/codex-4380-suffix-count-pilot/suffix-count-pilot.tar.zst",
+    "snapshot_readback": "PASS"
+  },
+  "private_revision_force_download_readback": "PASS",
+  "private_revision_matches_snapshot_bytes": true
+}

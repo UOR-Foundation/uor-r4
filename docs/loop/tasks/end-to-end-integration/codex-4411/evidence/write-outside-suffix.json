@@ -1,0 +1,31 @@
+{
+  "arm": "write",
+  "cohort": "TRAIN",
+  "checkpoint_sha256": "c5f0a997638e1cc1701c5e838c5bb392f6c23a1007c5676e3ebfdc955c6a82b7",
+  "capture_sha256": "ea3b55bc642d404c9c0498443802ae1c72aa856dfdc7ffdbe4669c3ddd93bf60",
+  "changed_fact_same_terminal_64": {
+    "pairs": 19,
+    "different_emissions": 3,
+    "changed_with_neither_reply_exact": 3,
+    "exactly_one_reply_exact": 0,
+    "both_replies_exact": 0,
+    "both_correct_through_distinguishing_id": 0,
+    "both_correct_through_distinguishing_id_reversed": 0,
+    "full_four_replies_exact": 0
+  },
+  "changed_fact_different_terminal_64": {
+    "pairs": 5,
+    "different_emissions": 2,
+    "changed_with_neither_reply_exact": 2,
+    "exactly_one_reply_exact": 0,
+    "both_replies_exact": 0,
+    "both_correct_through_distinguishing_id": 0,
+    "both_correct_through_distinguishing_id_reversed": 0,
+    "full_four_replies_exact": 0
+  },
+  "unaffected_question_same_terminal_64": {
+    "pairs": 19,
+    "different_emissions": 5,
+    "both_replies_exact": 1
+  }
+}

@@ -1,0 +1,11 @@
+[package]
+name = "paired-source-credit-grade"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+
+native-source-rank-grade = { path = "../../codex-4384/score" }

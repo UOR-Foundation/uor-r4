@@ -1,0 +1,266 @@
+{
+  "artifact_bytes": 20819012,
+  "artifact_sha256": "0466368e1e1656b51536a3d05aaae865da0d5881c72122d6a2e30d2dccd37f0e",
+  "definitions": {
+    "carry_divergence_pm_per_layer": "mean over records of the squared distance between the two S3 carries divided by the sum of their squared norms, per mille: 0 identical, 1000 uncorrelated, 2000 opposite",
+    "design": "two fast-path sessions read two different DEV-tune prompts (the record's own, and that of record index + n/2), then both read the same gold answer tokens of the record's first answer span",
+    "mean_abs_delta_millibits": "mean over records of the absolute difference, in thousandths of a bit, between the two sessions' cost of the same next gold token",
+    "records": "records whose first answer span has more than k tokens before its end-of-answer token; it falls as k grows, so rows at large k describe longer answers only",
+    "shared_answer_tokens": "k gold answer tokens read by both sessions after their different prompts; the row describes the state that predicts answer token k"
+  },
+  "records_used": 256,
+  "rows": [
+    {
+      "carry_divergence_pm_per_layer": [
+        36,
+        56,
+        86,
+        91,
+        97,
+        121,
+        202,
+        205,
+        271,
+        288
+      ],
+      "mean_abs_delta_millibits": 1487,
+      "mean_next_token_millibits_swapped_prompt": 4201,
+      "mean_next_token_millibits_true_prompt": 3258,
+      "records": 256,
+      "shared_answer_tokens": 0
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        22,
+        40,
+        64,
+        59,
+        63,
+        80,
+        127,
+        160,
+        217,
+        277
+      ],
+      "mean_abs_delta_millibits": 2273,
+      "mean_next_token_millibits_swapped_prompt": 5270,
+      "mean_next_token_millibits_true_prompt": 3527,
+      "records": 256,
+      "shared_answer_tokens": 1
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        19,
+        34,
+        44,
+        41,
+        45,
+        60,
+        91,
+        114,
+        168,
+        192
+      ],
+      "mean_abs_delta_millibits": 759,
+      "mean_next_token_millibits_swapped_prompt": 3208,
+      "mean_next_token_millibits_true_prompt": 2946,
+      "records": 256,
+      "shared_answer_tokens": 2
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        18,
+        33,
+        37,
+        33,
+        34,
+        44,
+        66,
+        87,
+        125,
+        131
+      ],
+      "mean_abs_delta_millibits": 503,
+      "mean_next_token_millibits_swapped_prompt": 3095,
+      "mean_next_token_millibits_true_prompt": 2972,
+      "records": 254,
+      "shared_answer_tokens": 3
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        17,
+        29,
+        33,
+        29,
+        30,
+        34,
+        55,
+        68,
+        99,
+        114
+      ],
+      "mean_abs_delta_millibits": 519,
+      "mean_next_token_millibits_swapped_prompt": 3454,
+      "mean_next_token_millibits_true_prompt": 3284,
+      "records": 251,
+      "shared_answer_tokens": 4
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        14,
+        24,
+        28,
+        23,
+        21,
+        22,
+        33,
+        41,
+        63,
+        80
+      ],
+      "mean_abs_delta_millibits": 438,
+      "mean_next_token_millibits_swapped_prompt": 3232,
+      "mean_next_token_millibits_true_prompt": 3154,
+      "records": 243,
+      "shared_answer_tokens": 6
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        13,
+        20,
+        25,
+        20,
+        19,
+        16,
+        24,
+        29,
+        48,
+        63
+      ],
+      "mean_abs_delta_millibits": 458,
+      "mean_next_token_millibits_swapped_prompt": 4321,
+      "mean_next_token_millibits_true_prompt": 4207,
+      "records": 242,
+      "shared_answer_tokens": 8
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        10,
+        16,
+        18,
+        14,
+        12,
+        9,
+        11,
+        14,
+        21,
+        30
+      ],
+      "mean_abs_delta_millibits": 288,
+      "mean_next_token_millibits_swapped_prompt": 4154,
+      "mean_next_token_millibits_true_prompt": 4143,
+      "records": 241,
+      "shared_answer_tokens": 12
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        8,
+        13,
+        15,
+        12,
+        10,
+        7,
+        7,
+        8,
+        12,
+        17
+      ],
+      "mean_abs_delta_millibits": 258,
+      "mean_next_token_millibits_swapped_prompt": 3678,
+      "mean_next_token_millibits_true_prompt": 3618,
+      "records": 235,
+      "shared_answer_tokens": 16
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        6,
+        9,
+        10,
+        8,
+        7,
+        4,
+        4,
+        4,
+        5,
+        6
+      ],
+      "mean_abs_delta_millibits": 213,
+      "mean_next_token_millibits_swapped_prompt": 4231,
+      "mean_next_token_millibits_true_prompt": 4256,
+      "records": 228,
+      "shared_answer_tokens": 24
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        4,
+        7,
+        8,
+        6,
+        5,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "mean_abs_delta_millibits": 192,
+      "mean_next_token_millibits_swapped_prompt": 3914,
+      "mean_next_token_millibits_true_prompt": 3910,
+      "records": 225,
+      "shared_answer_tokens": 32
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        2,
+        5,
+        6,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "mean_abs_delta_millibits": 151,
+      "mean_next_token_millibits_swapped_prompt": 4194,
+      "mean_next_token_millibits_true_prompt": 4193,
+      "records": 222,
+      "shared_answer_tokens": 48
+    },
+    {
+      "carry_divergence_pm_per_layer": [
+        1,
+        3,
+        4,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "mean_abs_delta_millibits": 123,
+      "mean_next_token_millibits_swapped_prompt": 4365,
+      "mean_next_token_millibits_true_prompt": 4336,
+      "records": 215,
+      "shared_answer_tokens": 64
+    }
+  ],
+  "schema": "uor-r4.gate1-v4-xray-horizon/1",
+  "split": "dev-tune",
+  "true_prompt_tokens_max": 3805,
+  "true_prompt_tokens_median": 164,
+  "true_prompt_tokens_min": 21
+}

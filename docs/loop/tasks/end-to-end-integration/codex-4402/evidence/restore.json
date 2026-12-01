@@ -1,0 +1,15 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4402-natural-weight.mKabBrQd/custody.CxCfQDOD/natural-weight.tar.zst",
+    "sha256": "ba9f8336a0c8b2c92bd81059128d232fc0a68926ed1a077018e6d963908ecc00",
+    "bytes": 128742655,
+    "verified_extraction": true
+  },
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "revision": "4dff32444716a60bb5d89a513870a393d666a7dd",
+    "key": "results/codex/20261129-natural-eos-4402/summary-6380dd6843ac4570cda61fe14c222ed7cc740dfc964a2523191abc008c2007a5.json",
+    "sha256": "6380dd6843ac4570cda61fe14c222ed7cc740dfc964a2523191abc008c2007a5",
+    "private_readback_verified": true
+  }
+}

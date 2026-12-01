@@ -20,10 +20,10 @@ Each item's GitHub issue is generated from its file by `cargo xtask roadmap sync
 
 | Status | Items |
 |---|---|
-| ready | 27 |
+| ready | 26 |
 | held | 15 |
 | decision | 0 |
-| done | 114 |
+| done | 115 |
 | total | 156 |
 
 ## Start here
@@ -154,7 +154,6 @@ These items are ready and open to anyone.
 | [Book page freshness records, a staged banner, and mdBook 0.5](items/docs-site-freshness.md) | ready | a lab | no | none | [#3972](https://github.com/UOR-Foundation/uor-r4/issues/3972) |
 | [Connect training and integer serving behind shared stage interfaces](items/end-to-end-integration.md) | ready | a lab | no | [integer-hamming-read](items/integer-hamming-read.md), [fbs-serving-kernels](items/fbs-serving-kernels.md), [native-space-state-contract](items/native-space-state-contract.md) | [#4064](https://github.com/UOR-Foundation/uor-r4/issues/4064) |
 | [Build a lawful GPU comparator for the historical S1.4 icosian snap replay](items/icosian-snap-parity.md) | ready | anyone | yes | none | [#2655](https://github.com/UOR-Foundation/uor-r4/issues/2655) |
-| [Define one persistent native training/serving state and its operator parity](items/native-space-state-contract.md) | ready | a lab | no | none | [#3973](https://github.com/UOR-Foundation/uor-r4/issues/3973) |
 | [Score one model end to end on prompts it has not seen, with tokens per second](items/one-model-end-to-end.md) | ready | a lab | yes | [turn-memory-reply](items/turn-memory-reply.md) | [#3407](https://github.com/UOR-Foundation/uor-r4/issues/3407) |
 | [Measure how ability grows with width and data](items/scale-probe.md) | ready | a lab | yes | [one-model-end-to-end](items/one-model-end-to-end.md) | [#3472](https://github.com/UOR-Foundation/uor-r4/issues/3472) |
 | [Make the native writer's admission hold at every seed](items/writer-admission.md) | ready | a lab | yes | [one-decoder](items/one-decoder.md) | [#3394](https://github.com/UOR-Foundation/uor-r4/issues/3394) |
@@ -195,6 +194,7 @@ These items are ready and open to anyone.
 | [Serve with the hardware integer multiply and divide (D80, D81), exactly](items/integer-mul-div-serving.md) | done | a lab | no | [fbs-serving-kernels](items/fbs-serving-kernels.md) | [#3386](https://github.com/UOR-Foundation/uor-r4/issues/3386) |
 | [Serve the recurrence's retention reading in the integer artifact](items/integer-retention-rates.md) | done | a lab | yes | [d11-exporter-float-trunk](items/d11-exporter-float-trunk.md) | [#3456](https://github.com/UOR-Foundation/uor-r4/issues/3456) |
 | [Solve the saved legal-construction case in exact arithmetic](items/legal-construction-exact-solve.md) | done | anyone | no | none | [#2828](https://github.com/UOR-Foundation/uor-r4/issues/2828) |
+| [Define one persistent native training/serving state and its operator parity](items/native-space-state-contract.md) | done | a lab | no | none | [#3973](https://github.com/UOR-Foundation/uor-r4/issues/3973) |
 | [Make the decoder that serves the decoder that was measured](items/one-decoder.md) | done | a lab | yes | [float-training-module](items/float-training-module.md) | [#3387](https://github.com/UOR-Foundation/uor-r4/issues/3387) |
 | [Rule on spin-native weights and ternary/XOR, or build a geometric alphabet](items/owner-ruling-spin-ternary-arithmetic.md) | done | a lab | no | none | [#2876](https://github.com/UOR-Foundation/uor-r4/issues/2876) |
 | [Map the model end to end: each stage's domain, size, hardware and cost](items/pipeline-map.md) | done | a lab | no | none | [#3388](https://github.com/UOR-Foundation/uor-r4/issues/3388) |

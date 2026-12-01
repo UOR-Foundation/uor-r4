@@ -1,0 +1,15 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261129-v4-ordinary-4386/historical-aggregate.tar.zst",
+  "revision": "c2016328b2602714afd793aaf5cc2ce673e5a9e8",
+  "archive_sha256": "3453f8019e17986cb9bdd23bbc6d13f9d98610222313dbdb2113de5703b46001",
+  "bytes": 46444,
+  "members": 25,
+  "members_sha256": "6ba715871397596be5b47ee25cf35254fa2b56c831109fa07ff9a698df8a841d",
+  "forced_readback": true,
+  "wick": "/mnt/plexpool/uor-r4-corpus/runs/20261129-codex-4386-historical.ouoXDWmn",
+  "device_archive": "/mnt/plexpool/uor-r4-corpus/runs/20261129-codex-4386-historical.ouoXDWmn/retained-rental.B6TPVMAy/device",
+  "device_result_manifest_sha256": "d255cc7314713b8dc82b566981a9999fa005d0fa3f3fea96c198d7acd460ed41",
+  "private_client_members": 1341,
+  "private_client_members_sha256": "86e1842e4e7eec6959c25f2d319092651389f83a2dcbd710928d75356ae9d862"
+}

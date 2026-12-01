@@ -1,0 +1,405 @@
+{
+  "check": "I11 of docs/loop/tasks/end-to-end-integration/claude-454/SHEET.md",
+  "decoded_bytes": 26012604,
+  "i11": "PASS",
+  "inputs": {
+    "m2_inputs": {
+      "cases": 256,
+      "distinct_told_values": 26,
+      "path": "work/claude/c454/inputs/m2-fresh256/inputs.json",
+      "sha256": "1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a",
+      "source_segments": 512
+    },
+    "offpanel_values": {
+      "path": "work/claude/c454/src/docs/loop/tasks/end-to-end-integration/claude-454/offpanel/values.tsv",
+      "sha256": "b44d591ffa63a57fe490a5dc46a1a9277a7bd3896c3f51a1433ce5ce909e85bf",
+      "values": 16
+    },
+    "slice_tokens": {
+      "path": "/mnt/plexpool/uor-r4-corpus/inputs/20261130-claude-recall-slice/tokens.u16",
+      "sha256": "b6a2fbce62b89293ab8bf707689c6ef4f3a8ce13f96f88a46feb8026595f7ebb",
+      "tokens": 10157943
+    },
+    "tokenizer": {
+      "path": "work/claude/c453/chat/tokenizer.json",
+      "sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+    }
+  },
+  "m2": [
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-00",
+      "source_segments": 16,
+      "value": "a brass bell stands along the high cliff"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-01",
+      "source_segments": 16,
+      "value": "a carved violin gleams under the stone bridge"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-02",
+      "source_segments": 16,
+      "value": "a flint wheel turns below the arched gate"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-03",
+      "source_segments": 16,
+      "value": "a slate mirror leans around the steep ledge"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-04",
+      "source_segments": 32,
+      "value": "agile marten around coppice"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-05",
+      "source_segments": 16,
+      "value": "alabaster cloister"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-06",
+      "source_segments": 32,
+      "value": "basalt loggia"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-07",
+      "source_segments": 16,
+      "value": "bold osprey by cliffside"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-08",
+      "source_segments": 16,
+      "value": "brisk otter beside millrace"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-09",
+      "source_segments": 32,
+      "value": "calm heron near marshland"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-10",
+      "source_segments": 16,
+      "value": "dolomite veranda"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-11",
+      "source_segments": 32,
+      "value": "feldspar gallery"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-12",
+      "source_segments": 16,
+      "value": "fleet swallow under viaduct"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-13",
+      "source_segments": 16,
+      "value": "keen plover along dikeway"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-14",
+      "source_segments": 16,
+      "value": "lone curlew across moorland"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-15",
+      "source_segments": 32,
+      "value": "malachite rotunda"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-16",
+      "source_segments": 16,
+      "value": "porphyry belvedere"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-17",
+      "source_segments": 16,
+      "value": "quartzite promenade"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-18",
+      "source_segments": 16,
+      "value": "steady kestrel above fenland"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-19",
+      "source_segments": 16,
+      "value": "stout badger within thicket"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-20",
+      "source_segments": 16,
+      "value": "swift falcon over headland"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-21",
+      "source_segments": 32,
+      "value": "syenite annex"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-22",
+      "source_segments": 16,
+      "value": "the bronze kettle waits near a cobble seawall"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-23",
+      "source_segments": 16,
+      "value": "the iron anchor hangs within a dry cabin"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-24",
+      "source_segments": 16,
+      "value": "the nickel whistle points over a wide marsh"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "m2-25",
+      "source_segments": 16,
+      "value": "the steel pendulum swings outside a brick foundry"
+    }
+  ],
+  "m2_values_hit": 0,
+  "offpanel": [
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "01a",
+      "value": "tin walrus"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "01b",
+      "value": "plaid comet"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "02a",
+      "value": "sour marble"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "02b",
+      "value": "rusty accordion"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "03a",
+      "value": "paper zeppelin"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "03b",
+      "value": "lemon gondola"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "04a",
+      "value": "woolly thimble"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "04b",
+      "value": "striped kazoo"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "05a",
+      "value": "soggy umbrella"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "05b",
+      "value": "mint lighthouse"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "06a",
+      "value": "wooden satellite"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "06b",
+      "value": "dented trumpet"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "07a",
+      "value": "4172"
+    },
+    {
+      "first_excerpt": "ese: pliskleest is staimvekplus, grostzekses is 9035. Assistant: Got it, I'll remember them.<|eos|> ",
+      "first_offset": 12265614,
+      "hits": 8,
+      "hits_with_ascii_case_folded": 8,
+      "id": "07b",
+      "value": "9035"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "08a",
+      "value": "Mirabel Quist"
+    },
+    {
+      "first_excerpt": null,
+      "first_offset": null,
+      "hits": 0,
+      "hits_with_ascii_case_folded": 0,
+      "id": "08b",
+      "value": "Osgood Tamsin"
+    }
+  ],
+  "offpanel_numbers_dropped": [
+    "07"
+  ],
+  "rule": "case-sensitive byte match of each value string in the slice's decoded bytes; a hit on an m2-fresh256 value fails I11, a hit on an off-panel value drops that number's two conversations",
+  "schema": "uor-r4.claude-454.slice-search/1",
+  "self_check": {
+    "found": true,
+    "piece_bytes": 24,
+    "piece_offset": 13006302
+  }
+}

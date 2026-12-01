@@ -1,0 +1,223 @@
+{
+  "schema": "uor-r4.4411-source-site-layout/1",
+  "native_source_reader_sha256": "882dfe9e91fea46f56a19f899ccec43abf4b130487e105175b5006b65b70451d",
+  "native_ordinary_parser_sha256": "6964012f351da0ae142bdabe9c2936a40570ff5754e69bde514acc5285b5e207",
+  "full_readback_sha256": "1acfaea1c79796a0c765ddcb60156dc688ae0e0714bfcf33be54c750d62a2441",
+  "reproduced_byte_for_byte": true,
+  "models_executed": 0,
+  "fitted_weights_read": 0,
+  "held_rows_read": 0,
+  "parser": {
+    "rows": 96,
+    "admitted": 96,
+    "exact_cut": 90,
+    "contains_annotated_source": 96,
+    "late_cut_response_ids": [
+      36,
+      37,
+      38,
+      39,
+      77,
+      79
+    ]
+  },
+  "source_native": {
+    "earlier_identical_full_abi": 2,
+    "earlier_identical_scored_entry": 22,
+    "entry_unique": 64,
+    "later_identical_scored_entry": 26,
+    "no_earlier_identical_entry_but_orientation_blocked": 2,
+    "represented": 96,
+    "start_and_terminal_independently_attainable": 72,
+    "unique_entry_but_orientation_blocked": 2
+  },
+  "canonical_reply": {
+    "earlier_identical_full_abi": 4,
+    "earlier_identical_scored_entry": 20,
+    "entry_unique": 64,
+    "later_identical_scored_entry": 24,
+    "no_earlier_identical_entry_but_orientation_blocked": 2,
+    "represented": 94,
+    "start_and_terminal_independently_attainable": 72,
+    "unique_entry_but_orientation_blocked": 2
+  },
+  "canonical_copy_anywhere": {
+    "represented": 94,
+    "attainable": 72
+  },
+  "independently_attainable": {
+    "changed": 36,
+    "unaffected": 36,
+    "all_four_source_groups": 14,
+    "all_four_reply_groups": 14
+  },
+  "shared_orientation": {
+    "all_rows_annotated_canonical_reply": {
+      "group_maximizers": [
+        {
+          "all_four_groups": 9,
+          "orientation": 47,
+          "rows": 58
+        },
+        {
+          "all_four_groups": 9,
+          "orientation": 124,
+          "rows": 60
+        }
+      ],
+      "groups_independently_eligible_but_empty_intersection": 0,
+      "groups_with_nonempty_internal_intersection": 14,
+      "maximum_all_four_groups_under_one_orientation": 9,
+      "maximum_rows_under_one_orientation": 60,
+      "row_maximizers": [
+        {
+          "all_four_groups": 9,
+          "orientation": 124,
+          "rows": 60
+        }
+      ],
+      "per_group_intersection_sizes_by_group_ordinal": [
+        31,
+        25,
+        0,
+        0,
+        0,
+        1,
+        0,
+        34,
+        4,
+        0,
+        64,
+        44,
+        0,
+        16,
+        0,
+        38,
+        48,
+        32,
+        30,
+        0,
+        0,
+        0,
+        16,
+        72
+      ]
+    },
+    "all_rows_any_equivalent_canonical_reply": {
+      "group_maximizers": [
+        {
+          "all_four_groups": 9,
+          "orientation": 47,
+          "rows": 58
+        },
+        {
+          "all_four_groups": 9,
+          "orientation": 124,
+          "rows": 60
+        }
+      ],
+      "groups_independently_eligible_but_empty_intersection": 0,
+      "groups_with_nonempty_internal_intersection": 14,
+      "maximum_all_four_groups_under_one_orientation": 9,
+      "maximum_rows_under_one_orientation": 60,
+      "row_maximizers": [
+        {
+          "all_four_groups": 9,
+          "orientation": 124,
+          "rows": 60
+        }
+      ],
+      "per_group_intersection_sizes_by_group_ordinal": [
+        31,
+        25,
+        0,
+        0,
+        0,
+        1,
+        0,
+        34,
+        4,
+        0,
+        64,
+        44,
+        0,
+        16,
+        0,
+        38,
+        48,
+        32,
+        30,
+        0,
+        0,
+        0,
+        16,
+        72
+      ]
+    },
+    "all_rows_source_native": {
+      "group_maximizers": [
+        {
+          "all_four_groups": 10,
+          "orientation": 47,
+          "rows": 58
+        }
+      ],
+      "groups_independently_eligible_but_empty_intersection": 0,
+      "groups_with_nonempty_internal_intersection": 14,
+      "maximum_all_four_groups_under_one_orientation": 10,
+      "maximum_rows_under_one_orientation": 60,
+      "row_maximizers": [
+        {
+          "all_four_groups": 9,
+          "orientation": 124,
+          "rows": 60
+        }
+      ],
+      "per_group_intersection_sizes_by_group_ordinal": [
+        16,
+        51,
+        37,
+        0,
+        0,
+        1,
+        0,
+        43,
+        8,
+        0,
+        56,
+        32,
+        0,
+        0,
+        0,
+        37,
+        51,
+        32,
+        50,
+        0,
+        0,
+        0,
+        58,
+        72
+      ]
+    },
+    "necessary_orientation_ceiling_only": true,
+    "positions_and_group_intersections_independent_of_row_order": true
+  },
+  "no_canonical_lexical_copy_response_ids": [
+    8,
+    10
+  ],
+  "unique_but_orientation_blocked_response_ids": [
+    84,
+    86
+  ],
+  "controls": {
+    "disjoint_shared_orientation_and_row_order": true,
+    "earlier_equal_feature_tie": true,
+    "equivalent_copy_union_before_group_intersection": true,
+    "positive_native_entry_terminal": true,
+    "punctuation_positive_and_negative": true,
+    "terminal_31_versus_32": true,
+    "unique_but_orientation_blocked": true
+  }
+}

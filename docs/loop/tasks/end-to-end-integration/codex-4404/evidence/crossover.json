@@ -1,0 +1,290 @@
+{
+  "band0": {
+    "probe": {
+      "edited_year/crossover/divergence": {
+        "any_target_score_tie": 0,
+        "eos_vs_content_pairs": 0,
+        "exchanged_rank_both": 0,
+        "exchanged_strict_both": 0,
+        "ordinary_boundaries_matched": 2,
+        "original_rank_both": 0,
+        "original_strict_both": 0,
+        "own_space_strict_both": 2,
+        "own_strongest_other_strict_both": 0,
+        "own_winner_both": 0,
+        "pairs": 8,
+        "same_target_pairs": 0,
+        "winner_changed": 0
+      },
+      "edited_year/crossover/opening": {
+        "any_target_score_tie": 8,
+        "eos_vs_content_pairs": 0,
+        "exchanged_rank_both": 0,
+        "exchanged_strict_both": 0,
+        "ordinary_boundaries_matched": 16,
+        "original_rank_both": 0,
+        "original_strict_both": 0,
+        "own_space_strict_both": 0,
+        "own_strongest_other_strict_both": 8,
+        "own_winner_both": 8,
+        "pairs": 8,
+        "same_target_pairs": 8,
+        "winner_changed": 0
+      }
+    },
+    "ordinary": {
+      "edited_year/crossover/exchanged": {
+        "eos": 0,
+        "eos_after_error": 0,
+        "eos_first_error": 0,
+        "exact": 0,
+        "exact_pairs": 0,
+        "first_errors": {
+          "1": 16
+        },
+        "histories": 16
+      },
+      "edited_year/crossover/original": {
+        "eos": 0,
+        "eos_after_error": 0,
+        "eos_first_error": 0,
+        "exact": 0,
+        "exact_pairs": 0,
+        "first_errors": {
+          "1": 16
+        },
+        "histories": 16
+      }
+    },
+    "reads": {
+      "edited_year/crossover/divergence": {
+        "pairs": 8,
+        "carry_changes": 8,
+        "shift_changes": 8,
+        "winner_changes": 0,
+        "any_ordered_read_change": 2,
+        "any_read_set_change": 2,
+        "any_first_slot_change": 0,
+        "head_sets_changed_of_48x_pairs": 5,
+        "median_changed_heads": 0,
+        "replaced_slots_by_layer": [
+          0,
+          2,
+          0,
+          4,
+          2,
+          2
+        ],
+        "read_changed_both_correct": 0,
+        "own_rank_median": 65.5,
+        "space_rank_median": 4.5,
+        "own_winners": 2,
+        "space_winners": 0,
+        "strongest_other_winners": 12,
+        "wrong_cell": 10
+      },
+      "edited_year/crossover/opening": {
+        "pairs": 8,
+        "carry_changes": 8,
+        "shift_changes": 8,
+        "winner_changes": 0,
+        "any_ordered_read_change": 1,
+        "any_read_set_change": 1,
+        "any_first_slot_change": 1,
+        "head_sets_changed_of_48x_pairs": 2,
+        "median_changed_heads": 0,
+        "replaced_slots_by_layer": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "read_changed_both_correct": 1,
+        "own_rank_median": 1,
+        "space_rank_median": 1,
+        "own_winners": 16,
+        "space_winners": 16,
+        "strongest_other_winners": 0,
+        "wrong_cell": 0
+      }
+    }
+  },
+  "band1": {
+    "probe": {
+      "edited_year/crossover/divergence": {
+        "any_target_score_tie": 0,
+        "eos_vs_content_pairs": 0,
+        "exchanged_rank_both": 0,
+        "exchanged_strict_both": 0,
+        "ordinary_boundaries_matched": 2,
+        "original_rank_both": 0,
+        "original_strict_both": 0,
+        "own_space_strict_both": 1,
+        "own_strongest_other_strict_both": 0,
+        "own_winner_both": 0,
+        "pairs": 8,
+        "same_target_pairs": 0,
+        "winner_changed": 1
+      },
+      "edited_year/crossover/opening": {
+        "any_target_score_tie": 8,
+        "eos_vs_content_pairs": 0,
+        "exchanged_rank_both": 0,
+        "exchanged_strict_both": 0,
+        "ordinary_boundaries_matched": 16,
+        "original_rank_both": 0,
+        "original_strict_both": 0,
+        "own_space_strict_both": 0,
+        "own_strongest_other_strict_both": 7,
+        "own_winner_both": 7,
+        "pairs": 8,
+        "same_target_pairs": 8,
+        "winner_changed": 1
+      }
+    },
+    "ordinary": {
+      "edited_year/crossover/exchanged": {
+        "eos": 0,
+        "eos_after_error": 0,
+        "eos_first_error": 0,
+        "exact": 0,
+        "exact_pairs": 0,
+        "first_errors": {
+          "0": 1,
+          "1": 15
+        },
+        "histories": 16
+      },
+      "edited_year/crossover/original": {
+        "eos": 0,
+        "eos_after_error": 0,
+        "eos_first_error": 0,
+        "exact": 0,
+        "exact_pairs": 0,
+        "first_errors": {
+          "0": 1,
+          "1": 15
+        },
+        "histories": 16
+      }
+    },
+    "reads": {
+      "edited_year/crossover/divergence": {
+        "pairs": 8,
+        "carry_changes": 8,
+        "shift_changes": 8,
+        "winner_changes": 1,
+        "any_ordered_read_change": 8,
+        "any_read_set_change": 8,
+        "any_first_slot_change": 6,
+        "head_sets_changed_of_48x_pairs": 28,
+        "median_changed_heads": 3.5,
+        "replaced_slots_by_layer": [
+          10,
+          7,
+          14,
+          6,
+          10,
+          10
+        ],
+        "read_changed_both_correct": 0,
+        "own_rank_median": 67,
+        "space_rank_median": 6,
+        "own_winners": 2,
+        "space_winners": 0,
+        "strongest_other_winners": 13,
+        "wrong_cell": 11
+      },
+      "edited_year/crossover/opening": {
+        "pairs": 8,
+        "carry_changes": 8,
+        "shift_changes": 8,
+        "winner_changes": 1,
+        "any_ordered_read_change": 8,
+        "any_read_set_change": 8,
+        "any_first_slot_change": 7,
+        "head_sets_changed_of_48x_pairs": 64,
+        "median_changed_heads": 7,
+        "replaced_slots_by_layer": [
+          20,
+          25,
+          33,
+          12,
+          21,
+          20
+        ],
+        "read_changed_both_correct": 7,
+        "own_rank_median": 1,
+        "space_rank_median": 1,
+        "own_winners": 15,
+        "space_winners": 15,
+        "strongest_other_winners": 1,
+        "wrong_cell": 1
+      }
+    }
+  },
+  "differences": {
+    "edited_year/crossover/divergence": {
+      "distinct_target_pairs": 8,
+      "same_ranking_level_pairs": 8,
+      "difference_of_target_margins": {
+        "band0": {
+          "positive": 3,
+          "negative": 5,
+          "zero": 0
+        },
+        "band1": {
+          "positive": 5,
+          "negative": 3,
+          "zero": 0
+        }
+      },
+      "strict_pairs_gained": 0,
+      "strict_pairs_lost": 0,
+      "winner_changed": 10,
+      "own_rank_improved": 5,
+      "own_rank_worsened": 8,
+      "rank_shift_median": 0.5,
+      "first_error_later": 0,
+      "first_error_same": 15,
+      "first_error_earlier": 1
+    },
+    "edited_year/crossover/opening": {
+      "distinct_target_pairs": 0,
+      "same_ranking_level_pairs": 8,
+      "difference_of_target_margins": {
+        "band0": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0
+        },
+        "band1": {
+          "positive": 0,
+          "negative": 0,
+          "zero": 0
+        }
+      },
+      "strict_pairs_gained": 0,
+      "strict_pairs_lost": 0,
+      "winner_changed": 1,
+      "own_rank_improved": 0,
+      "own_rank_worsened": 1,
+      "rank_shift_median": 0,
+      "first_error_later": 0,
+      "first_error_same": 15,
+      "first_error_earlier": 1
+    }
+  },
+  "first_error_moved": [
+    {
+      "id": 3,
+      "pair": 1,
+      "group": "edited_year/crossover/opening",
+      "move": "earlier",
+      "base_first_error_1": 2,
+      "band_first_error_1": 1
+    }
+  ]
+}

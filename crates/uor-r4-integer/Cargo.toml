@@ -21,8 +21,13 @@ p1-count-serving = ["serving-wasm", "dep:uor-r4-count-runtime"]
 reader-serving = ["serving-wasm", "dep:uor-r4-reader-runtime"]
 chat-client = []
 # Opt-in cold research replay. The reference step allocates and has no M4 runtime qualification.
-butterfly-v3-client = ["chat-client", "dep:uor-r4-tokenizer", "uor-r4-native-vector/butterfly-research"]
-p4-only-client = ["chat-client", "dep:uor-r4-tokenizer", "dep:uor-r4-count-runtime"]
+butterfly-v3-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+# Opt-in ordinary chat through the prepared UORBFY04 transition.
+butterfly-v4-client = ["chat-client", "uor-r4-native-vector/butterfly-research"]
+# The same plain UORBFY04 reply in the Studio WASM engine (claude-460): the library module
+# `butterfly_v4_chat` and its two exports, loadButterflyV4 and replyButterflyV4.
+butterfly-v4-serving = ["serving-wasm", "uor-r4-native-vector/butterfly-research"]
+p4-only-client = ["chat-client", "dep:uor-r4-count-runtime"]
 # Read-only replay for the frozen post-period experiment.
 postperiod-diagnostic = []
 # Cold replay of the two frozen source-choice releases.
@@ -36,7 +41,6 @@ release-factorial-diagnostic = []
 serving-wasm = [
     "chat-client",
     "dep:wasm-bindgen",
-    "dep:uor-r4-tokenizer",
     "dep:rayon",
     "dep:uor-r4-vision",
     "dep:uor-r4-native-vector",
@@ -57,7 +61,7 @@ blake3 = "=1.5.0"
 # The preserved serving root's own dependencies (only needed with
 # `serving-wasm`, the feature that compiles it). Optional so the default
 # native qualification graph does not link them.
-uor-r4-tokenizer = { path = "../uor-r4-tokenizer", optional = true }
+uor-r4-tokenizer = { path = "../uor-r4-tokenizer" }
 uor-r4-vision = { path = "../uor-r4-vision", optional = true }
 uor-r4-native-vector = { path = "../uor-r4-native-vector", default-features = false, optional = true }
 

@@ -112,7 +112,7 @@ const storedTheme = () => {
 };
 
 // Where the frame is published, and its theme module beside it.
-const FRAME_HOST = "https://uor-foundation.github.io/template/frame/";
+const FRAME_HOST = "https://r4-laboratories.github.io/template/frame/";
 // The visitor's first move (a pointer, a touch, a key, a scroll): what the
 // panels module and the photo wait for, so neither is part of the page's
 // first load.

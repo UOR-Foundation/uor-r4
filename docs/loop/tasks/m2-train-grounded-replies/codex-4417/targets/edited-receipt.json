@@ -1,0 +1,30 @@
+{
+  "schema": "uor-r4.p4-full-edited-reply-admission-receipt/1",
+  "lab": "codex",
+  "scope": "fixed-question constructed edit targets on opened TRAIN",
+  "wick_stage": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-edited-target-admission.HtZVl9Y5",
+  "opened_train_baseline_stage": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-target-admission.QseX5tlg",
+  "rows": 22,
+  "whole_article_pairs": {"fit": 9, "internal": 2},
+  "model_calls": 0,
+  "gpu_calls": 0,
+  "fresh_rows": 0,
+  "fresh_rebuild": {
+    "wick_stage": "/mnt/plexpool/uor-r4-corpus/runs/codex-4417-edited-target-admission.Ut8EnsVI",
+    "checked_members_manifest_sha256": "d59c9d14f4103b8b45a7ed33267b113235c953b19da8199034232964260ebaf5",
+    "byte_identical": [
+      "target/release/p4-full-reply-admission",
+      "edited.targets.jsonl",
+      "edited-aggregate.json"
+    ]
+  },
+  "sha256": {
+    "edited-inputs.sha256": "fdc0baa1d76a5d181a747314bd2d2072a53d51f982c9d815b4fa8265071e5131",
+    "tokenizer-source.sha256": "888eae96e354187b4a61635210a1b403f10a93248d17a9575e244e4186acd050",
+    "edited.rs": "871b76cb324979e5973a3ed8a2c678dbdbdd7479c613df4f69b3b6c71deb537b",
+    "target/release/p4-full-reply-admission": "a91bfb8187e7b3faeb89ce9664a5d116f1322b57a421be9d789037a327a35ea9",
+    "edited.targets.jsonl": "46a149b8faacd63639a106833958abb2b220ea6da60291599c33e8c29c2c93e7",
+    "edited-aggregate.json": "8f67887c8ec241fe07d2d4eaafce42fad52b934cece309f6f8dd18ed2688ef70",
+    "members.sha256": "52d295d51bfc3b58f7a6fb17992d9d1a15355ee793a2d30457b3bd5967140aec"
+  }
+}

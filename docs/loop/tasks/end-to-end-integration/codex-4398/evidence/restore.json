@@ -1,0 +1,15 @@
+{
+  "wick": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4398-fit.WLhbTp7V/custody.GRdSy6HD/record.tar.zst",
+    "sha256": "daf8c0fda49561c594978ae0a59b8da54412c63974d26b56f68d1bdd68743fc1",
+    "bytes": 106822402,
+    "verified_extraction": true
+  },
+  "hub": {
+    "repo": "caseyallard/uor-r4-store",
+    "revision": "b72a45bfb008005a11154b2983bdb9798dfe5c7d",
+    "path": "results/codex/20261129-determinate-pairs-4398/summary-a809de731ff84de15e5d9d3379abcef5e24996c91fac5b663d6ba68de99988e9.json",
+    "sha256": "a809de731ff84de15e5d9d3379abcef5e24996c91fac5b663d6ba68de99988e9",
+    "verified_private_readback": true
+  }
+}

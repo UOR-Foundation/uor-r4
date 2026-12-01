@@ -1,0 +1,41 @@
+{
+  "dev": {
+    "descriptor_first_ids": [
+      283,
+      893
+    ],
+    "max_prefix_ids": 108,
+    "max_reply_ids_with_eos": 6,
+    "opening_ids": [
+      677,
+      924
+    ],
+    "pairs": 32,
+    "rows": 64,
+    "short_prompt_longer_pairs": 16
+  },
+  "fit": {
+    "descriptor_first_ids": [
+      283,
+      893
+    ],
+    "max_prefix_ids": 99,
+    "max_reply_ids_with_eos": 6,
+    "opening_ids": [
+      677,
+      924
+    ],
+    "pairs": 32,
+    "rows": 64,
+    "short_prompt_longer_pairs": 16
+  },
+  "protocol": {
+    "bos_id": 0,
+    "eos_id": 1,
+    "schema": "uor-r4.literal-role-dialogue/2",
+    "tokenizer_cid": "blake3:3338e1a777cf20c8f85df9971d73e99cc6ad1ab25434cb797a792471a33a3b27",
+    "unk_id": 2
+  },
+  "schema": "uor-v4-finality-panel-v1",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

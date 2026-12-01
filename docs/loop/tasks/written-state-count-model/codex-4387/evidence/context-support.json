@@ -1,0 +1,89 @@
+{
+  "bytes_verified": 995576064,
+  "censored": [
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "exact_exchange_rows": [
+    1,
+    4068,
+    182102,
+    141634,
+    98056,
+    60700,
+    43956,
+    34451,
+    36595
+  ],
+  "exact_exchange_table_bytes": 20395534,
+  "header_bytes": 80,
+  "inventory_sha256": "6e3a84cd956c697089248d184e7ee3976e14dee8e57456858645751e02a18f71",
+  "method": "distinct eligible original-ID contexts, no successors",
+  "orders": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    24,
+    32,
+    64
+  ],
+  "physical_fitter_rows": [
+    1,
+    4068,
+    182102,
+    141635,
+    98055,
+    60700,
+    43956,
+    34451,
+    36595
+  ],
+  "physical_fitter_slack_bytes": 8,
+  "physical_fitter_table_bytes": 20395526,
+  "physical_tier_caps": [
+    1,
+    1699621,
+    1456818,
+    1133080,
+    784440,
+    485606,
+    351645,
+    275614,
+    147793
+  ],
+  "positive_contexts_observed": [
+    1,
+    4068,
+    364205,
+    283271,
+    196111,
+    121402,
+    87912,
+    68904,
+    36949
+  ],
+  "shards_verified": 1920,
+  "table_budget_bytes": 20395534,
+  "tape_sha256": "ea40987e4f2f26c466156952d3e2ed27b8de021d83f09eabfe12f3ed7cf28210",
+  "widths": [
+    10,
+    12,
+    14,
+    18,
+    26,
+    42,
+    58,
+    74,
+    138
+  ]
+}

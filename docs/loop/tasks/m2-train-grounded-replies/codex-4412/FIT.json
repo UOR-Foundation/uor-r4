@@ -1,0 +1,40 @@
+{
+  "schema": "uor-r4.kv-sequential-finite-fit/1",
+  "disposition": "PASS",
+  "scope": "synthetic-finite-wick-device",
+  "reviewer": "codex-4412-independent-d67-fit",
+  "members_sha256": "7896617fd3e3d3e5ad5b1898003e9b34053357bf19efa2f54e3b0bde57894ba8",
+  "go": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/codex-4412-release-b.efkwTvJV/GO.json",
+    "sha256": "925d13bd64e45a06e6e73e84ef0d02f5e5f32a9324430f5cf5d56f6da7c0558a"
+  },
+  "binary": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-kv-sequential-finite.gJxe4don/target-device/release/kv-sequential-driver",
+    "sha256": "e0d027f9d2ee9c2733cd2d528d35356505929a385969e7c1e7307bbf899e7be5"
+  },
+  "review": {
+    "kind": "fresh-context non-author D67/FIT",
+    "registered_commit": "0b93f42bfae61659d58f35710c5a77af977b9150",
+    "chain": "4411 native/count ordinary result -> synthetic continuous-state observer qualification -> separately registered source-credit arms",
+    "pass_consequence": "qualifies only this 19-transition synthetic comparison for consideration in a later source-credit registration",
+    "fail_consequence": "blocks real-arm use and returns the first mismatch to the instrument",
+    "lease": "Wick shared GPU-0 flock, exact UUID, empty compute-process refusal, no paid spend; availability is rechecked only at dispatch",
+    "limitations": [
+      "no training, real or held data, optimizer, useful-reply, milestone, throughput, energy, physical-address, WASM, or external-device claim",
+      "the excluded BOS fine candidate is checked only as the registered Rust-sentinel versus CUDA-present mask convention and is never counted as a score match",
+      "the committed recovery bundle is source-only; exact vendored dependencies, cubins, and executables remain pinned in the verified Wick stage rather than archived in Git"
+    ]
+  },
+  "checks": {
+    "go_sha256": "925d13bd64e45a06e6e73e84ef0d02f5e5f32a9324430f5cf5d56f6da7c0558a",
+    "order_sha256": "462e9e4cbf5f84de2cb4fdfb92163d2cfb059d61b9624d0bad984b0c18cddbf5",
+    "sheet_sha256": "826b4fce613cd1f9cc3e8a4bcf5dc3b402698ce629c9c417ceb47b50912b289a",
+    "source_members_sha256": "0817894f16ebd9318d7e518c4fd7cbee9ea99cc1d89fa458ff6d92fc29f08024",
+    "fixture_sha256": "4819d50248b33d681ab60343e75cdd6add0248f5636273b86ea4e95eec6a3553",
+    "stock_cubin_sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47",
+    "observer_cubin_sha256": "5563858dbc7502572fc2bfa9ae8961fdb8a78bba8ca10d5f816ff5363dac0e74",
+    "host_controls": "PASS: dry run 28 stock/19 sequential; valid receipt; same-author, wrong-executable, and host-device arms refused",
+    "stage_manifest": "PASS: every member verified",
+    "output_fresh": true
+  }
+}

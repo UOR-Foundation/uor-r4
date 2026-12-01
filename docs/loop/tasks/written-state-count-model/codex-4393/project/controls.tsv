@@ -1,0 +1,6 @@
+control	result
+repeat_features_and_receipt	identical
+truncated_tokenizer	tokenizer SHA-256 mismatch
+truncated_site_table	site table SHA-256 mismatch
+truncated_blind	blind TRAIN input SHA-256 mismatch
+existing_output	File exists

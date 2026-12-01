@@ -1,0 +1,9 @@
+{
+  "lab": "codex",
+  "unit": 4386,
+  "decision": "v4-historical-projection",
+  "runner_sha256": "3c3b27cd0371f4033f60483f83cb3c82459745518b9829b8483eade77037b364",
+  "binary_sha256": "783169e331830fce6a2861e16ef1b33fa46aa47fbce04489521084d8e5c2cec5",
+  "sheet_sha256": "6065f96d4e2e9bf10a2dcd22e0df14c06bd8210f32aaebd75c7d1ffa5d5bb9c8",
+  "fit_sha256": "9ca12cc28dd7e31861a2cb5a32c10a956d4ce74a81f7cf9c7c4ec0cf972e0984"
+}

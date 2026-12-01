@@ -1,0 +1,30 @@
+{
+  "trainer_commit": "0e74766ca27b7495cc4199dfa91c26925abeb60d",
+  "batch_size": 192,
+  "stages": [
+    {
+      "stage": 1,
+      "coordinates": {
+        "consumed_extents": 70275,
+        "lane_prefix_positions": 518657,
+        "sha256": "954f27d33d786dd37d3a13317b77ff6fa40fbe876d7347cb9295658816d47bfb"
+      }
+    },
+    {
+      "stage": 2,
+      "coordinates": {
+        "consumed_extents": 71267,
+        "lane_prefix_positions": 518657,
+        "sha256": "f0f9cd7dd06bc2255e216efb5326b3613317aff9126f0dc3c63f80b13a859bcd"
+      }
+    },
+    {
+      "stage": 3,
+      "coordinates": {
+        "consumed_extents": 34967,
+        "lane_prefix_positions": 258561,
+        "sha256": "6d3d111259670c7beec1549b6c0c3fcbca4ffc70014fa68e32722ec85419cf3e"
+      }
+    }
+  ]
+}

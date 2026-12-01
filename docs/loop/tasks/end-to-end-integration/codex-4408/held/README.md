@@ -1,0 +1,9 @@
+# 4408 held wording and passage material
+
+The held editor provided two new phrasings per fact for each of the two TRAIN-derived 4407 passages. Both passage versions retain their sealed 4407 bytes. Crossing the eight new questions with the two fact assignments gives 16 prompts. The editor checked all 16 new questions against the 12 earlier TRAIN and eight earlier held questions. All 36 remained distinct after case, punctuation, and space normalization.
+
+The editor separately wrote two **synthetic passages** for the new-passage cohort. One attributes two exhibit placements to a festival's official results. The other attributes two independently dated civic events to their respective records. The two synthetic contexts use the same rank and year values as 4407. Their original versions are 235 and 244 bytes, compared with 238 and 215 bytes for the respective 4407 passages. Neither civic event depends on the prior occurrence of the other, so both date assignments are coherent.
+
+Each synthetic fact has two held questions. Each question is used verbatim with both fact assignments, giving 16 prompts on the new passages. The editor verified that each value appears once in each passage version and that exchanging those two literals exactly reproduces the counterfactual. Each question identifies a single entity or event, contains neither candidate answer, and ends in one question mark. Compute complete original-ID targets through EOS and the first distinguishing original-ID offset with the pinned tokenizer. Report within-passage wording results separately from the synthetic passage results.
+
+The private editor file was sealed before assembly and model use. Its SHA-256 is `f71cc561094f542b3da36a50ba14f3be00e3e363d64c42b5a9ec26c9ff284d75`. Keep question text in private custody and bind the assembled prompt and answer tapes to the sealed source.

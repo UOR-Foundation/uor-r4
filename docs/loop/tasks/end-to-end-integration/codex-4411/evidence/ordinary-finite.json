@@ -1,0 +1,22 @@
+{
+  "cohort": "finite synthetic",
+  "ordinary": {
+    "checkpoint_sha256": "bc81221fe00e61f62e26d106c65b3e8f1758f888fb5ebb75f2477b80d84a1e5b",
+    "ordinary_capture_sha256": "0fa7994014840723fdebf5dbf13b351ded0090ab6c1bd3fb4554c4d7bb89496c",
+    "projection_sha256": "c602e916763b5ac44770d01350bacf6474786c48fceca3c8e48a4569b981ca49",
+    "rows": 2,
+    "state_boundaries": 4,
+    "stock_cubin_sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47",
+    "stock_self_fed_cuda_matches": true
+  },
+  "route": {
+    "checkpoint_sha256": "bc81221fe00e61f62e26d106c65b3e8f1758f888fb5ebb75f2477b80d84a1e5b",
+    "original_id_carry_shift_match": true,
+    "physical_sha256": "5c2cf28b338bfd0235d2a65818a1e60f1cd9bc5b230dc03075a172a228ad7bdd",
+    "requests_sha256": "11fe3718e1fbe0efa00a2c2ebf6f2cfd5bd7818f9ff24d42a677841629cd3314",
+    "route_slot_score_weight_comparisons": 1152,
+    "rows": 2,
+    "schema": "uor-r4.4409-tail-pkm-parity/1",
+    "tail_word_comparisons": 14336
+  }
+}

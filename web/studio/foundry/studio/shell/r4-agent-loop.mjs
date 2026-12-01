@@ -2,6 +2,12 @@
 // Separates general conversational Chat mode (`FOUNDRY_CHAT_SYSTEM_PROMPT`),
 // explicit tool-enabled Chat (`FOUNDRY_CHAT_TOOL_SYSTEM_PROMPT`), Build app
 // authoring (`FOUNDRY_BUILD_SYSTEM_PROMPT`), and full tool mode (`FOUNDRY_SYSTEM_PROMPT`).
+// The native question reader (`uor-r4:m2-question-reader`) takes one plain turn: the user's own
+// words, no system prompt, no grounding text and no tool rounds.
+// The trained Butterfly V4 model (`uor-r4:butterfly-v4-c0`) takes the same plain turns, after the
+// whole conversation so far.
+
+import { isUorR4ButterflyV4Model, isUorR4ReaderModel } from './chat-model-route.mjs';
 
 export const FOUNDRY_CHAT_SYSTEM_PROMPT =
   "You are UOR-R4 Foundry Assistant, running locally inside the user's browser on Hologram Foundry's pure-integer WebAssembly engine (zero floats, zero dense matmul, zero softmax — not a standard cloud transformer). " +
@@ -257,7 +263,10 @@ export async function runUorR4AgentTurn({
 }) {
   const prompt = String(userPrompt || '').trim();
   const grounding = String(groundingContext || '').trim();
-  const round0Prompt = grounding ? `${prompt}\n\n${grounding}` : prompt;
+  // The reader was trained on the user's sentences alone; grounding text appended to a turn
+  // would be read as part of what the user said. Butterfly V4 reads the turn the same way.
+  const isReader = typeof generateFn !== 'function' && (isUorR4ReaderModel(modelId) || isUorR4ButterflyV4Model(modelId));
+  const round0Prompt = grounding && !isReader ? `${prompt}\n\n${grounding}` : prompt;
 
   // Explicit user slash-command runs RV64IMAC MVM or Linux VM directly.
   const directMatch = prompt.match(/^\/(mvm|linux|bash|sh)\s+([\s\S]+)$/i);
@@ -360,7 +369,7 @@ export async function runUorR4AgentTurn({
     transcript = roundPrefix + cleanOut;
     await onText(transcript);
 
-    const call = parseToolCall(cleanOut);
+    const call = isReader ? null : parseToolCall(cleanOut);
     if (!call || round === maxRounds) {
       break;
     }

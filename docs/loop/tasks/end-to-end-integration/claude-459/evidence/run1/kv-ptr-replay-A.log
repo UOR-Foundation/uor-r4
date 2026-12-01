@@ -1,0 +1,1 @@
+[gate0b-replay] ckpt=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e split=A fact=512/512 pairs=256/256 partner=512/512 partner_pairs=256/256 eos=1024/1024 g_fact=24793 g_frame=20913 fact_mass=32738 digest=4d10dd766ab1468ec65b3a2203fbce1b064c6c6790023a1f17468056eeb075cb decode_tok/s=752.7

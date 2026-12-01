@@ -1,5 +1,8 @@
 // Real in-browser UOR-R4 runtime bridge:
 // - Built-in models: `uor-r4:qwen3-0.6b` (default) & `uor-r4:qwen3-1.7b` (`UORR4V13` pure-integer via `./uor-v13-worker.mjs`)
+// - Native model: `uor-r4:m2-question-reader`, the M2 question reader carried in the M1 seed-1
+//   artifact, answered by the uor-r4-integer engine through `./uor/js/uor_model_worker.js`. Its
+//   two files are read from their public address or from a local mirror (see `readerSource`).
 // - Zero M1 dummy/seed models and zero weight-file upload controls.
 
 const OPFS_V13_DIR = 'uor-r4-v13-packs';
@@ -56,7 +59,64 @@ const BUNDLED_FALLBACK_CATALOG = Object.freeze({
   models: [FALLBACK_V13_MODEL, FALLBACK_V13_17B_MODEL],
 });
 
+// The native question reader. Its artifact is the M1 seed-1 model with the M2 reader file in
+// front of it; the engine checks both SHA-256 bindings in the header when it loads. The reader
+// was trained on conversations of two told turns and one asked turn, and was scored on those
+// (`m2-reply512`): outside that shape its replies are not measured.
+//
+// The two files are public in the Hugging Face repository `caseyallard/uor-r4-m2-question-reader`,
+// released on the owner's word on 30 November 2026 (unit `claude-452`). Both addresses name one
+// commit of that repository, never a branch, so a later commit there cannot change the bytes
+// fetched; the load checks each file's SHA-256 as well. A same-origin or loopback mirror, where
+// one is set, is read in place of them (`readerSource`).
+const READER_PUBLIC_BASE =
+  'https://huggingface.co/caseyallard/uor-r4-m2-question-reader/resolve/ebe9540694a3297fb8a21de410d5b31925b21f05/';
+const NATIVE_READER_MODEL = Object.freeze({
+  id: 'm2-question-reader',
+  kind: 'question-reader',
+  primary: false,
+  label: 'UOR-R4 M2 question reader (native)',
+  format: 'UORLUT01',
+  artifact_schema: 'uor-r4.lut-discrete-question-reader/1',
+  artifact_url: `${READER_PUBLIC_BASE}m2-question-reader.d11`,
+  tokenizer_url: `${READER_PUBLIC_BASE}tokenizer-seed-1.json`,
+  artifact_file: 'm2-question-reader.d11',
+  tokenizer_file: 'tokenizer-seed-1.json',
+  artifact_sha256: '604fcd03da9aa400a28756037e11fc5dce7bc95400ccac5c68a733c8d1a7e4dd',
+  reader_sha256: '44574adb84fd0c4cd30e8c182cf0f835b5d0348618b6b248b23c2c5742972c3c',
+  parent_sha256: '04652a3de8e966a23539b04fbd77c7d9872d9f13a541fcb224d48e766e2c147d',
+  tokenizer_sha256: 'a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377',
+  size_bytes: 122111038,
+  reply_limit: 48,
+  note:
+    'Native UOR-R4 integer model, no transformer: answers one question about facts told in earlier turns (tell it two facts, then ask about one). After a statement it may say nothing or answer a question nobody asked.',
+});
+const READER_NO_QUESTION_NOTE = '(No question recognised in this turn. It stays in the chat as context for a later question.)';
+
+// The trained Butterfly V4 model `c0` of unit `claude-454` (arm without the look-back table),
+// served by the same Rust reply as `uor-chat --butterfly-v4` through `./uor/js/butterfly_v4_worker.js`
+// (unit `claude-460`). Its two files are on no public host: the entry is listed only where a
+// same-origin or loopback mirror holds them (`butterflyV4Source`).
+const NATIVE_BUTTERFLY_V4_MODEL = Object.freeze({
+  id: 'butterfly-v4-c0',
+  kind: 'butterfly-v4',
+  primary: false,
+  label: 'UOR-R4 Butterfly V4 c0 (native, trained 30 Nov)',
+  format: 'UORBFY04',
+  artifact_schema: 'uor-r4.butterfly-v4-chat/1',
+  artifact_file: 'v4k_d1024_l6_h8sk16_lookback0.uorbfy04',
+  tokenizer_file: 'tokenizer.json',
+  artifact_sha256: '2167738513deb29b499f84ea00197b7c5153a1d6efa09e69c2594f48540a6b5a',
+  tokenizer_sha256: 'a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377',
+  size_bytes: 21734468,
+  reply_limit: 48,
+  note:
+    'Native UOR-R4 integer model, no transformer (Butterfly V4, D=1024, 6 layers, trained 30 Nov in unit claude-454). Gives short stock replies that usually end by themselves; it answered 0 of 256 questions about facts told earlier in the chat. It reads the whole conversation, its own earlier replies included.',
+});
+
 let v13Worker = null;
+let readerWorker = null;
+let butterflyV4Worker = null;
 let catalogCache = null;
 let loadedModelId = null;
 let loadedCapabilities = null;
@@ -477,6 +537,452 @@ function serializeOp(fn) {
   return next;
 }
 
+// Where the reader's artifact and tokenizer are read from: a mirror folder on this origin or on
+// loopback (`globalThis.__UOR_READER_MIRROR__`, `?readerMirror=`, or localStorage
+// `uor.reader.mirror`) that holds the two files under their `*_file` names, else the entry's
+// public addresses. `null` where neither exists; the entry is then not listed.
+function readerSource(entry = NATIVE_READER_MODEL) {
+  let mirror = '';
+  try {
+    const raw =
+      (typeof globalThis.__UOR_READER_MIRROR__ === 'string' && globalThis.__UOR_READER_MIRROR__) ||
+      new URLSearchParams(globalThis.location?.search || '').get('readerMirror') ||
+      globalThis.localStorage?.getItem?.('uor.reader.mirror') ||
+      '';
+    mirror = sanitizeMirrorBase(raw);
+  } catch {}
+  if (mirror) {
+    const base = mirror.endsWith('/') ? mirror : `${mirror}/`;
+    return {
+      mirrorBaseUrl: base,
+      artifactUrl: new URL(entry.artifact_file, base).href,
+      tokenizerUrl: new URL(entry.tokenizer_file, base).href,
+    };
+  }
+  if (entry.artifact_url && entry.tokenizer_url) {
+    return { mirrorBaseUrl: '', artifactUrl: entry.artifact_url, tokenizerUrl: entry.tokenizer_url };
+  }
+  return null;
+}
+
+function ensureReaderWorker() {
+  if (readerWorker) return readerWorker;
+  const w = new Worker(new URL('./uor/js/uor_model_worker.js', BASE), { type: 'module' });
+  w.pending = new Map();
+  // Both listeners hold this worker, never the module's current one: an event that arrives after
+  // this worker was stopped finds its own emptied map and is dropped.
+  w.addEventListener('message', ({ data }) => {
+    const entry = data && typeof data === 'object' ? w.pending.get(data.id) : null;
+    if (!entry || data.action === 'stream_token') return;
+    if (String(data.action).endsWith('_error')) {
+      w.pending.delete(data.id);
+      entry.reject(new Error(data.error || 'UOR-R4 question reader operation failed'));
+      return;
+    }
+    if (data.action !== entry.expectAction) return;
+    w.pending.delete(data.id);
+    entry.resolve(data);
+  });
+  // A worker that raised an error answers nothing more. It is stopped, so the next call starts a
+  // fresh worker and loads the artifact again.
+  w.addEventListener('error', (err) => {
+    stopReaderWorker(w, err?.message || 'UOR-R4 question reader worker error');
+  });
+  readerWorker = w;
+  return w;
+}
+
+// Stops one reader worker: every request it still owed is rejected with `reason` and its memory
+// is freed. Where it was the current worker, no reader is loaded afterwards.
+function stopReaderWorker(w, reason) {
+  const owed = [...w.pending.values()];
+  w.pending.clear();
+  for (const entry of owed) entry.reject(new Error(reason));
+  w.terminate();
+  if (readerWorker !== w) return;
+  readerWorker = null;
+  if (loadedModelId === NATIVE_READER_MODEL.id) {
+    loadedModelId = null;
+    loadedCapabilities = null;
+    loadedHydrationProvenance = null;
+  }
+}
+
+// Frees the reader's memory when a V13 model takes its place or a reader load did not finish.
+function releaseReaderWorker() {
+  if (readerWorker) stopReaderWorker(readerWorker, 'UOR-R4 question reader was released');
+}
+
+function callReaderWorker(action, payload, expectAction, transfer = []) {
+  const w = ensureReaderWorker();
+  const id = `reader-${nextMsgId++}`;
+  return new Promise((resolve, reject) => {
+    w.pending.set(id, { expectAction, resolve, reject });
+    w.postMessage({ action, id, payload }, transfer);
+  });
+}
+
+// Reads one file. With `size` given, the body fills one buffer of that size as it arrives, so a
+// 122 MB artifact is held once, and a body of any other length is refused.
+async function fetchReaderBytes(url, { signal, size, onBytes } = {}) {
+  const resp = await fetch(url, { signal });
+  if (!resp.ok) throw new Error(`UOR-R4 question reader: HTTP ${resp.status} for ${url}`);
+  if (!size || !resp.body?.getReader) return new Uint8Array(await resp.arrayBuffer());
+  const bytes = new Uint8Array(size);
+  const body = resp.body.getReader();
+  let at = 0;
+  for (;;) {
+    const { done, value } = await body.read();
+    if (done) break;
+    if (at + value.byteLength > size) {
+      await body.cancel().catch(() => {});
+      throw new Error(`UOR-R4 question reader: ${url} is longer than the listed ${size} bytes`);
+    }
+    bytes.set(value, at);
+    at += value.byteLength;
+    onBytes?.(at);
+  }
+  if (at !== size) throw new Error(`UOR-R4 question reader: read ${at} bytes of the listed ${size}`);
+  return bytes;
+}
+
+async function sha256HexOf(bytes) {
+  const digest = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', bytes));
+  return Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false } = {}) {
+  const fullModelId = toFullModelId(entry.id);
+  const source = readerSource(entry);
+  if (!source) {
+    throw new Error(`${fullModelId} has no source: the entry names no public address and no local mirror is set`);
+  }
+  const { isLocalSource, offOriginUrls } = await assertOffOriginHydrationAllowed({
+    urls: [source.artifactUrl, source.tokenizerUrl],
+    modelId: fullModelId,
+    containerSha256: entry.artifact_sha256,
+    sizeBytes: entry.size_bytes,
+    mirrorBaseUrl: source.mirrorBaseUrl,
+    allowOffOriginHydration,
+  });
+  loadedModelId = null;
+  loadedCapabilities = null;
+  loadedHydrationProvenance = null;
+  const progress = { modelId: fullModelId, packsTotal: 1, piecesTotal: 1, bytesTotal: entry.size_bytes, cacheBackend: 'network', recoveredPieces: [], error: null };
+  notifyProgress({ ...progress, phase: 'hydrating', percent: 0, packsDone: 0, piecesDone: 0, bytesLoaded: 0, cached: false });
+  try {
+    const tokenizerBytes = await fetchReaderBytes(source.tokenizerUrl, { signal });
+    // A different tokenizer would turn the same words into different prompt ids without any error.
+    if ((await sha256HexOf(tokenizerBytes)) !== entry.tokenizer_sha256) {
+      throw new Error('UOR-R4 question reader: the tokenizer file is not the listed one');
+    }
+    const tokenizerArtifact = JSON.parse(new TextDecoder().decode(tokenizerBytes));
+    const bytes = await fetchReaderBytes(source.artifactUrl, {
+      signal,
+      size: entry.size_bytes,
+      onBytes: (loaded) =>
+        notifyProgress({ ...progress, phase: 'hydrating', bytesLoaded: loaded, percent: Math.min(99, Math.floor((100 * loaded) / entry.size_bytes)) }),
+    });
+    if (bytes.byteLength !== entry.size_bytes) {
+      throw new Error(`UOR-R4 question reader: read ${bytes.byteLength} bytes, the artifact has ${entry.size_bytes}`);
+    }
+    // The worker hashes the bytes and refuses any artifact but this one; the engine then checks
+    // the reader and parent bindings in the header.
+    const resp = await callReaderWorker(
+      'load_model',
+      { bytes, tokenizerArtifact, expectedSha256: entry.artifact_sha256, source: 'url' },
+      'model_loaded',
+      [bytes.buffer],
+    );
+    // The worker cannot be interrupted while it loads; a load cancelled meanwhile is not kept.
+    if (signal?.aborted) {
+      throw Object.assign(new Error('UOR-R4 question reader load cancelled'), { name: 'AbortError' });
+    }
+    const caps = resp.capabilities || {};
+    if (
+      caps.can_reply !== true ||
+      caps.sha256_verified !== true ||
+      caps.question_reader?.sha256 !== entry.reader_sha256 ||
+      caps.parent_sha256 !== entry.parent_sha256 ||
+      !String(caps.tokenizer_label || '').startsWith('stack-bound byte-bpe')
+    ) {
+      throw new Error('UOR-R4 question reader: the loaded artifact is not the listed reader, parent and tokenizer');
+    }
+    loadedModelId = entry.id;
+    loadedCapabilities = {
+      engine: 'uor-r4-integer/wasm',
+      format: entry.format,
+      schema: caps.schema,
+      can_predict: true,
+      can_generate: true,
+      artifact_sha256: entry.artifact_sha256,
+      expected_sha256: entry.artifact_sha256,
+      sha256_verified: true,
+      question_reader_sha256: entry.reader_sha256,
+      parent_sha256: entry.parent_sha256,
+      tokenizer_label: caps.tokenizer_label,
+      vocab: caps.shape?.vocab ?? null,
+      reply_limit: entry.reply_limit,
+    };
+    if (!isLocalSource && allowOffOriginHydration) {
+      for (const u of offOriginUrls) {
+        if (!hasOffOriginConsent(u, fullModelId)) {
+          setOffOriginConsent(u, true, { modelId: fullModelId, containerSha256: entry.artifact_sha256, sizeBytes: entry.size_bytes });
+        }
+      }
+    }
+    loadedHydrationProvenance = {
+      modelId: fullModelId,
+      manifestUrl: source.artifactUrl,
+      stitchManifestUrl: null,
+      mirrorBaseUrl: source.mirrorBaseUrl || null,
+      sourceOrigin: new URL(source.artifactUrl, globalThis.location?.href || 'http://127.0.0.1/').origin,
+      sameOriginOrLoopback: isLocalSource,
+      offOriginConsentGranted: isLocalSource ? null : offOriginUrls.every((u) => hasOffOriginConsent(u, fullModelId)),
+      cacheBackend: 'network',
+      reusedMount: false,
+      containerSha256: entry.artifact_sha256,
+      sha256Verified: true,
+      recoveredPieces: [],
+      loadedAt: new Date().toISOString(),
+    };
+    notifyProgress({ ...progress, phase: 'ready', percent: 100, packsDone: 1, piecesDone: 1, bytesLoaded: entry.size_bytes, cached: false });
+    return {
+      modelId: fullModelId,
+      capabilities: loadedCapabilities,
+      sha256: entry.artifact_sha256,
+      bytes: entry.size_bytes,
+      cacheBackend: 'network',
+      recoveredPieces: [],
+      cached: false,
+      hydrationProvenance: loadedHydrationProvenance,
+    };
+  } catch (err) {
+    // A load that was refused, failed or cancelled leaves no reader behind: the worker may
+    // already hold the artifact's 122 MB.
+    releaseReaderWorker();
+    loadedModelId = null;
+    loadedCapabilities = null;
+    loadedHydrationProvenance = null;
+    notifyProgress({ modelId: fullModelId, phase: 'error', error: String(err?.message || err) });
+    throw err;
+  }
+}
+
+// One reply from the reader. The worker writes the chat lines the reader was trained on from the
+// user turns (earlier replies are left empty, as in its training conversations) and answers
+// with the engine's ids for exactly those lines.
+async function generateWithReader({ prompt, messages, maxNewTokens }) {
+  const turns = (Array.isArray(messages) ? messages : [])
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
+    .map((m) => ({ role: m.role, content: String(m.content ?? '') }));
+  turns.push({ role: 'user', content: String(prompt ?? '') });
+  const limit = Math.max(1, Math.min(Number.isInteger(maxNewTokens) ? maxNewTokens : NATIVE_READER_MODEL.reply_limit, NATIVE_READER_MODEL.reply_limit));
+  const result = await callReaderWorker('generate', { messages: turns, options: { max_new_tokens: limit } }, 'generate_complete');
+  const unasked = result.stoppedBy === 'no-question';
+  return {
+    fullText: unasked ? READER_NO_QUESTION_NOTE : result.fullText,
+    tokenCount: result.tokenCount,
+    stopReason: result.stoppedBy,
+    formHeld: result.formHeld,
+    fallbackText: result.fallbackText ?? null,
+    promptTokens: result.promptTokenIds.length,
+    tokensPerSec: result.tps ?? null,
+    totalMs: result.durationSec * 1000,
+    capabilities: loadedCapabilities,
+    // Each reply names the artifact and reader the engine answered from.
+    weightsMatched:
+      result.artifactSha256 === NATIVE_READER_MODEL.artifact_sha256 &&
+      result.questionReaderSha256 === NATIVE_READER_MODEL.reader_sha256,
+  };
+}
+
+// Where the Butterfly V4 files are read from: a mirror folder on this origin or on loopback
+// (`globalThis.__UOR_BUTTERFLY_MIRROR__`, `?butterflyMirror=`, or localStorage
+// `uor.butterfly.mirror`) holding the two files under their `*_file` names. The files are on no
+// public host, so with no mirror there is no source and the entry is not listed.
+function butterflyV4Source(entry = NATIVE_BUTTERFLY_V4_MODEL) {
+  let mirror = '';
+  try {
+    const raw =
+      (typeof globalThis.__UOR_BUTTERFLY_MIRROR__ === 'string' && globalThis.__UOR_BUTTERFLY_MIRROR__) ||
+      new URLSearchParams(globalThis.location?.search || '').get('butterflyMirror') ||
+      globalThis.localStorage?.getItem?.('uor.butterfly.mirror') ||
+      '';
+    mirror = sanitizeMirrorBase(raw);
+  } catch {}
+  if (!mirror) return null;
+  const base = mirror.endsWith('/') ? mirror : `${mirror}/`;
+  return {
+    mirrorBaseUrl: base,
+    artifactUrl: new URL(entry.artifact_file, base).href,
+    tokenizerUrl: new URL(entry.tokenizer_file, base).href,
+  };
+}
+
+function ensureButterflyV4Worker() {
+  if (butterflyV4Worker) return butterflyV4Worker;
+  const w = new Worker(new URL('./uor/js/butterfly_v4_worker.js', BASE), { type: 'module' });
+  w.pending = new Map();
+  w.addEventListener('message', ({ data }) => {
+    const entry = data && typeof data === 'object' ? w.pending.get(data.id) : null;
+    if (!entry) return;
+    w.pending.delete(data.id);
+    if (String(data.action).endsWith('_error')) {
+      entry.reject(new Error(data.error || 'UOR-R4 Butterfly V4 operation failed'));
+    } else if (data.action !== entry.expectAction) {
+      entry.reject(new Error(`UOR-R4 Butterfly V4: expected ${entry.expectAction}, got ${data.action}`));
+    } else {
+      entry.resolve(data);
+    }
+  });
+  w.addEventListener('error', (err) => {
+    stopButterflyV4Worker(w, err?.message || 'UOR-R4 Butterfly V4 worker error');
+  });
+  butterflyV4Worker = w;
+  return w;
+}
+
+// Stops one worker, rejecting what it still owed and freeing its memory.
+function stopButterflyV4Worker(w, reason) {
+  const owed = [...w.pending.values()];
+  w.pending.clear();
+  for (const entry of owed) entry.reject(new Error(reason));
+  w.terminate();
+  if (butterflyV4Worker !== w) return;
+  butterflyV4Worker = null;
+  if (loadedModelId === NATIVE_BUTTERFLY_V4_MODEL.id) {
+    loadedModelId = null;
+    loadedCapabilities = null;
+    loadedHydrationProvenance = null;
+  }
+}
+
+function releaseButterflyV4Worker() {
+  if (butterflyV4Worker) stopButterflyV4Worker(butterflyV4Worker, 'UOR-R4 Butterfly V4 was released');
+}
+
+function callButterflyV4Worker(action, payload, expectAction, transfer = []) {
+  const w = ensureButterflyV4Worker();
+  const id = `bfy4-${nextMsgId++}`;
+  return new Promise((resolve, reject) => {
+    w.pending.set(id, { expectAction, resolve, reject });
+    w.postMessage({ action, id, payload }, transfer);
+  });
+}
+
+async function fetchButterflyV4Bytes(url, { signal, size } = {}) {
+  const resp = await fetch(url, { signal });
+  if (!resp.ok) throw new Error(`UOR-R4 Butterfly V4: HTTP ${resp.status} for ${url}`);
+  const bytes = new Uint8Array(await resp.arrayBuffer());
+  if (size && bytes.byteLength !== size) {
+    throw new Error(`UOR-R4 Butterfly V4: read ${bytes.byteLength} bytes of ${url}, the listing has ${size}`);
+  }
+  return bytes;
+}
+
+async function loadButterflyV4Entry(entry, { signal } = {}) {
+  const fullModelId = toFullModelId(entry.id);
+  const source = butterflyV4Source(entry);
+  if (!source) {
+    throw new Error(`${fullModelId} has no source: its files are on no public host and no local mirror is set (?butterflyMirror=)`);
+  }
+  loadedModelId = null;
+  loadedCapabilities = null;
+  loadedHydrationProvenance = null;
+  const progress = { modelId: fullModelId, packsTotal: 1, piecesTotal: 1, bytesTotal: entry.size_bytes, cacheBackend: 'network', recoveredPieces: [], error: null };
+  notifyProgress({ ...progress, phase: 'hydrating', percent: 0, packsDone: 0, piecesDone: 0, bytesLoaded: 0, cached: false });
+  try {
+    const tokenizer = await fetchButterflyV4Bytes(source.tokenizerUrl, { signal });
+    const checkpoint = await fetchButterflyV4Bytes(source.artifactUrl, { signal, size: entry.size_bytes });
+    // The engine binds both files to these pins and refuses either one on a mismatch.
+    const resp = await callButterflyV4Worker(
+      'load_model',
+      { checkpoint, checkpointSha256: entry.artifact_sha256, tokenizer, tokenizerSha256: entry.tokenizer_sha256 },
+      'model_loaded',
+      [checkpoint.buffer, tokenizer.buffer],
+    );
+    if (signal?.aborted) {
+      throw Object.assign(new Error('UOR-R4 Butterfly V4 load cancelled'), { name: 'AbortError' });
+    }
+    const caps = resp.capabilities || {};
+    if (caps.can_reply !== true || caps.checkpoint_sha256 !== entry.artifact_sha256 || caps.tokenizer_sha256 !== entry.tokenizer_sha256) {
+      throw new Error('UOR-R4 Butterfly V4: the loaded files are not the listed checkpoint and tokenizer');
+    }
+    loadedModelId = entry.id;
+    loadedCapabilities = {
+      engine: caps.engine,
+      format: entry.format,
+      schema: caps.schema,
+      can_predict: false,
+      can_generate: true,
+      artifact_sha256: entry.artifact_sha256,
+      expected_sha256: entry.artifact_sha256,
+      sha256_verified: true,
+      tokenizer_sha256: entry.tokenizer_sha256,
+      reply_limit: entry.reply_limit,
+    };
+    loadedHydrationProvenance = {
+      modelId: fullModelId,
+      manifestUrl: source.artifactUrl,
+      stitchManifestUrl: null,
+      mirrorBaseUrl: source.mirrorBaseUrl,
+      sourceOrigin: new URL(source.artifactUrl, globalThis.location?.href || 'http://127.0.0.1/').origin,
+      sameOriginOrLoopback: true,
+      offOriginConsentGranted: null,
+      cacheBackend: 'network',
+      reusedMount: false,
+      containerSha256: entry.artifact_sha256,
+      sha256Verified: true,
+      recoveredPieces: [],
+      loadedAt: new Date().toISOString(),
+    };
+    notifyProgress({ ...progress, phase: 'ready', percent: 100, packsDone: 1, piecesDone: 1, bytesLoaded: entry.size_bytes, cached: false });
+    return {
+      modelId: fullModelId,
+      capabilities: loadedCapabilities,
+      sha256: entry.artifact_sha256,
+      bytes: entry.size_bytes,
+      cacheBackend: 'network',
+      recoveredPieces: [],
+      cached: false,
+      hydrationProvenance: loadedHydrationProvenance,
+    };
+  } catch (err) {
+    releaseButterflyV4Worker();
+    loadedModelId = null;
+    loadedCapabilities = null;
+    loadedHydrationProvenance = null;
+    notifyProgress({ modelId: fullModelId, phase: 'error', error: String(err?.message || err) });
+    throw err;
+  }
+}
+
+// One reply. The whole conversation goes in, the model's own earlier replies included, as the
+// command line reads a messages file; the engine refuses turns that do not alternate.
+async function generateWithButterflyV4({ prompt, messages, maxNewTokens }) {
+  const turns = (Array.isArray(messages) ? messages : [])
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
+    .map((m) => ({ role: m.role, content: String(m.content ?? '') }));
+  turns.push({ role: 'user', content: String(prompt ?? '') });
+  const entry = NATIVE_BUTTERFLY_V4_MODEL;
+  const cap = Math.max(1, Math.min(Number.isInteger(maxNewTokens) ? maxNewTokens : entry.reply_limit, entry.reply_limit));
+  const result = await callButterflyV4Worker('generate', { messages: turns, cap }, 'generate_complete');
+  return {
+    fullText: result.fullText,
+    tokenCount: result.tokenCount,
+    stopReason: result.stop,
+    promptTokens: result.promptIds.length,
+    promptIds: result.promptIds,
+    replyIds: result.ids,
+    replyBytes: result.bytes,
+    tokensPerSec: result.tps ?? null,
+    totalMs: result.durationSec * 1000,
+    capabilities: loadedCapabilities,
+    weightsMatched: result.checkpointSha256 === entry.artifact_sha256 && result.tokenizerSha256 === entry.tokenizer_sha256,
+  };
+}
+
 export async function getCatalog({ refresh = false } = {}) {
   if (!catalogCache || refresh) {
     try {
@@ -500,6 +1006,24 @@ export async function getCatalog({ refresh = false } = {}) {
       apiName: toFullModelId(entry.id),
       cached,
       loaded: loadedModelId === entry.id,
+    });
+  }
+  // The native reader is offered only where its artifact can be read from.
+  if (readerSource()) {
+    models.push({
+      ...NATIVE_READER_MODEL,
+      apiName: toFullModelId(NATIVE_READER_MODEL.id),
+      cached: false,
+      loaded: loadedModelId === NATIVE_READER_MODEL.id,
+    });
+  }
+  // The trained Butterfly V4 model is offered only where a local mirror holds its files.
+  if (butterflyV4Source()) {
+    models.push({
+      ...NATIVE_BUTTERFLY_V4_MODEL,
+      apiName: toFullModelId(NATIVE_BUTTERFLY_V4_MODEL.id),
+      cached: false,
+      loaded: loadedModelId === NATIVE_BUTTERFLY_V4_MODEL.id,
     });
   }
   return {
@@ -724,11 +1248,23 @@ async function ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydratio
       hydrationProvenance: loadedHydrationProvenance,
     };
   }
+  // Asked for by name, the reader loads or refuses with its own reason; another model is never
+  // put in its place.
+  if (shortId === NATIVE_READER_MODEL.id) {
+    releaseButterflyV4Worker();
+    return loadReaderEntry(NATIVE_READER_MODEL, { signal, allowOffOriginHydration });
+  }
+  if (shortId === NATIVE_BUTTERFLY_V4_MODEL.id) {
+    releaseReaderWorker();
+    return loadButterflyV4Entry(NATIVE_BUTTERFLY_V4_MODEL, { signal });
+  }
   const cat = await getCatalog();
   const entry = cat.models.find((m) => m.id === shortId);
   if (!entry) {
     throw new Error(`Unknown UOR-R4 model id: ${shortId}`);
   }
+  releaseReaderWorker();
+  releaseButterflyV4Worker();
   return loadV13Entry(entry, { signal, allowOffOriginHydration });
 }
 
@@ -754,6 +1290,16 @@ export async function generate({
   const shortId = normalizeModelId(modelId);
   return serializeOp(async () => {
     await ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydration });
+    if (shortId === NATIVE_READER_MODEL.id) {
+      const reply = await generateWithReader({ prompt, messages, maxNewTokens });
+      onToken?.({ fullText: reply.fullText, tokensEmitted: reply.tokenCount });
+      return reply;
+    }
+    if (shortId === NATIVE_BUTTERFLY_V4_MODEL.id) {
+      const reply = await generateWithButterflyV4({ prompt, messages, maxNewTokens });
+      onToken?.({ fullText: reply.fullText, tokensEmitted: reply.tokenCount });
+      return reply;
+    }
     const effectiveSpec = typeof speculative === 'boolean' ? speculative : defaultSpeculative;
     const result = await callV13Worker(
       'generate_v13',
@@ -797,6 +1343,13 @@ export async function prewarmIfCached({
   signal,
 } = {}) {
   const shortId = normalizeModelId(modelId);
+  // The reader keeps no prompt prefix between replies, so there is nothing to warm.
+  if (shortId === NATIVE_READER_MODEL.id) {
+    return { ok: false, skipped: 'not_applicable', cached: false };
+  }
+  if (shortId === NATIVE_BUTTERFLY_V4_MODEL.id) {
+    return { ok: false, skipped: 'not_applicable', cached: false };
+  }
   if (loadedModelId && loadedModelId !== shortId && !allowModelSwitch) {
     return {
       ok: false,

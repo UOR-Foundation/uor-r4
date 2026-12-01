@@ -1,0 +1,124 @@
+=== train kv-ptr 2026-11-30T15:51:22Z
+[gate0b-train] arm=kv-ptr base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10899969 docs=1652 batch=32 stride=95 supervised=30150 steps=2000 lr_q8=8192 o_gain_init=256
+  [gate0b-train kv-ptr 1/2000] loss_q15=639623 lr_q8=2048 s=1
+  [gate0b-train kv-ptr 50/2000] loss_q15=111889 lr_q8=2004 s=78
+  [gate0b-train kv-ptr 100/2000] loss_q15=63164 lr_q8=1959 s=156
+  [gate0b-train kv-ptr 150/2000] loss_q15=43024 lr_q8=1914 s=234
+  [gate0b-train kv-ptr 200/2000] loss_q15=32847 lr_q8=1869 s=313
+  [gate0b-train kv-ptr 250/2000] loss_q15=26514 lr_q8=1824 s=391
+  [gate0b-train kv-ptr 300/2000] loss_q15=22331 lr_q8=1780 s=470
+  [gate0b-train kv-ptr 350/2000] loss_q15=18393 lr_q8=1735 s=548
+  [gate0b-train kv-ptr 400/2000] loss_q15=16186 lr_q8=1690 s=626
+  [gate0b-train kv-ptr 450/2000] loss_q15=14815 lr_q8=1645 s=704
+  [gate0b-train kv-ptr 500/2000] loss_q15=12881 lr_q8=1600 s=782
+  [gate0b-train kv-ptr 550/2000] loss_q15=12154 lr_q8=1556 s=860
+  [gate0b-train kv-ptr 600/2000] loss_q15=10951 lr_q8=1511 s=939
+  [gate0b-train kv-ptr 650/2000] loss_q15=9300 lr_q8=1466 s=1017
+  [gate0b-train kv-ptr 700/2000] loss_q15=8305 lr_q8=1421 s=1095
+  [gate0b-train kv-ptr 750/2000] loss_q15=7575 lr_q8=1376 s=1173
+  [gate0b-train kv-ptr 800/2000] loss_q15=6923 lr_q8=1332 s=1251
+  [gate0b-train kv-ptr 850/2000] loss_q15=6134 lr_q8=1287 s=1329
+  [gate0b-train kv-ptr 900/2000] loss_q15=5862 lr_q8=1242 s=1407
+  [gate0b-train kv-ptr 950/2000] loss_q15=5726 lr_q8=1197 s=1485
+  [gate0b-train kv-ptr 1000/2000] loss_q15=4834 lr_q8=1152 s=1563
+  [gate0b-train kv-ptr 1050/2000] loss_q15=5071 lr_q8=1108 s=1641
+  [gate0b-train kv-ptr 1100/2000] loss_q15=4636 lr_q8=1063 s=1719
+  [gate0b-train kv-ptr 1150/2000] loss_q15=4271 lr_q8=1018 s=1797
+  [gate0b-train kv-ptr 1200/2000] loss_q15=3883 lr_q8=973 s=1875
+  [gate0b-train kv-ptr 1250/2000] loss_q15=3389 lr_q8=928 s=1953
+  [gate0b-train kv-ptr 1300/2000] loss_q15=3882 lr_q8=884 s=2031
+  [gate0b-train kv-ptr 1350/2000] loss_q15=3459 lr_q8=839 s=2109
+  [gate0b-train kv-ptr 1400/2000] loss_q15=3341 lr_q8=794 s=2187
+  [gate0b-train kv-ptr 1450/2000] loss_q15=3027 lr_q8=749 s=2265
+  [gate0b-train kv-ptr 1500/2000] loss_q15=2483 lr_q8=704 s=2343
+  [gate0b-train kv-ptr 1550/2000] loss_q15=2665 lr_q8=660 s=2421
+  [gate0b-train kv-ptr 1600/2000] loss_q15=2908 lr_q8=615 s=2499
+  [gate0b-train kv-ptr 1650/2000] loss_q15=2764 lr_q8=570 s=2577
+  [gate0b-train kv-ptr 1700/2000] loss_q15=2463 lr_q8=525 s=2654
+  [gate0b-train kv-ptr 1750/2000] loss_q15=2207 lr_q8=480 s=2732
+  [gate0b-train kv-ptr 1800/2000] loss_q15=2536 lr_q8=436 s=2810
+  [gate0b-train kv-ptr 1850/2000] loss_q15=2285 lr_q8=391 s=2887
+  [gate0b-train kv-ptr 1900/2000] loss_q15=2209 lr_q8=346 s=2965
+  [gate0b-train kv-ptr 1950/2000] loss_q15=2428 lr_q8=301 s=3044
+  [gate0b-train kv-ptr 2000/2000] loss_q15=2232 lr_q8=256 s=3121
+[gate0b-train] saved kv-ptr.uorbfy04 sha256=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e seconds=3122
+=== train nokv 2026-11-30T16:43:25Z
+[gate0b-train] arm=nokv base=8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f params=10863104 docs=1652 batch=32 stride=95 supervised=30150 steps=2000 lr_q8=8192 o_gain_init=0
+  [gate0b-train nokv 1/2000] loss_q15=530099 lr_q8=2048 s=1
+  [gate0b-train nokv 50/2000] loss_q15=120885 lr_q8=2004 s=75
+  [gate0b-train nokv 100/2000] loss_q15=77187 lr_q8=1959 s=150
+  [gate0b-train nokv 150/2000] loss_q15=58658 lr_q8=1914 s=225
+  [gate0b-train nokv 200/2000] loss_q15=52319 lr_q8=1869 s=301
+  [gate0b-train nokv 250/2000] loss_q15=48030 lr_q8=1824 s=376
+  [gate0b-train nokv 300/2000] loss_q15=43993 lr_q8=1780 s=452
+  [gate0b-train nokv 350/2000] loss_q15=36778 lr_q8=1735 s=527
+  [gate0b-train nokv 400/2000] loss_q15=36122 lr_q8=1690 s=603
+  [gate0b-train nokv 450/2000] loss_q15=34095 lr_q8=1645 s=678
+  [gate0b-train nokv 500/2000] loss_q15=34340 lr_q8=1600 s=753
+  [gate0b-train nokv 550/2000] loss_q15=31748 lr_q8=1556 s=828
+  [gate0b-train nokv 600/2000] loss_q15=31506 lr_q8=1511 s=904
+  [gate0b-train nokv 650/2000] loss_q15=28046 lr_q8=1466 s=979
+  [gate0b-train nokv 700/2000] loss_q15=29390 lr_q8=1421 s=1055
+  [gate0b-train nokv 750/2000] loss_q15=28054 lr_q8=1376 s=1130
+  [gate0b-train nokv 800/2000] loss_q15=25557 lr_q8=1332 s=1205
+  [gate0b-train nokv 850/2000] loss_q15=26221 lr_q8=1287 s=1280
+  [gate0b-train nokv 900/2000] loss_q15=25865 lr_q8=1242 s=1356
+  [gate0b-train nokv 950/2000] loss_q15=27114 lr_q8=1197 s=1431
+  [gate0b-train nokv 1000/2000] loss_q15=23396 lr_q8=1152 s=1506
+  [gate0b-train nokv 1050/2000] loss_q15=24423 lr_q8=1108 s=1581
+  [gate0b-train nokv 1100/2000] loss_q15=23791 lr_q8=1063 s=1657
+  [gate0b-train nokv 1150/2000] loss_q15=23359 lr_q8=1018 s=1732
+  [gate0b-train nokv 1200/2000] loss_q15=22753 lr_q8=973 s=1808
+  [gate0b-train nokv 1250/2000] loss_q15=21348 lr_q8=928 s=1883
+  [gate0b-train nokv 1300/2000] loss_q15=21838 lr_q8=884 s=1958
+  [gate0b-train nokv 1350/2000] loss_q15=19712 lr_q8=839 s=2034
+  [gate0b-train nokv 1400/2000] loss_q15=19602 lr_q8=794 s=2109
+  [gate0b-train nokv 1450/2000] loss_q15=20738 lr_q8=749 s=2184
+  [gate0b-train nokv 1500/2000] loss_q15=17851 lr_q8=704 s=2260
+  [gate0b-train nokv 1550/2000] loss_q15=19383 lr_q8=660 s=2335
+  [gate0b-train nokv 1600/2000] loss_q15=19241 lr_q8=615 s=2410
+  [gate0b-train nokv 1650/2000] loss_q15=18705 lr_q8=570 s=2485
+  [gate0b-train nokv 1700/2000] loss_q15=17178 lr_q8=525 s=2561
+  [gate0b-train nokv 1750/2000] loss_q15=17716 lr_q8=480 s=2636
+  [gate0b-train nokv 1800/2000] loss_q15=17733 lr_q8=436 s=2711
+  [gate0b-train nokv 1850/2000] loss_q15=17526 lr_q8=391 s=2786
+  [gate0b-train nokv 1900/2000] loss_q15=15402 lr_q8=346 s=2862
+  [gate0b-train nokv 1950/2000] loss_q15=15687 lr_q8=301 s=2937
+  [gate0b-train nokv 2000/2000] loss_q15=14814 lr_q8=256 s=3012
+[gate0b-train] saved nokv.uorbfy04 sha256=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af seconds=3012
+[gate0b-ablate] target=copy from=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e to=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5 nonzero before=1025 bytes changed=2047
+=== score kv-ptr 2026-11-30T17:33:38Z
+[gate0-replay gpu] positions=8210 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e split=B fact=59/64 pairs=29/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=24784 g_frame=20921 fact_mass=32630 digest=00ba33ce4988e58574a6cc053e1fd3d5c913c978baff879baee7f344b16434d6 decode_tok/s=764.6
+[score kv-ptr] fact=59/64 pairs=29/32 partner=64/64 errors=0 checkpoint=672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e
+[kv-ptr] client == replay (text and stop, all turns); gpu diffs 0
+=== score nokv 2026-11-30T17:34:12Z
+[gate0-replay gpu] positions=8252 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=false
+[gate0b-replay] ckpt=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af split=B fact=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=0 digest=a6368f36cdbed8dadc04800b84fdea01af1e2e9b1c085c0d1e38ba1e0450ea59 decode_tok/s=851.3
+[score nokv] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=e7836ee0e154ff6bfd067b0ee9e52f4ec4be3380f8a34fbf9538da0c330441af
+[nokv] client == replay (text and stop, all turns); gpu diffs 0
+=== score kv-ptr-ablated 2026-11-30T17:34:43Z
+[gate0-replay gpu] positions=8212 token_diffs=0 read_diffs=0 gate_diffs=0 gates_checked=true
+[gate0b-replay] ckpt=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5 split=B fact=0/64 pairs=0/32 partner=64/64 partner_pairs=32/32 eos=128/128 g_fact=0 g_frame=0 fact_mass=32630 digest=4bb3689d7ef63c275cdb7666085b67b981e988ded31a415be2350a10f015d65f decode_tok/s=767.1
+[score kv-ptr-ablated] fact=0/64 pairs=0/32 partner=64/64 errors=0 checkpoint=25f73e2ad9a19ebec9dc47b1b977a01dbef8f79a5e3833481ce9c46d52febfd5
+[kv-ptr-ablated] client == replay (text and stop, all turns); gpu diffs 0
+{
+  "kv_ptr_fact": 59,
+  "kv_ptr_pairs": 29,
+  "nokv_fact": 0,
+  "kv_ptr_ablated_fact": 0,
+  "rule_kv_facts": true,
+  "rule_kv_pairs": true,
+  "rule_nokv_below": true,
+  "rule_ablated_at_nokv": true,
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending",
+  "wick_verdict": "PASS_PENDING_M1"
+}
+[kv-ptr] B: {"fact":59,"pairs":29,"partner":64,"g":{"fact_step_mean_g":24784,"fact_steps":64,"fact_steps_on_expected_path":64,"fact_turns_scored":64,"frame_step_mean_g":20921,"frame_steps":955},"mass":32630,"forced":{"argmax_is_expected":64,"mean_fact_mass_q15":32630,"mean_g":24784,"turns":64}}
+[kv-ptr] A: {"turns":512,"fact":512,"pairs":256,"g":{"fact_step_mean_g":24793,"fact_steps":512,"fact_steps_on_expected_path":512,"fact_turns_scored":512,"frame_step_mean_g":20913,"frame_steps":7808},"mass":32738,"forced":{"argmax_is_expected":512,"mean_fact_mass_q15":32738,"mean_g":24793,"turns":512}}
+[nokv] B: {"fact":0,"pairs":0,"partner":64,"g":{"fact_step_mean_g":0,"fact_steps":64,"fact_steps_on_expected_path":64,"fact_turns_scored":64,"frame_step_mean_g":0,"frame_steps":976},"mass":0,"forced":{"argmax_is_expected":0,"mean_fact_mass_q15":0,"mean_g":0,"turns":64}}
+[nokv] A: {"turns":512,"fact":193,"pairs":33,"g":{"fact_step_mean_g":0,"fact_steps":512,"fact_steps_on_expected_path":512,"fact_turns_scored":512,"frame_step_mean_g":0,"frame_steps":7808},"mass":0,"forced":{"argmax_is_expected":193,"mean_fact_mass_q15":0,"mean_g":0,"turns":512}}
+[kv-ptr-ablated] B: {"fact":0,"pairs":0,"partner":64,"g":{"fact_step_mean_g":0,"fact_steps":64,"fact_steps_on_expected_path":64,"fact_turns_scored":64,"frame_step_mean_g":0,"frame_steps":956},"mass":32630,"forced":{"argmax_is_expected":0,"mean_fact_mass_q15":32630,"mean_g":0,"turns":64}}
+[kv-ptr-ablated] A: {"turns":512,"fact":24,"pairs":0,"g":{"fact_step_mean_g":0,"fact_steps":496,"fact_steps_on_expected_path":496,"fact_turns_scored":512,"frame_step_mean_g":0,"frame_steps":7639},"mass":32737,"forced":{"argmax_is_expected":35,"mean_fact_mass_q15":32738,"mean_g":0,"turns":512}}
+GATE0C_RUN_DONE 2026-11-30T17:37:17Z

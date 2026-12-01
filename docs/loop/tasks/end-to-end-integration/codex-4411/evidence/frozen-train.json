@@ -1,0 +1,18 @@
+{
+  "cohort": "TRAIN",
+  "arm": "frozen",
+  "checkpoint": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+  "capture_sha256": "3d86d33a9abbd912937c16e11aaacd32261cd3d0e7b143e1ba5e6644115df9bf",
+  "projection_sha256": "3755e47496c5eb59d092c19b4e2cba9950772adef53626673ccdc36a2f74e6d5",
+  "physical_boundaries": 2354,
+  "rows": 96,
+  "article_groups": 24,
+  "exact_original_ids_through_eos": 0,
+  "complete_groups": 0,
+  "first_wrong_at_zero": 79,
+  "correct_first_original_id": 17,
+  "stop_distribution": {
+    "cap": 59,
+    "eos": 37
+  }
+}

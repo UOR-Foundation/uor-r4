@@ -274,6 +274,22 @@ impl DialogueEncoder<'_> {
         self.encode(messages, Ending::AssistantPrefix, true, false)
     }
 
+    /// Encode the ordinary prompt and return the last encoded user's content span.
+    pub fn encode_assistant_prefix_with_user_range(
+        &self,
+        messages: &[Message<'_>],
+    ) -> (EncodedDialogue, Option<Range<usize>>) {
+        let mut user_range = None;
+        let encoded = self.encode_with_user_range(
+            messages,
+            Ending::AssistantPrefix,
+            true,
+            false,
+            Some(&mut user_range),
+        );
+        (encoded, user_range)
+    }
+
     /// Serialize a single real user message and the pending assistant marker.
     /// Reject empty content and literal special tokens.
     pub fn encode_single_user_opening(&self, content: &str) -> Option<EncodedUserOpening> {

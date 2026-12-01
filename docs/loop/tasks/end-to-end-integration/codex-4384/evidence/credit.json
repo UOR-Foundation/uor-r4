@@ -1,0 +1,70 @@
+[
+  {
+    "arm": "aligned",
+    "attempts": 492,
+    "accepted": 485,
+    "rival": {
+      "other_answer": 8,
+      "third_in_passage": 420,
+      "third_outside_passage": 64
+    },
+    "accepted_rival": {
+      "other_answer": 8,
+      "third_in_passage": 414,
+      "third_outside_passage": 63
+    },
+    "passes": [
+      {
+        "pass": 1,
+        "rival": {
+          "other_answer": 4,
+          "third_in_passage": 204,
+          "third_outside_passage": 38
+        }
+      },
+      {
+        "pass": 2,
+        "rival": {
+          "other_answer": 4,
+          "third_in_passage": 216,
+          "third_outside_passage": 26
+        }
+      }
+    ],
+    "distinct_pairs_with_other_answer_as_rival": 5
+  },
+  {
+    "arm": "exchanged",
+    "attempts": 492,
+    "accepted": 484,
+    "rival": {
+      "other_answer": 7,
+      "third_in_passage": 422,
+      "third_outside_passage": 63
+    },
+    "accepted_rival": {
+      "other_answer": 7,
+      "third_in_passage": 417,
+      "third_outside_passage": 60
+    },
+    "passes": [
+      {
+        "pass": 1,
+        "rival": {
+          "other_answer": 3,
+          "third_in_passage": 204,
+          "third_outside_passage": 39
+        }
+      },
+      {
+        "pass": 2,
+        "rival": {
+          "other_answer": 4,
+          "third_in_passage": 218,
+          "third_outside_passage": 24
+        }
+      }
+    ],
+    "distinct_pairs_with_other_answer_as_rival": 5
+  }
+]

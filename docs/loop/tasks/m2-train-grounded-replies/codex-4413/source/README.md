@@ -1,0 +1,5 @@
+# [codex] Restore the four source packages
+
+Run `./materialize.sh NEW_DIRECTORY` here. It reconstructs 84 regular text files, fetching 32 unchanged files from the recorded Git commit and copying 52 additions from the adjacent new directory. It checks the result against the original member list. The member-list SHA-256 is `d5fc4dd45993460004ec8b5d4d7c6f9e91e477f692e683553a305c710d70f53f`. The restored README and restore-build.sh document the pinned Git source, toolchain and external dependency closure. Real text, fitted checkpoints, binaries and vendored dependencies stay outside this package.
+
+[codex] A clean Wick restore built the backward qualifier, v2.1 fitter, ordinary reader and linear readout v2. The omission and sequential cubins reproduced exactly. The restore log SHA-256 is `b7bbdc801232def9d545993385c7205e5cefdcaefcc6d3b0c315650816311cbb`. The ordinary CLI rebuild log SHA-256 is `e406eb8b012a96426c3be326a16fd3f5df19afc3323d1a7c9d43a2b0021c71c2`. Rebuilt executable hashes can depend on the absolute build path. The reviewed launch pins the actual executable. This source recovery did not run a model or GPU.

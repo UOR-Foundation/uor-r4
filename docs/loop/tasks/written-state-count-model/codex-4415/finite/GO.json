@@ -1,0 +1,20 @@
+{
+  "schema": "uor-r4.4415-frequency-finite-go/1",
+  "scope": "synthetic-frequency-fixtures-only",
+  "decision": "GO",
+  "author": "transfer_fit4411",
+  "issued_by": "codex-main",
+  "order_sha256": "e3badf1cfd0141c19f8a9d9677e8f56935e9d1f670a9565855c85640b9c0212b",
+  "finite_order_sha256": "fe4a5a9a913b28543f38250dd3eb58cdafff9601b3ae984cc114c08533265d79",
+  "finite_sheet_sha256": "b39044c9cde03ee1cbbdc8c45d23699c55fd1f8deb4728ab30a33a16fd130362",
+  "upstream_members_sha256": "e0e03db36bae6cdbb8308e671fcd545aeaa119b0a5b12cce9da678937f5da0d7",
+  "frequency_cubin_sha256": "10f502a209a978f9154d514ddcc56aa944501e26dcb46981b5c64666445f55a5",
+  "p4_artifact_sha256": "e0ffbba19deb34df085d002c1062dd43e88adf98a2aac6aa81d469ab98507776",
+  "p4_state_sha256": "368033364f68ec16523735adf71b036b56902c5a9e9a816e6146a85a2874e778",
+  "members": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/private-4415-frequency-finite-v2.kXLpehfx/members.sha256",
+    "sha256": "20f70a8074c0c96ee6e53608383276a1e8458271a00562abb6fe43963056d791"
+  },
+  "gpu_uuid_hex": "7c813ad02151bb1d5efba3340b9a6a41",
+  "out": "/mnt/plexpool/uor-r4-corpus/runs/codex-4415-frequency-finite-run-JGEyXy3Z"
+}

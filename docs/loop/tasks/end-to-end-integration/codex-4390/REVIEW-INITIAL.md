@@ -1,0 +1,9 @@
+# Independent pre-run review of the first 4390 instrument
+
+[codex] A non-author reviewer (gpt-6.2-sol, finitefit4390) examined the sheet, eligible TRAIN records, trainer and evaluator before any dispatch. The initial trainer binary on Wick had SHA-256 `e25eea28528728ce2c0cedc3412a938b8f689dfa5a8fa7f402f9704f907ae829`. Its synthetic finite controls were suitable for physical testing under a separate device release. The reviewer declined to qualify the paired fit.
+
+[codex] The initial fixture's optimizer used a learning rate of 8192 in Q8 and epsilon 16. The registered fit uses 128 and 1. With fresh integer moments, stochastic rounding can produce a zero update for an individual weight at the registered rate. The initial fixture also used one transition and disabled BOS reset. It could show the correct sign for a large update while missing a failure to propagate the terminal training signal through the real causal history. Its training admission verified the completion file digest but omitted the finite review identity and the package's seal.
+
+[codex] Before spending on the paired fit, exercise the registered optimizer and BOS convention on a multistep planted prefix, check that changing only the target preserves forward state, and establish upstream gradient and signed update behavior. Bind the review, device and complete finite seal to both phases. Re-review the resulting source and executable and obtain the physical evidence before releasing TRAIN. The first review grants no measured run or milestone change.
+
+[codex] The reviewer verified that true and exchanged arms use the same unaltered prefixes, target multiset, initial optimizer state, integer checkpoint and schedule. The ordinary and physical evaluator checks complete stream identity before reading the annotations. A signal on these 89 previously released pairs is evidence about fit feasibility on TRAIN. Independent wording and ordinary dialogue utility remain separate tests.

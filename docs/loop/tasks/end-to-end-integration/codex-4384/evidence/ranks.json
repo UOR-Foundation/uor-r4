@@ -1,0 +1,2452 @@
+{
+  "custody_members_sha256": "702700ad9d0ef48efd80b581dd16236e276fe6cc3146ce9743f95a91bce27d7b",
+  "expected": {
+    "components": 18,
+    "matched_pairs": 123,
+    "original_candidates": 37624,
+    "pairs": 371,
+    "passages": 86,
+    "prior_top_choices": 861,
+    "questions": 287,
+    "ranked_candidates": 112872,
+    "same_opening_id_pairs": 9,
+    "scheduled_questions": 246,
+    "unscheduled_questions": 41
+  },
+  "grade": {
+    "arms": {
+      "aligned": {
+        "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+        "per_pair": {
+          "all": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 362,
+              "changes_address": 181,
+              "one_correct": 9,
+              "pairs_with_top_ties": 0,
+              "static": 190
+            },
+            "native_two_site": {
+              "both_own": 14,
+              "both_partner": 16,
+              "one_sided_own": 341,
+              "one_sided_partner": 341,
+              "one_tied_side": 0,
+              "static_at_a_start": 175,
+              "static_at_b_start": 166,
+              "swapping_addresses": 30,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 118,
+              "own_strict": 118,
+              "partner_native": 122,
+              "partner_strict": 122
+            },
+            "pair_sides": 742,
+            "pairs": 371,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 14,
+              "both_partner": 16,
+              "one_sided_own": 341,
+              "one_sided_partner": 341,
+              "one_tied_side": 0,
+              "static_at_a_start": 175,
+              "static_at_b_start": 166,
+              "swapping_addresses": 30,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 14,
+                "two_escapes": 14,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 28
+                },
+                "winning_escape_region": {
+                  "passage": 27,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 660,
+                "question": 65
+              },
+              "strongest_region": {
+                "passage": 672,
+                "question": 70
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 286,
+                "before_both": 236,
+                "between": 220
+              }
+            }
+          },
+          "both_questions_scheduled": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 262,
+              "changes_address": 132,
+              "one_correct": 8,
+              "pairs_with_top_ties": 0,
+              "static": 138
+            },
+            "native_two_site": {
+              "both_own": 13,
+              "both_partner": 8,
+              "one_sided_own": 249,
+              "one_sided_partner": 249,
+              "one_tied_side": 0,
+              "static_at_a_start": 124,
+              "static_at_b_start": 125,
+              "swapping_addresses": 21,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 114,
+              "own_strict": 114,
+              "partner_native": 120,
+              "partner_strict": 120
+            },
+            "pair_sides": 540,
+            "pairs": 270,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 13,
+              "both_partner": 8,
+              "one_sided_own": 249,
+              "one_sided_partner": 249,
+              "one_tied_side": 0,
+              "static_at_a_start": 124,
+              "static_at_b_start": 125,
+              "swapping_addresses": 21,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 13,
+                "two_escapes": 13,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 26
+                },
+                "winning_escape_region": {
+                  "passage": 25,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 477,
+                "question": 48
+              },
+              "strongest_region": {
+                "passage": 487,
+                "question": 53
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 219,
+                "before_both": 156,
+                "between": 165
+              }
+            }
+          },
+          "both_questions_unscheduled": {
+            "components": 0,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 0,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 0
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": null,
+              "own_strict": null,
+              "partner_native": null,
+              "partner_strict": null
+            },
+            "pair_sides": 0,
+            "pairs": 0,
+            "passages": 0,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {},
+              "strongest_region": {},
+              "strongest_relative_to_both_starts": {}
+            }
+          },
+          "contains_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 49,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 52
+            },
+            "native_two_site": {
+              "both_own": 1,
+              "both_partner": 8,
+              "one_sided_own": 92,
+              "one_sided_partner": 92,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 41,
+              "swapping_addresses": 9,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 132,
+              "own_strict": 132,
+              "partner_native": 136,
+              "partner_strict": 136
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 1,
+              "both_partner": 8,
+              "one_sided_own": 92,
+              "one_sided_partner": 92,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 41,
+              "swapping_addresses": 9,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 1,
+                "two_escapes": 1,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 2
+                },
+                "winning_escape_region": {
+                  "passage": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 183,
+                "question": 17
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 67,
+                "before_both": 80,
+                "between": 55
+              }
+            }
+          },
+          "matched_schedule_pairs": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 119,
+              "changes_address": 68,
+              "one_correct": 4,
+              "pairs_with_top_ties": 0,
+              "static": 55
+            },
+            "native_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 49,
+              "static_at_b_start": 62,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 112,
+              "own_strict": 112,
+              "partner_native": 112,
+              "partner_strict": 112
+            },
+            "pair_sides": 246,
+            "pairs": 123,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 49,
+              "static_at_b_start": 62,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 8,
+                "two_escapes": 8,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 16
+                },
+                "winning_escape_region": {
+                  "passage": 15,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 218,
+                "question": 21
+              },
+              "strongest_region": {
+                "passage": 222,
+                "question": 24
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 97,
+                "before_both": 76,
+                "between": 73
+              }
+            }
+          },
+          "one_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 49,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 52
+            },
+            "native_two_site": {
+              "both_own": 1,
+              "both_partner": 8,
+              "one_sided_own": 92,
+              "one_sided_partner": 92,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 41,
+              "swapping_addresses": 9,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 132,
+              "own_strict": 132,
+              "partner_native": 136,
+              "partner_strict": 136
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 1,
+              "both_partner": 8,
+              "one_sided_own": 92,
+              "one_sided_partner": 92,
+              "one_tied_side": 0,
+              "static_at_a_start": 51,
+              "static_at_b_start": 41,
+              "swapping_addresses": 9,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 1,
+                "two_escapes": 1,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 2
+                },
+                "winning_escape_region": {
+                  "passage": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 183,
+                "question": 17
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 67,
+                "before_both": 80,
+                "between": 55
+              }
+            }
+          },
+          "same_opening_id": {
+            "components": 7,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 9,
+              "changes_address": 5,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 4
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 4,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 146,
+              "own_strict": 146,
+              "partner_native": 156,
+              "partner_strict": 156
+            },
+            "pair_sides": 18,
+            "pairs": 9,
+            "passages": 8,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 4,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 10,
+                "before_both": 4,
+                "between": 4
+              }
+            }
+          },
+          "same_opening_id_in_matched_schedule": {
+            "components": 4,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 4,
+              "changes_address": 3,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 1
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 131,
+              "own_strict": 131,
+              "partner_native": 156,
+              "partner_strict": 156
+            },
+            "pair_sides": 8,
+            "pairs": 4,
+            "passages": 4,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 7,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 7,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 5,
+                "between": 3
+              }
+            }
+          },
+          "same_opening_id_with_unscheduled_question": {
+            "components": 3,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 3,
+              "changes_address": 1,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 162,
+              "own_strict": 162,
+              "partner_native": 171,
+              "partner_strict": 171
+            },
+            "pair_sides": 6,
+            "pairs": 3,
+            "passages": 3,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 2,
+                "before_both": 4
+              }
+            }
+          }
+        },
+        "read_sha256": "54e38b183bda71539a9b40daeaaa6bcf4eb4b997b011764c04dffdba8512b4b0",
+        "unique_questions": {
+          "all": {
+            "distance_groups": 37624,
+            "global_top_ties": 0,
+            "globally_correct": 4,
+            "median_own_native_rank_twice": 116,
+            "median_own_strict_rank_twice": 116,
+            "questions": 287,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "scheduled": {
+            "distance_groups": 32331,
+            "global_top_ties": 0,
+            "globally_correct": 4,
+            "median_own_native_rank_twice": 112,
+            "median_own_strict_rank_twice": 112,
+            "questions": 246,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "unscheduled": {
+            "distance_groups": 5293,
+            "global_top_ties": 0,
+            "globally_correct": 0,
+            "median_own_native_rank_twice": 138,
+            "median_own_strict_rank_twice": 138,
+            "questions": 41,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          }
+        }
+      },
+      "exchanged": {
+        "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+        "per_pair": {
+          "all": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 363,
+              "changes_address": 175,
+              "one_correct": 8,
+              "pairs_with_top_ties": 0,
+              "static": 196
+            },
+            "native_two_site": {
+              "both_own": 12,
+              "both_partner": 17,
+              "one_sided_own": 342,
+              "one_sided_partner": 342,
+              "one_tied_side": 0,
+              "static_at_a_start": 177,
+              "static_at_b_start": 165,
+              "swapping_addresses": 29,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 120,
+              "own_strict": 120,
+              "partner_native": 122,
+              "partner_strict": 122
+            },
+            "pair_sides": 742,
+            "pairs": 371,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 12,
+              "both_partner": 17,
+              "one_sided_own": 342,
+              "one_sided_partner": 342,
+              "one_tied_side": 0,
+              "static_at_a_start": 177,
+              "static_at_b_start": 165,
+              "swapping_addresses": 29,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 12,
+                "two_escapes": 12,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 24
+                },
+                "winning_escape_region": {
+                  "passage": 22,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 662,
+                "question": 64
+              },
+              "strongest_region": {
+                "passage": 669,
+                "question": 73
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 289,
+                "before_both": 232,
+                "between": 221
+              }
+            }
+          },
+          "both_questions_scheduled": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 263,
+              "changes_address": 125,
+              "one_correct": 7,
+              "pairs_with_top_ties": 0,
+              "static": 145
+            },
+            "native_two_site": {
+              "both_own": 10,
+              "both_partner": 9,
+              "one_sided_own": 251,
+              "one_sided_partner": 251,
+              "one_tied_side": 0,
+              "static_at_a_start": 125,
+              "static_at_b_start": 126,
+              "swapping_addresses": 19,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 114,
+              "own_strict": 114,
+              "partner_native": 118,
+              "partner_strict": 118
+            },
+            "pair_sides": 540,
+            "pairs": 270,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 10,
+              "both_partner": 9,
+              "one_sided_own": 251,
+              "one_sided_partner": 251,
+              "one_tied_side": 0,
+              "static_at_a_start": 125,
+              "static_at_b_start": 126,
+              "swapping_addresses": 19,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 10,
+                "two_escapes": 10,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 20
+                },
+                "winning_escape_region": {
+                  "passage": 18,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 478,
+                "question": 48
+              },
+              "strongest_region": {
+                "passage": 484,
+                "question": 56
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 221,
+                "before_both": 156,
+                "between": 163
+              }
+            }
+          },
+          "both_questions_unscheduled": {
+            "components": 0,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 0,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 0
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": null,
+              "own_strict": null,
+              "partner_native": null,
+              "partner_strict": null
+            },
+            "pair_sides": 0,
+            "pairs": 0,
+            "passages": 0,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {},
+              "strongest_region": {},
+              "strongest_relative_to_both_starts": {}
+            }
+          },
+          "contains_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 50,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 51
+            },
+            "native_two_site": {
+              "both_own": 2,
+              "both_partner": 8,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 52,
+              "static_at_b_start": 39,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 132,
+              "own_strict": 132,
+              "partner_native": 136,
+              "partner_strict": 136
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 2,
+              "both_partner": 8,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 52,
+              "static_at_b_start": 39,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 2,
+                "two_escapes": 2,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 4
+                },
+                "winning_escape_region": {
+                  "passage": 4
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 184,
+                "question": 16
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 68,
+                "before_both": 76,
+                "between": 58
+              }
+            }
+          },
+          "matched_schedule_pairs": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 120,
+              "changes_address": 63,
+              "one_correct": 3,
+              "pairs_with_top_ties": 0,
+              "static": 60
+            },
+            "native_two_site": {
+              "both_own": 7,
+              "both_partner": 4,
+              "one_sided_own": 112,
+              "one_sided_partner": 112,
+              "one_tied_side": 0,
+              "static_at_a_start": 49,
+              "static_at_b_start": 63,
+              "swapping_addresses": 11,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 114,
+              "own_strict": 114,
+              "partner_native": 112,
+              "partner_strict": 112
+            },
+            "pair_sides": 246,
+            "pairs": 123,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 7,
+              "both_partner": 4,
+              "one_sided_own": 112,
+              "one_sided_partner": 112,
+              "one_tied_side": 0,
+              "static_at_a_start": 49,
+              "static_at_b_start": 63,
+              "swapping_addresses": 11,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 7,
+                "two_escapes": 7,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 14
+                },
+                "winning_escape_region": {
+                  "passage": 13,
+                  "question": 1
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 219,
+                "question": 21
+              },
+              "strongest_region": {
+                "passage": 221,
+                "question": 25
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 102,
+                "before_both": 74,
+                "between": 70
+              }
+            }
+          },
+          "one_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 50,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 51
+            },
+            "native_two_site": {
+              "both_own": 2,
+              "both_partner": 8,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 52,
+              "static_at_b_start": 39,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 132,
+              "own_strict": 132,
+              "partner_native": 136,
+              "partner_strict": 136
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 2,
+              "both_partner": 8,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 52,
+              "static_at_b_start": 39,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 2,
+                "two_escapes": 2,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 4
+                },
+                "winning_escape_region": {
+                  "passage": 4
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 184,
+                "question": 16
+              },
+              "strongest_region": {
+                "passage": 185,
+                "question": 17
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 68,
+                "before_both": 76,
+                "between": 58
+              }
+            }
+          },
+          "same_opening_id": {
+            "components": 7,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 9,
+              "changes_address": 5,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 4
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 4,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 147,
+              "own_strict": 147,
+              "partner_native": 157,
+              "partner_strict": 157
+            },
+            "pair_sides": 18,
+            "pairs": 9,
+            "passages": 8,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 5,
+              "static_at_b_start": 4,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 10,
+                "before_both": 4,
+                "between": 4
+              }
+            }
+          },
+          "same_opening_id_in_matched_schedule": {
+            "components": 4,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 4,
+              "changes_address": 3,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 1
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 137,
+              "own_strict": 137,
+              "partner_native": 157,
+              "partner_strict": 157
+            },
+            "pair_sides": 8,
+            "pairs": 4,
+            "passages": 4,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 2,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 7,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 7,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 5,
+                "between": 3
+              }
+            }
+          },
+          "same_opening_id_with_unscheduled_question": {
+            "components": 3,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 3,
+              "changes_address": 1,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 165,
+              "own_strict": 165,
+              "partner_native": 175,
+              "partner_strict": 175
+            },
+            "pair_sides": 6,
+            "pairs": 3,
+            "passages": 3,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_region": {
+                "passage": 5,
+                "question": 1
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 2,
+                "before_both": 4
+              }
+            }
+          }
+        },
+        "read_sha256": "f652b02bff208ba8cf16fe13242ab52679118d8b8a19921e96638d24d7b568fc",
+        "unique_questions": {
+          "all": {
+            "distance_groups": 37624,
+            "global_top_ties": 0,
+            "globally_correct": 3,
+            "median_own_native_rank_twice": 118,
+            "median_own_strict_rank_twice": 118,
+            "questions": 287,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "scheduled": {
+            "distance_groups": 32331,
+            "global_top_ties": 0,
+            "globally_correct": 3,
+            "median_own_native_rank_twice": 114,
+            "median_own_strict_rank_twice": 114,
+            "questions": 246,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          },
+          "unscheduled": {
+            "distance_groups": 5293,
+            "global_top_ties": 0,
+            "globally_correct": 0,
+            "median_own_native_rank_twice": 140,
+            "median_own_strict_rank_twice": 140,
+            "questions": 41,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          }
+        }
+      },
+      "frozen": {
+        "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+        "per_pair": {
+          "all": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 367,
+              "changes_address": 181,
+              "one_correct": 4,
+              "pairs_with_top_ties": 0,
+              "static": 190
+            },
+            "native_two_site": {
+              "both_own": 19,
+              "both_partner": 17,
+              "one_sided_own": 335,
+              "one_sided_partner": 335,
+              "one_tied_side": 0,
+              "static_at_a_start": 181,
+              "static_at_b_start": 154,
+              "swapping_addresses": 36,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 150,
+              "own_strict": 150,
+              "partner_native": 146,
+              "partner_strict": 146
+            },
+            "pair_sides": 742,
+            "pairs": 371,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 19,
+              "both_partner": 17,
+              "one_sided_own": 335,
+              "one_sided_partner": 335,
+              "one_tied_side": 0,
+              "static_at_a_start": 181,
+              "static_at_b_start": 154,
+              "swapping_addresses": 36,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 371
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 19,
+                "two_escapes": 19,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 38
+                },
+                "winning_escape_region": {
+                  "passage": 29,
+                  "question": 9
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 619,
+                "question": 113
+              },
+              "strongest_region": {
+                "passage": 628,
+                "question": 114
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 331,
+                "before_both": 189,
+                "between": 222
+              }
+            }
+          },
+          "both_questions_scheduled": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 267,
+              "changes_address": 133,
+              "one_correct": 3,
+              "pairs_with_top_ties": 0,
+              "static": 137
+            },
+            "native_two_site": {
+              "both_own": 14,
+              "both_partner": 12,
+              "one_sided_own": 244,
+              "one_sided_partner": 244,
+              "one_tied_side": 0,
+              "static_at_a_start": 134,
+              "static_at_b_start": 110,
+              "swapping_addresses": 26,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 148,
+              "own_strict": 148,
+              "partner_native": 146,
+              "partner_strict": 146
+            },
+            "pair_sides": 540,
+            "pairs": 270,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 14,
+              "both_partner": 12,
+              "one_sided_own": 244,
+              "one_sided_partner": 244,
+              "one_tied_side": 0,
+              "static_at_a_start": 134,
+              "static_at_b_start": 110,
+              "swapping_addresses": 26,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 270
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 14,
+                "two_escapes": 14,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 28
+                },
+                "winning_escape_region": {
+                  "passage": 22,
+                  "question": 6
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 446,
+                "question": 86
+              },
+              "strongest_region": {
+                "passage": 453,
+                "question": 87
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 250,
+                "before_both": 123,
+                "between": 167
+              }
+            }
+          },
+          "both_questions_unscheduled": {
+            "components": 0,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 0,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 0
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": null,
+              "own_strict": null,
+              "partner_native": null,
+              "partner_strict": null
+            },
+            "pair_sides": 0,
+            "pairs": 0,
+            "passages": 0,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 0,
+              "one_sided_partner": 0,
+              "one_tied_side": 0,
+              "static_at_a_start": 0,
+              "static_at_b_start": 0,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 0
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {},
+              "strongest_region": {},
+              "strongest_relative_to_both_starts": {}
+            }
+          },
+          "contains_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 48,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 53
+            },
+            "native_two_site": {
+              "both_own": 5,
+              "both_partner": 5,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 47,
+              "static_at_b_start": 44,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 152,
+              "own_strict": 152,
+              "partner_native": 149,
+              "partner_strict": 149
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 5,
+              "both_partner": 5,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 47,
+              "static_at_b_start": 44,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 5,
+                "two_escapes": 5,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 10
+                },
+                "winning_escape_region": {
+                  "passage": 7,
+                  "question": 3
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 173,
+                "question": 27
+              },
+              "strongest_region": {
+                "passage": 175,
+                "question": 27
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 81,
+                "before_both": 66,
+                "between": 55
+              }
+            }
+          },
+          "matched_schedule_pairs": {
+            "components": 18,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 122,
+              "changes_address": 64,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 59
+            },
+            "native_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 53,
+              "static_at_b_start": 58,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 142,
+              "own_strict": 142,
+              "partner_native": 144,
+              "partner_strict": 144
+            },
+            "pair_sides": 246,
+            "pairs": 123,
+            "passages": 86,
+            "strict_two_site": {
+              "both_own": 8,
+              "both_partner": 4,
+              "one_sided_own": 111,
+              "one_sided_partner": 111,
+              "one_tied_side": 0,
+              "static_at_a_start": 53,
+              "static_at_b_start": 58,
+              "swapping_addresses": 12,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 123
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 8,
+                "two_escapes": 8,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 16
+                },
+                "winning_escape_region": {
+                  "passage": 14,
+                  "question": 2
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 203,
+                "question": 40
+              },
+              "strongest_region": {
+                "passage": 205,
+                "question": 41
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 111,
+                "before_both": 66,
+                "between": 69
+              }
+            }
+          },
+          "one_unscheduled_question": {
+            "components": 15,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 100,
+              "changes_address": 48,
+              "one_correct": 1,
+              "pairs_with_top_ties": 0,
+              "static": 53
+            },
+            "native_two_site": {
+              "both_own": 5,
+              "both_partner": 5,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 47,
+              "static_at_b_start": 44,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 152,
+              "own_strict": 152,
+              "partner_native": 149,
+              "partner_strict": 149
+            },
+            "pair_sides": 202,
+            "pairs": 101,
+            "passages": 41,
+            "strict_two_site": {
+              "both_own": 5,
+              "both_partner": 5,
+              "one_sided_own": 91,
+              "one_sided_partner": 91,
+              "one_tied_side": 0,
+              "static_at_a_start": 47,
+              "static_at_b_start": 44,
+              "swapping_addresses": 10,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 101
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 5,
+                "two_escapes": 5,
+                "winning_escape_by_distance": {
+                  "strictly_closer": 10
+                },
+                "winning_escape_region": {
+                  "passage": 7,
+                  "question": 3
+                },
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 173,
+                "question": 27
+              },
+              "strongest_region": {
+                "passage": 175,
+                "question": 27
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 81,
+                "before_both": 66,
+                "between": 55
+              }
+            }
+          },
+          "same_opening_id": {
+            "components": 7,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 9,
+              "changes_address": 2,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 7
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 6,
+              "static_at_b_start": 3,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 175,
+              "own_strict": 175,
+              "partner_native": 181,
+              "partner_strict": 181
+            },
+            "pair_sides": 18,
+            "pairs": 9,
+            "passages": 8,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 9,
+              "one_sided_partner": 9,
+              "one_tied_side": 0,
+              "static_at_a_start": 6,
+              "static_at_b_start": 3,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 9
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 16,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 12,
+                "before_both": 4,
+                "between": 2
+              }
+            }
+          },
+          "same_opening_id_in_matched_schedule": {
+            "components": 4,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 4,
+              "changes_address": 2,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 2
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 3,
+              "static_at_b_start": 1,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 149,
+              "own_strict": 149,
+              "partner_native": 173,
+              "partner_strict": 173
+            },
+            "pair_sides": 8,
+            "pairs": 4,
+            "passages": 4,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 4,
+              "one_sided_partner": 4,
+              "one_tied_side": 0,
+              "static_at_a_start": 3,
+              "static_at_b_start": 1,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 4
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 6,
+                "question": 2
+              },
+              "strongest_region": {
+                "passage": 6,
+                "question": 2
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 6,
+                "between": 2
+              }
+            }
+          },
+          "same_opening_id_with_unscheduled_question": {
+            "components": 3,
+            "global": {
+              "both_own": 0,
+              "both_partner": 0,
+              "both_wrong": 3,
+              "changes_address": 0,
+              "one_correct": 0,
+              "pairs_with_top_ties": 0,
+              "static": 3
+            },
+            "native_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "pair_side_median_rank_twice": {
+              "own_native": 209,
+              "own_strict": 209,
+              "partner_native": 207,
+              "partner_strict": 207
+            },
+            "pair_sides": 6,
+            "pairs": 3,
+            "passages": 3,
+            "strict_two_site": {
+              "both_own": 0,
+              "both_partner": 0,
+              "one_sided_own": 3,
+              "one_sided_partner": 3,
+              "one_tied_side": 0,
+              "static_at_a_start": 1,
+              "static_at_b_start": 2,
+              "swapping_addresses": 0,
+              "two_tied_sides": 0,
+              "zero_tied_sides": 3
+            },
+            "third_site": {
+              "given_strict_both_own": {
+                "one_escape": 0,
+                "pairs": 0,
+                "two_escapes": 0,
+                "winning_escape_by_distance": {},
+                "winning_escape_region": {},
+                "zero_escapes": 0
+              },
+              "globally_winning_region": {
+                "passage": 6
+              },
+              "strongest_region": {
+                "passage": 6
+              },
+              "strongest_relative_to_both_starts": {
+                "after_both": 2,
+                "before_both": 4
+              }
+            }
+          }
+        },
+        "read_sha256": "ab25ed8e5d04cfb2e375ef4474d27bfaded5233d6b8d37e02a0ffe7185e9042e",
+        "unique_questions": {
+          "all": {
+            "distance_groups": 37623,
+            "global_top_ties": 0,
+            "globally_correct": 1,
+            "median_own_native_rank_twice": 146,
+            "median_own_strict_rank_twice": 146,
+            "questions": 287,
+            "sites_in_tied_groups": 2,
+            "tied_groups": 1
+          },
+          "scheduled": {
+            "distance_groups": 32330,
+            "global_top_ties": 0,
+            "globally_correct": 1,
+            "median_own_native_rank_twice": 142,
+            "median_own_strict_rank_twice": 142,
+            "questions": 246,
+            "sites_in_tied_groups": 2,
+            "tied_groups": 1
+          },
+          "unscheduled": {
+            "distance_groups": 5293,
+            "global_top_ties": 0,
+            "globally_correct": 0,
+            "median_own_native_rank_twice": 152,
+            "median_own_strict_rank_twice": 152,
+            "questions": 41,
+            "sites_in_tied_groups": 0,
+            "tied_groups": 0
+          }
+        }
+      }
+    },
+    "cross_arm": {
+      "all": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 6,
+          "aligned_vs_exchanged": {
+            "lost": 4,
+            "recovered": 6,
+            "retained": 8
+          },
+          "aligned_vs_frozen": {
+            "lost": 17,
+            "recovered": 12,
+            "retained": 2
+          },
+          "controls_overlap": 3
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 6,
+          "aligned_vs_exchanged": {
+            "lost": 4,
+            "recovered": 6,
+            "retained": 8
+          },
+          "aligned_vs_frozen": {
+            "lost": 17,
+            "recovered": 12,
+            "retained": 2
+          },
+          "controls_overlap": 3
+        }
+      },
+      "both_questions_scheduled": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 6,
+          "aligned_vs_exchanged": {
+            "lost": 3,
+            "recovered": 6,
+            "retained": 7
+          },
+          "aligned_vs_frozen": {
+            "lost": 12,
+            "recovered": 11,
+            "retained": 2
+          },
+          "controls_overlap": 3
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 6,
+          "aligned_vs_exchanged": {
+            "lost": 3,
+            "recovered": 6,
+            "retained": 7
+          },
+          "aligned_vs_frozen": {
+            "lost": 12,
+            "recovered": 11,
+            "retained": 2
+          },
+          "controls_overlap": 3
+        }
+      },
+      "both_questions_unscheduled": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "contains_unscheduled_question": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 1,
+            "recovered": 0,
+            "retained": 1
+          },
+          "aligned_vs_frozen": {
+            "lost": 5,
+            "recovered": 1,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 1,
+            "recovered": 0,
+            "retained": 1
+          },
+          "aligned_vs_frozen": {
+            "lost": 5,
+            "recovered": 1,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "matched_schedule_pairs": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 3,
+          "aligned_vs_exchanged": {
+            "lost": 2,
+            "recovered": 3,
+            "retained": 5
+          },
+          "aligned_vs_frozen": {
+            "lost": 7,
+            "recovered": 7,
+            "retained": 1
+          },
+          "controls_overlap": 2
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 1,
+          "aligned_recovers_vs_both": 3,
+          "aligned_vs_exchanged": {
+            "lost": 2,
+            "recovered": 3,
+            "retained": 5
+          },
+          "aligned_vs_frozen": {
+            "lost": 7,
+            "recovered": 7,
+            "retained": 1
+          },
+          "controls_overlap": 2
+        }
+      },
+      "one_unscheduled_question": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 1,
+            "recovered": 0,
+            "retained": 1
+          },
+          "aligned_vs_frozen": {
+            "lost": 5,
+            "recovered": 1,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 1,
+            "recovered": 0,
+            "retained": 1
+          },
+          "aligned_vs_frozen": {
+            "lost": 5,
+            "recovered": 1,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "same_opening_id": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "same_opening_id_in_matched_schedule": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      },
+      "same_opening_id_with_unscheduled_question": {
+        "global_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "native_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        },
+        "strict_both_own": {
+          "aligned_loses_vs_both": 0,
+          "aligned_recovers_vs_both": 0,
+          "aligned_vs_exchanged": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "aligned_vs_frozen": {
+            "lost": 0,
+            "recovered": 0,
+            "retained": 0
+          },
+          "controls_overlap": 0
+        }
+      }
+    },
+    "measured": {
+      "components": 18,
+      "matched_pairs": 123,
+      "original_candidates": 37624,
+      "pairs": 371,
+      "passages": 86,
+      "prior_top_choices": 861,
+      "questions": 287,
+      "ranked_candidates": 112872,
+      "same_opening_id_pairs": 9,
+      "scheduled_questions": 246,
+      "unscheduled_questions": 41
+    }
+  },
+  "input_member_sha256": {
+    "fit-schedule.jsonl": "f6ae3c674b0c5af5730c4e856609aee21740028ccf4ce4c58b64f80bc5a7527f",
+    "fit/fitted/fit.json": "bac81ca7534d89015de9d646082d5120fb7c20e78889fce57c738448314a1d3b",
+    "intake-fit/fit-inputs.jsonl": "0760f9f71f15a2b8a641b46f286654c3fbd1438cc439bee62dc9b1e1165882a5",
+    "intake-grade/fit-rows.jsonl": "a31a31ad93db3ab0bfb74dd8cfabb21687b9e59da2c9d8800f1c6fe5be096e16",
+    "intake-grade/questions.jsonl": "c3bb6a0d086fcbbee8168a6ad754263b59b5facf22b46ecac485537bb563dec7",
+    "scores/predictions.jsonl": "af3fa3200dd49421855cd98e95604939bc0d8683f977d9f5f0ceafac11302214"
+  },
+  "pair_ranks_sha256": "c00a5d7bd97951ce626047d19f18c2e5ed17c0ca7c12636f05418257ad5a870e",
+  "ranks_sha256": "58ad0d2df35fc45e0885ac510bfd7b639409d80882d2e178c862b821ba7fce5a",
+  "schema": "codex-4384-rank-grade/v1"
+}

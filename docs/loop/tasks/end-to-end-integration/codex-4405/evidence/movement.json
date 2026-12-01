@@ -1,0 +1,114 @@
+{
+  "band0": {
+    "carry": {
+      "changed_replies": 4,
+      "changed_first_winner": 0,
+      "moved_first_errors": []
+    },
+    "full": {
+      "changed_replies": 4,
+      "changed_first_winner": 0,
+      "moved_first_errors": []
+    },
+    "identity": {
+      "changed_replies": 0,
+      "changed_first_winner": 0,
+      "moved_first_errors": []
+    },
+    "sham": {
+      "changed_replies": 0,
+      "changed_first_winner": 0,
+      "moved_first_errors": []
+    },
+    "shift": {
+      "changed_replies": 0,
+      "changed_first_winner": 0,
+      "moved_first_errors": []
+    }
+  },
+  "band1": {
+    "carry": {
+      "changed_replies": 13,
+      "changed_first_winner": 2,
+      "moved_first_errors": [
+        {
+          "id": 1,
+          "direction": "recipient",
+          "before": {
+            "position": 2,
+            "expected": 20,
+            "observed": 12
+          },
+          "after": {
+            "position": 1,
+            "expected": 223,
+            "observed": 287
+          }
+        },
+        {
+          "id": 1,
+          "direction": "donor",
+          "before": {
+            "position": 1,
+            "expected": 223,
+            "observed": 287
+          },
+          "after": {
+            "position": 2,
+            "expected": 20,
+            "observed": 12
+          }
+        }
+      ]
+    },
+    "full": {
+      "changed_replies": 12,
+      "changed_first_winner": 2,
+      "moved_first_errors": [
+        {
+          "id": 1,
+          "direction": "recipient",
+          "before": {
+            "position": 2,
+            "expected": 20,
+            "observed": 12
+          },
+          "after": {
+            "position": 1,
+            "expected": 223,
+            "observed": 287
+          }
+        },
+        {
+          "id": 1,
+          "direction": "donor",
+          "before": {
+            "position": 1,
+            "expected": 223,
+            "observed": 287
+          },
+          "after": {
+            "position": 2,
+            "expected": 20,
+            "observed": 12
+          }
+        }
+      ]
+    },
+    "identity": {
+      "changed_replies": 0,
+      "changed_first_winner": 0,
+      "moved_first_errors": []
+    },
+    "sham": {
+      "changed_replies": 0,
+      "changed_first_winner": 0,
+      "moved_first_errors": []
+    },
+    "shift": {
+      "changed_replies": 4,
+      "changed_first_winner": 0,
+      "moved_first_errors": []
+    }
+  }
+}

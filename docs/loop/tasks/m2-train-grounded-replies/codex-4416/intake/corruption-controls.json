@@ -1,0 +1,6 @@
+{
+  "schema": "uor-r4.p4-source-entry-corruption-controls/1",
+  "same_length_token_replacement_refused": true,
+  "missing_position_refused": true,
+  "model_calls": 0
+}

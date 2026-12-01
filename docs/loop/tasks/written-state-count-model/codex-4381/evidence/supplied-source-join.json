@@ -1,0 +1,107 @@
+{
+  "zero": [
+    {
+      "route": "abstain",
+      "rows": 1,
+      "opened": 0,
+      "exact": 0,
+      "eos": 0,
+      "miss_at_opening": 1,
+      "oracle_exact": 0,
+      "oracle_exact_after_arm_opening_error": 0,
+      "oracle_exact_after_arm_error": 0
+    },
+    {
+      "route": "direct",
+      "rows": 161,
+      "opened": 13,
+      "exact": 0,
+      "eos": 25,
+      "miss_at_opening": 148,
+      "oracle_exact": 87,
+      "oracle_exact_after_arm_opening_error": 80,
+      "oracle_exact_after_arm_error": 87
+    },
+    {
+      "route": "whole_token_emission",
+      "rows": 16,
+      "opened": 0,
+      "exact": 0,
+      "eos": 2,
+      "miss_at_opening": 16,
+      "oracle_exact": 11,
+      "oracle_exact_after_arm_opening_error": 11,
+      "oracle_exact_after_arm_error": 11
+    }
+  ],
+  "paired": [
+    {
+      "route": "abstain",
+      "rows": 1,
+      "opened": 0,
+      "exact": 0,
+      "eos": 0,
+      "miss_at_opening": 1,
+      "oracle_exact": 0,
+      "oracle_exact_after_arm_opening_error": 0,
+      "oracle_exact_after_arm_error": 0
+    },
+    {
+      "route": "direct",
+      "rows": 161,
+      "opened": 8,
+      "exact": 0,
+      "eos": 23,
+      "miss_at_opening": 153,
+      "oracle_exact": 87,
+      "oracle_exact_after_arm_opening_error": 82,
+      "oracle_exact_after_arm_error": 87
+    },
+    {
+      "route": "whole_token_emission",
+      "rows": 16,
+      "opened": 0,
+      "exact": 0,
+      "eos": 1,
+      "miss_at_opening": 16,
+      "oracle_exact": 11,
+      "oracle_exact_after_arm_opening_error": 11,
+      "oracle_exact_after_arm_error": 11
+    }
+  ],
+  "suffix": [
+    {
+      "route": "abstain",
+      "rows": 1,
+      "opened": 0,
+      "exact": 0,
+      "eos": 0,
+      "miss_at_opening": 1,
+      "oracle_exact": 0,
+      "oracle_exact_after_arm_opening_error": 0,
+      "oracle_exact_after_arm_error": 0
+    },
+    {
+      "route": "direct",
+      "rows": 161,
+      "opened": 18,
+      "exact": 0,
+      "eos": 0,
+      "miss_at_opening": 143,
+      "oracle_exact": 87,
+      "oracle_exact_after_arm_opening_error": 76,
+      "oracle_exact_after_arm_error": 87
+    },
+    {
+      "route": "whole_token_emission",
+      "rows": 16,
+      "opened": 4,
+      "exact": 0,
+      "eos": 0,
+      "miss_at_opening": 12,
+      "oracle_exact": 11,
+      "oracle_exact_after_arm_opening_error": 8,
+      "oracle_exact_after_arm_error": 11
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "schema":"uor-r4.4416-role-stance-replay-receipt/1",
+  "scope":"prospective_detached_opened_train_descriptive_replay_not_primary_gate",
+  "rows":50,"training_rows":0,"held_rows":0,"model_calls":0,"gpu_calls":0,
+  "input_sha256":"cf5ece90427a71f3a5a1c4b7c46e81d1de7d6c38388b5036457d77fa0e46be62","detached_truth_sha256":"6c8b84a30578da1651f82601fb5381bd20e90d92a7676b309c091d3c640b8f2e","report_sha256":"f98cd173083630644326959c536d2944e6aa3096ab97453067df8db01a655722",
+  "builder_binary_sha256":"74859cb9bb48ebe77ad78ef21ae80ba59ebc9e18ccbe4a5fa3171dc6f5583639","builder_source_sha256":"f27a009f5b16987a1b95a42bcc4af3bd9fc60b3c64d426d683f1b8c4bee66cab",
+  "primary_article_membership":{"fit":2,"internal":48},
+  "licensed":37,"do_not_assert_focal_value":13,"full_reply_adjudicated":0,
+  "truth_custody":"detached_from_replay_input"
+}

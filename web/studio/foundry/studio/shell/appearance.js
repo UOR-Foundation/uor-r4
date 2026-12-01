@@ -14,7 +14,7 @@ const $ = (id) => document.getElementById(id);
 const WALLS = JSON.parse($("wallpapers").textContent);
 const root = document.documentElement;
 
-const FRAME_HOST = "https://uor-foundation.github.io/template/frame/";
+const FRAME_HOST = "https://r4-laboratories.github.io/template/frame/";
 const PROXY = "https://prism-unsplash.trinity-03d.workers.dev/";
 const UTM = "utm_source=prism&utm_medium=referral";
 // The frame's nine built-in photos (frame/panels.mjs BACKDROPS), in its order. Their placeholder colours are

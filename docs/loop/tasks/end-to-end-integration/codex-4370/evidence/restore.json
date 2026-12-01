@@ -1,0 +1,20 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-paired-human-capacity-4370/vast-63036679-capacity.tar.zst",
+  "revision": "c04c6a567868a52855fdf1755743500b8e8896a5",
+  "sha256": "5f2651df385501f34a3f50b51a6fa0f94c600154e0fe66253a3d49bba79f91c9",
+  "bytes": 27770618,
+  "verified_members": 76,
+  "forced_restore_verified": true,
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-paired-human-capacity/custody/vast-63036679/capacity.tar.zst",
+  "wick_backup_verified": true,
+  "fixture_parent_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+  "attempt": {
+    "device_exit": 0,
+    "verdict": "PASS",
+    "fixture_parent_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+    "device_manifest_sha256": "147363c452109cdf5ab0644e4050b7ad3419d17a87170be579dc140802829072",
+    "paired_cubin_sha256": "889aafbd184105c1da5957ebd8050290a24d25fb0ccec1a3092ab5edd88cc0ac",
+    "scope": "paired human capacity and zero-gain backward parity only"
+  }
+}

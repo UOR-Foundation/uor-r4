@@ -1,0 +1,20 @@
+{
+  "schema":"uor-r4.p4-source-entry-packet-receipt/1",
+  "stage":"/mnt/plexpool/uor-r4-corpus/runs/private-4416-p4-source-entry-packet.eYbbtkkn",
+  "rows":{"fit":236,"internal_evaluation":58,"protected_controls":4},
+  "groups":{"fit":118,"internal_evaluation":29},
+  "articles":{"fit":32,"internal_evaluation":7,"overlap":0},
+  "truth":{"fit":"fit-only","internal_evaluation":"detached","protected_controls":"detached-never-train"},
+  "binary_sha256":"cbf061a1f7f891ab68c7b3ae8db602f66fed3933aa683169a3fbfd0651537b04",
+  "source_sha256":"e66f260e5710c63ddcd891660f2fe183872b97e44be3bb2a6697a3925df6264b",
+  "files":{
+    "fit.input.jsonl":"bf88f65d315c08b59430890cf830cc11d05f16790fcd5c67ebe28be3e3c5bdbf",
+    "fit.truth.jsonl":"5cab62ebc29c1428d71dc6767ed9e3b82ada11b181fd01dbb5ba0660b24d010f",
+    "internal-eval.input.jsonl":"238cda66d7095b6c041b1129a6f356f050c74dfe8a16d077dc6326f5fe204ef6",
+    "internal-eval.truth.jsonl":"6bce949205176a9bcf0e523b466880b375f0f0757de82fc81063f478b605616b",
+    "protected-controls.input.jsonl":"4d9671aa9a3742aaca8f14e49677b0c0d1781d91bdc39b62649e7cb7b7beef02",
+    "protected-controls.truth.jsonl":"ffe0fe6176d11b6bbd3e3c03bedcfefd5a0bdc3edbc330f2bafe183d27d4a2e9"
+  },
+  "protected_provenance":{"blind_input_sha256":"17048e57248b052e0e89deaa3d8d47d930e84fe9db938383be41b6d2c737a048","detached_roster_sha256":"724263720470d93b63c1f99d19f6d0f78d6c9bb809022ee69bff12adc9ce043d"},
+  "model_calls":0,"gpu_calls":0,"held_rows":0
+}

@@ -118,6 +118,14 @@ pub fn discrete_info(handle: u32) -> Result<String, JsError> {
     crate::wasm_serve::wasm_discrete_info(handle).map_err(|e| JsError::new(&e))
 }
 
+/// Answer a prompt with the question reader the loaded artifact carries;
+/// returns JSON with at most `limit` reply token ids.
+#[cfg(feature = "reader-serving")]
+#[wasm_bindgen(js_name = replyDiscrete)]
+pub fn reply_discrete(handle: u32, ids: &[u32], limit: u32) -> Result<String, JsError> {
+    crate::wasm_serve::wasm_discrete_reply(handle, ids, limit).map_err(|e| JsError::new(&e))
+}
+
 /// Answer a strict decimal expression without invoking a model or its token accounting.
 #[wasm_bindgen(js_name = exactArithmetic)]
 pub fn exact_arithmetic(prompt: &str) -> Result<String, JsError> {
@@ -133,4 +141,32 @@ pub fn exact_arithmetic(prompt: &str) -> Result<String, JsError> {
         Some(Err(error)) => serde_json::json!({"handled": true, "error": error.to_string()}),
     };
     serde_json::to_string(&result).map_err(|error| JsError::new(&error.to_string()))
+}
+
+/// Bind a `UORBFY04` checkpoint and its tokenizer, each to its SHA-256 pin (claude-460).
+#[cfg(feature = "butterfly-v4-serving")]
+#[wasm_bindgen(js_name = loadButterflyV4)]
+pub fn load_butterfly_v4(
+    checkpoint: &[u8],
+    checkpoint_sha256: &str,
+    tokenizer: &[u8],
+    tokenizer_sha256: &str,
+) -> Result<u32, JsError> {
+    crate::wasm_serve::wasm_bfy4_load(checkpoint, checkpoint_sha256, tokenizer, tokenizer_sha256)
+        .map_err(|e| JsError::new(&e))
+}
+
+/// Free a bound Butterfly V4 model.
+#[cfg(feature = "butterfly-v4-serving")]
+#[wasm_bindgen(js_name = releaseButterflyV4)]
+pub fn release_butterfly_v4(handle: u32) -> Result<(), JsError> {
+    crate::wasm_serve::wasm_bfy4_release(handle).map_err(|e| JsError::new(&e))
+}
+
+/// Greedy reply to chat messages (JSON bytes); returns JSON with `prompt_ids`, `ids`, `stop`
+/// and `bytes`.
+#[cfg(feature = "butterfly-v4-serving")]
+#[wasm_bindgen(js_name = replyButterflyV4)]
+pub fn reply_butterfly_v4(handle: u32, messages: &[u8], cap: u32) -> Result<String, JsError> {
+    crate::wasm_serve::wasm_bfy4_reply(handle, messages, cap).map_err(|e| JsError::new(&e))
 }

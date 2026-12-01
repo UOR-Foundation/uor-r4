@@ -1,0 +1,20 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-paired-opening-adjoint-4369/vast-63033860-finite.tar.zst",
+  "revision": "867e7078d4d13f104ddce0f86931620df005afb7",
+  "sha256": "8e1bd30c195edc9c1ce3fa893321a9941dcfd13a67ec427ac4e21d753fb7df70",
+  "bytes": 26568167,
+  "verified_members": 36,
+  "forced_restore_verified": true,
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-paired-opening-adjoint/custody/vast-63033860/finite.tar.zst",
+  "wick_backup_verified": true,
+  "fixture_parent_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+  "attempt": {
+    "device_exit": 0,
+    "verdict": "PASS",
+    "fixture_parent_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+    "device_manifest_sha256": "e9ef485c4d9d1677dde5a1bcf0960e4a573b1ae0d83d3194440da490fa60d417",
+    "paired_cubin_sha256": "889aafbd184105c1da5957ebd8050290a24d25fb0ccec1a3092ab5edd88cc0ac",
+    "scope": "finite instrument only"
+  }
+}
