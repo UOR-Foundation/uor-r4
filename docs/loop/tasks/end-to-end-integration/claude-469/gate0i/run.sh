@@ -17,8 +17,8 @@ set -euo pipefail
 RUN=$1
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # The sealed panel, from the drawer's report. Set in a reviewed commit before the run.
-PANEL_INPUTS_SHA=PENDING_DRAW
-PANEL_LABELS_SHA=PENDING_DRAW
+PANEL_INPUTS_SHA=ea1f93970f49b529c5a8e43f26a864c527fdb1023f9563dcc9789cc3a3d0def9
+PANEL_LABELS_SHA=22fe6c8a8eecb4a9a65592413603027dc5d8cadfcabc38e48c3388996a93efa8
 B=${UOR_468_BIN:?}; T=${UOR_462_TOKENIZER:?}; : "${UOR_462_CHAT:?}"
 R468=${UOR_468_RUN:?}; DIALOGS=${UOR_468_DATA:?}; PANEL=${UOR_469_PANEL:?}
 E="$HERE/../.."

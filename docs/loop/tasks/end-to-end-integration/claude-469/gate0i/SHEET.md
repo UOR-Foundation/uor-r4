@@ -54,6 +54,13 @@ A pair counts only when both questions get their own complete answer, distinct f
   - **The drawers.** The second drawer, also blind and fresh-context, finishes the first one's `literals.json` under the amended check. Neither drawer's words are seen by the top session.
     - The generator then adds its own checks: exact, n-gram and edit-distance disjointness against the 74 historical and 34 `m2-fresh256` literals; balance; the token budget; seals; and a refusal of any `m2-fresh256` question.
   - **Pins:** on acceptance, `check.sh` makes `sealed/inputs.json`, `sealed/labels.json` and `literals.json` read-only and prints their sha256. The drawer reports only those and its run counts. The shas are copied into [`run.sh`](run.sh) and this sheet in a reviewed commit; until then `run.sh` refuses to start. The top session never opens the panel's files or the drawer's transcript before the verdict.
+    - **Pinned, from the second drawer's report and checked by sha on Wick (2026-12-01 ~22:35 UTC):**
+      - `inputs.json` `ea1f93970f49b529c5a8e43f26a864c527fdb1023f9563dcc9789cc3a3d0def9`;
+      - `labels.json` `22fe6c8a8eecb4a9a65592413603027dc5d8cadfcabc38e48c3388996a93efa8`;
+      - `literals.json` `bec923242fcd23f8e469244368d7f9d0fa9cea7b772a197855a2872aacc0e68b`;
+      - source commit `32a393dcbe80677bf1b52d64876fed65407124e2`;
+      - generator binary `9fd248fc1a7ebe17774f337740cc0eb4ddfcbd2fb6b87db63504218b3cf63036`.
+    - 256 rows, accepted on the second drawer's 11th check. Four generator refusals are in `attempts.txt`: the first drawer's budget refusal and three by the second drawer (130–133/128).
 - **Files, frozen, from claude-468's run1 on Wick:**
   - `s5000` = `kv-ptr-adv.uorbfy04` (`2770e0d0…4b66d`);
   - `ablated` = claude-468's `gate0b-ablate --target copy` of it (`g` = 0, `c4914349…febe2`);
@@ -113,4 +120,4 @@ The `s5000` range is wide on purpose. On the development panel, one wording whos
 - Scoring three files through replay and client: about 15 minutes. No training.
 - A completion watcher is armed on the run.
 
-TEST FITNESS: FIT (claude-469 non-author reviewer, fresh context, 2026-12-01, on the first commit of this branch. No blockers. Fixed before the run: every jq that reads panel text sends stderr to `panel-jq.err` and a failure prints a fixed line, so a schema mismatch cannot print a literal (should-fix 1); the panel must be 128 pairs of one context and two different questions, checked from the exported turns (should-fix 2; passes on `m2-fresh256`); the verdict field is `M2_PASS_before_M1_check` with `instrument_complete: false` until the M1 digest is checked (nit). Left as is: `wording.jq` is recorded, not pinned (it feeds reported numbers, not the verdict); the overlap count is substring-based and called approximate.)
+TEST FITNESS: FIT (release 2: claude-469 non-author reviewer, fresh context, 2026-12-01, on `953a3020a..ee93674ee` (generator change, draw brief, check.sh, §3), verdict FIT after fixes, no blockers. Should-fixes 1–4 applied in `c0953603`/`32a393dc` before the panel was sealed: a wording naming a value is refused, jq or grep errors refuse, the uncommitted hint is dropped, and the source commit and the generator sha are printed and pinned. Earlier, on the first commit of this branch: No blockers. Fixed before the run: every jq that reads panel text sends stderr to `panel-jq.err` and a failure prints a fixed line, so a schema mismatch cannot print a literal (should-fix 1); the panel must be 128 pairs of one context and two different questions, checked from the exported turns (should-fix 2; passes on `m2-fresh256`); the verdict field is `M2_PASS_before_M1_check` with `instrument_complete: false` until the M1 digest is checked (nit). Left as is: `wording.jq` is recorded, not pinned (it feeds reported numbers, not the verdict); the overlap count is substring-based and called approximate.)
