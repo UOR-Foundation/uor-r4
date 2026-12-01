@@ -1,0 +1,11 @@
+{
+  "unit": "claude-469-m1",
+  "what": "fresh256-replay",
+  "panel": "claude-469-sealed",
+  "inputs_sha256": "ea1f93970f49b529c5a8e43f26a864c527fdb1023f9563dcc9789cc3a3d0def9",
+  "labels_sha256": "22fe6c8a8eecb4a9a65592413603027dc5d8cadfcabc38e48c3388996a93efa8",
+  "checkpoint_sha256": "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d",
+  "replay_digest": "0e7f928b20fdb352bcf704b5205e815f010c3c81601f9e85b87ac4611c6a1564",
+  "decode_tokens": 15342,
+  "decode_tok_per_s_x1000": 1500714
+}
