@@ -77,13 +77,30 @@ At 12,288 steps on the reasoning corpus, rivals 256: **bits 5.4984, top-1 349/20
    Top-1 improves over the same span, so the head is sharpening while the tail spreads. Being
    measured now: whether the tail weight is the lever.
 
-2. **`fbs-export` will not build with `--features serving-wasm`**: `crates/uor-r4-integer/src/stack/session.rs`
-   calls `super::relation_read`, which main deleted in `e2bbb4640` while leaving the callers. The
-   pre-existing binary works, so nothing is blocked today, but that build is broken for anyone who
-   needs to rebuild it.
+2. **`fbs-export` will not build with `--features serving-wasm`, and the break is on THIS branch.**
+   Corrected: `crates/uor-r4-integer/src/stack/session.rs` here calls `super::relation_read` (2 uses),
+   while `relation_read.rs` is absent from `main` and `main`'s `session.rs` has no such caller. It is
+   a branch-only defect. The pre-existing binary works, so nothing is blocked today.
 
 ## What this backend does *not* touch
 
 The export, client and continued-training plumbing (`uor-r4-discrete`, #243/#244). This document
 exists so those can consume a checkpoint trained on the 941 M corpus without re-deriving the paths,
 the hashes, or the tokenizer pin.
+
+## Corrections from review (2026-12-01)
+
+Two claims in the first version were wrong or ambiguous, and one of the reviewer's was wrong:
+
+- **`relation_read` is a branch-only break, not a `main` one.** Verified: `relation_read.rs` is absent
+  from `main`, `main`'s `stack/session.rs` contains no reference to it, and this branch's
+  `session.rs` has two. It is a defect introduced here, not inherited.
+- **The corpus is already in the `UORT` format.** `tokens.u16` is 1,881,664,992 B = 64-byte
+  `UORT\x01` header + 2 x 940,832,464. It is not raw u16 and does not need a header adding.
+- **Still open, and not a misunderstanding:** the mask covers reasoning *and* answer, so a model
+  trained on it emits reasoning first. A scorer that grades the bare answer and caps replies at 48
+  tokens would cut the answer off. The fix is a second corpus variant whose mask covers the answer
+  only, with the reasoning left as unmasked context -- a re-mask, not a re-tokenise.
+- **Still open, and the real seam:** this trainer writes float `safetensors`, while the product path
+  consumes a discrete D11 snapshot. A converter from one to the other is a design decision, not a
+  flag, and it is the boundary between the two tracks.
