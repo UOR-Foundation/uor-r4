@@ -101,6 +101,69 @@ pub(crate) fn encode_training(tok: &ByteBpeTokenizer, c: &Conv) -> Res<(Vec<u16>
     Ok((d.tokens.iter().map(|&t| t as u16).collect(), d.response_mask))
 }
 
+/// One general training dialog (claude-466): any user/assistant sequence in the `per-turn/v1`
+/// client form that ends with an assistant reply. Every assistant reply and its EOS is supervised.
+#[derive(serde::Deserialize, serde::Serialize, Clone)]
+pub struct Dialog {
+    pub id: String,
+    pub kind: String,
+    pub turns: Vec<Turn>,
+}
+
+#[derive(serde::Deserialize, serde::Serialize, Clone)]
+pub struct Turn {
+    pub role: String,
+    pub content: String,
+}
+
+/// Encode a dialog as a training document and check, fail closed, that every reply's prefix is
+/// the client's own prompt for the turns before it (`encode_prompt`, the `per-turn/v1` form) and
+/// that the loss mask is exactly every reply's tokens and its EOS.
+pub(crate) fn encode_dialog_training(tok: &ByteBpeTokenizer, d: &Dialog) -> Res<(Vec<u16>, Vec<u8>)> {
+    let bad = |what: &str| Err(format!("dialog {}: {what}", d.id));
+    let t = &d.turns;
+    let shape_ok = t.first().is_some_and(|x| x.role == "user")
+        && t.last().is_some_and(|x| x.role == "assistant")
+        && t.iter().all(|x| (x.role == "user" || x.role == "assistant") && !x.content.trim().is_empty())
+        && !t.windows(2).any(|w| w[0].role == "assistant" && w[1].role == "assistant");
+    if !shape_ok {
+        return bad("turns must start with user, end with assistant, never repeat assistant, and be nonempty");
+    }
+    let role = |r: &str| -> &'static str { if r == "user" { "user" } else { "assistant" } };
+    let all: Vec<(&'static str, &str)> = t.iter().map(|x| (role(&x.role), x.content.as_str())).collect();
+    let proto = DialogueProtocol::literal_roles_v2(tok).map_err(|e| format!("{e}"))?;
+    let enc = proto.bind(tok).map_err(|e| format!("{e}"))?;
+    let doc = enc.encode_document(&msgs(&all));
+    if doc.emitted_turns != t.len() || doc.special_token_occurrences != 0 || doc.tokens.last() != Some(&u32::from(EOS_ID)) {
+        return bad("bad training document");
+    }
+    let toks: Vec<u16> = doc.tokens.iter().map(|&x| x as u16).collect();
+    let mask = doc.response_mask;
+    if mask.len() != toks.len() {
+        return bad("mask length");
+    }
+    let mut want = vec![0u8; toks.len()];
+    let mut end = 0usize;
+    for (i, turn) in t.iter().enumerate().filter(|(_, x)| x.role == "assistant") {
+        let (p, _) = encode_prompt(tok, &all[..i])?;
+        if !toks.starts_with(&p) || p.len() < end {
+            return bad("a client prefix is not a prefix of the training document");
+        }
+        let e = p.len() + toks[p.len()..].iter().position(|&x| x == EOS_ID).ok_or("no EOS after a reply")?;
+        let ids: Vec<u32> = toks[p.len()..e].iter().map(|&x| u32::from(x)).collect();
+        let raw = tok.decode(&ids);
+        if raw.strip_prefix(' ').unwrap_or(&raw) != turn.content {
+            return bad("a reply span does not decode to its reply");
+        }
+        want[p.len()..=e].iter_mut().for_each(|m| *m = 1);
+        end = e + 1;
+    }
+    if end != toks.len() || want != mask {
+        return bad("the loss mask is not exactly the replies and their EOS");
+    }
+    Ok((toks, mask))
+}
+
 /// The client's prefix for the next reply, and the token range of the last user message.
 pub(crate) fn encode_prompt(tok: &ByteBpeTokenizer, turns: &[(&'static str, &str)]) -> Res<(Vec<u16>, std::ops::Range<usize>)> {
     let proto = DialogueProtocol::literal_roles_v2(tok).map_err(|e| format!("{e}"))?;

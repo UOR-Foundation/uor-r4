@@ -104,23 +104,58 @@ pub fn encode_discrete_messages_with_source(
     encoder: &DialogueEncoder<'_>,
     protocol: &DialogueProtocol,
 ) -> Result<(Vec<u32>, Option<std::ops::Range<usize>>)> {
+    encode_checked_messages(bytes, encoder, protocol, false)
+}
+
+/// The `per-turn/v1` form: user turns may follow one another (facts told as separate user
+/// messages, then the question). The history still starts and ends with a user turn, has no two
+/// assistant turns in a row, and every turn is nonempty.
+pub fn encode_discrete_per_turn_messages_with_source(
+    bytes: &[u8],
+    encoder: &DialogueEncoder<'_>,
+    protocol: &DialogueProtocol,
+) -> Result<(Vec<u32>, Option<std::ops::Range<usize>>)> {
+    encode_checked_messages(bytes, encoder, protocol, true)
+}
+
+fn encode_checked_messages(
+    bytes: &[u8],
+    encoder: &DialogueEncoder<'_>,
+    protocol: &DialogueProtocol,
+    per_turn: bool,
+) -> Result<(Vec<u32>, Option<std::ops::Range<usize>>)> {
     if bytes.len() > MAX_MESSAGE_BYTES {
         return Err(IntegerError::Invalid("--messages exceeds 1 MiB".into()));
     }
     let messages: Vec<DiscreteTextMessage> = serde_json::from_slice(bytes).map_err(|_| {
         IntegerError::Invalid("--messages requires a JSON array of role/content objects".into())
     })?;
-    if messages.len().is_multiple_of(2)
-        || messages.iter().enumerate().any(|(i, message)| {
-            let expected = if i % 2 == 0 { "user" } else { "assistant" };
-            message.role != expected || message.content.trim().is_empty()
-        })
-    {
-        return Err(IntegerError::Invalid(
+    let empty = messages.iter().any(|m| m.content.trim().is_empty());
+    let shape_ok = if per_turn {
+        messages.first().is_some_and(|m| m.role == "user")
+            && messages.last().is_some_and(|m| m.role == "user")
+            && messages
+                .iter()
+                .all(|m| m.role == "user" || m.role == "assistant")
+            && !messages
+                .windows(2)
+                .any(|w| w[0].role == "assistant" && w[1].role == "assistant")
+    } else {
+        !messages.len().is_multiple_of(2)
+            && messages
+                .iter()
+                .enumerate()
+                .all(|(i, message)| message.role == if i % 2 == 0 { "user" } else { "assistant" })
+    };
+    if empty || !shape_ok {
+        return Err(IntegerError::Invalid(if per_turn {
+            "--messages requires nonempty user/assistant turns that start and end with a user turn and never have two assistant turns in a row".into()
+        } else {
             "--messages requires nonempty alternating user/assistant turns ending in a user turn"
-                .into(),
-        ));
+                .into()
+        }));
     }
+    let assistant_turns = messages.iter().filter(|m| m.role == "assistant").count();
     let roles: Vec<_> = messages
         .iter()
         .map(|message| Message {
@@ -136,7 +171,7 @@ pub fn encode_discrete_messages_with_source(
             .iter()
             .filter(|&&id| id == protocol.eos_id)
             .count()
-            != roles.len() / 2
+            != assistant_turns
     {
         return Err(IntegerError::Invalid(
             "--messages contains an unencodable role or an embedded special token".into(),

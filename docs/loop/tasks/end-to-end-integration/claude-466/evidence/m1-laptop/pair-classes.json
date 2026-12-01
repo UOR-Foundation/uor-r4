@@ -1,0 +1,18 @@
+[
+  {
+    "class": "different, an ack, none right",
+    "pairs": 41
+  },
+  {
+    "class": "different, one right",
+    "pairs": 30
+  },
+  {
+    "class": "same ack",
+    "pairs": 2
+  },
+  {
+    "class": "same reply, one right",
+    "pairs": 55
+  }
+]

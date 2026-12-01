@@ -1,0 +1,44 @@
+{
+  "P_exact": {
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "adv": 85,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "adv": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "before_c464_m2_complete": 0,
+  "ablation_drop": {
+    "P": 0,
+    "Q": 0,
+    "m2": 85
+  },
+  "over_nokv": {
+    "P": 0,
+    "Q": 0,
+    "m2": 85
+  },
+  "H1_prose": false,
+  "H2_m2": true,
+  "M2_bar_52_pairs": false,
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending"
+}

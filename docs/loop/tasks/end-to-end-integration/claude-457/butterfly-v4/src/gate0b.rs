@@ -555,7 +555,6 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     use crate::read_and_pin;
     let base = PathBuf::from(flag_val(args, "--base")?);
     let base_pin = flag_val(args, "--base-sha256")?;
-    let data = PathBuf::from(flag_val(args, "--data")?);
     let tok = load_tokenizer(&PathBuf::from(flag_val(args, "--tokenizer")?))?;
     let arm = flag_val(args, "--arm")?;
     let out_ckpt = PathBuf::from(flag_val(args, "--out-ckpt")?);
@@ -598,11 +597,33 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     }
     let mut adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
 
-    let (_rows, convs, data_sha) = load_split(&data, "A")?;
-    let docs: Vec<(Vec<u16>, Vec<u8>)> = convs.iter().map(|c| encode_training(&tok, c)).collect::<Res<_>>()?;
-    for (c, (t, m)) in convs.iter().zip(&docs) {
-        check_train_matches_client(&tok, c, t, m)?;
-    }
+    // `--dialogs` (claude-466): general per-turn dialogs in place of the split-A template rows.
+    let (docs, data_sha): (Vec<(Vec<u16>, Vec<u8>)>, String) = if args.iter().any(|a| a == "--dialogs") {
+        if args.iter().any(|a| a == "--data") {
+            return Err("--dialogs and --data are exclusive".to_owned());
+        }
+        let path = PathBuf::from(flag_val(args, "--dialogs")?);
+        let bytes = std::fs::read(&path).map_err(|e| format!("read {}: {e}", path.display()))?;
+        #[derive(serde::Deserialize)]
+        struct DialogFile {
+            dialogs: Vec<crate::gate0::Dialog>,
+        }
+        let file: DialogFile = serde_json::from_slice(&bytes).map_err(|e| format!("dialogs: {e}"))?;
+        let docs = file
+            .dialogs
+            .iter()
+            .map(|d| crate::gate0::encode_dialog_training(&tok, d))
+            .collect::<Res<Vec<_>>>()?;
+        (docs, crate::sha256_hex(&bytes))
+    } else {
+        let data = PathBuf::from(flag_val(args, "--data")?);
+        let (_rows, convs, data_sha) = load_split(&data, "A")?;
+        let docs: Vec<(Vec<u16>, Vec<u8>)> = convs.iter().map(|c| encode_training(&tok, c)).collect::<Res<_>>()?;
+        for (c, (t, m)) in convs.iter().zip(&docs) {
+            check_train_matches_client(&tok, c, t, m)?;
+        }
+        (docs, data_sha)
+    };
     let stride = docs.iter().map(|d| d.0.len()).max().unwrap_or(2);
     let supervised: usize = docs.iter().map(|d| d.1.iter().filter(|&&x| x == 1).count()).sum();
     if batch == 0 || batch > docs.len() {
