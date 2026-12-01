@@ -26,8 +26,8 @@ body:
     id: parent
     attributes:
       label: Parent tracker / stage
-      description: Ordered #24 roadmap responsibility (milestone issue #25–#32) whose implementation decision this changes.
-      placeholder: "#25 / <active K16 admission-redirect child>"
+      description: Ordered #2028 roadmap responsibility (milestone issue #2029–#2036) whose implementation decision this changes.
+      placeholder: "#2029 / <active K16 admission-redirect child>"
     validations:
       required: true
   - type: textarea

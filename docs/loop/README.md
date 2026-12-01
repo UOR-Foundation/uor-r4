@@ -177,7 +177,7 @@ A gate is a check anyone can rerun. Each gate names what it proves, and a plante
 - **No lab ends a session on WAIT without a timer.** It holds `uor-harness loop next --wait --max <its client's command limit>`, or arms its client's own timer, and continues on GO. The PM still prompts any lab that went silent.
 - Leased GPU runs are exempt. A watcher outlives the session, renews the lease, notes it on the issue and never cancels a healthy run.
 
-**Stops and waits.** Only the kill switch stops a lab: the file `local/loop/STOP`, or the label `loop:pause` on issue #24, which works from a phone. Every other case that leaves a lab without work is `WAIT`, printed with what is pending and when to look again (600 s), with exit 3:
+**Stops and waits.** Only the kill switch stops a lab: the file `local/loop/STOP`, or the label `loop:pause` on issue #2028, which works from a phone. Every other case that leaves a lab without work is `WAIT`, printed with what is pending and when to look again (600 s), with exit 3:
 - its own PRs awaiting review, once `open_pr_limit` refuses claims (the PRs are named);
 - held work;
 - items waiting on dependencies;

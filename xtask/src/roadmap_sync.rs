@@ -6,7 +6,7 @@
 //! locally or remotely. With `--apply` it creates missing labels, creates and
 //! updates issues, refreshes bodies whose "Depends on" line gained numbers,
 //! rewrites the children checklist in the M1..M8 milestone issues
-//! (#25..#32), then writes `docs/roadmap/issues.json` and re-renders
+//! (#2029..#2036), then writes `docs/roadmap/issues.json` and re-renders
 //! `docs/roadmap/README.md`. A plan with an error (an item whose relative link
 //! climbs above the repository root) stops the run before any write.
 //!
@@ -41,10 +41,8 @@ const ITEMS_DIR: &str = "docs/roadmap/items";
 const ITEM_LABEL: &str = "roadmap:item";
 const CHILDREN_START: &str = "<!-- roadmap:children:start -->";
 const CHILDREN_END: &str = "<!-- roadmap:children:end -->";
-/// M1..M8 tracking issues in [`roadmap::ISSUES_REPO`], in milestone order; the
-/// `issue` of each milestone in `docs/harness/milestones.json`, and a test holds
-/// the two together. They were UOR-Foundation/uor-r4#2029..#2036 until 28 Nov 2026.
-const MILESTONE_ISSUES: [u64; 8] = [25, 26, 27, 28, 29, 30, 31, 32];
+/// M1..M8 tracking issues, in milestone order.
+const MILESTONE_ISSUES: [u64; 8] = [2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036];
 /// GitHub milestone number of M1; M2..M8 follow consecutively.
 const FIRST_MILESTONE_NUMBER: u64 = 22;
 
@@ -1048,19 +1046,10 @@ fn tracker_home(repo: &str) -> Result<(), String> {
     if repo.eq_ignore_ascii_case(roadmap::ISSUES_REPO) {
         return Ok(());
     }
-    let advice = if repo.eq_ignore_ascii_case(crate::github::LEGACY_REPO) {
-        format!(
-            "the tracker and every roadmap issue moved from {repo} to {} on 28 Nov 2026, so sync there",
-            roadmap::ISSUES_REPO
-        )
-    } else {
-        format!("migrate the tracker to {repo} and point roadmap::ISSUES_REPO at it before syncing there")
-    };
     Err(format!(
-        "roadmap sync: docs/roadmap/issues.json and the M1..M8 issues (#{}..#{}) are numbered in {}, \
-         and the same numbers in {repo} are other issues; {advice}",
-        MILESTONE_ISSUES[0],
-        MILESTONE_ISSUES[7],
+        "roadmap sync: docs/roadmap/issues.json and the M1..M8 issues (#2029..#2036) are numbered in {}, \
+         and the same numbers in {repo} are other issues; migrate the tracker to {repo} and point \
+         roadmap::ISSUES_REPO at it before syncing there",
         roadmap::ISSUES_REPO
     ))
 }
@@ -1353,16 +1342,12 @@ mod tests {
             "- [ ] `a` Do a (ready)\n- [x] #5 Do b (done)"
         );
         let mut remote = remote_with(vec![]);
-        let m2 = MILESTONE_ISSUES[1];
-        let current = splice_children(
-            &format!("Milestone {m2}"),
-            &children_lines(&items, "M2", &numbers),
-        )
-        .unwrap();
-        remote.milestone_bodies.insert(m2, current);
+        let current =
+            splice_children("Milestone 2030", &children_lines(&items, "M2", &numbers)).unwrap();
+        remote.milestone_bodies.insert(2030, current);
         let edits = checklist_edits(&items, &numbers, &remote);
         assert!(
-            edits.iter().all(|(n, _)| *n != m2),
+            edits.iter().all(|(n, _)| *n != 2030),
             "unchanged body plans no edit"
         );
         assert_eq!(edits.len(), 7);
@@ -1383,15 +1368,14 @@ mod tests {
         // A malformed milestone body plans no edit and warns; the others still plan.
         let items = vec![item("a", "M2", "ready", "", "")];
         let mut remote = remote_with(vec![]);
-        let m2 = MILESTONE_ISSUES[1];
-        remote.milestone_bodies.insert(m2, end_first);
+        remote.milestone_bodies.insert(2030, end_first);
         let p = plan(&items, &remote, &Issues::new(), R);
-        assert!(p.checklists.iter().all(|(n, _)| *n != m2), "{p:?}");
+        assert!(p.checklists.iter().all(|(n, _)| *n != 2030), "{p:?}");
         assert_eq!(p.checklists.len(), 7);
         assert!(
-            p.warnings.iter().any(|w| w.starts_with(&format!(
-                "milestone #{m2}: roadmap children markers are malformed ("
-            )) && w.ends_with("; fix them by hand")),
+            p.warnings.iter().any(|w| w
+                .starts_with("milestone #2030: roadmap children markers are malformed (")
+                && w.ends_with("; fix them by hand")),
             "{:?}",
             p.warnings
         );
@@ -1412,13 +1396,12 @@ mod tests {
         let items = vec![item("a", "M2", "ready", "", "")];
         let mut remote = remote_with(vec![]);
         let lines = children_lines(&items, "M2", &Issues::new());
-        let m2 = MILESTONE_ISSUES[1];
         remote
             .milestone_bodies
-            .insert(m2, splice_children(&body, &lines).unwrap());
+            .insert(2030, splice_children(&body, &lines).unwrap());
         assert!(checklist_edits(&items, &Issues::new(), &remote)
             .iter()
-            .all(|(n, _)| *n != m2));
+            .all(|(n, _)| *n != 2030));
     }
 
     #[test]
@@ -1607,11 +1590,10 @@ mod tests {
         let items = vec![selected];
         let mut p = plan(&items, &Remote::default(), &Issues::new(), R);
         p.labels = vec!["area:serving".into(), "area:infra".into()];
-        let (m1, m7) = (MILESTONE_ISSUES[0], MILESTONE_ISSUES[6]);
-        p.checklists = vec![(m1, "M1".into()), (m7, "M7".into())];
+        p.checklists = vec![(2029, "M1".into()), (2035, "M7".into())];
         retain_only(&items, &mut p, Some("a")).unwrap();
         assert_eq!(p.labels, ["area:serving"]);
-        assert_eq!(p.checklists, [(m7, "M7".into())]);
+        assert_eq!(p.checklists, [(2035, "M7".into())]);
     }
 
     #[test]
@@ -1660,12 +1642,9 @@ mod tests {
         );
         assert_eq!(gh.view_issue(numbers["c"]).unwrap().state, "CLOSED");
         assert_eq!(gh.view_issue(numbers["a"]).unwrap().assignees, ["alice"]);
-        let m1 = gh.view_issue(MILESTONE_ISSUES[0]).unwrap().body;
+        let m1 = gh.view_issue(2029).unwrap().body;
         assert!(
-            m1.starts_with(&format!(
-                "Milestone {} text\n\n## Roadmap items\n",
-                MILESTONE_ISSUES[0]
-            )),
+            m1.starts_with("Milestone 2029 text\n\n## Roadmap items\n"),
             "{m1}"
         );
         assert!(
@@ -1693,19 +1672,14 @@ mod tests {
 
     #[test]
     fn roadmap_sync_refuses_a_repository_whose_numbers_are_not_the_trackers() {
-        // The legacy home holds none of the tracker's numbers since the 28 Nov 2026 copy.
-        let err = tracker_home(crate::github::LEGACY_REPO).unwrap_err();
+        // The default target, the repository's new home, holds none of the tracker's numbers.
+        let err = tracker_home(DEFAULT_REPO).unwrap_err();
         assert!(
-            err.contains(roadmap::ISSUES_REPO)
-                && err.contains("moved from")
-                && !err.contains("migrate")
-                && err.contains("#25..#32"),
+            err.contains(roadmap::ISSUES_REPO) && err.contains("migrate"),
             "{err}"
         );
-        let err = tracker_home("someone/else").unwrap_err();
-        assert!(err.contains("migrate the tracker to someone/else"), "{err}");
-        // The tracker's own repository, the default target, passes in any case GitHub accepts.
-        assert_eq!(DEFAULT_REPO, roadmap::ISSUES_REPO);
+        assert!(tracker_home("someone/else").is_err());
+        // The tracker's own repository passes, in any case GitHub accepts.
         assert!(tracker_home(roadmap::ISSUES_REPO).is_ok());
         assert!(tracker_home(&roadmap::ISSUES_REPO.to_ascii_lowercase()).is_ok());
     }
@@ -1713,30 +1687,7 @@ mod tests {
     #[test]
     fn roadmap_sync_run_refuses_before_reading_anything() {
         // The refusal comes before the item files or GitHub are touched: no root is needed.
-        let args = ["--repo".to_string(), crate::github::LEGACY_REPO.to_string()];
-        let err = run(Path::new("/nonexistent"), &args).unwrap_err();
-        assert!(
-            err.contains("are other issues; the tracker and every roadmap issue moved"),
-            "{err}"
-        );
-    }
-
-    /// The milestone issues this tool splices are the ones the loop's registry names.
-    #[test]
-    fn roadmap_sync_milestone_issues_match_the_registry() {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../docs/harness/milestones.json");
-        let text = std::fs::read_to_string(&path).expect("read docs/harness/milestones.json");
-        let v: Value = serde_json::from_str(&text).expect("milestones.json is JSON");
-        let issues: Vec<u64> = (1..=8)
-            .map(|k| {
-                v["milestones"][format!("m{k}")]["issue"]
-                    .as_u64()
-                    .unwrap_or_else(|| panic!("milestones.json: m{k} has no issue number"))
-            })
-            .collect();
-        assert_eq!(
-            issues, MILESTONE_ISSUES,
-            "milestones.json against MILESTONE_ISSUES"
-        );
+        let err = run(Path::new("/nonexistent"), &[]).unwrap_err();
+        assert!(err.contains("migrate the tracker"), "{err}");
     }
 }

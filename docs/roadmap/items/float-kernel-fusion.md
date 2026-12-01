@@ -11,7 +11,7 @@ notebook: docs/research/notebook/float-training.md
 scope: [crates/uor-r4-float-train/build.rs, crates/uor-r4-float-train/src/lib.rs, crates/uor-r4-float-train/src/cuda_stack.cu, crates/uor-r4-float-train/src/cuda_stack_kernels.rs, crates/uor-r4-float-train/src/fused_quantize*.rs, crates/uor-r4-float-train/src/fused_quantize*.cu, crates/uor-r4-float-train/src/in_space_long.rs, crates/uor-r4-float-train/src/hamilton_sheet.rs, crates/uor-r4-float-train/src/bin/train-in-space.rs, crates/uor-r4-float-train/tests/no_training_crate_dep.rs, crates/uor-r4-float-train/tests/twenty_four_kernel_controls.rs, crates/uor-r4-float-train/tests/fused_*.rs, crates/uor-r4-float-train/Cargo.toml, docs/harness/prep/float-kernel-fusion*, docs/loop/tasks/float-kernel-fusion/**, docs/research/notebook/float-training.md, docs/roadmap/items/float-kernel-fusion.md]
 ---
 
-**November 17, 2026 · retired from the schedule under D68.** The kernel inventory and bit-identical finite fusion controls landed. The matched RTX 5090 cost comparison and default decision remain open for that float recipe. The active #174 path uses other kernels. Reopen the training comparison if a named job would use the flag and matched RTX 5090 short- and long-context stage costs would decide its default. Independently, reopen for a named serving consumer to measure seconds per cached decode step at context 2,048 against the unfused chain. The current flag is training-only. [Timing registration](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/float-kernel-fusion/deepseek-1/ORDER.md) [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md) · [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [claude-285](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/float-kernel-fusion/claude-285/REPORT.md)
+**November 17, 2026 · retired from the schedule under D68.** The kernel inventory and bit-identical finite fusion controls landed. The matched RTX 5090 cost comparison and default decision remain open for that float recipe. The active #4063 path uses other kernels. Reopen the training comparison if a named job would use the flag and matched RTX 5090 short- and long-context stage costs would decide its default. Independently, reopen for a named serving consumer to measure seconds per cached decode step at context 2,048 against the unfused chain. The current flag is training-only. [Timing registration](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/float-kernel-fusion/deepseek-1/ORDER.md) [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md) · [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [claude-285](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/float-kernel-fusion/claude-285/REPORT.md)
 
 ### Historical registration and evidence
 
@@ -21,7 +21,7 @@ The original rationale, acceptance criteria and work instructions follow.
 
 Casey, 4 Nov 2026 (about 17:05Z, in claude's chat): "I ordered a 4090 for my local computer I built, so when it comes tomorrow we can write some custom drivers for it so we can actually reduce our workload in training".
 
-Casey was then told that a fused kernel moves a pinned count: the float crate pins its 26 kernel entry points, and every new kernel also passes a check at load, so each pin and page that counts 26 moves with it. Casey answered (about 18:00Z, recorded on #24, comment 6638209391): "Yes, please build this too to do it the smarter way going forward." So fused kernels are an approved scope change, and the count moves from one kernel list that every check reads.
+Casey was then told that a fused kernel moves a pinned count: the float crate pins its 26 kernel entry points, and every new kernel also passes a check at load, so each pin and page that counts 26 moves with it. Casey answered (about 18:00Z, recorded on #2028, comment 6638209391): "Yes, please build this too to do it the smarter way going forward." So fused kernels are an approved scope change, and the count moves from one kernel list that every check reads.
 
 Why these two kernels first:
 - **The step is host-bound.** [claude-157](../../loop/tasks/fbs-cost-profile/claude-157/REPORT.md) found the backward 62% of a training step in one configuration on an RTX 5090, and 54% in the other, with host time 0.98–0.99 of GPU time. That is launch overhead or a wait at a sync inside the backward; the run does not tell them apart. The cancel rule below is there for that reason.
@@ -41,7 +41,7 @@ Why these two kernels first:
    - **The calls:** a forward makes 12 `activation_quantize16` calls (about 49 tensor ops each) and 50 `q16_residual` calls (13 each), about 1,240 ops in all. Fused, that is 62.
    - **A ceiling, not the gain:** the share is what removing the chains entirely saves. A fused kernel still makes one pass a call, and done-when 4 measures what it saves.
    - **Before that measurement,** no GPU profile had split a served training step by op chain.
-   - [served-rounding-cost](served-rounding-cost.md) (#147, DeepSeek's item, M4) is the item for training as served's 6.83–6.96× slowdown against plain training.
+   - [served-rounding-cost](served-rounding-cost.md) (#3594, DeepSeek's item, M4) is the item for training as served's 6.83–6.96× slowdown against plain training.
    - Its host probe points at the export rounding instead: `grid_code` searches 2,032 grid candidates on the host for every rounded gain on every step, and nine matrices are copied to the host and back each step. Replacing the activation-scale loop saved about 2% of one CPU activation there.
    - That is a host probe, not a GPU profile, but it is the reason the fusion below waits on a measurement.
    - The two items share `hamilton_sheet.rs`, so the claim's overlap check orders their units. This item adds the kernel list that any new GPU kernel for that repair also needs. It does not take on the export rounding.
@@ -82,7 +82,7 @@ Why these two kernels first:
 - The chains and their CPU twins: `hamilton_sheet.rs:657-783` (`q16_residual_ste_scalar :693`, `activation_scale_scalar :709`, `activation_quantize16_ste_scalar :723`). Kernels load through `cuda_stack_kernels.rs:373-394`; the PTX is embedded at `:132-133`.
 - The historical filename `tests/twenty_four_kernel_controls.rs` keeps its earlier count; its header (`:1-6`) records that choice, and the crate description carries no numeric kernel count.
 - **Where the kernels go** (claude-284's cancel probe). `cuda_stack.cu`'s SHA-256 is pinned as earlier sheets' source identity (`spiralcore_fbs_sheet.rs:54`, tested at `:4156`), so the fused kernels get their own source, `src/fused_quantize.cu`, built by `build.rs` as their own PTX module, as the SpiralCore arms were. The one-step gate needs the served model parts and the step's loss, which only `in_space_long.rs`'s `tests` module reaches; the unit changes no line outside it.
-- **Where it runs.** Kernel development may use Casey's local RTX 4090 (Linux) once it is up. The gates that count, done-when 2 to 4, run on an RTX 5090 pod. That is Casey's call 1 of 4 Nov (#24 6638209391): qualification stays on 5090 pods until the 4090 bring-up's step 4 shows the cards agree. A 4090 needs its own PTX target (it cannot load `compute_120`).
+- **Where it runs.** Kernel development may use Casey's local RTX 4090 (Linux) once it is up. The gates that count, done-when 2 to 4, run on an RTX 5090 pod. That is Casey's call 1 of 4 Nov (#2028 6638209391): qualification stays on 5090 pods until the 4090 bring-up's step 4 shows the cards agree. A 4090 needs its own PTX target (it cannot load `compute_120`).
 
 ## Rules that apply
 
@@ -93,7 +93,7 @@ Why these two kernels first:
 
 ## Sources
 
-- Casey's words, 4 Nov 2026, quoted above; #24 comment 6638209391.
+- Casey's words, 4 Nov 2026, quoted above; #2028 comment 6638209391.
 - [claude-157's REPORT](../../loop/tasks/fbs-cost-profile/claude-157/REPORT.md).
 - [claude-279's REPORT](../../loop/tasks/one-model-end-to-end/claude-279/REPORT.md), the cached step's cost.
 - [served-rounding-cost](served-rounding-cost.md) and [deepseek-5's REPORT](../../loop/tasks/one-model-end-to-end/deepseek-5/REPORT.md), training as served's slowdown.

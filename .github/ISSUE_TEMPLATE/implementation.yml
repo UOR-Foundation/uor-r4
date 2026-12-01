@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Follow docs/integration/NOW.md, project-track.md, current-state.md and AGENTS.md.
-        #24 owns the ordered roadmap (milestones M1–M8, #25–#32). Reuse an existing responsibility before creating another tracker.
+        #2028 owns the ordered roadmap (milestones M1–M8, #2029–#2036). Reuse an existing responsibility before creating another tracker.
         Hard rules: no softmax/softplus/sigmoid/tanh/GELU anywhere (D23/D25); no matmul/GEMM in training or serving (D25/D30); D37 allows float in offline training only, in a separate scanned module; serving is integer-only (D11).
   - type: input
     id: owner

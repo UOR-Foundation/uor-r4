@@ -236,10 +236,10 @@ fn a_stop_file_stops_on_the_kill_switch() {
 }
 
 #[test]
-fn the_pause_label_on_the_tracker_24_stops() {
+fn the_pause_label_on_2028_stops() {
     let r = Repo::new(&[("a", "ready", Some("[crates/a/**]"))]);
     let mut f = fake(vec![], json!({}));
-    f["labels"] = json!({"24": ["loop:pause"]});
+    f["labels"] = json!({"2028": ["loop:pause"]});
     let o = r.next(&f);
     assert_eq!(o.status.code(), Some(1), "{o:?}");
     assert!(decision(&o).contains("loop:pause"), "{o:?}");

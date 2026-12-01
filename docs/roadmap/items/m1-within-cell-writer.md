@@ -13,11 +13,11 @@ scope: [crates/uor-r4-discrete/**, docs/harness/prep/m1-within-cell-writer*, doc
 
 ## Why it matters
 
-Stage T (#56) admits 5,009 of 14,287 target cells on T16_fz, but OuterL1V1 selects only 455 top-1. On the same admitted cells, exact TRAIN-built read-code and successor tables score 2,140 and 3,084. Full-vector addressing (#54) also raised admission while checkpoint-0 top-1 fell. The first bottleneck is selection inside admitted cells, not shortlist reach or vocabulary-scan cost.
+Stage T (#2836) admits 5,009 of 14,287 target cells on T16_fz, but OuterL1V1 selects only 455 top-1. On the same admitted cells, exact TRAIN-built read-code and successor tables score 2,140 and 3,084. Full-vector addressing (#2834) also raised admission while checkpoint-0 top-1 fell. The first bottleneck is selection inside admitted cells, not shortlist reach or vocabulary-scan cost.
 
 ## What is missing
 
-A writer that recovers the information already present in the read without confusing admission gains with token-selection gains. UOR-Foundation/uor-r4#3128 proposes a new snap/relation/frame law; UOR-Foundation/uor-r4#3129 proposes conditioning interior reads on predicted endpoints. These are versioned mechanism changes, not repairs to the registered old law. Old checkpoints and C8/C10 controls keep their behavior.
+A writer that recovers the information already present in the read without confusing admission gains with token-selection gains. #3128 proposes a new snap/relation/frame law; #3129 proposes conditioning interior reads on predicted endpoints. These are versioned mechanism changes, not repairs to the registered old law. Old checkpoints and C8/C10 controls keep their behavior.
 
 The decisive work starts with error decomposition and a zero-update read experiment (B0), not a training campaign. The primary B0 comparison is two-pass endpoint-output framing against nearest-endpoint single-pass framing on exact eight-bit interior-key accuracy over the intersection of admitted rows. Simpler controls include a 16→16 TRAIN-estimated frame remap, frozen/permuted frames, a within-cell read-code reranker, and a permuted-code null. `G`, `T_frozen` and `T_rebuilt` remain distinct TRAIN-only controls.
 
@@ -31,11 +31,11 @@ Two passes add no target information, and a four-bit endpoint output cannot reco
 - B0 compares current single-pass, nearest-endpoint single-pass, two-pass, frozen/permuted frames, a 16→16 frame remap, lookup controls and the within-cell reranker on the same re-derived epoch-0 FullVectorV1 table under OuterL1V1 and frozen DEV rows.
 - The primary comparison uses the strict paired rule `d > 24 && d^2 > 4(b+c)` on eight-bit interior-key accuracy over the pre-registered intersection of admitted rows. Total top-1, intersection-admitted top-1, admission, code coverage, non-inertness, comparison counts, resident bytes and throughput are reported separately.
 - New-law controls pin bounded arithmetic, negative gates, multiple active levels, `s[12]=1/2`, direct copy succession, frame selection on TRAIN/validation, and old-lineage parity. Every negative gate is shown failing before its implementation passes.
-- UOR-Foundation/uor-r4#3128 and UOR-Foundation/uor-r4#3129 close only when their acceptance controls and the relevant matched receipts are sealed. A negative closes only the tested configuration. Training requires a positive B0 plus a new sheet, component ablations, throughput projection and distinct data-order or initialization replication. D11 is a separate later unit.
+- #3128 and #3129 close only when their acceptance controls and the relevant matched receipts are sealed. A negative closes only the tested configuration. Training requires a positive B0 plus a new sheet, component ablations, throughput projection and distinct data-order or initialization replication. D11 is a separate later unit.
 
 ## How to start
 
-1. Read the Stage T record, #54's missing outer-key arm, `discrete.cu`, `address_cells.rs`, `w2_capacity.rs`, and issues UOR-Foundation/uor-r4#3128/#3129. Preserve old-law identity and do not touch UOR-Foundation/uor-r4#3258's or UOR-Foundation/uor-r4#3264's active branches.
+1. Read the Stage T record, #2834's missing outer-key arm, `discrete.cu`, `address_cells.rs`, `w2_capacity.rs`, and issues #3128/#3129. Preserve old-law identity and do not touch #3258's or #3264's active branches.
 2. Produce the error decomposition first. If the within-cell reranker captures the gap, pursue writer scoring rather than another read law.
 3. Write the B0 ORDER and one-page GPU sheet with exact arms, common-support statistics, permuted nulls, stop rules, artifact identities and complete costs. Obtain non-author FIT and the lab's D67 pre-run review before GPU evaluation.
 4. Implement only the declared B0 mechanisms with failing host and finite GPU controls first. Refuse inert position modes, block counts other than four, and any identity bypass. Report one primary comparison; secondary readouts do not create repeated opportunities to pass.

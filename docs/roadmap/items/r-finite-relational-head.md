@@ -19,7 +19,7 @@ The relation read is one of the trunk's planned reads.
 
 K16-A reached its 16,404 batches and can satisfy the prerequisite for the next stage (architect review section 5), but the finite relational head has not been trained. The Relation read passes 9 of 9 controls.
 
-**Preparation done; released now that `#2836` is `done` (`antigravity-95`).** `antigravity-65` (UOR-Foundation/uor-r4#3210) pre-registered `docs/harness/prep/r-finite-relational-head-2026-10-25.md` (`TEST FITNESS: FIT`) and held the item until `m1-bvg-k-stage-t-training` (`#2836`) completed and `crates/uor-r4-discrete/**` was added to its scope. With `#2836` (`#3239`) `done` and `crates/uor-r4-discrete/**` free, this item is `ready` to run after a D67 pre-run review.
+**Preparation done; released now that `#2836` is `done` (`antigravity-95`).** `antigravity-65` (#3210) pre-registered `docs/harness/prep/r-finite-relational-head-2026-10-25.md` (`TEST FITNESS: FIT`) and held the item until `m1-bvg-k-stage-t-training` (`#2836`) completed and `crates/uor-r4-discrete/**` was added to its scope. With `#2836` (`#3239`) `done` and `crates/uor-r4-discrete/**` free, this item is `ready` to run after a D67 pre-run review.
 
 ## Done when
 

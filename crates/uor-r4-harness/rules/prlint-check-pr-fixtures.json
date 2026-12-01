@@ -97,7 +97,7 @@
         [
           "prlint.headline_vs_registry",
           "warn",
-          "after 37/232 does not match the registry headline for M1 #25",
+          "after 37/232 does not match the registry headline for M1 #2029",
           "state the move (`headline 37/232 \u2192 after`) or correct the"
         ],
         [

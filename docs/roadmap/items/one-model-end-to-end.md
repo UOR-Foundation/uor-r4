@@ -15,7 +15,7 @@ scope: [bake-off/reply-control*, Cargo.lock, conformance/generated/stack-contrac
 
 This item is the last part of the open owner direction's order: "`turn-memory-reply` first, then the integer serving of the parts, R7, and one model end to end" (`PLAN.md:86`). Casey added on 29 Oct (about 20:05Z) that it be done "in a smart way that considers the whole project and outside research we can draw from to see what exactly we are probably dealing with instead of making quick (and wrong) decisions".
 
-[The assessment](../../loop/tasks/infra-loop-harness/claude-201/ASSESSMENT.md) is that reading. A fresh decision review passed it in its third round (owner log on #24, `6507593846`). Its findings on 29 Oct, before the held-out-phrasing panels and generation runs:
+[The assessment](../../loop/tasks/infra-loop-harness/claude-201/ASSESSMENT.md) is that reading. A fresh decision review passed it in its third round (owner log on #2028, `6507593846`). Its findings on 29 Oct, before the held-out-phrasing panels and generation runs:
 - **The replies are templated; DEV and Fresh V2 do not hold out prompt templates.**
   - A reply-only control, keyed on the reply's own last tokens, already gets 8,089 of DEV's later rows. The chosen key gets 8,822 / 9,655.
   - The sealed Fresh V2 panel comes from the same generator. The bigram table T2 scores 6,582 / 14,479 there, against 6,300 / 14,287 on DEV.
@@ -89,7 +89,7 @@ unavailable because this artifact carries neither mechanism. See
 
 **November 17, 2026.** The original census and subsequent free-generation results remain below. The November 16 written-state decision specifies the current path to complete held-out replies and a served model. Score P3 replies and P4 raw-word replay under their own gates. The merged timed place-read parity diagnostic measures a narrower operator boundary. The P0 reference scorer does not measure replies or artifact replay. [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [Integration item](https://github.com/UOR-Foundation/uor-r4/issues/4064) [PR #4046](https://github.com/UOR-Foundation/uor-r4/pull/4046) · [PR #4057](https://github.com/UOR-Foundation/uor-r4/pull/4057) · [PR #3937](https://github.com/UOR-Foundation/uor-r4/pull/3937)
 
-**The one track (owner direction, 6 Nov, #24 6675163438): the trunk learns human text.** Every claude unit
+**The one track (owner direction, 6 Nov, #2028 6675163438): the trunk learns human text.** Every claude unit
 goes to the trunk's no-memory top-1 on the human held-out panel until it beats both its TRAIN's unigram and T2
 beyond the paired band, at every seed. P6 and all serving, speed, integer, long-context and size work are
 parked until then. The sequence, each step chosen by the one before it:
@@ -276,7 +276,7 @@ failed diagnostic cannot contaminate the next forward on that thread. See
   pod differ by 31%. So the passes stay serial, and P5's pod repeats one A and
   one B pair, as the Bar's Inconclusive rule says. Two 2,048 passes at once
   took 2.39 times one pass on P2b's pod, so those stay one at a time. Decode is
-  99% of a 2,048 pass. By a lab decision on #24, P3's next unit is an exact
+  99% of a 2,048 pass. By a lab decision on #2028, P3's next unit is an exact
   decode cache, which replaces P3(b) and P3(c).
   [claude-278](../../loop/tasks/one-model-end-to-end/claude-278/REPORT.md)
   built its first unit: a one-position step with each layer's scan state and
@@ -327,7 +327,7 @@ failed diagnostic cannot contaminate the next forward on that thread. See
   - free-generation measures;
   - decode rules: greedy against a Flock rank rule;
   - integer-artifact measures.
-- **The pivot assessment** ([claude-326](../../loop/tasks/one-model-end-to-end/claude-326/ASSESSMENT.md), 8 Nov, owner decision #24 6726003019).
+- **The pivot assessment** ([claude-326](../../loop/tasks/one-model-end-to-end/claude-326/ASSESSMENT.md), 8 Nov, owner decision #2028 6726003019).
   - **Where the replies fail:** every served configuration from 4 to 8 Nov scored 0 complete on `m2-fresh256`, and the replies fail at the first reply token. There the model must choose which prompt value the question asks for.
   - **The leading hypothesis is the read's query path:** copy heads match only the current token, and no learned-query read has learned where to look. Data is not yet excluded.
   - **The next unit (claude-327):**
@@ -345,7 +345,7 @@ failed diagnostic cannot contaminate the next forward on that thread. See
    It also says which panel, if any, holds new templates.
 2. **The overturn check (GPU, under a prep sheet with a fresh FIT and a pre-run review).** Score turn-memory-reply claude-194's (r), (r0), and (r) with its memory off.
    - **Pinned in the sheet:** the checkpoints by store path, `SHA256SUMS` and step; the binary's sha; a lease and cost inside the caps.
-   - **The pod** also seals a float reference for the read's parity: claude-194's (r), with its memory off, at both seeds. That is every DEV row's writer and nearest pick, and its 64 greedy samples. The parity itself, kept sets and top-1, is `integer-hamming-read`'s step 5, on the checkpoint that item's prep sheet names; the first greedy divergence is done-when 3's integer-artifact measure (claude-205's decision review, on #95).
+   - **The pod** also seals a float reference for the read's parity: claude-194's (r), with its memory off, at both seeds. That is every DEV row's writer and nearest pick, and its 64 greedy samples. The parity itself, kept sets and top-1, is `integer-hamming-read`'s step 5, on the checkpoint that item's prep sheet names; the first greedy divergence is done-when 3's integer-artifact measure (claude-205's decision review, on #3407).
    - **Rows:** DEV's 3,406 later rows the reply table does not name, and its 32 unkeyed openings, judged pooled (3,438).
    - **Band, fixed in advance:** `max(2·√(b+c), the two-seed spread)`, where b and c are the paired discordant rows.
    - **The cells:**

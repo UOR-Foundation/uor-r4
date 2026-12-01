@@ -13,7 +13,7 @@ scope: [web/studio/index.html, web/studio/index.css, web/studio/README.md, web/s
 
 ## Why it matters
 
-The owner wants the AI Webstudio's live chat window to behave like an ordinary LLM chat: Enter sends, Shift+Enter adds a newline, ArrowUp/Down recalls prompts with draft preservation, long text pastes and text/source files are accepted, and real tokens/s and usage are visible. The native `uor-chat` loopback service delivered in UOR-Foundation/uor-r4#3606 now supplies the actual engine and exact metrics.
+The owner wants the AI Webstudio's live chat window to behave like an ordinary LLM chat: Enter sends, Shift+Enter adds a newline, ArrowUp/Down recalls prompts with draft preservation, long text pastes and text/source files are accepted, and real tokens/s and usage are visible. The native `uor-chat` loopback service delivered in #3606 now supplies the actual engine and exact metrics.
 
 ## What is missing
 
@@ -34,16 +34,16 @@ and nothing sends implicitly. See [deepseek-3](../../loop/tasks/studio-conversat
 
 ## How to start
 
-Use `docs/loop/tasks/studio-conversational-composer/kimi-1/ORDER.md` and the delivered native API in UOR-Foundation/uor-r4#3606. Write failing composer and SSE/metrics tests first, then implement the plain-JS controller and native source without adding a runtime dependency or mounting the separate typed library. Keep R4 image decomposition for its own item.
+Use `docs/loop/tasks/studio-conversational-composer/kimi-1/ORDER.md` and the delivered native API in #3606. Write failing composer and SSE/metrics tests first, then implement the plain-JS controller and native source without adding a runtime dependency or mounting the separate typed library. Keep R4 image decomposition for its own item.
 
 ## Rules that apply
 
-- Preserve existing engine, tokenizer, model artifacts, non-model workflows, and the typed-migration track in #125. #143 remains open for its full IDE/MCP acceptance scope.
+- Preserve existing engine, tokenizer, model artifacts, non-model workflows, and the typed-migration track in #3500. #3569 remains open for its full IDE/MCP acceptance scope.
 - No new runtime dependency, production publish, paid provider, silent truncation, fake token metrics, persisted launch token, or unsupported image success.
 - Mark the delivered `uor-chat-openai-loopback` dependency done when this unit completes; do not reopen or widen its native transport implementation unless a concrete integration defect requires it.
 
 ## Sources
 
-- The owner's conversational Studio request in `PLAN.md` and the delivered native service in UOR-Foundation/uor-r4#3606 / #149.
+- The owner's conversational Studio request in `PLAN.md` and the delivered native service in #3606 / #3595.
 - `web/studio/index.html`, `web/studio/assets/js/studio_api.js`, `studio_ui.js`, `model_sources.js`, and `crates/uor-r4-integer/src/openai.rs` / `loopback.rs`.
-- #125 and #143 remain separate acceptance tracks.
+- #3500 and #3569 remain separate acceptance tracks.

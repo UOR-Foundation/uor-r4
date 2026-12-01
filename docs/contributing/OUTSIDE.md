@@ -19,7 +19,7 @@ acquire a `lab:*` label. A maintainer runs those gates for you.
 1. Read the [charter](../../CHARTER.md), [current plan](../../PLAN.md) and [project overview](../../README.md).
 2. Check the [technical rules](HARD-RULES.md) for the part you want to change.
 3. Pick an [open roadmap item](../roadmap/README.md) marked **open to anyone**. M2 and M3 are working toward grounded replies and durable memory. M5 and M6 have instruments, M7 has a working Studio, and M8 awaits the same qualified model. Each item names the qualification or repair still needed.
-4. Post an intent note on the owning milestone issue, or on [#24] for tracker work,
+4. Post an intent note on the owning milestone issue, or on [#2028] for tracker work,
    saying what you will do and where. That is the whole claim step for a human: a
    comment. No label is needed and none will be expected of you.
 5. Work on a short-lived branch from `origin/main`, keep the diff small, and open a
@@ -40,7 +40,7 @@ These commands build and test the default substrate. To run a model locally, fol
 ## Getting data
 
 The public model and dataset cards are named in the [README](../../README.md). The sealed
-evaluation artifacts are not public. If a reproduction needs one, say so on [#24] and a
+evaluation artifacts are not public. If a reproduction needs one, say so on [#2028] and a
 maintainer will scope a version that uses public inputs.
 
 ## What happens to your PR
@@ -56,8 +56,8 @@ applies your commits to a branch in this repository, runs the full gate set ther
 PR with yours linked for attribution; your PR is then closed as adopted. That is a GitHub limit on
 fork runs, not a judgement on the work, and it is how outside contributions land here.
 
-[#24]: https://github.com/R4-Laboratories/uor-r4/issues/24
-[#25]: https://github.com/R4-Laboratories/uor-r4/issues/25
-[#28]: https://github.com/R4-Laboratories/uor-r4/issues/28
-[#29]: https://github.com/R4-Laboratories/uor-r4/issues/29
-[#32]: https://github.com/R4-Laboratories/uor-r4/issues/32
+[#2028]: https://github.com/UOR-Foundation/uor-r4/issues/2028
+[#2029]: https://github.com/UOR-Foundation/uor-r4/issues/2029
+[#2032]: https://github.com/UOR-Foundation/uor-r4/issues/2032
+[#2033]: https://github.com/UOR-Foundation/uor-r4/issues/2033
+[#2036]: https://github.com/UOR-Foundation/uor-r4/issues/2036

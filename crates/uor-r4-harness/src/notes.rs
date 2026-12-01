@@ -386,7 +386,7 @@ pub fn watched_issues(regs: Option<&crate::registries::Registries>) -> Vec<i64> 
             out.extend(r.milestones.iter().map(|m| m.issue));
             out
         }
-        _ => vec![25, 26, 27, 28],
+        _ => vec![2029, 2030, 2031, 2032],
     }
 }
 
@@ -480,7 +480,7 @@ mod tests {
         };
         assert_eq!(watched_issues(Some(&no_tracker)), vec![2029, 2030]);
         // And with no registry at all, the known ids still surface notes.
-        assert_eq!(watched_issues(None), vec![25, 26, 27, 28]);
+        assert_eq!(watched_issues(None), vec![2029, 2030, 2031, 2032]);
     }
 
     fn milestone(issue: i64) -> crate::registries::Milestone {

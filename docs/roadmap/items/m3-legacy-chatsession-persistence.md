@@ -39,6 +39,6 @@ Either the three value stores serialize and the test passes, or the ignored test
 
 ## Sources
 
-- issue#2031 (folds UOR-Foundation/uor-r4#1476)
+- issue#2031 (folds #1476)
 - [`crates/uor-r4-integer/src/session.rs`](../../../crates/uor-r4-integer/src/session.rs)
 - [`crates/uor-r4-integer/src/stack/tests.rs`](../../../crates/uor-r4-integer/src/stack/tests.rs)

@@ -606,7 +606,7 @@ mod registry_gate_tests {
     /// Asserted against Python's own message, including the names it lists.
     #[test]
     fn an_unknown_line_is_reported_with_pythons_text() {
-        let body = "Line: a line that does not exist | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #25\n";
+        let body = "Line: a line that does not exist | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #2029\n";
         let p = count_matches_registry(&fields(body), &regs());
         assert_eq!(p.len(), 1, "{p:?}");
         assert_eq!(p[0].rule, "prlint.count_matches_registry");
@@ -625,7 +625,7 @@ mod registry_gate_tests {
     /// below it and *must* be reported.
     #[test]
     fn a_count_below_the_registry_is_reported() {
-        let body = "Line: saved discrete six-bar close | count 5/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #25\n";
+        let body = "Line: saved discrete six-bar close | count 5/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #2029\n";
         let p = count_matches_registry(&fields(body), &regs());
         assert_eq!(p.len(), 1, "{p:?}");
         assert_eq!(
@@ -637,7 +637,7 @@ mod registry_gate_tests {
     /// A count **at** the registry's raises nothing: this gate reports a reset, not agreement.
     #[test]
     fn a_count_at_the_registry_is_silent() {
-        let body = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #25\n";
+        let body = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #2029\n";
         assert!(count_matches_registry(&fields(body), &regs()).is_empty());
     }
 
@@ -645,7 +645,7 @@ mod registry_gate_tests {
     /// nag a lab whose body agrees with the registry.
     #[test]
     fn a_known_line_at_its_registry_count_is_silent() {
-        let body = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #25\n";
+        let body = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #2029\n";
         assert!(count_matches_registry(&fields(body), &regs()).is_empty());
     }
 
@@ -662,7 +662,7 @@ mod registry_gate_tests {
     /// here: whether that is intended is a policy question, and the port matches Python either way.**
     #[test]
     fn the_headline_gate_fires_only_on_a_self_contradicting_body() {
-        let firing = "Line: saved discrete six-bar close | count 6/6 | headline 5/6 -> 5/6\nDecision: KEEP\nReferences #25\n";
+        let firing = "Line: saved discrete six-bar close | count 6/6 | headline 5/6 -> 5/6\nDecision: KEEP\nReferences #2029\n";
         let p = headline_vs_registry(&fields(firing), &regs());
         assert_eq!(
             p.len(),
@@ -672,7 +672,7 @@ mod registry_gate_tests {
         assert_eq!(p[0].rule, "prlint.headline_vs_registry");
         assert!(
             p[0].message
-                .contains("does not match the registry headline for M1 #25"),
+                .contains("does not match the registry headline for M1 #2029"),
             "{}",
             p[0].message
         );
@@ -684,7 +684,7 @@ mod registry_gate_tests {
 
         // A body that STATES its move is never reported, even when the after value is nowhere near
         // the registry - because D21 lets a line move, and saying so is the whole declaration.
-        let moved = "Line: saved discrete six-bar close | count 6/6 | headline 5/6 -> 6/6\nDecision: KEEP\nReferences #25\n";
+        let moved = "Line: saved discrete six-bar close | count 6/6 | headline 5/6 -> 6/6\nDecision: KEEP\nReferences #2029\n";
         assert!(
             headline_vs_registry(&fields(moved), &regs()).is_empty(),
             "a stated move is the declaration, not an exception to it"
@@ -719,12 +719,12 @@ mod registry_gate_tests {
     fn the_milestone_is_the_one_the_body_is_about() {
         let r = regs();
         // Names M1's line, so M1 scores 3 on the line match regardless of issue order.
-        let body = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nReferences #28 #25\n";
+        let body = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nReferences #2032 #2029\n";
         let f = fields(body);
         assert_eq!(find_milestone(&r, &f).map(|m| m.id), Some("M1".into()));
 
         // Names M4's line -> M4.
-        let body4 = "M4\nReferences #28\n";
+        let body4 = "M4\nReferences #2032\n";
         assert_eq!(
             find_milestone(&r, &fields(body4)).map(|m| m.id),
             Some("M4".into())
@@ -878,7 +878,7 @@ mod pivot_record_tests {
     /// check whether the line really moved.
     #[test]
     fn both_branches_of_the_pivot_gate_are_reported_with_pythons_text() {
-        let registry_side = "Line: saved discrete six-bar close | count 0/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #25\n";
+        let registry_side = "Line: saved discrete six-bar close | count 0/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #2029\n";
         let p = pivot_at_three(&fields(registry_side), &regs(), "2026-10-14");
         assert_eq!(p.len(), 1, "{p:?}");
         assert_eq!(p[0].severity, "error");
@@ -887,12 +887,12 @@ mod pivot_record_tests {
             "line 'saved discrete six-bar close' is at registry count 6/6 and the body announces no pivot"
         );
         assert!(
-            p[0].fix.contains("this PR is a pivot card on #25"),
+            p[0].fix.contains("this PR is a pivot card on #2029"),
             "{}",
             p[0].fix
         );
 
-        let declared_side = "Line: fixture pivot | count 3/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #25\n";
+        let declared_side = "Line: fixture pivot | count 3/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #2029\n";
         let p2 = pivot_at_three(&fields(declared_side), &regs(), "2026-10-14");
         assert_eq!(p2.len(), 1, "{p2:?}");
         assert_eq!(
@@ -904,14 +904,14 @@ mod pivot_record_tests {
     /// **Announcing a pivot silences it** — the gate asks for a decision, not for the line to stop.
     #[test]
     fn an_announced_pivot_silences_the_gate() {
-        let body = "Line: saved discrete six-bar close | count 0/6 | headline 6/6 -> 6/6\nDecision: KEEP\npivot card\nReferences #25\n";
+        let body = "Line: saved discrete six-bar close | count 0/6 | headline 6/6 -> 6/6\nDecision: KEEP\npivot card\nReferences #2029\n";
         assert!(pivot_at_three(&fields(body), &regs(), "2026-10-14").is_empty());
     }
 
     /// A line below three raises nothing, so the gate does not nag every ordinary PR.
     #[test]
     fn a_line_below_three_is_silent() {
-        let body = "Line: learned grounding and abstention | count 0/3 | headline 0/1 -> 0/1\nDecision: KEEP\nReferences #27\n";
+        let body = "Line: learned grounding and abstention | count 0/3 | headline 0/1 -> 0/1\nDecision: KEEP\nReferences #2031\n";
         assert!(pivot_at_three(&fields(body), &regs(), "2026-10-14").is_empty());
     }
 
@@ -919,7 +919,7 @@ mod pivot_record_tests {
     /// describing a record it never wrote.
     #[test]
     fn both_record_path_branches_are_reported_with_pythons_text() {
-        let none = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #25\n";
+        let none = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #2029\n";
         let p = record_path(&fields(none), &repo(), "2026-10-14");
         assert_eq!(p.len(), 1, "{p:?}");
         assert_eq!(p[0].severity, "warn");
@@ -933,7 +933,7 @@ mod pivot_record_tests {
             "the fix names TODAY, which is why the date is a parameter"
         );
 
-        let missing = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nRecord: docs/labs/nope-2026-01-01/README.md\nReferences #25\n";
+        let missing = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nRecord: docs/labs/nope-2026-01-01/README.md\nReferences #2029\n";
         let p2 = record_path(&fields(missing), &repo(), "2026-10-14");
         assert_eq!(p2.len(), 1, "{p2:?}");
         assert_eq!(
@@ -946,7 +946,7 @@ mod pivot_record_tests {
     /// usable: it must not report a lab that wrote its record.
     #[test]
     fn an_existing_record_is_silent() {
-        let body = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nRecord: docs/labs/prlint-registry-gates-2026-10-14/README.md\nReferences #25\n";
+        let body = "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nRecord: docs/labs/prlint-registry-gates-2026-10-14/README.md\nReferences #2029\n";
         let p = record_path(&fields(body), &repo(), "2026-10-14");
         assert!(p.is_empty(), "an existing record must be silent: {p:?}");
     }
@@ -958,7 +958,7 @@ mod pivot_record_tests {
     #[test]
     fn archive_evidence_path_is_parsed() {
         let f = fields(&format!(
-            "{KEEP}Record: archive/evidence/k16-2026-10-14/summary.json\nReferences #25\n"
+            "{KEEP}Record: archive/evidence/k16-2026-10-14/summary.json\nReferences #2029\n"
         ));
         assert_eq!(
             f.record_paths,
@@ -974,7 +974,7 @@ mod pivot_record_tests {
     #[test]
     fn notebook_path_is_parsed_and_chosen_when_no_dated_path() {
         let f = fields(&format!(
-            "{KEEP}Record: docs/research/notebook/starling.md\nReferences #25\n"
+            "{KEEP}Record: docs/research/notebook/starling.md\nReferences #2029\n"
         ));
         assert_eq!(f.record_paths, vec!["docs/research/notebook/starling.md"]);
         assert_eq!(f.record_path, "docs/research/notebook/starling.md");
@@ -984,7 +984,7 @@ mod pivot_record_tests {
     #[test]
     fn dated_path_wins_over_notebook() {
         let f = fields(&format!(
-            "{KEEP}Notebook: docs/research/notebook/starling.md\nRecord: docs/labs/x-2026-10-19/README.md\nReferences #25\n"
+            "{KEEP}Notebook: docs/research/notebook/starling.md\nRecord: docs/labs/x-2026-10-19/README.md\nReferences #2029\n"
         ));
         assert_eq!(f.record_path, "docs/labs/x-2026-10-19/README.md");
     }
@@ -1003,7 +1003,7 @@ mod pivot_record_tests {
         let dir = notebook_repo(
             "# starling\n\n| Date | What ran | Number | Bar | Verdict | Artifact |\n|---|---|---|---|---|---|\n| note | not a row | | | | |\n",
         );
-        let body = format!("{KEEP}Record: docs/research/notebook/starling.md\nReferences #25\n");
+        let body = format!("{KEEP}Record: docs/research/notebook/starling.md\nReferences #2029\n");
         let p = record_path(&fields(&body), dir.path(), "2026-10-19");
         assert_eq!(p.len(), 1, "{p:?}");
         assert_eq!(
@@ -1023,7 +1023,7 @@ mod pivot_record_tests {
         let ev = dir.path().join("archive/evidence/run-2026-10-19");
         std::fs::create_dir_all(&ev).expect("evidence dir");
         std::fs::write(ev.join("README.md"), "sealed").expect("evidence file");
-        let body = format!("{KEEP}Record: docs/research/notebook/starling.md, artifact archive/evidence/run-2026-10-19/README.md\nReferences #25\n");
+        let body = format!("{KEEP}Record: docs/research/notebook/starling.md, artifact archive/evidence/run-2026-10-19/README.md\nReferences #2029\n");
         let f = fields(&body);
         assert_eq!(f.record_path, "archive/evidence/run-2026-10-19/README.md");
         let p = record_path(&f, dir.path(), "2026-10-19");
@@ -1039,7 +1039,7 @@ mod pivot_record_tests {
         let dir = notebook_repo(
             "| Date | What ran | Number | Bar | Verdict | Artifact |\n|---|---|---|---|---|---|\n| 2026-10-19 | v5 read | 20/40 | 34/40 | KEEP | archive/evidence/x |\n",
         );
-        let body = format!("{KEEP}Record: docs/research/notebook/starling.md\nReferences #25\n");
+        let body = format!("{KEEP}Record: docs/research/notebook/starling.md\nReferences #2029\n");
         let p = record_path(&fields(&body), dir.path(), "2026-10-19");
         assert!(p.is_empty(), "{p:?}");
     }
@@ -1179,10 +1179,8 @@ pub fn current_state_entry(f: &crate::prbody::Fields, text: Option<&str>) -> Vec
             "add the file with a newest-first entry, or drop the claim",
         )];
     };
-    // `#<n>` only. The bare number was accepted too while the milestones were #2029-#2036, but a
-    // bare 25 (M1 on R4-Laboratories/uor-r4) would match any "25" in the file, a date included.
-    let issue_re =
-        issue.map(|i| Regex::new(&format!(r"#{i}\b")).expect("a valid pattern from an integer"));
+    let issue_re = issue
+        .map(|i| Regex::new(&format!(r"#{i}\b|\b{i}\b")).expect("a valid pattern from an integer"));
     let mut hit = String::new();
     if let Some(rx) = issue_re.as_ref() {
         if rx.is_match(text) {
@@ -1215,7 +1213,7 @@ pub fn current_state_entry(f: &crate::prbody::Fields, text: Option<&str>) -> Vec
             "prlint.current_state_entry",
             "warn",
             "the body claims a current-state entry, but neither a milestone issue nor a dated record topic is named to check it against",
-            "name the milestone (#25-#32) or the record topic in the body",
+            "name the milestone (#2029-#2036) or the record topic in the body",
         )];
     }
     Vec::new()
@@ -1242,7 +1240,7 @@ mod body_gate_tests {
     /// test pins that shape so the next person meets it here rather than in CI.
     #[test]
     fn a_compute_claim_without_a_preregistration_is_reported() {
-        let body = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nThe model was evaluated over 200 rows.\nReferences #25\n";
+        let body = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nThe model was evaluated over 200 rows.\nReferences #2029\n";
         let p = prereg_before_compute(&fields(body));
         assert_eq!(p.len(), 1, "{p:?}");
         assert_eq!(p[0].severity, "error");
@@ -1265,7 +1263,7 @@ mod body_gate_tests {
             "#issuecomment-12345",
             "prep sheet abc",
         ] {
-            let body = format!("Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nThe model was evaluated over 200 rows.\n{marker}\nReferences #25\n");
+            let body = format!("Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nThe model was evaluated over 200 rows.\n{marker}\nReferences #2029\n");
             assert!(
                 prereg_before_compute(&fields(&body)).is_empty(),
                 "{marker} should count as a pre-registration reference"
@@ -1277,7 +1275,7 @@ mod body_gate_tests {
     /// of defect lines doing the discriminating.
     #[test]
     fn a_cpu_claim_is_reported_and_a_reported_defect_is_not() {
-        let accepted = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nThe evaluation ran on the laptop with 200 rows accepted.\nReferences #25\n";
+        let accepted = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nThe evaluation ran on the laptop with 200 rows accepted.\nReferences #2029\n";
         let p = no_cpu_model_compute(&fields(accepted));
         assert_eq!(p.len(), 1, "{p:?}");
         assert_eq!(p[0].severity, "warn");
@@ -1290,7 +1288,7 @@ mod body_gate_tests {
 
         // The same claim, described as a DEFECT, must not be reported - **that exclusion is why the
         // gate is usable**: a body reporting a fixed host fallback is not presenting one.
-        let as_defect = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nThe evaluation ran on the laptop and that is a defect now fixed with a kernel.\nReferences #25\n";
+        let as_defect = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nThe evaluation ran on the laptop and that is a defect now fixed with a kernel.\nReferences #2029\n";
         assert!(
             no_cpu_model_compute(&fields(as_defect)).is_empty(),
             "{:?}",
@@ -1305,7 +1303,7 @@ mod body_gate_tests {
     #[test]
     fn a_host_check_line_needs_no_preregistration() {
         let body =
-            format!("{NARROW_HEAD}ran cargo test -p x: 561 passed, 0 failed\nReferences #25\n");
+            format!("{NARROW_HEAD}ran cargo test -p x: 561 passed, 0 failed\nReferences #2029\n");
         assert!(
             !fields(&body).compute_claims.is_empty(),
             "the parser must see a claim, or this test proves nothing"
@@ -1323,7 +1321,7 @@ mod body_gate_tests {
             "ran kernel qualification 463/14,287 on pod",
             "GPU parity run vs reference 463/14,287",
         ] {
-            let body = format!("{NARROW_HEAD}{line}\nReferences #25\n");
+            let body = format!("{NARROW_HEAD}{line}\nReferences #2029\n");
             assert!(
                 !fields(&body).compute_claims.is_empty(),
                 "no compute claim parsed from {line:?}"
@@ -1340,7 +1338,7 @@ mod body_gate_tests {
             "host-side fallback serves the read path, exact 463/14,287 rows",
             "ran on the laptop in WASM: accuracy 91% on the held-out set",
         ] {
-            let body = format!("{NARROW_HEAD}{line}\nReferences #25\n");
+            let body = format!("{NARROW_HEAD}{line}\nReferences #2029\n");
             assert!(
                 !fields(&body).cpu_claims.is_empty(),
                 "no CPU claim parsed from {line:?}"
@@ -1353,7 +1351,7 @@ mod body_gate_tests {
     /// Q2 (b): training with seeds and step counts still needs one.
     #[test]
     fn a_training_run_line_still_needs_a_preregistration() {
-        let body = format!("{NARROW_HEAD}ran 2 seeds of training to 16,404 steps, top-1 463/14,287\nReferences #25\n");
+        let body = format!("{NARROW_HEAD}ran 2 seeds of training to 16,404 steps, top-1 463/14,287\nReferences #2029\n");
         let p = prereg_before_compute(&fields(&body));
         assert_eq!(p.len(), 1, "{p:?}");
     }
@@ -1361,7 +1359,7 @@ mod body_gate_tests {
     /// Q1 (c): serving the D11 artifact on a client device is not research CPU compute.
     #[test]
     fn serving_the_artifact_on_a_device_is_not_cpu_model_compute() {
-        let body = format!("{NARROW_HEAD}ran on the laptop: served the D11 integer artifact in WASM at 210 tokens/s, 463/14,287 rows\nReferences #25\n");
+        let body = format!("{NARROW_HEAD}ran on the laptop: served the D11 integer artifact in WASM at 210 tokens/s, 463/14,287 rows\nReferences #2029\n");
         assert!(
             !fields(&body).cpu_claims.is_empty(),
             "the parser must see a claim, or this test proves nothing"
@@ -1373,31 +1371,16 @@ mod body_gate_tests {
     #[test]
     fn evaluating_on_the_laptop_cpu_is_still_flagged() {
         let body = format!(
-            "{NARROW_HEAD}ran on the laptop: evaluated the panel, 463/14,287 rows\nReferences #25\n"
+            "{NARROW_HEAD}ran on the laptop: evaluated the panel, 463/14,287 rows\nReferences #2029\n"
         );
         let p = no_cpu_model_compute(&fields(&body));
         assert_eq!(p.len(), 1, "{p:?}");
     }
 
-    /// **A date is not a citation.** The check takes `#<n>` only. While the milestones were
-    /// #2029-#2036 a bare number was accepted as well, but a bare 25 (M1 since 28 Nov 2026) is in
-    /// every file that carries a date like 2026-10-25.
-    #[test]
-    fn a_date_holding_the_issue_number_does_not_satisfy_the_current_state_check() {
-        let body = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nAdded a newest-first entry to docs/integration/current-state.md\nReferences #25\n";
-        let dated = current_state_entry(
-            &fields(body),
-            Some("2026-10-25: an entry about something else"),
-        );
-        assert_eq!(dated.len(), 1, "a bare 25 in a date is not #25: {dated:?}");
-        let cited = current_state_entry(&fields(body), Some("2026-11-28: M1 #25 is closed"));
-        assert!(cited.is_empty(), "{cited:?}");
-    }
-
     #[test]
     fn the_three_current_state_branches() {
         // A claimed entry the file does not mention.
-        let unsupported = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nAdded a newest-first entry to docs/integration/current-state.md\nRecord: docs/labs/nonexistent-topic-2026-10-14/README.md\nReferences #32\n";
+        let unsupported = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nAdded a newest-first entry to docs/integration/current-state.md\nRecord: docs/labs/nonexistent-topic-2026-10-14/README.md\nReferences #2036\n";
         let p = current_state_entry(
             &fields(unsupported),
             Some("a file that mentions nothing relevant"),
@@ -1405,7 +1388,7 @@ mod body_gate_tests {
         assert_eq!(p.len(), 1, "{p:?}");
         assert_eq!(
             p[0].message,
-            "the body claims a current-state entry but docs/integration/current-state.md does not mention #32",
+            "the body claims a current-state entry but docs/integration/current-state.md does not mention #2036",
             "**the ISSUE is named when there is one**, even though it was the TOPIC that failed to match"
         );
 
@@ -1421,7 +1404,7 @@ mod body_gate_tests {
         // Mentioned in full, and a topic is named - so nothing to report. **The topic is the WHOLE
         // directory name**: I wrote a shortened form first and the gate correctly reported the body
         // as unsupported, so the test was wrong rather than the gate.
-        let supported = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nAdded a newest-first entry to docs/integration/current-state.md\nRecord: docs/labs/some-real-topic-2026-10-14/README.md\nReferences #32\n";
+        let supported = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nAdded a newest-first entry to docs/integration/current-state.md\nRecord: docs/labs/some-real-topic-2026-10-14/README.md\nReferences #2036\n";
         let ok = current_state_entry(
             &fields(supported),
             Some("an entry citing some-real-topic-2026-10-14 in passing"),
@@ -1429,40 +1412,28 @@ mod body_gate_tests {
         assert!(ok.is_empty(), "{ok:?}");
     }
 
-    /// **The last milestone issue is a milestone, and it was once silently dropped.** Python's set
-    /// was `range(2029, 2037)` — inclusive of #2036 — and the first version of the parser wrote
+    /// **`#2036` is a milestone issue, and it was silently dropped.** Python's set is
+    /// `range(2029, 2037)` — inclusive of 2036 — and the first version of the parser wrote
     /// `(2029..2036)`, which a half-open Rust range ends one short of. **No fixture caught it**,
-    /// because none of the five captured bodies cited #2036: **the fixtures record what the parser
-    /// returns, not what it could be asked.** Since 28 Nov 2026 the milestones are #25-#32 on
-    /// R4-Laboratories/uor-r4, so the ends are #25 and #32, and #24 (the tracker) and #33 lie
-    /// just outside.
+    /// because none of the five captured bodies cites #2036: **the fixtures record what the parser
+    /// returns, not what it could be asked.**
     #[test]
     fn the_newest_milestone_issue_is_recognised() {
-        let f = fields("Line: x | count 0/3 | headline 1/2 -> 1/2\nReferences #32\n");
+        let f = fields("Line: x | count 0/3 | headline 1/2 -> 1/2\nReferences #2036\n");
         assert_eq!(
             f.milestone_issue,
-            Some(32),
+            Some(2036),
             "the last milestone in the range, inclusive"
         );
-        assert_eq!(f.milestone_ref, "#32");
+        assert_eq!(f.milestone_ref, "#2036");
         // And the first, so the range is right at both ends.
-        let low = fields("Line: x | count 0/3 | headline 1/2 -> 1/2\nReferences #25\n");
-        assert_eq!(low.milestone_issue, Some(25));
+        let low = fields("Line: x | count 0/3 | headline 1/2 -> 1/2\nReferences #2029\n");
+        assert_eq!(low.milestone_issue, Some(2029));
         // And just outside, which must NOT be treated as a milestone.
-        let outside = fields("Line: x | count 0/3 | headline 1/2 -> 1/2\nReferences #33\n");
-        assert_eq!(outside.milestone_issue, None, "#33 is beyond the range");
-        let tracker = fields("Line: x | count 0/3 | headline 1/2 -> 1/2\nReferences #24\n");
+        let outside = fields("Line: x | count 0/3 | headline 1/2 -> 1/2\nReferences #2037\n");
+        assert_eq!(outside.milestone_issue, None, "#2037 is beyond the range");
         assert_eq!(
-            tracker.milestone_issue, None,
-            "#24 is the tracker, below the range"
-        );
-        let legacy = fields("Line: x | count 0/3 | headline 1/2 -> 1/2\nReferences #2030\n");
-        assert_eq!(
-            legacy.milestone_issue, None,
-            "the old UOR-Foundation numbers are not milestones here"
-        );
-        assert_eq!(
-            outside.milestone_ref, "#33",
+            outside.milestone_ref, "#2037",
             "but it is still the ref the body names"
         );
     }
@@ -1470,7 +1441,7 @@ mod body_gate_tests {
     /// A body that does not claim a current-state entry is never reported, whatever the file says.
     #[test]
     fn no_claim_means_no_finding() {
-        let body = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #25\n";
+        let body = "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #2029\n";
         assert!(current_state_entry(&fields(body), None).is_empty());
         assert!(body_gates(&fields(body))
             .iter()
@@ -1573,7 +1544,7 @@ mod linking_gate_tests {
     #[test]
     fn commands_or_a_ticked_box_each_satisfy_the_check_gate() {
         let commands = format!(
-            "{HEAD}```\ncargo test -p uor-r4-harness   -> 351 passed\n```\nReferences #25\n"
+            "{HEAD}```\ncargo test -p uor-r4-harness   -> 351 passed\n```\nReferences #2029\n"
         );
         assert!(
             checks_at_head(&fields(&commands)).is_empty(),
@@ -1584,7 +1555,7 @@ mod linking_gate_tests {
             "and References links the PR"
         );
 
-        let boxed = format!("{HEAD}- [x] Checks run at this exact head\nReferences #25\n");
+        let boxed = format!("{HEAD}- [x] Checks run at this exact head\nReferences #2029\n");
         assert!(
             checks_at_head(&fields(&boxed)).is_empty(),
             "a ticked box is a claim"
@@ -1595,14 +1566,14 @@ mod linking_gate_tests {
     /// matches `exact head` or `check(s) run`, so a ticked unrelated item does not satisfy it.
     #[test]
     fn an_unticked_or_unrelated_box_does_not_satisfy_it() {
-        let unticked = format!("{HEAD}- [ ] Checks run at this exact head\nReferences #25\n");
+        let unticked = format!("{HEAD}- [ ] Checks run at this exact head\nReferences #2029\n");
         assert_eq!(
             checks_at_head(&fields(&unticked)).len(),
             1,
             "unticked is not evidence"
         );
 
-        let unrelated = format!("{HEAD}- [x] Record carried\nReferences #25\n");
+        let unrelated = format!("{HEAD}- [x] Record carried\nReferences #2029\n");
         assert_eq!(
             checks_at_head(&fields(&unrelated)).len(),
             1,
@@ -1613,7 +1584,7 @@ mod linking_gate_tests {
     /// `Closes` links the PR just as `References` does.
     #[test]
     fn closes_also_links_the_pr() {
-        let body = format!("{HEAD}- [x] Checks run at this exact head\nCloses #25\n");
+        let body = format!("{HEAD}- [x] Checks run at this exact head\nCloses #2029\n");
         assert!(org_rules(&fields(&body)).is_empty());
     }
 
@@ -1622,7 +1593,7 @@ mod linking_gate_tests {
     #[test]
     fn a_complete_body_raises_neither() {
         let body = format!(
-            "{HEAD}- [x] Checks run at this exact head\n```\ncargo test\n```\nReferences #25\n"
+            "{HEAD}- [x] Checks run at this exact head\n```\ncargo test\n```\nReferences #2029\n"
         );
         assert!(
             linking_gates(&fields(&body)).is_empty(),
@@ -1780,9 +1751,9 @@ mod check_pr_tests {
             let name = case.get("name").and_then(|v| v.as_str()).unwrap_or("?");
             let body = match name {
                 "empty" => "",
-                "minimal" => "Line: learned grounding and abstention | count 0/3 | headline 0/1 -> 0/1\nDecision: KEEP\nReferences #27\n",
-                "complete" => "Line: learned grounding and abstention | count 0/3 | headline 0/1 -> 0/1\nDecision: KEEP\n- [x] Checks run at this exact head\n```\ncargo test -p uor-r4-harness\n```\nRecord: docs/labs/prlint-linking-gates-2026-10-14/README.md\nReferences #27\n",
-                "unknown-line" => "Line: nope not a line | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #25\n",
+                "minimal" => "Line: learned grounding and abstention | count 0/3 | headline 0/1 -> 0/1\nDecision: KEEP\nReferences #2031\n",
+                "complete" => "Line: learned grounding and abstention | count 0/3 | headline 0/1 -> 0/1\nDecision: KEEP\n- [x] Checks run at this exact head\n```\ncargo test -p uor-r4-harness\n```\nRecord: docs/labs/prlint-linking-gates-2026-10-14/README.md\nReferences #2031\n",
+                "unknown-line" => "Line: nope not a line | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #2029\n",
                 _ => continue,
             };
             let got = check_pr(body, &p, &regs, None, "2026-10-14");
@@ -1865,7 +1836,7 @@ mod check_pr_tests {
         let regs = Registries::load(&paths()).expect("registry");
         // A body with warnings and info but no error, so `ok` must be TRUE.
         let mut f = crate::prbody::parse_pr_body(
-            "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #25\n",
+            "Line: exact addressed memory | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #2029\n",
         );
         // Build the summary the way `check_pr` does, and assert the polarity of the decision.
         f.line_name = "exact addressed memory".into();
@@ -1899,7 +1870,7 @@ const CHECKLIST: [&str; 8] = [
     "Result recorded: one row in docs/research/notebook/<line>.md (a dated docs/labs/<topic>-<YYYY-MM-DD>/ folder only when a run seals artifacts)",
     "docs/integration/NOW.md updated if the next action changed",
     "Every document this change makes stale is updated",
-    "STATUS.md / ROADMAP.md / #24 table updated, or state unchanged",
+    "STATUS.md / ROADMAP.md / #2028 table updated, or state unchanged",
     "README updated in its existing sections, or nothing a reader relies on changed",
     "cargo run -q --locked -p uor-r4-claim-wording -- . passes",
     "After merge: verify on fresh origin/main, delete the branch and worktree, uor-hygiene --apply",
@@ -2234,18 +2205,18 @@ mod gates_declared_tests {
     fn bodies() -> Vec<(&'static str, String)> {
         vec![
             ("empty", String::new()),
-            ("no-line", "Decision: KEEP\nReferences #25\n".into()),
-            ("unknown-line", "Line: nope not a line | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #25\n".into()),
-            ("count-below-registry", "Line: saved discrete six-bar close | count 5/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #25\n".into()),
-            ("no-headline-number", "Line: saved discrete six-bar close | count 6/6\nDecision: KEEP\nReferences #25\n".into()),
-            ("headline-not-moving", "Line: saved discrete six-bar close | count 6/6 | headline 5/6 -> 5/6\nDecision: KEEP\nReferences #25\n".into()),
-            ("registry-line-at-three", "Line: saved discrete six-bar close | count 0/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #25\n".into()),
-            ("no-decision", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nReferences #25\n".into()),
-            ("no-record", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\n- [x] Checks run at this exact head\nReferences #25\n".into()),
-            ("claims-current-state", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nAdded a newest-first entry to docs/integration/current-state.md\n- [x] Checks run at this exact head\nReferences #32\n".into()),
-            ("compute-without-prereg", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nThe model was evaluated over 200 rows.\n- [x] Checks run at this exact head\nReferences #25\n".into()),
-            ("cpu-claim", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nThe evaluation ran on the laptop with 200 rows accepted.\n- [x] Checks run at this exact head\nReferences #25\n".into()),
-            ("no-checks-no-commands", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nRecord: docs/labs/prlint-linking-gates-2026-10-14/README.md\nReferences #25\n".into()),
+            ("no-line", "Decision: KEEP\nReferences #2029\n".into()),
+            ("unknown-line", "Line: nope not a line | count 0/3 | headline 37/232 -> 37/232\nDecision: KEEP\nReferences #2029\n".into()),
+            ("count-below-registry", "Line: saved discrete six-bar close | count 5/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #2029\n".into()),
+            ("no-headline-number", "Line: saved discrete six-bar close | count 6/6\nDecision: KEEP\nReferences #2029\n".into()),
+            ("headline-not-moving", "Line: saved discrete six-bar close | count 6/6 | headline 5/6 -> 5/6\nDecision: KEEP\nReferences #2029\n".into()),
+            ("registry-line-at-three", "Line: saved discrete six-bar close | count 0/6 | headline 6/6 -> 6/6\nDecision: KEEP\nReferences #2029\n".into()),
+            ("no-decision", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nReferences #2029\n".into()),
+            ("no-record", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\n- [x] Checks run at this exact head\nReferences #2029\n".into()),
+            ("claims-current-state", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nAdded a newest-first entry to docs/integration/current-state.md\n- [x] Checks run at this exact head\nReferences #2036\n".into()),
+            ("compute-without-prereg", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nThe model was evaluated over 200 rows.\n- [x] Checks run at this exact head\nReferences #2029\n".into()),
+            ("cpu-claim", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nThe evaluation ran on the laptop with 200 rows accepted.\n- [x] Checks run at this exact head\nReferences #2029\n".into()),
+            ("no-checks-no-commands", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\nRecord: docs/labs/prlint-linking-gates-2026-10-14/README.md\nReferences #2029\n".into()),
             ("no-link", "Line: saved discrete six-bar close | count 6/6 | headline 6/6 -> 6/6\nDecision: KEEP\n- [x] Checks run at this exact head\nRecord: docs/labs/prlint-linking-gates-2026-10-14/README.md\n".into()),
         ]
     }

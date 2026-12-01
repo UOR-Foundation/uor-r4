@@ -95,7 +95,7 @@ median of about **10,900 / 10,600 tokens per second on an Apple M1 laptop**.
 **What this does not show.** These panels come from a templated conversation corpus, and 62.5% of
 the held-out panel's reference replies also appear verbatim in training. M1 shows a model reading
 new prompts into known kinds of reply. It does not show a model inventing new replies or carrying a
-conversation. The evidence: [M1 issue](https://github.com/R4-Laboratories/uor-r4/issues/25) and
+conversation. The evidence: [M1 issue](https://github.com/UOR-Foundation/uor-r4/issues/2029) and
 [M1 close](docs/labs/m1-close-saved-model/README.md).
 
 ### Earlier experiments on human text and conversation (6–14 November)
@@ -148,7 +148,7 @@ None ships today. A trained integer artifact exists; an integrated, qualified pr
 
 M2 asks for complete correct replies grounded in exact memory; M3 then qualifies durable memory.
 After that come one served model (M4), laptop cost (M5), reasoning and coding (M6), browser/API
-distribution (M7) and an alpha release (M8). The current written-state experiment tests whether geometric reads add predictive value beyond counts. Grounded replies still have to pass controls for memory and speaker roles ([#95](https://github.com/R4-Laboratories/uor-r4/issues/95)). This is a plan, not a promise: [where we're going](docs/start/where-were-going.md) and [PLAN.md](PLAN.md).
+distribution (M7) and an alpha release (M8). The current written-state experiment tests whether geometric reads add predictive value beyond counts. Grounded replies still have to pass controls for memory and speaker roles ([#3407](https://github.com/UOR-Foundation/uor-r4/issues/3407)). This is a plan, not a promise: [where we're going](docs/start/where-were-going.md) and [PLAN.md](PLAN.md).
 
 ## How it works
 
