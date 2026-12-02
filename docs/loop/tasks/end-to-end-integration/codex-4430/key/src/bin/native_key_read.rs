@@ -101,6 +101,16 @@ fn token_word(id: u16) -> u64 {
     z ^ (z >> 31)
 }
 
+fn bind(key: u64, word: u64) -> u64 {
+    (key ^ word).rotate_left(17)
+}
+
+struct Entry {
+    source: Source,
+    key: u64,
+    bound_value: u64,
+}
+
 #[derive(Clone, Copy, Serialize)]
 struct Source {
     step: usize,
@@ -160,7 +170,6 @@ fn infer(
     let mut session = model.new_session();
     let mut history = VecDeque::with_capacity(HISTORY);
     let mut entries = Vec::new();
-    let mut memory = [0_i64; 64];
     let mut next_write: Option<u64> = None;
     let mut ordinary_first_id = 0;
     let mut prefix = Sha256::new();
@@ -169,11 +178,11 @@ fn infer(
         prefix.update(token_id.to_le_bytes());
         // This decision was sealed before the token being stored was observed.
         if let Some(key) = next_write.take() {
-            entries.push((Source { step, token_id }, key));
-            let bound: u64 = (key ^ token_word(token_id)).rotate_left(17);
-            for (j, sum) in memory.iter_mut().enumerate() {
-                *sum += if bound & (1u64 << j) == 0 { 1 } else { -1 };
-            }
+            entries.push(Entry {
+                source: Source { step, token_id },
+                key,
+                bound_value: bind(key, token_word(token_id)),
+            });
         }
         ordinary_first_id = model.step_greedy(token_id, &mut session)?;
         let cache = session
@@ -200,25 +209,19 @@ fn infer(
     }
 
     let query = keys.key(&history, true);
-    let (first, source_ties) = maximum(
-        entries
-            .iter()
-            .map(|&(source, key)| (source, 64 - i64::from((query ^ key).count_ones()))),
-    );
-    // Score in bound coordinates: <Bq(candidate), memory> = <candidate, Bq^-1(memory)>.
-    // This direct signed sum is independent of the research bit-plane decoder.
+    let (first, source_ties) = maximum(entries.iter().map(|entry| {
+        (
+            entry.source,
+            64 - i64::from((query ^ entry.key).count_ones()),
+        )
+    }));
+    // Correlation distributes over the superposition. Each stored bipolar word
+    // contributes one agreement minus one disagreement per signed coordinate.
     let (decoded, decode_ties) = maximum(vocab.iter().map(|&(id, word)| {
-        let candidate = (query ^ word).rotate_left(17);
-        let score = memory
+        let candidate = bind(query, word);
+        let score = entries
             .iter()
-            .enumerate()
-            .map(|(j, &sum)| {
-                if candidate & (1u64 << j) == 0 {
-                    sum
-                } else {
-                    -sum
-                }
-            })
+            .map(|entry| 64 - 2 * i64::from((candidate ^ entry.bound_value).count_ones()))
             .sum();
         (id, score)
     }));
