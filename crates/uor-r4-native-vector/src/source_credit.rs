@@ -212,6 +212,9 @@ pub fn kv_backward_step_with_source_credit(
     grad: &mut KvReadGrad,
     credit: Option<&SourceCredit>,
 ) -> Result<()> {
+    if credit.is_some() && cache.heads() > 1 {
+        return Err(invalid("source credit: the read has more than one head (claude-474)"));
+    }
     if let Some(c) = credit {
         if cache.q_out.len() != kv.norm_q12.len()
             || cache.q_zmid.len() != kv.norm_q12.len()
@@ -283,6 +286,7 @@ mod tests {
             g: 0,
             g_pre: 0,
             cursor: vec![],
+            extra: vec![],
         };
         (mem, cache)
     }

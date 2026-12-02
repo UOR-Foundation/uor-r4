@@ -173,7 +173,7 @@ impl KvRead {
             + lin(&self.wk)
             + lin(&self.wv)
             + self.o_gain_q12.len()
-            + self.copy.as_ref().map_or(0, |g| g.w.len() + g.b_q14.len())
+            + self.copy.as_ref().map_or(0, |g| g.w.len() + g.b_q14.len() + g.extra.iter().map(|x| x.w.len() + x.b_q14.len()).sum::<usize>())
     }
 }
 
@@ -199,7 +199,23 @@ pub struct KvCopyGate {
     /// The advancing copy (claude-463): after a copied token the votes step to the next entry
     /// of the passage instead of coming from the query (see [`kv_advance_cursor`]).
     pub advance: bool,
+    /// The gates of read heads `1 .. H` (claude-474); empty for the one-head read. Head `h`
+    /// queries with `q_out[64h .. 64h+64]` and keys with `c_out[64h .. 64h+64]`.
+    pub extra: Vec<KvGateHead>,
 }
+
+/// The gate of one extra read head (claude-474): the same form as head 0's.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct KvGateHead {
+    pub w: Vec<i16>,
+    pub b_q14: Vec<i16>,
+}
+
+/// Most read heads a model may have: four heads of 64 fill `q_out[..256]`.
+pub const KV_MAX_HEADS: usize = 4;
+/// Initial bias of every gate of a multi-head read, Q14: each `g_h` starts at `2048`, so the
+/// heads' sum starts at the one-head read's `8192`.
+pub const KV_GATE_BIAS_INIT_MULTI_Q14: i16 = 1024;
 
 impl KvCopyGate {
     /// A fresh gate: `w = 0`, so `g = 8192` on every step.
@@ -208,8 +224,55 @@ impl KvCopyGate {
             w: vec![0; dim],
             b_q14: vec![KV_GATE_BIAS_INIT_Q14],
             advance: false,
+            extra: Vec::new(),
         }
     }
+
+    /// Number of read heads, `H`.
+    pub fn heads(&self) -> usize {
+        1 + self.extra.len()
+    }
+
+    /// The upper clamp of every head's gate: `32768 / H` (`32768` for one head).
+    pub fn gate_max(&self) -> i64 {
+        KV_ONE_Q15 / self.heads() as i64
+    }
+
+    /// Head `h`'s gate parameters `(w, b)`; head 0 is this gate's own.
+    pub fn head(&self, h: usize) -> (&[i16], &[i16]) {
+        if h == 0 {
+            (&self.w, &self.b_q14)
+        } else {
+            (&self.extra[h - 1].w, &self.extra[h - 1].b_q14)
+        }
+    }
+
+    /// Head `h`'s gate `(g, pre)`, clamped to `0 ..= gate_max()`.
+    pub fn gate_of(&self, h: usize, n: &[i32]) -> (i32, i64) {
+        let (w, b) = self.head(h);
+        kv_gate_eval(w, b[0], n, self.gate_max())
+    }
+}
+
+fn kv_gate_eval(w: &[i16], b_q14: i16, n: &[i32], max: i64) -> (i32, i64) {
+    let mut acc = 0i64;
+    for (&w, &v) in w.iter().zip(n) {
+        acc += i64::from(w) * i64::from(v);
+    }
+    let pre = 2 * i64::from(b_q14) + round_shift_i64(acc, KV_GATE_SHIFT);
+    (pre.clamp(0, max) as i32, pre)
+}
+
+/// The mixture of one head score with every read head's copy score:
+/// `rs((32768 - sum_h g_h) * s + sum_h g_h * copy_h, 15)`; one head is [`kv_mix`].
+#[inline]
+pub fn kv_mix_heads(s: i32, terms: &[(i32, i32)]) -> i32 {
+    let gsum: i64 = terms.iter().map(|&(_, g)| i64::from(g)).sum();
+    let mut acc = (KV_ONE_Q15 - gsum) * i64::from(s);
+    for &(copy, g) in terms {
+        acc += i64::from(g) * i64::from(copy);
+    }
+    round_shift_i64(acc, 15).clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
 }
 
 /// The gate before and after its clamp: `(g, pre)`. The clamp is the only nonlinearity, and
@@ -237,16 +300,35 @@ pub fn kv_mix(s: i32, copy: i32, g: i32) -> i32 {
 /// With the advancing copy (claude-463), a step whose cursor is not empty votes with its
 /// cursor entries instead, one slot per cursor entry, and its picks get no copy gradient.
 pub fn kv_copy_slots(cache: &KvStepCache, mem: &KvMemory, vocab_perm: &[u16]) -> Vec<(usize, i32)> {
+    kv_head_slots(&cache.picked, &cache.p, &cache.cursor, mem, vocab_perm)
+}
+
+/// [`kv_copy_slots`] of any read head, from that head's picks, weights and cursor.
+pub fn kv_head_slots(
+    picked: &[usize],
+    p: &[i32],
+    cursor: &[(usize, i32)],
+    mem: &KvMemory,
+    vocab_perm: &[u16],
+) -> Vec<(usize, i32)> {
     let slot = |e: usize| usize::from(vocab_perm[usize::from(mem.tokens[e])]);
-    if !cache.cursor.is_empty() {
-        return cache.cursor.iter().map(|&(e, w)| (slot(e), w)).collect();
+    if !cursor.is_empty() {
+        return cursor.iter().map(|&(e, w)| (slot(e), w)).collect();
     }
-    cache
-        .picked
-        .iter()
-        .zip(&cache.p)
-        .map(|(&e, &p)| (slot(e), p))
-        .collect()
+    picked.iter().zip(p).map(|(&e, &p)| (slot(e), p)).collect()
+}
+
+/// The slots of every read head at one step, head 0 first.
+pub fn kv_copy_slots_heads(
+    cache: &KvStepCache,
+    mem: &KvMemory,
+    vocab_perm: &[u16],
+) -> Vec<Vec<(usize, i32)>> {
+    let mut out = vec![kv_copy_slots(cache, mem, vocab_perm)];
+    for h in &cache.extra {
+        out.push(kv_head_slots(&h.picked, &h.p, &h.cursor, mem, vocab_perm));
+    }
+    out
 }
 
 /// The advancing copy's cursor at step `step`, whose input token is `tok` (claude-463).
@@ -257,8 +339,18 @@ pub fn kv_copy_slots(cache: &KvStepCache, mem: &KvMemory, vocab_perm: &[u16]) ->
 /// to Q15 one with floor division, so the cursor's weights sum to at most `32768` and at
 /// least `32768 - (len - 1)`. Pure integer; no gradient flows through it.
 pub fn kv_advance_cursor(mem: &KvMemory, step: usize, tok: u16) -> Vec<(usize, i32)> {
+    kv_advance_cursor_from(mem, &mem.prev_votes, step, tok)
+}
+
+/// [`kv_advance_cursor`] of any read head, from that head's last votes (claude-474).
+pub fn kv_advance_cursor_from(
+    mem: &KvMemory,
+    prev_votes: &[(usize, i32)],
+    step: usize,
+    tok: u16,
+) -> Vec<(usize, i32)> {
     let mut cur: Vec<(usize, i32)> = Vec::new();
-    for &(e, w) in &mem.prev_votes {
+    for &(e, w) in prev_votes {
         let n = e + 1;
         if w > 0
             && mem.tokens[e] == tok
@@ -305,9 +397,72 @@ pub fn kv_copy_fine(slots: &[(usize, i32)], cell: usize) -> [i32; KV_HEAD_CELLS]
 pub struct KvCopyGrad {
     pub dp: Vec<i64>,
     pub dg: i64,
+    /// Read heads `1 .. H` (claude-474), each with its own picks and gate; empty for one head.
+    pub extra: Vec<KvCopyGrad>,
 }
 
 impl KvCopyGrad {
+    /// A zero gradient for heads whose slots are `slots[h]`, head 0 first.
+    pub fn for_slots(slots: &[Vec<(usize, i32)>]) -> Self {
+        let mut extra = Vec::new();
+        for s in &slots[1..] {
+            extra.push(Self {
+                dp: vec![0; s.len()],
+                dg: 0,
+                extra: Vec::new(),
+            });
+        }
+        Self {
+            dp: vec![0; slots[0].len()],
+            dg: 0,
+            extra,
+        }
+    }
+
+    /// Head `h`'s gradient; head 0 is `self`.
+    pub fn head(&self, h: usize) -> &KvCopyGrad {
+        if h == 0 {
+            self
+        } else {
+            &self.extra[h - 1]
+        }
+    }
+
+    /// [`Self::mix_backward`] over every read head of [`kv_mix_heads`]: `copies[h]`, `gs[h]`
+    /// and `slots[h]` are head `h`'s copy scores, gate and slots. With one head this is
+    /// exactly `mix_backward`.
+    pub fn mix_backward_heads(
+        &mut self,
+        ds: &[i32; KV_HEAD_CELLS],
+        s: &[i32; KV_HEAD_CELLS],
+        copies: &[[i32; KV_HEAD_CELLS]],
+        gs: &[i32],
+        slots: &[Vec<(usize, i32)>],
+        slot_of: impl Fn(usize) -> Option<usize>,
+    ) -> [i32; KV_HEAD_CELLS] {
+        let gsum: i64 = gs.iter().map(|&g| i64::from(g)).sum();
+        let mut d_head = [0i32; KV_HEAD_CELLS];
+        for j in 0..KV_HEAD_CELLS {
+            d_head[j] = rs_clamp(i64::from(ds[j]) * (KV_ONE_Q15 - gsum), 15);
+        }
+        for h in 0..gs.len() {
+            let g64 = i64::from(gs[h]);
+            let gr = if h == 0 { &mut *self } else { &mut self.extra[h - 1] };
+            let mut d_copy = [0i64; KV_HEAD_CELLS];
+            for j in 0..KV_HEAD_CELLS {
+                let d = i64::from(ds[j]);
+                d_copy[j] = round_shift_i64(d * g64, 15);
+                gr.dg += round_shift_i64(d * (i64::from(copies[h][j]) - i64::from(s[j])), 15);
+            }
+            for (i, &(slot, _)) in slots[h].iter().enumerate() {
+                if let Some(j) = slot_of(slot) {
+                    gr.dp[i] += d_copy[j];
+                }
+            }
+        }
+        d_head
+    }
+
     /// Backward of the mixture over one level of the head. `ds` is the loss gradient at the
     /// mixed scores `s'`; it returns the gradient at the head's own scores `s`, and adds the
     /// level's share of `dg` and of each pick's `dp` (a pick votes through `slot_of(slot)`,
@@ -357,6 +512,12 @@ pub struct KvMemory {
     /// The last step's copy votes as `(entry, weight)`, kept only by the advancing copy
     /// (claude-463); empty otherwise.
     pub prev_votes: Vec<(usize, i32)>,
+    /// Read heads `1 .. H` (claude-474): `keys_x[h - 1][e]` is head `h`'s key of entry `e`,
+    /// `prev_key_x[h - 1]` its pending key (set with `prev_key`), `prev_votes_x[h - 1]` its
+    /// last votes. All empty for one head.
+    pub keys_x: Vec<Vec<[i32; KV_KEY_DIM]>>,
+    pub prev_key_x: Vec<[i32; KV_KEY_DIM]>,
+    pub prev_votes_x: Vec<Vec<(usize, i32)>>,
 }
 
 impl KvMemory {
@@ -370,6 +531,19 @@ impl KvMemory {
         self.start = self.keys.len();
         self.prev_key = None;
         self.prev_votes.clear();
+        self.prev_key_x.clear();
+        for v in &mut self.prev_votes_x {
+            v.clear();
+        }
+    }
+
+    /// Head `h`'s key of entry `e`.
+    pub fn key(&self, h: usize, e: usize) -> &[i32; KV_KEY_DIM] {
+        if h == 0 {
+            &self.keys[e]
+        } else {
+            &self.keys_x[h - 1][e]
+        }
     }
 
     /// Number of entries visible to the next read.
@@ -403,6 +577,37 @@ pub struct KvStepCache {
     /// The advancing copy's cursor `(entry, weight)` (claude-463). When it is not empty the
     /// step's copy votes come from it instead of from the picks.
     pub cursor: Vec<(usize, i32)>,
+    /// Read heads `1 .. H` (claude-474); empty for one head.
+    pub extra: Vec<KvHeadCache>,
+}
+
+/// One extra read head's selection at one step (claude-474), as head 0's fields above.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct KvHeadCache {
+    pub picked: Vec<usize>,
+    pub z: Vec<i32>,
+    pub p: Vec<i32>,
+    pub support: usize,
+    pub g: i32,
+    pub g_pre: i64,
+    pub cursor: Vec<(usize, i32)>,
+}
+
+impl KvStepCache {
+    /// Head `h`'s `(picked, p, support, g, g_pre, cursor)`; head 0 is the cache's own.
+    pub fn head(&self, h: usize) -> (&[usize], &[i32], usize, i32, i64, &[(usize, i32)]) {
+        if h == 0 {
+            (&self.picked, &self.p, self.support, self.g, self.g_pre, &self.cursor)
+        } else {
+            let x = &self.extra[h - 1];
+            (&x.picked, &x.p, x.support, x.g, x.g_pre, &x.cursor)
+        }
+    }
+
+    /// Number of read heads at this step.
+    pub fn heads(&self) -> usize {
+        1 + self.extra.len()
+    }
 }
 
 /// One step of the read. `x` holds the trunk output on entry and the residual after the read
@@ -426,56 +631,119 @@ pub fn kv_forward(
     let e_in: Vec<i32> = emb_row.iter().map(|&v| i32::from(v)).collect();
     let (u_out, u_zmid) = kv.wv.forward(&e_in)?;
 
+    let heads = kv.copy.as_ref().map_or(1, |g| g.heads());
+    if heads > KV_MAX_HEADS || heads * KV_KEY_DIM > q_out.len() {
+        return Err(crate::Error::Invalid(format!(
+            "KV read with {heads} heads needs dim >= {}",
+            heads * KV_KEY_DIM
+        )));
+    }
+    if mem.keys_x.len() != heads - 1 {
+        if !mem.keys.is_empty() {
+            return Err(crate::Error::Invalid(
+                "KV memory head count does not match the read".into(),
+            ));
+        }
+        mem.keys_x = vec![Vec::new(); heads - 1];
+        mem.prev_votes_x = vec![Vec::new(); heads - 1];
+        mem.prev_key_x.clear();
+    }
+
     if let Some(pk) = mem.prev_key.take() {
         mem.keys.push(pk);
         mem.values.push(u_out.clone());
         mem.tokens.push(tok);
         mem.entry_step.push(step);
+        for (h, k) in mem.prev_key_x.drain(..).enumerate() {
+            mem.keys_x[h].push(k);
+        }
     }
 
-    let mut q = [0i32; KV_KEY_DIM];
-    q.copy_from_slice(&q_out[..KV_KEY_DIM]);
-    let scores: Vec<i32> = mem.keys[mem.start..]
-        .iter()
-        .map(|c| kv_score(&q, c))
+    // Each head scores the visible entries with its own query and keys (claude-474).
+    let select = |h: usize, mem: &KvMemory| {
+        let mut q = [0i32; KV_KEY_DIM];
+        q.copy_from_slice(&q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM]);
+        let keys = if h == 0 { &mem.keys } else { &mem.keys_x[h - 1] };
+        let scores: Vec<i32> = keys[mem.start..].iter().map(|c| kv_score(&q, c)).collect();
+        let top = kv_top_k(&scores);
+        let picked: Vec<usize> = top.iter().map(|&(i, _)| mem.start + i).collect();
+        let z: Vec<i32> = top.iter().map(|&(_, s)| s).collect();
+        let (p, support) = kv_sparsemax(&z);
+        (picked, z, p, support)
+    };
+    let (picked, z, p, support) = select(0, mem);
+    let mut extra: Vec<KvHeadCache> = (1..heads)
+        .map(|h| {
+            let (picked, z, p, support) = select(h, mem);
+            KvHeadCache {
+                picked,
+                z,
+                p,
+                support,
+                ..KvHeadCache::default()
+            }
+        })
         .collect();
-    let top = kv_top_k(&scores);
-    let picked: Vec<usize> = top.iter().map(|&(i, _)| mem.start + i).collect();
-    let z: Vec<i32> = top.iter().map(|&(_, s)| s).collect();
-    let (p, support) = kv_sparsemax(&z);
     let mut r = vec![0i32; x.len()];
     if !picked.is_empty() {
         let vals: Vec<&[i32]> = picked.iter().map(|&e| mem.values[e].as_slice()).collect();
         kv_combine(&p, &vals, &mut r);
+        // `r = clamp(sum_h r_h)`: every head reads the shared values with its own weights.
+        let mut r_h = vec![0i32; x.len()];
+        for hc in &extra {
+            let vals: Vec<&[i32]> = hc.picked.iter().map(|&e| mem.values[e].as_slice()).collect();
+            kv_combine(&hc.p, &vals, &mut r_h);
+            for (rd, &v) in r.iter_mut().zip(&r_h) {
+                *rd = clamp_i64_act(i64::from(*rd) + i64::from(v));
+            }
+        }
         kv_residual_add(x, &kv.o_gain_q12, &r);
     }
 
     let mut c = [0i32; KV_KEY_DIM];
     c.copy_from_slice(&c_out[..KV_KEY_DIM]);
     mem.prev_key = Some(c);
+    for h in 1..heads {
+        let mut c = [0i32; KV_KEY_DIM];
+        c.copy_from_slice(&c_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM]);
+        mem.prev_key_x.push(c);
+    }
     let (g, g_pre) = match &kv.copy {
-        Some(gate) => kv_copy_gate(gate, &n),
+        Some(gate) => gate.gate_of(0, &n),
         None => (0, 0),
     };
+    if let Some(gate) = &kv.copy {
+        for (h, hc) in extra.iter_mut().enumerate() {
+            (hc.g, hc.g_pre) = gate.gate_of(h + 1, &n);
+        }
+    }
     // The advancing copy (claude-463): step the last votes along the passage, then keep this
-    // step's votes (the cursor if any survived, else the picks) for the next step.
+    // step's votes (the cursor if any survived, else the picks) for the next step. Each head
+    // keeps its own cursor (claude-474).
     let advance = kv.copy.as_ref().is_some_and(|gate| gate.advance);
+    let votes_of = |picked: &[usize], p: &[i32], cursor: &[(usize, i32)]| -> Vec<(usize, i32)> {
+        if cursor.is_empty() {
+            picked
+                .iter()
+                .zip(p)
+                .filter(|&(_, &w)| w > 0)
+                .map(|(&e, &w)| (e, w))
+                .collect()
+        } else {
+            cursor.to_vec()
+        }
+    };
     let cursor = if advance {
         kv_advance_cursor(mem, step, tok)
     } else {
         Vec::new()
     };
     if advance {
-        mem.prev_votes = if cursor.is_empty() {
-            picked
-                .iter()
-                .zip(&p)
-                .filter(|&(_, &w)| w > 0)
-                .map(|(&e, &w)| (e, w))
-                .collect()
-        } else {
-            cursor.clone()
-        };
+        mem.prev_votes = votes_of(&picked, &p, &cursor);
+        for (h, hc) in extra.iter_mut().enumerate() {
+            hc.cursor = kv_advance_cursor_from(mem, &mem.prev_votes_x[h], step, tok);
+            mem.prev_votes_x[h] = votes_of(&hc.picked, &hc.p, &hc.cursor);
+        }
     }
 
     Ok(KvStepCache {
@@ -497,6 +765,7 @@ pub fn kv_forward(
         g,
         g_pre,
         cursor,
+        extra,
     })
 }
 
@@ -511,6 +780,9 @@ pub struct KvReadGrad {
     /// The copy gate's `w` and `b` (empty without a pointer).
     pub copy_w: Vec<i64>,
     pub copy_b: Vec<i64>,
+    /// The gates of read heads `1 .. H` (claude-474), `w` and `b` per head.
+    pub copy_w_x: Vec<Vec<i64>>,
+    pub copy_b_x: Vec<Vec<i64>>,
     /// When true the query and key gradient passes through the read's RMSNorm into the
     /// trunk (claude-467); when false it stops at `n`, as through claude-466. Not a parameter:
     /// [`Self::zero_out`] keeps it.
@@ -527,6 +799,8 @@ impl KvReadGrad {
             o_gain: vec![0; kv.o_gain_q12.len()],
             copy_w: vec![0; kv.copy.as_ref().map_or(0, |g| g.w.len())],
             copy_b: vec![0; kv.copy.as_ref().map_or(0, |g| g.b_q14.len())],
+            copy_w_x: kv.copy.as_ref().map_or(Vec::new(), |g| g.extra.iter().map(|x| vec![0; x.w.len()]).collect()),
+            copy_b_x: kv.copy.as_ref().map_or(Vec::new(), |g| g.extra.iter().map(|x| vec![0; x.b_q14.len()]).collect()),
             trunk: false,
         }
     }
@@ -541,6 +815,9 @@ impl KvReadGrad {
         self.o_gain.fill(0);
         self.copy_w.fill(0);
         self.copy_b.fill(0);
+        for v in self.copy_w_x.iter_mut().chain(self.copy_b_x.iter_mut()) {
+            v.fill(0);
+        }
     }
 }
 
@@ -549,6 +826,9 @@ impl KvReadGrad {
 pub struct KvBackState {
     pub dc: Vec<[i64; KV_KEY_DIM]>,
     pub du: Vec<Vec<i64>>,
+    /// `dc_x[h - 1][step]`: the key adjoints of read heads `1 .. H` (claude-474), sized by
+    /// the first backward step that needs them.
+    pub dc_x: Vec<Vec<[i64; KV_KEY_DIM]>>,
 }
 
 impl KvBackState {
@@ -556,6 +836,7 @@ impl KvBackState {
         Self {
             dc: vec![[0i64; KV_KEY_DIM]; steps],
             du: vec![vec![0i64; dim]; steps],
+            dc_x: Vec::new(),
         }
     }
 }
@@ -579,70 +860,98 @@ pub fn kv_backward_step(
 ) -> Result<()> {
     let dim = dx.len();
     let t = cache.step;
-    let mut dq = [0i64; KV_KEY_DIM];
+    let heads = cache.heads();
+    if st.dc_x.len() != heads - 1 {
+        st.dc_x = vec![vec![[0i64; KV_KEY_DIM]; st.dc.len()]; heads - 1];
+    }
+    // `dq[h]` is head `h`'s query adjoint (claude-474); one head is `dq[0]` alone.
+    let mut dq = vec![[0i64; KV_KEY_DIM]; heads];
     if !cache.picked.is_empty() {
         let mut dr = vec![0i32; dim];
         for d in 0..dim {
             grad.o_gain[d] += round_shift_i64(i64::from(dx[d]) * i64::from(cache.r[d]), 12);
             dr[d] = rs_clamp(i64::from(dx[d]) * i64::from(kv.o_gain_q12[d]), 12);
         }
-        let k = cache.support;
-        let mut dp = vec![0i64; k];
-        for (i, dpi) in dp.iter_mut().enumerate() {
-            let u = &mem.values[cache.picked[i]];
-            let mut acc = 0i64;
-            for d in 0..dim {
-                acc += i64::from(dr[d]) * i64::from(u[d]);
+        // `r = clamp(sum_h r_h)`, so every head's `r_h` gets the same `dr`.
+        for (h, dq_h) in dq.iter_mut().enumerate() {
+            let (picked, p, k, _, _, cursor) = cache.head(h);
+            let copy_h = copy.map(|c| c.head(h));
+            let mut dp = vec![0i64; k];
+            for (i, dpi) in dp.iter_mut().enumerate() {
+                let u = &mem.values[picked[i]];
+                let mut acc = 0i64;
+                for d in 0..dim {
+                    acc += i64::from(dr[d]) * i64::from(u[d]);
+                }
+                // A cursor step votes with its cursor, so its picks get no copy gradient
+                // (claude-463).
+                let copy_dp = if cursor.is_empty() {
+                    copy_h.map_or(0, |c| c.dp[i])
+                } else {
+                    0
+                };
+                *dpi = round_shift_i64(acc, 15) + copy_dp;
             }
-            // A cursor step votes with its cursor, so its picks get no copy gradient (claude-463).
-            let copy_dp = if cache.cursor.is_empty() {
-                copy.map_or(0, |c| c.dp[i])
-            } else {
-                0
-            };
-            *dpi = round_shift_i64(acc, 15) + copy_dp;
-        }
-        let mean = kv_floor_div(dp.iter().sum::<i64>(), k as i64);
-        for i in 0..k {
-            let e = cache.picked[i];
-            let dz = dp[i] - mean;
-            let key = &mem.keys[e];
-            let key_step = mem.entry_step[e] - 1;
-            for d in 0..KV_KEY_DIM {
-                dq[d] += round_shift_i64(dz * i64::from(key[d]), KV_SCORE_SHIFT);
-                st.dc[key_step][d] +=
-                    round_shift_i64(dz * i64::from(cache.q_out[d]), KV_SCORE_SHIFT);
+            let mean = kv_floor_div(dp.iter().sum::<i64>(), k as i64);
+            let q_h = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
+            for i in 0..k {
+                let e = picked[i];
+                let dz = dp[i] - mean;
+                let key = mem.key(h, e);
+                let key_step = mem.entry_step[e] - 1;
+                let dc_row = if h == 0 {
+                    &mut st.dc[key_step]
+                } else {
+                    &mut st.dc_x[h - 1][key_step]
+                };
+                for d in 0..KV_KEY_DIM {
+                    dq_h[d] += round_shift_i64(dz * i64::from(key[d]), KV_SCORE_SHIFT);
+                    dc_row[d] += round_shift_i64(dz * i64::from(q_h[d]), KV_SCORE_SHIFT);
+                }
             }
-        }
-        for (i, &e) in cache.picked.iter().enumerate() {
-            let pi = i64::from(cache.p[i]);
-            if pi == 0 {
-                continue;
-            }
-            let val_step = mem.entry_step[e];
-            for d in 0..dim {
-                st.du[val_step][d] += round_shift_i64(pi * i64::from(dr[d]), 15);
+            for (i, &e) in picked.iter().enumerate() {
+                let pi = i64::from(p[i]);
+                if pi == 0 {
+                    continue;
+                }
+                let val_step = mem.entry_step[e];
+                for d in 0..dim {
+                    st.du[val_step][d] += round_shift_i64(pi * i64::from(dr[d]), 15);
+                }
             }
         }
     }
 
     // The copy gate: `pre = 2 b + rs(w . n, 24)`, passed through where the clamp is linear.
     // Like the read's other parameters it stops at `n`: nothing flows into the trunk.
-    if let (Some(_), Some(c)) = (&kv.copy, copy) {
-        if (0..=KV_ONE_Q15).contains(&cache.g_pre) && c.dg != 0 {
-            for (gw, &nd) in grad.copy_w.iter_mut().zip(&cache.n) {
-                *gw += round_shift_i64(c.dg * i64::from(nd), KV_GATE_SHIFT);
+    if let (Some(gate), Some(c)) = (&kv.copy, copy) {
+        let max = gate.gate_max();
+        for h in 0..heads {
+            let (_, _, _, _, g_pre, _) = cache.head(h);
+            let dg = c.head(h).dg;
+            if (0..=max).contains(&g_pre) && dg != 0 {
+                let (gw, gb) = if h == 0 {
+                    (&mut grad.copy_w, &mut grad.copy_b)
+                } else {
+                    (&mut grad.copy_w_x[h - 1], &mut grad.copy_b_x[h - 1])
+                };
+                for (gw, &nd) in gw.iter_mut().zip(&cache.n) {
+                    *gw += round_shift_i64(dg * i64::from(nd), KV_GATE_SHIFT);
+                }
+                gb[0] += 2 * dg;
             }
-            grad.copy_b[0] += 2 * c.dg;
         }
     }
 
     // This step's projections are complete now: every read that used them came later.
     let mut dq_full = vec![0i32; dim];
     let mut dc_full = vec![0i32; dim];
-    for d in 0..KV_KEY_DIM {
-        dq_full[d] = clamp_i64_act(dq[d]);
-        dc_full[d] = clamp_i64_act(st.dc[t][d]);
+    for h in 0..heads {
+        let dc_t = if h == 0 { &st.dc[t] } else { &st.dc_x[h - 1][t] };
+        for d in 0..KV_KEY_DIM {
+            dq_full[h * KV_KEY_DIM + d] = clamp_i64_act(dq[h][d]);
+            dc_full[h * KV_KEY_DIM + d] = clamp_i64_act(dc_t[d]);
+        }
     }
     let du_full: Vec<i32> = st.du[t].iter().map(|&v| clamp_i64_act(v)).collect();
     let dn_q = kv
