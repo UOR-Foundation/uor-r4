@@ -1,0 +1,2891 @@
+[
+  {
+    "write_sign": -1,
+    "query_sign": -1,
+    "strictly_correct": 2,
+    "both_wrong": 0,
+    "fixed_source_choice": 26,
+    "positive_interaction": 22,
+    "context_offsets_can_satisfy_both_on_integers": 22,
+    "median_interaction_twice": 8161,
+    "median_absolute_shared_bias_twice": 58034.5,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 21631,
+        "mB": -20835,
+        "interaction_twice": 796,
+        "shared_bias_twice": 42466
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 22347,
+        "mB": -28902,
+        "interaction_twice": -6555,
+        "shared_bias_twice": 51249
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -47924,
+        "mB": 28824,
+        "interaction_twice": -19100,
+        "shared_bias_twice": -76748
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -34738,
+        "mB": 22837,
+        "interaction_twice": -11901,
+        "shared_bias_twice": -57575
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 10010,
+        "mB": -22532,
+        "interaction_twice": -12522,
+        "shared_bias_twice": 32542
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 17524,
+        "mB": -30558,
+        "interaction_twice": -13034,
+        "shared_bias_twice": 48082
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -45098,
+        "mB": 67316,
+        "interaction_twice": 22218,
+        "shared_bias_twice": -112414
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -37468,
+        "mB": 64499,
+        "interaction_twice": 27031,
+        "shared_bias_twice": -101967
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": 69057,
+        "mB": -35736,
+        "interaction_twice": 33321,
+        "shared_bias_twice": 104793
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": 65582,
+        "mB": -36222,
+        "interaction_twice": 29360,
+        "shared_bias_twice": 101804
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": 3752,
+        "mB": 1025,
+        "interaction_twice": 4777,
+        "shared_bias_twice": 2727
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": 1332,
+        "mB": 11836,
+        "interaction_twice": 13168,
+        "shared_bias_twice": -10504
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 37680,
+        "mB": -20814,
+        "interaction_twice": 16866,
+        "shared_bias_twice": 58494
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 32420,
+        "mB": -16257,
+        "interaction_twice": 16163,
+        "shared_bias_twice": 48677
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -12468,
+        "mB": 22980,
+        "interaction_twice": 10512,
+        "shared_bias_twice": -35448
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -18998,
+        "mB": 26889,
+        "interaction_twice": 7891,
+        "shared_bias_twice": -45887
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 37106,
+        "mB": -15945,
+        "interaction_twice": 21161,
+        "shared_bias_twice": 53051
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 42090,
+        "mB": -21373,
+        "interaction_twice": 20717,
+        "shared_bias_twice": 63463
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -34900,
+        "mB": 33454,
+        "interaction_twice": -1446,
+        "shared_bias_twice": -68354
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -31419,
+        "mB": 35666,
+        "interaction_twice": 4247,
+        "shared_bias_twice": -67085
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 34088,
+        "mB": -34053,
+        "interaction_twice": 35,
+        "shared_bias_twice": 68141
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 34253,
+        "mB": -33545,
+        "interaction_twice": 708,
+        "shared_bias_twice": 67798
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -34094,
+        "mB": 37411,
+        "interaction_twice": 3317,
+        "shared_bias_twice": -71505
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -25980,
+        "mB": 29368,
+        "interaction_twice": 3388,
+        "shared_bias_twice": -55348
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 36360,
+        "mB": -27875,
+        "interaction_twice": 8485,
+        "shared_bias_twice": 64235
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 36687,
+        "mB": -26758,
+        "interaction_twice": 9929,
+        "shared_bias_twice": 63445
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -19741,
+        "mB": 28651,
+        "interaction_twice": 8910,
+        "shared_bias_twice": -48392
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -21937,
+        "mB": 30368,
+        "interaction_twice": 8431,
+        "shared_bias_twice": -52305
+      }
+    ]
+  },
+  {
+    "write_sign": -1,
+    "query_sign": 0,
+    "strictly_correct": 0,
+    "both_wrong": 1,
+    "fixed_source_choice": 27,
+    "positive_interaction": 5,
+    "context_offsets_can_satisfy_both_on_integers": 5,
+    "median_interaction_twice": -3082,
+    "median_absolute_shared_bias_twice": 58032.5,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 13390,
+        "mB": -29082,
+        "interaction_twice": -15692,
+        "shared_bias_twice": 42472
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 19838,
+        "mB": -31411,
+        "interaction_twice": -11573,
+        "shared_bias_twice": 51249
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -41265,
+        "mB": 35483,
+        "interaction_twice": -5782,
+        "shared_bias_twice": -76748
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -34801,
+        "mB": 22771,
+        "interaction_twice": -12030,
+        "shared_bias_twice": -57572
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 15130,
+        "mB": -17413,
+        "interaction_twice": -2283,
+        "shared_bias_twice": 32543
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 22665,
+        "mB": -25419,
+        "interaction_twice": -2754,
+        "shared_bias_twice": 48084
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -58345,
+        "mB": 54072,
+        "interaction_twice": -4273,
+        "shared_bias_twice": -112417
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -52215,
+        "mB": 49752,
+        "interaction_twice": -2463,
+        "shared_bias_twice": -101967
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": 51017,
+        "mB": -53779,
+        "interaction_twice": -2762,
+        "shared_bias_twice": 104796
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": 51061,
+        "mB": -50744,
+        "interaction_twice": 317,
+        "shared_bias_twice": 101805
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": -18,
+        "mB": -2747,
+        "interaction_twice": -2765,
+        "shared_bias_twice": 2729
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": -7672,
+        "mB": 2832,
+        "interaction_twice": -4840,
+        "shared_bias_twice": -10504
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 30474,
+        "mB": -28019,
+        "interaction_twice": 2455,
+        "shared_bias_twice": 58493
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 28135,
+        "mB": -20547,
+        "interaction_twice": 7588,
+        "shared_bias_twice": 48682
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -19875,
+        "mB": 15572,
+        "interaction_twice": -4303,
+        "shared_bias_twice": -35447
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -24097,
+        "mB": 21791,
+        "interaction_twice": -2306,
+        "shared_bias_twice": -45888
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 24420,
+        "mB": -28631,
+        "interaction_twice": -4211,
+        "shared_bias_twice": 53051
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 29490,
+        "mB": -33972,
+        "interaction_twice": -4482,
+        "shared_bias_twice": 63462
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -36199,
+        "mB": 32155,
+        "interaction_twice": -4044,
+        "shared_bias_twice": -68354
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -37266,
+        "mB": 29824,
+        "interaction_twice": -7442,
+        "shared_bias_twice": -67090
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 32805,
+        "mB": -35337,
+        "interaction_twice": -2532,
+        "shared_bias_twice": 68142
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 32200,
+        "mB": -35599,
+        "interaction_twice": -3399,
+        "shared_bias_twice": 67799
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -36999,
+        "mB": 34508,
+        "interaction_twice": -2491,
+        "shared_bias_twice": -71507
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -28776,
+        "mB": 26573,
+        "interaction_twice": -2203,
+        "shared_bias_twice": -55349
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 34123,
+        "mB": -30112,
+        "interaction_twice": 4011,
+        "shared_bias_twice": 64235
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 32930,
+        "mB": -30513,
+        "interaction_twice": 2417,
+        "shared_bias_twice": 63443
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -27258,
+        "mB": 21136,
+        "interaction_twice": -6122,
+        "shared_bias_twice": -48394
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -29125,
+        "mB": 23180,
+        "interaction_twice": -5945,
+        "shared_bias_twice": -52305
+      }
+    ]
+  },
+  {
+    "write_sign": -1,
+    "query_sign": 1,
+    "strictly_correct": 0,
+    "both_wrong": 2,
+    "fixed_source_choice": 26,
+    "positive_interaction": 6,
+    "context_offsets_can_satisfy_both_on_integers": 6,
+    "median_interaction_twice": -8162,
+    "median_absolute_shared_bias_twice": 58036,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 20837,
+        "mB": -21631,
+        "interaction_twice": -794,
+        "shared_bias_twice": 42468
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 28902,
+        "mB": -22349,
+        "interaction_twice": 6553,
+        "shared_bias_twice": 51251
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -28824,
+        "mB": 47921,
+        "interaction_twice": 19097,
+        "shared_bias_twice": -76745
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -22839,
+        "mB": 34737,
+        "interaction_twice": 11898,
+        "shared_bias_twice": -57576
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 22531,
+        "mB": -10010,
+        "interaction_twice": 12521,
+        "shared_bias_twice": 32541
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 30556,
+        "mB": -17525,
+        "interaction_twice": 13031,
+        "shared_bias_twice": 48081
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -67316,
+        "mB": 45097,
+        "interaction_twice": -22219,
+        "shared_bias_twice": -112413
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -64496,
+        "mB": 37469,
+        "interaction_twice": -27027,
+        "shared_bias_twice": -101965
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": 35736,
+        "mB": -69059,
+        "interaction_twice": -33323,
+        "shared_bias_twice": 104795
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": 36221,
+        "mB": -65582,
+        "interaction_twice": -29361,
+        "shared_bias_twice": 101803
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": -1024,
+        "mB": -3751,
+        "interaction_twice": -4775,
+        "shared_bias_twice": 2727
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": -11838,
+        "mB": -1332,
+        "interaction_twice": -13170,
+        "shared_bias_twice": -10506
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 20816,
+        "mB": -37680,
+        "interaction_twice": -16864,
+        "shared_bias_twice": 58496
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 16258,
+        "mB": -32420,
+        "interaction_twice": -16162,
+        "shared_bias_twice": 48678
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -22981,
+        "mB": 12466,
+        "interaction_twice": -10515,
+        "shared_bias_twice": -35447
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -26891,
+        "mB": 18998,
+        "interaction_twice": -7893,
+        "shared_bias_twice": -45889
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 15944,
+        "mB": -37106,
+        "interaction_twice": -21162,
+        "shared_bias_twice": 53050
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 21374,
+        "mB": -42090,
+        "interaction_twice": -20716,
+        "shared_bias_twice": 63464
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -33455,
+        "mB": 34901,
+        "interaction_twice": 1446,
+        "shared_bias_twice": -68356
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -35668,
+        "mB": 31419,
+        "interaction_twice": -4249,
+        "shared_bias_twice": -67087
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 34054,
+        "mB": -34088,
+        "interaction_twice": -34,
+        "shared_bias_twice": 68142
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 33546,
+        "mB": -34253,
+        "interaction_twice": -707,
+        "shared_bias_twice": 67799
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -37412,
+        "mB": 34093,
+        "interaction_twice": -3319,
+        "shared_bias_twice": -71505
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -29368,
+        "mB": 25980,
+        "interaction_twice": -3388,
+        "shared_bias_twice": -55348
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 27875,
+        "mB": -36359,
+        "interaction_twice": -8484,
+        "shared_bias_twice": 64234
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 26758,
+        "mB": -36685,
+        "interaction_twice": -9927,
+        "shared_bias_twice": 63443
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -28651,
+        "mB": 19740,
+        "interaction_twice": -8911,
+        "shared_bias_twice": -48391
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -30367,
+        "mB": 21936,
+        "interaction_twice": -8431,
+        "shared_bias_twice": -52303
+      }
+    ]
+  },
+  {
+    "write_sign": 0,
+    "query_sign": -1,
+    "strictly_correct": 0,
+    "both_wrong": 0,
+    "fixed_source_choice": 28,
+    "positive_interaction": 15,
+    "context_offsets_can_satisfy_both_on_integers": 15,
+    "median_interaction_twice": 1394,
+    "median_absolute_shared_bias_twice": 67530.5,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 44180,
+        "mB": -5581,
+        "interaction_twice": 38599,
+        "shared_bias_twice": 49761
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 56442,
+        "mB": -18820,
+        "interaction_twice": 37622,
+        "shared_bias_twice": 75262
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -27634,
+        "mB": 42352,
+        "interaction_twice": 14718,
+        "shared_bias_twice": -69986
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -23407,
+        "mB": 38082,
+        "interaction_twice": 14675,
+        "shared_bias_twice": -61489
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 30024,
+        "mB": -51781,
+        "interaction_twice": -21757,
+        "shared_bias_twice": 81805
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 31572,
+        "mB": -57320,
+        "interaction_twice": -25748,
+        "shared_bias_twice": 88892
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -31147,
+        "mB": 41779,
+        "interaction_twice": 10632,
+        "shared_bias_twice": -72926
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -17512,
+        "mB": 35131,
+        "interaction_twice": 17619,
+        "shared_bias_twice": -52643
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": 21929,
+        "mB": -14505,
+        "interaction_twice": 7424,
+        "shared_bias_twice": 36434
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": 22446,
+        "mB": -8646,
+        "interaction_twice": 13800,
+        "shared_bias_twice": 31092
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": -43935,
+        "mB": 26235,
+        "interaction_twice": -17700,
+        "shared_bias_twice": -70170
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": -46623,
+        "mB": 33060,
+        "interaction_twice": -13563,
+        "shared_bias_twice": -79683
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 45068,
+        "mB": -41695,
+        "interaction_twice": 3373,
+        "shared_bias_twice": 86763
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 34866,
+        "mB": -31879,
+        "interaction_twice": 2987,
+        "shared_bias_twice": 66745
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -3444,
+        "mB": 1715,
+        "interaction_twice": -1729,
+        "shared_bias_twice": -5159
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -3970,
+        "mB": 1289,
+        "interaction_twice": -2681,
+        "shared_bias_twice": -5259
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 37042,
+        "mB": -23784,
+        "interaction_twice": 13258,
+        "shared_bias_twice": 60826
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 42522,
+        "mB": -26029,
+        "interaction_twice": 16493,
+        "shared_bias_twice": 68551
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -35733,
+        "mB": 27023,
+        "interaction_twice": -8710,
+        "shared_bias_twice": -62756
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -32354,
+        "mB": 23122,
+        "interaction_twice": -9232,
+        "shared_bias_twice": -55476
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 20471,
+        "mB": -37091,
+        "interaction_twice": -16620,
+        "shared_bias_twice": 57562
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 25073,
+        "mB": -43243,
+        "interaction_twice": -18170,
+        "shared_bias_twice": 68316
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -46015,
+        "mB": 30888,
+        "interaction_twice": -15127,
+        "shared_bias_twice": -76903
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -43196,
+        "mB": 29193,
+        "interaction_twice": -14003,
+        "shared_bias_twice": -72389
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 47208,
+        "mB": -48607,
+        "interaction_twice": -1399,
+        "shared_bias_twice": 95815
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 44477,
+        "mB": -41922,
+        "interaction_twice": 2555,
+        "shared_bias_twice": 86399
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -13566,
+        "mB": 16401,
+        "interaction_twice": 2835,
+        "shared_bias_twice": -29967
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -14336,
+        "mB": 14569,
+        "interaction_twice": 233,
+        "shared_bias_twice": -28905
+      }
+    ]
+  },
+  {
+    "write_sign": 0,
+    "query_sign": 0,
+    "strictly_correct": 0,
+    "both_wrong": 1,
+    "fixed_source_choice": 27,
+    "positive_interaction": 20,
+    "context_offsets_can_satisfy_both_on_integers": 20,
+    "median_interaction_twice": 2817,
+    "median_absolute_shared_bias_twice": 67533,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 28056,
+        "mB": -21709,
+        "interaction_twice": 6347,
+        "shared_bias_twice": 49765
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 43523,
+        "mB": -31737,
+        "interaction_twice": 11786,
+        "shared_bias_twice": 75260
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -29185,
+        "mB": 40798,
+        "interaction_twice": 11613,
+        "shared_bias_twice": -69983
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -26491,
+        "mB": 34995,
+        "interaction_twice": 8504,
+        "shared_bias_twice": -61486
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 42126,
+        "mB": -39678,
+        "interaction_twice": 2448,
+        "shared_bias_twice": 81804
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 46036,
+        "mB": -42850,
+        "interaction_twice": 3186,
+        "shared_bias_twice": 88886
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -36953,
+        "mB": 35971,
+        "interaction_twice": -982,
+        "shared_bias_twice": -72924
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -26272,
+        "mB": 26372,
+        "interaction_twice": 100,
+        "shared_bias_twice": -52644
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": 19082,
+        "mB": -17353,
+        "interaction_twice": 1729,
+        "shared_bias_twice": 36435
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": 17405,
+        "mB": -13689,
+        "interaction_twice": 3716,
+        "shared_bias_twice": 31094
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": -34847,
+        "mB": 35321,
+        "interaction_twice": 474,
+        "shared_bias_twice": -70168
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": -41751,
+        "mB": 37938,
+        "interaction_twice": -3813,
+        "shared_bias_twice": -79689
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 46389,
+        "mB": -40369,
+        "interaction_twice": 6020,
+        "shared_bias_twice": 86758
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 37468,
+        "mB": -29283,
+        "interaction_twice": 8185,
+        "shared_bias_twice": 66751
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -6658,
+        "mB": -1497,
+        "interaction_twice": -8155,
+        "shared_bias_twice": -5161
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -4787,
+        "mB": 472,
+        "interaction_twice": -4315,
+        "shared_bias_twice": -5259
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 33465,
+        "mB": -27360,
+        "interaction_twice": 6105,
+        "shared_bias_twice": 60825
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 38102,
+        "mB": -30451,
+        "interaction_twice": 7651,
+        "shared_bias_twice": 68553
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -27226,
+        "mB": 35530,
+        "interaction_twice": 8304,
+        "shared_bias_twice": -62756
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -24891,
+        "mB": 30586,
+        "interaction_twice": 5695,
+        "shared_bias_twice": -55477
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 28411,
+        "mB": -29152,
+        "interaction_twice": -741,
+        "shared_bias_twice": 57563
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 32664,
+        "mB": -35651,
+        "interaction_twice": -2987,
+        "shared_bias_twice": 68315
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -38449,
+        "mB": 38455,
+        "interaction_twice": 6,
+        "shared_bias_twice": -76904
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -35726,
+        "mB": 36660,
+        "interaction_twice": 934,
+        "shared_bias_twice": -72386
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 52634,
+        "mB": -43184,
+        "interaction_twice": 9450,
+        "shared_bias_twice": 95818
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 47299,
+        "mB": -39098,
+        "interaction_twice": 8201,
+        "shared_bias_twice": 86397
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -15989,
+        "mB": 13978,
+        "interaction_twice": -2011,
+        "shared_bias_twice": -29967
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -16281,
+        "mB": 12625,
+        "interaction_twice": -3656,
+        "shared_bias_twice": -28906
+      }
+    ]
+  },
+  {
+    "write_sign": 0,
+    "query_sign": 1,
+    "strictly_correct": 0,
+    "both_wrong": 0,
+    "fixed_source_choice": 28,
+    "positive_interaction": 13,
+    "context_offsets_can_satisfy_both_on_integers": 13,
+    "median_interaction_twice": -1394,
+    "median_absolute_shared_bias_twice": 67531.5,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 5583,
+        "mB": -44181,
+        "interaction_twice": -38598,
+        "shared_bias_twice": 49764
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 18820,
+        "mB": -56442,
+        "interaction_twice": -37622,
+        "shared_bias_twice": 75262
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -42350,
+        "mB": 27633,
+        "interaction_twice": -14717,
+        "shared_bias_twice": -69983
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -38082,
+        "mB": 23407,
+        "interaction_twice": -14675,
+        "shared_bias_twice": -61489
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 51781,
+        "mB": -30023,
+        "interaction_twice": 21758,
+        "shared_bias_twice": 81804
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 57319,
+        "mB": -31572,
+        "interaction_twice": 25747,
+        "shared_bias_twice": 88891
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -41779,
+        "mB": 31147,
+        "interaction_twice": -10632,
+        "shared_bias_twice": -72926
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -35129,
+        "mB": 17514,
+        "interaction_twice": -17615,
+        "shared_bias_twice": -52643
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": 14505,
+        "mB": -21929,
+        "interaction_twice": -7424,
+        "shared_bias_twice": 36434
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": 8646,
+        "mB": -22446,
+        "interaction_twice": -13800,
+        "shared_bias_twice": 31092
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": -26235,
+        "mB": 43936,
+        "interaction_twice": 17701,
+        "shared_bias_twice": -70171
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": -33059,
+        "mB": 46625,
+        "interaction_twice": 13566,
+        "shared_bias_twice": -79684
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 41696,
+        "mB": -45068,
+        "interaction_twice": -3372,
+        "shared_bias_twice": 86764
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 31878,
+        "mB": -34868,
+        "interaction_twice": -2990,
+        "shared_bias_twice": 66746
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -1717,
+        "mB": 3444,
+        "interaction_twice": 1727,
+        "shared_bias_twice": -5161
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -1291,
+        "mB": 3969,
+        "interaction_twice": 2678,
+        "shared_bias_twice": -5260
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 23784,
+        "mB": -37042,
+        "interaction_twice": -13258,
+        "shared_bias_twice": 60826
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 26031,
+        "mB": -42522,
+        "interaction_twice": -16491,
+        "shared_bias_twice": 68553
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -27024,
+        "mB": 35731,
+        "interaction_twice": 8707,
+        "shared_bias_twice": -62755
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -23122,
+        "mB": 32354,
+        "interaction_twice": 9232,
+        "shared_bias_twice": -55476
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 37092,
+        "mB": -20472,
+        "interaction_twice": 16620,
+        "shared_bias_twice": 57564
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 43243,
+        "mB": -25074,
+        "interaction_twice": 18169,
+        "shared_bias_twice": 68317
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -30889,
+        "mB": 46014,
+        "interaction_twice": 15125,
+        "shared_bias_twice": -76903
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -29192,
+        "mB": 43196,
+        "interaction_twice": 14004,
+        "shared_bias_twice": -72388
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 48608,
+        "mB": -47208,
+        "interaction_twice": 1400,
+        "shared_bias_twice": 95816
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 41923,
+        "mB": -44477,
+        "interaction_twice": -2554,
+        "shared_bias_twice": 86400
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -16403,
+        "mB": 13564,
+        "interaction_twice": -2839,
+        "shared_bias_twice": -29967
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -14569,
+        "mB": 14335,
+        "interaction_twice": -234,
+        "shared_bias_twice": -28904
+      }
+    ]
+  },
+  {
+    "write_sign": 1,
+    "query_sign": -1,
+    "strictly_correct": 1,
+    "both_wrong": 1,
+    "fixed_source_choice": 26,
+    "positive_interaction": 8,
+    "context_offsets_can_satisfy_both_on_integers": 8,
+    "median_interaction_twice": -9031.5,
+    "median_absolute_shared_bias_twice": 60839.5,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 38706,
+        "mB": -23190,
+        "interaction_twice": 15516,
+        "shared_bias_twice": 61896
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 53440,
+        "mB": -34114,
+        "interaction_twice": 19326,
+        "shared_bias_twice": 87554
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -30547,
+        "mB": 32695,
+        "interaction_twice": 2148,
+        "shared_bias_twice": -63242
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -25015,
+        "mB": 20995,
+        "interaction_twice": -4020,
+        "shared_bias_twice": -46010
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 39715,
+        "mB": -64815,
+        "interaction_twice": -25100,
+        "shared_bias_twice": 104530
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 45261,
+        "mB": -69549,
+        "interaction_twice": -24288,
+        "shared_bias_twice": 114810
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -16452,
+        "mB": 30358,
+        "interaction_twice": 13906,
+        "shared_bias_twice": -46810
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -7795,
+        "mB": 21507,
+        "interaction_twice": 13712,
+        "shared_bias_twice": -29302
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": -1487,
+        "mB": -8939,
+        "interaction_twice": -10426,
+        "shared_bias_twice": 7452
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": 619,
+        "mB": 1240,
+        "interaction_twice": 1859,
+        "shared_bias_twice": -621
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": -69733,
+        "mB": 32703,
+        "interaction_twice": -37030,
+        "shared_bias_twice": -102436
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": -70761,
+        "mB": 40089,
+        "interaction_twice": -30672,
+        "shared_bias_twice": -110850
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 16967,
+        "mB": -26998,
+        "interaction_twice": -10031,
+        "shared_bias_twice": 43965
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 14061,
+        "mB": -24982,
+        "interaction_twice": -10921,
+        "shared_bias_twice": 39043
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -30733,
+        "mB": 11928,
+        "interaction_twice": -18805,
+        "shared_bias_twice": -42661
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -38012,
+        "mB": 21771,
+        "interaction_twice": -16241,
+        "shared_bias_twice": -59783
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 30163,
+        "mB": -34287,
+        "interaction_twice": -4124,
+        "shared_bias_twice": 64450
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 35492,
+        "mB": -34376,
+        "interaction_twice": 1116,
+        "shared_bias_twice": 69868
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -40416,
+        "mB": 18778,
+        "interaction_twice": -21638,
+        "shared_bias_twice": -59194
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -35383,
+        "mB": 12862,
+        "interaction_twice": -22521,
+        "shared_bias_twice": -48245
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 27911,
+        "mB": -31195,
+        "interaction_twice": -3284,
+        "shared_bias_twice": 59106
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 33162,
+        "mB": -37227,
+        "interaction_twice": -4065,
+        "shared_bias_twice": 70389
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -37253,
+        "mB": 36843,
+        "interaction_twice": -410,
+        "shared_bias_twice": -74096
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -36023,
+        "mB": 36458,
+        "interaction_twice": 435,
+        "shared_bias_twice": -72481
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 23460,
+        "mB": -33737,
+        "interaction_twice": -10277,
+        "shared_bias_twice": 57197
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 18502,
+        "mB": -29072,
+        "interaction_twice": -10570,
+        "shared_bias_twice": 47574
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -37566,
+        "mB": 28072,
+        "interaction_twice": -9494,
+        "shared_bias_twice": -65638
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -35666,
+        "mB": 27097,
+        "interaction_twice": -8569,
+        "shared_bias_twice": -62763
+      }
+    ]
+  },
+  {
+    "write_sign": 1,
+    "query_sign": 0,
+    "strictly_correct": 1,
+    "both_wrong": 0,
+    "fixed_source_choice": 27,
+    "positive_interaction": 19,
+    "context_offsets_can_satisfy_both_on_integers": 19,
+    "median_interaction_twice": 2845,
+    "median_absolute_shared_bias_twice": 60837.5,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 37128,
+        "mB": -24762,
+        "interaction_twice": 12366,
+        "shared_bias_twice": 61890
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 50276,
+        "mB": -37282,
+        "interaction_twice": 12994,
+        "shared_bias_twice": 87558
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -26439,
+        "mB": 36801,
+        "interaction_twice": 10362,
+        "shared_bias_twice": -63240
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -15628,
+        "mB": 30381,
+        "interaction_twice": 14753,
+        "shared_bias_twice": -46009
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 55713,
+        "mB": -48813,
+        "interaction_twice": 6900,
+        "shared_bias_twice": 104526
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 62155,
+        "mB": -52648,
+        "interaction_twice": 9507,
+        "shared_bias_twice": 114803
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -23408,
+        "mB": 23399,
+        "interaction_twice": -9,
+        "shared_bias_twice": -46807
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -14728,
+        "mB": 14575,
+        "interaction_twice": -153,
+        "shared_bias_twice": -29303
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": 4474,
+        "mB": -2980,
+        "interaction_twice": 1494,
+        "shared_bias_twice": 7454
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": 307,
+        "mB": 926,
+        "interaction_twice": 1233,
+        "shared_bias_twice": -619
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": -50346,
+        "mB": 52090,
+        "interaction_twice": 1744,
+        "shared_bias_twice": -102436
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": -56088,
+        "mB": 54769,
+        "interaction_twice": -1319,
+        "shared_bias_twice": -110857
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 24447,
+        "mB": -19520,
+        "interaction_twice": 4927,
+        "shared_bias_twice": 43967
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 22007,
+        "mB": -17032,
+        "interaction_twice": 4975,
+        "shared_bias_twice": 39039
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -27116,
+        "mB": 15545,
+        "interaction_twice": -11571,
+        "shared_bias_twice": -42661
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -33452,
+        "mB": 26333,
+        "interaction_twice": -7119,
+        "shared_bias_twice": -59785
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 38654,
+        "mB": -25797,
+        "interaction_twice": 12857,
+        "shared_bias_twice": 64451
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 39142,
+        "mB": -30720,
+        "interaction_twice": 8422,
+        "shared_bias_twice": 69862
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -27273,
+        "mB": 31919,
+        "interaction_twice": 4646,
+        "shared_bias_twice": -59192
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -22149,
+        "mB": 26095,
+        "interaction_twice": 3946,
+        "shared_bias_twice": -48244
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 28780,
+        "mB": -30327,
+        "interaction_twice": -1547,
+        "shared_bias_twice": 59107
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 34363,
+        "mB": -36030,
+        "interaction_twice": -1667,
+        "shared_bias_twice": 70393
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -36705,
+        "mB": 37393,
+        "interaction_twice": 688,
+        "shared_bias_twice": -74098
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -35413,
+        "mB": 37066,
+        "interaction_twice": 1653,
+        "shared_bias_twice": -72479
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 33645,
+        "mB": -23548,
+        "interaction_twice": 10097,
+        "shared_bias_twice": 57193
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 28393,
+        "mB": -19182,
+        "interaction_twice": 9211,
+        "shared_bias_twice": 47575
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -33279,
+        "mB": 32360,
+        "interaction_twice": -919,
+        "shared_bias_twice": -65639
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -32596,
+        "mB": 30164,
+        "interaction_twice": -2432,
+        "shared_bias_twice": -62760
+      }
+    ]
+  },
+  {
+    "write_sign": 1,
+    "query_sign": 1,
+    "strictly_correct": 1,
+    "both_wrong": 1,
+    "fixed_source_choice": 26,
+    "positive_interaction": 20,
+    "context_offsets_can_satisfy_both_on_integers": 20,
+    "median_interaction_twice": 9031.5,
+    "median_absolute_shared_bias_twice": 60837.5,
+    "contexts": [
+      {
+        "context": [
+          0,
+          false,
+          false
+        ],
+        "mA": 23187,
+        "mB": -38705,
+        "interaction_twice": -15518,
+        "shared_bias_twice": 61892
+      },
+      {
+        "context": [
+          0,
+          false,
+          true
+        ],
+        "mA": 34115,
+        "mB": -53441,
+        "interaction_twice": -19326,
+        "shared_bias_twice": 87556
+      },
+      {
+        "context": [
+          0,
+          true,
+          false
+        ],
+        "mA": -32693,
+        "mB": 30547,
+        "interaction_twice": -2146,
+        "shared_bias_twice": -63240
+      },
+      {
+        "context": [
+          0,
+          true,
+          true
+        ],
+        "mA": -20994,
+        "mB": 25015,
+        "interaction_twice": 4021,
+        "shared_bias_twice": -46009
+      },
+      {
+        "context": [
+          1,
+          false,
+          false
+        ],
+        "mA": 64816,
+        "mB": -39713,
+        "interaction_twice": 25103,
+        "shared_bias_twice": 104529
+      },
+      {
+        "context": [
+          1,
+          false,
+          true
+        ],
+        "mA": 69550,
+        "mB": -45261,
+        "interaction_twice": 24289,
+        "shared_bias_twice": 114811
+      },
+      {
+        "context": [
+          1,
+          true,
+          false
+        ],
+        "mA": -30358,
+        "mB": 16451,
+        "interaction_twice": -13907,
+        "shared_bias_twice": -46809
+      },
+      {
+        "context": [
+          1,
+          true,
+          true
+        ],
+        "mA": -21506,
+        "mB": 7796,
+        "interaction_twice": -13710,
+        "shared_bias_twice": -29302
+      },
+      {
+        "context": [
+          2,
+          false,
+          false
+        ],
+        "mA": 8941,
+        "mB": 1487,
+        "interaction_twice": 10428,
+        "shared_bias_twice": 7454
+      },
+      {
+        "context": [
+          2,
+          false,
+          true
+        ],
+        "mA": -1239,
+        "mB": -619,
+        "interaction_twice": -1858,
+        "shared_bias_twice": -620
+      },
+      {
+        "context": [
+          2,
+          true,
+          false
+        ],
+        "mA": -32703,
+        "mB": 69735,
+        "interaction_twice": 37032,
+        "shared_bias_twice": -102438
+      },
+      {
+        "context": [
+          2,
+          true,
+          true
+        ],
+        "mA": -40086,
+        "mB": 70765,
+        "interaction_twice": 30679,
+        "shared_bias_twice": -110851
+      },
+      {
+        "context": [
+          3,
+          false,
+          false
+        ],
+        "mA": 26999,
+        "mB": -16966,
+        "interaction_twice": 10033,
+        "shared_bias_twice": 43965
+      },
+      {
+        "context": [
+          3,
+          false,
+          true
+        ],
+        "mA": 24979,
+        "mB": -14061,
+        "interaction_twice": 10918,
+        "shared_bias_twice": 39040
+      },
+      {
+        "context": [
+          3,
+          true,
+          false
+        ],
+        "mA": -11927,
+        "mB": 30735,
+        "interaction_twice": 18808,
+        "shared_bias_twice": -42662
+      },
+      {
+        "context": [
+          3,
+          true,
+          true
+        ],
+        "mA": -21772,
+        "mB": 38011,
+        "interaction_twice": 16239,
+        "shared_bias_twice": -59783
+      },
+      {
+        "context": [
+          4,
+          false,
+          false
+        ],
+        "mA": 34288,
+        "mB": -30165,
+        "interaction_twice": 4123,
+        "shared_bias_twice": 64453
+      },
+      {
+        "context": [
+          4,
+          false,
+          true
+        ],
+        "mA": 34375,
+        "mB": -35490,
+        "interaction_twice": -1115,
+        "shared_bias_twice": 69865
+      },
+      {
+        "context": [
+          4,
+          true,
+          false
+        ],
+        "mA": -18779,
+        "mB": 40413,
+        "interaction_twice": 21634,
+        "shared_bias_twice": -59192
+      },
+      {
+        "context": [
+          4,
+          true,
+          true
+        ],
+        "mA": -12863,
+        "mB": 35383,
+        "interaction_twice": 22520,
+        "shared_bias_twice": -48246
+      },
+      {
+        "context": [
+          5,
+          false,
+          false
+        ],
+        "mA": 31195,
+        "mB": -27911,
+        "interaction_twice": 3284,
+        "shared_bias_twice": 59106
+      },
+      {
+        "context": [
+          5,
+          false,
+          true
+        ],
+        "mA": 37227,
+        "mB": -33162,
+        "interaction_twice": 4065,
+        "shared_bias_twice": 70389
+      },
+      {
+        "context": [
+          5,
+          true,
+          false
+        ],
+        "mA": -36845,
+        "mB": 37253,
+        "interaction_twice": 408,
+        "shared_bias_twice": -74098
+      },
+      {
+        "context": [
+          5,
+          true,
+          true
+        ],
+        "mA": -36457,
+        "mB": 36024,
+        "interaction_twice": -433,
+        "shared_bias_twice": -72481
+      },
+      {
+        "context": [
+          6,
+          false,
+          false
+        ],
+        "mA": 33736,
+        "mB": -23460,
+        "interaction_twice": 10276,
+        "shared_bias_twice": 57196
+      },
+      {
+        "context": [
+          6,
+          false,
+          true
+        ],
+        "mA": 29073,
+        "mB": -18504,
+        "interaction_twice": 10569,
+        "shared_bias_twice": 47577
+      },
+      {
+        "context": [
+          6,
+          true,
+          false
+        ],
+        "mA": -28072,
+        "mB": 37567,
+        "interaction_twice": 9495,
+        "shared_bias_twice": -65639
+      },
+      {
+        "context": [
+          6,
+          true,
+          true
+        ],
+        "mA": -27096,
+        "mB": 35664,
+        "interaction_twice": 8568,
+        "shared_bias_twice": -62760
+      }
+    ]
+  }
+]
