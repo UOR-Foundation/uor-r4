@@ -47,6 +47,13 @@ fn span(h: &[u16], n: &[u16]) -> Res<usize> {
     Ok(a)
 }
 pub fn make(tok: &ByteBpeTokenizer, dev: bool) -> Res<Vec<Row>> {
+    make_variant(tok, dev, None)
+}
+pub fn make_variant(
+    tok: &ByteBpeTokenizer,
+    dev: bool,
+    variant: Option<(usize, usize, bool)>,
+) -> Res<Vec<Row>> {
     let mut groups: BTreeMap<usize, Vec<&str>> = BTreeMap::new();
     for name in (if dev { DEV } else { TRAIN }).split_whitespace() {
         groups.entry(toks(tok, name)?.len()).or_default().push(name)
@@ -62,16 +69,23 @@ pub fn make(tok: &ByteBpeTokenizer, dev: bool) -> Res<Vec<Row>> {
     if pairs.len() < cap {
         return Err("insufficient same-length actor pairs".into());
     }
-    build(tok, pairs.into_iter().take(cap).collect(), dev, false)
+    build(
+        tok,
+        pairs.into_iter().take(cap).collect(),
+        dev,
+        false,
+        variant,
+    )
 }
 pub fn gallery(tok: &ByteBpeTokenizer, names: Vec<[String; 2]>) -> Res<Vec<Row>> {
-    build(tok, names, true, true)
+    build(tok, names, true, true, None)
 }
 fn build(
     tok: &ByteBpeTokenizer,
     pairs: Vec<[String; 2]>,
     dev: bool,
     gallery: bool,
+    variant: Option<(usize, usize, bool)>,
 ) -> Res<Vec<Row>> {
     let proto = DialogueProtocol::literal_roles_v2(tok)?;
     let enc = proto.bind(tok)?;
@@ -82,24 +96,28 @@ fn build(
         } else {
             VALUES[(pair + if dev { 3 } else { 0 }) % VALUES.len()]
         };
-        for form in 0..if dev { 2 } else { 1 } {
+        for form in 0..if dev && variant.is_none() { 2 } else { 1 } {
             for swap in 0..2 {
                 for rev in 0..2 {
                     for side in 0..2 {
                         if gallery && (side != 0 || swap != 0) {
                             continue;
                         }
-                        let sentences: Vec<_> = (0..2)
+                        let (wf, qf, decoy) = variant.unwrap_or((form, form, false));
+                        let mut sentences: Vec<_> = (0..2)
                             .map(|physical| {
                                 let k = physical ^ rev;
-                                if form == 0 {
+                                if wf == 0 {
                                     format!("{} carried the {}.", names[k], vals[k ^ swap])
                                 } else {
                                     format!("{} was carrying the {}.", names[k], vals[k ^ swap])
                                 }
                             })
                             .collect();
-                        let q = if form == 0 {
+                        if decoy {
+                            sentences[0] = format!("Near the book, {}", sentences[0]);
+                        }
+                        let q = if qf == 0 {
                             format!("What did {} carry?", names[side])
                         } else {
                             format!("Which object was {} carrying?", names[side])

@@ -187,14 +187,17 @@ pub struct Read {
 /// There are no annotation inputs. Every native-visible entry participates. Bit planes
 /// compute the exact signed dot with each vocabulary code using scalar popcounts.
 pub fn read(e: &Encoder, s: &Stream, vocab: &[(u16, u64)]) -> Res<Read> {
+    read_entries(e, s, vocab, &s.writes)
+}
+pub fn read_entries(e: &Encoder, s: &Stream, vocab: &[(u16, u64)], writes: &[usize]) -> Res<Read> {
     let q = e.key(s, s.x.len() - 1, true);
-    let mut keys = Vec::with_capacity(s.writes.len());
+    let mut keys = Vec::with_capacity(writes.len());
     let mut best = -1;
     let mut ties = 0;
     let mut best_step = 0;
     let mut mem = [0i32; 64];
     let mut action_check = true;
-    for &t in &s.writes {
+    for &t in writes {
         let k = e.key(s, t - 1, false);
         keys.push(k);
         let sim = 64 - (q ^ k).count_ones() as i32;
