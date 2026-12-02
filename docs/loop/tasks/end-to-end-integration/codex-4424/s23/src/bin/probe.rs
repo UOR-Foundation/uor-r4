@@ -490,6 +490,12 @@ fn main() -> R<()> {
     let mut donors = Vec::new();
     let model = ButterflyV4Model::from_bytes(&model_bytes)?;
     let prep = Prepared::from_model(&model)?;
+    let output = Path::new(&args[2]);
+    let file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(output)?;
+    let mut out = BufWriter::new(file);
     for (i, row) in rows.iter().enumerate() {
         if row.boundary_step + 1 != row.tokens.len()
             || row.query_step > row.suffix_step
@@ -507,12 +513,6 @@ fn main() -> R<()> {
         }
         donors.push(donor(&prep, row)?);
     }
-    let output = Path::new(&args[2]);
-    let file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(output)?;
-    let mut out = BufWriter::new(file);
     for (i, row) in rows.iter().enumerate() {
         let k = group(row);
         let mut a = k.clone();
@@ -522,10 +522,9 @@ fn main() -> R<()> {
         b.3 = !row.swapped;
         let b = *index.get(&b).ok_or("missing assigned-fact donor")?;
         let mut other = k.clone();
-        let others: Vec<_> = rows
+        let mut others: Vec<_> = rows
             .iter()
-            .enumerate()
-            .filter(|(_, r)| {
+            .filter(|r| {
                 r.task == row.task
                     && r.load == row.load
                     && r.form == row.form
@@ -533,9 +532,8 @@ fn main() -> R<()> {
                     && r.reversed == row.reversed
                     && r.side == row.side
             })
-            .map(|(_, r)| r.article)
+            .map(|r| r.article)
             .collect();
-        let mut others = others;
         others.sort_unstable();
         others.dedup();
         if others.len() < 2 {
@@ -550,6 +548,11 @@ fn main() -> R<()> {
             || row.values[1] != rows[b].values[0]
             || row.value_steps != rows[a].value_steps
             || row.actor_steps != rows[a].actor_steps
+            || row.actor_steps != rows[n].actor_steps
+            || row.value_steps != rows[n].value_steps
+            || row.query_step != rows[n].query_step
+            || row.suffix_step != rows[n].suffix_step
+            || row.boundary_step != rows[n].boundary_step
             || donors[i].original_key != donors[a].original_key
         {
             return Err("donor identity or common passage key mismatch".into());
