@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d">
+<title id="t">The backend line: dense ternary core and int8 dot readout</title>
+<desc id="d">Left to right: a token embedding, then a dense ternary MLP whose weights take -1, 0 or +1 and whose forward pass is a popcount-and-sign accumulation, then a hidden state, then an int8 dot readout with per-row scales that scores candidates with dp4a, then the next token. Below, the numbers: 44.2 M parameters of which 37.9 M are ternary; 5.4984 bits against the sheet core's 5.6238 at 12,288 steps and 256 rivals; and the open defect that bits rise after about 4,096 steps.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; --purple:#bc8cff; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:13.5px;font-weight:600}
+.lbl{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}.strong{font-weight:600}
+.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.rule{stroke:var(--rule);stroke-width:1}
+.arrow{stroke:var(--muted);stroke-width:1.8;fill:none}
+</style>
+<rect class="bg" width="960" height="440"/>
+<text class="title" x="24" y="32">The backend line: dense ternary core and int8 dot readout</text>
+<text class="sub" x="24" y="52">2 December 2026. The current product path; not a usable conversational model.</text>
+<rect class="card" x="24" y="76" width="170" height="110" rx="8"/>
+<text class="head" x="38" y="100">Token</text><text class="lbl" x="38" y="122">vocabulary 8,192</text><text class="note" x="38" y="140">context 512</text><text class="note" x="38" y="156">train and serve</text>
+<path class="arrow" d="M194 131 h14 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="212" y="66" width="250" height="130" rx="8"/>
+<text class="head" x="226" y="90">Dense ternary MLP</text><text class="lbl" x="226" y="112">weights in {-1, 0, +1}</text><text class="lbl" x="226" y="130">width 768, hidden 4,096</text><text class="note" x="226" y="150">forward is sign + popcount</text><text class="note" x="226" y="166">37.9 M of 44.2 M parameters</text>
+<path class="arrow" d="M462 131 h14 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="480" y="76" width="150" height="110" rx="8"/>
+<text class="head" x="494" y="100">Hidden state</text><text class="lbl" x="494" y="122">integer</text><text class="note" x="494" y="140">no softmax,</text><text class="note" x="494" y="156">no dense matmul</text>
+<path class="arrow" d="M630 131 h14 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="648" y="66" width="288" height="130" rx="8"/>
+<text class="head" x="662" y="90">int8 dot readout</text><text class="lbl" x="662" y="112">int8 x int8, per-row scales</text><text class="lbl" x="662" y="130">dp4a; 256 rivals</text><text class="note" x="662" y="150">a dot, not a distance: independent</text><text class="note" x="662" y="166">per-side scaling breaks L1</text>
+<rect class="card" x="24" y="230" width="912" height="90" rx="8"/>
+<text class="head" x="40" y="254">What it measures</text>
+<text class="lbl" x="40" y="276">5.4984 bits (dense top-1 349 / 2,033) against the 86k sheet core's 5.6238 (330) at 12,288 steps and 256 rivals.</text>
+<text class="note" x="40" y="298">Corpus: 940,832,464 tokens, 433,402 rows, 95% of generated tokens kept. Same panel, same rivals, same steps.</text>
+<rect class="card" x="24" y="334" width="912" height="80" rx="8"/>
+<text class="head" x="40" y="358">Open, in the record</text>
+<text class="note" x="40" y="380">Bits rise after about 4,096 steps under both cores while top-1 improves; the cause is open. The ternary core has no integer serving path yet,</text>
+<text class="note" x="40" y="396">so the served model is not the trained one for this line. Handoff: docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md · Journal: docs/research/JOURNAL.md.</text>
+</svg>

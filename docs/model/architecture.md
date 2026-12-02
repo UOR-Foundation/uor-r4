@@ -1,6 +1,8 @@
 <!-- freshness: sources=crates/uor-r4-discrete,crates/uor-r4-discrete/README.md,crates/uor-r4-discrete/src/device.rs,crates/uor-r4-discrete/src/discrete.cu,crates/uor-r4-discrete/src/metadata.rs,crates/uor-r4-integer/src/discrete_d11.rs checked=abfad060460503bbd468f5b8c74b892b2aaca800 -->
 # The model, end to end
 
+
+![The current pipeline, end to end: corpus, ternary core, int8 readout, export and serving](../figures/model/current-pipeline.svg)
 **Current state (2 December 2026).** This page traces the saved discrete M1 model and the separate float-trained FBS trunk, which remain the qualified and historical paths. The current product line is different: a 941 M-token reasoning corpus, a 44.2 M-parameter dense ternary core, an int8 dot readout, then export and `uor-chat`. See the [backend line](../start/where-we-are.md#the-backend-line-since-27-november) and the [research journal](../research/JOURNAL.md).
 
 UOR-R4 turns text into whole-number token ids, carries those ids through geometric state and exact

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+<title id="t">The four read families</title>
+<desc id="d">Four columns. Route walks an address tree and selects a path. Flock rotates a few neighbouring points into one frame. Relation follows copy links between tokens. Hamming compares bit strings with XOR and popcount. Each column says what it looks at and which line uses it: Route, Flock and Relation on the M1 discrete path, Hamming on the FBS trunk, and none of them as the backend line's readout, which is an int8 dot product.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; --purple:#bc8cff; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:13.5px;font-weight:600}
+.lbl{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}.strong{font-weight:600}
+.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.rule{stroke:var(--rule);stroke-width:1}
+.arrow{stroke:var(--muted);stroke-width:1.8;fill:none}
+</style>
+<rect class="bg" width="960" height="430"/>
+<text class="title" x="24" y="32">The four read families</text>
+<text class="sub" x="24" y="52">What each read looks at, and which line uses it. Statuses are the 31 October review.</text>
+<rect class="card" x="24" y="76" width="216" height="260" rx="8"/>
+<text class="head" x="40" y="100">Route read</text><text class="lbl" x="40" y="122">Walks an address tree</text><text class="lbl" x="40" y="140">and keeps one path.</text><text class="note" x="40" y="164">Looks at: the address of</text><text class="note" x="40" y="180">earlier tokens.</text><text class="note" x="40" y="212">Used by: the M1 discrete</text><text class="note" x="40" y="228">line; not the FBS or</text><text class="note" x="40" y="244">backend line.</text><text class="note" x="40" y="276">Cost: tree depth, not</text><text class="note" x="40" y="292">the context length.</text>
+<rect class="card" x="252" y="76" width="216" height="260" rx="8"/>
+<text class="head" x="268" y="100">Flock read</text><text class="lbl" x="268" y="122">Rotates a few neighbours</text><text class="lbl" x="268" y="140">into one frame.</text><text class="note" x="268" y="164">Looks at: a small set of</text><text class="note" x="268" y="180">nearby earlier tokens.</text><text class="note" x="268" y="212">Used by: the saved M1</text><text class="note" x="268" y="228">model (FrozenZeroV1).</text><text class="note" x="268" y="276">Cost: the neighbour count,</text><text class="note" x="268" y="292">not the vocabulary.</text>
+<rect class="card" x="480" y="76" width="216" height="260" rx="8"/>
+<text class="head" x="496" y="100">Relation read</text><text class="lbl" x="496" y="122">Follows copy links</text><text class="lbl" x="496" y="140">between tokens.</text><text class="note" x="496" y="164">Looks at: exact matches</text><text class="note" x="496" y="180">and their pointers.</text><text class="note" x="496" y="212">Used by: the discrete</text><text class="note" x="496" y="228">path; effects on M1 are</text><text class="note" x="496" y="244">not isolated.</text><text class="note" x="496" y="276">Cost: link count.</text>
+<rect class="card" x="708" y="76" width="228" height="260" rx="8"/>
+<text class="head" x="724" y="100">Hamming read</text><text class="lbl" x="724" y="122">XOR and popcount</text><text class="lbl" x="724" y="140">on bit strings.</text><text class="note" x="724" y="164">Looks at: the bit pattern</text><text class="note" x="724" y="180">of the state.</text><text class="note" x="724" y="212">Used by: the FBS trunk's</text><text class="note" x="724" y="228">reads and binding.</text><text class="note" x="724" y="276">Cost: one XOR plus one</text><text class="note" x="724" y="292">bit count per pair.</text>
+<rect class="card" x="24" y="354" width="912" height="54" rx="8"/>
+<text class="note" x="40" y="376">The backend line uses none of these as its readout: it scores candidates with an int8 dot product and per-row scales. A dot is not a distance;</text>
+<text class="note" x="40" y="394">independent per-side scaling cannot survive L1. Record: docs/research/JOURNAL.md.</text>
+</svg>

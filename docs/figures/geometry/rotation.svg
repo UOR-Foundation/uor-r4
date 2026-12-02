@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t d">
+<title id="t">A rotation gate instead of a squashing curve</title>
+<desc id="d">Left: a vector is rotated by a unit quaternion, which preserves its length; the gate signal chooses the rotation. Right, for contrast: a squashing curve compresses values and is banned by the charter. Notes: the Hamilton gate uses the rotation form in the M1 model and the FBS trunk; the backend line's feed-forward block is a dense ternary MLP, which is a different form.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; --purple:#bc8cff; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:13.5px;font-weight:600}
+.lbl{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}.strong{font-weight:600}
+.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.rule{stroke:var(--rule);stroke-width:1}
+.arrow{stroke:var(--muted);stroke-width:1.8;fill:none}
+</style>
+<rect class="bg" width="960" height="380"/>
+<text class="title" x="24" y="32">A rotation gate instead of a squashing curve</text>
+<text class="sub" x="24" y="52">Why the project's gate is a unit-quaternion rotation, and where it is used.</text>
+<rect class="card" x="24" y="72" width="440" height="190" rx="8"/>
+<text class="head" x="40" y="96">Rotation (used)</text>
+<text class="note" x="40" y="120">A unit quaternion q rotates a vector v:</text>
+<text class="lbl" x="40" y="142">v' = q v q*</text>
+<text class="note" x="40" y="166">Length is preserved; the gate signal</text><text class="note" x="40" y="182">chooses the rotation, so the layer</text><text class="note" x="40" y="198">mixes without squashing.</text>
+<text class="note" x="40" y="228">Used by the Hamilton gate in M1 and</text><text class="note" x="40" y="244">the FBS trunk.</text>
+<rect class="card" x="496" y="72" width="440" height="190" rx="8"/>
+<text class="head" x="512" y="96">Squashing (banned)</text>
+<text class="note" x="512" y="120">Sigmoid, tanh, softmax and their</text><text class="note" x="512" y="136">relatives compress values into a</text><text class="note" x="512" y="152">fixed range and lose the difference</text><text class="note" x="512" y="168">between large inputs.</text>
+<text class="note" x="512" y="200">The charter excludes them, including</text><text class="note" x="512" y="216">renamed and table forms.</text>
+<text class="note" x="512" y="244">The backend line's feed-forward block</text><text class="note" x="512" y="260">is a dense ternary MLP, not this gate.</text>
+<rect class="card" x="24" y="282" width="912" height="72" rx="8"/>
+<text class="note" x="40" y="304">A rotation is invertible and keeps length, which is why the same operator can run in training and serving. A squashing curve cannot be inverted, which</text>
+<text class="note" x="40" y="320">is part of why the charter bans it. Record: docs/mechanisms/hamilton-gate.md and docs/research/JOURNAL.md.</text>
+</svg>

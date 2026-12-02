@@ -8,6 +8,8 @@ statement about the backend line. That line trains a dense ternary core on the 9
 corpus and reads it out with an int8 dot product. The measured state of every line, including this
 one, is in the [research journal](../research/JOURNAL.md). SpiralCore is the FBS trunk's projection; the backend line does not use it.
 
+
+![The FBS trunk, end to end](../figures/mechanisms/fbs-pipeline.svg)
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run or test, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
 ## In plain words

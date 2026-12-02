@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+<title id="t">From primes and zeta phases to address cells</title>
+<desc id="d">Left: a token becomes a whole-number address built from primes, with zeta-zero phases giving a direction. Middle: the address lands on a board of 256 cells; the 8,192 words are distributed across them. Right: the model opens a few cells near the address and ranks the words inside them, so cost follows the cells opened rather than the whole vocabulary. Notes: this is the M1 embedding mechanism; the backend line uses a learned embedding table instead.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; --purple:#bc8cff; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:13.5px;font-weight:600}
+.lbl{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}.strong{font-weight:600}
+.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.rule{stroke:var(--rule);stroke-width:1}
+.arrow{stroke:var(--muted);stroke-width:1.8;fill:none}
+</style>
+<rect class="bg" width="960" height="400"/>
+<text class="title" x="24" y="32">From primes and zeta phases to address cells</text>
+<text class="sub" x="24" y="52">The M1 placement idea: a whole-number address, then a few cells, not a scan of the vocabulary.</text>
+<rect class="card" x="24" y="72" width="250" height="180" rx="8"/>
+<text class="head" x="40" y="96">Address</text>
+<text class="note" x="40" y="120">A token's id is composed from</text><text class="note" x="40" y="136">primes; zeta-zero phases give</text><text class="note" x="40" y="152">each a direction.</text>
+<text class="note" x="40" y="184">The address is exact and</text><text class="note" x="40" y="200">recomputable; there is no</text><text class="note" x="40" y="216">learned float vector in M1's</text><text class="note" x="40" y="232">starting table.</text>
+<path class="arrow" d="M274 162 h16 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="306" y="72" width="300" height="180" rx="8"/>
+<text class="head" x="322" y="96">Cells</text>
+<text class="note" x="322" y="120">256 cells, 16 words each, over</text><text class="note" x="322" y="136">the 8,192-word vocabulary.</text>
+<text class="note" x="322" y="168">The next-word step opens the</text><text class="note" x="322" y="184">cells near the address and</text><text class="note" x="322" y="200">ranks only the words inside.</text>
+<text class="note" x="322" y="232">Cost follows cells opened, not</text><text class="note" x="322" y="248">the vocabulary size.</text>
+<path class="arrow" d="M606 162 h16 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="638" y="72" width="298" height="180" rx="8"/>
+<text class="head" x="654" y="96">Candidates</text>
+<text class="note" x="654" y="120">A short list of words, each with</text><text class="note" x="654" y="136">an integer score.</text>
+<text class="note" x="654" y="168">The read step uses Route, Flock</text><text class="note" x="654" y="184">or Relation to pick which earlier</text><text class="note" x="654" y="200">tokens matter.</text>
+<text class="note" x="654" y="232">This is the M1 embedding; the</text><text class="note" x="654" y="248">backend line uses a learned table.</text>
+<rect class="card" x="24" y="276" width="912" height="92" rx="8"/>
+<text class="head" x="40" y="300">Where it stands</text>
+<text class="note" x="40" y="322">The codebook and cells are ACTIVE on the M1 discrete path, which is complete. The backend line does not use them: it learns an embedding</text>
+<text class="note" x="40" y="338">table over the same 8,192-token vocabulary. Whether the address form carries an independent advantage is not isolated.</text>
+</svg>
