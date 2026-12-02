@@ -39,3 +39,7 @@ Correct-credit rank-one progression after steps 1, 2, 3, 4: **0, 0, 1, 3** out o
 - Evidence validator reproduced exact saved summary with no model execution.
 
 **Next:** a *new* prospectively sealed multi-article source-discriminative experiment with matched incorrect-label control, multiple seeds, fixed compute and strict both-orders reciprocal metric. Before opening TEST, verify no hidden query/key caching violates causal replay; prefer matched training-budget comparisons and audit actual CUDA/CPU parity. No checkpoint/release promotion until factual, partner, EOS and source permission gates all qualify.
+
+## Retrospective correction on December 2
+
+The registered real frozen S20 gradient was not compared against the full optimizer before the four historical intervention steps. The original parity result above applies to the five-step synthetic fixture. A later [finite comparison and receipt](../codex-4425/REPORT.md) fulfills the numerical check on the pinned S20 TRAIN gradient and documents the missed sequencing requirement. The original four-step outcome remains a bounded diagnostic.
