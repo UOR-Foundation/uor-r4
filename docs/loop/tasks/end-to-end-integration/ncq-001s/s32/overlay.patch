@@ -1,0 +1,64 @@
+diff --git a/src/butterfly_kvread.rs b/src/butterfly_kvread.rs
+--- a/src/butterfly_kvread.rs
++++ b/src/butterfly_kvread.rs
+@@ -417,6 +417,18 @@
+     emb_row: &[i16],
+     tok: u16,
+ ) -> Result<KvStepCache> {
++    kv_forward_research_scores(kv, mem, x, emb_row, tok, |_, _, _| {})
++}
++
++/// Research-copy hook between scoring all visible addresses and native top-k selection.
++pub fn kv_forward_research_scores(
++    kv: &KvRead,
++    mem: &mut KvMemory,
++    x: &mut [i32],
++    emb_row: &[i16],
++    tok: u16,
++    mut score_hook: impl FnMut(usize, &[i32], &mut [i32]),
++) -> Result<KvStepCache> {
+     let step = mem.steps;
+     mem.steps += 1;
+     let x_trunk = x.to_vec();
+@@ -436,9 +448,10 @@
+     let mut q = [0i32; KV_KEY_DIM];
+     q.copy_from_slice(&q_out[..KV_KEY_DIM]);
+-    let scores: Vec<i32> = mem.keys[mem.start..]
++    let mut scores: Vec<i32> = mem.keys[mem.start..]
+         .iter()
+         .map(|c| kv_score(&q, c))
+         .collect();
++    score_hook(step, &n, &mut scores);
+     let top = kv_top_k(&scores);
+     let picked: Vec<usize> = top.iter().map(|&(i, _)| mem.start + i).collect();
+     let z: Vec<i32> = top.iter().map(|&(_, s)| s).collect();
+diff --git a/src/butterfly_rotor_v4.rs b/src/butterfly_rotor_v4.rs
+--- a/src/butterfly_rotor_v4.rs
++++ b/src/butterfly_rotor_v4.rs
+@@ -3823,6 +3823,16 @@
+     /// Zero-allocation incremental step returning the greedy output token id.
+     /// Bit-identical to `ButterflyV4Model::step()`.
+     pub fn step_greedy(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
++        self.step_greedy_research_scores(token, s, |_, _, _| {})
++    }
++
++    /// Run the ordinary native step with a research-only, pre-selection KV score hook.
++    pub fn step_greedy_research_scores(
++        &self,
++        token: u16,
++        s: &mut ButterflyV4FastSession,
++        score_hook: impl FnMut(usize, &[i32], &mut [i32]),
++    ) -> Result<u16> {
+         if usize::from(token) >= self.cfg.vocab {
+             return Err(invalid("token id out of vocab"));
+         }
+@@ -3997,6 +4007,8 @@
+         if let Some(kv) = &self.kv {
+             // The read allocates its cache; the trunk above stays allocation-free.
+-            s.kv_last = Some(kv_forward(kv, &mut s.kv_mem, &mut s.x, emb, token)?);
++            s.kv_last = Some(crate::butterfly_kvread::kv_forward_research_scores(
++                kv, &mut s.kv_mem, &mut s.x, emb, token, score_hook,
++            )?);
+         }
+         rmsnorm_fast_into_v4(&s.x, &self.final_norm_q12, &mut s.h_norm);
+         self.head_proj_coarse.forward_into(&s.h_norm, &mut s.h_coarse);
