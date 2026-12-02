@@ -1,3 +1,4 @@
+<!-- freshness: sources=docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md,PLAN.md checked=6da563433223654b24d1750380f0e51284476c9f -->
 # The pipeline map
 
 This page follows one token from the training data to the last word of a reply served on an Apple M1 laptop. For each stage it gives seven things, cost first:
@@ -48,6 +49,13 @@ Code line numbers are at `5bc6f6522`. [Float-training notebook](../research/note
 The M1's other units are an 8-core GPU and a 16-core Neural Engine (external, Apple). Training runs on one RTX 5090 per pod.
 
 ## What changed since the first map
+
+**Since 27 November 2026** the product path trains a dense ternary core on a 941 M-token reasoning
+corpus with an int8 dot readout. Its measured configuration and limits are in the
+[backend handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md), and the status of every line is in
+the [research journal](../research/JOURNAL.md). The stages below remain the map of the pipeline; the
+backend line changes the layer and the readout, not the shape of the path.
+
 
 | Unit | Result | Where it lands |
 |---|---|---|

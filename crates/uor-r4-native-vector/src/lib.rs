@@ -25,6 +25,8 @@ pub mod read_train;
 pub mod release_action;
 pub mod source_reader;
 #[cfg(feature = "butterfly-research")]
+pub mod source_credit;
+#[cfg(feature = "butterfly-research")]
 pub use butterfly_rotor::*;
 pub use contract::*;
 pub use read::*;

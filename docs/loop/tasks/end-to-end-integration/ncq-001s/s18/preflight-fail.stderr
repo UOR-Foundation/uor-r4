@@ -1,0 +1,6 @@
+
+thread 'main' (24877548) panicked at src/main.rs:366:5:
+assertion `left == right` failed: matched actor span length and address
+  left: 27
+ right: 26
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

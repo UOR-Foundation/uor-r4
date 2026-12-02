@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t d">
+<title id="t">The research map at the end of 2026-11-28</title>
+<desc id="d">Four lanes. The discrete path is complete: M1 scores 7,002 and 7,001 of 14,287 next-token positions through its integer export against 6,300 for the previous-token table, decodes at about 10,900 tokens per second, and its limit is that 62.5 percent of held-out replies occur verbatim in training. The float conversation path met the human-text gate, 331,698 rows against 256,660, but recall is 314 to 325 of 578, facts come from the turn memory rather than the vectors, and replies reach 0.023 accuracy against a 0.90 bar. The matched geometric stack is 0.292 bits behind a transformer of the same core size, with Walsh mixing positive, Cayley-Dickson transport negative, probe addressing closing the served readout to 17.2 percent against 18.1 percent dense, and a cosine schedule at 4.7028 bits. The current product line trains a 44.2 million parameter ternary core on 941 million tokens and measures 5.4984 bits against the sheet core's 5.6238, but bits rise after about 4,096 steps and the model is not usable. A footer lists what is open: the D87 count-model floor of 1.134508 bits per byte overall and 1.394996 novel, the unused cross-lab M2 panel, the missing integer serving path for the ternary core, and the paused GPU work.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; --purple:#bc8cff; } }
+.bg { fill: var(--bg); }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+.title { font-size: 19px; font-weight: 600; }
+.sub { font-size: 12.5px; fill: var(--muted); }
+.head { font-size: 13.5px; font-weight: 600; }
+.lbl { font-size: 11px; fill: var(--body); }
+.note { font-size: 10.5px; fill: var(--muted); }
+.card { fill: var(--panel); stroke: var(--rule); stroke-width: 1.5; }
+.strong { font-weight: 600; }
+.badge { font-size: 10px; font-weight: 600; }
+.c-green { fill: var(--green); }
+.c-blue { fill: var(--blue); }
+.c-orange { fill: var(--orange); }
+.c-verm { fill: var(--verm); }
+.rule { stroke: var(--rule); stroke-width: 1; }
+</style>
+<rect class="bg" x="0" y="0" width="960" height="540"/>
+<text class="title" x="24" y="34">The research map at the end of 2026-11-28</text>
+<text class="sub" x="24" y="56">Four families. Each card names what it settled and what it left open; the journal gives the record for every number.</text>
+
+<rect class="card" x="24" y="76" width="216" height="368" rx="8"/>
+<text class="head" x="38" y="100">Discrete path</text>
+<text class="badge c-green" x="38" y="118">COMPLETE · M1</text>
+<text class="lbl" x="38" y="144">7,002 / 7,001 of 14,287</text>
+<text class="note" x="38" y="160">DEV next-token positions</text>
+<text class="lbl" x="38" y="180">T2 table: 6,300</text>
+<text class="lbl" x="38" y="196">Unigram: 1,226</text>
+<text class="lbl" x="38" y="216">10,900 / 10,600 tok/s</text>
+<text class="note" x="38" y="232">on an Apple M1, integer export</text>
+<line class="rule" x1="38" y1="248" x2="226" y2="248"/>
+<text class="note strong" x="38" y="268">Limit</text>
+<text class="note" x="38" y="286">62.5% of held-out replies</text>
+<text class="note" x="38" y="301">occur verbatim in training.</text>
+<text class="note" x="38" y="319">Known reply kinds, not</text>
+<text class="note" x="38" y="334">new ones.</text>
+<text class="note strong" x="38" y="362">Where it stopped</text>
+<text class="note" x="38" y="380">Never joined to the float</text>
+<text class="note" x="38" y="395">trunk; the native-state</text>
+<text class="note" x="38" y="410">route reached a contract</text>
+<text class="note" x="38" y="425">test only.</text>
+
+<rect class="card" x="252" y="76" width="216" height="368" rx="8"/>
+<text class="head" x="266" y="100">Float / FBS conversation</text>
+<text class="badge c-verm" x="266" y="118">MIXED · replies negative</text>
+<text class="lbl" x="266" y="144">Human-text gate met</text>
+<text class="note" x="266" y="160">331,698 rows vs T2 256,660</text>
+<text class="lbl" x="266" y="180">Recall: 314–325 of 578</text>
+<text class="lbl" x="266" y="196">Facts: memory table</text>
+<text class="note" x="266" y="212">377–441 → 171–211 of 2,218</text>
+<text class="note" x="266" y="227">when turn memory is dropped</text>
+<line class="rule" x1="266" y1="248" x2="454" y2="248"/>
+<text class="note strong" x="266" y="268">What was tried</text>
+<text class="note" x="266" y="286">E8 memory: half a reply</text>
+<text class="note" x="266" y="301">under its bar.</text>
+<text class="note" x="266" y="319">Pair experts: a stored</text>
+<text class="note" x="266" y="334">TRAIN reply, not the model.</text>
+<text class="note strong" x="266" y="362">Where it stopped</text>
+<text class="note" x="266" y="380">Flock-g selects the fact on</text>
+<text class="note" x="266" y="395">494–504 of 512 questions,</text>
+<text class="note" x="266" y="410">then answers at 0.023</text>
+<text class="note" x="266" y="425">against a 0.90 bar.</text>
+
+<rect class="card" x="480" y="76" width="216" height="368" rx="8"/>
+<text class="head" x="494" y="100">Matched geometric stack</text>
+<text class="badge c-blue" x="494" y="118">MEASURED · 0.292 bits behind</text>
+<text class="lbl" x="494" y="144">Walsh mixing: −0.170 bits</text>
+<text class="note" x="494" y="160">recall ×1.9, top-1 +56%</text>
+<text class="lbl" x="494" y="180">Cayley–Dickson: +0.2</text>
+<text class="note" x="494" y="196">negative against the mixers</text>
+<text class="lbl" x="494" y="216">Probe addressing: closed</text>
+<text class="note" x="494" y="232">served 17.2% vs dense 18.1%</text>
+<line class="rule" x1="494" y1="248" x2="682" y2="248"/>
+<text class="note strong" x="494" y="268">Final standing</text>
+<text class="note" x="494" y="286">Cosine: 4.7028 ± 0.026</text>
+<text class="note" x="494" y="301">Transformer: 4.4106 ± 0.018</text>
+<text class="note strong" x="494" y="321">0.292 bits · 1.23× top-1</text>
+<text class="note" x="494" y="339">equal core size, tokens,</text>
+<text class="note" x="494" y="354">steps, panel and metric</text>
+<text class="note strong" x="494" y="380">What remains</text>
+<text class="note" x="494" y="398">Ranking quality, not</text>
+<text class="note" x="494" y="413">serving: the readout is</text>
+<text class="note" x="494" y="428">closed.</text>
+
+<rect class="card" x="708" y="76" width="228" height="368" rx="8"/>
+<text class="head" x="722" y="100">Current product line</text>
+<text class="badge c-orange" x="722" y="118">CURRENT · not usable</text>
+<text class="lbl" x="722" y="144">941 M-token corpus</text>
+<text class="note" x="722" y="160">433,402 rows · 95% kept</text>
+<text class="lbl" x="722" y="180">44.2 M ternary core</text>
+<text class="note" x="722" y="196">37.9 M ternary · int8 dot</text>
+<text class="lbl" x="722" y="216">5.4984 bits</text>
+<text class="note" x="722" y="232">vs sheet core 5.6238</text>
+<line class="rule" x1="722" y1="248" x2="922" y2="248"/>
+<text class="note strong" x="722" y="268">Two limits</text>
+<text class="note" x="722" y="286">Bits rise after about 4,096</text>
+<text class="note" x="722" y="301">steps under both cores.</text>
+<text class="note" x="722" y="319">The mask covers reasoning,</text>
+<text class="note" x="722" y="334">so a reply-capped scorer</text>
+<text class="note" x="722" y="349">needs the answer-only set.</text>
+<text class="note strong" x="722" y="376">Where it stopped</text>
+<text class="note" x="722" y="394">Not trained to a usable</text>
+<text class="note" x="722" y="409">state; no integer serving</text>
+<text class="note" x="722" y="424">path for the ternary core.</text>
+
+<rect class="card" x="24" y="462" width="912" height="58" rx="8"/>
+<text class="note strong" x="40" y="482">Open, in the order the record supports</text>
+<text class="note" x="40" y="501">D87 count-model floor: 1.134508 bits/byte overall, 1.394996 novel · cross-lab M2 panel built and unused · ternary core needs an integer serving path · GPU work paused.</text>
+</svg>
