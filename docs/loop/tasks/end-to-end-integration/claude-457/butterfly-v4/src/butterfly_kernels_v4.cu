@@ -1611,7 +1611,8 @@ __device__ void block_kv_read_forward(
                     }
                     if (sum > 0LL) {
                         for (uint32_t i = 0U; i < cn; ++i) {
-                            cw[i] = (int32_t)(((int64_t)cw[i] * KV_ONE_Q15) / sum);
+                            // Both are positive: the exact floor, divide-free (claude-474 audit).
+                            cw[i] = (int32_t)div_u64_nodiv((uint64_t)cw[i] * (uint64_t)KV_ONE_Q15, (uint64_t)sum);
                         }
                     }
                     uint32_t kn = 0U;
