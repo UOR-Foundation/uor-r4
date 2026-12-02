@@ -37,6 +37,11 @@ The development rows share their respective inputs. The two blind panels were dr
 
 The fifteen original prompt token sequences matched the Claude-454 c0 native traces whose hashes were [published](../claude-454/evidence/run2/talk/receipts.sha256). For each new capture the checkpoint, tokenizer, manifest, max length and stop were checked. A separate locked, offline Apple Silicon build from [public source](https://github.com/UOR-Foundation/uor-r4/commit/da3f280667e8738ecc0abfe64614529c683edbb0) reproduced the 1,014,720-byte client byte for byte. A second execution from the saved transcript inputs reproduced all 30 stdout byte sequences, every full trace hash, token prefix, emitted sequence and stop. The native-space contract check passed.
 
+## Skills used
+
+The native-space replay procedure bound both frozen weights to the client and checked the complete trace and emitted bytes through the ordinary serving path.
+
+
 ## Still open
 
 For the next architecture decision, keep 468 as the comparison reference and the failed 471 as a comparison case. On the published matched histories, compare the chosen memory entry and the first generated token at the point where moving from the single turn to the five-turn history changes the reply. A wrong source supports changing the key or what gets written with the value. A correct source followed by “Okay.” supports changing how the model uses the read to start and finish its answer. S23 already documented an example of the latter on 468. The product traces here establish the output change; they do not record the winning memory entry for these examples. The owner’s stop after #4404 governs the next architecture choice. [S23](../codex-4424/REPORT.md) · [M2 acceptance](../../../../roadmap/items/m2-train-grounded-replies.md).
