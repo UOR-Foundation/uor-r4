@@ -281,7 +281,7 @@ pub fn cmd_gate0b_freeze_check(args: &[String]) -> Res<()> {
     let base_bytes = fs::read(flag_val(args, "--base")?).map_err(|e| format!("read --base: {e}"))?;
     let ckpt_bytes = fs::read(flag_val(args, "--ckpt")?).map_err(|e| format!("read --ckpt: {e}"))?;
     let below: usize = flag_val(args, "--freeze-below")?.parse().map_err(|_| "--freeze-below: not a number".to_owned())?;
-    let out = PathBuf::from(flag_val(args, "--out")?);
+    let out =PathBuf::from(flag_val(args, "--out")?);
     if out.exists() {
         return Err(format!("refusing to overwrite {}", out.display()));
     }
@@ -290,6 +290,11 @@ pub fn cmd_gate0b_freeze_check(args: &[String]) -> Res<()> {
     if base.kv.is_some() || base.cfg != ckpt.cfg {
         return Err("the base must be the read-less file the checkpoint was trained from".to_owned());
     }
+    if below == 0 || below >= base.cfg.layers {
+        return Err(format!("--freeze-below {below} must be at least 1 and below the layer count {}", base.cfg.layers));
+    }
+    // The token-to-slot tables and the carry band belong to the frozen embeddings and trunk: they must match.
+    let tables_equal = base.vocab_perm == ckpt.vocab_perm && base.vocab_inv == ckpt.vocab_inv && base.carry_band_code == ckpt.carry_band_code;
     let fb = FlatV4AdamWBuffers::pack(&base, &ButterflyV4AdamState::zeros_for(&base));
     let fc = FlatV4AdamWBuffers::pack(&ckpt, &ButterflyV4AdamState::zeros_for(&ckpt));
     // Every non-read slice sits at the same offset in both files: the read is appended last.
@@ -326,11 +331,23 @@ pub fn cmd_gate0b_freeze_check(args: &[String]) -> Res<()> {
             json!({"group": g, "slices": n, "slices_moved": moved, "params": params, "params_changed": changed})
         })
         .collect();
-    let pass = frozen_moved == 0 && free_moved > 0;
+    // Every unfrozen group outside the read (the head and layers `below..`) must have moved somewhere.
+    let unfrozen_groups_still: Vec<String> = groups
+        .iter()
+        .filter(|(g, e)| {
+            let unfrozen = g.as_str() == "head"
+                || g.strip_prefix("layer").and_then(|i| i.parse::<usize>().ok()).is_some_and(|i| i >= below);
+            unfrozen && e.1 == 0
+        })
+        .map(|(g, _)| g.clone())
+        .collect();
+    let pass = frozen_moved == 0 && free_moved > 0 && tables_equal && unfrozen_groups_still.is_empty();
     let report = json!({
         "what": "gate0b-freeze-check", "freeze_below": below, "base_sha256": sha256_hex(&base_bytes),
         "ckpt_sha256": sha256_hex(&ckpt_bytes), "frozen_slices": mask[..n_trunk].iter().filter(|&&f| f).count(),
         "frozen_slices_moved": frozen_moved, "unfrozen_trunk_or_head_slices_moved": free_moved,
+        "vocab_and_carry_tables_equal": tables_equal, "unfrozen_groups_that_did_not_move": unfrozen_groups_still,
+        "lookback_emb_equal": base.lookback_emb == ckpt.lookback_emb,
         "by_group": by_group, "pass": pass,
     });
     fs::write(&out, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)

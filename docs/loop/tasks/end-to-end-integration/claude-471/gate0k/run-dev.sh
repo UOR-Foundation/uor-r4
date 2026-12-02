@@ -26,7 +26,7 @@ FRESH="$E/claude-466/gate0f/fresh-client.sh"
 WORDING="$E/claude-468/gate0h/wording.jq"
 declare -A DATA=([P]="$E/claude-461/gate0d/data.json" [Q]="$E/claude-462/gate0e/data.json")
 SETS="P Q"
-BIN_SHA=2fa6c8f1161573bd9cc13ec352bb3f532fa8aaaf65a339755b5b267e6b6e0e64
+BIN_SHA=284a1722d18ec01268585af2e4fb13d8ac2a718e025fadcba3a0d71bd4a28d41
 if [[ $BIN_SHA == __* ]]; then echo "THE BINARY PIN IS NOT SET; not starting" >&2; exit 11; fi
 if [[ -e "$RUN" ]]; then echo "refusing to overwrite $RUN" >&2; exit 1; fi
 # The GPU is shared (L-005): never touch another process; refuse to start beside one.

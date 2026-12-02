@@ -45,13 +45,19 @@ A pair counts only when both of its questions get their own complete answer, dis
   - `gate0b-train --freeze-below L` refuses unless 1 ≤ L < the layer count, and the train report records `freeze_below`, `frozen_slices` and `frozen_params`;
   - without the flag every rate is as before.
 
-  `gate0b-freeze-check` compares a saved file with `f0` slice by slice. It fails unless the frozen slices are byte-identical and some other trunk or head slice moved.
+  `gate0b-freeze-check` compares a saved file with `f0` slice by slice. It fails unless:
+  - every frozen slice is byte-identical;
+  - the head and every unfrozen layer each moved somewhere;
+  - the token-to-slot tables and the carry band equal `f0`'s;
+  - `--freeze-below` is between 1 and the layer count.
+
+  Run on claude-470's fully trained `s5000` it fails as it should: 165 of the 165 frozen slices moved.
 - **Tests (28/28 on Wick):**
   - the grouping covers every slice once, with layer indices in order, and the mask is exactly embeddings plus layers `0..L`;
   - on the GPU, one step with `--freeze-below 1` leaves every frozen slice's weights and moments byte-identical and moves others, while the same step with no mask moves the embeddings.
 
-  Negative gate: with the freeze line removed from `apply_adamw_step`, the GPU test fails ("frozen slice 0 weights moved"). Restored, 28/28 pass and the binary is again `2fa6c8f1…0e64`.
-- **Build:** `44ee6a7a` (claude-470's build commit) plus this unit's kit patch only, on Wick, binary `2fa6c8f1161573bd9cc13ec352bb3f532fa8aaaf65a339755b5b267e6b6e0e64`. `main` does not compile `uor-r4-tokenizer` (posted on #2028), and the kit's dependency crates have moved there. On this tree the freeze is the only difference from claude-470's run.
+  Negative gate: with the freeze line removed from `apply_adamw_step`, the GPU test fails ("frozen slice 0 weights moved"). Restored, 28/28 pass and the binary is again the pre-sabotage build. After FIT the freeze check was tightened (below), and the final build is `284a1722…8d41`, 28/28.
+- **Build:** `44ee6a7a` (claude-470's build commit) plus this unit's kit patch only, on Wick, binary `284a1722d18ec01268585af2e4fb13d8ac2a718e025fadcba3a0d71bd4a28d41`. `main` does not compile `uor-r4-tokenizer` (posted on #2028), and the kit's dependency crates have moved there. On this tree the freeze is the only difference from claude-470's run.
 - **Data:** claude-470's v3 file, byte-identical, `03987e056ce6ef4e905d2fb6c006fcfa9186b56a6ead10f3984427666c9a9561`. "current" and "currently" are in no template.
 - **Training ([`run-dev.sh`](run-dev.sh), Wick):** claude-470's command with `--freeze-below 4` added:
   - `kv-ptr-adv` from `f0` (`8b67ccef…a90f`), `--kv-trunk-grad`, the advancing copy pointer;
@@ -122,4 +128,4 @@ The ranges are wide on purpose: claude has no earlier run with a frozen trunk on
 
 Committed: counts, shas, the per-wording table, the freeze checks and the scripts. Never committed: per-row replies or any data or checkpoint file.
 
-TEST FITNESS: PENDING
+TEST FITNESS: FIT (two non-author fresh-context reviewers, 2026-12-02. FIT-1, head aa5e8f98: no blocker found, but it ran out of context before reading the freeze check and the grouping, so it gave no FIT; its dead-code nit is fixed. FIT-2, head c77c1b0c: FIT, no blockers. It confirmed the grouping (Head is exactly the five head tensors, every read slice is tagged Read, the mask is embeddings plus layers below L), that the freeze check verifies the layout, and it replayed the verdict on claude-470's evidence: job 0/84, home 88/88, 44 pairs, CLEAN false. Both of its should-fixes are done: the check now compares the vocab tables and carry band and bounds `--freeze-below`. Its nit is also done: every unfrozen group must move. The binary pin moved to `284a1722…8d41` for that change.)
