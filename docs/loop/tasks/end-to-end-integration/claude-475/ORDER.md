@@ -25,7 +25,7 @@ After claude reported claude-474's dev result, Casey (owner) sent this message i
 
 1. **`--replay-corpus <train.tokens.u16> --replay-sha256 <pin> --replay-rows R`.** Each step's batch is `batch − R` v3 dialogs, drawn exactly as today, then `R` English rows.
 2. **An English row** is one whole D87 dialogue: from a BOS to the next BOS, cut to the batch's row length (`stride`, the longest v3 dialog). Its mask supervises every token after the BOS, as `fa`'s pretraining did. Rows never cross a BOS, so the read never sees two dialogues in one row.
-3. **Which dialogues.** The trainer reads the file's first 64M tokens (checking the whole file's SHA-256), lists the dialogue starts in that prefix, shuffles them once with the run's seed, and takes them in order with no repeats. Their indices go into the batch-order digest.
+3. **Which dialogues.** The trainer reads the file's first 128M tokens (checking the whole file's SHA-256), lists the dialogue starts in that prefix, shuffles them once with the run's seed, and takes them in order with no repeats. Their indices go into the batch-order digest.
 4. **The arm.** `--batch 64 --replay-rows 32`: 32 v3 dialogs per step, as many as claude-474 saw per step, plus 32 English rows. [claude]'s reading of "50% … per batch": the recall data per step stays claude-474's, so `s2000` here and claude-474's `s2000` saw the same number of v3 dialogs.
 5. **Everything else is claude-474's:** `fa`, `--kv-heads 4`, `kv-ptr-adv`, `--kv-trunk-grad`, `--freeze-below 4`, seed 20261130, `--lr-q8 8192 --sft-eos-shift 2 --wd-shift 20 --eps 16 --o-gain-init 256`, the v3 file `03987e05…`. `--steps 2500 --snapshot-at 500,1000,1500,2000`.
 6. **Two known differences, recorded, not hidden.**

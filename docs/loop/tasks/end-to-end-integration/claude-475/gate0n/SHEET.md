@@ -25,19 +25,21 @@ A pair counts only when both of its questions get their own complete answer, dis
 
 - **The one change from claude-474: English replay.** Each step's batch is 64 rows: 32 v3 dialogs, drawn in claude-474's epoch order, then 32 whole D87 `TRAIN` dialogues.
   - A D87 row runs from a BOS to the next BOS, cut at the batch's row length (175 tokens, the longest v3 dialog). Every token after the BOS is supervised, as in `fa`'s pretraining.
-  - The dialogues come from the first 64M tokens of `train.tokens.u16` (the whole file's SHA-256 is checked: `ca3d57b6…9aa9670`), read from `antigravity`'s D87 proto2 corpus folder on Wick. That folder also holds `dev-test.*`, which nothing here names or reads. They are shuffled once with the run's seed and used once each: 80,000 over the run.
+  - The dialogues come from the first 128M tokens of `train.tokens.u16` (the whole file's SHA-256 is checked: `ca3d57b6…9aa9670`), read from `antigravity`'s D87 proto2 corpus folder on Wick. That folder also holds `dev-test.*`, which nothing here names or reads. They are shuffled once with the run's seed and used once each: 80,000 over the run.
   - 32 v3 rows per step is claude-474's batch, so at equal step counts both runs have seen the same v3 dialogs in the same order.
 - **Kept from claude-474:** `fa` (`c69d339d…7eae`), `--kv-heads 4`, `kv-ptr-adv`, `--kv-trunk-grad`, `--freeze-below 4`, seed 20261130, `--lr-q8 8192 --sft-eos-shift 2 --wd-shift 20 --eps 16 --o-gain-init 256`, the v3 file `03987e05…9561`. The kernel is unchanged (`kernels.ptx` `0b73e982…49d8`, the same bytes as claude-474's).
 - **Changed with the length:** `--steps 2500 --snapshot-at 500,1000,1500,2000`. The learning-rate schedule spans the run, so it decays over 2,500 steps, not 5,000.
 - **Known side effect:** the batch has one EOS weight, so EOS targets inside D87 rows are weighted 4× (`fa` pretrained them at 1×). Reported through the EOS counts; the kernel is not changed.
 - **Code:** `--replay-corpus`, `--replay-sha256`, `--replay-rows` in `gate0b.rs`. Without the flag the trainer runs as before (smoke A, below).
 - **Build** on Wick from this branch, with the integer crate from `6f670c82` because `main`'s does not compile (as in claude-474):
-  - `butterfly-v4` `a1229d47…0e470c`;
+  - `butterfly-v4` `85ef7d3b…2bfe` (first built as `a1229d47…0e470c` with a 64M-token prefix; see below);
   - `uor-chat` `a19858fe…4f0b`;
   - PTX audit `float: 0`, `div_rem: 0`, `mma: 0`; CUDA tests 32/32.
 - **Smoke** ([`smoke.sh`](smoke.sh), results in [`../evidence/smoke/`](../evidence/smoke/)):
   - A: without the flag, claude-474's smoke flags give claude-474's smoke checkpoint, both snapshots and batch order, byte for byte.
   - B: the arm for 30 steps: freeze check, GPU replay 0 diffs on all four heads, client equal to replay on 256/256 `m2-fresh256` rows, P replay 0 diffs.
+  - Results (`smoke2`, Wick): A equal to claude-474 byte for byte; B freeze pass, 0 GPU diffs on four heads over 71,774 positions, client = replay on 256/256, P 0 diffs, 960 dialogues and 162,674 tokens used, 66 s for 30 steps (about 92 min for 2,500).
+  - **B found the prefix too short:** D87 dialogues average about 1,400 tokens, so the first 64M tokens hold 44,915 dialogues, short of the 80,000 the run needs (the run would have stopped at its count check). The prefix was raised to 128M tokens and the trainer rebuilt (`85ef7d3b…2bfe`); nothing else changed, and the run checks the count again before step 1. A D87 row averages about 169 tokens, so most rows are the first 175 tokens of a longer dialogue.
 - **Training and scoring ([`run-dev.sh`](run-dev.sh), Wick):**
   - One arm. `kv4r-s500`, `s1000`, `s1500`, `s2000`, `s2500` (the final file).
   - `gate0b-freeze-check` against `fa` on all five.
@@ -93,7 +95,7 @@ A pair counts only when both of its questions get their own complete answer, dis
 
 ## 6. Budget
 
-- Wick only, $0, no pod (D94). Reading a 64M-token prefix of D87 and training on 80,000 of its dialogues is not a full-corpus run.
+- Wick only, $0, no pod (D94). Reading a 128M-token prefix of D87 and training on 80,000 of its dialogues is not a full-corpus run.
 - **Training:** 2,500 steps at batch 64. claude-474 took about 2 h 9 min for 5,000 steps at batch 32, so about the same here; the smoke gives the measured step time.
 - **Scoring:** seven files on three sets, about 35 minutes.
 - A completion watcher is armed. `run-dev.sh` refuses to start beside another GPU process or with less than 20 GB free.
@@ -102,4 +104,4 @@ A pair counts only when both of its questions get their own complete answer, dis
 
 Committed: counts, shas, the curve, the wording and per-head tables, the freeze checks and the scripts. Never committed: per-row replies, D87 text, or any data or checkpoint file.
 
-TEST FITNESS: FIT (two non-author fresh-context reviewers, 2026-12-02, head e067283b: the trainer change and smoke, and this sheet against `run-dev.sh`; no blockers. Should-fixes done before launch: the smoke's GPU-memory sampler is stopped on any exit, and smoke B checks that replay tokens reached the batch; every replay must have compared four heads' gates; each freeze check must say `pass`; the binary pins are fixed in the script, not read from the environment; `HOLDS_AFTER_PEAK` is `null` when the peak is the last snapshot, with `PEAK_STEP` reported; `verdict.json` marks M1 pending; R1–R3 have non-overlapping thresholds and the schedule confound is named as R6. Nits left: no check of the 175-token cut or the 64M prefix beyond the unit tests.)
+TEST FITNESS: FIT (two non-author fresh-context reviewers, 2026-12-02, head e067283b: the trainer change and smoke, and this sheet against `run-dev.sh`; no blockers. Should-fixes done before launch: the smoke's GPU-memory sampler is stopped on any exit, and smoke B checks that replay tokens reached the batch; every replay must have compared four heads' gates; each freeze check must say `pass`; the binary pins are fixed in the script, not read from the environment; `HOLDS_AFTER_PEAK` is `null` when the peak is the last snapshot, with `PEAK_STEP` reported; `verdict.json` marks M1 pending; R1–R3 have non-overlapping thresholds and the schedule confound is named as R6. Nits left: no check of the 175-token cut or the 128M prefix beyond the unit tests.)

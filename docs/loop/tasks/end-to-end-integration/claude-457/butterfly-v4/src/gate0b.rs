@@ -643,7 +643,7 @@ pub(crate) fn shuffle(order: &mut [usize], seed: u64) {
 /// claude-475: salt for the English replay draw, so it never shares a stream with the v3 order.
 pub(crate) const REPLAY_SEED_SALT: u64 = 0x4E47_4C49_5348_0475;
 /// claude-475: how much of D87 `TRAIN` the replay reads (the whole file's SHA-256 is still checked).
-pub(crate) const REPLAY_PREFIX_TOKENS: usize = 64_000_000;
+pub(crate) const REPLAY_PREFIX_TOKENS: usize = 128_000_000;
 
 /// claude-475: every complete dialogue in a BOS-delimited (BOS = 0) token stream, as `[start, end)`
 /// with `start` on a BOS and `end` on the next BOS. The tail after the last BOS is not complete and

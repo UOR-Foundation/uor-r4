@@ -21,7 +21,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 B=${UOR_475_BIN:?}; T=${UOR_462_TOKENIZER:?}; FA=${UOR_474_FA:?}; CHAT=${UOR_475_CHAT:?}
 DIALOGS=${UOR_470_DATA:?}; D87=${UOR_475_D87:?}; PANEL=${UOR_466_PANEL:?}; R466=${UOR_466_RUN:?}
 # The two binaries' pins are the SHEET's (Wick build of this branch), not taken from the environment.
-B_SHA=a1229d4787223dd49bc111ea0adab31eb67d3d69a471f61aa0687cea8a0e470c
+B_SHA=85ef7d3bcb0f79af2ce1c6c8f15f19da22f2677913a025f15709ddead74c2bfe
 CHAT_SHA=a19858fefba422b1d9dac5742e58bf035f95a8b4ab92de4d260844e85e924f0b
 export UOR_462_CHAT=$CHAT
 E="$HERE/../.."
