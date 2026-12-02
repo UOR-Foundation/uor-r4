@@ -182,6 +182,6 @@ jq --slurpfile w wording.json '
    client_equals_replay: "all scored rows", replay_diffs_wick: 0}' summary.json > verdict.json
 cat verdict.json
 jq -c '.[] | {arm, by_form}' wording.json
-jq -c '.[] | {ckpt_sha256, frozen_slices, frozen_slices_moved, unfrozen_trunk_or_head_slices_moved, pass}' kv-ptr-adv*-freeze-check.json
+jq -c '{ckpt_sha256, frozen_slices, frozen_slices_moved, unfrozen_trunk_or_head_slices_moved, pass}' kv-ptr-adv*-freeze-check.json
 sha256sum ./*.json > reports.sha256
 echo "GATE0K_DEV_DONE $(date -u +%FT%TZ)"

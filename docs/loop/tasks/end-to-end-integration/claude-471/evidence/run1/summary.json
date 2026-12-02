@@ -1,0 +1,172 @@
+[
+  {
+    "arm": "kv-ptr-adv-s2000",
+    "set": "P",
+    "fact_hits": 0,
+    "fact_turns": 64,
+    "value_copied": 17,
+    "fact_pairs_both_exact": 0,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "ef0c10eccc739b4d4e3b7f5a071685bf261f260ef79f9bee64fbdbafc47aa055"
+  },
+  {
+    "arm": "kv-ptr-adv-s2000",
+    "set": "Q",
+    "fact_hits": 0,
+    "fact_turns": 64,
+    "value_copied": 17,
+    "fact_pairs_both_exact": 0,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "010190fbfebf5083507c12c3fad0adabfe7cd209c36e6e6af619ec25a6cf02fb"
+  },
+  {
+    "arm": "kv-ptr-adv-s3500",
+    "set": "P",
+    "fact_hits": 5,
+    "fact_turns": 64,
+    "value_copied": 33,
+    "fact_pairs_both_exact": 1,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "9defd3ba8a0e5814d4b8c8f95c68cd5864ea43007d76c9a26055fe89b303146e"
+  },
+  {
+    "arm": "kv-ptr-adv-s3500",
+    "set": "Q",
+    "fact_hits": 4,
+    "fact_turns": 64,
+    "value_copied": 33,
+    "fact_pairs_both_exact": 1,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "a8f37581b7d86fbddadaf2aa00e45d27172cee4045163999a3e070367c2e33b3"
+  },
+  {
+    "arm": "kv-ptr-adv",
+    "set": "P",
+    "fact_hits": 4,
+    "fact_turns": 64,
+    "value_copied": 28,
+    "fact_pairs_both_exact": 1,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "6d1e17fb6f238a7d4053e2184944431c2df805ec2d1956da295ff1a11651de3e"
+  },
+  {
+    "arm": "kv-ptr-adv",
+    "set": "Q",
+    "fact_hits": 6,
+    "fact_turns": 64,
+    "value_copied": 33,
+    "fact_pairs_both_exact": 1,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "0279d1b1fffc845a7637a790207321e38fbcf1a2f9c2044d97e748e9a23528c7"
+  },
+  {
+    "arm": "kv-ptr-adv-ablated",
+    "set": "P",
+    "fact_hits": 0,
+    "fact_turns": 64,
+    "value_copied": 0,
+    "fact_pairs_both_exact": 0,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "3d41bb51bc608c12c4d18ecd767ae7daa9092dd09c50371371b923e3b96d4bb4"
+  },
+  {
+    "arm": "kv-ptr-adv-ablated",
+    "set": "Q",
+    "fact_hits": 0,
+    "fact_turns": 64,
+    "value_copied": 0,
+    "fact_pairs_both_exact": 0,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "1e4360d22925fb542677b176d7121585eb9edde8425b7e6c01b80d8026019ca7"
+  },
+  {
+    "arm": "nokv",
+    "set": "P",
+    "fact_hits": 0,
+    "fact_turns": 64,
+    "value_copied": 0,
+    "fact_pairs_both_exact": 0,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "1bea711bda0aaf7958dc1cbc5833b36b63c9a522bb63e301420197b6eb08d79a"
+  },
+  {
+    "arm": "nokv",
+    "set": "Q",
+    "fact_hits": 0,
+    "fact_turns": 64,
+    "value_copied": 0,
+    "fact_pairs_both_exact": 0,
+    "partner_hits": 0,
+    "eos_count": 128,
+    "digest": "3aaf5b8498002f4478428c4ce737ffed17e4c4408d38f05a64b329306cea5bf8"
+  },
+  {
+    "arm": "kv-ptr-adv-s2000",
+    "set": "m2-fresh256",
+    "complete": 181,
+    "pairs": 57,
+    "eos": 256,
+    "value_in_reply": 182,
+    "no_memory_complete": 0,
+    "role_swapped_complete": 57,
+    "decode_tok_per_s_x1000": 775266,
+    "digest": "97e1957e8df178aac9a81616af423b02e8e636aa33544cbe782a6b3fcf598105"
+  },
+  {
+    "arm": "kv-ptr-adv-s3500",
+    "set": "m2-fresh256",
+    "complete": 161,
+    "pairs": 55,
+    "eos": 256,
+    "value_in_reply": 176,
+    "no_memory_complete": 0,
+    "role_swapped_complete": 53,
+    "decode_tok_per_s_x1000": 774397,
+    "digest": "76a61d895c1fa328f67156151635442ea5321d60998b5e9812ae415b5718d745"
+  },
+  {
+    "arm": "kv-ptr-adv",
+    "set": "m2-fresh256",
+    "complete": 187,
+    "pairs": 60,
+    "eos": 256,
+    "value_in_reply": 197,
+    "no_memory_complete": 0,
+    "role_swapped_complete": 52,
+    "decode_tok_per_s_x1000": 775130,
+    "digest": "e7c15907da9fea07d3c356aba17f4ad1ab31d4a582a70402aa04a3d3cc68aacd"
+  },
+  {
+    "arm": "kv-ptr-adv-ablated",
+    "set": "m2-fresh256",
+    "complete": 0,
+    "pairs": 0,
+    "eos": 256,
+    "value_in_reply": 0,
+    "no_memory_complete": 0,
+    "role_swapped_complete": 0,
+    "decode_tok_per_s_x1000": 775224,
+    "digest": "ae062300340716c72561238de7af41bdee8b82657c549a65ed83245c6a7447d4"
+  },
+  {
+    "arm": "nokv",
+    "set": "m2-fresh256",
+    "complete": 0,
+    "pairs": 0,
+    "eos": 256,
+    "value_in_reply": 0,
+    "no_memory_complete": 0,
+    "role_swapped_complete": 0,
+    "decode_tok_per_s_x1000": 870452,
+    "digest": "a95b19dedb304ebd82d84996cdbdbee0441fa3ede71a462a835edd205d07dd43"
+  }
+]
