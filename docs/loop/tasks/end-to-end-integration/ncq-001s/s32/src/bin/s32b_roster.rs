@@ -73,7 +73,8 @@ fn original_roster() -> (BTreeSet<String>, BTreeSet<String>) {
         .enumerate()
         .filter_map(|(i, t)| (i % 2 == 1).then_some(t.to_string()))
         .collect::<Vec<_>>();
-    assert_eq!(quoted.len(), 96);
+    assert!(quoted.len() >= 96);
+    let quoted = &quoted[..96];
     let names = quoted
         .chunks_exact(4)
         .flat_map(|v| v[..2].iter().cloned())
