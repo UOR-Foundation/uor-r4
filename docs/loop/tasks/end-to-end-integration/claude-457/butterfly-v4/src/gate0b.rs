@@ -272,6 +272,94 @@ pub(crate) fn load_split(path: &Path, split: &str) -> Res<(Vec<Row>, Vec<Conv>, 
 }
 
 /// `gate0b-ablate`: the trained `kv` file with every `o_gain` entry set to zero, nothing else changed.
+/// `gate0b-freeze-check` (claude-471): compare a trained file with its read-less base, slice by
+/// slice, and report per group whether any weight moved. With `--freeze-below L` it fails unless the
+/// embeddings and layers `0..L` are byte-identical to the base and some other trunk-or-head slice moved.
+pub fn cmd_gate0b_freeze_check(args: &[String]) -> Res<()> {
+    use crate::cuda_backend::{FlatV4AdamWBuffers, V4SliceGroup};
+    use uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState;
+    let base_bytes = fs::read(flag_val(args, "--base")?).map_err(|e| format!("read --base: {e}"))?;
+    let ckpt_bytes = fs::read(flag_val(args, "--ckpt")?).map_err(|e| format!("read --ckpt: {e}"))?;
+    let below: usize = flag_val(args, "--freeze-below")?.parse().map_err(|_| "--freeze-below: not a number".to_owned())?;
+    let out =PathBuf::from(flag_val(args, "--out")?);
+    if out.exists() {
+        return Err(format!("refusing to overwrite {}", out.display()));
+    }
+    let base = ButterflyV4Model::from_bytes(&base_bytes).map_err(|e| e.to_string())?;
+    let ckpt = ButterflyV4Model::from_bytes(&ckpt_bytes).map_err(|e| e.to_string())?;
+    if base.kv.is_some() || base.cfg != ckpt.cfg {
+        return Err("the base must be the read-less file the checkpoint was trained from".to_owned());
+    }
+    if below == 0 || below >= base.cfg.layers {
+        return Err(format!("--freeze-below {below} must be at least 1 and below the layer count {}", base.cfg.layers));
+    }
+    // The token-to-slot tables and the carry band belong to the frozen embeddings and trunk: they must match.
+    let tables_equal = base.vocab_perm == ckpt.vocab_perm && base.vocab_inv == ckpt.vocab_inv && base.carry_band_code == ckpt.carry_band_code;
+    let fb = FlatV4AdamWBuffers::pack(&base, &ButterflyV4AdamState::zeros_for(&base));
+    let fc = FlatV4AdamWBuffers::pack(&ckpt, &ButterflyV4AdamState::zeros_for(&ckpt));
+    // Every non-read slice sits at the same offset in both files: the read is appended last.
+    let n_trunk = fc.slices.group.iter().filter(|g| **g != V4SliceGroup::Read).count();
+    if fb.slices.offsets.len() != n_trunk || fb.slices.offsets[..] != fc.slices.offsets[..n_trunk] {
+        return Err("the base and checkpoint slice layouts differ outside the read".to_owned());
+    }
+    let mask = fc.slices.freeze_below_mask(below);
+    let name = |g: V4SliceGroup| match g {
+        V4SliceGroup::Embeddings => "embeddings".to_owned(),
+        V4SliceGroup::Head => "head".to_owned(),
+        V4SliceGroup::Layer(i) => format!("layer{i}"),
+        V4SliceGroup::Read => "read".to_owned(),
+    };
+    let mut groups: BTreeMap<String, (usize, usize, u64, u64)> = BTreeMap::new();
+    let (mut frozen_moved, mut free_moved) = (0usize, 0usize);
+    for i in 0..n_trunk {
+        let r = fc.slices.offsets[i] as usize..(fc.slices.offsets[i] + fc.slices.lens[i]) as usize;
+        let diff = fc.weights[r.clone()].iter().zip(&fb.weights[r]).filter(|(a, b)| a != b).count() as u64;
+        let e = groups.entry(name(fc.slices.group[i])).or_default();
+        e.0 += 1;
+        e.1 += usize::from(diff > 0);
+        e.2 += fc.slices.lens[i];
+        e.3 += diff;
+        if mask[i] {
+            frozen_moved += usize::from(diff > 0);
+        } else {
+            free_moved += usize::from(diff > 0);
+        }
+    }
+    let by_group: Vec<Value> = groups
+        .iter()
+        .map(|(g, (n, moved, params, changed))| {
+            json!({"group": g, "slices": n, "slices_moved": moved, "params": params, "params_changed": changed})
+        })
+        .collect();
+    // Every unfrozen group outside the read (the head and layers `below..`) must have moved somewhere.
+    let unfrozen_groups_still: Vec<String> = groups
+        .iter()
+        .filter(|(g, e)| {
+            let unfrozen = g.as_str() == "head"
+                || g.strip_prefix("layer").and_then(|i| i.parse::<usize>().ok()).is_some_and(|i| i >= below);
+            unfrozen && e.1 == 0
+        })
+        .map(|(g, _)| g.clone())
+        .collect();
+    let pass = frozen_moved == 0 && free_moved > 0 && tables_equal && unfrozen_groups_still.is_empty();
+    let report = json!({
+        "what": "gate0b-freeze-check", "freeze_below": below, "base_sha256": sha256_hex(&base_bytes),
+        "ckpt_sha256": sha256_hex(&ckpt_bytes), "frozen_slices": mask[..n_trunk].iter().filter(|&&f| f).count(),
+        "frozen_slices_moved": frozen_moved, "unfrozen_trunk_or_head_slices_moved": free_moved,
+        "vocab_and_carry_tables_equal": tables_equal, "unfrozen_groups_that_did_not_move": unfrozen_groups_still,
+        "lookback_emb_equal": base.lookback_emb == ckpt.lookback_emb,
+        "by_group": by_group, "pass": pass,
+    });
+    fs::write(&out, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
+        .map_err(|e| format!("write {}: {e}", out.display()))?;
+    println!("[gate0b-freeze-check] frozen_slices_moved={frozen_moved} unfrozen_moved={free_moved} pass={pass}");
+    if pass {
+        Ok(())
+    } else {
+        Err("frozen slices moved, or nothing else did".to_owned())
+    }
+}
+
 pub fn cmd_gate0b_ablate(args: &[String]) -> Res<()> {
     let ckpt = PathBuf::from(flag_val(args, "--ckpt")?);
     let out = PathBuf::from(flag_val(args, "--out")?);
@@ -657,6 +745,29 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         gpu.set_kv_trunk_grad(true)?;
     }
     println!("[gate0b-train] kv_trunk_grad={kv_trunk_grad}");
+    // claude-471: `--freeze-below L` freezes the token embeddings and trunk layers `0..L` (rate 0 for
+    // every step); the head, layers `L..` and the read train. Without the flag nothing changes.
+    let freeze_below: Option<usize> = match opt_flag(args, "--freeze-below") {
+        None => None,
+        Some(s) => {
+            let l: usize = s.parse().map_err(|_| format!("--freeze-below {s} is not a layer count"))?;
+            if l == 0 || l >= model.cfg.layers {
+                return Err(format!("--freeze-below {l} must be at least 1 and below the layer count {}", model.cfg.layers));
+            }
+            Some(l)
+        }
+    };
+    let (frozen_slices, frozen_params) = match freeze_below {
+        None => (0usize, 0u64),
+        Some(l) => {
+            let mask = gpu.slices.freeze_below_mask(l);
+            let n = mask.iter().filter(|&&f| f).count();
+            let p: u64 = mask.iter().zip(&gpu.slices.lens).filter(|(f, _)| **f).map(|(_, len)| *len).sum();
+            gpu.set_frozen_slices(mask)?;
+            (n, p)
+        }
+    };
+    println!("[gate0b-train] freeze_below={freeze_below:?} frozen_slices={frozen_slices} frozen_params={frozen_params}");
     let mut order: Vec<usize> = (0..docs.len()).collect();
     let mut epoch = 0u64;
     let mut cursor = docs.len(); // forces a shuffle before step 1
@@ -744,6 +855,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "stride": stride, "documents": docs.len(), "supervised_tokens": supervised,
         "batch_order_sha256": sha256_hex(&batch_digest), "seconds": t0.elapsed().as_secs(),
         "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad,
+        "freeze_below": freeze_below, "frozen_slices": frozen_slices, "frozen_params": frozen_params,
     });
     fs::write(&out_report, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
         .map_err(|e| format!("write {}: {e}", out_report.display()))?;
