@@ -3,6 +3,10 @@
 
 The desktop client is a pre-alpha native shell you install on your laptop. It shows the same interface as the web client, with a host-managed `uor-chat` sidecar and native Rust backend. It opens only user-granted project folders, remembers conversation text locally, and needs no external CDN at page load. The older engine path separately verifies durable object-store snapshots; that is not exact sidecar hidden-state resume. The target machine is an M1-class laptop. **No qualified trained product bundle exists for it to run.** The project is pre-alpha: 1 of 8 milestones is complete, and the `src-tauri/` desktop shell is verified on the 469,252-byte `mk-synthetic-stack` (`seed = 5`) synthetic stand-in artifact ([record](../labs/infra-desktop-client-tauri/README.md)). Nothing ships until the remaining model and client bars pass.
 
+The shell serves the M1-era integer engine, not the backend ternary core. The current model
+line and its limits are in the [research journal](../research/JOURNAL.md); the desktop has no
+qualified model bundle until M7's accepted-model parity.
+
 Labels used below: **proof** (derived from definitions or code), **measurement** (a recorded run with its artifact), **hypothesis** (untested). See the [glossary](../start/glossary.md).
 
 ![A laptop outline split in two. Left half, "webview": the shared Studio interface (editor, chat, model manager). Right half, "Rust core": the integer model engine, memory store, scoped file access and host-mediated uor-chat sidecar. Arrows between the halves are labelled "Tauri commands". The model file and memory store sit on a disk icon inside the laptop. Two explicit outbound paths leave the laptop: user-approved remote MCP networking and an optional model-release check. The sidecar speaks OpenAI-compatible JSON and SSE on local loopback, but the page reaches it only through Tauri IPC. Custom third-party providers and remote model URLs remain browser-only.](./desktop-client-architecture.svg)
