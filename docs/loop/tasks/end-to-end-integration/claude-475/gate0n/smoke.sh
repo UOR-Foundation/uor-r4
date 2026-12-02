@@ -28,10 +28,14 @@ jq -e '.checkpoint_sha256 == "0d4963bdb5a436a0ac4aa8d256563f45733ef8ec5fa5ea69d0
 echo "A: no flag == claude-474 smoke (checkpoint, both snapshots, batch order)"
 ( while sleep 5; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits; done ) > b-gpu-mem.txt &
 MEM=$!
+trap 'kill $MEM 2>/dev/null || true' EXIT
 "$B" gate0b-train --unit claude-475 "${COMMON[@]}" --batch 64 --replay-corpus "$D87" --replay-sha256 "$D87_SHA" \
   --replay-rows 32 --out-ckpt b.uorbfy04 --out-report b-train.json > b-train.log
 kill $MEM
-jq -e '.replay.rows_per_step == 32 and .replay.dialog_rows_per_step == 32 and .replay.dialogues_used == 960 and .batch == 64' b-train.json > /dev/null \
+# The replay rows reached the batch: more tokens than dialogues (each row is longer than its BOS) and
+# a batch order that is not the no-flag run's.
+jq -e '.replay.rows_per_step == 32 and .replay.dialog_rows_per_step == 32 and .replay.dialogues_used == 960 and .batch == 64
+  and .replay.tokens_used > 960 and .batch_order_sha256 != "40bf663b9c315cc3520640bc2fa417db9c220bf5d77ea96ef583a7143588ed5a"' b-train.json > /dev/null \
   || { echo "B: THE REPLAY IS NOT IN THE TRAIN REPORT" >&2; exit 4; }
 "$B" gate0b-freeze-check --base "$FA" --ckpt b.uorbfy04 --freeze-below 4 --out b-freeze.json
 "$B" fresh256-replay --unit claude-475 --ckpt b.uorbfy04 --inputs "$PANEL/inputs.json" --labels "$PANEL/labels.json" \

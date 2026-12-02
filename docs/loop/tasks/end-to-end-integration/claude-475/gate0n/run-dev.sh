@@ -14,14 +14,15 @@
 # usage: run-dev.sh RUN_DIR   (refuses an existing RUN_DIR). Needs UOR_475_BIN (CUDA build of this
 # branch), UOR_475_CHAT (uor-chat built from this branch), UOR_462_TOKENIZER, UOR_474_FA (claude-448's
 # fa), UOR_470_DATA (the v3 file), UOR_475_D87 (D87 TRAIN train.tokens.u16), UOR_466_PANEL (the
-# m2-fresh256 inputs.json and labels.json), UOR_466_RUN (claude-466's run2: its nokv file), and
-# UOR_475_BIN_SHA / UOR_475_CHAT_SHA (the two binaries' SHA-256, recorded in the SHEET).
+# m2-fresh256 inputs.json and labels.json) and UOR_466_RUN (claude-466's run2: its nokv file).
 set -euo pipefail
 RUN=$1
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 B=${UOR_475_BIN:?}; T=${UOR_462_TOKENIZER:?}; FA=${UOR_474_FA:?}; CHAT=${UOR_475_CHAT:?}
 DIALOGS=${UOR_470_DATA:?}; D87=${UOR_475_D87:?}; PANEL=${UOR_466_PANEL:?}; R466=${UOR_466_RUN:?}
-B_SHA=${UOR_475_BIN_SHA:?}; CHAT_SHA=${UOR_475_CHAT_SHA:?}
+# The two binaries' pins are the SHEET's (Wick build of this branch), not taken from the environment.
+B_SHA=a1229d4787223dd49bc111ea0adab31eb67d3d69a471f61aa0687cea8a0e470c
+CHAT_SHA=a19858fefba422b1d9dac5742e58bf035f95a8b4ab92de4d260844e85e924f0b
 export UOR_462_CHAT=$CHAT
 E="$HERE/../.."
 SCORE="$E/claude-462/gate0e/score.sh"
@@ -65,8 +66,10 @@ fresh() { # label checkpoint
   local L=$1 C=$2 R="$1-fresh-replay.json"
   "$B" fresh256-replay --unit claude-475 --ckpt "$C" --inputs "$PANEL/inputs.json" --labels "$PANEL/labels.json" \
     --tokenizer "$T" --out "$R" --conv-dir "$L-fresh-conv" --gpu
-  jq -e '.gpu.positions > 0 and .gpu.token_diffs == 0 and .gpu.read_diffs == 0 and .gpu.gate_diffs == 0' "$R" > /dev/null \
-    || { echo "[$L fresh] GPU REPLAY DIFFERS: $(jq -c .gpu "$R")" >&2; exit 5; }
+  jq -e '.gpu.positions > 0 and .gpu.token_diffs == 0 and .gpu.read_diffs == 0 and .gpu.gate_diffs == 0
+         and ((.gpu.gates_checked == true and .gpu.heads == 4) or $nogate)' \
+     --argjson nogate "$([[ $L == nokv ]] && echo true || echo false)" "$R" > /dev/null \
+    || { echo "[$L fresh] GPU REPLAY DIFFERS OR DID NOT COMPARE FOUR HEADS: $(jq -c .gpu "$R")" >&2; exit 5; }
   jq -e '.panel == "m2-fresh256" and .arms.active.rows == 256' "$R" > /dev/null || { echo "[$L fresh] not m2-fresh256's 256 rows" >&2; exit 7; }
   jq -e '[.arms.active.replies[].k] == [range(256)]' "$R" > /dev/null || { echo "[$L fresh] replies not in k order" >&2; exit 7; }
   if [[ $L == best-ablated ]] && ! jq -e '.active_reply_mean_g == 0' "$R" > /dev/null; then
@@ -94,7 +97,7 @@ score() { # arm
     echo "=== score $A $S $(date -u +%FT%TZ)"
     R="$A-$S-replay.json"
     "$B" gate0b-replay --unit claude-475 --split "$S" --ckpt "$A.uorbfy04" --data "${DATA[$S]}" --tokenizer "$T" --out "$R" --gpu
-    jq -e '.gpu.positions > 0 and .gpu.token_diffs == 0 and .gpu.read_diffs == 0 and .gpu.gate_diffs == 0 and (.gpu.gates_checked == true or $nogate)' --argjson nogate "$([[ $A == nokv ]] && echo true || echo false)" "$R" > /dev/null \
+    jq -e '.gpu.positions > 0 and .gpu.token_diffs == 0 and .gpu.read_diffs == 0 and .gpu.gate_diffs == 0 and ((.gpu.gates_checked == true and .gpu.heads == 4) or $nogate)' --argjson nogate "$([[ $A == nokv ]] && echo true || echo false)" "$R" > /dev/null \
       || { echo "[$A $S] GPU REPLAY DIFFERS: $(jq -c .gpu "$R")" >&2; exit 5; }
     bash "$SCORE" "$A" "$A.uorbfy04" "$A-$S-client" "${DATA[$S]}" "$S"
     jq -c ".replies | $quad" "$A-$S-client/score.json" > "$A-$S-client-replies.json"
@@ -130,6 +133,7 @@ SNAPS="kv4r-s500 kv4r-s1000 kv4r-s1500 kv4r-s2000 kv4r-s2500"
 for A in $SNAPS; do
   "$B" gate0b-freeze-check --base "$FA" --ckpt "$A.uorbfy04" --freeze-below 4 --out "$A-freeze-check.json" \
     || { echo "[$A] A FROZEN SLICE MOVED, OR NOTHING ELSE DID" >&2; exit 4; }
+  jq -e '.pass == true' "$A-freeze-check.json" > /dev/null || { echo "[$A] THE FREEZE CHECK DOES NOT SAY PASS" >&2; exit 4; }
 done
 for A in $SNAPS; do score "$A"; done
 
@@ -200,8 +204,9 @@ jq --slurpfile w wording.json --arg best "$BEST" '
    PASS: ($mp[$best] >= 80 and $cj[$best].asked >= 60 and $nj[$best].asked >= 32 and 4 * $mr[$best] <= $m[$best]
      and $mn[$best] == 0 and $p["best-ablated"] == 0 and $q["best-ablated"] == 0 and $m["best-ablated"] == 0
      and $p.nokv == 0 and $q.nokv == 0 and $m.nokv == 0),
-   PEAK_ABOVE_474_S2000: ($mp[$best] > 75),
-   HOLDS_AFTER_PEAK: ($curve[4] >= ($curve | max) - 5),
+   PEAK_ABOVE_474_S2000: ($mp[$best] > 75), PEAK_STEP: ($best | ltrimstr("kv4r-s") | tonumber),
+   HOLDS_AFTER_PEAK: (if $best == "kv4r-s2500" then null else ($curve[4] >= ($curve | max) - 5) end),
+   M1: "pending: PASS stands only once the laptop client equals Wick on m2-fresh256 (REPORT)",
    client_equals_replay: "all scored rows", replay_diffs_wick: 0}' summary.json > verdict.json
 cat verdict.json
 jq -c '.[] | {arm, by_form}' wording.json

@@ -72,18 +72,21 @@ A pair counts only when both of its questions get their own complete answer, dis
    - "now" job own fact ≥ 32/44;
    - `role_swapped` × 4 ≤ complete;
    - `no_memory` 0;
-   - ablated and `nokv` 0 on P, Q and `m2-fresh256` (`complete`).
+   - ablated and `nokv` 0: P and Q fact hits, and `m2-fresh256` complete answers.
+
+   `verdict.json` carries `M1: pending`; PASS is reported only once the laptop step has passed.
 3. **The owner's two questions**, answered whatever the bar says:
    - `PEAK_ABOVE_474_S2000`: the best snapshot's pairs > 75.
-   - `HOLDS_AFTER_PEAK`: `s2500`'s pairs are within 5 of the best (claude-474 lost 19 from `s2000` to `s5000`). The 5 is [claude]'s choice, set here before the run; the whole curve is reported.
+   - `HOLDS_AFTER_PEAK`: `s2500`'s pairs are within 5 of the best (claude-474 lost 19 from `s2000` to `s5000`). If the best is `s2500` itself, there is no point after the peak and the answer is `null` (undetermined), not yes. The 5 is [claude]'s choice, set here before the run; the whole curve and `PEAK_STEP` are reported.
 4. **After the dev report, stop.** Whatever the result, no blind panel is drawn here; the owner reviews the curve first.
 5. **Dev selection is optimistic.** The best of five snapshots is chosen on the same 256 rows it is scored on, so its count is biased upward. Only a later blind read can say how much.
 
 ## 5. Rival explanations and falsifiers
 
-- **R1: forgetting (owner).** The v3-only run lost pretrained English in layers 4–5. Supported if the curve holds (`HOLDS_AFTER_PEAK`) and the peak is at or above 75. Against it: the replay run falls after its peak like claude-474 did.
-- **R2: claude-474's `s2000` was the ceiling, not the start of forgetting.** Four heads on `fa` reach about 75 whatever the data mix. Supported if the curve holds but the peak stays at 75 or below.
-- **R3: English competes with recall.** The D87 rows pull the shared layers and the read away from the told turns. Supported if every snapshot has fewer pairs than claude-474 had at the same step (`s2000`: 75).
+- **R1: forgetting (owner).** The v3-only run lost pretrained English in layers 4–5. Supported if the curve holds (`HOLDS_AFTER_PEAK` true) and the peak is above 75. Against it: the replay run falls after its peak like claude-474 did.
+- **R2: claude-474's `s2000` was the ceiling, not the start of forgetting.** Four heads on `fa` reach about 75 whatever the data mix. Supported if the peak is 65–75 (within 10 of claude-474's `s2000`, not above it).
+- **R3: English competes with recall.** The D87 rows pull the shared layers and the read away from the told turns. Supported if the peak is below 65 (more than 10 under claude-474's `s2000`). claude-474 has no snapshot before `s2000`, so the comparison is peak against 75, not step by step.
+- **R6: the schedule, not the data, holds the tail.** The learning rate decays to its floor within 2,500 steps here, against 5,000 in claude-474, so a flat tail could come from small late steps alone. This run cannot separate R1 from R6; a held tail is reported with that caveat.
 - **R4: the cue flip is not forgetting.** "current" and "now" trade places across snapshots as they did across claude-470, 471 and 474. Supported if no snapshot has both "current" job ≥ 60 and "now" job ≥ 32.
 - **R5: the EOS weight in English rows.** Replies stop earlier or later than claude-474's. Read through the EOS counts per arm; not a bar.
 - **Abandon condition:** after the dev report, stop whatever the count. No second arm, no variant, no extra steps, no data change, no blind panel.
@@ -99,4 +102,4 @@ A pair counts only when both of its questions get their own complete answer, dis
 
 Committed: counts, shas, the curve, the wording and per-head tables, the freeze checks and the scripts. Never committed: per-row replies, D87 text, or any data or checkpoint file.
 
-TEST FITNESS: pending (one non-author fresh-context review before training).
+TEST FITNESS: FIT (two non-author fresh-context reviewers, 2026-12-02, head e067283b: the trainer change and smoke, and this sheet against `run-dev.sh`; no blockers. Should-fixes done before launch: the smoke's GPU-memory sampler is stopped on any exit, and smoke B checks that replay tokens reached the batch; every replay must have compared four heads' gates; each freeze check must say `pass`; the binary pins are fixed in the script, not read from the environment; `HOLDS_AFTER_PEAK` is `null` when the peak is the last snapshot, with `PEAK_STEP` reported; `verdict.json` marks M1 pending; R1–R3 have non-overlapping thresholds and the schedule confound is named as R6. Nits left: no check of the 175-token cut or the 64M prefix beyond the unit tests.)
