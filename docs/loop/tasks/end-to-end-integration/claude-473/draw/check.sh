@@ -38,6 +38,14 @@ $S/crates/uor-r4-training/examples/geometric-native-bank-observation-plan.rs
 $HOME/work/claude/c451/dev-e/literals.json $HOME/work/claude/c451/fresh-d/literals.json $PRIOR"
 fail() { echo "check error ($1); refusing (fail-closed)"; exit 2; }
 for f in $WORDREF $TRAIN "$I" "$C/src.commit"; do test -s "$f" || fail "missing reference file"; done
+# FIT should-fix 2: the overlap references and the generator are pinned, not only present.
+for pair in "$HOME/work/claude/c468/dialogs-v1.json 473efa7bd2c097e51c5781c99db62be2d9a642240d6a2da73af5fb687997ff50" \
+            "$HOME/work/claude/c468/dialogs-v2.json d438b71c3e64c62cb5bbf563601d256539096e0c50bef40288f72ba17243d9fd" \
+            "$HOME/work/claude/c471/data/dialogs-v3.json 03987e056ce6ef4e905d2fb6c006fcfa9186b56a6ead10f3984427666c9a9561" \
+            "$PRIOR bec923242fcd23f8e469244368d7f9d0fa9cea7b772a197855a2872aacc0e68b" \
+            "$I 9fd248fc1a7ebe17774f337740cc0eb4ddfcbd2fb6b87db63504218b3cf63036"; do
+  [ "$(sha256sum "${pair% *}" | cut -c1-64)" = "${pair##* }" ] || fail "a reference file is off its pin"
+done
 test -e sealed && { echo "sealed/ already exists: the panel is drawn. Stop."; exit 3; }
 test -f literals.json || { echo "no literals.json here"; exit 1; }
 jq -e . literals.json > /dev/null 2>&1 || { echo "literals.json is not JSON"; exit 1; }

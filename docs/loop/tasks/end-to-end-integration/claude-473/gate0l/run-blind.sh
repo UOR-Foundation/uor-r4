@@ -13,7 +13,7 @@
 # butterfly-v4, 284a1722..., whose fresh256-replay takes a panel's own pins), UOR_462_CHAT (claude-468's
 # uor-chat), UOR_462_TOKENIZER, UOR_471_RUN (claude-471's run1: s5000, its ablated file and nokv),
 # UOR_473_DATA (the v3 training file, for the overlap count), UOR_473_PANEL (~/work/claude/c473/draw/sealed).
-set -euo pipefail
+set -Eeuo pipefail
 RUN=$1
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # The sealed panel, from the drawer's report. Set in a reviewed commit before the run.
@@ -27,8 +27,8 @@ R471=${UOR_471_RUN:?}; DIALOGS=${UOR_473_DATA:?}; PANEL=${UOR_473_PANEL:?}
 E="$HERE/../.."
 FRESH="$E/claude-466/gate0f/fresh-client.sh"
 WORDING="$E/claude-468/gate0h/wording.jq"
-if [[ $PANEL_INPUTS_SHA == PENDING_DRAW || $PANEL_LABELS_SHA == PENDING_DRAW || $BIN_SHA == __* || $S5000_SHA == PENDING_FREEZE || $ABLATED_SHA == PENDING_FREEZE ]]; then
-  echo "THE PANEL, BINARY OR CHECKPOINT PINS ARE NOT SET; not starting" >&2; exit 11; fi
+if [[ $PANEL_INPUTS_SHA == PENDING_DRAW || $PANEL_LABELS_SHA == PENDING_DRAW ]]; then
+  echo "THE PANEL PINS ARE NOT SET; not starting" >&2; exit 11; fi
 if [[ -e "$RUN" ]]; then echo "refusing to overwrite $RUN" >&2; exit 1; fi
 # The GPU is shared (L-005): never touch another process; refuse to start beside one.
 if [[ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ]] \

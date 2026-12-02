@@ -36,6 +36,7 @@ A pair counts only when both questions get their own complete answer, distinct f
   - **The drawer's view.** It receives only [../draw/DRAW-BRIEF.md](../draw/DRAW-BRIEF.md) and works only in `~/work/claude/c473/draw/` on Wick. It never sees `s5000`, claude-468 to claude-472's work, `gate0f_data.rs`, the training files, `m2-fresh256`, its generator's source or any earlier panel.
   - **What it writes:** 34 new multi-word values and 12 question wordings of its own, 6 for the job and 6 for the home.
   - **Shape:** 256 question rows, 128 pairs, the five strata of `m2-fresh256`, the same `inputs.json` + `labels.json` schema, built by the `m2-fresh256` generator with `--literals` (claude-469). Told turns keep the generator's fixed forms; only values and questions are new.
+  - **Generator binary:** claude-469's `m2-fresh-heldout-panel-instrument` (`9fd248fc…`, built at `32a393dc`), the one that sealed claude-469's panel. `main` no longer builds it (`uor-r4-integer` fails to compile at `1d514204`), and `main`'s generator lost the `--encode` mode `check.sh` uses for token-length hints. `check.sh` pins it.
   - **Tokenizer:** the generator's `tokenizer.json` (`d36d3e87…`) encodes identically to the serving `a9fb13f7…` (claude-469 checked this section by section; they differ only in the decoder block).
   - **Disjointness, fail-closed, before the generator runs** ([../draw/check.sh](../draw/check.sh), claude-470's unused check with this unit's paths). It refuses:
     - any value word found, whole word and any case, in `gate0f_data.rs` (v1, v2 and v3 tables), the `m2-fresh256` generator (its 34 literals and 12 questions), the historical curricula, claude-451's two drawn sets or claude-469's sealed literals;
@@ -55,10 +56,14 @@ A pair counts only when both questions get their own complete answer, distinct f
   - Every row goes through the replay (`--gpu`, 0 token, read and gate diffs) and the ordinary client; the two must agree on text and stop.
   - The replay names the panel and the pins it read; `run-blind.sh` refuses a report that does not name `claude-473-sealed` with the sealed panel's two shas.
   - The panel reports pairs, complete, `no_memory` and `role_swapped` (computed by `fresh256-replay` from the panel itself), plus the per-wording table ([`wording.jq`](../../claude-468/gate0h/wording.jq)).
-- **Overlap count (counts only, approximate):** distinct panel turns and distinct panel questions that occur verbatim in the v3 training file. Reported, not gated; the told-turn forms are the generator's fixed ones and may occur in v3.
+- **Overlap count (counts only, approximate):** distinct panel turns and distinct panel questions that occur verbatim in the v3 training file. Reported, not gated: the gate on overlap is `check.sh` at draw time, which refuses any value or wording found in v1, v2, v3 or the older panels, against pinned copies of those files. The told-turn forms are the generator's fixed ones and may occur in v3, so the turn count can be above 0 without a leak.
 - **Blindness:** `run-blind.sh` prints only the verdict, the counts and the overlap counts. Every jq that reads panel text writes its errors to `panel-jq.err`; a failure prints a fixed line. The per-row files are read after the verdict, for the REPORT.
 - **GPU:** `run-blind.sh` refuses to start if any other process is on the GPU or less than 16 GB is free.
-- **M1:** the laptop's non-CUDA `fresh256-replay` digest of `s5000` on this panel must equal Wick's; the laptop's `uor-chat` replies must equal Wick's client replies (`cmp`); the laptop's `decode_tok_per_s_x1000` is reported.
+- **M1 (laptop, after the Wick run; `run-blind.sh` cannot see the laptop, so its `verdict.json` says `m1_digest: "pending"` and `instrument_complete: false` until this closes):**
+  - binaries built on the laptop at the commits Wick's were built from: `butterfly-v4` (no `cuda`) at claude-471's `7e8f0161`, `uor-chat` (`--features chat-client,butterfly-v4-client`) at claude-468's `8ec7cf27`;
+  - `butterfly-v4 fresh256-replay --unit claude-473 --ckpt s5000 --inputs/--labels <sealed copy> --pin-inputs/--pin-labels <the two pins> --panel-name claude-473-sealed --tokenizer a9fb13f7… --out … --conv-dir …`: its `replay_digest` must equal Wick's `s5000` digest in `summary.json`;
+  - `fresh-client.sh` with the laptop `uor-chat` on those conversations: `[k, reply, stop]` must be byte-identical (`cmp`) to Wick's `s5000-fresh-client-replies.json`;
+  - the laptop replay's `decode_tok_per_s_x1000` is the reported M1 speed.
 
 ## 4. Predictions and decision rules (set before the panel exists)
 
@@ -104,4 +109,4 @@ The range is wide on purpose. claude-468's file went from 105/128 on the develop
 - Draw: one subagent, minutes. Scoring three files through replay and client: about 15 minutes. No training.
 - A completion watcher is armed on the run.
 
-TEST FITNESS: PENDING
+TEST FITNESS: FIT (claude-473 non-author reviewer, fresh context, 2026-12-02, on `1d514204`: no blockers. Should-fixes applied before the draw: the M1 commands and digest rule are named in §3 (1); `check.sh` pins v1 `473efa7b…`, v2 `d438b71c…`, v3 `03987e05…`, claude-469's literals `bec92324…` and the generator `9fd248fc…` (2); §3 says the draw-time check is the overlap gate and the run's counts are reported only (3). Nits: dead `PENDING_FREEZE` tests removed; `set -E` so a failure inside `fresh()` prints the fixed line. Not verified by the reviewer: Wick-side shas, checked by `run-blind.sh` itself.)
