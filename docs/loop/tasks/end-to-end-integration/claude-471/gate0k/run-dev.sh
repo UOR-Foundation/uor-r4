@@ -161,7 +161,7 @@ jq --slurpfile w wording.json '
   def curarms(job): {s2000: cur("kv-ptr-adv-s2000"; job), s3500: cur("kv-ptr-adv-s3500"; job), s5000: cur("kv-ptr-adv"; job),
                      ablated: cur("kv-ptr-adv-ablated"; job), nokv: cur("nokv"; job)};
   curarms(true) as $cj | curarms(false) as $ch |
-  if ([$cj[], $ch[]] | map(.n) | unique) == [] or ([$cj[] | .n] | unique) != [84] or ([$ch[] | .n] | unique) != [88]
+  if ([$cj[] | .n] | unique) != [84] or ([$ch[] | .n] | unique) != [88]
     then error("the current wordings are not 84 job and 88 home rows") else . end |
   def v(a; s; f): (map(select(.arm == a and .set == s))[0])[f];
   def arms(s; f): {s2000: v("kv-ptr-adv-s2000"; s; f), s3500: v("kv-ptr-adv-s3500"; s; f),
