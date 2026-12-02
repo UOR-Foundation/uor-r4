@@ -1,33 +1,76 @@
-use sha2::{Digest,Sha256};
-use uor_r4_native_vector::butterfly_rotor_v4::{ButterflyV4Model,ButterflyV4Prepared};
-use uor_r4_native_vector::butterfly_kvread::{kv_top_k,kv_sparsemax};
-#[cfg(feature="hook")]
-#[path="/Users/casey.allard/uor-r4/.worktrees/codex-causal-latch/docs/loop/tasks/end-to-end-integration/codex-4432/latch/src/readout.rs"]
+use sha2::{Digest, Sha256};
+use std::error::Error;
+use uor_r4_native_vector::butterfly_rotor_v4::{ButterflyV4Model, ButterflyV4Prepared};
+
+#[cfg(feature = "hook")]
+use uor_r4_native_vector::butterfly_kvread::{kv_sparsemax, kv_top_k};
+
+#[cfg(feature = "hook")]
 mod readout;
-fn main()->Result<(),Box<dyn std::error::Error>>{
- let changed=std::env::args().nth(1).is_some();
- let raw=std::fs::read("/Users/casey.allard/uor-r4-ncq-inputs/kv-ptr.uorbfy04")?;
- let m=ButterflyV4Model::from_bytes(&raw)?;
- let p=ButterflyV4Prepared::from_model(&m)?;
- let mut s=p.new_session();
- let mut next=2;
- for (i,supplied) in [Some(2),Some(42),Some(128),Some(92),Some(42),Some(128),Some(81),Some(364),Some(22),Some(123),None,None,None,None,None,None,None,None].into_iter().enumerate(){
-  let tok=supplied.unwrap_or(next);
-  #[cfg(not(feature="hook"))]{next=p.step_greedy(tok,&mut s)?;}
-  #[cfg(feature="hook")]{
-   let (out,all)=readout::step(&p,tok,&mut s,|_,_,z|{
-    if changed && !z.is_empty(){let slot=(i/3)%z.len();z[slot]=*z.iter().max().unwrap()+1_000_000;}
-   })?;next=out;
-   let top=kv_top_k(&all.effective);
-   let c=s.kv_last.as_ref().unwrap();
-   assert_eq!(c.picked,top.iter().map(|(e,_)|e+s.kv_mem.start).collect::<Vec<_>>());
-   assert_eq!(c.z,top.iter().map(|(_,s)|*s).collect::<Vec<_>>());
-   assert_eq!(c.p,kv_sparsemax(&c.z).0);
-   if !changed{assert_eq!(all.effective,all.original);}
-  }
-  let c=s.kv_last.as_ref().unwrap();
-  let state=format!("{:?}{:?}{:?}{:?}{:?}{:?}{:?}",s.carry,s.shift_hist,s.kv_mem,c,s.last_hidden_coarse_q15(),s.last_hidden_fine_q15(),(s.tokens_seen,next));
-  println!("{i} {tok} {next} {:x}",Sha256::digest(state));
- }
- Ok(())
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let mut args = std::env::args_os().skip(1);
+    let model_path = args.next().ok_or("expected MODEL [force-score]")?;
+    let force_score = match args.next() {
+        None => false,
+        Some(mode) if mode == "force-score" => true,
+        _ => return Err("expected MODEL [force-score]".into()),
+    };
+    if args.next().is_some() || (force_score && !cfg!(feature = "hook")) {
+        return Err("force-score requires the hook build and no other arguments".into());
+    }
+
+    let model = ButterflyV4Model::from_bytes(&std::fs::read(model_path)?)?;
+    let prepared = ButterflyV4Prepared::from_model(&model)?;
+    let mut session = prepared.new_session();
+    let prefix = [2, 42, 128, 92, 42, 128, 81, 364, 22, 123];
+    let mut next = 2;
+    for step in 0..prefix.len() + 8 {
+        let token = prefix.get(step).copied().unwrap_or(next);
+        #[cfg(not(feature = "hook"))]
+        {
+            next = prepared.step_greedy(token, &mut session)?;
+        }
+        #[cfg(feature = "hook")]
+        {
+            let (output, scores) = readout::step(&prepared, token, &mut session, |_, _, all| {
+                if force_score && !all.is_empty() {
+                    let address = (step / 3) % all.len();
+                    all[address] = all.iter().max().unwrap().checked_add(1_000_000).unwrap();
+                }
+            })?;
+            next = output;
+            let top = kv_top_k(&scores.effective);
+            let cache = session
+                .kv_last
+                .as_ref()
+                .ok_or("missing native step cache")?;
+            let picks: Vec<_> = top.iter().map(|(e, _)| e + session.kv_mem.start).collect();
+            let selected_scores: Vec<_> = top.iter().map(|(_, score)| *score).collect();
+            assert_eq!(picks, cache.picked);
+            assert_eq!(selected_scores, cache.z);
+            assert_eq!(kv_sparsemax(&selected_scores).0, cache.p);
+            if !force_score {
+                assert_eq!(scores.effective, scores.original);
+            }
+        }
+
+        let cache = session
+            .kv_last
+            .as_ref()
+            .ok_or("missing native step cache")?;
+        // Preserve the registration's field order and byte encoding in the digest.
+        let state = format!(
+            "{:?}{:?}{:?}{:?}{:?}{:?}{:?}",
+            session.carry,
+            session.shift_hist,
+            session.kv_mem,
+            cache,
+            session.last_hidden_coarse_q15(),
+            session.last_hidden_fine_q15(),
+            (session.tokens_seen, next)
+        );
+        println!("{step} {token} {next} {:x}", Sha256::digest(state));
+    }
+    Ok(())
 }
