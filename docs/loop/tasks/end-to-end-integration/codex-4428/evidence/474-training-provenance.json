@@ -1,0 +1,42 @@
+{
+  "unit": "claude-474",
+  "what": "gate0b-train",
+  "arm": "kv-ptr-adv",
+  "steps": 5000,
+  "seed": 20261130,
+  "seconds": 7708,
+  "base_sha256": "c69d339d7a7c7a3fea7141cba016d389a262e60d3a2a5f02d9db7046e9f17eae",
+  "data_sha256": "03987e056ce6ef4e905d2fb6c006fcfa9186b56a6ead10f3984427666c9a9561",
+  "checkpoint_sha256": "bf462fabf8404580165d264100948e93ce4aa06478f041360ea665c6395e3208",
+  "artifact_bytes": 21814348,
+  "freeze_below": 4,
+  "frozen_slices": 165,
+  "kv_trunk_grad": true,
+  "kv_heads": 4,
+  "copy_pointer": {
+    "advance": true,
+    "b_q14": [
+      3134
+    ],
+    "dim": 1024,
+    "extra_b_q14": [
+      2514,
+      3311,
+      3307
+    ],
+    "heads": 4,
+    "w_max_abs": 13814,
+    "w_nonzero": 1024
+  },
+  "snapshots": [
+    {
+      "step": 2000,
+      "checkpoint_sha256": "41fedee039c671c713ebb0c7565beb15728d7692d2751c199840a29a724cfa94"
+    },
+    {
+      "step": 3500,
+      "checkpoint_sha256": "04c2ac716c66ceed81a214c7bafb408886a956be56663c0fa624be8d06a215cf"
+    }
+  ],
+  "source_train_receipt_sha256": "3764a29bf6188bcc1685a8a0bccd68a7f1b2d1b7854dfaac4089ec43f4589875"
+}

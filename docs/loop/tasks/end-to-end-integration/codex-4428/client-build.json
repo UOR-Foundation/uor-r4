@@ -1,0 +1,14 @@
+{
+  "source": "db7a7ed0577db6ea13c0e3d3de358cf72941de02",
+  "integer_crate_commit": "6f670c82f3895696c64df5c715041c53c322d83d",
+  "native_vector_tree": "17924811702420102e62ab422d912e833c64d008",
+  "integer_tree": "f51ad0e892f4856c2bae6e3195c2499ea11ea3a5",
+  "archive_entries_content_verified": 3286,
+  "symlink_included": 1,
+  "build": "cargo build --release --locked --offline -p uor-r4-integer --features chat-client,butterfly-v4-client --bin uor-chat",
+  "target": "aarch64-apple-darwin",
+  "rustc": "1.97.1 (8bab26f4f)",
+  "sha256": "560d14536b7b5985bbe59275bd9b77831a30623f5dbfe095fc0480f19054b2fd",
+  "bytes": 1055136,
+  "trial_binary_cmp": 0
+}
