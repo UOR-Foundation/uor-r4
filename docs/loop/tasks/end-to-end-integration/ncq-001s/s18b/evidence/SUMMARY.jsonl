@@ -1,0 +1,29 @@
+{"articles": 6, "both_gold_top8": 0, "cohort": "train", "direction_positive": 2, "reciprocal": 1, "source_order_reversed": false, "stage": "actor_end"}
+{"articles": 6, "both_gold_top8": 1, "cohort": "train", "direction_positive": 4, "reciprocal": 1, "source_order_reversed": true, "stage": "actor_end"}
+{"articles": 6, "both_gold_top8": 5, "cohort": "train", "direction_positive": 4, "reciprocal": 0, "source_order_reversed": false, "stage": "question_mark"}
+{"articles": 6, "both_gold_top8": 5, "cohort": "train", "direction_positive": 4, "reciprocal": 0, "source_order_reversed": true, "stage": "question_mark"}
+{"articles": 6, "both_gold_top8": 6, "cohort": "train", "direction_positive": 2, "reciprocal": 0, "source_order_reversed": false, "stage": "assistant_end"}
+{"articles": 6, "both_gold_top8": 6, "cohort": "train", "direction_positive": 1, "reciprocal": 0, "source_order_reversed": true, "stage": "assistant_end"}
+{"actor_A_order_preference_flips": 2, "articles": 6, "both_orders_final_reciprocal": 0, "cohort": "train"}
+{"articles": 2, "both_gold_top8": 0, "cohort": "dev", "direction_positive": 1, "reciprocal": 0, "source_order_reversed": false, "stage": "actor_end"}
+{"articles": 2, "both_gold_top8": 1, "cohort": "dev", "direction_positive": 1, "reciprocal": 0, "source_order_reversed": true, "stage": "actor_end"}
+{"articles": 2, "both_gold_top8": 2, "cohort": "dev", "direction_positive": 2, "reciprocal": 0, "source_order_reversed": false, "stage": "question_mark"}
+{"articles": 2, "both_gold_top8": 2, "cohort": "dev", "direction_positive": 1, "reciprocal": 0, "source_order_reversed": true, "stage": "question_mark"}
+{"articles": 2, "both_gold_top8": 2, "cohort": "dev", "direction_positive": 0, "reciprocal": 0, "source_order_reversed": false, "stage": "assistant_end"}
+{"articles": 2, "both_gold_top8": 2, "cohort": "dev", "direction_positive": 1, "reciprocal": 0, "source_order_reversed": true, "stage": "assistant_end"}
+{"actor_A_order_preference_flips": 1, "articles": 2, "both_orders_final_reciprocal": 0, "cohort": "dev"}
+{"articles": 2, "both_gold_top8": 0, "cohort": "test", "direction_positive": 2, "reciprocal": 0, "source_order_reversed": false, "stage": "actor_end"}
+{"articles": 2, "both_gold_top8": 0, "cohort": "test", "direction_positive": 1, "reciprocal": 0, "source_order_reversed": true, "stage": "actor_end"}
+{"articles": 2, "both_gold_top8": 2, "cohort": "test", "direction_positive": 2, "reciprocal": 0, "source_order_reversed": false, "stage": "question_mark"}
+{"articles": 2, "both_gold_top8": 2, "cohort": "test", "direction_positive": 2, "reciprocal": 1, "source_order_reversed": true, "stage": "question_mark"}
+{"articles": 2, "both_gold_top8": 2, "cohort": "test", "direction_positive": 0, "reciprocal": 0, "source_order_reversed": false, "stage": "assistant_end"}
+{"articles": 2, "both_gold_top8": 2, "cohort": "test", "direction_positive": 2, "reciprocal": 0, "source_order_reversed": true, "stage": "assistant_end"}
+{"actor_A_order_preference_flips": 1, "articles": 2, "both_orders_final_reciprocal": 0, "cohort": "test"}
+{"articles": 10, "both_gold_top8": 0, "cohort": "all", "direction_positive": 5, "reciprocal": 1, "source_order_reversed": false, "stage": "actor_end"}
+{"articles": 10, "both_gold_top8": 2, "cohort": "all", "direction_positive": 6, "reciprocal": 1, "source_order_reversed": true, "stage": "actor_end"}
+{"articles": 10, "both_gold_top8": 9, "cohort": "all", "direction_positive": 8, "reciprocal": 0, "source_order_reversed": false, "stage": "question_mark"}
+{"articles": 10, "both_gold_top8": 9, "cohort": "all", "direction_positive": 7, "reciprocal": 1, "source_order_reversed": true, "stage": "question_mark"}
+{"articles": 10, "both_gold_top8": 10, "cohort": "all", "direction_positive": 2, "reciprocal": 0, "source_order_reversed": false, "stage": "assistant_end"}
+{"articles": 10, "both_gold_top8": 10, "cohort": "all", "direction_positive": 4, "reciprocal": 0, "source_order_reversed": true, "stage": "assistant_end"}
+{"actor_A_order_preference_flips": 4, "articles": 10, "both_orders_final_reciprocal": 0, "cohort": "all"}
+{"actor_and_value_each_one_pinned_BPE_token": true, "manifest_sha256": "9af2e044a1f6391cad2a108311b781ab87b169b384c1a20883629e0021ff998a", "roster_sha256": "c603a88440cc344f86da28820817cc74da412ab988ccb9eb477b26acdc9a9fe6", "source_roster_completely_disjoint_from_S13_S14_S17_S18": true, "source_sha256": "5056289366bfd5a4d79d4a9ef3dc168d0fc2bf20c3704ad624bab25403995105", "test_opened_once": true}

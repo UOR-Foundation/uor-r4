@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "code_sha": "5056289366bfd5a4d79d4a9ef3dc168d0fc2bf20c3704ad624bab25403995105",
+  "dev_articles": 2,
+  "roster_sha": "c603a88440cc344f86da28820817cc74da412ab988ccb9eb477b26acdc9a9fe6",
+  "schema": "ncq001s18b/1",
+  "test_articles": 2,
+  "tokenizer_sha": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "train_articles": 6
+}
