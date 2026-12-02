@@ -1,6 +1,9 @@
 <!-- freshness: sources=archive/catalog.jsonl checked=a70d6189df3368575e745d351ed692cb000e9388 -->
 # Research line: compiling a teacher into tables (R4G1)
 
+**Status now (2 December 2026).** **Historical.** The first compile-a-teacher-into-tables work. This page is the line's dated record; the current state,
+including where it stopped and how it could resume, is in the [research journal](../JOURNAL.md).
+
 This was the project's first idea. Watch an ordinary language model (the "teacher"), compile what it does into lookup tables and a graph, and run those on a laptop with no multiplications. It worked as a compiler: it copied the teacher's top choice about as often as the teacher's own tables did. It never wrote coherent text on its own, which is why the project moved on.
 
 | | |

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d">
+<title id="t">Where the mathematics is used now</title>
+<desc id="d">A table of mathematical forms and their current use. Quaternion and Hamilton products drive the FBS feed-forward rotations. Ternary weights drive the backend dense MLP. Int8 dot products with per-row scales drive the backend readout. Q31 fixed point carries the native training and serving state. Hamming and XOR popcount drive the FBS reads and binding. Primes and zeta phases build M1 addresses. E8 and H4 organise memory and read geometry. The Hopf map and SpiralCore form the FBS projection.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa; --green:#007a5e; --blue:#0072b2; --orange:#b06d00; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22; --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:13px;font-weight:600}
+.form{font-size:12px;fill:var(--body);font-weight:600}.use{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}
+.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.rule{stroke:var(--rule);stroke-width:1}
+</style>
+<rect class="bg" width="960" height="440"/>
+<text class="title" x="24" y="32">Where the mathematics is used now</text>
+<text class="sub" x="24" y="52">2 December 2026. The forms are stable; the placement is what changes between lines.</text>
+<rect class="card" x="24" y="70" width="912" height="300" rx="8"/>
+<text class="head" x="44" y="96">Form</text><text class="head" x="360" y="96">Current use</text>
+<line class="rule" x1="44" y1="108" x2="916" y2="108"/>
+<text class="form" x="44" y="132">Quaternions, Hamilton product</text><text class="use" x="360" y="132">FBS feed-forward rotations (Hamilton gate)</text>
+<text class="form" x="44" y="162">Ternary weights (-1, 0, +1)</text><text class="use" x="360" y="162">Backend dense ternary MLP (37.9 M of 44.2 M parameters)</text>
+<text class="form" x="44" y="192">Int8 dot, per-row scales</text><text class="use" x="360" y="192">Backend readout (dp4a); a distance cannot survive per-side scaling</text>
+<text class="form" x="44" y="222">Q31 fixed point</text><text class="use" x="360" y="222">Native training and serving state (D85 contract test)</text>
+<text class="form" x="44" y="252">Hamming, XOR popcount</text><text class="use" x="360" y="252">FBS reads and binding; not the backend readout</text>
+<text class="form" x="44" y="282">Primes, zeta phases</text><text class="use" x="360" y="282">M1 token addresses and the codebook</text>
+<text class="form" x="44" y="312">E8, H4</text><text class="use" x="360" y="312">Memory and read geometry (FBS additions; M1 cells)</text>
+<text class="form" x="44" y="342">Hopf map, SpiralCore</text><text class="use" x="360" y="342">The FBS trunk's projection and transport</text>
+<rect class="card" x="24" y="386" width="912" height="40" rx="8"/>
+<text class="note" x="40" y="410">The mathematics pages describe the forms; the research journal says which line each one is on and what it has shown.</text>
+</svg>

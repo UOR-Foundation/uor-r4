@@ -1,6 +1,9 @@
 <!-- freshness: sources=archive/catalog.jsonl,crates/uor-r4-tokenizer/tests/training.rs,docs/research/notebook/data-tokenizer.md checked=a70d6189df3368575e745d351ed692cb000e9388 -->
 # Research line: data and tokenizer
 
+**Status now (2 December 2026).** **CURRENT.** The backend line trains on the 941 M-token reasoning corpus with a pinned tokenizer. This page is the line's dated record; the current state,
+including where it stopped and how it could resume, is in the [research journal](../JOURNAL.md).
+
 A language model never sees letters. It sees numbered pieces of text, and it learns from whatever text it is given. This line holds the small set of records about both choices: which tokenizer cuts the text, and where training text comes from. The project has used one 4,096-piece tokenizer for every current corpus, panel and model. A larger one is prepared as a tool but never trained. The newest records plan a one-time, owner-approved corpus written offline by a large open model.
 
 | | |
