@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "client_binary_sha": "b7c0f0274e075f9c40340beba3356039d80b1852cf65b4f80c053d4d9c317136",
+  "manifest_sha": "a536d39b7f28dac6498d82d5aec99815025400a8f9eaafc5e392af2c65e8f5d1",
+  "mismatches": 0,
+  "parity_sha": "68cfe1896546db0f7472e09ae0c0bf02b16a619c71a7e7882007984dda1d7091",
+  "rows": 192,
+  "schema": "s23-ordinary-client-parity/v1",
+  "tokenizer_sha": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

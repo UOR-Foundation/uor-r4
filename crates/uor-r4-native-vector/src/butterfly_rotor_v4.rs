@@ -40,6 +40,10 @@ use crate::butterfly_kvread::{
 };
 use crate::{Error, Result};
 
+#[path = "butterfly_source_training.rs"]
+mod source_training;
+use source_training::SourceObservation;
+
 /// Lossless binary artifact magic header for V4.
 pub const UORBFY04_MAGIC: &[u8; 8] = b"UORBFY04";
 /// Header bit marking an artifact that carries the in-context read's block (claude-457).
@@ -1610,6 +1614,16 @@ impl ButterflyV4Model {
         sft_eos_shift: u32,
         grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64)> {
+        self.accumulate_sequence_grad_inner(tokens, mask, lookback_rows, carry, shift_hist,
+            reset_on_bos, sft_eos_shift, grad, None)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn accumulate_sequence_grad_inner(
+        &self, tokens: &[u16], mask: &[u8], lookback_rows: &[u16],
+        carry: &mut [Vec<i32>], shift_hist: &mut [Vec<i32>], reset_on_bos: bool,
+        sft_eos_shift: u32, grad: &mut ButterflyV4Grad, source: Option<&SourceObservation<'_>>,
+    ) -> Result<(u64, u64)> {
         if tokens.len() < 2 || tokens.len() != mask.len() {
             return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
         }
@@ -1798,6 +1812,14 @@ impl ButterflyV4Model {
             caches.push(cache);
         }
 
+        let source_credit = match source {
+            Some(obs) => obs.credit(&kv_mem, &caches, carry, shift_hist)?,
+            None => None,
+        };
+        if let Some(credit) = &source_credit {
+            total_loss = credit.loss as u64;
+            sup_count = 1;
+        }
         let mut d_carry = vec![vec![0i32; dim]; self.cfg.layers];
         let mut d_n1_future = vec![vec![0i32; (SHIFT_MIX_TAPS_V4 - 1) * dim]; self.cfg.layers];
         let mut kv_st = KvBackState::new(seq_len, dim);
@@ -1830,7 +1852,13 @@ impl ButterflyV4Model {
                 &mut grad.g_final_norm,
             );
             if let (Some(kv), Some(kvc), Some(gkv)) = (&self.kv, &cache.kv, grad.g_kv.as_mut()) {
-                kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
+                if t + 1 == seq_len && source_credit.is_some() {
+                    crate::source_credit::kv_backward_step_with_source_credit(
+                        kv, &kv_mem, kvc, &mut dx, None, &mut kv_st, gkv, source_credit.as_ref(),
+                    )?;
+                } else {
+                    kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
+                }
             }
 
             for l_idx in (0..self.cfg.layers).rev() {

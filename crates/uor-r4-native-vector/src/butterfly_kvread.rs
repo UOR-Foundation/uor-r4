@@ -379,7 +379,7 @@ impl KvMemory {
 }
 
 /// Everything the backward needs from one step of the read.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct KvStepCache {
     pub step: usize,
     pub x_trunk: Vec<i32>,

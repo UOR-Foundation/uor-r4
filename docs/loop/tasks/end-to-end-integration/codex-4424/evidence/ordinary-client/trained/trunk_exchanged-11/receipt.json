@@ -1,0 +1,17 @@
+{
+  "checkpoint_sha": "2530c863436a89c4a2109fe6bc9f9c0e7575225b6cd8c6ef873424b20d13a35f",
+  "client_binary_sha": "b7c0f0274e075f9c40340beba3356039d80b1852cf65b4f80c053d4d9c317136",
+  "manifest_sha": "90c7fd31973391a59c7be1d7c1490385d7147958bc87864de94b29c0fb811ae5",
+  "mismatches": 0,
+  "parity_sha": "4d59d6ae9f039a24b0587745f70b50b41ae5e6122d55d5a764899ea87b156975",
+  "registered_training": {
+    "arm": "trunk_exchanged",
+    "base_sha": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+    "filename": "trunk_exchanged-11.uorbfy04",
+    "receipt_sha": "1fbf2b28f5057acd9368d24182a810a1efa8049d82652fd324582a0705579db9",
+    "seed": 11
+  },
+  "rows": 48,
+  "schema": "s23-ordinary-client-parity/v1",
+  "tokenizer_sha": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}
