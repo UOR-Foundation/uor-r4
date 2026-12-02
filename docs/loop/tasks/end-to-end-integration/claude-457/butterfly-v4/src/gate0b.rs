@@ -382,6 +382,12 @@ pub fn cmd_gate0b_ablate(args: &[String]) -> Res<()> {
             let gate = kv.copy.as_mut().ok_or("the checkpoint has no copy pointer to ablate")?;
             let n = gate.w.iter().chain(&gate.b_q14).filter(|&&g| g != 0).count();
             gate.w.iter_mut().chain(gate.b_q14.iter_mut()).for_each(|g| *g = 0);
+            // Every read head's gate (claude-474).
+            let mut n = n;
+            for x in &mut gate.extra {
+                n += x.w.iter().chain(&x.b_q14).filter(|&&g| g != 0).count();
+                x.w.iter_mut().chain(x.b_q14.iter_mut()).for_each(|g| *g = 0);
+            }
             n
         }
         other => return Err(format!("--target: expected o_gain or copy, got {other}")),
@@ -548,7 +554,7 @@ pub fn cmd_gate0b_replay(args: &[String]) -> Res<()> {
     let copy = model.kv.as_ref().and_then(|k| k.copy.as_ref()).map(|c| {
         let nz = c.w.iter().filter(|&&w| w != 0).count();
         let max = c.w.iter().map(|&w| i32::from(w).abs()).max().unwrap_or(0);
-        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len(), "advance": c.advance})
+        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len(), "advance": c.advance, "heads": c.heads(), "extra_b_q14": c.extra.iter().map(|x| x.b_q14[0]).collect::<Vec<i16>>()})
     });
     let mean = |s: i64, n: i64| if n == 0 { Value::Null } else { json!(s / n) };
     let gates = json!({
@@ -695,6 +701,18 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     if arm == "kv-ptr-adv" {
         model.enable_advancing_copy().map_err(|e| e.to_string())?;
     }
+    // claude-474: `--kv-heads 4` gives the read four heads of 64, each with its own copy gate.
+    let kv_heads: usize = match opt_flag(args, "--kv-heads") {
+        None => 1,
+        Some(s) => s.parse().map_err(|_| format!("--kv-heads {s} is not a head count"))?,
+    };
+    if kv_heads != 1 {
+        if !(arm == "kv-ptr" || arm == "kv-ptr-adv") {
+            return Err("--kv-heads needs an arm with the copy pointer".to_owned());
+        }
+        model.enable_kv_heads(kv_heads).map_err(|e| e.to_string())?;
+    }
+    println!("[gate0b-train] kv_heads={kv_heads}");
     let mut adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
 
     // `--dialogs` (claude-466): general per-turn dialogs in place of the split-A template rows.
@@ -844,7 +862,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     let copy = model.kv.as_ref().and_then(|k| k.copy.as_ref()).map(|c| {
         let nz = c.w.iter().filter(|&&w| w != 0).count();
         let max = c.w.iter().map(|&w| i32::from(w).abs()).max().unwrap_or(0);
-        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len(), "advance": c.advance})
+        json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len(), "advance": c.advance, "heads": c.heads(), "extra_b_q14": c.extra.iter().map(|x| x.b_q14[0]).collect::<Vec<i16>>()})
     });
     let report = json!({
         "unit": unit, "what": "gate0b-train", "arm": arm, "data_sha256": data_sha,
@@ -854,7 +872,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "o_gain_init_q12": if has_read { i32::from(o_gain_init) } else { 0 },
         "stride": stride, "documents": docs.len(), "supervised_tokens": supervised,
         "batch_order_sha256": sha256_hex(&batch_digest), "seconds": t0.elapsed().as_secs(),
-        "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad,
+        "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad, "kv_heads": kv_heads,
         "freeze_below": freeze_below, "frozen_slices": frozen_slices, "frozen_params": frozen_params,
     });
     fs::write(&out_report, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)

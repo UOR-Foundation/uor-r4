@@ -245,6 +245,9 @@ pub(crate) struct Reply {
     /// the copy used at that step when non-empty (claude-465). Diagnostic only: it is a pure
     /// function of the state the digest already pins, and it is kept out of the digest.
     pub cursors: Vec<Vec<(usize, i32)>>,
+    /// Per position, per read head (head 0 first): the head's picked entry positions and
+    /// weights, and its gate (claude-474). Diagnostic only, kept out of the digest.
+    pub heads: Vec<Vec<(Vec<(usize, i32)>, i32)>>,
     pub steps: usize,
     /// Wall time of the emission loop only (decode, not prompt prefill).
     pub decode_ns: u128,
@@ -256,13 +259,24 @@ pub(crate) fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prom
     let mut reads = Vec::new();
     let mut gates = Vec::new();
     let mut cursors = Vec::new();
+    let mut heads = Vec::new();
     let mut record = |s: &uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4FastSession, g: u16| {
         greedy.push(g);
         reads.push(match s.kv_last.as_ref() {
             Some(k) => k.picked.iter().zip(&k.p).map(|(&e, &p)| (s.kv_mem.entry_step[e], p)).collect(),
             None => Vec::new(),
         });
-        gates.push(s.kv_last.as_ref().map_or(0, |k| k.g));
+        // The sum of every read head's gate (claude-474); one head is its `g`.
+        gates.push(s.kv_last.as_ref().map_or(0, |k| k.g + k.extra.iter().map(|h| h.g).sum::<i32>()));
+        heads.push(match s.kv_last.as_ref() {
+            Some(k) => (0..k.heads())
+                .map(|h| {
+                    let (picked, p, _, g, _, _) = k.head(h);
+                    (picked.iter().zip(p).map(|(&e, &w)| (s.kv_mem.entry_step[e], w)).collect(), g)
+                })
+                .collect(),
+            None => Vec::new(),
+        });
         cursors.push(match s.kv_last.as_ref() {
             Some(k) => k.cursor.iter().map(|&(e, w)| (s.kv_mem.entry_step[e], w)).collect(),
             None => Vec::new(),
@@ -294,7 +308,7 @@ pub(crate) fn reply(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer, prom
     let raw = tok.decode(&ids);
     let text = raw.strip_prefix(' ').unwrap_or(&raw).to_owned();
     let steps = prompt.len() + emitted.len();
-    Ok(Reply { prompt, emitted, stop, text, greedy, reads, gates, cursors, steps, decode_ns })
+    Ok(Reply { prompt, emitted, stop, text, greedy, reads, gates, cursors, heads, steps, decode_ns })
 }
 
 pub(crate) fn reads_json(r: &Reply, tok: &ByteBpeTokenizer, fact_pos: &[usize]) -> Value {

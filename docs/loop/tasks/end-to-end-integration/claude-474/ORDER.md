@@ -68,5 +68,5 @@ After claude reported claude-473's blind result, Casey (owner) sent this message
 
 - `docs/loop/tasks/end-to-end-integration/claude-474/**`
 - `crates/uor-r4-native-vector/src/{butterfly_kvread,butterfly_rotor_v4,source_credit}.rs`
-- `docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/src/{butterfly_kernels_v4.cu,cuda_backend.rs,gate0b.rs,fresh256.rs,main.rs}`
+- `docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/src/{butterfly_kernels_v4.cu,cuda_backend.rs,gate0.rs,gate0b.rs,fresh256.rs,main.rs}`
 - `docs/research/notebook/m4-serving.md` (one row)
