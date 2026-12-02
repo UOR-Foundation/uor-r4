@@ -2670,8 +2670,27 @@ impl ButterflyV4Model {
         wd_shift: u32,
         eps: u64,
         step_seed: u64,
-    ) {
-        let kv = self.kv.as_mut().expect("source-credit requires native KV reader");
+    ) -> Result<()> {
+        let next_step = self.step.checked_add(1).ok_or_else(|| invalid("source-credit optimizer step overflow"))?;
+        let kv = self.kv.as_mut().ok_or_else(|| invalid("source-credit requires native KV reader"))?;
+        // Reject both projections before applying either one. The canonical slice kernel
+        // assumes validated shapes and indexes both moments and gradients by weight index.
+        for (name, lin, g, m) in [("WQ", &kv.wq, &grads.wq, &moments.wq),
+                                  ("WK", &kv.wk, &grads.wk, &moments.wk)] {
+            for (part, weights, gradient, first, second) in [
+                ("input shears", lin.b_in.shears.len(), g.b_in.len(), m.m_b_in.len(), m.v_b_in.len()),
+                ("diagonal", lin.diag_q12.len(), g.diag_q12.len(), m.m_diag.len(), m.v_diag.len()),
+                ("output shears", lin.b_out.shears.len(), g.b_out.len(), m.m_b_out.len(), m.v_b_out.len()),
+            ] {
+                if gradient != weights || first != weights || second != weights {
+                    return Err(invalid(format!("source-credit {name} {part} gradient/moment shape mismatch")));
+                }
+            }
+        }
+        // The canonical kernel's second moment is shifted right by six before its root.
+        if eps > u64::MAX - isqrt_u64(u64::MAX >> 6) {
+            return Err(invalid("source-credit epsilon would overflow the native denominator"));
+        }
         let q15_lim = i32::from(Q15_MAX_I16);
         let q12_lim = 4 * i32::from(Q12_ONE);
         let lr_q12 = (lr_q8 >> 3).max(if lr_q8 > 0 { 1 } else { 0 });
@@ -2713,7 +2732,8 @@ impl ButterflyV4Model {
         };
         update(&mut kv.wq, &grads.wq, &mut moments.wq);
         update(&mut kv.wk, &grads.wk, &mut moments.wk);
-        self.step += 1;
+        self.step = next_step;
+        Ok(())
     }
 
     pub fn param_count(&self) -> usize {
@@ -4185,6 +4205,32 @@ mod tests {
     }
 
     #[test]
+    fn s21b_invalid_reader_and_shapes_leave_weights_and_moments_unchanged() {
+        let mut cfg = tiny_cfg();
+        cfg.dim = 64;
+        let mut model = ButterflyV4Model::new(cfg).unwrap();
+        let reader = KvRead::new_seeded(cfg.dim, 23).unwrap();
+        let mut grad = KvReadGrad::zeros_for(&reader);
+        grad.wq.diag_q12.fill(2_048);
+        let mut moments = KvAdamStateV4::zeros(cfg.dim);
+        let initial = model.to_bytes();
+        assert!(model.apply_research_source_wq_wk_step(&grad, &mut moments, 8192, 20, 16, 0).is_err());
+        assert_eq!(model.to_bytes(), initial);
+
+        model.kv = Some(reader);
+        let initial = model.to_bytes();
+        grad.wk.b_out.pop();
+        assert!(model.apply_research_source_wq_wk_step(&grad, &mut moments, 8192, 20, 16, 0).is_err());
+        assert_eq!(model.to_bytes(), initial);
+        assert!(moments.wq.m_diag.iter().all(|&v| v == 0));
+        grad.wk.b_out.push(0);
+        moments.wk.v_diag.pop();
+        assert!(model.apply_research_source_wq_wk_step(&grad, &mut moments, 8192, 20, 16, 0).is_err());
+        assert_eq!(model.to_bytes(), initial);
+        assert!(moments.wq.v_diag.iter().all(|&v| v == 0));
+    }
+
+    #[test]
     fn s21b_scoped_native_adamw_equals_full_wq_wk_parameter_updates() {
         let mut cfg=tiny_cfg();
         cfg.dim=64;
@@ -4202,7 +4248,7 @@ mod tests {
            for (j,v) in gkv.wk.b_out.iter_mut().enumerate(){*v=((j as i64*43+step as i64*919)%13000)-6500;}
            let seed=0xED00_014A^step;
            full.apply_adamw_step(&grad,&mut full_adam,8192,20,16,true,true,seed);
-           scoped.apply_research_source_wq_wk_step(grad.g_kv.as_ref().unwrap(),scoped_adam.kv.as_mut().unwrap(),8192,20,16,seed);
+           scoped.apply_research_source_wq_wk_step(grad.g_kv.as_ref().unwrap(),scoped_adam.kv.as_mut().unwrap(),8192,20,16,seed).unwrap();
            assert_eq!(full.kv.as_ref().unwrap().wq,scoped.kv.as_ref().unwrap().wq,"WQ native AdamW mismatch at step {step}");
            assert_eq!(full.kv.as_ref().unwrap().wk,scoped.kv.as_ref().unwrap().wk,"WK native AdamW mismatch at step {step}");
            let f=full_adam.kv.as_ref().unwrap();let a=scoped_adam.kv.as_ref().unwrap();

@@ -1,0 +1,71 @@
+{
+  "base_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "by_group": [
+    {
+      "group": "embeddings",
+      "params": 4194304,
+      "params_changed": 0,
+      "slices": 1,
+      "slices_moved": 0
+    },
+    {
+      "group": "head",
+      "params": 4283392,
+      "params_changed": 4277819,
+      "slices": 9,
+      "slices_moved": 9
+    },
+    {
+      "group": "layer0",
+      "params": 397568,
+      "params_changed": 0,
+      "slices": 41,
+      "slices_moved": 0
+    },
+    {
+      "group": "layer1",
+      "params": 397568,
+      "params_changed": 0,
+      "slices": 41,
+      "slices_moved": 0
+    },
+    {
+      "group": "layer2",
+      "params": 397568,
+      "params_changed": 0,
+      "slices": 41,
+      "slices_moved": 0
+    },
+    {
+      "group": "layer3",
+      "params": 397568,
+      "params_changed": 0,
+      "slices": 41,
+      "slices_moved": 0
+    },
+    {
+      "group": "layer4",
+      "params": 397568,
+      "params_changed": 393969,
+      "slices": 41,
+      "slices_moved": 41
+    },
+    {
+      "group": "layer5",
+      "params": 397568,
+      "params_changed": 392213,
+      "slices": 41,
+      "slices_moved": 41
+    }
+  ],
+  "ckpt_sha256": "e820d9132d7092df24b108cf2aed84dad68b0166302d78c41001fc5b093f101f",
+  "freeze_below": 4,
+  "frozen_slices": 165,
+  "frozen_slices_moved": 0,
+  "lookback_emb_equal": true,
+  "pass": true,
+  "unfrozen_groups_that_did_not_move": [],
+  "unfrozen_trunk_or_head_slices_moved": 91,
+  "vocab_and_carry_tables_equal": true,
+  "what": "gate0b-freeze-check"
+}

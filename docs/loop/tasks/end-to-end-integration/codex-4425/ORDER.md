@@ -1,0 +1,7 @@
+# [codex] S21b delivery and frozen-gradient parity repair
+
+Lab: codex. Item: [End-to-end integration](../../../../roadmap/items/end-to-end-integration.md). References #4064.
+
+The inherited [scientific order](../ncq-001s/S21B-ORDER.md) predates the four fitted steps. Its synthetic optimizer comparison ran, but the requested native frozen S20 gradient comparison was omitted at that time. This repair will test that missing finite case retrospectively. It cannot change the sequence of the original run.
+
+Scope is the S20 host research instrument, S21b evidence and delivery records. Use only the first previously published S20 TRAIN prompt. Reconstruct the original integer UORBFY04 forward with the pinned tokenizer, compare the original S20 provenance, source indices, read, loss and reverse-gradient receipts, then apply its real WQ/WK gradient to two in-memory copies using the existing full and scoped native optimizer. Compare all six moment arrays per projection, exact WQ/WK words and step. Verify the scoped model round-trips to the original bytes after restoring WQ/WK and the clock. Keep the original inputs and evidence immutable. The check is one finite deterministic diagnostic on the authorized D84 M1 CPU. It creates no trained artifact and opens no S21 or S22 TEST. Cancel if another delivery supersedes this PR. A parity failure stops delivery and preserves the negative. Done when the test and historical qualification boundary are documented and the normal queue has evaluated the exact head.

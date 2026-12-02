@@ -292,13 +292,13 @@ fn train_step(
     r: &Record,
     exchanged: bool,
     seed: u64,
-) -> (i64, String, String) {
+) -> uor_r4_native_vector::Result<(i64, String, String)> {
     let before = digest_parameters(m);
     let other = other_parameters_digest(m);
     let (grad, hinge) = grad_for(m, r, exchanged);
-    m.apply_research_source_wq_wk_step(&grad, adam, 8192, 20, 16, seed);
+    m.apply_research_source_wq_wk_step(&grad, adam, 8192, 20, 16, seed)?;
     assert_eq!(other, other_parameters_digest(m), "only WQ/WK may change");
-    (hinge, before, digest_parameters(m))
+    Ok((hinge, before, digest_parameters(m)))
 }
 fn population(tok: &ByteBpeTokenizer, start: usize, end: usize) -> Vec<Record> {
     let mut out = Vec::new();
@@ -331,7 +331,7 @@ fn all_roster_digest() -> String {
     }
     sha(lines.join("\n").as_bytes())
 }
-fn main() {
+fn main() -> uor_r4_native_vector::Result<()> {
     let args: Vec<String> = std::env::args().collect();
     assert_eq!(
         args.len(),
@@ -379,7 +379,7 @@ fn main() {
                     row,
                     arm == "exchanged",
                     0x5342_0021 ^ step,
-                )
+                )?
             };
             assert_eq!(original_other, other_parameters_digest(&model));
             let result = grade(&model, &data);
@@ -393,6 +393,7 @@ fn main() {
         "{}",
         json!({"stage":"complete","records":13,"original_checkpoint_unchanged":true,"evidence_sha":sha(&fs::read(&evidence).unwrap())})
     );
+    Ok(())
 }
 #[cfg(test)]
 mod tests {

@@ -1,0 +1,123 @@
+{
+  "P_exact": {
+    "s2000": 0,
+    "s3500": 5,
+    "s5000": 4,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "s2000": 0,
+    "s3500": 4,
+    "s5000": 6,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "s2000": 181,
+    "s3500": 161,
+    "s5000": 187,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "s2000": 57,
+    "s3500": 55,
+    "s5000": 60,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "s2000": 0,
+    "s3500": 0,
+    "s5000": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_role_swapped_complete": {
+    "s2000": 57,
+    "s3500": 53,
+    "s5000": 52,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "current_job": {
+    "s2000": {
+      "n": 84,
+      "asked": 67,
+      "other": 5,
+      "ack": 0,
+      "neither": 12
+    },
+    "s3500": {
+      "n": 84,
+      "asked": 76,
+      "other": 0,
+      "ack": 0,
+      "neither": 8
+    },
+    "s5000": {
+      "n": 84,
+      "asked": 73,
+      "other": 7,
+      "ack": 0,
+      "neither": 4
+    },
+    "ablated": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 84
+    },
+    "nokv": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 40,
+      "neither": 44
+    }
+  },
+  "current_home": {
+    "s2000": {
+      "n": 88,
+      "asked": 78,
+      "other": 5,
+      "ack": 0,
+      "neither": 5
+    },
+    "s3500": {
+      "n": 88,
+      "asked": 61,
+      "other": 22,
+      "ack": 0,
+      "neither": 5
+    },
+    "s5000": {
+      "n": 88,
+      "asked": 84,
+      "other": 4,
+      "ack": 0,
+      "neither": 0
+    },
+    "ablated": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 88
+    },
+    "nokv": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 44,
+      "neither": 44
+    }
+  },
+  "DEV_SANITY_PASS": true,
+  "CURRENT_JOB_RECOVERED": true,
+  "CLEAN": true,
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0
+}
