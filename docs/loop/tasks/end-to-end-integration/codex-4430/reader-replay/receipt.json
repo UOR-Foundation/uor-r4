@@ -1,0 +1,29 @@
+{
+  "split": "familiar DEV",
+  "encoder": "tapped",
+  "cases": 64,
+  "exact_replays": 64,
+  "compared": [
+    "prefix_sha256",
+    "source.step",
+    "source.token_id",
+    "source_ties",
+    "decoded",
+    "decode_ties",
+    "admitted",
+    "ordinary_first_id"
+  ],
+  "unique_correct_source": 64,
+  "unique_correct_decoded_token": 2,
+  "tied_decoder": 33,
+  "sha256": {
+    "tokenizer": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "model": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+    "encoder": "7b693ea067aefe1e8fa6feae01950673f27539c2849c989346825c2aa50c4d5f",
+    "gate": "8647a842aa6c20c2b95804b16a51f7a7b18493032f55753a7e34eff04a21b3a2",
+    "primary_observations": "c9fcccc1fc8e7d75f8b7be38a239c456154bb7e3800a3e1e8b2985ca9bc6918e",
+    "write_observations": "96feb07426a066a0333e3783e2e99959c180fd152613c563c20051315371bc69",
+    "stdin_jsonl": "a790179dfb9743523f30e40ecfcf06e609dd2fd9ddf89b6dd2bec31992028e7f",
+    "stdout_jsonl": "06e3eda605b7325a9637f381170e93fb9a4c545514e6a7652a16d2f92f8ac1f4"
+  }
+}
