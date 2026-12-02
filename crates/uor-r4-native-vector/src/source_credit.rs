@@ -1,7 +1,8 @@
 //! Training-only original-occurrence hinge adjoints for the V4 integer sparse read.
 //! No model update, serving change, or language-retrieval qualification.
 use crate::butterfly_kvread::{
-    kv_score, KvBackState, KvMemory, KvRead, KvReadGrad, KvStepCache, KV_KEY_DIM, KV_SCORE_SHIFT,
+    kv_backward_step, kv_score, KvBackState, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
+    KV_KEY_DIM, KV_SCORE_SHIFT,
 };
 use crate::{Error, Result};
 
@@ -190,6 +191,62 @@ pub fn project_source_credit(
         .backward(&gold_prior.c_out, &gold_prior.c_zmid, &g, &mut grad.wk)?;
     kv.wk
         .backward(&rival_prior.c_out, &rival_prior.c_zmid, &r, &mut grad.wk)?;
+    Ok(())
+}
+
+/// Training-only variant of one native V4 reverse step.
+/// Without a source label this calls the original kv_backward_step unchanged.
+/// With source credit at the final query step, key adjoints are stored at
+/// the preceding source-key positions and consumed by earlier native steps.
+/// Query credit uses the existing butterfly projection backward.
+///
+/// No optimizer update is performed. The caller must supply a gold address
+/// only at training time and process the original native caches in reverse.
+pub fn kv_backward_step_with_source_credit(
+    kv: &KvRead,
+    mem: &KvMemory,
+    cache: &KvStepCache,
+    dx: &mut [i32],
+    copy: Option<&KvCopyGrad>,
+    state: &mut KvBackState,
+    grad: &mut KvReadGrad,
+    credit: Option<&SourceCredit>,
+) -> Result<()> {
+    if let Some(c) = credit {
+        if cache.q_out.len() != kv.norm_q12.len()
+            || cache.q_zmid.len() != kv.norm_q12.len()
+            || dx.len() != kv.norm_q12.len()
+        {
+            return Err(invalid("source credit: query projection shape mismatch"));
+        }
+        route_source_credit(c, cache, state)?;
+    }
+    kv_backward_step(kv, mem, cache, dx, copy, state, grad)?;
+    if let Some(c) = credit {
+        let mut q = vec![0; kv.norm_q12.len()];
+        q[..KV_KEY_DIM].copy_from_slice(&c.query_grad);
+        let dn = kv
+            .wq
+            .backward(&cache.q_out, &cache.q_zmid, &q, &mut grad.wq)?;
+        if grad.trunk {
+            let dq_trunk = crate::butterfly_rotor_v3::rmsnorm_backward_fast_q15(
+                &cache.x_trunk,
+                &kv.norm_q12,
+                cache.rms,
+                &dn,
+                &mut grad.norm,
+            );
+            if dq_trunk.len() != dx.len() {
+                return Err(invalid("source credit: trunk gradient shape mismatch"));
+            }
+            for (x, add) in dx.iter_mut().zip(dq_trunk) {
+                *x = (i64::from(*x) + i64::from(add)).clamp(
+                    -i64::from(crate::butterfly_rotor::ACT_CLAMP),
+                    i64::from(crate::butterfly_rotor::ACT_CLAMP),
+                ) as i32;
+            }
+        }
+    }
     Ok(())
 }
 
