@@ -70,7 +70,7 @@ fn run(
     i: usize,
     reversed: bool,
     side: usize,
-) -> serde_json::Value {
+) -> (serde_json::Value, KvReadGrad) {
     let proto = DialogueProtocol::literal_roles_v2(tok).unwrap();
     let enc = proto.bind(tok).unwrap();
     let content = format!(
@@ -244,7 +244,7 @@ fn run(
         .iter()
         .take(last.support)
         .any(|&idx| idx == gold);
-    json!({
+    let receipt = json!({
      "article":i,"cohort":cohort(i),"order_reversed":reversed,"side":side,
      "source_candidate_count":source_entries.len(),
      "original_gold_step":gold_step,"original_gold_token":ids[gold_step],
@@ -267,7 +267,8 @@ fn run(
      "correct_label_has_nonzero_butterfly_key_gradient":wk_gradient_l1>0,
      "label_exchange_changes_gold":correct.gold_entry!=exchanged.gold_entry,
      "frozen_source_label_exposure":"previously exposed s18b"
-    })
+    });
+    (receipt, integrated)
 }
 fn main() {
     let args: Vec<_> = std::env::args().collect();
@@ -289,8 +290,11 @@ fn main() {
     for i in 0..10 {
         for reversed in [false, true] {
             for side in 0..2 {
-                println!("{}", run(&prepared, kv, &tok, i, reversed, side));
+                println!("{}", run(&prepared, kv, &tok, i, reversed, side).0);
             }
         }
     }
 }
+
+#[cfg(test)]
+mod frozen_parity;
