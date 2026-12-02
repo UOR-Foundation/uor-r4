@@ -17,7 +17,7 @@ After claude reported claude-474's dev result, Casey (owner) sent this message i
 ## What [claude] checked before this ORDER
 
 - **`gate0b-train` has no corpus option.** Every row of a batch is a v3 dialog (`gate0b.rs`, the step loop). The mix needs a new flag; nothing else in the trainer, the kernels or the file changes.
-- **What `fa` was pretrained on.** claude-448's `train-int` read D87 `TRAIN` (`train.tokens.u16`, pin `ca3d57b6…9aa9670`, with `train.mask.u8`, pin `c90aaea4…f88292`). It is BOS-delimited (BOS = 0) dialogue text, and its pretraining stages supervise every non-BOS token. The file is on Wick at `~/work/claude/c443/data/src/`.
+- **What `fa` was pretrained on.** claude-448's `train-int` read D87 `TRAIN` (`train.tokens.u16`, pin `ca3d57b6…9aa9670`, with `train.mask.u8`, pin `c90aaea4…f88292`). It is BOS-delimited (BOS = 0) dialogue text, and its pretraining stages supervise every non-BOS token. The pinned file is on Wick in `antigravity`'s D87 proto2 corpus folder (`/mnt/plexpool/uor-r4-corpus/runs/20261127-antigravity-gate0-d87-proto2/corpus/`). The copy under `~/work/claude/c443/data/src/` has another SHA-256 (`c6cba29e…1460`) and is not used; the first smoke run stopped on that pin. The folder also holds `dev-test.*`; nothing in this unit names or reads those files.
 - **D94.** This reads a prefix of D87 and trains on at most 80,000 of its dialogues (a few million tokens), not the corpus. No pod is rented; the corpus is read only (D87 stays a protected asset).
 - **Unit number:** claude-475 had no folder, branch or PR.
 
