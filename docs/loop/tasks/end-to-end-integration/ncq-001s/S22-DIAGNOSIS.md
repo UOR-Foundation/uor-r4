@@ -12,6 +12,31 @@ The four recorded scores for two queries against the same two keys also let us t
 
 Two findings explain why increasing the update budget for the same objective is a poor first bet. In the first matched updates the correct and wrong labels both reward moving the same physical source, and the paired trained endpoints make identical choices under either labeling. Removing a common source preference entirely would still leave the directional effect pointing the wrong way for some questions. Neither result establishes a limit on the native geometry's representational capacity.
 
+## Which learned projection changed the decisions?
+
+After registering the [projection crossover](S22-CROSS-ORDER.md) and obtaining independent review at `50f56246104dde566eedebcee029ad569784ff1f`, we ran 224 native forwards on the four already-exposed DEV articles. The machine was the D84 Mac. The run took 7.72 seconds at 06:25 UTC on 2026-12-02. No further fitting or TEST access occurred. We independently changed the read’s query weights (WQ) and stored-key weights (WK). All 150 deterministic archived control records matched, including paired source scores, key hashes, ranks and sparse weights. [Executable](s22-cross/src/main.rs) · [Native identity and parity receipt](s22-cross/evidence/verified.json) · [Independent factorial analysis](s22-cross/evidence/cross-audit.json)
+
+| Starting with the frozen reader | Orders with both questions correct, out of 8 (schedules 41, 73) | Articles correct in both orders, out of 4 | Requested source had positive sparse mass, out of 16 questions (41, 73) |
+|---|---:|---:|---:|
+| Frozen weights | 0, 0 | 0 at both | 1, 1 |
+| Correct-label query weights only | 2, 2 | 0 at both | 0, 0 |
+| Correct-label key weights only | 1, 0 | 0 at both | 0, 0 |
+| Both correct-label projections | 0, 0 | 0 at both | 0, 0 |
+
+The query-only hybrid appeared to improve selection in individual orders. The exchanged-label query hybrid produced the exact same two-source choices on 16/16 prompts at both schedules. Combining the two trained projections lost even the two isolated order successes. For correct-label training, the key-only substitution made the largest absolute contribution to the change in D in all eight article orders in each schedule. The query-only substitution made the largest absolute contribution to the change in B in six of eight at each schedule. The comparison includes the two-factor interaction. These are effects of particular weight substitutions and magnitudes need not point toward the correct source. The split cannot identify where a generalizable relation is learned. It shows why training only the query, or treating larger geometric movement as success, would be a weak response. The high-value unresolved issue is how writing and querying come to agree on the independently changeable actor/value relationship.
+
+The experiment can be replicated on these exposed DEV records when the pinned endpoint files are present. Build the standalone `s22-cross/Cargo.toml` with `cargo build --offline --locked --release --manifest-path` followed by the manifest path. Run `ncq001s22cross TOKENIZER ORIGINAL_CHECKPOINT S22_CUSTODY_DIR FRESH_OUTPUT_DIR`. The runner refuses changes to the locked sources, raw receipts and checkpoints. To verify the published results without access to any checkpoint, run this from the repository root.
+
+```sh
+set -e
+unit=docs/loop/tasks/end-to-end-integration/ncq-001s
+s="$unit/s22"
+raw="$unit/s22-cross/evidence"
+jq -es --slurpfile archive "$s/evidence/train-dev.jsonl" -f "$s/audit-cross.jq" \
+  "$raw"/frozen-*.jsonl "$raw"/paired-*.jsonl "$raw"/exchanged-*.jsonl > /tmp/ncq-s22-cross-audit.json
+diff "$raw/cross-audit.json" /tmp/ncq-s22-cross-audit.json
+```
+
 ## Internal evidence with different failure modes
 
 | Evidence | What it establishes | What it allows us to test next |
