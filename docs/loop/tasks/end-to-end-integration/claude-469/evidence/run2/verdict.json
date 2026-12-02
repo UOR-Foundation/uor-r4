@@ -1,0 +1,22 @@
+{
+  "pairs": 51,
+  "complete": 159,
+  "role_swapped_complete": 28,
+  "no_memory_complete": 0,
+  "ablated_pairs": 0,
+  "ablated_complete": 0,
+  "nokv_pairs": 0,
+  "nokv_complete": 0,
+  "instrument_complete": false,
+  "M2_PASS_before_M1_check": false,
+  "pairs_at_52_but_controls_high": false,
+  "overlap": {
+    "distinct_turns": 66,
+    "turns_in_training_file": 0,
+    "distinct_questions": 12,
+    "questions_in_training_file": 0
+  },
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending"
+}

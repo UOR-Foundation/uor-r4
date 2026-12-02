@@ -1,0 +1,35 @@
+[
+  {
+    "arm": "s5000",
+    "complete": 159,
+    "pairs": 51,
+    "eos": 249,
+    "value_in_reply": 164,
+    "no_memory_complete": 0,
+    "role_swapped_complete": 28,
+    "decode_tok_per_s_x1000": 773831,
+    "digest": "0e7f928b20fdb352bcf704b5205e815f010c3c81601f9e85b87ac4611c6a1564"
+  },
+  {
+    "arm": "ablated",
+    "complete": 0,
+    "pairs": 0,
+    "eos": 256,
+    "value_in_reply": 0,
+    "no_memory_complete": 0,
+    "role_swapped_complete": 0,
+    "decode_tok_per_s_x1000": 775725,
+    "digest": "59662c17dc098d1674415e89b743812a289f7b9ad1e642cd807c6635d6e03530"
+  },
+  {
+    "arm": "nokv",
+    "complete": 0,
+    "pairs": 0,
+    "eos": 256,
+    "value_in_reply": 0,
+    "no_memory_complete": 0,
+    "role_swapped_complete": 0,
+    "decode_tok_per_s_x1000": 869614,
+    "digest": "0a18bd14af1483b09b4932e78a28e9c94e66a5be4e7f3f714d74f01d767ce1cb"
+  }
+]

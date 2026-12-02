@@ -381,6 +381,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "uor-r4-tokenizer",
 ]
 
 [[package]]
