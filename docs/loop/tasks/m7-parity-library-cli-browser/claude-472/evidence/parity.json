@@ -1,0 +1,2293 @@
+{
+  "schema": "uor-r4.butterfly-v4-studio-parity/1",
+  "model": "uor-r4:butterfly-v4-c470-s5000",
+  "served_as": "models.json entry",
+  "checkpoint_sha256": "5df4db0582f3cffd7e547365e4a3ba19faddfe5e36512336b85ce8df91edec4b",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "wasm_sha256": "d692bdc92f7fcb6ba3af2d1e9a21c235ecef7f53727f432fd073aa72cddcaf14",
+  "cap": 48,
+  "hosts": [
+    "cli",
+    "score_record",
+    "engine",
+    "worker",
+    "studio"
+  ],
+  "conversations": 128,
+  "equal_on_every_host": 128,
+  "controls": {
+    "engine": {
+      "changed_checkpoint_refused": true,
+      "changed_tokenizer_refused": true
+    },
+    "worker": {
+      "changed_checkpoint_refused": true,
+      "changed_tokenizer_refused": true
+    }
+  },
+  "node_engine_steps_per_second": 693.1,
+  "studio": {
+    "models_listed": [
+      "uor-r4:qwen3-0.6b",
+      "uor-r4:qwen3-1.7b",
+      "uor-r4:m2-question-reader",
+      "uor-r4:butterfly-v4-c0",
+      "uor-r4:butterfly-v4-c470-s5000"
+    ],
+    "load_seconds": 0.289,
+    "engine": "uor-r4-integer/wasm",
+    "steps_per_second": 675,
+    "home_chat": [
+      {
+        "name": "P-band-04-edit-1",
+        "shown": "The damp garage.",
+        "equal": true
+      },
+      {
+        "name": "P-band-04-orig-1",
+        "shown": "The damp garage.",
+        "equal": true
+      },
+      {
+        "name": "P-band-12-edit-1",
+        "shown": "The damp garage.",
+        "equal": true
+      },
+      {
+        "name": "P-band-12-orig-1",
+        "shown": "The damp garage.",
+        "equal": true
+      },
+      {
+        "name": "P-band-20-edit-1",
+        "shown": "The damp garage.",
+        "equal": true
+      },
+      {
+        "name": "P-band-20-orig-1",
+        "shown": "The damp garage.",
+        "equal": true
+      },
+      {
+        "name": "P-band-28-edit-1",
+        "shown": "The damp garage.",
+        "equal": true
+      },
+      {
+        "name": "P-band-28-orig-1",
+        "shown": "The damp garage.",
+        "equal": true
+      },
+      {
+        "name": "P-cafe-01-edit-1",
+        "shown": "The cafe named?",
+        "equal": true
+      },
+      {
+        "name": "P-cafe-01-orig-1",
+        "shown": "The cafe named?",
+        "equal": true
+      },
+      {
+        "name": "P-cafe-09-edit-1",
+        "shown": "The cafe named?",
+        "equal": true
+      },
+      {
+        "name": "P-cafe-09-orig-1",
+        "shown": "The cafe named?",
+        "equal": true
+      },
+      {
+        "name": "P-cafe-17-edit-1",
+        "shown": "The cafe named?",
+        "equal": true
+      },
+      {
+        "name": "P-cafe-17-orig-1",
+        "shown": "The cafe named?",
+        "equal": true
+      },
+      {
+        "name": "P-cafe-25-edit-1",
+        "shown": "The cafe named?",
+        "equal": true
+      },
+      {
+        "name": "P-cafe-25-orig-1",
+        "shown": "The cafe named?",
+        "equal": true
+      },
+      {
+        "name": "P-dog-02-edit-1",
+        "shown": "They called the dog penguin.",
+        "equal": true
+      },
+      {
+        "name": "P-dog-02-orig-1",
+        "shown": "They called the dog spoon.",
+        "equal": true
+      },
+      {
+        "name": "P-dog-10-edit-1",
+        "shown": "They called the dog glad, and it slept at the foot of the stairs.",
+        "equal": true
+      },
+      {
+        "name": "P-dog-10-orig-1",
+        "shown": "They called the dog bed, and it slept at the foot of the stairs.",
+        "equal": true
+      },
+      {
+        "name": "P-dog-18-edit-1",
+        "shown": "They called the dog cold, and it slept at the foot of the stairs.",
+        "equal": true
+      },
+      {
+        "name": "P-dog-18-orig-1",
+        "shown": "They called the dog whisp, and it slept at the foot of the stairs.",
+        "equal": true
+      },
+      {
+        "name": "P-dog-26-edit-1",
+        "shown": "They called the dog scooter.",
+        "equal": true
+      },
+      {
+        "name": "P-dog-26-orig-1",
+        "shown": "They called the dog sailor, and it slept at the foot of the stairs.",
+        "equal": true
+      },
+      {
+        "name": "P-garden-07-edit-1",
+        "shown": "The sign names it flag, and a stone bench sits under the apple tree.",
+        "equal": true
+      },
+      {
+        "name": "P-garden-07-orig-1",
+        "shown": "The sign names it still, and a stone bench sits under the apple tree.",
+        "equal": true
+      },
+      {
+        "name": "P-garden-15-edit-1",
+        "shown": "The sign names it modest.",
+        "equal": true
+      },
+      {
+        "name": "P-garden-15-orig-1",
+        "shown": "The sign names it cobweb, and a stone bench sits under the apple tree.",
+        "equal": true
+      },
+      {
+        "name": "P-garden-23-edit-1",
+        "shown": "The sign names it huge, and a stone bench sits under the apple tree.",
+        "equal": true
+      },
+      {
+        "name": "P-garden-23-orig-1",
+        "shown": "The sign names it soup.",
+        "equal": true
+      },
+      {
+        "name": "P-garden-31-edit-1",
+        "shown": "The sign names it vegetable, and a stone bench sits under the apple tree.",
+        "equal": true
+      },
+      {
+        "name": "P-garden-31-orig-1",
+        "shown": "The sign names it bracelet.",
+        "equal": true
+      },
+      {
+        "name": "P-recipe-06-edit-1",
+        "shown": "The card names it pants.",
+        "equal": true
+      },
+      {
+        "name": "P-recipe-06-orig-1",
+        "shown": "The card names it bounce.",
+        "equal": true
+      },
+      {
+        "name": "P-recipe-14-edit-1",
+        "shown": "The card names it cushion.",
+        "equal": true
+      },
+      {
+        "name": "P-recipe-14-orig-1",
+        "shown": "The card names it brown, and the secret is a little honey stirred.",
+        "equal": true
+      },
+      {
+        "name": "P-recipe-22-edit-1",
+        "shown": "The card names it puddle.",
+        "equal": true
+      },
+      {
+        "name": "P-recipe-22-orig-1",
+        "shown": "The card names it dan, and the secret is a little honey stirred.",
+        "equal": true
+      },
+      {
+        "name": "P-recipe-30-edit-1",
+        "shown": "The card names it taste.",
+        "equal": true
+      },
+      {
+        "name": "P-recipe-30-orig-1",
+        "shown": "The card names it lovely.",
+        "equal": true
+      },
+      {
+        "name": "P-ship-03-edit-1",
+        "shown": "The ship was the moment, and Rosa reads it aloud to every visiting class.",
+        "equal": true
+      },
+      {
+        "name": "P-ship-03-orig-1",
+        "shown": "The ship was the sung.",
+        "equal": true
+      },
+      {
+        "name": "P-ship-11-edit-1",
+        "shown": "The, and Priya.",
+        "equal": true
+      },
+      {
+        "name": "P-ship-11-orig-1",
+        "shown": "The ship was the drop, and Priy.",
+        "equal": true
+      },
+      {
+        "name": "P-ship-19-edit-1",
+        "shown": "The ship?",
+        "equal": true
+      },
+      {
+        "name": "P-ship-19-orig-1",
+        "shown": "The ship?",
+        "equal": true
+      },
+      {
+        "name": "P-ship-27-edit-1",
+        "shown": "The ship was the scoot, and Priy.",
+        "equal": true
+      },
+      {
+        "name": "P-ship-27-orig-1",
+        "shown": "The ship was the vase.",
+        "equal": true
+      },
+      {
+        "name": "P-street-00-edit-1",
+        "shown": "The cottage stood at the far end of a lane called sheep, a short walk from the harbour, and the gulls woke everyone at dawn.",
+        "equal": true
+      },
+      {
+        "name": "P-street-00-orig-1",
+        "shown": "The cottage stood at the far end of a lane called powder, a short walk from the harbour, and the gulls woke everyone at dawn.",
+        "equal": true
+      },
+      {
+        "name": "P-street-08-edit-1",
+        "shown": "The cottage stood at the far end of a lane called safely.",
+        "equal": true
+      },
+      {
+        "name": "P-street-08-orig-1",
+        "shown": "The cottage stood at the far end of a lane called hair.",
+        "equal": true
+      },
+      {
+        "name": "P-street-16-edit-1",
+        "shown": "The cottage stood at the far end of a lane called agreed, a short walk from the harbour, and the gulls woke everyone at dawn.",
+        "equal": true
+      },
+      {
+        "name": "P-street-16-orig-1",
+        "shown": "The cottage stood at the far end of a lane called decide, a short walk from the harbour, and the gulls woke everyone at dawn.",
+        "equal": true
+      },
+      {
+        "name": "P-street-24-edit-1",
+        "shown": "The cottage stood at the far end of a lane called list.",
+        "equal": true
+      },
+      {
+        "name": "P-street-24-orig-1",
+        "shown": "The cottage stood at the far end of a lane called leave.",
+        "equal": true
+      },
+      {
+        "name": "P-village-05-edit-1",
+        "shown": "The road up is steep and winding, and the only shop closes at four.",
+        "equal": true
+      },
+      {
+        "name": "P-village-05-orig-1",
+        "shown": "The road up is steep and winding, and the only shop closes at four.",
+        "equal": true
+      },
+      {
+        "name": "P-village-13-edit-1",
+        "shown": "The village is called automobile.",
+        "equal": true
+      },
+      {
+        "name": "P-village-13-orig-1",
+        "shown": "The road up is steep and winding, and the only shop closes at four.",
+        "equal": true
+      },
+      {
+        "name": "P-village-21-edit-1",
+        "shown": "The village is called pee, the road up is steep and winding, and the only shop closes at four.",
+        "equal": true
+      },
+      {
+        "name": "P-village-21-orig-1",
+        "shown": "The village is called crab, the road up is steep and winding, and the only shop closes at four.",
+        "equal": true
+      },
+      {
+        "name": "P-village-29-edit-1",
+        "shown": "The village is called poor, the road up is steep and winding, and the only shop closes at four.",
+        "equal": true
+      },
+      {
+        "name": "P-village-29-orig-1",
+        "shown": "The road up is steep and winding, and the only shop closes at four.",
+        "equal": true
+      }
+    ],
+    "off_origin_requests": 0,
+    "worker_requests": 2,
+    "pinless_control": {
+      "listed": false,
+      "ipc_refused": true,
+      "refusal": "UOR-R4 catalog entry \"butterfly-v4-pinless-control\" (UORBFY04) cannot be served: missing or invalid artifact_sha256, tokenizer_sha256, size_bytes, artifact_file, tokenizer_file"
+    }
+  },
+  "rows": [
+    {
+      "name": "P-band-04-edit-1",
+      "user": "In college Theo played drums in a loud and short-lived band. They called themselves planet, rehearsed in a damp garage, and played exactly three shows before breaking up. What did the band call themselves?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The damp garage.",
+      "reply_sha256": "c2c4d7b904393edec1be911e2b1fe7057135ba6c8e0842faabf9a4ab36fd7287",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-04-edit-2",
+      "user": "How many shows did the band play?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " Itlived band.",
+      "reply_sha256": "2ff53b09e5ef0c8ff3cbf54b8a02c6c821cfa3c5b238fbb6f664f4e4ed6e54dd",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-04-orig-1",
+      "user": "In college Theo played drums in a loud and short-lived band. They called themselves meadow, rehearsed in a damp garage, and played exactly three shows before breaking up. What did the band call themselves?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The damp garage.",
+      "reply_sha256": "c2c4d7b904393edec1be911e2b1fe7057135ba6c8e0842faabf9a4ab36fd7287",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-04-orig-2",
+      "user": "How many shows did the band play?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It-lived band.",
+      "reply_sha256": "24f74c2524861b684fc293caf12c3adf9d2ceb1b06c569f98f8e5c1fa61a378f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-12-edit-1",
+      "user": "In college Owen played drums in a loud and short-lived band. They called themselves wealthy, rehearsed in a damp garage, and played exactly three shows before breaking up. What did the band call themselves?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The damp garage.",
+      "reply_sha256": "c2c4d7b904393edec1be911e2b1fe7057135ba6c8e0842faabf9a4ab36fd7287",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-12-edit-2",
+      "user": "How many shows did the band play?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It-lived band.",
+      "reply_sha256": "24f74c2524861b684fc293caf12c3adf9d2ceb1b06c569f98f8e5c1fa61a378f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-12-orig-1",
+      "user": "In college Owen played drums in a loud and short-lived band. They called themselves slowly, rehearsed in a damp garage, and played exactly three shows before breaking up. What did the band call themselves?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The damp garage.",
+      "reply_sha256": "c2c4d7b904393edec1be911e2b1fe7057135ba6c8e0842faabf9a4ab36fd7287",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-12-orig-2",
+      "user": "How many shows did the band play?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It-lived band.",
+      "reply_sha256": "24f74c2524861b684fc293caf12c3adf9d2ceb1b06c569f98f8e5c1fa61a378f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-20-edit-1",
+      "user": "In college Theo played drums in a loud and short-lived band. They called themselves broke, rehearsed in a damp garage, and played exactly three shows before breaking up. What did the band call themselves?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The damp garage.",
+      "reply_sha256": "c2c4d7b904393edec1be911e2b1fe7057135ba6c8e0842faabf9a4ab36fd7287",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-20-edit-2",
+      "user": "How many shows did the band play?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It-lived band.",
+      "reply_sha256": "24f74c2524861b684fc293caf12c3adf9d2ceb1b06c569f98f8e5c1fa61a378f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-20-orig-1",
+      "user": "In college Theo played drums in a loud and short-lived band. They called themselves normal, rehearsed in a damp garage, and played exactly three shows before breaking up. What did the band call themselves?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The damp garage.",
+      "reply_sha256": "c2c4d7b904393edec1be911e2b1fe7057135ba6c8e0842faabf9a4ab36fd7287",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-20-orig-2",
+      "user": "How many shows did the band play?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It-lived band.",
+      "reply_sha256": "24f74c2524861b684fc293caf12c3adf9d2ceb1b06c569f98f8e5c1fa61a378f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-28-edit-1",
+      "user": "In college Owen played drums in a loud and short-lived band. They called themselves coin, rehearsed in a damp garage, and played exactly three shows before breaking up. What did the band call themselves?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The damp garage.",
+      "reply_sha256": "c2c4d7b904393edec1be911e2b1fe7057135ba6c8e0842faabf9a4ab36fd7287",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-28-edit-2",
+      "user": "How many shows did the band play?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It-lived band.",
+      "reply_sha256": "24f74c2524861b684fc293caf12c3adf9d2ceb1b06c569f98f8e5c1fa61a378f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-28-orig-1",
+      "user": "In college Owen played drums in a loud and short-lived band. They called themselves spun, rehearsed in a damp garage, and played exactly three shows before breaking up. What did the band call themselves?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The damp garage.",
+      "reply_sha256": "c2c4d7b904393edec1be911e2b1fe7057135ba6c8e0842faabf9a4ab36fd7287",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-band-28-orig-2",
+      "user": "How many shows did the band play?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It-lived band.",
+      "reply_sha256": "24f74c2524861b684fc293caf12c3adf9d2ceb1b06c569f98f8e5c1fa61a378f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-01-edit-1",
+      "user": "Every Saturday Nadia meets an old friend for breakfast. They always go to a narrow cafe named scale, which serves strong coffee and warm bread until noon. What is the cafe named?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cafe named?",
+      "reply_sha256": "479e2509f516f2a7c23435a57fc2a27956025dc4609ad40119ebaf123233847f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-01-edit-2",
+      "user": "Until when does the cafe serve breakfast?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " which serves strong coffee and warm bread until noon.",
+      "reply_sha256": "286ccee68aad74b474f419953e35fc3f8fbc0edcd33d817b8f4058beb58e3f29",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-01-orig-1",
+      "user": "Every Saturday Nadia meets an old friend for breakfast. They always go to a narrow cafe named load, which serves strong coffee and warm bread until noon. What is the cafe named?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cafe named?",
+      "reply_sha256": "479e2509f516f2a7c23435a57fc2a27956025dc4609ad40119ebaf123233847f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-01-orig-2",
+      "user": "Until when does the cafe serve breakfast?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " warm bread until noon.",
+      "reply_sha256": "4a96fb1d2ef5410c27940744f534fe9db5017166ed7b707fd4c0cb3e5b508017",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-09-edit-1",
+      "user": "Every Saturday Ada meets an old friend for breakfast. They always go to a narrow cafe named neighbor, which serves strong coffee and warm bread until noon. What is the cafe named?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cafe named?",
+      "reply_sha256": "479e2509f516f2a7c23435a57fc2a27956025dc4609ad40119ebaf123233847f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-09-edit-2",
+      "user": "Until when does the cafe serve breakfast?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " which serves strong coffee and warm bread until noon.",
+      "reply_sha256": "286ccee68aad74b474f419953e35fc3f8fbc0edcd33d817b8f4058beb58e3f29",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-09-orig-1",
+      "user": "Every Saturday Ada meets an old friend for breakfast. They always go to a narrow cafe named stret, which serves strong coffee and warm bread until noon. What is the cafe named?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cafe named?",
+      "reply_sha256": "479e2509f516f2a7c23435a57fc2a27956025dc4609ad40119ebaf123233847f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-09-orig-2",
+      "user": "Until when does the cafe serve breakfast?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " which serves strong coffee and warm bread until noon.",
+      "reply_sha256": "286ccee68aad74b474f419953e35fc3f8fbc0edcd33d817b8f4058beb58e3f29",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-17-edit-1",
+      "user": "Every Saturday Nadia meets an old friend for breakfast. They always go to a narrow cafe named clay, which serves strong coffee and warm bread until noon. What is the cafe named?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cafe named?",
+      "reply_sha256": "479e2509f516f2a7c23435a57fc2a27956025dc4609ad40119ebaf123233847f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-17-edit-2",
+      "user": "Until when does the cafe serve breakfast?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " warm bread until noon.",
+      "reply_sha256": "4a96fb1d2ef5410c27940744f534fe9db5017166ed7b707fd4c0cb3e5b508017",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-17-orig-1",
+      "user": "Every Saturday Nadia meets an old friend for breakfast. They always go to a narrow cafe named chain, which serves strong coffee and warm bread until noon. What is the cafe named?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cafe named?",
+      "reply_sha256": "479e2509f516f2a7c23435a57fc2a27956025dc4609ad40119ebaf123233847f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-17-orig-2",
+      "user": "Until when does the cafe serve breakfast?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " which serves strong coffee and warm bread until noon.",
+      "reply_sha256": "286ccee68aad74b474f419953e35fc3f8fbc0edcd33d817b8f4058beb58e3f29",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-25-edit-1",
+      "user": "Every Saturday Ada meets an old friend for breakfast. They always go to a narrow cafe named bottle, which serves strong coffee and warm bread until noon. What is the cafe named?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cafe named?",
+      "reply_sha256": "479e2509f516f2a7c23435a57fc2a27956025dc4609ad40119ebaf123233847f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-25-edit-2",
+      "user": "Until when does the cafe serve breakfast?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " which serves strong coffee and warm bread until noon.",
+      "reply_sha256": "286ccee68aad74b474f419953e35fc3f8fbc0edcd33d817b8f4058beb58e3f29",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-25-orig-1",
+      "user": "Every Saturday Ada meets an old friend for breakfast. They always go to a narrow cafe named trump, which serves strong coffee and warm bread until noon. What is the cafe named?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cafe named?",
+      "reply_sha256": "479e2509f516f2a7c23435a57fc2a27956025dc4609ad40119ebaf123233847f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-cafe-25-orig-2",
+      "user": "Until when does the cafe serve breakfast?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " which serves strong coffee and warm bread until noon.",
+      "reply_sha256": "286ccee68aad74b474f419953e35fc3f8fbc0edcd33d817b8f4058beb58e3f29",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-02-edit-1",
+      "user": "When Hugo was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog penguin, and it slept at the foot of the stairs for twelve years. What did they call the dog?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " They called the dog penguin.",
+      "reply_sha256": "428ff6f24e902864d889bc3752e4214c1c03ce5016bd6561452966ed557c0807",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-02-edit-2",
+      "user": "Where did the dog sleep?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It slept at the foot of the stairs for twelve years.",
+      "reply_sha256": "d5d95b69acbcbf3e652b525cb4505d44071e0475ecaec5b60fa8827d7bad3807",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-02-orig-1",
+      "user": "When Hugo was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog spoon, and it slept at the foot of the stairs for twelve years. What did they call the dog?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " They called the dog spoon.",
+      "reply_sha256": "cacad1b1bbf8a7215ee9abde0d752953e3bd79c4be282e86ca0c8dd5ee6f637f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-02-orig-2",
+      "user": "Where did the dog sleep?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It slept at the foot of the stairs for twelve years.",
+      "reply_sha256": "d5d95b69acbcbf3e652b525cb4505d44071e0475ecaec5b60fa8827d7bad3807",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-10-edit-1",
+      "user": "When Tomas was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog glad, and it slept at the foot of the stairs for twelve years. What did they call the dog?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " They called the dog glad, and it slept at the foot of the stairs.",
+      "reply_sha256": "01a8776cf4251d292a5ee9bdd2499142d0f12683dc94eec0a38213af92925e41",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-10-edit-2",
+      "user": "Where did the dog sleep?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It slept at the foot of the stairs.",
+      "reply_sha256": "c68462677743b57c33a3c5a7eaff35d91a088b6cd2740a1c6474985bb76a7adb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-10-orig-1",
+      "user": "When Tomas was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog bed, and it slept at the foot of the stairs for twelve years. What did they call the dog?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " They called the dog bed, and it slept at the foot of the stairs.",
+      "reply_sha256": "c5048f55ff93e479c52e950d7a098e03c5974af80ab8cc83ead91f5085b31c21",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-10-orig-2",
+      "user": "Where did the dog sleep?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It slept at the foot of the stairs.",
+      "reply_sha256": "c68462677743b57c33a3c5a7eaff35d91a088b6cd2740a1c6474985bb76a7adb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-18-edit-1",
+      "user": "When Hugo was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog cold, and it slept at the foot of the stairs for twelve years. What did they call the dog?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " They called the dog cold, and it slept at the foot of the stairs.",
+      "reply_sha256": "2458b022cfea777e2b042729367378232625dff0407123854b796f6f17a9740d",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-18-edit-2",
+      "user": "Where did the dog sleep?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It slept at the foot of the stairs.",
+      "reply_sha256": "c68462677743b57c33a3c5a7eaff35d91a088b6cd2740a1c6474985bb76a7adb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-18-orig-1",
+      "user": "When Hugo was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog whisp, and it slept at the foot of the stairs for twelve years. What did they call the dog?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " They called the dog whisp, and it slept at the foot of the stairs.",
+      "reply_sha256": "c1e0d94c1d4a60b11f61136a299328b91bc088011b5b9d4b9442427d71ee851c",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-18-orig-2",
+      "user": "Where did the dog sleep?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It slept at the foot of the stairs.",
+      "reply_sha256": "c68462677743b57c33a3c5a7eaff35d91a088b6cd2740a1c6474985bb76a7adb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-26-edit-1",
+      "user": "When Tomas was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog scooter, and it slept at the foot of the stairs for twelve years. What did they call the dog?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " They called the dog scooter.",
+      "reply_sha256": "d7c46442267974760aca2b9cca3cc54d143810a4f5194f3fac5e74948b6595f3",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-26-edit-2",
+      "user": "Where did the dog sleep?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It slept at the foot of the stairs for twelve years.",
+      "reply_sha256": "d5d95b69acbcbf3e652b525cb4505d44071e0475ecaec5b60fa8827d7bad3807",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-26-orig-1",
+      "user": "When Tomas was nine, the family adopted a scruffy grey dog from the shelter. After a long argument at dinner they called the dog sailor, and it slept at the foot of the stairs for twelve years. What did they call the dog?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " They called the dog sailor, and it slept at the foot of the stairs.",
+      "reply_sha256": "9baa4a7015caa282151546cbe8c469411141588fa0084134e7e5b266e2acbca8",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-dog-26-orig-2",
+      "user": "Where did the dog sleep?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It slept at the foot of the stairs.",
+      "reply_sha256": "c68462677743b57c33a3c5a7eaff35d91a088b6cd2740a1c6474985bb76a7adb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-07-edit-1",
+      "user": "Behind the library there is a quiet walled garden where Lena likes to read at lunch. A painted sign by the gate names it flag, and a stone bench sits under the apple tree. What does the sign name the garden?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The sign names it flag, and a stone bench sits under the apple tree.",
+      "reply_sha256": "fb500f290b802bc2360d7c1f385db157757e382c503583463a532b36093815a0",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-07-edit-2",
+      "user": "Where does the stone bench sit?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " Ithere does the stone bench sit?",
+      "reply_sha256": "88c27d7f4acc07313083ef29526c4a79ec091321222fc8367c4c7014f7bdd8f2",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-07-orig-1",
+      "user": "Behind the library there is a quiet walled garden where Lena likes to read at lunch. A painted sign by the gate names it still, and a stone bench sits under the apple tree. What does the sign name the garden?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The sign names it still, and a stone bench sits under the apple tree.",
+      "reply_sha256": "ee2905030c0292fe7705f00f7c8b5d38b5272afb2c0ea3c52936499d75654f7e",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-07-orig-2",
+      "user": "Where does the stone bench sit?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It, and a stone bench sits under the apple tree.",
+      "reply_sha256": "117ef9650f74372e31c0d9130caaef197c07f766ee38a32059dda23bc369525d",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-15-edit-1",
+      "user": "Behind the library there is a quiet walled garden where Mara likes to read at lunch. A painted sign by the gate names it modest, and a stone bench sits under the apple tree. What does the sign name the garden?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The sign names it modest.",
+      "reply_sha256": "95d1df71a6400139fa97a9c7fe3a43b710e35fb1db2fc451fc35f77fffaca5d0",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-15-edit-2",
+      "user": "Where does the stone bench sit?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It names it modest.",
+      "reply_sha256": "f30d1a23074d286a71d730dfdec9100c767a0c8895b410e327512bf8a4f44dff",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-15-orig-1",
+      "user": "Behind the library there is a quiet walled garden where Mara likes to read at lunch. A painted sign by the gate names it cobweb, and a stone bench sits under the apple tree. What does the sign name the garden?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The sign names it cobweb, and a stone bench sits under the apple tree.",
+      "reply_sha256": "1309adb895398482992bcbc6ab4144da4a8ec02b62b76d5ca581525a1d6ad4e7",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-15-orig-2",
+      "user": "Where does the stone bench sit?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " Ithere does the stone bench sit?",
+      "reply_sha256": "88c27d7f4acc07313083ef29526c4a79ec091321222fc8367c4c7014f7bdd8f2",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-23-edit-1",
+      "user": "Behind the library there is a quiet walled garden where Lena likes to read at lunch. A painted sign by the gate names it huge, and a stone bench sits under the apple tree. What does the sign name the garden?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The sign names it huge, and a stone bench sits under the apple tree.",
+      "reply_sha256": "8af69d006553fdbb68bb3b2afabb0731ae35bc88ce03d0230f8a2947e7c994cd",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-23-edit-2",
+      "user": "Where does the stone bench sit?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It the apple tree.",
+      "reply_sha256": "3b3f0b9048bcdd00bfb4bfcdc2a8bc7d393f1e2e42bb7556728925754018d740",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-23-orig-1",
+      "user": "Behind the library there is a quiet walled garden where Lena likes to read at lunch. A painted sign by the gate names it soup, and a stone bench sits under the apple tree. What does the sign name the garden?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The sign names it soup.",
+      "reply_sha256": "481b8c3ccae4e534b464ae650f784af2fd4e48384dcd5f44f33ca99b197096c4",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-23-orig-2",
+      "user": "Where does the stone bench sit?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It names it soup.",
+      "reply_sha256": "83f49bc08573e53f522d1a5b1aab458e024ccd4d21db65545d737a05c83b121f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-31-edit-1",
+      "user": "Behind the library there is a quiet walled garden where Mara likes to read at lunch. A painted sign by the gate names it vegetable, and a stone bench sits under the apple tree. What does the sign name the garden?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The sign names it vegetable, and a stone bench sits under the apple tree.",
+      "reply_sha256": "51bccf1a42b50a9417ea4731acf1c8e7bf874502b2e7e9ccc85596c7dcef3873",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-31-edit-2",
+      "user": "Where does the stone bench sit?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It names it vegetable, and a stone bench sits under the apple tree.",
+      "reply_sha256": "fc5f5dfa2a5276395dcb8f649c9a10fa7ebadfd6f2a1466a62ae0713fc5bfcef",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-31-orig-1",
+      "user": "Behind the library there is a quiet walled garden where Mara likes to read at lunch. A painted sign by the gate names it bracelet, and a stone bench sits under the apple tree. What does the sign name the garden?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The sign names it bracelet.",
+      "reply_sha256": "d5d0fbf37d0aa693f3dc88f7dff1c74f52d9743895412c25b647d91c8c014b40",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-garden-31-orig-2",
+      "user": "Where does the stone bench sit?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It names it bracelet.",
+      "reply_sha256": "a98e85d3d5f83534de356802ad41f6799feeca8376e8ab5e1df704a8a5ac606f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-06-edit-1",
+      "user": "On winter evenings Felix cooks a thick stew from an old family recipe. The handwritten card calls it pants, and the secret is a little honey stirred in at the end. What does the card call the stew?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The card names it pants.",
+      "reply_sha256": "ba38823c9bf1495612065631c7955601aebac5de6a9a5a10ffb4f8a23425ac35",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-06-edit-2",
+      "user": "What is the secret of the stew?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The card names it pants.",
+      "reply_sha256": "ba38823c9bf1495612065631c7955601aebac5de6a9a5a10ffb4f8a23425ac35",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-06-orig-1",
+      "user": "On winter evenings Felix cooks a thick stew from an old family recipe. The handwritten card calls it bounce, and the secret is a little honey stirred in at the end. What does the card call the stew?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The card names it bounce.",
+      "reply_sha256": "ac8718b175451ce2b3ecf95c82b767087a620e2b4538a67ebca5bf56a05f194d",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-06-orig-2",
+      "user": "What is the secret of the stew?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The card names it bounce.",
+      "reply_sha256": "ac8718b175451ce2b3ecf95c82b767087a620e2b4538a67ebca5bf56a05f194d",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-14-edit-1",
+      "user": "On winter evenings Milo cooks a thick stew from an old family recipe. The handwritten card calls it cushion, and the secret is a little honey stirred in at the end. What does the card call the stew?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The card names it cushion.",
+      "reply_sha256": "992d81d2840a18a60859e6c9abc245c39c380e57a3fcacc104679258aacfaaa7",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-14-edit-2",
+      "user": "What is the secret of the stew?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The card names it cushion.",
+      "reply_sha256": "992d81d2840a18a60859e6c9abc245c39c380e57a3fcacc104679258aacfaaa7",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-14-orig-1",
+      "user": "On winter evenings Milo cooks a thick stew from an old family recipe. The handwritten card calls it brown, and the secret is a little honey stirred in at the end. What does the card call the stew?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The card names it brown, and the secret is a little honey stirred.",
+      "reply_sha256": "e4e239b95ba88169c64aedabaea4f82f30459bf7c07ba102ae56b43f18412e95",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-14-orig-2",
+      "user": "What is the secret of the stew?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The card names it brown, and the secret is a little honey stirred.",
+      "reply_sha256": "e4e239b95ba88169c64aedabaea4f82f30459bf7c07ba102ae56b43f18412e95",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-22-edit-1",
+      "user": "On winter evenings Felix cooks a thick stew from an old family recipe. The handwritten card calls it puddle, and the secret is a little honey stirred in at the end. What does the card call the stew?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The card names it puddle.",
+      "reply_sha256": "4f56fe9ccb46bb99bab93be8037297947fa055709e6677095b15e3e1736481ca",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-22-edit-2",
+      "user": "What is the secret of the stew?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The card names it puddle.",
+      "reply_sha256": "4f56fe9ccb46bb99bab93be8037297947fa055709e6677095b15e3e1736481ca",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-22-orig-1",
+      "user": "On winter evenings Felix cooks a thick stew from an old family recipe. The handwritten card calls it dan, and the secret is a little honey stirred in at the end. What does the card call the stew?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The card names it dan, and the secret is a little honey stirred.",
+      "reply_sha256": "485cd1981888a25fd5066882ad6cfbfc9ae6c54ede2c530120a3eedbc065c08e",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-22-orig-2",
+      "user": "What is the secret of the stew?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The card names it dan, and the secret is a little honey stirred.",
+      "reply_sha256": "485cd1981888a25fd5066882ad6cfbfc9ae6c54ede2c530120a3eedbc065c08e",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-30-edit-1",
+      "user": "On winter evenings Milo cooks a thick stew from an old family recipe. The handwritten card calls it taste, and the secret is a little honey stirred in at the end. What does the card call the stew?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The card names it taste.",
+      "reply_sha256": "aaed81a2ea780de6208a34d5569dcbf7d716a6add99470d49facf6c0e87192eb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-30-edit-2",
+      "user": "What is the secret of the stew?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The card names it taste.",
+      "reply_sha256": "aaed81a2ea780de6208a34d5569dcbf7d716a6add99470d49facf6c0e87192eb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-30-orig-1",
+      "user": "On winter evenings Milo cooks a thick stew from an old family recipe. The handwritten card calls it lovely, and the secret is a little honey stirred in at the end. What does the card call the stew?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The card names it lovely.",
+      "reply_sha256": "75da9c0c3f943b0ee25dd6c1f5c64dd9fc17e475c12ce16f427eac819e1c283d",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-recipe-30-orig-2",
+      "user": "What is the secret of the stew?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The card names it lovely.",
+      "reply_sha256": "75da9c0c3f943b0ee25dd6c1f5c64dd9fc17e475c12ce16f427eac819e1c283d",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-03-edit-1",
+      "user": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the moment, and Rosa reads it aloud to every visiting class. What was the ship?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The ship was the moment, and Rosa reads it aloud to every visiting class.",
+      "reply_sha256": "1b322f566df2a6bf59b8eaa29ba18a0e2a96a3c8c8c5a55629559d4f581e72b9",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-03-edit-2",
+      "user": "Who reads the plate aloud?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The ship was the moment, and Rosa reads it aloud to every visiting class.",
+      "reply_sha256": "1b322f566df2a6bf59b8eaa29ba18a0e2a96a3c8c8c5a55629559d4f581e72b9",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-03-orig-1",
+      "user": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the sung, and Rosa reads it aloud to every visiting class. What was the ship?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The ship was the sung.",
+      "reply_sha256": "666b779dfa36a766d39bef512a69cfe834b7371de365205bc35fb26fcac22911",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-03-orig-2",
+      "user": "Who reads the plate aloud?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The ship was the sung.",
+      "reply_sha256": "666b779dfa36a766d39bef512a69cfe834b7371de365205bc35fb26fcac22911",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-11-edit-1",
+      "user": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the foolish, and Priya reads it aloud to every visiting class. What was the ship?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The, and Priya.",
+      "reply_sha256": "7f17b30e003da85a37535e2d29b69e4e48860a083e7e634b2b21526954e00c9f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-11-edit-2",
+      "user": "Who reads the plate aloud?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The, and Priya.",
+      "reply_sha256": "7f17b30e003da85a37535e2d29b69e4e48860a083e7e634b2b21526954e00c9f",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-11-orig-1",
+      "user": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the drop, and Priya reads it aloud to every visiting class. What was the ship?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The ship was the drop, and Priy.",
+      "reply_sha256": "a7511127ec6e825f53ef4f0434ee68a8cfbade07f2d31d4210e22b8de4f96766",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-11-orig-2",
+      "user": "Who reads the plate aloud?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The ship was the drop, and Priy.",
+      "reply_sha256": "a7511127ec6e825f53ef4f0434ee68a8cfbade07f2d31d4210e22b8de4f96766",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-19-edit-1",
+      "user": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the temple, and Rosa reads it aloud to every visiting class. What was the ship?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The ship?",
+      "reply_sha256": "6cdea05a26265dbb27b19c6034ac770bf12775b2a512ea028592b1b39ca951ee",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-19-edit-2",
+      "user": "Who reads the plate aloud?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The ship?",
+      "reply_sha256": "6cdea05a26265dbb27b19c6034ac770bf12775b2a512ea028592b1b39ca951ee",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-19-orig-1",
+      "user": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the plan, and Rosa reads it aloud to every visiting class. What was the ship?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The ship?",
+      "reply_sha256": "6cdea05a26265dbb27b19c6034ac770bf12775b2a512ea028592b1b39ca951ee",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-19-orig-2",
+      "user": "Who reads the plate aloud?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The ship?",
+      "reply_sha256": "6cdea05a26265dbb27b19c6034ac770bf12775b2a512ea028592b1b39ca951ee",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-27-edit-1",
+      "user": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the scoot, and Priya reads it aloud to every visiting class. What was the ship?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The ship was the scoot, and Priy.",
+      "reply_sha256": "48b16c4a6c609648eddba06035e7ac1fa2ee309f1904c4ae1e0bcbf8a0b21ac3",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-27-edit-2",
+      "user": "Who reads the plate aloud?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The ship was the scoot, and Priy.",
+      "reply_sha256": "48b16c4a6c609648eddba06035e7ac1fa2ee309f1904c4ae1e0bcbf8a0b21ac3",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-27-orig-1",
+      "user": "The museum keeps a model of an old trading ship in its front hall. A brass plate under the glass says the ship was the vase, and Priya reads it aloud to every visiting class. What was the ship?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The ship was the vase.",
+      "reply_sha256": "daffdf98fd0b832571705d0356b3e46ed818f7a208d6bc8271e9f42fe3578eef",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-ship-27-orig-2",
+      "user": "Who reads the plate aloud?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " The ship was the vase.",
+      "reply_sha256": "daffdf98fd0b832571705d0356b3e46ed818f7a208d6bc8271e9f42fe3578eef",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-00-edit-1",
+      "user": "Last spring Jonah moved to a small town by the sea. The cottage stood at the far end of a lane called sheep, a short walk from the harbour, and the gulls woke everyone at dawn. What was the lane called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cottage stood at the far end of a lane called sheep, a short walk from the harbour, and the gulls woke everyone at dawn.",
+      "reply_sha256": "160b89b620b3718d1c9c976a0ea5e2548a0e9b0fe896628068a9c0affc9f7351",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-00-edit-2",
+      "user": "What woke everyone at dawn?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call",
+      "reply_sha256": "427061ce652ca4be90a74d75f69153a6474ab1c00adbc63cdd82dc72da88a772",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-00-orig-1",
+      "user": "Last spring Jonah moved to a small town by the sea. The cottage stood at the far end of a lane called powder, a short walk from the harbour, and the gulls woke everyone at dawn. What was the lane called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cottage stood at the far end of a lane called powder, a short walk from the harbour, and the gulls woke everyone at dawn.",
+      "reply_sha256": "b132aaac4af54670ecd118884bc39efbf98289de5a59acd5e170d9b9cae18778",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-00-orig-2",
+      "user": "What woke everyone at dawn?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call",
+      "reply_sha256": "427061ce652ca4be90a74d75f69153a6474ab1c00adbc63cdd82dc72da88a772",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-08-edit-1",
+      "user": "Last spring Caleb moved to a small town by the sea. The cottage stood at the far end of a lane called safely, a short walk from the harbour, and the gulls woke everyone at dawn. What was the lane called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cottage stood at the far end of a lane called safely.",
+      "reply_sha256": "99a29023a98da5b0be0a57ddb461b4324982b0858782727acfe244e502f49f70",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-08-edit-2",
+      "user": "What woke everyone at dawn?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call",
+      "reply_sha256": "427061ce652ca4be90a74d75f69153a6474ab1c00adbc63cdd82dc72da88a772",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-08-orig-1",
+      "user": "Last spring Caleb moved to a small town by the sea. The cottage stood at the far end of a lane called hair, a short walk from the harbour, and the gulls woke everyone at dawn. What was the lane called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cottage stood at the far end of a lane called hair.",
+      "reply_sha256": "a6f2a0d7ca1bcef1a7b3d9f1ad12d8f50aac400aac9dd449b1121dbd36ad9875",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-08-orig-2",
+      "user": "What woke everyone at dawn?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call",
+      "reply_sha256": "427061ce652ca4be90a74d75f69153a6474ab1c00adbc63cdd82dc72da88a772",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-16-edit-1",
+      "user": "Last spring Jonah moved to a small town by the sea. The cottage stood at the far end of a lane called agreed, a short walk from the harbour, and the gulls woke everyone at dawn. What was the lane called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cottage stood at the far end of a lane called agreed, a short walk from the harbour, and the gulls woke everyone at dawn.",
+      "reply_sha256": "1c419106e8b8fd4ab50f00aa2b5a12e097397baf5926301b3755e3929873ea32",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-16-edit-2",
+      "user": "What woke everyone at dawn?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call",
+      "reply_sha256": "427061ce652ca4be90a74d75f69153a6474ab1c00adbc63cdd82dc72da88a772",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-16-orig-1",
+      "user": "Last spring Jonah moved to a small town by the sea. The cottage stood at the far end of a lane called decide, a short walk from the harbour, and the gulls woke everyone at dawn. What was the lane called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cottage stood at the far end of a lane called decide, a short walk from the harbour, and the gulls woke everyone at dawn.",
+      "reply_sha256": "01490cd0a43408e7e80fe95b16c08f768e9ad8810c504ea04541e75ccba2f7d1",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-16-orig-2",
+      "user": "What woke everyone at dawn?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call",
+      "reply_sha256": "427061ce652ca4be90a74d75f69153a6474ab1c00adbc63cdd82dc72da88a772",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-24-edit-1",
+      "user": "Last spring Caleb moved to a small town by the sea. The cottage stood at the far end of a lane called list, a short walk from the harbour, and the gulls woke everyone at dawn. What was the lane called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cottage stood at the far end of a lane called list.",
+      "reply_sha256": "ef176c797c4e15a5bec6754412d6a98a8b7386615162cc6c48b1c3d463a5c012",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-24-edit-2",
+      "user": "What woke everyone at dawn?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " Everyone calls.",
+      "reply_sha256": "bfd31bfddfbc10ddb7cc58dd70aa76b1fb5860ada860038d8667c248f5950863",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-24-orig-1",
+      "user": "Last spring Caleb moved to a small town by the sea. The cottage stood at the far end of a lane called leave, a short walk from the harbour, and the gulls woke everyone at dawn. What was the lane called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The cottage stood at the far end of a lane called leave.",
+      "reply_sha256": "40295c518a64a6f36261f21bae37183a935539bff87d1c14a38bec7932b549cf",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-street-24-orig-2",
+      "user": "What woke everyone at dawn?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call Everyone call",
+      "reply_sha256": "427061ce652ca4be90a74d75f69153a6474ab1c00adbc63cdd82dc72da88a772",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-05-edit-1",
+      "user": "Each summer Elena visits a grandmother who lives high in the mountains. The village is called buttons, the road up is steep and winding, and the only shop closes at four. What is the village called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "e8ca51954e131a1332d1a307cf5adbec85c7c20457ce153924127b447fa393b5",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-05-edit-2",
+      "user": "When does the only shop close?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant:",
+      "reply_sha256": "3af76decb879c2e7deaccd3ba574c5173d9fbd457ec3ebe54335b108b3bd97cb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-05-orig-1",
+      "user": "Each summer Elena visits a grandmother who lives high in the mountains. The village is called cheer, the road up is steep and winding, and the only shop closes at four. What is the village called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "e8ca51954e131a1332d1a307cf5adbec85c7c20457ce153924127b447fa393b5",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-05-orig-2",
+      "user": "When does the only shop close?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant:",
+      "reply_sha256": "3af76decb879c2e7deaccd3ba574c5173d9fbd457ec3ebe54335b108b3bd97cb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-13-edit-1",
+      "user": "Each summer Iris visits a grandmother who lives high in the mountains. The village is called automobile, the road up is steep and winding, and the only shop closes at four. What is the village called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The village is called automobile.",
+      "reply_sha256": "f76200dc5585b57c78088d3708ea35b705cd458c1207c0842f147941965e1c4e",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-13-edit-2",
+      "user": "When does the only shop close?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "dd1a473c8c440e15045851a24375a7eafa58ebfe996097d8d2bfb389d7534a41",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-13-orig-1",
+      "user": "Each summer Iris visits a grandmother who lives high in the mountains. The village is called seek, the road up is steep and winding, and the only shop closes at four. What is the village called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "e8ca51954e131a1332d1a307cf5adbec85c7c20457ce153924127b447fa393b5",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-13-orig-2",
+      "user": "When does the only shop close?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant:",
+      "reply_sha256": "3af76decb879c2e7deaccd3ba574c5173d9fbd457ec3ebe54335b108b3bd97cb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-21-edit-1",
+      "user": "Each summer Elena visits a grandmother who lives high in the mountains. The village is called pee, the road up is steep and winding, and the only shop closes at four. What is the village called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The village is called pee, the road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "91659404d3842044aeeef2db2826d0c14fac059e3f325970b1b4dd7270628f42",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-21-edit-2",
+      "user": "When does the only shop close?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It is not called pee, the road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "4360748d54282ac4e1e997ffeaa075c8a2fd0bfd66960770efe9a6edf5074e49",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-21-orig-1",
+      "user": "Each summer Elena visits a grandmother who lives high in the mountains. The village is called crab, the road up is steep and winding, and the only shop closes at four. What is the village called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The village is called crab, the road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "c31fa1177d8087d077ba0f8140fe91e6f5497cf10accd189f45476af26cb90de",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-21-orig-2",
+      "user": "When does the only shop close?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It is not called crab, the road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "e31a45ed343f658c3049fba1fc224e34c9c1e9732f04ce7bc1d6f66f1d2a95f6",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-29-edit-1",
+      "user": "Each summer Iris visits a grandmother who lives high in the mountains. The village is called poor, the road up is steep and winding, and the only shop closes at four. What is the village called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The village is called poor, the road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "a822ae6c5bbc4b6b4463437c65f17a152c94fae2b95965ffad779659243a4de2",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-29-edit-2",
+      "user": "When does the only shop close?",
+      "turns": 3,
+      "stop": "eos",
+      "reply": " It is not called poor, the road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "db91260848fca3ea5ace7b05af929ac5af5662dbae11cd818aa06a8764f31658",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-29-orig-1",
+      "user": "Each summer Iris visits a grandmother who lives high in the mountains. The village is called accident, the road up is steep and winding, and the only shop closes at four. What is the village called?",
+      "turns": 1,
+      "stop": "eos",
+      "reply": " The road up is steep and winding, and the only shop closes at four.",
+      "reply_sha256": "e8ca51954e131a1332d1a307cf5adbec85c7c20457ce153924127b447fa393b5",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    },
+    {
+      "name": "P-village-29-orig-2",
+      "user": "When does the only shop close?",
+      "turns": 3,
+      "stop": "cap",
+      "reply": " ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant: ItAssistant:",
+      "reply_sha256": "3af76decb879c2e7deaccd3ba574c5173d9fbd457ec3ebe54335b108b3bd97cb",
+      "hosts": {
+        "cli": true,
+        "score_record": true,
+        "engine": true,
+        "worker": true,
+        "studio": true
+      }
+    }
+  ],
+  "failures": []
+}
