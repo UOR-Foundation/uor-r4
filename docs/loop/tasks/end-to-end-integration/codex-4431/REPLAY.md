@@ -25,3 +25,5 @@ cmp "$scratch/bias.json" "$unit/evidence/score-bias.json"
 | 3,209 raw transport records | `372b4eadafd667b4df703c056fdeac236f53b06bfcb7b34fec913df39d9ec134` |
 
 The two-question contrasts and the matching donor controls use supplied research labels. They cannot be used to answer an unannotated prompt. Published storage includes raw score and distance receipts. The 1,024-coordinate distances and native recurrent states are reproduced by running the pinned artifact; the S25 archive exposes only the first 64 normalized/projection coordinates for its own vector comparisons.
+
+The [pinned research archive](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/378403bdbe7d533526e0857e5dfe40ef7638c7f2/results/codex/causal-actor-transport-4431-20261202) preserves the raw records and SHA256SUMS. A fresh download matched both files. Manifest SHA-256 is `ddb19c060d93e5f9e4669fe0b63534255b2620cb9f9fdf2c1a92b507723ada32`.
