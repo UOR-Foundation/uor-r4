@@ -1,6 +1,6 @@
 # Reproduce S23 on the Apple M1
 
-Use the S23 worktree on the owner's D84 workstation. The fit was pinned at `dfa9427fa14429c84ac3ea35f5a6e17eefa43602`, ordinary inference at `75a4784110a102f296ef206155cb60aabf8480aa`, and the probe audit at `a1d3daa4557ed92a66fbc4329961e1282e6810a7`. The delivered source includes the detached auditors. The historical Claude-468 reproduction on its previously published panel is in [CONTROL-REPRODUCTION.md](CONTROL-REPRODUCTION.md).
+Use the S23 worktree on the owner's D84 workstation. The fit was pinned at `dfa9427fa14429c84ac3ea35f5a6e17eefa43602`, ordinary inference at `75a4784110a102f296ef206155cb60aabf8480aa`, and the probe audit at `a1d3daa4557ed92a66fbc4329961e1282e6810a7`. The delivered source includes the detached auditors. To inspect the original execution revisions from a fresh clone after the squash merge, fetch the preserved PR history with `git fetch origin refs/pull/4401/head`. The historical Claude-468 reproduction on its previously published panel is in [CONTROL-REPRODUCTION.md](CONTROL-REPRODUCTION.md).
 
 | Input | SHA-256 |
 |---|---|
@@ -45,6 +45,8 @@ for name in ncq wick; do
   cmp "$out/$name-probe.jsonl" "$unit/evidence/probe/$name.jsonl"
 done
 jq -es -f "$unit/s23/audit-probe.jq" "$out/ncq-probe.jsonl" "$out/wick-probe.jsonl" > "$out/probe-summary.json"
+jq -es --slurpfile ncq "$out/ncq.jsonl" --slurpfile wick "$out/wick.jsonl" -f "$unit/s23/audit-donor.jq" "$out/wick-probe.jsonl" > "$out/donor.json"
+cmp "$out/donor.json" "$unit/evidence/probe/donor.json"
 ```
 
 Recreate the 14 native endpoint files on the frozen 16-row TRAIN surface. Seven arms share the same examples in each of two schedules. The auditor checks all supervised source addresses, tensor permissions, update chains and native endpoint TRAIN grades. Every comparison below uses the independently published receipt pin.

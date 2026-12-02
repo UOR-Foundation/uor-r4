@@ -1,0 +1,56 @@
+{
+  "wick_slot_question_exchange": {
+    "directed_slot_questions": 96,
+    "comparator": "Compare the patched recipient with its opposite-question donor on the same passage; unrelated patches are graded against this same opposite-question donor.",
+    "read_denominator_distinct_strict_physical_preferences": 68,
+    "first_id_denominator_distinct_unpatched_proposals": 90,
+    "recipient_suffix_replay_steps": [
+      {
+        "steps": 6,
+        "questions": 96
+      }
+    ],
+    "alternate_suffix_at_different_absolute_step_among_read_distinct": 26,
+    "donor_matches": {
+      "question_suffix_both": {
+        "preferred_source": 68,
+        "first_id": 89
+      },
+      "question_cue_both": {
+        "preferred_source": 55,
+        "first_id": 65
+      },
+      "unrelated_cue_both": {
+        "preferred_source": 3,
+        "first_id": 1
+      }
+    }
+  },
+  "question_fixed_values_exchanged": {
+    "comparator": "Keep article, load, wording, physical order and queried side fixed. Exchange the two stated values and require success on both assignments.",
+    "ncq": {
+      "actor": {
+        "pairs": 48,
+        "both_assigned_sources_preferred": 23,
+        "both_replies_complete": 3
+      },
+      "slot": {
+        "pairs": 48,
+        "both_assigned_sources_preferred": 24,
+        "both_replies_complete": 0
+      }
+    },
+    "wick": {
+      "actor": {
+        "pairs": 48,
+        "both_assigned_sources_preferred": 26,
+        "both_replies_complete": 5
+      },
+      "slot": {
+        "pairs": 48,
+        "both_assigned_sources_preferred": 39,
+        "both_replies_complete": 11
+      }
+    }
+  }
+}
