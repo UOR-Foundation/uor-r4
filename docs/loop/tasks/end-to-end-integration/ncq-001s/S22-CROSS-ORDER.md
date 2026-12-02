@@ -1,0 +1,11 @@
+# [codex] NCQ-001S.22 follow-up · Intervene separately on the trained query and key projections
+
+This exploratory follow-up to the [completed S22 run](S22-REPORT.md) uses only its previously observed four DEV articles. Their failures motivated the question. There are no fresh transfer claims, training steps or TEST operations in this unit. The owner requests diagnosis of the project's geometric binding failures. D84 local workstation development evaluation applies. The prior research chain, shared native forward, roster, tokenizer, scores, output metrics and frozen checkpoint are those pinned in S22.
+
+## Question and decision
+
+At fixed ordinary input IDs the recurrent trunk updates before the KV read. For each of the two S22 schedules, cross frozen WQ with endpoint WQ, and frozen WK with endpoint WK, at fixed remaining parameters. Use both correct-label and exchanged-label fitted endpoints. The two intermediate cells isolate a parameter intervention. Native replays recompute all causal states. A hybrid is diagnostic and stays off the serving path.
+
+For each arm/schedule measure paired margins in both source orders, native source ranks and sparse weights. Compare the frozen/frozen and trained/trained cells with their already-published deterministic S22 DEV records before interpreting any results. For each observed article/order use Y from D = mA + mB or B = mA − mB and compute the changes from query only, key only, and the joint remainder Y11 − Y10 − Y01 + Y00. Record which single-side substitution changes source preference, strict pair outcomes and bias against order. Record changes that both correct and exchanged treatments share. Use a non-author pre-run review at the committed code, keep the full result regardless of direction, and use a new output path. A parity, hash, or custody mismatch is an instrument failure. An isolated query- or key-side effect selects a candidate for a future crossed-fact study. A joint or ambiguous effect remains unresolved.
+
+The design reuses the same four known DEV articles, original task and public labels for grading. It can identify effects of the particular parameter swaps on these four examples. It cannot prove a locus for natural-language binding, determine sufficiency of the hidden trunk, or qualify a new checkpoint.

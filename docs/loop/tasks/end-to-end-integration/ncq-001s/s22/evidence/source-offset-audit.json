@@ -1,0 +1,82 @@
+[
+  {
+    "seed": 41,
+    "arm": "disabled",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 4,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 41,
+    "arm": "exchanged",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 5,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 41,
+    "arm": "frozen",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 4,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 41,
+    "arm": "paired",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 5,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 41,
+    "arm": "s20",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 4,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 73,
+    "arm": "disabled",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 4,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 73,
+    "arm": "exchanged",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 5,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 73,
+    "arm": "frozen",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 4,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 73,
+    "arm": "paired",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 4,
+    "native_reciprocal_both_orders": 0
+  },
+  {
+    "seed": 73,
+    "arm": "s20",
+    "articles": 4,
+    "strictly_positive_sum_both_orders": 1,
+    "strictly_positive_sum_orders": 4,
+    "native_reciprocal_both_orders": 0
+  }
+]

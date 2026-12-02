@@ -1,0 +1,4361 @@
+{
+  "archive_parity": {
+    "endpoints": 6,
+    "grades": 96,
+    "pairs": 48
+  },
+  "dev_summaries": [
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "orders": 8,
+      "articles": 4,
+      "questions": 16,
+      "largest_absolute_effect": {
+        "D": {
+          "q": 1,
+          "k": 7,
+          "interaction": 0,
+          "tie": 0
+        },
+        "B": {
+          "q": 6,
+          "k": 2,
+          "interaction": 0,
+          "tie": 0
+        }
+      },
+      "cells": {
+        "00": {
+          "early_both": 8,
+          "late_both": 0,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 1,
+          "native_top8": 8,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 1,
+          "orders_changed_from_00": 0
+        },
+        "10": {
+          "early_both": 5,
+          "late_both": 0,
+          "reciprocal_orders": 2,
+          "exchanged_orders": 1,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 6,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 1,
+          "orders_changed_from_00": 3
+        },
+        "01": {
+          "early_both": 7,
+          "late_both": 1,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 11,
+          "full_top1": 0,
+          "positive_D": 5,
+          "orders_matching_11": 2,
+          "orders_changed_from_00": 1
+        },
+        "11": {
+          "early_both": 1,
+          "late_both": 7,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 5,
+          "full_top1": 0,
+          "positive_D": 5,
+          "orders_matching_11": 8,
+          "orders_changed_from_00": 7
+        }
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "orders": 8,
+      "articles": 4,
+      "questions": 16,
+      "largest_absolute_effect": {
+        "D": {
+          "q": 0,
+          "k": 8,
+          "interaction": 0,
+          "tie": 0
+        },
+        "B": {
+          "q": 6,
+          "k": 2,
+          "interaction": 0,
+          "tie": 0
+        }
+      },
+      "cells": {
+        "00": {
+          "early_both": 8,
+          "late_both": 0,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 1,
+          "native_top8": 8,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 1,
+          "orders_changed_from_00": 0
+        },
+        "10": {
+          "early_both": 5,
+          "late_both": 1,
+          "reciprocal_orders": 2,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 8,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 2,
+          "orders_changed_from_00": 3
+        },
+        "01": {
+          "early_both": 7,
+          "late_both": 1,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 11,
+          "full_top1": 0,
+          "positive_D": 5,
+          "orders_matching_11": 2,
+          "orders_changed_from_00": 1
+        },
+        "11": {
+          "early_both": 1,
+          "late_both": 7,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 4,
+          "full_top1": 0,
+          "positive_D": 5,
+          "orders_matching_11": 8,
+          "orders_changed_from_00": 7
+        }
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 41,
+      "orders": 8,
+      "articles": 4,
+      "questions": 16,
+      "largest_absolute_effect": {
+        "D": {
+          "q": 0,
+          "k": 8,
+          "interaction": 0,
+          "tie": 0
+        },
+        "B": {
+          "q": 6,
+          "k": 2,
+          "interaction": 0,
+          "tie": 0
+        }
+      },
+      "cells": {
+        "00": {
+          "early_both": 8,
+          "late_both": 0,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 1,
+          "native_top8": 8,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 1,
+          "orders_changed_from_00": 0
+        },
+        "10": {
+          "early_both": 5,
+          "late_both": 0,
+          "reciprocal_orders": 2,
+          "exchanged_orders": 1,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 5,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 1,
+          "orders_changed_from_00": 3
+        },
+        "01": {
+          "early_both": 6,
+          "late_both": 1,
+          "reciprocal_orders": 1,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 10,
+          "full_top1": 0,
+          "positive_D": 5,
+          "orders_matching_11": 2,
+          "orders_changed_from_00": 2
+        },
+        "11": {
+          "early_both": 1,
+          "late_both": 7,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 5,
+          "full_top1": 0,
+          "positive_D": 5,
+          "orders_matching_11": 8,
+          "orders_changed_from_00": 7
+        }
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "orders": 8,
+      "articles": 4,
+      "questions": 16,
+      "largest_absolute_effect": {
+        "D": {
+          "q": 0,
+          "k": 8,
+          "interaction": 0,
+          "tie": 0
+        },
+        "B": {
+          "q": 6,
+          "k": 2,
+          "interaction": 0,
+          "tie": 0
+        }
+      },
+      "cells": {
+        "00": {
+          "early_both": 8,
+          "late_both": 0,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 1,
+          "native_top8": 8,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 1,
+          "orders_changed_from_00": 0
+        },
+        "10": {
+          "early_both": 5,
+          "late_both": 1,
+          "reciprocal_orders": 2,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 8,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 2,
+          "orders_changed_from_00": 3
+        },
+        "01": {
+          "early_both": 7,
+          "late_both": 1,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 11,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 2,
+          "orders_changed_from_00": 1
+        },
+        "11": {
+          "early_both": 1,
+          "late_both": 7,
+          "reciprocal_orders": 0,
+          "exchanged_orders": 0,
+          "tied_orders": 0,
+          "reciprocal_articles": [],
+          "positive_mass": 0,
+          "native_top8": 4,
+          "full_top1": 0,
+          "positive_D": 4,
+          "orders_matching_11": 8,
+          "orders_changed_from_00": 7
+        }
+      }
+    }
+  ],
+  "label_agreement": [
+    {
+      "seed": 41,
+      "cell": "00",
+      "matched_questions": 16,
+      "questions": 16,
+      "matched_orders": 8,
+      "orders": 8
+    },
+    {
+      "seed": 41,
+      "cell": "10",
+      "matched_questions": 16,
+      "questions": 16,
+      "matched_orders": 8,
+      "orders": 8
+    },
+    {
+      "seed": 41,
+      "cell": "01",
+      "matched_questions": 15,
+      "questions": 16,
+      "matched_orders": 7,
+      "orders": 8
+    },
+    {
+      "seed": 41,
+      "cell": "11",
+      "matched_questions": 16,
+      "questions": 16,
+      "matched_orders": 8,
+      "orders": 8
+    },
+    {
+      "seed": 73,
+      "cell": "00",
+      "matched_questions": 16,
+      "questions": 16,
+      "matched_orders": 8,
+      "orders": 8
+    },
+    {
+      "seed": 73,
+      "cell": "10",
+      "matched_questions": 16,
+      "questions": 16,
+      "matched_orders": 8,
+      "orders": 8
+    },
+    {
+      "seed": 73,
+      "cell": "01",
+      "matched_questions": 16,
+      "questions": 16,
+      "matched_orders": 8,
+      "orders": 8
+    },
+    {
+      "seed": 73,
+      "cell": "11",
+      "matched_questions": 16,
+      "questions": 16,
+      "matched_orders": 8,
+      "orders": 8
+    }
+  ],
+  "per_article_order": [
+    {
+      "family": "paired",
+      "seed": 41,
+      "article": 4,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 32844,
+          "m_b": -37883,
+          "d": -5039,
+          "b": 70727,
+          "d_raw": -1321164939,
+          "b_raw": 18540873185,
+          "keys_sha": "fb2bca550302e23ff6a28b09d5d64331afe75b0f5decce5e5b39dad41e77ff6d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 5309,
+          "m_b": -10709,
+          "d": -5400,
+          "b": 16018,
+          "d_raw": -1415889452,
+          "b_raw": 4198940232,
+          "keys_sha": "fb2bca550302e23ff6a28b09d5d64331afe75b0f5decce5e5b39dad41e77ff6d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 14910,
+          "m_b": -21436,
+          "d": -6526,
+          "b": 36346,
+          "d_raw": -1710417342,
+          "b_raw": 9527831312,
+          "keys_sha": "73c4a0d9ea26778429a7a316c5410db2d905086d843608b4d27b5ff515e6ad27",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -10971,
+          "m_b": 4126,
+          "d": -6845,
+          "b": -15097,
+          "d_raw": -1794564943,
+          "b_raw": -3957448859,
+          "keys_sha": "73c4a0d9ea26778429a7a316c5410db2d905086d843608b4d27b5ff515e6ad27",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -361,
+        "k": -1487,
+        "interaction": 42,
+        "total": -1806
+      },
+      "B": {
+        "q": -54709,
+        "k": -34381,
+        "interaction": 3266,
+        "total": -85824
+      },
+      "D_raw": {
+        "q": -94724513,
+        "k": -389252403,
+        "interaction": 10576912,
+        "total": -473400004
+      },
+      "B_raw": {
+        "q": -14341932953,
+        "k": -9013041873,
+        "interaction": 856652782,
+        "total": -22498322044
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 41,
+      "article": 4,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -37961,
+          "m_b": 41568,
+          "d": 3607,
+          "b": -79529,
+          "d_raw": 945334104,
+          "b_raw": -20847993002,
+          "keys_sha": "31f04d773b722c9e10a4d85c0118e0b07f6d319bcf7c7e3eb669879f505fc957",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": -18389,
+          "m_b": 22512,
+          "d": 4123,
+          "b": -40901,
+          "d_raw": 1080965091,
+          "b_raw": -10721814335,
+          "keys_sha": "31f04d773b722c9e10a4d85c0118e0b07f6d319bcf7c7e3eb669879f505fc957",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": -20464,
+          "m_b": 25454,
+          "d": 4990,
+          "b": -45918,
+          "d_raw": 1308234178,
+          "b_raw": -12037415382,
+          "keys_sha": "6975a35057a5bdceca2865e490eb6f7707b17188d51af983660872c9cb6c70d0",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -2669,
+          "m_b": 8141,
+          "d": 5472,
+          "b": -10810,
+          "d_raw": 1434797968,
+          "b_raw": -2833692926,
+          "keys_sha": "6975a35057a5bdceca2865e490eb6f7707b17188d51af983660872c9cb6c70d0",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 516,
+        "k": 1383,
+        "interaction": -34,
+        "total": 1865
+      },
+      "B": {
+        "q": 38628,
+        "k": 33611,
+        "interaction": -3520,
+        "total": 68719
+      },
+      "D_raw": {
+        "q": 135630987,
+        "k": 362900074,
+        "interaction": -9067197,
+        "total": 489463864
+      },
+      "B_raw": {
+        "q": 10126178667,
+        "k": 8810577620,
+        "interaction": -922456211,
+        "total": 18014300076
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 41,
+      "article": 5,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 24935,
+          "m_b": -26893,
+          "d": -1958,
+          "b": 51828,
+          "d_raw": -513154443,
+          "b_raw": 13586356501,
+          "keys_sha": "90b4547d4e56ecbc7ab4acae9cbdbddc0562f6bb264cca80327c4d781964f9a0",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 5316,
+          "m_b": -7045,
+          "d": -1729,
+          "b": 12361,
+          "d_raw": -453337698,
+          "b_raw": 3239967626,
+          "keys_sha": "90b4547d4e56ecbc7ab4acae9cbdbddc0562f6bb264cca80327c4d781964f9a0",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 3022,
+          "m_b": -4393,
+          "d": -1371,
+          "b": 7415,
+          "d_raw": -359412634,
+          "b_raw": 1943917672,
+          "keys_sha": "8852d0c624656afb9156eaf68597cb640cd40b437296747e3885b148dce4c317",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -14421,
+          "m_b": 13242,
+          "d": -1179,
+          "b": -27663,
+          "d_raw": -308912792,
+          "b_raw": -7251634376,
+          "keys_sha": "8852d0c624656afb9156eaf68597cb640cd40b437296747e3885b148dce4c317",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 229,
+        "k": 587,
+        "interaction": -37,
+        "total": 779
+      },
+      "B": {
+        "q": -39467,
+        "k": -44413,
+        "interaction": 4389,
+        "total": -79491
+      },
+      "D_raw": {
+        "q": 59816745,
+        "k": 153741809,
+        "interaction": -9316903,
+        "total": 204241651
+      },
+      "B_raw": {
+        "q": -10346388875,
+        "k": -11642438829,
+        "interaction": 1150836827,
+        "total": -20837990877
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 41,
+      "article": 5,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -20904,
+          "m_b": 20231,
+          "d": -673,
+          "b": -41135,
+          "d_raw": -176536874,
+          "b_raw": -10783522242,
+          "keys_sha": "7930e3a482a15d569fb992a02d3169f5c7741def26c54d8a6c9ad2436a8df77c",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": -3618,
+          "m_b": 3038,
+          "d": -580,
+          "b": -6656,
+          "d_raw": -151828248,
+          "b_raw": -1744605466,
+          "keys_sha": "7930e3a482a15d569fb992a02d3169f5c7741def26c54d8a6c9ad2436a8df77c",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": -4173,
+          "m_b": 4232,
+          "d": 59,
+          "b": -8405,
+          "d_raw": 15523306,
+          "b_raw": -2203248780,
+          "keys_sha": "cd096fa85fe820aba81a6043c268b6f547c1716176651e413d09be717f8bd6c5",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": 11237,
+          "m_b": -11082,
+          "d": 155,
+          "b": 22319,
+          "d_raw": 40588149,
+          "b_raw": 5850945847,
+          "keys_sha": "cd096fa85fe820aba81a6043c268b6f547c1716176651e413d09be717f8bd6c5",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 93,
+        "k": 732,
+        "interaction": 3,
+        "total": 828
+      },
+      "B": {
+        "q": 34479,
+        "k": 32730,
+        "interaction": -3755,
+        "total": 63454
+      },
+      "D_raw": {
+        "q": 24708626,
+        "k": 192060180,
+        "interaction": 356217,
+        "total": 217125023
+      },
+      "B_raw": {
+        "q": 9038916776,
+        "k": 8580273462,
+        "interaction": -984722149,
+        "total": 16634468089
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 41,
+      "article": 6,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 38632,
+          "m_b": -32267,
+          "d": 6365,
+          "b": 70899,
+          "d_raw": 1668352391,
+          "b_raw": 18585863569,
+          "keys_sha": "af08d9072b82e29803d0be41fec0fa34688f69da60593e65e5660bc58274c3a9",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 1,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 14521,
+          "m_b": -8576,
+          "d": 5945,
+          "b": 23097,
+          "d_raw": 1558456725,
+          "b_raw": 6054721453,
+          "keys_sha": "af08d9072b82e29803d0be41fec0fa34688f69da60593e65e5660bc58274c3a9",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 18421,
+          "m_b": -10854,
+          "d": 7567,
+          "b": 29275,
+          "d_raw": 1983604206,
+          "b_raw": 7674335182,
+          "keys_sha": "3d48329ebffc6593f0cd93809754c92e8f88f25ed0e6c839da8eb936a7bcdc7b",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -3244,
+          "m_b": 10387,
+          "d": 7143,
+          "b": -13631,
+          "d_raw": 1872336366,
+          "b_raw": -3573504914,
+          "keys_sha": "3d48329ebffc6593f0cd93809754c92e8f88f25ed0e6c839da8eb936a7bcdc7b",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -420,
+        "k": 1202,
+        "interaction": -4,
+        "total": 778
+      },
+      "B": {
+        "q": -47802,
+        "k": -41624,
+        "interaction": 4896,
+        "total": -84530
+      },
+      "D_raw": {
+        "q": -109895666,
+        "k": 315251815,
+        "interaction": -1372174,
+        "total": 203983975
+      },
+      "B_raw": {
+        "q": -12531142116,
+        "k": -10911528387,
+        "interaction": 1283302020,
+        "total": -22159368483
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 41,
+      "article": 6,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -19343,
+          "m_b": 31265,
+          "d": 11922,
+          "b": -50608,
+          "d_raw": 3125227636,
+          "b_raw": -13266608036,
+          "keys_sha": "e9e39d2a34902308c10e0ba482366935a531ec283d38fc004225742d6fe1e71a",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 5058,
+          "m_b": 6951,
+          "d": 12009,
+          "b": -1893,
+          "d_raw": 3147786374,
+          "b_raw": -496280858,
+          "keys_sha": "e9e39d2a34902308c10e0ba482366935a531ec283d38fc004225742d6fe1e71a",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": true
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 1913,
+          "m_b": 10394,
+          "d": 12307,
+          "b": -8481,
+          "d_raw": 3226278986,
+          "b_raw": -2223468254,
+          "keys_sha": "2583fd6426df90067c30fb9b42c339785ea4ac2d4dc69010e13b59e0d17d28d2",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": true
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": 24239,
+          "m_b": -11880,
+          "d": 12359,
+          "b": 36119,
+          "d_raw": 3239899277,
+          "b_raw": 9468405089,
+          "keys_sha": "2583fd6426df90067c30fb9b42c339785ea4ac2d4dc69010e13b59e0d17d28d2",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 87,
+        "k": 385,
+        "interaction": -35,
+        "total": 437
+      },
+      "B": {
+        "q": 48715,
+        "k": 42127,
+        "interaction": -4115,
+        "total": 86727
+      },
+      "D_raw": {
+        "q": 22558738,
+        "k": 101051350,
+        "interaction": -8938447,
+        "total": 114671641
+      },
+      "B_raw": {
+        "q": 12770327178,
+        "k": 11043139782,
+        "interaction": -1078453835,
+        "total": 22735013125
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 41,
+      "article": 7,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 13145,
+          "m_b": -16834,
+          "d": -3689,
+          "b": 29979,
+          "d_raw": -967191151,
+          "b_raw": 7858859115,
+          "keys_sha": "a9291ce4968cb5631608e35465c5f35e4fd427a538347ac3c0d0eb115cfde772",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": -3215,
+          "m_b": -392,
+          "d": -3607,
+          "b": -2823,
+          "d_raw": -945743578,
+          "b_raw": -740103584,
+          "keys_sha": "a9291ce4968cb5631608e35465c5f35e4fd427a538347ac3c0d0eb115cfde772",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "exchanged",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 4516,
+          "m_b": -8694,
+          "d": -4178,
+          "b": 13210,
+          "d_raw": -1095070327,
+          "b_raw": 3462925833,
+          "keys_sha": "9ce6b70e48af3fc70ab1bf759e4b4ea1a3170a4586154d4852187a51b7af4c23",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -10950,
+          "m_b": 6833,
+          "d": -4117,
+          "b": -17783,
+          "d_raw": -1078864650,
+          "b_raw": -4661733884,
+          "keys_sha": "9ce6b70e48af3fc70ab1bf759e4b4ea1a3170a4586154d4852187a51b7af4c23",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 82,
+        "k": -489,
+        "interaction": -21,
+        "total": -428
+      },
+      "B": {
+        "q": -32802,
+        "k": -16769,
+        "interaction": 1809,
+        "total": -47762
+      },
+      "D_raw": {
+        "q": 21447573,
+        "k": -127879176,
+        "interaction": -5241896,
+        "total": -111673499
+      },
+      "B_raw": {
+        "q": -8598962699,
+        "k": -4395933282,
+        "interaction": 474302982,
+        "total": -12520592999
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 41,
+      "article": 7,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -12874,
+          "m_b": 17601,
+          "d": 4727,
+          "b": -30475,
+          "d_raw": 1239085621,
+          "b_raw": -7988807411,
+          "keys_sha": "bd952167c19fbc92f86a6c7e951b067776063e3f152dd805e317f80f5899b2cd",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 4013,
+          "m_b": 623,
+          "d": 4636,
+          "b": 3390,
+          "d_raw": 1215366376,
+          "b_raw": 888329346,
+          "keys_sha": "bd952167c19fbc92f86a6c7e951b067776063e3f152dd805e317f80f5899b2cd",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": true
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 8835,
+          "m_b": -4240,
+          "d": 4595,
+          "b": 13075,
+          "d_raw": 1204735834,
+          "b_raw": 3427673960,
+          "keys_sha": "962cdf6dcaaa0019a420483a3a5a8960924fbd46ae1eaad7c135cdebab5b9f46",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": 23201,
+          "m_b": -18639,
+          "d": 4562,
+          "b": 41840,
+          "d_raw": 1195888111,
+          "b_raw": 10967986825,
+          "keys_sha": "962cdf6dcaaa0019a420483a3a5a8960924fbd46ae1eaad7c135cdebab5b9f46",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -91,
+        "k": -132,
+        "interaction": 58,
+        "total": -165
+      },
+      "B": {
+        "q": 33865,
+        "k": 43550,
+        "interaction": -5100,
+        "total": 72315
+      },
+      "D_raw": {
+        "q": -23719245,
+        "k": -34349787,
+        "interaction": 14871522,
+        "total": -43197510
+      },
+      "B_raw": {
+        "q": 8877136757,
+        "k": 11416481371,
+        "interaction": -1336823892,
+        "total": 18956794236
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "article": 4,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 32844,
+          "m_b": -37883,
+          "d": -5039,
+          "b": 70727,
+          "d_raw": -1321164939,
+          "b_raw": 18540873185,
+          "keys_sha": "fb2bca550302e23ff6a28b09d5d64331afe75b0f5decce5e5b39dad41e77ff6d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 6519,
+          "m_b": -11625,
+          "d": -5106,
+          "b": 18144,
+          "d_raw": -1338331063,
+          "b_raw": 4756267003,
+          "keys_sha": "fb2bca550302e23ff6a28b09d5d64331afe75b0f5decce5e5b39dad41e77ff6d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 16045,
+          "m_b": -22569,
+          "d": -6524,
+          "b": 38614,
+          "d_raw": -1710186415,
+          "b_raw": 10122514781,
+          "keys_sha": "2e77916cc366782c98e395889711f994ef6e9b9e31cacb0b97b34cd1ac5bbfd4",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -8849,
+          "m_b": 2361,
+          "d": -6488,
+          "b": -11210,
+          "d_raw": -1700661965,
+          "b_raw": -2938634717,
+          "keys_sha": "2e77916cc366782c98e395889711f994ef6e9b9e31cacb0b97b34cd1ac5bbfd4",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -67,
+        "k": -1485,
+        "interaction": 103,
+        "total": -1449
+      },
+      "B": {
+        "q": -52583,
+        "k": -32113,
+        "interaction": 2759,
+        "total": -81937
+      },
+      "D_raw": {
+        "q": -17166124,
+        "k": -389021476,
+        "interaction": 26690574,
+        "total": -379497026
+      },
+      "B_raw": {
+        "q": -13784606182,
+        "k": -8418358404,
+        "interaction": 723456684,
+        "total": -21479507902
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "article": 4,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -37961,
+          "m_b": 41568,
+          "d": 3607,
+          "b": -79529,
+          "d_raw": 945334104,
+          "b_raw": -20847993002,
+          "keys_sha": "31f04d773b722c9e10a4d85c0118e0b07f6d319bcf7c7e3eb669879f505fc957",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": -19008,
+          "m_b": 23383,
+          "d": 4375,
+          "b": -42391,
+          "d_raw": 1146985986,
+          "b_raw": -11112649748,
+          "keys_sha": "31f04d773b722c9e10a4d85c0118e0b07f6d319bcf7c7e3eb669879f505fc957",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": -21159,
+          "m_b": 26230,
+          "d": 5071,
+          "b": -47389,
+          "d_raw": 1329545495,
+          "b_raw": -12422600057,
+          "keys_sha": "2b59441fd3447ceb63651b083a69ca0db111f40130bde31104fdeb65e54c2e3b",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -3718,
+          "m_b": 9460,
+          "d": 5742,
+          "b": -13178,
+          "d_raw": 1505023747,
+          "b_raw": -3454504545,
+          "keys_sha": "2b59441fd3447ceb63651b083a69ca0db111f40130bde31104fdeb65e54c2e3b",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 768,
+        "k": 1464,
+        "interaction": -97,
+        "total": 2135
+      },
+      "B": {
+        "q": 37138,
+        "k": 32140,
+        "interaction": -2927,
+        "total": 66351
+      },
+      "D_raw": {
+        "q": 201651882,
+        "k": 384211391,
+        "interaction": -26173630,
+        "total": 559689643
+      },
+      "B_raw": {
+        "q": 9735343254,
+        "k": 8425392945,
+        "interaction": -767247742,
+        "total": 17393488457
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "article": 5,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 24935,
+          "m_b": -26893,
+          "d": -1958,
+          "b": 51828,
+          "d_raw": -513154443,
+          "b_raw": 13586356501,
+          "keys_sha": "90b4547d4e56ecbc7ab4acae9cbdbddc0562f6bb264cca80327c4d781964f9a0",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 7038,
+          "m_b": -8605,
+          "d": -1567,
+          "b": 15643,
+          "d_raw": -410911017,
+          "b_raw": 4100812909,
+          "keys_sha": "90b4547d4e56ecbc7ab4acae9cbdbddc0562f6bb264cca80327c4d781964f9a0",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 4865,
+          "m_b": -6118,
+          "d": -1253,
+          "b": 10983,
+          "d_raw": -328429921,
+          "b_raw": 2879247615,
+          "keys_sha": "a23222abf492051969ead5d5358278e96481920aa0519804742ff11bef488945",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -11209,
+          "m_b": 10230,
+          "d": -979,
+          "b": -21439,
+          "d_raw": -256497468,
+          "b_raw": -5620169980,
+          "keys_sha": "a23222abf492051969ead5d5358278e96481920aa0519804742ff11bef488945",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 391,
+        "k": 705,
+        "interaction": -117,
+        "total": 979
+      },
+      "B": {
+        "q": -36185,
+        "k": -40845,
+        "interaction": 3763,
+        "total": -73267
+      },
+      "D_raw": {
+        "q": 102243426,
+        "k": 184724522,
+        "interaction": -30310973,
+        "total": 256656975
+      },
+      "B_raw": {
+        "q": -9485543592,
+        "k": -10707108886,
+        "interaction": 986125997,
+        "total": -19206526481
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "article": 5,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -20904,
+          "m_b": 20231,
+          "d": -673,
+          "b": -41135,
+          "d_raw": -176536874,
+          "b_raw": -10783522242,
+          "keys_sha": "7930e3a482a15d569fb992a02d3169f5c7741def26c54d8a6c9ad2436a8df77c",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": -4682,
+          "m_b": 3952,
+          "d": -730,
+          "b": -8634,
+          "d_raw": -191436247,
+          "b_raw": -2263437871,
+          "keys_sha": "7930e3a482a15d569fb992a02d3169f5c7741def26c54d8a6c9ad2436a8df77c",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": -4757,
+          "m_b": 5109,
+          "d": 352,
+          "b": -9866,
+          "d_raw": 92147659,
+          "b_raw": -2586378553,
+          "keys_sha": "ff76c1a0fa3e247c6595a6e14565ccf7572a135478093d40811adab2eee2dd9d",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": 10005,
+          "m_b": -9631,
+          "d": 374,
+          "b": 19636,
+          "d_raw": 98126532,
+          "b_raw": 5147543820,
+          "keys_sha": "ff76c1a0fa3e247c6595a6e14565ccf7572a135478093d40811adab2eee2dd9d",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -57,
+        "k": 1025,
+        "interaction": 79,
+        "total": 1047
+      },
+      "B": {
+        "q": 32501,
+        "k": 31269,
+        "interaction": -2999,
+        "total": 60771
+      },
+      "D_raw": {
+        "q": -14899373,
+        "k": 268684533,
+        "interaction": 20878246,
+        "total": 274663406
+      },
+      "B_raw": {
+        "q": 8520084371,
+        "k": 8197143689,
+        "interaction": -786161998,
+        "total": 15931066062
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "article": 6,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 38632,
+          "m_b": -32267,
+          "d": 6365,
+          "b": 70899,
+          "d_raw": 1668352391,
+          "b_raw": 18585863569,
+          "keys_sha": "af08d9072b82e29803d0be41fec0fa34688f69da60593e65e5660bc58274c3a9",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 1,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 15483,
+          "m_b": -9238,
+          "d": 6245,
+          "b": 24721,
+          "d_raw": 1637181625,
+          "b_raw": 6480582095,
+          "keys_sha": "af08d9072b82e29803d0be41fec0fa34688f69da60593e65e5660bc58274c3a9",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 19119,
+          "m_b": -11552,
+          "d": 7567,
+          "b": 30671,
+          "d_raw": 1983598505,
+          "b_raw": 8040299669,
+          "keys_sha": "d7dca3de0cf883c21cf6c5d2c8ed40b7cef43bb5aebf7d0219c120a99d3c0cc5",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -1983,
+          "m_b": 9425,
+          "d": 7442,
+          "b": -11408,
+          "d_raw": 1951071998,
+          "b_raw": -2990815188,
+          "keys_sha": "d7dca3de0cf883c21cf6c5d2c8ed40b7cef43bb5aebf7d0219c120a99d3c0cc5",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -120,
+        "k": 1202,
+        "interaction": -5,
+        "total": 1077
+      },
+      "B": {
+        "q": -46178,
+        "k": -40228,
+        "interaction": 4099,
+        "total": -82307
+      },
+      "D_raw": {
+        "q": -31170766,
+        "k": 315246114,
+        "interaction": -1355741,
+        "total": 282719607
+      },
+      "B_raw": {
+        "q": -12105281474,
+        "k": -10545563900,
+        "interaction": 1074166617,
+        "total": -21576678757
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "article": 6,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -19343,
+          "m_b": 31265,
+          "d": 11922,
+          "b": -50608,
+          "d_raw": 3125227636,
+          "b_raw": -13266608036,
+          "keys_sha": "e9e39d2a34902308c10e0ba482366935a531ec283d38fc004225742d6fe1e71a",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 3473,
+          "m_b": 8551,
+          "d": 12024,
+          "b": -5078,
+          "d_raw": 3151796768,
+          "b_raw": -1331222436,
+          "keys_sha": "e9e39d2a34902308c10e0ba482366935a531ec283d38fc004225742d6fe1e71a",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": true
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": -109,
+          "m_b": 12453,
+          "d": 12344,
+          "b": -12562,
+          "d_raw": 3235948571,
+          "b_raw": -3293004017,
+          "keys_sha": "7474861f136f858e3d29bb97e68669d2785dfbf899bd0167ae9d0ec861375612",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": 21132,
+          "m_b": -8717,
+          "d": 12415,
+          "b": 29849,
+          "d_raw": 3254528777,
+          "b_raw": 7824665859,
+          "keys_sha": "7474861f136f858e3d29bb97e68669d2785dfbf899bd0167ae9d0ec861375612",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 102,
+        "k": 422,
+        "interaction": -31,
+        "total": 493
+      },
+      "B": {
+        "q": 45530,
+        "k": 38046,
+        "interaction": -3119,
+        "total": 80457
+      },
+      "D_raw": {
+        "q": 26569132,
+        "k": 110720935,
+        "interaction": -7988926,
+        "total": 129301141
+      },
+      "B_raw": {
+        "q": 11935385600,
+        "k": 9973604019,
+        "interaction": -817715724,
+        "total": 21091273895
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "article": 7,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 13145,
+          "m_b": -16834,
+          "d": -3689,
+          "b": 29979,
+          "d_raw": -967191151,
+          "b_raw": 7858859115,
+          "keys_sha": "a9291ce4968cb5631608e35465c5f35e4fd427a538347ac3c0d0eb115cfde772",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": -1254,
+          "m_b": -2414,
+          "d": -3668,
+          "b": 1160,
+          "d_raw": -961641254,
+          "b_raw": 304065628,
+          "keys_sha": "a9291ce4968cb5631608e35465c5f35e4fd427a538347ac3c0d0eb115cfde772",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "exchanged",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 5062,
+          "m_b": -8952,
+          "d": -3890,
+          "b": 14014,
+          "d_raw": -1019561547,
+          "b_raw": 3673557973,
+          "keys_sha": "5df1c6a7d662d9e2ecb296e3ed84cdbcbe32d9e1eebee0f43c4e8de9fa465242",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -8610,
+          "m_b": 4734,
+          "d": -3876,
+          "b": -13344,
+          "d_raw": -1016181675,
+          "b_raw": -3498014189,
+          "keys_sha": "5df1c6a7d662d9e2ecb296e3ed84cdbcbe32d9e1eebee0f43c4e8de9fa465242",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 21,
+        "k": -201,
+        "interaction": -7,
+        "total": -187
+      },
+      "B": {
+        "q": -28819,
+        "k": -15965,
+        "interaction": 1461,
+        "total": -43323
+      },
+      "D_raw": {
+        "q": 5549897,
+        "k": -52370396,
+        "interaction": -2170025,
+        "total": -48990524
+      },
+      "B_raw": {
+        "q": -7554793487,
+        "k": -4185301142,
+        "interaction": 383221325,
+        "total": -11356873304
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 41,
+      "article": 7,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -12874,
+          "m_b": 17601,
+          "d": 4727,
+          "b": -30475,
+          "d_raw": 1239085621,
+          "b_raw": -7988807411,
+          "keys_sha": "bd952167c19fbc92f86a6c7e951b067776063e3f152dd805e317f80f5899b2cd",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 2421,
+          "m_b": 2392,
+          "d": 4813,
+          "b": 29,
+          "d_raw": 1261459734,
+          "b_raw": 7541192,
+          "keys_sha": "bd952167c19fbc92f86a6c7e951b067776063e3f152dd805e317f80f5899b2cd",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": true
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 7318,
+          "m_b": -2513,
+          "d": 4805,
+          "b": 9831,
+          "d_raw": 1259579716,
+          "b_raw": 2577206818,
+          "keys_sha": "d6be7cf75f456e594b2fb277a0a1011e219c20ce6e3d02523659ea824fa59b25",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": 20409,
+          "m_b": -15491,
+          "d": 4918,
+          "b": 35900,
+          "d_raw": 1289168333,
+          "b_raw": 9410870473,
+          "keys_sha": "d6be7cf75f456e594b2fb277a0a1011e219c20ce6e3d02523659ea824fa59b25",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 86,
+        "k": 78,
+        "interaction": 27,
+        "total": 191
+      },
+      "B": {
+        "q": 30504,
+        "k": 40306,
+        "interaction": -4435,
+        "total": 66375
+      },
+      "D_raw": {
+        "q": 22374113,
+        "k": 20494095,
+        "interaction": 7214504,
+        "total": 50082712
+      },
+      "B_raw": {
+        "q": 7996348603,
+        "k": 10566014229,
+        "interaction": -1162684948,
+        "total": 17399677884
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "article": 4,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 32844,
+          "m_b": -37883,
+          "d": -5039,
+          "b": 70727,
+          "d_raw": -1321164939,
+          "b_raw": 18540873185,
+          "keys_sha": "fb2bca550302e23ff6a28b09d5d64331afe75b0f5decce5e5b39dad41e77ff6d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 5970,
+          "m_b": -11083,
+          "d": -5113,
+          "b": 17053,
+          "d_raw": -1340261702,
+          "b_raw": 4470423870,
+          "keys_sha": "fb2bca550302e23ff6a28b09d5d64331afe75b0f5decce5e5b39dad41e77ff6d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 15747,
+          "m_b": -21432,
+          "d": -5685,
+          "b": 37179,
+          "d_raw": -1490410985,
+          "b_raw": 9746219199,
+          "keys_sha": "36debfbd3ffa164d0d85c9a8bb3b4431251b57643e24d6bd2e6f8d68149d42ea",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -9576,
+          "m_b": 3835,
+          "d": -5741,
+          "b": -13411,
+          "d_raw": -1505122614,
+          "b_raw": -3515586746,
+          "keys_sha": "36debfbd3ffa164d0d85c9a8bb3b4431251b57643e24d6bd2e6f8d68149d42ea",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -74,
+        "k": -646,
+        "interaction": 18,
+        "total": -702
+      },
+      "B": {
+        "q": -53674,
+        "k": -33548,
+        "interaction": 3084,
+        "total": -84138
+      },
+      "D_raw": {
+        "q": -19096763,
+        "k": -169246046,
+        "interaction": 4385134,
+        "total": -183957675
+      },
+      "B_raw": {
+        "q": -14070449315,
+        "k": -8794653986,
+        "interaction": 808643370,
+        "total": -22056459931
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "article": 4,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -37961,
+          "m_b": 41568,
+          "d": 3607,
+          "b": -79529,
+          "d_raw": 945334104,
+          "b_raw": -20847993002,
+          "keys_sha": "31f04d773b722c9e10a4d85c0118e0b07f6d319bcf7c7e3eb669879f505fc957",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": -20644,
+          "m_b": 24217,
+          "d": 3573,
+          "b": -44861,
+          "d_raw": 936534649,
+          "b_raw": -11760040555,
+          "keys_sha": "31f04d773b722c9e10a4d85c0118e0b07f6d319bcf7c7e3eb669879f505fc957",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": -21685,
+          "m_b": 26199,
+          "d": 4514,
+          "b": -47884,
+          "d_raw": 1183169704,
+          "b_raw": -12552679390,
+          "keys_sha": "09749ce24a3be0b8f5050eabf27e85e57ceccc9534dd88de7016f21924800be2",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -6084,
+          "m_b": 10567,
+          "d": 4483,
+          "b": -16651,
+          "d_raw": 1175062668,
+          "b_raw": -4364837854,
+          "keys_sha": "09749ce24a3be0b8f5050eabf27e85e57ceccc9534dd88de7016f21924800be2",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -34,
+        "k": 907,
+        "interaction": 3,
+        "total": 876
+      },
+      "B": {
+        "q": 34668,
+        "k": 31645,
+        "interaction": -3435,
+        "total": 62878
+      },
+      "D_raw": {
+        "q": -8799455,
+        "k": 237835600,
+        "interaction": 692419,
+        "total": 229728564
+      },
+      "B_raw": {
+        "q": 9087952447,
+        "k": 8295313612,
+        "interaction": -900110911,
+        "total": 16483155148
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "article": 5,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 24935,
+          "m_b": -26893,
+          "d": -1958,
+          "b": 51828,
+          "d_raw": -513154443,
+          "b_raw": 13586356501,
+          "keys_sha": "90b4547d4e56ecbc7ab4acae9cbdbddc0562f6bb264cca80327c4d781964f9a0",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 7760,
+          "m_b": -10001,
+          "d": -2241,
+          "b": 17761,
+          "d_raw": -587446596,
+          "b_raw": 4655842108,
+          "keys_sha": "90b4547d4e56ecbc7ab4acae9cbdbddc0562f6bb264cca80327c4d781964f9a0",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 6703,
+          "m_b": -8221,
+          "d": -1518,
+          "b": 14924,
+          "d_raw": -398182776,
+          "b_raw": 3912305062,
+          "keys_sha": "020a63cd4ba455a5fc16f0657817caa08d0310228963963d0218ac9a440f2408",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -8645,
+          "m_b": 6850,
+          "d": -1795,
+          "b": -15495,
+          "d_raw": -470519375,
+          "b_raw": -4062161541,
+          "keys_sha": "020a63cd4ba455a5fc16f0657817caa08d0310228963963d0218ac9a440f2408",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -283,
+        "k": 440,
+        "interaction": 6,
+        "total": 163
+      },
+      "B": {
+        "q": -34067,
+        "k": -36904,
+        "interaction": 3648,
+        "total": -67323
+      },
+      "D_raw": {
+        "q": -74292153,
+        "k": 114971667,
+        "interaction": 1955554,
+        "total": 42635068
+      },
+      "B_raw": {
+        "q": -8930514393,
+        "k": -9674051439,
+        "interaction": 956047790,
+        "total": -17648518042
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "article": 5,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -20904,
+          "m_b": 20231,
+          "d": -673,
+          "b": -41135,
+          "d_raw": -176536874,
+          "b_raw": -10783522242,
+          "keys_sha": "7930e3a482a15d569fb992a02d3169f5c7741def26c54d8a6c9ad2436a8df77c",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": -5249,
+          "m_b": 4530,
+          "d": -719,
+          "b": -9779,
+          "d_raw": -188585820,
+          "b_raw": -2563293408,
+          "keys_sha": "7930e3a482a15d569fb992a02d3169f5c7741def26c54d8a6c9ad2436a8df77c",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": -5602,
+          "m_b": 5394,
+          "d": -208,
+          "b": -10996,
+          "d_raw": -54344033,
+          "b_raw": -2882199675,
+          "keys_sha": "f66c88c3a59b75ce46e3eacc0942389ba6d3faced6ac17392c75ee17a19a5230",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": 8469,
+          "m_b": -8760,
+          "d": -291,
+          "b": 17229,
+          "d_raw": -76222342,
+          "b_raw": 4516295106,
+          "keys_sha": "f66c88c3a59b75ce46e3eacc0942389ba6d3faced6ac17392c75ee17a19a5230",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -46,
+        "k": 465,
+        "interaction": -37,
+        "total": 382
+      },
+      "B": {
+        "q": 31356,
+        "k": 30139,
+        "interaction": -3131,
+        "total": 58364
+      },
+      "D_raw": {
+        "q": -12048946,
+        "k": 122192841,
+        "interaction": -9829363,
+        "total": 100314532
+      },
+      "B_raw": {
+        "q": 8220228834,
+        "k": 7901322567,
+        "interaction": -821734053,
+        "total": 15299817348
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "article": 6,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 38632,
+          "m_b": -32267,
+          "d": 6365,
+          "b": 70899,
+          "d_raw": 1668352391,
+          "b_raw": 18585863569,
+          "keys_sha": "af08d9072b82e29803d0be41fec0fa34688f69da60593e65e5660bc58274c3a9",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 1,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 11733,
+          "m_b": -5655,
+          "d": 6078,
+          "b": 17388,
+          "d_raw": 1593170962,
+          "b_raw": 4558077030,
+          "keys_sha": "af08d9072b82e29803d0be41fec0fa34688f69da60593e65e5660bc58274c3a9",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 18360,
+          "m_b": -11196,
+          "d": 7164,
+          "b": 29556,
+          "d_raw": 1878045369,
+          "b_raw": 7747943067,
+          "keys_sha": "c4b60ff570650280b1d495c8a80d492017af964356ece62aec33216728b2cfad",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -6374,
+          "m_b": 13241,
+          "d": 6867,
+          "b": -19615,
+          "d_raw": 1800092002,
+          "b_raw": -5141851784,
+          "keys_sha": "c4b60ff570650280b1d495c8a80d492017af964356ece62aec33216728b2cfad",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -287,
+        "k": 799,
+        "interaction": -10,
+        "total": 502
+      },
+      "B": {
+        "q": -53511,
+        "k": -41343,
+        "interaction": 4340,
+        "total": -90514
+      },
+      "D_raw": {
+        "q": -75181429,
+        "k": 209692978,
+        "interaction": -2771938,
+        "total": 131739611
+      },
+      "B_raw": {
+        "q": -14027786539,
+        "k": -10837920502,
+        "interaction": 1137991688,
+        "total": -23727715353
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "article": 6,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -19343,
+          "m_b": 31265,
+          "d": 11922,
+          "b": -50608,
+          "d_raw": 3125227636,
+          "b_raw": -13266608036,
+          "keys_sha": "e9e39d2a34902308c10e0ba482366935a531ec283d38fc004225742d6fe1e71a",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 2749,
+          "m_b": 9540,
+          "d": 12289,
+          "b": -6791,
+          "d_raw": 3221626811,
+          "b_raw": -1780196747,
+          "keys_sha": "e9e39d2a34902308c10e0ba482366935a531ec283d38fc004225742d6fe1e71a",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": true
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": -700,
+          "m_b": 13119,
+          "d": 12419,
+          "b": -13819,
+          "d_raw": 3255675006,
+          "b_raw": -3622663874,
+          "keys_sha": "7e67d71b981be07f67bce70763d225b29c5f97dc40ca0032ea7ba8cfd576fe15",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": 19583,
+          "m_b": -6832,
+          "d": 12751,
+          "b": 26415,
+          "d_raw": 3342839414,
+          "b_raw": 6924565326,
+          "keys_sha": "7e67d71b981be07f67bce70763d225b29c5f97dc40ca0032ea7ba8cfd576fe15",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 367,
+        "k": 497,
+        "interaction": -35,
+        "total": 829
+      },
+      "B": {
+        "q": 43817,
+        "k": 36789,
+        "interaction": -3583,
+        "total": 77023
+      },
+      "D_raw": {
+        "q": 96399175,
+        "k": 130447370,
+        "interaction": -9234767,
+        "total": 217611778
+      },
+      "B_raw": {
+        "q": 11486411289,
+        "k": 9643944162,
+        "interaction": -939182089,
+        "total": 20191173362
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "article": 7,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 13145,
+          "m_b": -16834,
+          "d": -3689,
+          "b": 29979,
+          "d_raw": -967191151,
+          "b_raw": 7858859115,
+          "keys_sha": "a9291ce4968cb5631608e35465c5f35e4fd427a538347ac3c0d0eb115cfde772",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": -7406,
+          "m_b": 3877,
+          "d": -3529,
+          "b": -11283,
+          "d_raw": -925229485,
+          "b_raw": -2957760243,
+          "keys_sha": "a9291ce4968cb5631608e35465c5f35e4fd427a538347ac3c0d0eb115cfde772",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 5841,
+          "m_b": -10023,
+          "d": -4182,
+          "b": 15864,
+          "d_raw": -1096498867,
+          "b_raw": 4158649189,
+          "keys_sha": "31fbacfa51d8bf07e740218da1ed0cd5cb3c427456e26c676b77bab9932eae05",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": -13920,
+          "m_b": 9890,
+          "d": -4030,
+          "b": -23810,
+          "d_raw": -1056665150,
+          "b_raw": -6241677970,
+          "keys_sha": "31fbacfa51d8bf07e740218da1ed0cd5cb3c427456e26c676b77bab9932eae05",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 160,
+        "k": -493,
+        "interaction": -8,
+        "total": -341
+      },
+      "B": {
+        "q": -41262,
+        "k": -14115,
+        "interaction": 1588,
+        "total": -53789
+      },
+      "D_raw": {
+        "q": 41961666,
+        "k": -129307716,
+        "interaction": -2127949,
+        "total": -89473999
+      },
+      "B_raw": {
+        "q": -10816619358,
+        "k": -3700209926,
+        "interaction": 416292199,
+        "total": -14100537085
+      }
+    },
+    {
+      "family": "paired",
+      "seed": 73,
+      "article": 7,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -12874,
+          "m_b": 17601,
+          "d": 4727,
+          "b": -30475,
+          "d_raw": 1239085621,
+          "b_raw": -7988807411,
+          "keys_sha": "bd952167c19fbc92f86a6c7e951b067776063e3f152dd805e317f80f5899b2cd",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "paired-q",
+          "m_a": 90,
+          "m_b": 4566,
+          "d": 4656,
+          "b": -4476,
+          "d_raw": 1220429313,
+          "b_raw": -1173465495,
+          "keys_sha": "bd952167c19fbc92f86a6c7e951b067776063e3f152dd805e317f80f5899b2cd",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": true
+        },
+        "01": {
+          "arm": "paired-k",
+          "m_a": 7329,
+          "m_b": -2701,
+          "d": 4628,
+          "b": 10030,
+          "d_raw": 1213309103,
+          "b_raw": 2629354421,
+          "keys_sha": "ad441467066e6fc44ee41539d0566926f755863cbfd5b26701213282248c81e7",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "paired",
+          "m_a": 18080,
+          "m_b": -13498,
+          "d": 4582,
+          "b": 31578,
+          "d_raw": 1201164160,
+          "b_raw": 8277963354,
+          "keys_sha": "ad441467066e6fc44ee41539d0566926f755863cbfd5b26701213282248c81e7",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -71,
+        "k": -99,
+        "interaction": 25,
+        "total": -145
+      },
+      "B": {
+        "q": 25999,
+        "k": 40505,
+        "interaction": -4451,
+        "total": 62053
+      },
+      "D_raw": {
+        "q": -18656308,
+        "k": -25776518,
+        "interaction": 6511365,
+        "total": -37921461
+      },
+      "B_raw": {
+        "q": 6815341916,
+        "k": 10618161832,
+        "interaction": -1166732983,
+        "total": 16266770765
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "article": 4,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 32844,
+          "m_b": -37883,
+          "d": -5039,
+          "b": 70727,
+          "d_raw": -1321164939,
+          "b_raw": 18540873185,
+          "keys_sha": "fb2bca550302e23ff6a28b09d5d64331afe75b0f5decce5e5b39dad41e77ff6d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 5812,
+          "m_b": -10656,
+          "d": -4844,
+          "b": 16468,
+          "d_raw": -1269886609,
+          "b_raw": 4316956305,
+          "keys_sha": "fb2bca550302e23ff6a28b09d5d64331afe75b0f5decce5e5b39dad41e77ff6d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 15554,
+          "m_b": -21177,
+          "d": -5623,
+          "b": 36731,
+          "d_raw": -1473923880,
+          "b_raw": 9628736726,
+          "keys_sha": "60541bf0e86d29d4bbcdd81c0464fbcaae26d85ffb2112fa996cafb915b08546",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -10137,
+          "m_b": 4773,
+          "d": -5364,
+          "b": -14910,
+          "d_raw": -1405990028,
+          "b_raw": -3908650968,
+          "keys_sha": "60541bf0e86d29d4bbcdd81c0464fbcaae26d85ffb2112fa996cafb915b08546",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 195,
+        "k": -584,
+        "interaction": 64,
+        "total": -325
+      },
+      "B": {
+        "q": -54259,
+        "k": -33996,
+        "interaction": 2618,
+        "total": -85637
+      },
+      "D_raw": {
+        "q": 51278330,
+        "k": -152758941,
+        "interaction": 16655522,
+        "total": -84825089
+      },
+      "B_raw": {
+        "q": -14223916880,
+        "k": -8912136459,
+        "interaction": 686529186,
+        "total": -22449524153
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "article": 4,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -37961,
+          "m_b": 41568,
+          "d": 3607,
+          "b": -79529,
+          "d_raw": 945334104,
+          "b_raw": -20847993002,
+          "keys_sha": "31f04d773b722c9e10a4d85c0118e0b07f6d319bcf7c7e3eb669879f505fc957",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": -20501,
+          "m_b": 24478,
+          "d": 3977,
+          "b": -44979,
+          "d_raw": 1042697260,
+          "b_raw": -11790642464,
+          "keys_sha": "31f04d773b722c9e10a4d85c0118e0b07f6d319bcf7c7e3eb669879f505fc957",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": -21617,
+          "m_b": 26539,
+          "d": 4922,
+          "b": -48156,
+          "d_raw": 1290010514,
+          "b_raw": -12623897438,
+          "keys_sha": "cf6d1c4529aeb2b5f5c9497af10569e70ee0186fb9aa7c716c7f999ed119e3de",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -5741,
+          "m_b": 10967,
+          "d": 5226,
+          "b": -16708,
+          "d_raw": 1370253435,
+          "b_raw": -4380096503,
+          "keys_sha": "cf6d1c4529aeb2b5f5c9497af10569e70ee0186fb9aa7c716c7f999ed119e3de",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 370,
+        "k": 1315,
+        "interaction": -66,
+        "total": 1619
+      },
+      "B": {
+        "q": 34550,
+        "k": 31373,
+        "interaction": -3102,
+        "total": 62821
+      },
+      "D_raw": {
+        "q": 97363156,
+        "k": 344676410,
+        "interaction": -17120235,
+        "total": 424919331
+      },
+      "B_raw": {
+        "q": 9057350538,
+        "k": 8224095564,
+        "interaction": -813549603,
+        "total": 16467896499
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "article": 5,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 24935,
+          "m_b": -26893,
+          "d": -1958,
+          "b": 51828,
+          "d_raw": -513154443,
+          "b_raw": 13586356501,
+          "keys_sha": "90b4547d4e56ecbc7ab4acae9cbdbddc0562f6bb264cca80327c4d781964f9a0",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 8180,
+          "m_b": -10207,
+          "d": -2027,
+          "b": 18387,
+          "d_raw": -531346208,
+          "b_raw": 4819952674,
+          "keys_sha": "90b4547d4e56ecbc7ab4acae9cbdbddc0562f6bb264cca80327c4d781964f9a0",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 6305,
+          "m_b": -7850,
+          "d": -1545,
+          "b": 14155,
+          "d_raw": -404860884,
+          "b_raw": 3710779830,
+          "keys_sha": "10ea579dc6b6260b20ae38691e7f9c204a961f92b75a94de9798db6eef645c28",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -8889,
+          "m_b": 7214,
+          "d": -1675,
+          "b": -16103,
+          "d_raw": -439090310,
+          "b_raw": -4220916672,
+          "keys_sha": "10ea579dc6b6260b20ae38691e7f9c204a961f92b75a94de9798db6eef645c28",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -69,
+        "k": 413,
+        "interaction": -61,
+        "total": 283
+      },
+      "B": {
+        "q": -33441,
+        "k": -37673,
+        "interaction": 3183,
+        "total": -67931
+      },
+      "D_raw": {
+        "q": -18191765,
+        "k": 108293559,
+        "interaction": -16037661,
+        "total": 74064133
+      },
+      "B_raw": {
+        "q": -8766403827,
+        "k": -9875576671,
+        "interaction": 834707325,
+        "total": -17807273173
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "article": 5,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -20904,
+          "m_b": 20231,
+          "d": -673,
+          "b": -41135,
+          "d_raw": -176536874,
+          "b_raw": -10783522242,
+          "keys_sha": "7930e3a482a15d569fb992a02d3169f5c7741def26c54d8a6c9ad2436a8df77c",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": -4531,
+          "m_b": 3906,
+          "d": -625,
+          "b": -8437,
+          "d_raw": -163902306,
+          "b_raw": -2211623814,
+          "keys_sha": "7930e3a482a15d569fb992a02d3169f5c7741def26c54d8a6c9ad2436a8df77c",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": -5901,
+          "m_b": 5986,
+          "d": 85,
+          "b": -11887,
+          "d_raw": 22134177,
+          "b_raw": -3116306515,
+          "keys_sha": "edf0620acd9ea558b2e29b453d93b9e218c373d302a0db2db36eb1c9d8d3e231",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": 8969,
+          "m_b": -8806,
+          "d": 163,
+          "b": 17775,
+          "d_raw": 42794286,
+          "b_raw": 4659649400,
+          "keys_sha": "edf0620acd9ea558b2e29b453d93b9e218c373d302a0db2db36eb1c9d8d3e231",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 48,
+        "k": 758,
+        "interaction": 30,
+        "total": 836
+      },
+      "B": {
+        "q": 32698,
+        "k": 29248,
+        "interaction": -3036,
+        "total": 58910
+      },
+      "D_raw": {
+        "q": 12634568,
+        "k": 198671051,
+        "interaction": 8025541,
+        "total": 219331160
+      },
+      "B_raw": {
+        "q": 8571898428,
+        "k": 7667215727,
+        "interaction": -795942513,
+        "total": 15443171642
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "article": 6,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 38632,
+          "m_b": -32267,
+          "d": 6365,
+          "b": 70899,
+          "d_raw": 1668352391,
+          "b_raw": 18585863569,
+          "keys_sha": "af08d9072b82e29803d0be41fec0fa34688f69da60593e65e5660bc58274c3a9",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 1,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 12203,
+          "m_b": -6074,
+          "d": 6129,
+          "b": 18277,
+          "d_raw": 1606849154,
+          "b_raw": 4791097018,
+          "keys_sha": "af08d9072b82e29803d0be41fec0fa34688f69da60593e65e5660bc58274c3a9",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 18668,
+          "m_b": -11596,
+          "d": 7072,
+          "b": 30264,
+          "d_raw": 1853932990,
+          "b_raw": 7933374950,
+          "keys_sha": "61b8d1993dc8c31e430f0570d60e96fcc773b89baea033b64927a0d550cb4339",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -5861,
+          "m_b": 12694,
+          "d": 6833,
+          "b": -18555,
+          "d_raw": 1791240203,
+          "b_raw": -4863975853,
+          "keys_sha": "61b8d1993dc8c31e430f0570d60e96fcc773b89baea033b64927a0d550cb4339",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": -236,
+        "k": 707,
+        "interaction": -3,
+        "total": 468
+      },
+      "B": {
+        "q": -52622,
+        "k": -40635,
+        "interaction": 3803,
+        "total": -89454
+      },
+      "D_raw": {
+        "q": -61503237,
+        "k": 185580599,
+        "interaction": -1189550,
+        "total": 122887812
+      },
+      "B_raw": {
+        "q": -13794766551,
+        "k": -10652488619,
+        "interaction": 997415748,
+        "total": -23449839422
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "article": 6,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -19343,
+          "m_b": 31265,
+          "d": 11922,
+          "b": -50608,
+          "d_raw": 3125227636,
+          "b_raw": -13266608036,
+          "keys_sha": "e9e39d2a34902308c10e0ba482366935a531ec283d38fc004225742d6fe1e71a",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 3206,
+          "m_b": 9181,
+          "d": 12387,
+          "b": -5975,
+          "d_raw": 3247343256,
+          "b_raw": -1566362476,
+          "keys_sha": "e9e39d2a34902308c10e0ba482366935a531ec283d38fc004225742d6fe1e71a",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": true
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": -748,
+          "m_b": 13201,
+          "d": 12453,
+          "b": -13949,
+          "d_raw": 3264156238,
+          "b_raw": -3656698556,
+          "keys_sha": "9a454bc351eaf635d1811261cdafca798489615197e8b49dc3030a8f795a528d",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": 20135,
+          "m_b": -7239,
+          "d": 12896,
+          "b": 27374,
+          "d_raw": 3380523741,
+          "b_raw": 7175966523,
+          "keys_sha": "9a454bc351eaf635d1811261cdafca798489615197e8b49dc3030a8f795a528d",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 465,
+        "k": 531,
+        "interaction": -22,
+        "total": 974
+      },
+      "B": {
+        "q": 44633,
+        "k": 36659,
+        "interaction": -3310,
+        "total": 77982
+      },
+      "D_raw": {
+        "q": 122115620,
+        "k": 138928602,
+        "interaction": -5748117,
+        "total": 255296105
+      },
+      "B_raw": {
+        "q": 11700245560,
+        "k": 9609909480,
+        "interaction": -867580481,
+        "total": 20442574559
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "article": 7,
+      "reversed": false,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": 13145,
+          "m_b": -16834,
+          "d": -3689,
+          "b": 29979,
+          "d_raw": -967191151,
+          "b_raw": 7858859115,
+          "keys_sha": "a9291ce4968cb5631608e35465c5f35e4fd427a538347ac3c0d0eb115cfde772",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": -7468,
+          "m_b": 3943,
+          "d": -3525,
+          "b": -11411,
+          "d_raw": -924071199,
+          "b_raw": -2991269331,
+          "keys_sha": "a9291ce4968cb5631608e35465c5f35e4fd427a538347ac3c0d0eb115cfde772",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 6120,
+          "m_b": -10201,
+          "d": -4081,
+          "b": 16321,
+          "d_raw": -1069725232,
+          "b_raw": 4278602450,
+          "keys_sha": "055948e58238e8e93614d1629c166744c7aed3dabddb00bdd533e94bc0cd679d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": -13932,
+          "m_b": 10018,
+          "d": -3914,
+          "b": -23950,
+          "d_raw": -1026130024,
+          "b_raw": -6278533982,
+          "keys_sha": "055948e58238e8e93614d1629c166744c7aed3dabddb00bdd533e94bc0cd679d",
+          "addresses": [
+            8,
+            15
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 164,
+        "k": -392,
+        "interaction": 3,
+        "total": -225
+      },
+      "B": {
+        "q": -41390,
+        "k": -13658,
+        "interaction": 1119,
+        "total": -53929
+      },
+      "D_raw": {
+        "q": 43119952,
+        "k": -102534081,
+        "interaction": 475256,
+        "total": -58938873
+      },
+      "B_raw": {
+        "q": -10850128446,
+        "k": -3580256665,
+        "interaction": 292992014,
+        "total": -14137393097
+      }
+    },
+    {
+      "family": "exchanged",
+      "seed": 73,
+      "article": 7,
+      "reversed": true,
+      "cells": {
+        "00": {
+          "arm": "frozen",
+          "m_a": -12874,
+          "m_b": 17601,
+          "d": 4727,
+          "b": -30475,
+          "d_raw": 1239085621,
+          "b_raw": -7988807411,
+          "keys_sha": "bd952167c19fbc92f86a6c7e951b067776063e3f152dd805e317f80f5899b2cd",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "early",
+            "early"
+          ],
+          "pair_choice": "early",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": false
+        },
+        "10": {
+          "arm": "exchanged-q",
+          "m_a": 216,
+          "m_b": 4522,
+          "d": 4738,
+          "b": -4306,
+          "d_raw": 1241996778,
+          "b_raw": -1128915226,
+          "keys_sha": "bd952167c19fbc92f86a6c7e951b067776063e3f152dd805e317f80f5899b2cd",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "early"
+          ],
+          "pair_choice": "reciprocal",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 1,
+          "strict": true
+        },
+        "01": {
+          "arm": "exchanged-k",
+          "m_a": 7330,
+          "m_b": -2472,
+          "d": 4858,
+          "b": 9802,
+          "d_raw": 1273435372,
+          "b_raw": 2569604654,
+          "keys_sha": "d1f29dba304aa759a76a0123bd0dbb4e727933e50f63d86245c31e942624b21e",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 2,
+          "strict": false
+        },
+        "11": {
+          "arm": "exchanged",
+          "m_a": 18354,
+          "m_b": -13473,
+          "d": 4881,
+          "b": 31827,
+          "d_raw": 1279708409,
+          "b_raw": 8343572675,
+          "keys_sha": "d1f29dba304aa759a76a0123bd0dbb4e727933e50f63d86245c31e942624b21e",
+          "addresses": [
+            15,
+            8
+          ],
+          "choices": [
+            "late",
+            "late"
+          ],
+          "pair_choice": "late",
+          "positive_mass": 0,
+          "full_top1": 0,
+          "native_top8": 0,
+          "strict": false
+        }
+      },
+      "D": {
+        "q": 11,
+        "k": 131,
+        "interaction": 12,
+        "total": 154
+      },
+      "B": {
+        "q": 26169,
+        "k": 40277,
+        "interaction": -4144,
+        "total": 62302
+      },
+      "D_raw": {
+        "q": 2911157,
+        "k": 34349751,
+        "interaction": 3361880,
+        "total": 40622788
+      },
+      "B_raw": {
+        "q": 6859892185,
+        "k": 10558412065,
+        "interaction": -1085924164,
+        "total": 16332380086
+      }
+    }
+  ]
+}
