@@ -1,0 +1,788 @@
+{
+  "dev": {
+    "arms": {
+      "episode_protect": {
+        "by_wording": {
+          "0": {
+            "formatted": 8,
+            "reciprocal_full": 2
+          },
+          "1": {
+            "formatted": 15,
+            "reciprocal_full": 6
+          },
+          "2": {
+            "formatted": 16,
+            "reciprocal_full": 2
+          },
+          "3": {
+            "formatted": 19,
+            "reciprocal_full": 6
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 58,
+        "formatted": 58,
+        "full_memory_first": 64,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 120,
+        "query_origin": 54,
+        "questions": 128,
+        "reciprocal_full": 16,
+        "source_pair_pref": 83,
+        "strict": 0,
+        "target_origin": 62,
+        "target_sparse": 64,
+        "writer_first": 64,
+        "writer_second": 60
+      },
+      "exchanged": {
+        "by_wording": {
+          "0": {
+            "formatted": 1,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 3,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 4,
+        "formatted": 4,
+        "full_memory_first": 4,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 113,
+        "query_origin": 70,
+        "questions": 128,
+        "reciprocal_full": 0,
+        "source_pair_pref": 51,
+        "strict": 0,
+        "target_origin": 40,
+        "target_sparse": 4,
+        "writer_first": 24,
+        "writer_second": 56
+      },
+      "instant": {
+        "by_wording": {
+          "0": {
+            "formatted": 6,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 13,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 13,
+            "reciprocal_full": 1
+          },
+          "3": {
+            "formatted": 14,
+            "reciprocal_full": 1
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 46,
+        "formatted": 46,
+        "full_memory_first": 55,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 128,
+        "query_origin": 0,
+        "questions": 128,
+        "reciprocal_full": 2,
+        "source_pair_pref": 62,
+        "strict": 0,
+        "target_origin": 0,
+        "target_sparse": 65,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "joint_episode": {
+        "by_wording": {
+          "0": {
+            "formatted": 15,
+            "reciprocal_full": 4
+          },
+          "1": {
+            "formatted": 14,
+            "reciprocal_full": 3
+          },
+          "2": {
+            "formatted": 11,
+            "reciprocal_full": 3
+          },
+          "3": {
+            "formatted": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 48,
+        "formatted": 48,
+        "full_memory_first": 49,
+        "joint_capture_vetoes": 92,
+        "joint_query_captures": 69,
+        "joint_source_captures": 201,
+        "joint_source_commits": 160,
+        "natural_eos": 123,
+        "query_origin": 69,
+        "questions": 128,
+        "reciprocal_full": 10,
+        "source_pair_pref": 73,
+        "strict": 0,
+        "target_origin": 54,
+        "target_sparse": 49,
+        "writer_first": 56,
+        "writer_second": 52
+      },
+      "learned": {
+        "by_wording": {
+          "0": {
+            "formatted": 10,
+            "reciprocal_full": 2
+          },
+          "1": {
+            "formatted": 15,
+            "reciprocal_full": 4
+          },
+          "2": {
+            "formatted": 14,
+            "reciprocal_full": 2
+          },
+          "3": {
+            "formatted": 14,
+            "reciprocal_full": 4
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 53,
+        "formatted": 53,
+        "full_memory_first": 67,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 123,
+        "query_origin": 70,
+        "questions": 128,
+        "reciprocal_full": 12,
+        "source_pair_pref": 77,
+        "strict": 0,
+        "target_origin": 40,
+        "target_sparse": 76,
+        "writer_first": 24,
+        "writer_second": 56
+      },
+      "oracle_all": {
+        "by_wording": {
+          "0": {
+            "formatted": 22,
+            "reciprocal_full": 12
+          },
+          "1": {
+            "formatted": 30,
+            "reciprocal_full": 14
+          },
+          "2": {
+            "formatted": 32,
+            "reciprocal_full": 16
+          },
+          "3": {
+            "formatted": 30,
+            "reciprocal_full": 14
+          }
+        },
+        "complete_pairs": 2,
+        "first_token": 114,
+        "formatted": 114,
+        "full_memory_first": 120,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 128,
+        "query_origin": 128,
+        "questions": 128,
+        "reciprocal_full": 56,
+        "source_pair_pref": 120,
+        "strict": 0,
+        "target_origin": 128,
+        "target_sparse": 121,
+        "writer_first": 128,
+        "writer_second": 128
+      },
+      "oracle_capture": {
+        "by_wording": {
+          "0": {
+            "formatted": 20,
+            "reciprocal_full": 10
+          },
+          "1": {
+            "formatted": 28,
+            "reciprocal_full": 12
+          },
+          "2": {
+            "formatted": 32,
+            "reciprocal_full": 16
+          },
+          "3": {
+            "formatted": 30,
+            "reciprocal_full": 14
+          }
+        },
+        "complete_pairs": 1,
+        "first_token": 110,
+        "formatted": 110,
+        "full_memory_first": 116,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 128,
+        "query_origin": 128,
+        "questions": 128,
+        "reciprocal_full": 52,
+        "source_pair_pref": 116,
+        "strict": 0,
+        "target_origin": 124,
+        "target_sparse": 117,
+        "writer_first": 120,
+        "writer_second": 128
+      },
+      "stock": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 0,
+        "formatted": 0,
+        "full_memory_first": 0,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 117,
+        "query_origin": 0,
+        "questions": 128,
+        "reciprocal_full": 0,
+        "source_pair_pref": 67,
+        "strict": 0,
+        "target_origin": 0,
+        "target_sparse": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "unprotected": {
+        "by_wording": {
+          "0": {
+            "formatted": 10,
+            "reciprocal_full": 2
+          },
+          "1": {
+            "formatted": 12,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 14,
+            "reciprocal_full": 2
+          },
+          "3": {
+            "formatted": 13,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 49,
+        "formatted": 49,
+        "full_memory_first": 61,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 123,
+        "query_origin": 48,
+        "questions": 128,
+        "reciprocal_full": 4,
+        "source_pair_pref": 70,
+        "strict": 0,
+        "target_origin": 44,
+        "target_sparse": 69,
+        "writer_first": 32,
+        "writer_second": 56
+      },
+      "wrong": {
+        "by_wording": {
+          "0": {
+            "formatted": 12,
+            "reciprocal_full": 1
+          },
+          "1": {
+            "formatted": 13,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 21,
+            "reciprocal_full": 5
+          },
+          "3": {
+            "formatted": 16,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 62,
+        "formatted": 62,
+        "full_memory_first": 65,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 125,
+        "query_origin": 2,
+        "questions": 128,
+        "reciprocal_full": 6,
+        "source_pair_pref": 69,
+        "strict": 0,
+        "target_origin": 0,
+        "target_sparse": 66,
+        "writer_first": 0,
+        "writer_second": 0
+      }
+    },
+    "new_rows": 1280,
+    "new_sha": "cec1d8dd9f57e8f9ed13232be3904f76001f63ed4cfd718eb52a2874d3c39627",
+    "original_rows": 1152,
+    "prior_exact_parity": true,
+    "prior_sha": "5769c00496bd449a3b38dd58b470c5e95fc800ae2c1f406d60e38759c8c81ee9",
+    "split": "dev"
+  },
+  "fresh": {
+    "arms": {
+      "episode_protect": {
+        "by_wording": {
+          "0": {
+            "formatted": 6,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 24,
+            "reciprocal_full": 2
+          },
+          "2": {
+            "formatted": 17,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 5,
+            "reciprocal_full": 1
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 60,
+        "formatted": 52,
+        "full_memory_first": 66,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 238,
+        "query_origin": 13,
+        "questions": 256,
+        "reciprocal_full": 3,
+        "source_pair_pref": 129,
+        "strict": 0,
+        "target_origin": 53,
+        "target_sparse": 69,
+        "writer_first": 60,
+        "writer_second": 46
+      },
+      "exchanged": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 4,
+            "reciprocal_full": 1
+          },
+          "2": {
+            "formatted": 2,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 8,
+        "formatted": 6,
+        "full_memory_first": 10,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 235,
+        "query_origin": 20,
+        "questions": 256,
+        "reciprocal_full": 1,
+        "source_pair_pref": 133,
+        "strict": 0,
+        "target_origin": 4,
+        "target_sparse": 11,
+        "writer_first": 0,
+        "writer_second": 8
+      },
+      "instant": {
+        "by_wording": {
+          "0": {
+            "formatted": 14,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 23,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 10,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 24,
+            "reciprocal_full": 1
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 79,
+        "formatted": 71,
+        "full_memory_first": 87,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 253,
+        "query_origin": 0,
+        "questions": 256,
+        "reciprocal_full": 1,
+        "source_pair_pref": 125,
+        "strict": 0,
+        "target_origin": 0,
+        "target_sparse": 99,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "joint_episode": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 2,
+        "formatted": 2,
+        "full_memory_first": 2,
+        "joint_capture_vetoes": 36,
+        "joint_query_captures": 52,
+        "joint_source_captures": 8,
+        "joint_source_commits": 4,
+        "natural_eos": 237,
+        "query_origin": 0,
+        "questions": 256,
+        "reciprocal_full": 0,
+        "source_pair_pref": 125,
+        "strict": 0,
+        "target_origin": 0,
+        "target_sparse": 2,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "learned": {
+        "by_wording": {
+          "0": {
+            "formatted": 3,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 7,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 15,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 4,
+            "reciprocal_full": 1
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 32,
+        "formatted": 29,
+        "full_memory_first": 40,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 236,
+        "query_origin": 20,
+        "questions": 256,
+        "reciprocal_full": 1,
+        "source_pair_pref": 127,
+        "strict": 0,
+        "target_origin": 4,
+        "target_sparse": 43,
+        "writer_first": 0,
+        "writer_second": 8
+      },
+      "oracle_all": {
+        "by_wording": {
+          "0": {
+            "formatted": 50,
+            "reciprocal_full": 27
+          },
+          "1": {
+            "formatted": 42,
+            "reciprocal_full": 17
+          },
+          "2": {
+            "formatted": 40,
+            "reciprocal_full": 12
+          },
+          "3": {
+            "formatted": 44,
+            "reciprocal_full": 19
+          }
+        },
+        "complete_pairs": 1,
+        "first_token": 198,
+        "formatted": 176,
+        "full_memory_first": 202,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 253,
+        "query_origin": 256,
+        "questions": 256,
+        "reciprocal_full": 75,
+        "source_pair_pref": 202,
+        "strict": 0,
+        "target_origin": 256,
+        "target_sparse": 209,
+        "writer_first": 256,
+        "writer_second": 256
+      },
+      "oracle_capture": {
+        "by_wording": {
+          "0": {
+            "formatted": 38,
+            "reciprocal_full": 17
+          },
+          "1": {
+            "formatted": 39,
+            "reciprocal_full": 16
+          },
+          "2": {
+            "formatted": 22,
+            "reciprocal_full": 2
+          },
+          "3": {
+            "formatted": 44,
+            "reciprocal_full": 19
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 162,
+        "formatted": 143,
+        "full_memory_first": 168,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 252,
+        "query_origin": 256,
+        "questions": 256,
+        "reciprocal_full": 54,
+        "source_pair_pref": 188,
+        "strict": 0,
+        "target_origin": 223,
+        "target_sparse": 182,
+        "writer_first": 220,
+        "writer_second": 226
+      },
+      "stock": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 0,
+        "formatted": 0,
+        "full_memory_first": 0,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 237,
+        "query_origin": 0,
+        "questions": 256,
+        "reciprocal_full": 0,
+        "source_pair_pref": 125,
+        "strict": 0,
+        "target_origin": 0,
+        "target_sparse": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "unprotected": {
+        "by_wording": {
+          "0": {
+            "formatted": 6,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 18,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 17,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 5,
+            "reciprocal_full": 1
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 54,
+        "formatted": 46,
+        "full_memory_first": 62,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 238,
+        "query_origin": 24,
+        "questions": 256,
+        "reciprocal_full": 1,
+        "source_pair_pref": 128,
+        "strict": 0,
+        "target_origin": 49,
+        "target_sparse": 65,
+        "writer_first": 48,
+        "writer_second": 50
+      },
+      "wrong": {
+        "by_wording": {
+          "0": {
+            "formatted": 3,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 13,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 17,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 4,
+            "reciprocal_full": 1
+          }
+        },
+        "complete_pairs": 0,
+        "first_token": 42,
+        "formatted": 37,
+        "full_memory_first": 49,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 236,
+        "query_origin": 0,
+        "questions": 256,
+        "reciprocal_full": 1,
+        "source_pair_pref": 127,
+        "strict": 0,
+        "target_origin": 0,
+        "target_sparse": 52,
+        "writer_first": 0,
+        "writer_second": 0
+      }
+    },
+    "new_rows": 2560,
+    "new_sha": "16822377fa68341efe1a7fda2adfdabe53007329c1ea2cdc69b6697ca8422770",
+    "original_rows": 2304,
+    "prior_exact_parity": true,
+    "prior_sha": "69f95682b0512ebf8b5d721c2885377ff11aec8e55b5abb5a635e9f58bed9171",
+    "split": "fresh"
+  },
+  "frozen_prior_basis_sha": "96c3892cbf03097c2d2b47736247d3f843c75f1b968074dbfca5501f6fcb6b7c",
+  "joint_model_sha": "0ae8f4c7dd2215729755fbb9c68b831510bdfa4636f5def6da280317757eac83",
+  "model_only_fit_on_train": true,
+  "original_S21_TEST_unopened": true,
+  "posthoc_fresh_population": true,
+  "schema": "s33-original-full-native-verification/1"
+}
