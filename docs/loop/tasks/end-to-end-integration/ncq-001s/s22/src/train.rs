@@ -113,7 +113,7 @@ pub(super) fn training_step(
     let prev_sha = parameter_sha(model);
     let before = weights(model);
     let start = Instant::now();
-    model.apply_research_source_wq_wk_step(&grad, adam, 8192, 20, 16, seed ^ step as u64);
+    model.apply_research_source_wq_wk_step(&grad, adam, 8192, 20, 16, seed ^ step as u64)?;
     let optimizer_us = start.elapsed().as_micros() as u64;
     let start = Instant::now();
     let next_sha = parameter_sha(model);

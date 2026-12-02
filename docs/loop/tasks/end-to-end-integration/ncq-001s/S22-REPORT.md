@@ -64,7 +64,7 @@ jq -es --slurpfile lock "$data/TRAIN-DEV-LOCK.json" \
 diff "$data/verified.json" /tmp/ncq-s22-verified.json
 ```
 
-The original native command was `ncq001s22 fit TOKENIZER CHECKPOINT OUTPUT_DIR` using the release binary built with `cargo build --offline --locked --release --manifest-path "$study/Cargo.toml"`. For a TRAIN/DEV replication use the pinned runner, matching inputs, and a fresh private output directory. Both test-opening markers and the test evidence file were absent in the registered original directory after the negative gate. Raw observations contain hashes and measurements. The checkpoints remain on the workstation.
+The original native command was `ncq001s22 fit TOKENIZER CHECKPOINT OUTPUT_DIR` using the release binary built with `cargo build --offline --locked --release --manifest-path "$study/Cargo.toml"`. For a TRAIN/DEV replication use the pinned runner at `1e9e1503a119746708667c462ccb665b11a4f3cc`, matching inputs, and a fresh private output directory. The subsequent S21b delivery adds error handling to the native optimizer. The integrated runner propagates the new error and therefore has a different source identity. The recorded measurements retain their original pinned implementation. Both test-opening markers and the test evidence file were absent in the registered original directory after the negative gate. Raw observations contain hashes and measurements. The checkpoints remain on the workstation.
 
 A later [cross-project diagnosis](S22-DIAGNOSIS.md) applies two post-hoc bounds to these same sealed rows and compares the result with the Wick and auxiliary reader studies.
 
