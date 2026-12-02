@@ -1,0 +1,6 @@
+{"all_source_orders_identical": true, "blind_top1": 17, "complete_trials": 1280, "correct_top1": 1280, "load": 1, "nonpositive_min_margin_trials": 0, "question_count": 1280, "swapped_top1": 17, "trials": 1280}
+{"all_source_orders_identical": true, "blind_top1": 70, "complete_trials": 1280, "correct_top1": 2560, "load": 2, "nonpositive_min_margin_trials": 0, "question_count": 2560, "swapped_top1": 0, "trials": 1280}
+{"all_source_orders_identical": true, "blind_top1": 113, "complete_trials": 1148, "correct_top1": 4985, "load": 4, "nonpositive_min_margin_trials": 101, "question_count": 5120, "swapped_top1": 4, "trials": 1280}
+{"all_source_orders_identical": true, "blind_top1": 197, "complete_trials": 54, "correct_top1": 7279, "load": 8, "nonpositive_min_margin_trials": 670, "question_count": 10240, "swapped_top1": 46, "trials": 1280}
+{"all_source_orders_identical": true, "blind_top1": 374, "complete_trials": 0, "correct_top1": 8040, "load": 16, "nonpositive_min_margin_trials": 1100, "question_count": 20480, "swapped_top1": 185, "trials": 1280}
+{"learned_keys": false, "native_v4_model_modified": false, "sha256": "ed3657c5ea632ea46841a5c0fb21cd7d85e4da94d49ea41c4d56f3d01f5c7cf1", "verified_trials": 6400}
