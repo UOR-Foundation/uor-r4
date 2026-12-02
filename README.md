@@ -130,6 +130,29 @@ What the model trains and serves today is on the
 Every result, negative ones included, is one row in the
 [research notebook](docs/research/notebook/float-training.md).
 
+### The backend line (since 27 November)
+
+The model path the product is being trained on is no longer the 86k sheet core. A **44.2 M-parameter
+ternary core** (37.9 M ternary; width 768, dense feed-forward width 4,096) trains on a **941 M-token
+reasoning corpus** — 433,402 rows, with 95% of the donor's generated tokens kept against 31% for the
+answers-only corpus — and is read out with an **int8 dot product** using per-row scales (`dp4a`), not
+a distance. At 12,288 steps and 256 rivals it measures **5.4984 bits** against the sheet core's
+**5.6238** on the same panel.
+
+![Five stages read left to right: a 941 M-token reasoning corpus; a 44.2 M-parameter ternary core; an int8 dot readout; export to an integer artifact; serving through uor-chat. Below, the dense ternary core scores 5.4984 bits against the 86k sheet core's 5.6238 on the same panel.](docs/figures/start/backend-line.svg)
+
+*The backend line, with the measured numbers. It is the current model path, not a released product.*
+
+The product path is checkpoint → snapshot → integer artifact → `uor-chat --stack --say` → reply text;
+the float-safetensors to discrete-snapshot conversion is the seam the handoff names between the
+training and product tracks. It is **not** a usable conversational model: bits rise after about 4,096
+steps under both cores (measured; the record leaves the tail-weight question open), and the 44 M model
+has not been trained to a usable state. A 256-row cross-lab M2 panel (128 opposite-role pairs, zero
+literal or word overlap with the existing panel) is sealed off-repo and awaits a model that clears it.
+[Measured configuration](docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md) ·
+[Measurement record](docs/labs/one-model-end-to-end/BLOCKERS-2026-11-27.md) ·
+[Panel spec](docs/labs/one-model-end-to-end/crosslab-panel/SPEC.md).
+
 ## The three products
 
 None ships today. A trained integer artifact exists; an integrated, qualified product does not
@@ -138,7 +161,9 @@ None ships today. A trained integer artifact exists; an integrated, qualified pr
 - **[The model](docs/products/language-model.md):** one whole-number model file for local serving,
   with integer multiply and divide allowed by D80/D81. The saved discrete M1 pair is real; so is a
   separate `lut-stack/5` FBS export with exact rotations and its DEV export gap inside the bar.
-  New FBS exports are `lut-stack/10`, which binds the stack contract and the tokenizer. Neither is a released conversational product.
+  New FBS exports are `lut-stack/10`, which binds the stack contract and the tokenizer. The backend
+  line adds a 44 M ternary-core checkpoint that exports and serves through `uor-chat`, but it has
+  not been trained to a usable state. None is a released conversational product.
 - **[Web client](docs/products/web-client.md):** the Studio and public model files are available separately. The M1 inference task is top-8 next-token prediction. The synthetic
   parity harness passes; M7's accepted-model parity and a qualified product bundle remain open.
 - **[Desktop client](docs/products/desktop-client.md):** the Tauri shell exists and verifies

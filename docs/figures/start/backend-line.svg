@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+<title id="t">The backend line: corpus, ternary core, int8 readout, export, serving</title>
+<desc id="d">Five stages read left to right. Corpus: 940,832,464 tokens in 433,402 rows with a vocabulary of 8,192, keeping reasoning, 95% of the donor's generated tokens against 31% before. Ternary core: 44,219,520 parameters, 37,928,064 of them ternary, width 768, dense feed-forward width 4,096, 256 rivals. int8 readout: an int8 dot product with per-row scales rather than a distance; independent per-side scaling rules out L1. Export: checkpoint to snapshot to an integer artifact, whose validators accept the ternary tensors. Serve: uor-chat --stack --say returns reply text using whole numbers only. A lower panel compares two cores on the same panel at 12,288 steps and 256 rivals: the dense ternary core scores 5.4984 bits with top-1 349 of 2,033, the 86k sheet core 5.6238 with top-1 330. A note says bits rise after about 4,096 steps under both cores, the tail-weight explanation is ruled out, and this is not a usable conversational model.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; } }
+.bg { fill: var(--bg); }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: var(--ink); }
+.title { font-size: 19px; font-weight: 600; }
+.sub { font-size: 12.5px; fill: var(--muted); }
+.head { font-size: 14px; font-weight: 600; }
+.lbl { font-size: 11.5px; fill: var(--body); }
+.note { font-size: 10.5px; fill: var(--muted); }
+.big { font-size: 21px; font-weight: 600; }
+.card { fill: var(--panel); stroke: var(--rule); stroke-width: 1.5; }
+.arrow { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+.bar-dense { fill: var(--green); }
+.bar-sheet { fill: var(--muted); fill-opacity: 0.55; }
+.rule { stroke: var(--rule); stroke-width: 1; }
+.strong { font-weight: 600; }
+.warn { fill: var(--verm); }
+</style>
+<rect class="bg" x="0" y="0" width="960" height="430"/>
+<text class="title" x="24" y="34">The backend line, as measured on 1 December 2026</text>
+<text class="sub" x="24" y="56">One 44.2 M-parameter ternary core, a 941 M-token reasoning corpus, an int8 readout, and an integer artifact that serves.</text>
+
+<rect class="card" x="24" y="78" width="168" height="120" rx="8"/>
+<text class="head" x="38" y="102">Corpus</text>
+<text class="lbl" x="38" y="124">940,832,464 tokens</text>
+<text class="lbl" x="38" y="143">433,402 rows · vocab 8,192</text>
+<text class="note" x="38" y="163">reasoning kept: 95% of the</text>
+<text class="note" x="38" y="177">donor's generated tokens</text>
+<text class="note" x="38" y="191">(was 31% answers-only)</text>
+
+<path class="arrow" d="M196 138 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="212" y="78" width="168" height="120" rx="8"/>
+<text class="head" x="226" y="102">Ternary core</text>
+<text class="lbl" x="226" y="124">44,219,520 params</text>
+<text class="lbl" x="226" y="143">37,928,064 ternary</text>
+<text class="note" x="226" y="163">width 768 · dense FF 4,096</text>
+<text class="note" x="226" y="177">rivals 256 · batch 3</text>
+<text class="note" x="226" y="191">context 512</text>
+
+<path class="arrow" d="M384 138 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="400" y="78" width="168" height="120" rx="8"/>
+<text class="head" x="414" y="102">int8 readout</text>
+<text class="lbl" x="414" y="124">int8 dot · per-row scales</text>
+<text class="lbl" x="414" y="143">not a distance</text>
+<text class="note" x="414" y="163">dot product, not a distance</text>
+<text class="note" x="414" y="177">per-row scales · dp4a</text>
+
+<path class="arrow" d="M572 138 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="588" y="78" width="168" height="120" rx="8"/>
+<text class="head" x="602" y="102">Export</text>
+<text class="lbl" x="602" y="124">checkpoint → snapshot</text>
+<text class="lbl" x="602" y="143">→ integer artifact</text>
+<text class="note" x="602" y="163">validators accept the</text>
+<text class="note" x="602" y="177">ternary tensors</text>
+
+<path class="arrow" d="M760 138 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="776" y="78" width="160" height="120" rx="8"/>
+<text class="head" x="790" y="102">Serve</text>
+<text class="lbl" x="790" y="124">uor-chat --stack --say</text>
+<text class="lbl" x="790" y="143">→ reply text</text>
+<text class="note" x="790" y="163">whole numbers only</text>
+<text class="note" x="790" y="177">no floats, no matmul</text>
+
+<rect class="card" x="24" y="220" width="600" height="182" rx="8"/>
+<text class="head" x="40" y="246">Same panel · 12,288 steps · 256 rivals</text>
+<text class="note" x="40" y="270">Lower is better. Bits per byte, then dense top-1.</text>
+
+<text class="lbl" x="40" y="300">Dense ternary core</text>
+<rect class="bar-dense" x="196" y="289" width="240" height="14" rx="3"/>
+<text class="lbl strong" x="444" y="301">5.4984 · 349/2,033</text>
+
+<text class="lbl" x="40" y="334">86k sheet core</text>
+<rect class="bar-sheet" x="196" y="323" width="187" height="14" rx="3"/>
+<text class="lbl" x="391" y="335">5.6238 · 330/2,033</text>
+
+<line class="rule" x1="40" y1="356" x2="608" y2="356"/>
+<text class="note" x="40" y="376">Bars start at 5.40 bits. The dense core is the better backend at matched rivals and steps.</text>
+
+<rect class="card" x="640" y="220" width="296" height="182" rx="8"/>
+<text class="head" x="656" y="246">What this does not show</text>
+<text class="note warn" x="656" y="270">Bits rise after about 4,096 steps</text>
+<text class="note" x="656" y="288">under both cores, at both rival</text>
+<text class="note" x="656" y="304">counts. The tail-weight explanation</text>
+<text class="note" x="656" y="320">is ruled out by measurement.</text>
+<text class="note warn" x="656" y="344">Not a usable conversational model.</text>
+<text class="note" x="656" y="362">The 44 M model has not been trained</text>
+<text class="note" x="656" y="378">to a usable state.</text>
+</svg>

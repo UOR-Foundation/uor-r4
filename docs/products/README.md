@@ -17,7 +17,7 @@ Labels: **proof**, **measurement**, **hypothesis** ([`docs/formal_vocabulary.md`
 
 | Product | What it is meant to be | What exists today | Main gate |
 |---|---|---|---|
-| [Language model](./language-model.md) | A geometric language model exported as one checksum-pinned `UORLUT01` file | The discrete M1 pair and a separate FBS `lut-stack/5` export with exact rotations and its DEV export gap inside the bar; no conversational product release | M2–M4, then M8 |
+| [Language model](./language-model.md) | A geometric language model exported as one checksum-pinned `UORLUT01` file | The discrete M1 pair and a separate FBS `lut-stack/5` export with exact rotations and its DEV export gap inside the bar; the backend line's 44 M ternary core exports and serves but is not trained to a usable state | M2–M4, then M8 |
 | [Web client](./web-client.md) | A local model in the browser: download once, run in WebAssembly on the device | Synthetic parity harness and the deployed M1 seed-1 predictor. The bound weights and tokenizer run in the browser after an explicit load | M7 |
 | [Desktop client](./desktop-client.md) | A Tauri app sharing the interface, with native engine, file access, durable memory and offline use | [`src-tauri/`](../../src-tauri/) backend, Studio host and GUI shell with seven integration controls on the synthetic stand-in; no qualified bundle | M3, M4, M5, M7 |
 

@@ -40,6 +40,21 @@ matrix multiplication. Since D80 and D81 it allows the hardware integer multiply
 
 The written-state experiment asks how much geometric routing and memory improve on a count model trained on the same text at equal bytes. On D87 DEV-tune, the order-2 modified Kneser–Ney scorer measured **2.004736 bits per byte overall** and **2.194312 on novel targets**. The frozen reference still needs its DEV-test score. The proposed model must then improve on that reference and pass the grounded-reply controls with memory removed or speakers shuffled. [Written-state decision](../loop/tasks/written-state-count-model/claude-409/DECISION.md) · [Scorer measurement](../loop/tasks/written-state-count-model/claude-421/REPORT.md)
 
+### The backend line (since 27 November)
+
+A second line trains a dense ternary core for the product path: **44,219,520 parameters** (37,928,064
+ternary), width 768, dense feed-forward width 4,096, 256 rivals, on a **941 M-token reasoning
+corpus** (433,402 rows). At 12,288 steps it measures **5.4984 bits** against the 86k sheet core's
+**5.6238** on the same panel. Its readout is an **int8 dot product** with per-row scales, not a
+distance, and the checkpoint's ternary tensors are accepted by the export validators (`dense_mlp` in
+`config.json`; commit `50a91522d`).
+
+This is not the M1 artifact and not a released model. Bits rise after about 4,096 steps under both
+cores, and the float-safetensors checkpoint meets the discrete snapshot conversion the handoff names
+as the seam between the tracks.
+[Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) ·
+[Where we are](../start/where-we-are.md#the-backend-line-since-27-november)
+
 ## What exists now
 
 The M1 closing artifact is antigravity-110's discrete `trunk-joint-pointer-v1-d11`, a 19-table
