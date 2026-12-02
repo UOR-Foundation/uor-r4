@@ -89,7 +89,7 @@ pub(super) fn run(
             .map(|(_, _, d, lr)| json!({"direction":d,"lr_q8":lr}));
         emit(
             out,
-            json!({"event":"proposal","arm":arm,"iteration":iteration+1,"true_before":raw,"worst_row":worst,"chosen":selection,"oriented_min_after":best[0],"proposals":proposals}),
+            json!({"event":"proposal","arm":arm,"iteration":iteration+1,"weight_before":gradients::weight_hash(&m)?,"weight_after":gradients::weight_hash(chosen.as_ref().map_or(&m,|v|&v.0))?,"moments_before":gradients::moments(&adam),"moments_after":gradients::moments(chosen.as_ref().map_or(&adam,|v|&v.1)),"true_before":raw,"worst_row":worst,"chosen":selection,"oriented_min_after":best[0],"proposals":proposals}),
         )?;
         out.flush()?;
         let Some((next, moments, _, _)) = chosen else {

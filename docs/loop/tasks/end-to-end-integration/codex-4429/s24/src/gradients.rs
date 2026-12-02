@@ -94,6 +94,45 @@ pub(super) fn grad(
     }
     Ok((g, c))
 }
+pub(super) fn moments(a: &KvAdamStateV4) -> String {
+    let mut h = Sha256::new();
+    for p in [&a.wq, &a.wk] {
+        for (m, v) in [
+            (&p.m_b_in, &p.v_b_in),
+            (&p.m_diag, &p.v_diag),
+            (&p.m_b_out, &p.v_b_out),
+        ] {
+            for x in m {
+                h.update(x.to_le_bytes())
+            }
+            for x in v {
+                h.update(x.to_le_bytes())
+            }
+        }
+    }
+    format!("{:x}", h.finalize())
+}
+fn verify_grade(m: &ButterflyV4Model, rows: &[Record], reference: &Value) -> Res<()> {
+    if rows.len() != 4 {
+        return Err("historical grade needs four rows".into());
+    }
+    let p = ButterflyV4Prepared::from_model(m)?;
+    let mut ranks = Vec::new();
+    let mut ok = true;
+    for row in rows {
+        let (a, b, r, _, _) = read_scores(&replay(&p, row))?;
+        ranks.push(r);
+        ok &= a > b;
+    }
+    let sum: usize = ranks.iter().sum();
+    let frac = ["0", "25", "5", "75"][sum % 4];
+    let mean: serde_json::Number = format!("{}.{frac}", sum / 4).parse()?;
+    let exact = json!({"articles":1,"questions":4,"rank1":ranks.iter().filter(|&&x|x==1).count(),"top8":ranks.iter().filter(|&&x|x<=8).count(),"mean_rank":mean,"reciprocal":usize::from(ok)});
+    if &exact != reference {
+        return Err(format!("historical grade {exact} != {reference}").into());
+    }
+    Ok(())
+}
 pub(super) fn historical(
     orig: &ButterflyV4Model,
     rows: &[Record],
@@ -104,10 +143,17 @@ pub(super) fn historical(
         .lines()
         .map(serde_json::from_str::<Value>)
         .collect::<Result<Vec<_>, _>>()?;
+    verify_grade(
+        orig,
+        rows,
+        &published.first().ok_or("missing baseline")?["grade"],
+    )?;
     for arm in ["correct", "exchanged", "disabled"] {
         let mut m = orig.clone();
         let mut adam = KvAdamStateV4::zeros(m.cfg.dim);
         for (step, row) in rows.iter().enumerate() {
+            let prev = weight_hash(&m)?;
+            let previous_moments = moments(&adam);
             let p = ButterflyV4Prepared::from_model(&m)?;
             let t = replay(&p, row);
             let (g, c) = grad(&m, &t, t.gold, &t.source_entries)?;
@@ -132,6 +178,23 @@ pub(super) fn historical(
                 .find(|v| v["arm"] == arm && v["step"] == step + 1)
                 .ok_or("missing historical receipt")?;
             let scores = margins(&m, rows)?;
+            verify_grade(&m, rows, &v["grade"])?;
+            let hinge = match arm {
+                "correct" => c.loss,
+                "exchanged" => x.loss,
+                _ => 0,
+            };
+            let next = weight_hash(&m)?;
+            if v["prev_parameter_sha"] != prev
+                || v["hinge"] != hinge
+                || v["parameter_changed_from_frozen"] != (weight_hash(orig)? != next)
+            {
+                return Err("historical hash/hinge mismatch".into());
+            }
+            emit(
+                out,
+                json!({"event":"historical_step","trajectory":arm,"step":step+1,"before_sha":prev,"after_sha":next,"hinge":hinge,"grade":v["grade"],"before_moments":previous_moments,"after_moments":moments(&adam)}),
+            )?;
             if v["next_parameter_sha"] != weight_hash(&m)?
                 || v["grade"]["rank1"] != r
                 || v["grade"]["reciprocal"] != usize::from(pairs == 2)
