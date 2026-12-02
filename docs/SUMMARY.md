@@ -112,6 +112,12 @@
   - [Change log for the rules](rules/changes.md)
 - [The charter](../CHARTER.md)
 
+# Contributing
+
+- [Contributing](../CONTRIBUTING.md)
+- [Documentation style](STYLE.md)
+- [AI research labs](../AGENTS.md)
+
 # Reference
 
 - [Reference documents](reference/README.md)
