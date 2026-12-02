@@ -272,6 +272,77 @@ pub(crate) fn load_split(path: &Path, split: &str) -> Res<(Vec<Row>, Vec<Conv>, 
 }
 
 /// `gate0b-ablate`: the trained `kv` file with every `o_gain` entry set to zero, nothing else changed.
+/// `gate0b-freeze-check` (claude-471): compare a trained file with its read-less base, slice by
+/// slice, and report per group whether any weight moved. With `--freeze-below L` it fails unless the
+/// embeddings and layers `0..L` are byte-identical to the base and some other trunk-or-head slice moved.
+pub fn cmd_gate0b_freeze_check(args: &[String]) -> Res<()> {
+    use crate::cuda_backend::{FlatV4AdamWBuffers, V4SliceGroup};
+    use uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState;
+    let base_bytes = fs::read(flag_val(args, "--base")?).map_err(|e| format!("read --base: {e}"))?;
+    let ckpt_bytes = fs::read(flag_val(args, "--ckpt")?).map_err(|e| format!("read --ckpt: {e}"))?;
+    let below: usize = flag_val(args, "--freeze-below")?.parse().map_err(|_| "--freeze-below: not a number".to_owned())?;
+    let out = PathBuf::from(flag_val(args, "--out")?);
+    if out.exists() {
+        return Err(format!("refusing to overwrite {}", out.display()));
+    }
+    let base = ButterflyV4Model::from_bytes(&base_bytes).map_err(|e| e.to_string())?;
+    let ckpt = ButterflyV4Model::from_bytes(&ckpt_bytes).map_err(|e| e.to_string())?;
+    if base.kv.is_some() || base.cfg != ckpt.cfg {
+        return Err("the base must be the read-less file the checkpoint was trained from".to_owned());
+    }
+    let fb = FlatV4AdamWBuffers::pack(&base, &ButterflyV4AdamState::zeros_for(&base));
+    let fc = FlatV4AdamWBuffers::pack(&ckpt, &ButterflyV4AdamState::zeros_for(&ckpt));
+    // Every non-read slice sits at the same offset in both files: the read is appended last.
+    let n_trunk = fc.slices.group.iter().filter(|g| **g != V4SliceGroup::Read).count();
+    if fb.slices.offsets.len() != n_trunk || fb.slices.offsets[..] != fc.slices.offsets[..n_trunk] {
+        return Err("the base and checkpoint slice layouts differ outside the read".to_owned());
+    }
+    let mask = fc.slices.freeze_below_mask(below);
+    let name = |g: V4SliceGroup| match g {
+        V4SliceGroup::Embeddings => "embeddings".to_owned(),
+        V4SliceGroup::Head => "head".to_owned(),
+        V4SliceGroup::Layer(i) => format!("layer{i}"),
+        V4SliceGroup::Read => "read".to_owned(),
+    };
+    let mut groups: BTreeMap<String, (usize, usize, u64, u64)> = BTreeMap::new();
+    let (mut frozen_moved, mut free_moved) = (0usize, 0usize);
+    for i in 0..n_trunk {
+        let r = fc.slices.offsets[i] as usize..(fc.slices.offsets[i] + fc.slices.lens[i]) as usize;
+        let diff = fc.weights[r.clone()].iter().zip(&fb.weights[r]).filter(|(a, b)| a != b).count() as u64;
+        let e = groups.entry(name(fc.slices.group[i])).or_default();
+        e.0 += 1;
+        e.1 += usize::from(diff > 0);
+        e.2 += fc.slices.lens[i];
+        e.3 += diff;
+        if mask[i] {
+            frozen_moved += usize::from(diff > 0);
+        } else {
+            free_moved += usize::from(diff > 0);
+        }
+    }
+    let by_group: Vec<Value> = groups
+        .iter()
+        .map(|(g, (n, moved, params, changed))| {
+            json!({"group": g, "slices": n, "slices_moved": moved, "params": params, "params_changed": changed})
+        })
+        .collect();
+    let pass = frozen_moved == 0 && free_moved > 0;
+    let report = json!({
+        "what": "gate0b-freeze-check", "freeze_below": below, "base_sha256": sha256_hex(&base_bytes),
+        "ckpt_sha256": sha256_hex(&ckpt_bytes), "frozen_slices": mask[..n_trunk].iter().filter(|&&f| f).count(),
+        "frozen_slices_moved": frozen_moved, "unfrozen_trunk_or_head_slices_moved": free_moved,
+        "by_group": by_group, "pass": pass,
+    });
+    fs::write(&out, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
+        .map_err(|e| format!("write {}: {e}", out.display()))?;
+    println!("[gate0b-freeze-check] frozen_slices_moved={frozen_moved} unfrozen_moved={free_moved} pass={pass}");
+    if pass {
+        Ok(())
+    } else {
+        Err("frozen slices moved, or nothing else did".to_owned())
+    }
+}
+
 pub fn cmd_gate0b_ablate(args: &[String]) -> Res<()> {
     let ckpt = PathBuf::from(flag_val(args, "--ckpt")?);
     let out = PathBuf::from(flag_val(args, "--out")?);

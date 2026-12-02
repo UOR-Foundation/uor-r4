@@ -2753,6 +2753,7 @@ fn main() -> Res<()> {
         "gate0b-data" => gate0b::cmd_gate0b_data(&args[2..]),
         "gate0b-replay" => gate0b::cmd_gate0b_replay(&args[2..]),
         "gate0b-ablate" => gate0b::cmd_gate0b_ablate(&args[2..]),
+        "gate0b-freeze-check" => gate0b::cmd_gate0b_freeze_check(&args[2..]),
         "gate0c-data" => gate0c_data::cmd_gate0c_data(&args[2..]),
         "gate0d-data" => gate0d_data::cmd_gate0d_data(&args[2..]),
         "gate0d-train-data" => gate0d_train::cmd_gate0d_train_data(&args[2..]),
@@ -2875,7 +2876,7 @@ mod tests {
     fn freeze_test_model() -> (ButterflyV4Model, uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState) {
         let cfg = ButterflyV4Config {
             vocab: HIER_VOCAB,
-            dim: 32,
+            dim: 64,
             layers: 3,
             reglu_branches: 2,
             pkm_heads: 4,
