@@ -35,7 +35,7 @@ A pair counts only when both of its questions get their own complete answer, dis
   - `--freeze-below 4`: the embeddings and layers 0–3 at rate 0 for every step;
   - `--steps 5000 --batch 32 --lr-q8 8192 --sft-eos-shift 2 --wd-shift 20 --eps 16 --seed 20261130 --o-gain-init 256 --snapshot-at 2000,3500`;
   - claude-470's v3 file, byte-identical (`03987e05…9561`).
-- **The four heads** (CPU reference [`butterfly_kvread.rs`](../../../../../../crates/uor-r4-native-vector/src/butterfly_kvread.rs), CUDA [`butterfly_kernels_v4.cu`](../../claude-457/butterfly-v4/kernels/butterfly_kernels_v4.cu)):
+- **The four heads** (CPU reference [`butterfly_kvread.rs`](../../../../../../crates/uor-r4-native-vector/src/butterfly_kvread.rs), CUDA [`butterfly_kernels_v4.cu`](../../claude-457/butterfly-v4/src/butterfly_kernels_v4.cu)):
   - Head h reads the query `q_out[64h..64h+64]` and the key `c_out[64h..64h+64]`. These are coordinates `wq` and `wk` already produce, so there are no new projection parameters.
   - Each head runs its own causal score, top-8, exact integer sparsemax and advancing cursor.
   - The value is shared and full width.

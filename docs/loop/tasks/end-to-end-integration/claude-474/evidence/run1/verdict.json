@@ -1,0 +1,200 @@
+{
+  "P_exact": {
+    "s2000": 16,
+    "s3500": 16,
+    "s5000": 16,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "s2000": 20,
+    "s3500": 20,
+    "s5000": 24,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "s2000": 201,
+    "s3500": 186,
+    "s5000": 177,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "s2000": 75,
+    "s3500": 63,
+    "s5000": 56,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "s2000": 0,
+    "s3500": 0,
+    "s5000": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_role_swapped_complete": {
+    "s2000": 35,
+    "s3500": 33,
+    "s5000": 40,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "current_job": {
+    "s2000": {
+      "n": 84,
+      "asked": 53,
+      "other": 21,
+      "ack": 0,
+      "neither": 10
+    },
+    "s3500": {
+      "n": 84,
+      "asked": 51,
+      "other": 18,
+      "ack": 0,
+      "neither": 15
+    },
+    "s5000": {
+      "n": 84,
+      "asked": 34,
+      "other": 31,
+      "ack": 0,
+      "neither": 19
+    },
+    "ablated": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 84
+    },
+    "nokv": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 40,
+      "neither": 44
+    }
+  },
+  "now_job": {
+    "s2000": {
+      "n": 44,
+      "asked": 34,
+      "other": 9,
+      "ack": 0,
+      "neither": 1
+    },
+    "s3500": {
+      "n": 44,
+      "asked": 41,
+      "other": 2,
+      "ack": 0,
+      "neither": 1
+    },
+    "s5000": {
+      "n": 44,
+      "asked": 38,
+      "other": 5,
+      "ack": 0,
+      "neither": 1
+    },
+    "ablated": {
+      "n": 44,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 44
+    },
+    "nokv": {
+      "n": 44,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 44
+    }
+  },
+  "current_home": {
+    "s2000": {
+      "n": 88,
+      "asked": 82,
+      "other": 2,
+      "ack": 0,
+      "neither": 4
+    },
+    "s3500": {
+      "n": 88,
+      "asked": 71,
+      "other": 8,
+      "ack": 0,
+      "neither": 9
+    },
+    "s5000": {
+      "n": 88,
+      "asked": 78,
+      "other": 6,
+      "ack": 0,
+      "neither": 4
+    },
+    "ablated": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 88
+    },
+    "nokv": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 44,
+      "neither": 44
+    }
+  },
+  "now_home": {
+    "s2000": {
+      "n": 40,
+      "asked": 34,
+      "other": 3,
+      "ack": 0,
+      "neither": 3
+    },
+    "s3500": {
+      "n": 40,
+      "asked": 27,
+      "other": 7,
+      "ack": 0,
+      "neither": 6
+    },
+    "s5000": {
+      "n": 40,
+      "asked": 33,
+      "other": 4,
+      "ack": 0,
+      "neither": 3
+    },
+    "ablated": {
+      "n": 40,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 40
+    },
+    "nokv": {
+      "n": 40,
+      "asked": 0,
+      "other": 0,
+      "ack": 20,
+      "neither": 20
+    }
+  },
+  "CONTROLS_ZERO": true,
+  "PAIRS_80": false,
+  "CURRENT_JOB_60": false,
+  "NOW_JOB_32": true,
+  "ROLE_SWAPPED_QUARTER": true,
+  "PASS": false,
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0
+}
