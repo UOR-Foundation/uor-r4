@@ -37,7 +37,7 @@ The primary data include keyed hashes of the full entry-key sequence and the obs
 
 ## Run the reader on ordinary language
 
-The separate inference-only program takes one JSON array of user-turn strings per line. It loads the frozen checkpoint, learned history encoder and write gate. The selected source token and the independently decoded superposition token have their own tie counts. It abstains on ambiguity. Research annotations and training rosters are absent from this executable.
+The separate inference-only program takes one JSON array of user-turn strings per line. It loads the frozen checkpoint, learned history encoder and write gate. The selected source token and the independently decoded superposition token have their own tie counts. It withholds the source token when the best address ties. With admitted entries, a vocabulary tie returns the first winning token ID and its tie count. An empty memory yields no decoded token. Only a single winning ID counts as a successful decode. Research annotations and training rosters are absent from this executable.
 
 ```sh
 printf '%s\n' '["Sophie carried the candle.","Evan carried the glove.","What did Sophie carry?"]' '["Sophie carried the candle.","Evan carried the glove.","What did Evan carry?"]' |
