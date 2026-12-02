@@ -5,7 +5,7 @@ Uses the already-pinned prior S32 and S32B complete native receipts for
 bit-identical comparison, and independently checks all ten-arm S33 memory
 and generated response outputs. No retraining or rerunning models.
 """
-import json,hashlib,sys
+import json,hashlib,sys,os
 from pathlib import Path
 from collections import defaultdict
 ROOT=Path(__file__).resolve().parent
@@ -82,7 +82,7 @@ def main():
     dev=report('dev',ROOT/'evidence/DEV-NATIVE-ONCE.jsonl',
        BASE/'s32/evidence/raw/dev.jsonl')
     fresh=report('fresh',ROOT/'evidence/FRESH-NATIVE-ONCE.jsonl',
-       BASE/'s32b/evidence/FRESH-NATIVE-ONCE.jsonl')
+       Path(os.environ.get('S33_PREVIOUS_FRESH_NATIVE',str(BASE/'s32b/evidence/FRESH-NATIVE-ONCE.jsonl'))))
     model_raw=(ROOT/'evidence/JOINT-TRAINED.json').read_bytes()
     assert sha(model_raw)=='0ae8f4c7dd2215729755fbb9c68b831510bdfa4636f5def6da280317757eac83'
     m=json.loads(model_raw)
