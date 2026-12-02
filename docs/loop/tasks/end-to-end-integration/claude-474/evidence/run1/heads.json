@@ -1,0 +1,1205 @@
+[
+  {
+    "arm": "kv4-s2000",
+    "by_wording": [
+      {
+        "heads": [
+          {
+            "g_first_sum": 87169,
+            "p_asked": 2997996,
+            "p_other": 2632348,
+            "p_rest": 792300,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 52895,
+            "p_asked": 3015414,
+            "p_other": 2733801,
+            "p_rest": 673489,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 3305679,
+            "p_other": 2719930,
+            "p_rest": 397061,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 2969263,
+            "p_other": 2390846,
+            "p_rest": 1062599,
+            "rows": 20
+          }
+        ],
+        "wording": "Remind me of my current job."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 98714,
+            "p_asked": 5501337,
+            "p_other": 1039124,
+            "p_rest": 996301,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 58286,
+            "p_asked": 4700543,
+            "p_other": 1856201,
+            "p_rest": 980087,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 190393,
+            "p_asked": 5098477,
+            "p_other": 1717702,
+            "p_rest": 720623,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 195320,
+            "p_asked": 4075027,
+            "p_other": 2027430,
+            "p_rest": 1434405,
+            "rows": 24
+          }
+        ],
+        "wording": "Remind me where I currently live."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 86036,
+            "p_asked": 4642097,
+            "p_other": 1848602,
+            "p_rest": 718424,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 51855,
+            "p_asked": 3860816,
+            "p_other": 2279846,
+            "p_rest": 1068518,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163175,
+            "p_asked": 4748848,
+            "p_other": 2032171,
+            "p_rest": 428092,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4075241,
+            "p_other": 2231745,
+            "p_rest": 902151,
+            "rows": 20
+          }
+        ],
+        "wording": "Tell me my current job."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 90927,
+            "p_asked": 3513175,
+            "p_other": 2328395,
+            "p_rest": 712163,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 56260,
+            "p_asked": 3712150,
+            "p_other": 2415733,
+            "p_rest": 425855,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4190073,
+            "p_other": 1727677,
+            "p_rest": 635982,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 3020936,
+            "p_other": 2351255,
+            "p_rest": 1181595,
+            "rows": 20
+          }
+        ],
+        "wording": "Tell me where I live now."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 103825,
+            "p_asked": 3389677,
+            "p_other": 3170671,
+            "p_rest": 943643,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 62775,
+            "p_asked": 3344267,
+            "p_other": 3371207,
+            "p_rest": 788574,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196439,
+            "p_asked": 3380494,
+            "p_other": 3721061,
+            "p_rest": 402491,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 3655478,
+            "p_other": 3225386,
+            "p_rest": 623196,
+            "rows": 24
+          }
+        ],
+        "wording": "What is my current job?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 72669,
+            "p_asked": 4931100,
+            "p_other": 1374713,
+            "p_rest": 772241,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 42277,
+            "p_asked": 4784240,
+            "p_other": 1504878,
+            "p_rest": 788989,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 143261,
+            "p_asked": 4953758,
+            "p_other": 1825341,
+            "p_rest": 298959,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 147059,
+            "p_asked": 3746566,
+            "p_other": 2713882,
+            "p_rest": 617635,
+            "rows": 20
+          }
+        ],
+        "wording": "What is my current residence?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 92222,
+            "p_asked": 4678834,
+            "p_other": 2062567,
+            "p_rest": 566011,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 56715,
+            "p_asked": 4128459,
+            "p_other": 2686354,
+            "p_rest": 492674,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4519490,
+            "p_other": 2560853,
+            "p_rest": 227071,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4131114,
+            "p_other": 2414782,
+            "p_rest": 761543,
+            "rows": 20
+          }
+        ],
+        "wording": "What is my job now?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 81221,
+            "p_asked": 2730131,
+            "p_other": 3209504,
+            "p_rest": 614102,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 47463,
+            "p_asked": 2777557,
+            "p_other": 2954183,
+            "p_rest": 822011,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 160574,
+            "p_asked": 2965821,
+            "p_other": 3372531,
+            "p_rest": 215372,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163172,
+            "p_asked": 3065023,
+            "p_other": 3082459,
+            "p_rest": 406273,
+            "rows": 20
+          }
+        ],
+        "wording": "What job do I currently have?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 99546,
+            "p_asked": 5699535,
+            "p_other": 1040084,
+            "p_rest": 862682,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 59837,
+            "p_asked": 5193398,
+            "p_other": 1440823,
+            "p_rest": 968153,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 191098,
+            "p_asked": 5241739,
+            "p_other": 1511789,
+            "p_rest": 848803,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 193462,
+            "p_asked": 4297157,
+            "p_other": 1888918,
+            "p_rest": 1416303,
+            "rows": 24
+          }
+        ],
+        "wording": "Where do I currently live?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 93886,
+            "p_asked": 4550888,
+            "p_other": 1426145,
+            "p_rest": 543929,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 60328,
+            "p_asked": 4507555,
+            "p_other": 1660101,
+            "p_rest": 353350,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163555,
+            "p_asked": 5184420,
+            "p_other": 985673,
+            "p_rest": 350855,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163737,
+            "p_asked": 3797194,
+            "p_other": 1597861,
+            "p_rest": 1125954,
+            "rows": 20
+          }
+        ],
+        "wording": "Where do I live now?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 75519,
+            "p_asked": 4866159,
+            "p_other": 1364612,
+            "p_rest": 847288,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 44093,
+            "p_asked": 4604154,
+            "p_other": 1418355,
+            "p_rest": 1055598,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 150199,
+            "p_asked": 4898858,
+            "p_other": 1511517,
+            "p_rest": 667668,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 153385,
+            "p_asked": 3535209,
+            "p_other": 2288019,
+            "p_rest": 1254881,
+            "rows": 20
+          }
+        ],
+        "wording": "Where is my current home?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 113709,
+            "p_asked": 4056024,
+            "p_other": 2931962,
+            "p_rest": 745387,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 71850,
+            "p_asked": 3594269,
+            "p_other": 3137369,
+            "p_rest": 1001796,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 4074914,
+            "p_other": 3179585,
+            "p_rest": 478919,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 4018900,
+            "p_other": 3176324,
+            "p_rest": 538230,
+            "rows": 24
+          }
+        ],
+        "wording": "Which job do I have now?"
+      }
+    ]
+  },
+  {
+    "arm": "kv4-s3500",
+    "by_wording": [
+      {
+        "heads": [
+          {
+            "g_first_sum": 85977,
+            "p_asked": 3090975,
+            "p_other": 2062907,
+            "p_rest": 908289,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 44733,
+            "p_asked": 3160985,
+            "p_other": 2474076,
+            "p_rest": 427144,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 3441644,
+            "p_other": 2031129,
+            "p_rest": 589414,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 3373140,
+            "p_other": 1819466,
+            "p_rest": 869596,
+            "rows": 20
+          }
+        ],
+        "wording": "Remind me of my current job."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 90112,
+            "p_asked": 5430512,
+            "p_other": 1358398,
+            "p_rest": 780614,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 41897,
+            "p_asked": 4852142,
+            "p_other": 2086530,
+            "p_rest": 630871,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 185715,
+            "p_asked": 5040703,
+            "p_other": 1833414,
+            "p_rest": 695428,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 193769,
+            "p_asked": 4248830,
+            "p_other": 2259524,
+            "p_rest": 1061223,
+            "rows": 24
+          }
+        ],
+        "wording": "Remind me where I currently live."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 83604,
+            "p_asked": 5396089,
+            "p_other": 1273067,
+            "p_rest": 539908,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 42094,
+            "p_asked": 4800978,
+            "p_other": 1949650,
+            "p_rest": 458458,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163771,
+            "p_asked": 5239622,
+            "p_other": 1655740,
+            "p_rest": 313711,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4899377,
+            "p_other": 1803114,
+            "p_rest": 506648,
+            "rows": 20
+          }
+        ],
+        "wording": "Tell me my current job."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 87667,
+            "p_asked": 3270391,
+            "p_other": 2238464,
+            "p_rest": 1962404,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 46976,
+            "p_asked": 3269667,
+            "p_other": 2531316,
+            "p_rest": 1670333,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163638,
+            "p_asked": 3194386,
+            "p_other": 2369190,
+            "p_rest": 1907710,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 2594068,
+            "p_other": 2716920,
+            "p_rest": 2160329,
+            "rows": 20
+          }
+        ],
+        "wording": "Tell me where I live now."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 98677,
+            "p_asked": 3142917,
+            "p_other": 3690716,
+            "p_rest": 604798,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 48828,
+            "p_asked": 3077966,
+            "p_other": 3825630,
+            "p_rest": 534871,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196522,
+            "p_asked": 3091840,
+            "p_other": 3967117,
+            "p_rest": 379514,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 3798588,
+            "p_other": 3342583,
+            "p_rest": 297303,
+            "rows": 24
+          }
+        ],
+        "wording": "What is my current job?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 61404,
+            "p_asked": 5341445,
+            "p_other": 1358271,
+            "p_rest": 640421,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 27934,
+            "p_asked": 5221839,
+            "p_other": 1663119,
+            "p_rest": 455200,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 130656,
+            "p_asked": 4920577,
+            "p_other": 2060697,
+            "p_rest": 358889,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 136987,
+            "p_asked": 4488817,
+            "p_other": 2457023,
+            "p_rest": 394358,
+            "rows": 20
+          }
+        ],
+        "wording": "What is my current residence?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 92416,
+            "p_asked": 5294841,
+            "p_other": 1670138,
+            "p_rest": 342395,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 48679,
+            "p_asked": 4869907,
+            "p_other": 2266163,
+            "p_rest": 171325,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4771774,
+            "p_other": 2330525,
+            "p_rest": 205062,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4817068,
+            "p_other": 1972029,
+            "p_rest": 518323,
+            "rows": 20
+          }
+        ],
+        "wording": "What is my job now?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 74254,
+            "p_asked": 2811820,
+            "p_other": 3313779,
+            "p_rest": 428096,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 33896,
+            "p_asked": 3334850,
+            "p_other": 3005321,
+            "p_rest": 213515,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 157401,
+            "p_asked": 3446881,
+            "p_other": 3005841,
+            "p_rest": 100972,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 162199,
+            "p_asked": 3673949,
+            "p_other": 2671883,
+            "p_rest": 207909,
+            "rows": 20
+          }
+        ],
+        "wording": "What job do I currently have?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 95342,
+            "p_asked": 5952732,
+            "p_other": 1006176,
+            "p_rest": 577825,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 46752,
+            "p_asked": 5323068,
+            "p_other": 1603263,
+            "p_rest": 610432,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 192194,
+            "p_asked": 5124388,
+            "p_other": 1561549,
+            "p_rest": 850840,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 194136,
+            "p_asked": 4478547,
+            "p_other": 2006865,
+            "p_rest": 1051389,
+            "rows": 24
+          }
+        ],
+        "wording": "Where do I currently live?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 96461,
+            "p_asked": 4829402,
+            "p_other": 1288270,
+            "p_rest": 337708,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 56753,
+            "p_asked": 4615579,
+            "p_other": 1757127,
+            "p_rest": 82704,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163771,
+            "p_asked": 5143358,
+            "p_other": 1018591,
+            "p_rest": 293443,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 3901671,
+            "p_other": 1901225,
+            "p_rest": 652532,
+            "rows": 20
+          }
+        ],
+        "wording": "Where do I live now?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 63948,
+            "p_asked": 5825318,
+            "p_other": 781818,
+            "p_rest": 536398,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 28305,
+            "p_asked": 5286132,
+            "p_other": 1191196,
+            "p_rest": 666232,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 139199,
+            "p_asked": 5165977,
+            "p_other": 1127200,
+            "p_rest": 850354,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 144149,
+            "p_asked": 4422583,
+            "p_other": 1844930,
+            "p_rest": 876080,
+            "rows": 20
+          }
+        ],
+        "wording": "Where is my current home?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 111782,
+            "p_asked": 5402171,
+            "p_other": 1491488,
+            "p_rest": 905244,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 61225,
+            "p_asked": 4800433,
+            "p_other": 2457863,
+            "p_rest": 540629,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 5114173,
+            "p_other": 1957421,
+            "p_rest": 727345,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 4630240,
+            "p_other": 2517717,
+            "p_rest": 650974,
+            "rows": 24
+          }
+        ],
+        "wording": "Which job do I have now?"
+      }
+    ]
+  },
+  {
+    "arm": "kv4",
+    "by_wording": [
+      {
+        "heads": [
+          {
+            "g_first_sum": 86024,
+            "p_asked": 1976891,
+            "p_other": 2538749,
+            "p_rest": 1022236,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 39000,
+            "p_asked": 1712874,
+            "p_other": 3244390,
+            "p_rest": 580632,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 1793190,
+            "p_other": 2834459,
+            "p_rest": 910273,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 1985170,
+            "p_other": 2793344,
+            "p_rest": 759397,
+            "rows": 20
+          }
+        ],
+        "wording": "Remind me of my current job."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 88657,
+            "p_asked": 5992199,
+            "p_other": 937562,
+            "p_rest": 606973,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 33221,
+            "p_asked": 5426126,
+            "p_other": 1530525,
+            "p_rest": 580096,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 187023,
+            "p_asked": 5336797,
+            "p_other": 1594992,
+            "p_rest": 604967,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 195210,
+            "p_asked": 4725942,
+            "p_other": 1686378,
+            "p_rest": 1124475,
+            "rows": 24
+          }
+        ],
+        "wording": "Remind me where I currently live."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 83438,
+            "p_asked": 5002612,
+            "p_other": 1827250,
+            "p_rest": 543050,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 36405,
+            "p_asked": 4287102,
+            "p_other": 2598193,
+            "p_rest": 487630,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163818,
+            "p_asked": 4818301,
+            "p_other": 2065585,
+            "p_rest": 489032,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4694237,
+            "p_other": 2128859,
+            "p_rest": 549868,
+            "rows": 20
+          }
+        ],
+        "wording": "Tell me my current job."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 85599,
+            "p_asked": 3919192,
+            "p_other": 1780179,
+            "p_rest": 428320,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 39188,
+            "p_asked": 3876859,
+            "p_other": 2071022,
+            "p_rest": 179837,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163615,
+            "p_asked": 3890700,
+            "p_other": 1769664,
+            "p_rest": 467329,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 3460310,
+            "p_other": 2051483,
+            "p_rest": 615950,
+            "rows": 20
+          }
+        ],
+        "wording": "Tell me where I live now."
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 96975,
+            "p_asked": 2351795,
+            "p_other": 5147296,
+            "p_rest": 561937,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 40877,
+            "p_asked": 2213666,
+            "p_other": 5398437,
+            "p_rest": 448943,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196417,
+            "p_asked": 2325258,
+            "p_other": 5283181,
+            "p_rest": 452632,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 2964156,
+            "p_other": 4593277,
+            "p_rest": 503669,
+            "rows": 24
+          }
+        ],
+        "wording": "What is my current job?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 57895,
+            "p_asked": 6079594,
+            "p_other": 877363,
+            "p_rest": 448707,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 19201,
+            "p_asked": 5830628,
+            "p_other": 1234474,
+            "p_rest": 340594,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 131259,
+            "p_asked": 5770226,
+            "p_other": 1336763,
+            "p_rest": 298719,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 138240,
+            "p_asked": 5214000,
+            "p_other": 1869267,
+            "p_rest": 322463,
+            "rows": 20
+          }
+        ],
+        "wording": "What is my current residence?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 90576,
+            "p_asked": 5478171,
+            "p_other": 1573420,
+            "p_rest": 255781,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 41060,
+            "p_asked": 4882103,
+            "p_other": 2293693,
+            "p_rest": 131582,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4836343,
+            "p_other": 2295896,
+            "p_rest": 175153,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4861743,
+            "p_other": 1968282,
+            "p_rest": 477396,
+            "rows": 20
+          }
+        ],
+        "wording": "What is my job now?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 71365,
+            "p_asked": 3017274,
+            "p_other": 3368723,
+            "p_rest": 495373,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 25373,
+            "p_asked": 3370893,
+            "p_other": 3266271,
+            "p_rest": 244219,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 156398,
+            "p_asked": 3466777,
+            "p_other": 3276222,
+            "p_rest": 138367,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 162250,
+            "p_asked": 3716139,
+            "p_other": 2962696,
+            "p_rest": 202564,
+            "rows": 20
+          }
+        ],
+        "wording": "What job do I currently have?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 94620,
+            "p_asked": 6107453,
+            "p_other": 925324,
+            "p_rest": 503948,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 37785,
+            "p_asked": 5616302,
+            "p_other": 1384319,
+            "p_rest": 536124,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 194864,
+            "p_asked": 5284881,
+            "p_other": 1547677,
+            "p_rest": 704197,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 195541,
+            "p_asked": 4872803,
+            "p_other": 1632966,
+            "p_rest": 1031011,
+            "rows": 24
+          }
+        ],
+        "wording": "Where do I currently live?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 96949,
+            "p_asked": 5268647,
+            "p_other": 762425,
+            "p_rest": 260452,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 51526,
+            "p_asked": 5058261,
+            "p_other": 1152204,
+            "p_rest": 81090,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 5429755,
+            "p_other": 644049,
+            "p_rest": 217733,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 163840,
+            "p_asked": 4386501,
+            "p_other": 1362379,
+            "p_rest": 542691,
+            "rows": 20
+          }
+        ],
+        "wording": "Where do I live now?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 60676,
+            "p_asked": 6008034,
+            "p_other": 524783,
+            "p_rest": 610694,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 19819,
+            "p_asked": 5541715,
+            "p_other": 942082,
+            "p_rest": 659730,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 139462,
+            "p_asked": 5276072,
+            "p_other": 914947,
+            "p_rest": 952530,
+            "rows": 20
+          },
+          {
+            "g_first_sum": 143994,
+            "p_asked": 4752708,
+            "p_other": 1583015,
+            "p_rest": 807842,
+            "rows": 20
+          }
+        ],
+        "wording": "Where is my current home?"
+      },
+      {
+        "heads": [
+          {
+            "g_first_sum": 111672,
+            "p_asked": 5110846,
+            "p_other": 2049851,
+            "p_rest": 736477,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 55199,
+            "p_asked": 4571698,
+            "p_other": 2961177,
+            "p_rest": 364369,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 5044978,
+            "p_other": 2291156,
+            "p_rest": 561090,
+            "rows": 24
+          },
+          {
+            "g_first_sum": 196608,
+            "p_asked": 4606131,
+            "p_other": 2735948,
+            "p_rest": 555170,
+            "rows": 24
+          }
+        ],
+        "wording": "Which job do I have now?"
+      }
+    ]
+  }
+]

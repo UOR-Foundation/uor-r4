@@ -1204,29 +1204,36 @@ struct KvSeqWs {
     int64_t* du;          // [max_seq][dim]
     int64_t* rms;         // [max_seq]
     size_t step_stride;
+    // Read heads (claude-474): 1 or 4. Every per-head array below is indexed `[t * heads + h]`
+    // (keys and `dc` by `[e][h * 64 + d]`), so one head keeps every offset of the one-head
+    // layout: `keys`, `pending`, `picked`, `p`, `nsel`, `support`, `g`, `ccopy`, `fcopy`,
+    // `cur_*`, `prev_*`, `g_pre`, `dpc`, `dg` and `dc` are `heads` times as long.
+    uint32_t heads;
 };
 
 // Int32 elements per sequence for `max_seq`, `dim`, `keep` (1 = per-step caches).
-__host__ __device__ __forceinline__ size_t kv_ws32_len(size_t max_seq, size_t dim, uint32_t keep) {
+__host__ __device__ __forceinline__ size_t kv_ws32_len(size_t max_seq, size_t dim, uint32_t keep, size_t heads) {
     size_t steps = keep != 0U ? max_seq : 1U;
-    return max_seq * KV_KEY_DIM + max_seq * dim + KV_KEY_DIM + 2U * max_seq
-        + 9U * steps * dim + 2U * max_seq * KV_TOP_K + 2U * max_seq + 5U * dim
-        + 2U * max_seq + 4U * 64U
-        + 2U * max_seq * KV_TOP_K + max_seq + 2U * KV_TOP_K + 1U;
+    return max_seq * KV_KEY_DIM * heads + max_seq * dim + KV_KEY_DIM * heads + 2U * max_seq
+        + 9U * steps * dim + 2U * max_seq * KV_TOP_K * heads + 2U * max_seq * heads + 5U * dim
+        + max_seq + max_seq * heads + 2U * 64U + 2U * 64U * heads
+        + 2U * max_seq * KV_TOP_K * heads + max_seq * heads + 2U * KV_TOP_K * heads + heads;
 }
 
-__host__ __device__ __forceinline__ size_t kv_ws64_len(size_t max_seq, size_t dim, uint32_t keep) {
-    return (keep != 0U ? (max_seq * KV_KEY_DIM + max_seq * dim + max_seq) : max_seq) + KV_TOP_K
-        + max_seq * (2U + KV_TOP_K);
+__host__ __device__ __forceinline__ size_t kv_ws64_len(size_t max_seq, size_t dim, uint32_t keep, size_t heads) {
+    return (keep != 0U ? (max_seq * KV_KEY_DIM * heads + max_seq * dim + max_seq) : max_seq) + KV_TOP_K
+        + max_seq * heads * (2U + KV_TOP_K);
 }
 
-__device__ KvSeqWs kv_seq_ws(int32_t* base32, int64_t* base64, size_t max_seq, size_t dim, uint32_t keep) {
+__device__ KvSeqWs kv_seq_ws(int32_t* base32, int64_t* base64, size_t max_seq, size_t dim, uint32_t keep, uint32_t heads) {
     KvSeqWs w;
+    size_t hn = heads;
+    w.heads = heads;
     size_t steps = keep != 0U ? max_seq : 1U;
     int32_t* c = base32;
-    w.keys = c; c += max_seq * KV_KEY_DIM;
+    w.keys = c; c += max_seq * KV_KEY_DIM * hn;
     w.values = c; c += max_seq * dim;
-    w.pending = c; c += KV_KEY_DIM;
+    w.pending = c; c += KV_KEY_DIM * hn;
     w.scores = c; c += max_seq;
     w.entry_step = c; c += max_seq;
     w.x_trunk = c; c += steps * dim;
@@ -1238,30 +1245,30 @@ __device__ KvSeqWs kv_seq_ws(int32_t* base32, int64_t* base64, size_t max_seq, s
     w.u_out = c; c += steps * dim;
     w.u_zmid = c; c += steps * dim;
     w.r = c; c += steps * dim;
-    w.picked = c; c += max_seq * KV_TOP_K;
-    w.p = c; c += max_seq * KV_TOP_K;
-    w.nsel = c; c += max_seq;
-    w.support = c; c += max_seq;
+    w.picked = c; c += max_seq * KV_TOP_K * hn;
+    w.p = c; c += max_seq * KV_TOP_K * hn;
+    w.nsel = c; c += max_seq * hn;
+    w.support = c; c += max_seq * hn;
     w.dr = c; c += dim;
     w.dq_full = c; c += dim;
     w.dc_full = c; c += dim;
     w.du_full = c; c += dim;
     w.dx_junk = c; c += dim;
     w.tok = c; c += max_seq;
-    w.g = c; c += max_seq;
+    w.g = c; c += max_seq * hn;
     w.craw = c; c += 64U;
     w.fraw = c; c += 64U;
-    w.ccopy = c; c += 64U;
-    w.fcopy = c; c += 64U;
-    w.cur_e = c; c += max_seq * KV_TOP_K;
-    w.cur_w = c; c += max_seq * KV_TOP_K;
-    w.cur_n = c; c += max_seq;
-    w.prev_e = c; c += KV_TOP_K;
-    w.prev_w = c; c += KV_TOP_K;
-    w.prev_n = c; c += 1U;
+    w.ccopy = c; c += 64U * hn;
+    w.fcopy = c; c += 64U * hn;
+    w.cur_e = c; c += max_seq * KV_TOP_K * hn;
+    w.cur_w = c; c += max_seq * KV_TOP_K * hn;
+    w.cur_n = c; c += max_seq * hn;
+    w.prev_e = c; c += KV_TOP_K * hn;
+    w.prev_w = c; c += KV_TOP_K * hn;
+    w.prev_n = c; c += hn;
     int64_t* e = base64;
     if (keep != 0U) {
-        w.dc = e; e += max_seq * KV_KEY_DIM;
+        w.dc = e; e += max_seq * KV_KEY_DIM * hn;
         w.du = e; e += max_seq * dim;
     } else {
         w.dc = nullptr;
@@ -1269,8 +1276,8 @@ __device__ KvSeqWs kv_seq_ws(int32_t* base32, int64_t* base64, size_t max_seq, s
     }
     w.rms = e; e += max_seq;
     w.dz = e; e += KV_TOP_K;
-    w.g_pre = e; e += max_seq;
-    w.dpc = e; e += max_seq * KV_TOP_K;
+    w.g_pre = e; e += max_seq * hn;
+    w.dpc = e; e += max_seq * KV_TOP_K * hn;
     w.dg = e;
     w.step_stride = keep != 0U ? dim : 0U;
     return w;
@@ -1284,7 +1291,8 @@ struct KvWeights {
     const int16_t* wk;
     const int16_t* wv;
     const int16_t* o_gain;
-    // The copy gate (claude-459), present when `kv_on & 2`: `w[dim]` then `b_q14[1]`.
+    // The copy gate (claude-459), present when `kv_on & 2`: `w[dim]` then `b_q14[1]`. With four
+    // heads (`kv_on & 16`, claude-474) head `h`'s gate follows at `copy_w + h * (dim + 1)`.
     const int16_t* copy_w;
     const int16_t* copy_b;
 };
@@ -1309,31 +1317,24 @@ __device__ __forceinline__ KvWeights kv_weights(const int16_t* kvw, uint32_t dim
 // ---------------------------------------------------------------------------
 #define KV_GATE_SHIFT 24U
 
-// `rs((32768 - g) * s + g * copy, 15)`, clamped to the i32 range.
-__device__ __forceinline__ int32_t kv_mix_dev(int32_t s, int32_t copy, int32_t g) {
-    int64_t acc = (KV_ONE_Q15 - (int64_t)g) * (int64_t)s + (int64_t)g * (int64_t)copy;
-    int64_t v = kv_round_shift(acc, 15U);
-    if (v > 2147483647LL) v = 2147483647LL;
-    if (v < -2147483648LL) v = -2147483648LL;
-    return (int32_t)v;
-}
-
-// The head slot of pick `i` of step `t`.
-__device__ __forceinline__ uint32_t kv_pick_slot(const KvSeqWs& w, uint32_t t, uint32_t i, const uint16_t* vocab_perm) {
-    uint32_t e = (uint32_t)w.picked[(size_t)t * KV_TOP_K + i];
+// The head slot of pick `i` of read head `h` at step `t` (claude-474: per-head rows `t * heads + h`).
+__device__ __forceinline__ uint32_t kv_pick_slot(const KvSeqWs& w, uint32_t t, uint32_t h, uint32_t i, const uint16_t* vocab_perm) {
+    uint32_t e = (uint32_t)w.picked[((size_t)t * w.heads + h) * KV_TOP_K + i];
     return (uint32_t)vocab_perm[(uint32_t)w.tok[e]];
 }
 
-// Copy votes per coarse cell (`cell == 0xFFFFFFFF`) or per slot of `cell`, into `out[64]`.
-__device__ void kv_copy_votes_dev(const KvSeqWs& w, uint32_t t, const uint16_t* vocab_perm, uint32_t cell, int32_t* out) {
+// Copy votes of read head `h` per coarse cell (`cell == 0xFFFFFFFF`) or per slot of `cell`,
+// into `out[64]`.
+__device__ void kv_copy_votes_dev(const KvSeqWs& w, uint32_t t, uint32_t h, const uint16_t* vocab_perm, uint32_t cell, int32_t* out) {
+    size_t th = (size_t)t * w.heads + h;
     for (uint32_t j = 0U; j < 64U; ++j) out[j] = 0;
     // A cursor step votes with its cursor entries instead (`kv_copy_slots`, claude-463).
-    uint32_t cur = (uint32_t)w.cur_n[t];
+    uint32_t cur = (uint32_t)w.cur_n[th];
     if (cur > 0U) {
         for (uint32_t i = 0U; i < cur; ++i) {
-            uint32_t e = (uint32_t)w.cur_e[(size_t)t * KV_TOP_K + i];
+            uint32_t e = (uint32_t)w.cur_e[th * KV_TOP_K + i];
             uint32_t slot = (uint32_t)vocab_perm[(uint32_t)w.tok[e]];
-            int32_t cw = w.cur_w[(size_t)t * KV_TOP_K + i];
+            int32_t cw = w.cur_w[th * KV_TOP_K + i];
             if (cell == 0xFFFFFFFFU) {
                 out[slot >> 6] += cw;
             } else if ((slot >> 6) == cell) {
@@ -1342,10 +1343,10 @@ __device__ void kv_copy_votes_dev(const KvSeqWs& w, uint32_t t, const uint16_t* 
         }
         return;
     }
-    uint32_t cnt = (uint32_t)w.nsel[t];
+    uint32_t cnt = (uint32_t)w.nsel[th];
     for (uint32_t i = 0U; i < cnt; ++i) {
-        uint32_t slot = kv_pick_slot(w, t, i, vocab_perm);
-        int32_t p = w.p[(size_t)t * KV_TOP_K + i];
+        uint32_t slot = kv_pick_slot(w, t, h, i, vocab_perm);
+        int32_t p = w.p[th * KV_TOP_K + i];
         if (cell == 0xFFFFFFFFU) {
             out[slot >> 6] += p;
         } else if ((slot >> 6) == cell) {
@@ -1354,30 +1355,64 @@ __device__ void kv_copy_votes_dev(const KvSeqWs& w, uint32_t t, const uint16_t* 
     }
 }
 
-// Backward of the mixture over one level (`KvCopyGrad::mix_backward`): `ds` becomes the
-// gradient at the head's own scores; the level's share of each pick's `dp` and of `dg` is
-// added to `w.dpc[t]` and `*dg`.
+// The mixture of one level with every read head (`kv_mix_heads`, claude-474):
+// `s' = rs((32768 - sum_h g_h) * s + sum_h g_h * copy_h, 15)`, clamped to the i32 range; one
+// head is `kv_mix`. `copies` receives each head's votes (`[h * 64 + j]`) and `raw`, when not
+// null, the head's own scores. Thread 0 only.
+__device__ void kv_mix_level_dev(const KvSeqWs& w, uint32_t t, const uint16_t* vocab_perm, uint32_t cell,
+                                 int32_t* scores, int32_t* raw, int32_t* copies) {
+    int64_t gsum = 0LL;
+    for (uint32_t h = 0U; h < w.heads; ++h) {
+        kv_copy_votes_dev(w, t, h, vocab_perm, cell, copies + (size_t)h * 64U);
+        gsum += (int64_t)w.g[(size_t)t * w.heads + h];
+    }
+    for (uint32_t j = 0U; j < 64U; ++j) {
+        int32_t s = scores[j];
+        if (raw != nullptr) raw[j] = s;
+        int64_t acc = (KV_ONE_Q15 - gsum) * (int64_t)s;
+        for (uint32_t h = 0U; h < w.heads; ++h) {
+            acc += (int64_t)w.g[(size_t)t * w.heads + h] * (int64_t)copies[(size_t)h * 64U + j];
+        }
+        int64_t v = kv_round_shift(acc, 15U);
+        if (v > 2147483647LL) v = 2147483647LL;
+        if (v < -2147483648LL) v = -2147483648LL;
+        scores[j] = (int32_t)v;
+    }
+}
+
+// Backward of the mixture over one level (`KvCopyGrad::mix_backward_heads`): `ds` becomes the
+// gradient at the head's own scores; each read head's share of its picks' `dp` is added to
+// `w.dpc` and of its gate's `dg` to `dg[h]`. Thread 0 only.
 __device__ void kv_mix_backward_dev(
-    int32_t* ds, const int32_t* s, const int32_t* copy, int32_t g,
+    int32_t* ds, const int32_t* s, const int32_t* copies,
     const KvSeqWs& w, uint32_t t, const uint16_t* vocab_perm, uint32_t cell, int64_t* dg
 ) {
-    int64_t g64 = (int64_t)g;
-    int64_t d_copy[64];
+    int64_t gsum = 0LL;
+    for (uint32_t h = 0U; h < w.heads; ++h) gsum += (int64_t)w.g[(size_t)t * w.heads + h];
+    int64_t d_in[64];
     for (uint32_t j = 0U; j < 64U; ++j) {
-        int64_t d = (int64_t)ds[j];
-        ds[j] = clamp_act64(kv_round_shift(d * (KV_ONE_Q15 - g64), 15U));
-        d_copy[j] = kv_round_shift(d * g64, 15U);
-        *dg += kv_round_shift(d * ((int64_t)copy[j] - (int64_t)s[j]), 15U);
+        d_in[j] = (int64_t)ds[j];
+        ds[j] = clamp_act64(kv_round_shift(d_in[j] * (KV_ONE_Q15 - gsum), 15U));
     }
-    // A cursor step's picks get no copy gradient (`kv_backward_step`, claude-463).
-    if (w.cur_n[t] > 0) return;
-    uint32_t cnt = (uint32_t)w.nsel[t];
-    for (uint32_t i = 0U; i < cnt; ++i) {
-        uint32_t slot = kv_pick_slot(w, t, i, vocab_perm);
-        if (cell == 0xFFFFFFFFU) {
-            w.dpc[(size_t)t * KV_TOP_K + i] += d_copy[slot >> 6];
-        } else if ((slot >> 6) == cell) {
-            w.dpc[(size_t)t * KV_TOP_K + i] += d_copy[slot & 63U];
+    for (uint32_t h = 0U; h < w.heads; ++h) {
+        size_t th = (size_t)t * w.heads + h;
+        int64_t g64 = (int64_t)w.g[th];
+        const int32_t* copy = copies + (size_t)h * 64U;
+        int64_t d_copy[64];
+        for (uint32_t j = 0U; j < 64U; ++j) {
+            d_copy[j] = kv_round_shift(d_in[j] * g64, 15U);
+            dg[h] += kv_round_shift(d_in[j] * ((int64_t)copy[j] - (int64_t)s[j]), 15U);
+        }
+        // A cursor step's picks get no copy gradient (`kv_backward_step`, claude-463).
+        if (w.cur_n[th] > 0) continue;
+        uint32_t cnt = (uint32_t)w.nsel[th];
+        for (uint32_t i = 0U; i < cnt; ++i) {
+            uint32_t slot = kv_pick_slot(w, t, h, i, vocab_perm);
+            if (cell == 0xFFFFFFFFU) {
+                w.dpc[th * KV_TOP_K + i] += d_copy[slot >> 6];
+            } else if ((slot >> 6) == cell) {
+                w.dpc[th * KV_TOP_K + i] += d_copy[slot & 63U];
+            }
         }
     }
 }
@@ -1438,11 +1473,13 @@ __device__ void block_kv_read_forward(
     block_bfy_linear_forward(u_out, u_out, u_zmid, kw.wv, dim, stages);
     __syncthreads();
 
-    // Append the entry (previous key, this value).
+    // Append the entry (previous key of every head, this value).
+    uint32_t H = w.heads;
+    uint32_t kd = KV_KEY_DIM * H;
     if (ms.has_prev) {
         uint32_t e = ms.n_entries;
-        for (uint32_t d = tid; d < KV_KEY_DIM; d += bdim) {
-            w.keys[(size_t)e * KV_KEY_DIM + d] = w.pending[d];
+        for (uint32_t d = tid; d < kd; d += bdim) {
+            w.keys[(size_t)e * kd + d] = w.pending[d];
         }
         for (uint32_t d = tid; d < dim; d += bdim) {
             w.values[(size_t)e * dim + d] = u_out[d];
@@ -1456,148 +1493,169 @@ __device__ void block_kv_read_forward(
     }
     __syncthreads();
 
-    // Scores of every visible entry.
-    for (uint32_t e = ms.start + tid; e < ms.n_entries; e += bdim) {
-        int64_t acc = 0LL;
-        const int32_t* key = w.keys + (size_t)e * KV_KEY_DIM;
-        for (uint32_t d = 0U; d < KV_KEY_DIM; ++d) {
-            acc += (int64_t)q_out[d] * (int64_t)key[d];
-        }
-        int64_t s = kv_round_shift(acc, KV_SCORE_SHIFT);
-        if (s > 2147483647LL) s = 2147483647LL;
-        if (s < -2147483648LL) s = -2147483648LL;
-        w.scores[e] = (int32_t)s;
-    }
-    __syncthreads();
-
-    // Top-k (ties to the lower index) and exact integer sparsemax, by thread 0.
-    int32_t* picked_t = w.picked + (size_t)t * KV_TOP_K;
-    int32_t* p_t = w.p + (size_t)t * KV_TOP_K;
-    if (tid == 0U) {
-        int32_t sel_e[KV_TOP_K];
-        int32_t sel_s[KV_TOP_K];
-        uint32_t cnt = 0U;
-        for (uint32_t e = ms.start; e < ms.n_entries; ++e) {
-            int32_t s = w.scores[e];
-            uint32_t pos = cnt;
-            for (uint32_t i = 0U; i < cnt; ++i) {
-                if (sel_s[i] < s) {
-                    pos = i;
-                    break;
-                }
-            }
-            if (pos < (uint32_t)KV_TOP_K) {
-                uint32_t last = cnt < (uint32_t)KV_TOP_K ? cnt : (uint32_t)KV_TOP_K - 1U;
-                for (uint32_t i = last; i > pos; --i) {
-                    sel_e[i] = sel_e[i - 1U];
-                    sel_s[i] = sel_s[i - 1U];
-                }
-                sel_e[pos] = (int32_t)e;
-                sel_s[pos] = s;
-                if (cnt < (uint32_t)KV_TOP_K) cnt += 1U;
-            }
-        }
-        uint32_t support = 0U;
-        if (cnt > 0U) {
-            support = 1U;
-            int64_t support_sum = (int64_t)sel_s[0];
-            int64_t running = 0LL;
-            for (uint32_t i = 0U; i < cnt; ++i) {
-                int64_t k = (int64_t)(i + 1U);
-                running += (int64_t)sel_s[i];
-                if (KV_ONE_Q15 + k * (int64_t)sel_s[i] > running) {
-                    support = i + 1U;
-                    support_sum = running;
-                }
-            }
-            int64_t tau = kv_floor_div_small(support_sum - KV_ONE_Q15, (uint64_t)support);
-            for (uint32_t i = 0U; i < cnt; ++i) {
-                int64_t pi = (int64_t)sel_s[i] - tau;
-                p_t[i] = pi > 0LL ? (int32_t)pi : 0;
-                picked_t[i] = sel_e[i];
-            }
-        }
-        for (uint32_t i = cnt; i < (uint32_t)KV_TOP_K; ++i) {
-            p_t[i] = 0;
-            picked_t[i] = -1;
-        }
-        w.nsel[t] = (int32_t)cnt;
-        w.support[t] = (int32_t)support;
-        // The copy gate (claude-459): `g = clamp(2 b + rs(w . n, 24), 0, 32768)`; this step's
-        // pointer gradients start at zero.
-        if (copy) {
+    // Each head in turn (claude-474): its scores over every visible entry with its own query
+    // `q_out[64h ..]` and keys, then top-k, sparsemax, gate and cursor by thread 0.
+    for (uint32_t h = 0U; h < H; ++h) {
+        size_t th = (size_t)t * H + h;
+        for (uint32_t e = ms.start + tid; e < ms.n_entries; e += bdim) {
             int64_t acc = 0LL;
-            for (uint32_t d = 0U; d < dim; ++d) {
-                acc += (int64_t)kw.copy_w[d] * (int64_t)n[d];
+            const int32_t* key = w.keys + (size_t)e * kd + (size_t)h * KV_KEY_DIM;
+            const int32_t* q = q_out + (size_t)h * KV_KEY_DIM;
+            for (uint32_t d = 0U; d < KV_KEY_DIM; ++d) {
+                acc += (int64_t)q[d] * (int64_t)key[d];
             }
-            int64_t pre = 2LL * (int64_t)kw.copy_b[0] + kv_round_shift(acc, KV_GATE_SHIFT);
-            int64_t gc = pre < 0LL ? 0LL : (pre > KV_ONE_Q15 ? KV_ONE_Q15 : pre);
-            w.g[t] = (int32_t)gc;
-            w.g_pre[t] = pre;
-            w.dg[t] = 0LL;
-            for (uint32_t i = 0U; i < (uint32_t)KV_TOP_K; ++i) {
-                w.dpc[(size_t)t * KV_TOP_K + i] = 0LL;
-            }
-            // The advancing copy (`kv_advance_cursor`, claude-463): step each kept vote
-            // `(e, w)` to `(e + 1, w)` when this step's token is entry `e`'s token and entry
-            // `e + 1` is visible, the next step of the same passage and older than this step's
-            // own entry; rescale to Q15 one by floor division. Then keep this step's votes
-            // (the cursor if any survived, else the picks of positive weight) for the next.
-            int32_t* ce = w.cur_e + (size_t)t * KV_TOP_K;
-            int32_t* cw = w.cur_w + (size_t)t * KV_TOP_K;
-            uint32_t cn = 0U;
-            if (ms.advance) {
-                if (ms.reset_votes) w.prev_n[0] = 0;
-                uint32_t pn = (uint32_t)w.prev_n[0];
-                int64_t sum = 0LL;
-                for (uint32_t i = 0U; i < pn; ++i) {
-                    uint32_t pe = (uint32_t)w.prev_e[i];
-                    int32_t pw = w.prev_w[i];
-                    uint32_t nx = pe + 1U;
-                    if (pw > 0 && w.tok[pe] == (int32_t)tok && nx < ms.n_entries && nx >= ms.start
-                        && w.entry_step[nx] == w.entry_step[pe] + 1 && w.entry_step[nx] < (int32_t)t) {
-                        ce[cn] = (int32_t)nx;
-                        cw[cn] = pw;
-                        sum += (int64_t)pw;
-                        cn += 1U;
+            int64_t s = kv_round_shift(acc, KV_SCORE_SHIFT);
+            if (s > 2147483647LL) s = 2147483647LL;
+            if (s < -2147483648LL) s = -2147483648LL;
+            w.scores[e] = (int32_t)s;
+        }
+        __syncthreads();
+
+        // Top-k (ties to the lower index) and exact integer sparsemax.
+        int32_t* picked_t = w.picked + th * KV_TOP_K;
+        int32_t* p_t = w.p + th * KV_TOP_K;
+        if (tid == 0U) {
+            int32_t sel_e[KV_TOP_K];
+            int32_t sel_s[KV_TOP_K];
+            uint32_t cnt = 0U;
+            for (uint32_t e = ms.start; e < ms.n_entries; ++e) {
+                int32_t s = w.scores[e];
+                uint32_t pos = cnt;
+                for (uint32_t i = 0U; i < cnt; ++i) {
+                    if (sel_s[i] < s) {
+                        pos = i;
+                        break;
                     }
                 }
-                if (sum > 0LL) {
-                    for (uint32_t i = 0U; i < cn; ++i) {
-                        cw[i] = (int32_t)(((int64_t)cw[i] * KV_ONE_Q15) / sum);
+                if (pos < (uint32_t)KV_TOP_K) {
+                    uint32_t last = cnt < (uint32_t)KV_TOP_K ? cnt : (uint32_t)KV_TOP_K - 1U;
+                    for (uint32_t i = last; i > pos; --i) {
+                        sel_e[i] = sel_e[i - 1U];
+                        sel_s[i] = sel_s[i - 1U];
+                    }
+                    sel_e[pos] = (int32_t)e;
+                    sel_s[pos] = s;
+                    if (cnt < (uint32_t)KV_TOP_K) cnt += 1U;
+                }
+            }
+            uint32_t support = 0U;
+            if (cnt > 0U) {
+                support = 1U;
+                int64_t support_sum = (int64_t)sel_s[0];
+                int64_t running = 0LL;
+                for (uint32_t i = 0U; i < cnt; ++i) {
+                    int64_t k = (int64_t)(i + 1U);
+                    running += (int64_t)sel_s[i];
+                    if (KV_ONE_Q15 + k * (int64_t)sel_s[i] > running) {
+                        support = i + 1U;
+                        support_sum = running;
                     }
                 }
-                uint32_t kn = 0U;
-                if (cn > 0U) {
-                    for (uint32_t i = 0U; i < cn; ++i) {
-                        w.prev_e[kn] = ce[i];
-                        w.prev_w[kn] = cw[i];
-                        kn += 1U;
-                    }
-                } else {
-                    for (uint32_t i = 0U; i < cnt; ++i) {
-                        if (p_t[i] > 0) {
-                            w.prev_e[kn] = picked_t[i];
-                            w.prev_w[kn] = p_t[i];
-                            kn += 1U;
+                int64_t tau = kv_floor_div_small(support_sum - KV_ONE_Q15, (uint64_t)support);
+                for (uint32_t i = 0U; i < cnt; ++i) {
+                    int64_t pi = (int64_t)sel_s[i] - tau;
+                    p_t[i] = pi > 0LL ? (int32_t)pi : 0;
+                    picked_t[i] = sel_e[i];
+                }
+            }
+            for (uint32_t i = cnt; i < (uint32_t)KV_TOP_K; ++i) {
+                p_t[i] = 0;
+                picked_t[i] = -1;
+            }
+            w.nsel[th] = (int32_t)cnt;
+            w.support[th] = (int32_t)support;
+            // The head's copy gate (claude-459, per head claude-474):
+            // `g_h = clamp(2 b_h + rs(w_h . n, 24), 0, 32768 / heads)`; this step's pointer
+            // gradients start at zero.
+            if (copy) {
+                const int16_t* gw = kw.copy_w + (size_t)h * (dim + 1U);
+                int64_t gmax = H == 4U ? (KV_ONE_Q15 >> 2) : KV_ONE_Q15;
+                int64_t acc = 0LL;
+                for (uint32_t d = 0U; d < dim; ++d) {
+                    acc += (int64_t)gw[d] * (int64_t)n[d];
+                }
+                int64_t pre = 2LL * (int64_t)gw[dim] + kv_round_shift(acc, KV_GATE_SHIFT);
+                int64_t gc = pre < 0LL ? 0LL : (pre > gmax ? gmax : pre);
+                w.g[th] = (int32_t)gc;
+                w.g_pre[th] = pre;
+                w.dg[th] = 0LL;
+                for (uint32_t i = 0U; i < (uint32_t)KV_TOP_K; ++i) {
+                    w.dpc[th * KV_TOP_K + i] = 0LL;
+                }
+                // The advancing copy (`kv_advance_cursor`, claude-463), one cursor per head:
+                // step each kept vote `(e, w)` to `(e + 1, w)` when this step's token is entry
+                // `e`'s token and entry `e + 1` is visible, the next step of the same passage
+                // and older than this step's own entry; rescale to Q15 one by floor division.
+                // Then keep this step's votes (the cursor if any survived, else the picks of
+                // positive weight) for the next.
+                int32_t* ce = w.cur_e + th * KV_TOP_K;
+                int32_t* cw = w.cur_w + th * KV_TOP_K;
+                int32_t* pe_h = w.prev_e + (size_t)h * KV_TOP_K;
+                int32_t* pw_h = w.prev_w + (size_t)h * KV_TOP_K;
+                uint32_t cn = 0U;
+                if (ms.advance) {
+                    if (ms.reset_votes) w.prev_n[h] = 0;
+                    uint32_t pn = (uint32_t)w.prev_n[h];
+                    int64_t sum = 0LL;
+                    for (uint32_t i = 0U; i < pn; ++i) {
+                        uint32_t pe = (uint32_t)pe_h[i];
+                        int32_t pw = pw_h[i];
+                        uint32_t nx = pe + 1U;
+                        if (pw > 0 && w.tok[pe] == (int32_t)tok && nx < ms.n_entries && nx >= ms.start
+                            && w.entry_step[nx] == w.entry_step[pe] + 1 && w.entry_step[nx] < (int32_t)t) {
+                            ce[cn] = (int32_t)nx;
+                            cw[cn] = pw;
+                            sum += (int64_t)pw;
+                            cn += 1U;
                         }
                     }
+                    if (sum > 0LL) {
+                        for (uint32_t i = 0U; i < cn; ++i) {
+                            // Both are positive: the exact floor, divide-free (claude-474 audit).
+                            cw[i] = (int32_t)div_u64_nodiv((uint64_t)cw[i] * (uint64_t)KV_ONE_Q15, (uint64_t)sum);
+                        }
+                    }
+                    uint32_t kn = 0U;
+                    if (cn > 0U) {
+                        for (uint32_t i = 0U; i < cn; ++i) {
+                            pe_h[kn] = ce[i];
+                            pw_h[kn] = cw[i];
+                            kn += 1U;
+                        }
+                    } else {
+                        for (uint32_t i = 0U; i < cnt; ++i) {
+                            if (p_t[i] > 0) {
+                                pe_h[kn] = picked_t[i];
+                                pw_h[kn] = p_t[i];
+                                kn += 1U;
+                            }
+                        }
+                    }
+                    w.prev_n[h] = (int32_t)kn;
                 }
-                w.prev_n[0] = (int32_t)kn;
+                w.cur_n[th] = (int32_t)cn;
             }
-            w.cur_n[t] = (int32_t)cn;
         }
+        __syncthreads();
     }
-    __syncthreads();
 
-    // Combine and add.
-    uint32_t cnt = (uint32_t)w.nsel[t];
+    // Combine and add: `r_h = clamp(rs(sum_i p_hi v_i, 15))` and `r = r_0`, then
+    // `r = clamp(r + r_h)` head by head, as `kv_forward` does. Every head sees the same visible
+    // entries, so they have the same pick count.
+    uint32_t cnt = (uint32_t)w.nsel[(size_t)t * H];
     for (uint32_t d = tid; d < dim; d += bdim) {
-        int64_t acc = 0LL;
-        for (uint32_t i = 0U; i < cnt; ++i) {
-            acc += (int64_t)p_t[i] * (int64_t)w.values[(size_t)picked_t[i] * dim + d];
+        int32_t sum = 0;
+        for (uint32_t h = 0U; h < H; ++h) {
+            const int32_t* picked_t = w.picked + ((size_t)t * H + h) * KV_TOP_K;
+            const int32_t* p_t = w.p + ((size_t)t * H + h) * KV_TOP_K;
+            int64_t acc = 0LL;
+            for (uint32_t i = 0U; i < cnt; ++i) {
+                acc += (int64_t)p_t[i] * (int64_t)w.values[(size_t)picked_t[i] * dim + d];
+            }
+            int32_t rh = kv_clamp_i64_act(kv_round_shift(acc, 15U));
+            sum = h == 0U ? rh : kv_clamp_i64_act((int64_t)sum + (int64_t)rh);
         }
-        int32_t rv = cnt > 0U ? kv_clamp_i64_act(kv_round_shift(acc, 15U)) : 0;
+        int32_t rv = cnt > 0U ? sum : 0;
         r[d] = rv;
         if (cnt > 0U) {
             int64_t add = kv_round_shift((int64_t)kw.o_gain[d] * (int64_t)rv, 12U);
@@ -1606,8 +1664,8 @@ __device__ void block_kv_read_forward(
     }
     __syncthreads();
 
-    // Remember this key for the next step.
-    for (uint32_t d = tid; d < KV_KEY_DIM; d += bdim) {
+    // Remember every head's key for the next step.
+    for (uint32_t d = tid; d < kd; d += bdim) {
         w.pending[d] = c_out[d];
     }
     ms.has_prev = true;
@@ -1641,8 +1699,8 @@ __device__ void block_kv_read_backward(
     int64_t* g_wk = g_wq + lin_sz;
     int64_t* g_wv = g_wk + lin_sz;
     int64_t* g_o = g_wv + lin_sz;
+    // Head `h`'s gate gradient is `g_copy_w + h * (dim + 1)`: `w[dim]` then `b[1]` (claude-474).
     int64_t* g_copy_w = g_o + dim;
-    int64_t* g_copy_b = g_copy_w + dim;
 
     size_t so = (size_t)t * w.step_stride;
     int32_t* x_trunk = w.x_trunk + so;
@@ -1654,12 +1712,11 @@ __device__ void block_kv_read_backward(
     int32_t* u_out = w.u_out + so;
     int32_t* u_zmid = w.u_zmid + so;
     const int32_t* r = w.r + so;
-    const int32_t* picked_t = w.picked + (size_t)t * KV_TOP_K;
-    const int32_t* p_t = w.p + (size_t)t * KV_TOP_K;
-    uint32_t cnt = (uint32_t)w.nsel[t];
-    uint32_t support = (uint32_t)w.support[t];
+    uint32_t H = w.heads;
+    uint32_t kd = KV_KEY_DIM * H;
+    uint32_t cnt = (uint32_t)w.nsel[(size_t)t * H];
 
-    // Query gradient accumulates in `dq_full` (first 64 coordinates).
+    // Query gradient accumulates in `dq_full` (head `h` in coordinates `64h .. 64h + 64`).
     for (uint32_t d = tid; d < dim; d += bdim) {
         w.dq_full[d] = 0;
     }
@@ -1672,59 +1729,75 @@ __device__ void block_kv_read_backward(
             w.dr[d] = kv_clamp_i64_act(kv_round_shift(dxv * (int64_t)kw.o_gain[d], 12U));
         }
         __syncthreads();
-        if (tid == 0U) {
-            int64_t dp[KV_TOP_K];
-            int64_t sum = 0LL;
-            for (uint32_t i = 0U; i < support; ++i) {
-                const int32_t* u = w.values + (size_t)picked_t[i] * dim;
-                int64_t acc = 0LL;
-                for (uint32_t d = 0U; d < dim; ++d) {
-                    acc += (int64_t)w.dr[d] * (int64_t)u[d];
+        // `r` is the clamped sum of the heads' reads, so every head gets the same `dr`
+        // (`kv_backward_step`, claude-474).
+        for (uint32_t h = 0U; h < H; ++h) {
+            size_t th = (size_t)t * H + h;
+            const int32_t* picked_t = w.picked + th * KV_TOP_K;
+            const int32_t* p_t = w.p + th * KV_TOP_K;
+            uint32_t support = (uint32_t)w.support[th];
+            if (tid == 0U) {
+                int64_t dp[KV_TOP_K];
+                int64_t sum = 0LL;
+                // A cursor step votes with its cursor, so its picks get no copy gradient.
+                bool copy_dp = copy && w.cur_n[th] == 0;
+                for (uint32_t i = 0U; i < support; ++i) {
+                    const int32_t* u = w.values + (size_t)picked_t[i] * dim;
+                    int64_t acc = 0LL;
+                    for (uint32_t d = 0U; d < dim; ++d) {
+                        acc += (int64_t)w.dr[d] * (int64_t)u[d];
+                    }
+                    dp[i] = kv_round_shift(acc, 15U) + (copy_dp ? w.dpc[th * KV_TOP_K + i] : 0LL);
+                    sum += dp[i];
                 }
-                dp[i] = kv_round_shift(acc, 15U) + (copy ? w.dpc[(size_t)t * KV_TOP_K + i] : 0LL);
-                sum += dp[i];
+                int64_t mean = kv_floor_div_small(sum, (uint64_t)support);
+                for (uint32_t i = 0U; i < (uint32_t)KV_TOP_K; ++i) {
+                    w.dz[i] = i < support ? (dp[i] - mean) : 0LL;
+                }
             }
-            int64_t mean = kv_floor_div_small(sum, (uint64_t)support);
-            for (uint32_t i = 0U; i < (uint32_t)KV_TOP_K; ++i) {
-                w.dz[i] = i < support ? (dp[i] - mean) : 0LL;
+            __syncthreads();
+            const int32_t* q_h = q_out + (size_t)h * KV_KEY_DIM;
+            for (uint32_t d = tid; d < KV_KEY_DIM; d += bdim) {
+                int64_t dq = 0LL;
+                for (uint32_t i = 0U; i < support; ++i) {
+                    int64_t dz = w.dz[i];
+                    uint32_t e = (uint32_t)picked_t[i];
+                    int64_t key_d = (int64_t)w.keys[(size_t)e * kd + (size_t)h * KV_KEY_DIM + d];
+                    uint32_t key_step = (uint32_t)w.entry_step[e] - 1U;
+                    dq += kv_round_shift(dz * key_d, KV_SCORE_SHIFT);
+                    w.dc[(size_t)key_step * kd + (size_t)h * KV_KEY_DIM + d] += kv_round_shift(dz * (int64_t)q_h[d], KV_SCORE_SHIFT);
+                }
+                w.dq_full[h * KV_KEY_DIM + d] = kv_clamp_i64_act(dq);
             }
+            for (uint32_t d = tid; d < dim; d += bdim) {
+                int64_t drv = (int64_t)w.dr[d];
+                for (uint32_t i = 0U; i < cnt; ++i) {
+                    int64_t pi = (int64_t)p_t[i];
+                    if (pi == 0LL) continue;
+                    uint32_t val_step = (uint32_t)w.entry_step[(uint32_t)picked_t[i]];
+                    w.du[(size_t)val_step * dim + d] += kv_round_shift(pi * drv, 15U);
+                }
+            }
+            __syncthreads();
         }
-        __syncthreads();
-        for (uint32_t d = tid; d < KV_KEY_DIM; d += bdim) {
-            int64_t dq = 0LL;
-            for (uint32_t i = 0U; i < support; ++i) {
-                int64_t dz = w.dz[i];
-                uint32_t e = (uint32_t)picked_t[i];
-                int64_t key_d = (int64_t)w.keys[(size_t)e * KV_KEY_DIM + d];
-                uint32_t key_step = (uint32_t)w.entry_step[e] - 1U;
-                dq += kv_round_shift(dz * key_d, KV_SCORE_SHIFT);
-                w.dc[(size_t)key_step * KV_KEY_DIM + d] += kv_round_shift(dz * (int64_t)q_out[d], KV_SCORE_SHIFT);
-            }
-            w.dq_full[d] = kv_clamp_i64_act(dq);
-        }
-        for (uint32_t d = tid; d < dim; d += bdim) {
-            int64_t drv = (int64_t)w.dr[d];
-            for (uint32_t i = 0U; i < cnt; ++i) {
-                int64_t pi = (int64_t)p_t[i];
-                if (pi == 0LL) continue;
-                uint32_t val_step = (uint32_t)w.entry_step[(uint32_t)picked_t[i]];
-                w.du[(size_t)val_step * dim + d] += kv_round_shift(pi * drv, 15U);
-            }
-        }
-        __syncthreads();
     }
 
-    // The copy gate (claude-459): passed through where the clamp is linear; like the read's
-    // other parameters it stops at `n`.
+    // Each head's copy gate (claude-459, per head claude-474): passed through where its clamp
+    // is linear (`0 <= pre <= 32768 / heads`); like the read's other parameters it stops at `n`.
     if (copy) {
-        int64_t dg = w.dg[t];
-        int64_t pre = w.g_pre[t];
-        if (dg != 0LL && pre >= 0LL && pre <= KV_ONE_Q15) {
-            for (uint32_t d = tid; d < dim; d += bdim) {
-                atomic_add_i64(&g_copy_w[d], kv_round_shift(dg * (int64_t)n[d], KV_GATE_SHIFT));
-            }
-            if (tid == 0U) {
-                atomic_add_i64(g_copy_b, 2LL * dg);
+        int64_t gmax = H == 4U ? (KV_ONE_Q15 >> 2) : KV_ONE_Q15;
+        for (uint32_t h = 0U; h < H; ++h) {
+            size_t th = (size_t)t * H + h;
+            int64_t dg = w.dg[th];
+            int64_t pre = w.g_pre[th];
+            int64_t* gw = g_copy_w + (size_t)h * (dim + 1U);
+            if (dg != 0LL && pre >= 0LL && pre <= gmax) {
+                for (uint32_t d = tid; d < dim; d += bdim) {
+                    atomic_add_i64(&gw[d], kv_round_shift(dg * (int64_t)n[d], KV_GATE_SHIFT));
+                }
+                if (tid == 0U) {
+                    atomic_add_i64(&gw[dim], 2LL * dg);
+                }
             }
         }
         __syncthreads();
@@ -1732,7 +1805,7 @@ __device__ void block_kv_read_backward(
 
     // This step's projections are complete: every read that used them came later.
     for (uint32_t d = tid; d < dim; d += bdim) {
-        w.dc_full[d] = d < (uint32_t)KV_KEY_DIM ? kv_clamp_i64_act(w.dc[(size_t)t * KV_KEY_DIM + d]) : 0;
+        w.dc_full[d] = d < kd ? kv_clamp_i64_act(w.dc[(size_t)t * kd + d]) : 0;
         w.du_full[d] = kv_clamp_i64_act(w.du[(size_t)t * dim + d]);
     }
     __syncthreads();
@@ -1791,7 +1864,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     int64_t* __restrict__ grads,                 // same flat length as `weights`
     uint64_t* __restrict__ out_seq_loss,         // [batch_size]
     uint64_t* __restrict__ out_seq_sup,          // [batch_size]
-    uint32_t kv_on,                              // 1 = the in-context read is present (claude-457)
+    uint32_t kv_on,                              // 1 = the read (claude-457); bits 2, 4, 8, 16: copy, advance, trunk, 4 heads
     uint64_t kv_off,                             // offset of the read in `weights` and `grads`
     int32_t* __restrict__ kv_ws32,               // [batch_size * kv_ws32_len(max_seq_len, dim, 1)]
     int64_t* __restrict__ kv_ws64                // [batch_size * kv_ws64_len(max_seq_len, dim, 1)]
@@ -1840,11 +1913,13 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     int32_t* dh_carry_gl = dh_carry_ws + (size_t)b_idx * layers * dim;
     int32_t* dshift_gl = dshift_ws + (size_t)b_idx * layers * (size_t)SHIFT_HIST_LEN_V4 * dim;
 
-    // The in-context read (claude-457): per-sequence workspace, weights and grads.
+    // The in-context read (claude-457): per-sequence workspace, weights and grads. `kv_on & 16`
+    // is the four-head read (claude-474).
+    uint32_t kv_heads = (kv_on & 16U) != 0U ? 4U : 1U;
     KvSeqWs kvw_seq = kv_seq_ws(
-        kv_ws32 + (size_t)b_idx * kv_ws32_len(max_seq_len, dim, 1U),
-        kv_ws64 + (size_t)b_idx * kv_ws64_len(max_seq_len, dim, 1U),
-        max_seq_len, dim, 1U);
+        kv_ws32 + (size_t)b_idx * kv_ws32_len(max_seq_len, dim, 1U, kv_heads),
+        kv_ws64 + (size_t)b_idx * kv_ws64_len(max_seq_len, dim, 1U, kv_heads),
+        max_seq_len, dim, 1U, kv_heads);
     KvWeights kv_wt = kv_weights(weights + kv_off, dim, stages);
     int64_t* g_kv = grads + kv_off;
     bool kv_copy = (kv_on & 2U) != 0U;
@@ -1855,7 +1930,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     kv_ms.advance = (kv_on & 4U) != 0U;
     kv_ms.reset_votes = true;
     if (kv_on != 0U) {
-        size_t n64 = kv_ws64_len(max_seq_len, dim, 1U);
+        size_t n64 = kv_ws64_len(max_seq_len, dim, 1U, kv_heads);
         for (size_t i = tid; i < n64; i += bdim) {
             kvw_seq.dc[i] = 0LL;
         }
@@ -2094,12 +2169,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
             if (tid == 0U) {
                 // The pointer (claude-459): the loss sees the mixed scores.
                 if (kv_copy) {
-                    int32_t g = kvw_seq.g[t];
-                    kv_copy_votes_dev(kvw_seq, t, vocab_perm, 0xFFFFFFFFU, kvw_seq.ccopy);
-                    for (uint32_t c = 0U; c < (uint32_t)HIER_COARSE; ++c) {
-                        kvw_seq.craw[c] = s_scores64[c];
-                        s_scores64[c] = kv_mix_dev(s_scores64[c], kvw_seq.ccopy[c], g);
-                    }
+                    kv_mix_level_dev(kvw_seq, t, vocab_perm, 0xFFFFFFFFU, s_scores64, kvw_seq.craw, kvw_seq.ccopy);
                 }
                 s_loss_c = loss_and_grad_64_dev(s_scores64, t_coarse, loss_code, loss_param, s_dc);
             }
@@ -2109,12 +2179,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
             block_head_dots_64(s_buf3, fine_base, s_scores64, dim, stages);
             if (tid == 0U) {
                 if (kv_copy) {
-                    int32_t g = kvw_seq.g[t];
-                    kv_copy_votes_dev(kvw_seq, t, vocab_perm, t_coarse, kvw_seq.fcopy);
-                    for (uint32_t f = 0U; f < (uint32_t)HIER_FINE; ++f) {
-                        kvw_seq.fraw[f] = s_scores64[f];
-                        s_scores64[f] = kv_mix_dev(s_scores64[f], kvw_seq.fcopy[f], g);
-                    }
+                    kv_mix_level_dev(kvw_seq, t, vocab_perm, t_coarse, s_scores64, kvw_seq.fraw, kvw_seq.fcopy);
                 }
                 s_loss_f = loss_and_grad_64_dev(s_scores64, t_fine, loss_code, loss_param, s_df);
                 if (eos_shift > 0U && tgt_tok == 1U) {
@@ -2140,11 +2205,10 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
                 // Backward of the mixture: `s_dc`/`s_df` become the gradients at the head's
                 // own scores; the picks' `dp` and the gate's `dg` wait for the read's backward.
                 if (kv_copy) {
-                    int32_t g = kvw_seq.g[t];
-                    int64_t dg = 0LL;
-                    kv_mix_backward_dev(s_dc, kvw_seq.craw, kvw_seq.ccopy, g, kvw_seq, t, vocab_perm, 0xFFFFFFFFU, &dg);
-                    kv_mix_backward_dev(s_df, kvw_seq.fraw, kvw_seq.fcopy, g, kvw_seq, t, vocab_perm, t_coarse, &dg);
-                    kvw_seq.dg[t] = dg;
+                    // `dg[t * heads + h]` was zeroed by this step's forward.
+                    int64_t* dg = kvw_seq.dg + (size_t)t * kvw_seq.heads;
+                    kv_mix_backward_dev(s_dc, kvw_seq.craw, kvw_seq.ccopy, kvw_seq, t, vocab_perm, 0xFFFFFFFFU, dg);
+                    kv_mix_backward_dev(s_df, kvw_seq.fraw, kvw_seq.fcopy, kvw_seq, t, vocab_perm, t_coarse, dg);
                 }
             }
             __syncthreads();
@@ -2753,7 +2817,7 @@ extern "C" __global__ void bfy_v4_eval_records_kernel(
     int32_t* __restrict__ shift_workspace,       // [num_recs * layers * 7 * dim]
     uint64_t* __restrict__ out_target_mass_q48,
     uint16_t* __restrict__ out_greedy_tok,
-    uint32_t kv_on,                              // 1 = the in-context read is present (claude-457)
+    uint32_t kv_on,                              // 1 = the read (claude-457); bits 2, 4, 8, 16: copy, advance, trunk, 4 heads
     uint64_t kv_off,
     uint32_t kv_max_seq,                         // the longest record minus one
     int32_t* __restrict__ kv_ws32,               // [num_recs * kv_ws32_len(kv_max_seq, dim, 0)]
@@ -2778,10 +2842,11 @@ extern "C" __global__ void bfy_v4_eval_records_kernel(
 
     int32_t* carry_gl = carry_workspace + (size_t)r_idx * layers * dim;
     int32_t* shift_gl = shift_workspace + (size_t)r_idx * layers * (size_t)SHIFT_HIST_LEN_V4 * dim;
+    uint32_t kv_heads = (kv_on & 16U) != 0U ? 4U : 1U;
     KvSeqWs kvw_rec = kv_seq_ws(
-        kv_ws32 + (size_t)r_idx * kv_ws32_len(kv_max_seq, dim, 0U),
-        kv_ws64 + (size_t)r_idx * kv_ws64_len(kv_max_seq, dim, 0U),
-        kv_max_seq, dim, 0U);
+        kv_ws32 + (size_t)r_idx * kv_ws32_len(kv_max_seq, dim, 0U, kv_heads),
+        kv_ws64 + (size_t)r_idx * kv_ws64_len(kv_max_seq, dim, 0U, kv_heads),
+        kv_max_seq, dim, 0U, kv_heads);
     KvWeights kv_wt = kv_weights(weights + kv_off, dim, stages);
     bool kv_copy = (kv_on & 2U) != 0U;
     KvMemState kv_ms;
@@ -2973,11 +3038,7 @@ extern "C" __global__ void bfy_v4_eval_records_kernel(
             if (tid == 0U) {
                 // The pointer (claude-459): greedy and mass read the mixed scores.
                 if (kv_copy) {
-                    int32_t g = kvw_rec.g[t];
-                    kv_copy_votes_dev(kvw_rec, t, vocab_perm, 0xFFFFFFFFU, kvw_rec.ccopy);
-                    for (uint32_t c = 0U; c < (uint32_t)HIER_COARSE; ++c) {
-                        s_c_scores[c] = kv_mix_dev(s_c_scores[c], kvw_rec.ccopy[c], g);
-                    }
+                    kv_mix_level_dev(kvw_rec, t, vocab_perm, 0xFFFFFFFFU, s_c_scores, nullptr, kvw_rec.ccopy);
                 }
                 scores_64_to_q24_probs_dev(s_c_scores, loss_code, loss_param, s_p_c);
                 uint32_t best_c = 0U;
@@ -3011,11 +3072,7 @@ extern "C" __global__ void bfy_v4_eval_records_kernel(
             );
             if (tid == 0U) {
                 if (kv_copy) {
-                    int32_t g = kvw_rec.g[t];
-                    kv_copy_votes_dev(kvw_rec, t, vocab_perm, tgt_c, kvw_rec.fcopy);
-                    for (uint32_t f = 0U; f < (uint32_t)HIER_FINE; ++f) {
-                        s_f_scores[f] = kv_mix_dev(s_f_scores[f], kvw_rec.fcopy[f], g);
-                    }
+                    kv_mix_level_dev(kvw_rec, t, vocab_perm, tgt_c, s_f_scores, nullptr, kvw_rec.fcopy);
                 }
                 scores_64_to_q24_probs_dev(s_f_scores, loss_code, loss_param, s_p_f);
                 uint64_t mass = (uint64_t)s_p_c[tgt_c] * (uint64_t)s_p_f[tgt_f];
@@ -3037,11 +3094,7 @@ extern "C" __global__ void bfy_v4_eval_records_kernel(
             if (tid == 0U) {
                 // Scores of `tgt_c` were mixed above; another cell's are mixed here.
                 if (kv_copy && best_c != tgt_c) {
-                    int32_t g = kvw_rec.g[t];
-                    kv_copy_votes_dev(kvw_rec, t, vocab_perm, best_c, kvw_rec.fcopy);
-                    for (uint32_t f = 0U; f < (uint32_t)HIER_FINE; ++f) {
-                        s_f_scores[f] = kv_mix_dev(s_f_scores[f], kvw_rec.fcopy[f], g);
-                    }
+                    kv_mix_level_dev(kvw_rec, t, vocab_perm, best_c, s_f_scores, nullptr, kvw_rec.fcopy);
                 }
                 uint32_t best_f = 0U;
                 int32_t best_fs = -2147483648;

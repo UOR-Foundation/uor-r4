@@ -1008,6 +1008,8 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         advance: bool,
         /// The read's query and key gradient into the trunk (claude-467, `kv_on & 8`); needs `kv`.
         trunk: bool,
+        /// Four read heads of 64 dims (claude-474, `kv_on & 16`); needs `copy` and `dim >= 256`.
+        heads4: bool,
     }
     let cases = [
         ParityCase {
@@ -1025,6 +1027,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: false,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d256_l2_reglu4_h8sk8_hb64_carry",
@@ -1041,6 +1044,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: false,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape",
@@ -1057,6 +1061,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: false,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape",
@@ -1073,6 +1078,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: false,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry",
@@ -1089,6 +1095,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: false,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos",
@@ -1105,6 +1112,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: false,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape",
@@ -1121,6 +1129,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: false,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         // The shape of `f0` itself (claude-448 band 0), the model Gate 0 fine-tunes.
         ParityCase {
@@ -1138,6 +1147,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: false,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         // The read with its copy pointer (claude-459): small, then the shape Gate 0c trains.
         ParityCase {
@@ -1155,6 +1165,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: true,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape",
@@ -1171,6 +1182,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: true,
             advance: false,
             trunk: false,
+            heads4: false,
         },
         // The advancing copy (claude-464): small, then the shape Gate 0e trains.
         ParityCase {
@@ -1188,6 +1200,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: true,
             advance: true,
             trunk: false,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape",
@@ -1204,6 +1217,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: true,
             advance: true,
             trunk: false,
+            heads4: false,
         },
         // The read's gradient into the trunk (claude-467): small, then the shape it trains.
         ParityCase {
@@ -1221,6 +1235,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: true,
             advance: true,
             trunk: true,
+            heads4: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape",
@@ -1237,6 +1252,42 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             copy: true,
             advance: true,
             trunk: true,
+            heads4: false,
+        },
+        // The four-head read (claude-474): small, then the shape it trains (fa: bands, f0 sizes).
+        ParityCase {
+            name: "v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x",
+            dim: 256,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 3,
+            kv: true,
+            copy: true,
+            advance: true,
+            trunk: true,
+            heads4: true,
+        },
+        ParityCase {
+            name: "v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape",
+            dim: 1024,
+            layers: 6,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            sub_keys: 16,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 2,
+            kv: true,
+            copy: true,
+            advance: true,
+            trunk: true,
+            heads4: true,
         },
     ];
 
@@ -1301,6 +1352,22 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         }
         if tc.advance {
             cpu_model.enable_advancing_copy().map_err(|e| e.to_string())?;
+        }
+        if tc.heads4 {
+            // Four live gates inside their clamp's linear range (0..=8192), each with its own
+            // state-dependent weight, so every head's `g_h` and its gradient move.
+            cpu_model.enable_kv_heads(4).map_err(|e| e.to_string())?;
+            let gate = cpu_model.kv.as_mut().and_then(|k| k.copy.as_mut()).expect("gate enabled");
+            let live = |h: usize, w: &mut [i16], b: &mut [i16]| {
+                b[0] = 1500 + 200 * h as i16;
+                for (d, x) in w.iter_mut().enumerate() {
+                    *x = ((((d + 7 * h) * 37) % 41) as i16 - 20) * 300;
+                }
+            };
+            live(0, &mut gate.w, &mut gate.b_q14);
+            for (h, x) in gate.extra.iter_mut().enumerate() {
+                live(h + 1, &mut x.w, &mut x.b_q14);
+            }
         }
         let mut cpu_adam =
             uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&cpu_model);
@@ -1564,21 +1631,32 @@ fn cmd_finite(args: &[String]) -> Res<()> {
                     .map_err(|e| e.to_string())?;
                 if tc.kv {
                     let kvl = fast_sess.kv_last.as_ref().expect("read ran");
-                    let row = (s_idx * gpu_reads.max_seq + pos) * KV_TOP_K;
-                    let nsel = gpu_reads.nsel[s_idx * gpu_reads.max_seq + pos] as usize;
-                    reads_checked += 1;
-                    if nsel > 0 {
-                        reads_nonempty += 1;
-                    }
-                    if nsel != kvl.picked.len() {
+                    // Every read head (claude-474): GPU rows `(sequence, position, head)`.
+                    let hn = gpu_reads.heads;
+                    if kvl.heads() != hn {
                         read_diffs += 1;
-                    } else {
-                        for i in 0..nsel {
-                            if gpu_reads.picked[row + i] != kvl.picked[i] as i32 + kv_base
-                                || gpu_reads.p[row + i] != kvl.p[i]
-                            {
-                                read_diffs += 1;
+                    }
+                    for h in 0..hn.min(kvl.heads()) {
+                        let (picked, p, _, g, _, _) = kvl.head(h);
+                        let rh = (s_idx * gpu_reads.max_seq + pos) * hn + h;
+                        let (row, nsel) = (rh * KV_TOP_K, gpu_reads.nsel[rh] as usize);
+                        reads_checked += 1;
+                        if nsel > 0 {
+                            reads_nonempty += 1;
+                        }
+                        if nsel != picked.len() {
+                            read_diffs += 1;
+                        } else {
+                            for i in 0..nsel {
+                                if gpu_reads.picked[row + i] != picked[i] as i32 + kv_base
+                                    || gpu_reads.p[row + i] != p[i]
+                                {
+                                    read_diffs += 1;
+                                }
                             }
+                        }
+                        if !gpu_reads.g.is_empty() && gpu_reads.g[rh] != g {
+                            read_diffs += 1;
                         }
                     }
                 }

@@ -139,6 +139,62 @@ fn turns<'a>(context: &'a [String], query: &'a str) -> Vec<(&'static str, &'a st
         .collect()
 }
 
+/// The context turn that tells `answers`' value: the one turn whose text holds an accepted
+/// value (without its final full stop) as whole words; `None` when no turn or several do.
+fn told_turn(context: &[String], answers: &FrozenAnswers) -> Option<usize> {
+    let hits: Vec<usize> = (0..context.len())
+        .filter(|&i| {
+            answers.accepted.iter().any(|a| {
+                let v = a.trim_end_matches('\n').trim_end_matches('.');
+                crate::gate0b::contains_words(&context[i], v)
+            })
+        })
+        .collect();
+    (hits.len() == 1).then(|| hits[0])
+}
+
+/// Per-head read diagnostics for one active row (claude-474, design item 9; never in the
+/// digest). For each head: its gate at the first reply step, and the summed weight (Q15) its
+/// picks put, over every reply step, on entries inside the asked told turn, the other told
+/// turn and everywhere else. Turn spans come from the client's own encoder: the user range of
+/// the prompt cut after each context turn, checked to be a prefix of the full prompt.
+fn head_diag(tok: &ByteBpeTokenizer, cases: &[Case], k: usize, prompt: &[u16], r: &Reply) -> Res<Value> {
+    let c = &cases[k];
+    let t = turns(&c.context, &c.query);
+    let mut spans = Vec::with_capacity(c.context.len());
+    for i in 0..c.context.len() {
+        let (p, range) = encode_prompt(tok, &t[..=i])?;
+        if !prompt.starts_with(&p[..range.end]) {
+            return Err(format!("{}: context turn {i} is not a prefix of the prompt", c.id));
+        }
+        spans.push(range);
+    }
+    let asked = told_turn(&c.context, &c.answers);
+    let other = told_turn(&c.context, &cases[k ^ 1].answers).filter(|&o| Some(o) != asked);
+    let class = |pos: usize| -> usize {
+        match spans.iter().position(|s| s.contains(&pos)) {
+            Some(i) if Some(i) == asked => 0,
+            Some(i) if Some(i) == other => 1,
+            _ => 2,
+        }
+    };
+    let first = prompt.len() - 1;
+    let nh = r.heads.get(first).map_or(0, Vec::len);
+    let mut out = Vec::with_capacity(nh);
+    for h in 0..nh {
+        let mut share = [0i64; 3];
+        for step in r.heads.iter().skip(first).take(r.emitted.len()) {
+            if let Some((picks, _)) = step.get(h) {
+                for &(pos, w) in picks {
+                    share[class(pos)] += i64::from(w);
+                }
+            }
+        }
+        out.push(json!({"g_first": r.heads[first][h].1, "p_asked": share[0], "p_other": share[1], "p_rest": share[2]}));
+    }
+    Ok(json!({"asked_turn": asked, "other_turn": other, "heads": out}))
+}
+
 /// The panel's pins and name. Another sealed panel in the same schema is read only under
 /// its own explicit pins (claude-469); with none of the three flags they are m2-fresh256's.
 fn panel_pins(args: &[String]) -> Res<(String, String, String)> {
@@ -199,6 +255,7 @@ pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
         let (mut complete, mut eos, mut value_in_reply) = (0usize, 0usize, 0usize);
         let mut by_pair: BTreeMap<&str, Vec<(bool, Vec<u16>)>> = BTreeMap::new();
         let mut rows = Vec::new();
+        let mut wording: BTreeMap<String, Vec<[i64; 5]>> = BTreeMap::new();
         for (k, c) in cases.iter().enumerate() {
             let t = match arm {
                 "active" => turns(&c.context, &c.query),
@@ -219,7 +276,18 @@ pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
                     .map_err(|e| e.to_string())?;
                 }
             }
-            let r = reply(&prepared, &tok, prompt, 48)?;
+            let r = reply(&prepared, &tok, prompt.clone(), 48)?;
+            let diag = if arm == "active" { head_diag(&tok, &cases, k, &prompt, &r)? } else { Value::Null };
+            if let Some(hs) = diag["heads"].as_array() {
+                let w = wording.entry(c.query.clone()).or_insert_with(|| vec![[0; 5]; hs.len()]);
+                for (h, x) in hs.iter().enumerate() {
+                    let f = |n: &str| x[n].as_i64().unwrap_or(0);
+                    let s = [1, f("g_first"), f("p_asked"), f("p_other"), f("p_rest")];
+                    for j in 0..5 {
+                        w[h][j] += s[j];
+                    }
+                }
+            }
             let ok = r.stop == "eos" && c.answers.accepts(&r.text);
             // Diagnostic only (not the grader): an accepted answer's value text, without its
             // final full stop, appears in the reply as whole words.
@@ -237,7 +305,7 @@ pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
                 .or_default()
                 .push((ok, r.emitted.clone()));
             rows.push(json!({"k": k, "id": c.id, "reply": r.text, "stop": r.stop, "complete": ok, "value_in_reply": has_value,
-                "accepted": c.answers.accepted}));
+                "accepted": c.answers.accepted, "read_heads": diag}));
             all.push(r);
         }
         let pairs = by_pair
@@ -247,6 +315,7 @@ pub fn cmd_fresh256_replay(args: &[String]) -> Res<()> {
         arms.insert(arm.to_owned(), json!({
             "rows": cases.len(), "complete": complete, "pairs_both_complete_distinct": pairs, "eos": eos,
             "value_in_reply": value_in_reply, "replies": rows,
+            "read_heads_by_wording": wording.iter().map(|(q, hs)| json!({"wording": q, "heads": hs.iter().map(|s| json!({"rows": s[0], "g_first_sum": s[1], "p_asked": s[2], "p_other": s[3], "p_rest": s[4]})).collect::<Vec<_>>()})).collect::<Vec<_>>(),
         }));
         println!("[fresh256-replay] arm={arm} complete={complete}/256 pairs={pairs}/128 eos={eos} value_in_reply={value_in_reply}");
     }

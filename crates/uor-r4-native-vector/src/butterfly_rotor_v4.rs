@@ -35,7 +35,8 @@ use crate::butterfly_rotor_v3::{
     TANGENT_CLAMP_V3,
 };
 use crate::butterfly_kvread::{
-    kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward, kv_mix,
+    kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward, kv_head_slots,
+    kv_mix, kv_mix_heads, KvGateHead, KV_GATE_BIAS_INIT_MULTI_Q14, KV_MAX_HEADS,
     KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
 };
 use crate::{Error, Result};
@@ -57,6 +58,9 @@ pub const UORBFY04_COPY_FLAG: u8 = 4;
 /// Header block bit 3: the copy pointer advances along the passage (claude-463). Needs bit 2.
 /// It adds no bytes: the flag is the whole of the change to the file.
 pub const UORBFY04_ADVANCE_FLAG: u8 = 8;
+/// Header block bit 4: the read has four heads of 64 (claude-474). Needs bit 2; the three extra
+/// heads' gates (`w` then `b`, head order) follow head 0's gate.
+pub const UORBFY04_KV_HEADS4_FLAG: u8 = 16;
 pub const UORBFY04_VERSION: u32 = 1;
 
 /// Carry band code `0`: no bands. It writes the header byte every earlier artifact has.
@@ -802,6 +806,8 @@ pub struct KvAdamStateV4 {
     pub v_copy_w: Vec<u64>,
     pub m_copy_b: Vec<i32>,
     pub v_copy_b: Vec<u64>,
+    /// Moments of read heads `1 .. H` gates (claude-474): `(m_w, v_w, m_b, v_b)` per head.
+    pub copy_x: Vec<(Vec<i32>, Vec<u64>, Vec<i32>, Vec<u64>)>,
 }
 
 impl KvAdamStateV4 {
@@ -818,6 +824,7 @@ impl KvAdamStateV4 {
             v_copy_w: Vec::new(),
             m_copy_b: Vec::new(),
             v_copy_b: Vec::new(),
+            copy_x: Vec::new(),
         }
     }
 }
@@ -895,6 +902,11 @@ impl ButterflyV4AdamState {
                 akv.v_copy_w = vec![0; gate.w.len()];
                 akv.m_copy_b = vec![0; gate.b_q14.len()];
                 akv.v_copy_b = vec![0; gate.b_q14.len()];
+                akv.copy_x = gate
+                    .extra
+                    .iter()
+                    .map(|x| (vec![0; x.w.len()], vec![0; x.w.len()], vec![0; x.b_q14.len()], vec![0; x.b_q14.len()]))
+                    .collect();
             }
             a.kv = Some(akv);
         }
@@ -909,6 +921,71 @@ pub struct CopyVotes {
     pub g: i32,
     pub slots: Vec<(usize, i32)>,
     pub coarse: [i32; HIER_COARSE],
+    /// Read heads `1 .. H` (claude-474); empty for one head.
+    pub extra: Vec<HeadVotes>,
+}
+
+/// One extra read head's votes (claude-474), as head 0's fields of [`CopyVotes`].
+#[derive(Clone, Debug)]
+pub struct HeadVotes {
+    pub g: i32,
+    pub slots: Vec<(usize, i32)>,
+    pub coarse: [i32; HIER_COARSE],
+}
+
+impl CopyVotes {
+    /// The gate of every head, head 0 first.
+    pub fn gates(&self) -> Vec<i32> {
+        std::iter::once(self.g).chain(self.extra.iter().map(|h| h.g)).collect()
+    }
+
+    /// The sum of every head's gate (the one gate for one head).
+    pub fn gate_sum(&self) -> i64 {
+        self.gates().iter().map(|&g| i64::from(g)).sum()
+    }
+
+    /// The slots of every head, head 0 first.
+    pub fn all_slots(&self) -> Vec<Vec<(usize, i32)>> {
+        std::iter::once(self.slots.clone())
+            .chain(self.extra.iter().map(|h| h.slots.clone()))
+            .collect()
+    }
+
+    /// The coarse copy scores of every head, head 0 first.
+    pub fn coarse_all(&self) -> Vec<[i32; HIER_COARSE]> {
+        std::iter::once(self.coarse)
+            .chain(self.extra.iter().map(|h| h.coarse))
+            .collect()
+    }
+
+    /// The fine copy scores of `cell` for every head, head 0 first.
+    pub fn fine(&self, cell: usize) -> Vec<[i32; HIER_FINE]> {
+        std::iter::once(kv_copy_fine(&self.slots, cell))
+            .chain(self.extra.iter().map(|h| kv_copy_fine(&h.slots, cell)))
+            .collect()
+    }
+
+    /// Mixed coarse score of cell `c`; with one head this is `kv_mix(s, coarse[c], g)`.
+    pub fn mix_coarse(&self, s: i32, c: usize) -> i32 {
+        if self.extra.is_empty() {
+            return kv_mix(s, self.coarse[c], self.g);
+        }
+        let terms: Vec<(i32, i32)> = std::iter::once((self.coarse[c], self.g))
+            .chain(self.extra.iter().map(|h| (h.coarse[c], h.g)))
+            .collect();
+        kv_mix_heads(s, &terms)
+    }
+
+    /// Mixed fine score of slot `f`, given `fine` from [`Self::fine`].
+    pub fn mix_fine(&self, s: i32, fine: &[[i32; HIER_FINE]], f: usize) -> i32 {
+        if self.extra.is_empty() {
+            return kv_mix(s, fine[0][f], self.g);
+        }
+        let terms: Vec<(i32, i32)> = std::iter::once((fine[0][f], self.g))
+            .chain(self.extra.iter().zip(&fine[1..]).map(|(h, fc)| (fc[f], h.g)))
+            .collect();
+        kv_mix_heads(s, &terms)
+    }
 }
 
 /// The votes of a read with a copy gate, or `None` (no read, no gate, or no step cache).
@@ -921,10 +998,23 @@ pub fn copy_votes(
     let (_, kvc) = (kv.and_then(|k| k.copy.as_ref())?, cache?);
     let slots = kv_copy_slots(kvc, mem, vocab_perm);
     let coarse = kv_copy_coarse(&slots);
+    let extra = kvc
+        .extra
+        .iter()
+        .map(|h| {
+            let slots = kv_head_slots(&h.picked, &h.p, &h.cursor, mem, vocab_perm);
+            HeadVotes {
+                g: h.g,
+                coarse: kv_copy_coarse(&slots),
+                slots,
+            }
+        })
+        .collect();
     Some(CopyVotes {
         g: kvc.g,
         slots,
         coarse,
+        extra,
     })
 }
 
@@ -1147,6 +1237,37 @@ impl ButterflyV4Model {
             return Err(invalid("the copy pointer already advances"));
         }
         gate.advance = true;
+        Ok(())
+    }
+
+    /// Gives the read `heads` heads of 64 (claude-474): head `h` queries with `q_out[64h ..]`
+    /// and keys with `c_out[64h ..]`, each with its own copy gate, clamped to `32768 / heads`.
+    /// Every gate restarts at `w = 0`, `b = 1024`, so the gates sum to the one-head start.
+    /// Only `1` (no change) and `4` are allowed.
+    pub fn enable_kv_heads(&mut self, heads: usize) -> Result<()> {
+        let dim = self.cfg.dim;
+        let gate = self
+            .kv
+            .as_mut()
+            .and_then(|kv| kv.copy.as_mut())
+            .ok_or_else(|| invalid("read heads need the copy pointer"))?;
+        if heads == 1 {
+            return Ok(());
+        }
+        if heads != KV_MAX_HEADS || dim < heads * crate::butterfly_kvread::KV_KEY_DIM {
+            return Err(invalid(format!("unsupported KV head count {heads} at dim {dim}")));
+        }
+        if !gate.extra.is_empty() {
+            return Err(invalid("the read already has several heads"));
+        }
+        gate.w.fill(0);
+        gate.b_q14 = vec![KV_GATE_BIAS_INIT_MULTI_Q14];
+        gate.extra = (1..heads)
+            .map(|_| KvGateHead {
+                w: vec![0; dim],
+                b_q14: vec![KV_GATE_BIAS_INIT_MULTI_Q14],
+            })
+            .collect();
         Ok(())
     }
 
@@ -1465,7 +1586,7 @@ impl ButterflyV4Model {
             let row = &self.coarse_centroids[c * dim..(c + 1) * dim];
             let sc = Self::head_dot_q15(&cache.h_coarse, row);
             let sc = match &copy {
-                Some(v) => kv_mix(sc, v.coarse[c], v.g),
+                Some(v) => v.mix_coarse(sc, c),
                 None => sc,
             };
             *cs = sc;
@@ -1482,13 +1603,13 @@ impl ButterflyV4Model {
         let mut fine_scores = [0i32; HIER_FINE];
         let mut best_f: Option<usize> = None;
         let mut best_f_score = i32::MIN;
-        let fine_copy = copy.as_ref().map(|v| (v.g, kv_copy_fine(&v.slots, best_c)));
+        let fine_copy = copy.as_ref().map(|v| (v, v.fine(best_c)));
         for (f, fs) in fine_scores.iter_mut().enumerate() {
             let slot = best_c * HIER_FINE + f;
             let row = &self.readout_emb[slot * dim..(slot + 1) * dim];
             let sc = Self::head_dot_q15(&cache.h_fine, row);
-            let sc = match fine_copy {
-                Some((g, fc)) => kv_mix(sc, fc[f], g),
+            let sc = match &fine_copy {
+                Some((v, fc)) => v.mix_fine(sc, fc, f),
                 None => sc,
             };
             *fs = sc;
@@ -1547,7 +1668,7 @@ impl ButterflyV4Model {
         }
         if let Some(v) = votes {
             for (c, cs) in c_scores.iter_mut().enumerate() {
-                *cs = kv_mix(*cs, v.coarse[c], v.g);
+                *cs = v.mix_coarse(*cs, c);
             }
         }
         let p_c = scores_64_to_q24_probs(&c_scores, self.cfg.loss_kind);
@@ -1561,9 +1682,9 @@ impl ButterflyV4Model {
             );
         }
         if let Some(v) = votes {
-            let fc = kv_copy_fine(&v.slots, tgt_c);
+            let fc = v.fine(tgt_c);
             for (f, fs) in f_scores.iter_mut().enumerate() {
-                *fs = kv_mix(*fs, fc[f], v.g);
+                *fs = v.mix_fine(*fs, &fc, f);
             }
         }
         let p_f = scores_64_to_q24_probs(&f_scores, self.cfg.loss_kind);
@@ -1712,7 +1833,7 @@ impl ButterflyV4Model {
                 let c_raw = c_scores;
                 if let Some(v) = &votes {
                     for c in 0..HIER_COARSE {
-                        c_scores[c] = kv_mix(c_raw[c], v.coarse[c], v.g);
+                        c_scores[c] = v.mix_coarse(c_raw[c], c);
                     }
                 }
                 let (lc, mut dc) = loss_and_grad_64(&c_scores, tgt_c, self.cfg.loss_kind);
@@ -1726,10 +1847,10 @@ impl ButterflyV4Model {
                     );
                 }
                 let f_raw = f_scores;
-                let fine_copy = votes.as_ref().map(|v| kv_copy_fine(&v.slots, tgt_c));
+                let fine_copy = votes.as_ref().map(|v| v.fine(tgt_c));
                 if let (Some(v), Some(fc)) = (&votes, &fine_copy) {
                     for f in 0..HIER_FINE {
-                        f_scores[f] = kv_mix(f_raw[f], fc[f], v.g);
+                        f_scores[f] = v.mix_fine(f_raw[f], fc, f);
                     }
                 }
                 let (lf, mut df) = loss_and_grad_64(&f_scores, tgt_f, self.cfg.loss_kind);
@@ -1754,14 +1875,14 @@ impl ButterflyV4Model {
                 // Backward of the mixture: `dc`/`df` become the gradients at the head's own
                 // scores; the picks' `dp` and the gate's `dg` wait for the read's backward.
                 if let (Some(v), Some(fc)) = (&votes, &fine_copy) {
-                    let mut cg = KvCopyGrad {
-                        dp: vec![0; v.slots.len()],
-                        dg: 0,
-                    };
-                    dc = cg.mix_backward(&dc, &c_raw, &v.coarse, v.g, &v.slots, |slot| {
+                    // Every read head votes (claude-474); one head is `mix_backward` exactly.
+                    let slots = v.all_slots();
+                    let gs = v.gates();
+                    let mut cg = KvCopyGrad::for_slots(&slots);
+                    dc = cg.mix_backward_heads(&dc, &c_raw, &v.coarse_all(), &gs, &slots, |slot| {
                         Some(slot / HIER_FINE)
                     });
-                    df = cg.mix_backward(&df, &f_raw, fc, v.g, &v.slots, |slot| {
+                    df = cg.mix_backward_heads(&df, &f_raw, fc, &gs, &slots, |slot| {
                         (slot / HIER_FINE == tgt_c).then_some(slot % HIER_FINE)
                     });
                     copy_grads[t] = Some(cg);
@@ -2653,6 +2774,28 @@ impl ButterflyV4Model {
                         &mut cursor,
                     );
                 }
+                // The gates of read heads 1 .. H follow head 0's (claude-474), in head order.
+                if akv.copy_x.len() != gate.extra.len() {
+                    akv.copy_x = gate
+                        .extra
+                        .iter()
+                        .map(|x| {
+                            (vec![0; x.w.len()], vec![0; x.w.len()], vec![0; x.b_q14.len()], vec![0; x.b_q14.len()])
+                        })
+                        .collect();
+                }
+                for (h, x) in gate.extra.iter_mut().enumerate() {
+                    let (mw, vw, mb, vb) = &mut akv.copy_x[h];
+                    for (p, g, m, v) in [
+                        (&mut x.w, &gkv.copy_w_x[h], mw, vw),
+                        (&mut x.b_q14, &gkv.copy_b_x[h], mb, vb),
+                    ] {
+                        adamw_update_slice_v4(
+                            p, g, m, v, lr_q8, q15_lim, false, false, true, wd_shift, eps,
+                            step_seed, &mut cursor,
+                        );
+                    }
+                }
             }
         }
     }
@@ -2823,6 +2966,15 @@ impl ButterflyV4Model {
         {
             blocks |= UORBFY04_ADVANCE_FLAG;
         }
+        // Bit 4: the read has four heads (claude-474).
+        if self
+            .kv
+            .as_ref()
+            .and_then(|kv| kv.copy.as_ref())
+            .is_some_and(|g| g.heads() == KV_MAX_HEADS)
+        {
+            blocks |= UORBFY04_KV_HEADS4_FLAG;
+        }
         out.push(blocks);
         out.push(0u8);
         out.extend_from_slice(&lp.to_le_bytes());
@@ -2887,6 +3039,10 @@ impl ButterflyV4Model {
             if let Some(gate) = &kv.copy {
                 push_i16(&mut out, &gate.w);
                 push_i16(&mut out, &gate.b_q14);
+                for x in &gate.extra {
+                    push_i16(&mut out, &x.w);
+                    push_i16(&mut out, &x.b_q14);
+                }
             }
         }
         let checksum = Self::fnv1a_64(&out);
@@ -2979,9 +3135,11 @@ impl ButterflyV4Model {
             > (UORBFY04_KV_FLAG
                 | UORBFY04_LOOKBACK_FLAG
                 | UORBFY04_COPY_FLAG
-                | UORBFY04_ADVANCE_FLAG)
+                | UORBFY04_ADVANCE_FLAG
+                | UORBFY04_KV_HEADS4_FLAG)
             || (block_flags & UORBFY04_COPY_FLAG != 0 && block_flags & UORBFY04_KV_FLAG == 0)
             || (block_flags & UORBFY04_ADVANCE_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
+            || (block_flags & UORBFY04_KV_HEADS4_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
         {
             return Err(invalid(format!(
                 "unknown UORBFY04 block flags {block_flags}"
@@ -3148,10 +3306,22 @@ impl ButterflyV4Model {
             let copy = if block_flags & UORBFY04_COPY_FLAG != 0 {
                 let w = read_i16_vec(&mut cur, dim)?;
                 let b_q14 = read_i16_vec(&mut cur, 1)?;
+                let mut extra = Vec::new();
+                if block_flags & UORBFY04_KV_HEADS4_FLAG != 0 {
+                    if dim < KV_MAX_HEADS * crate::butterfly_kvread::KV_KEY_DIM {
+                        return Err(invalid("UORBFY04 four-head read needs dim >= 256"));
+                    }
+                    for _ in 1..KV_MAX_HEADS {
+                        let w = read_i16_vec(&mut cur, dim)?;
+                        let b_q14 = read_i16_vec(&mut cur, 1)?;
+                        extra.push(KvGateHead { w, b_q14 });
+                    }
+                }
                 Some(KvCopyGate {
                     w,
                     b_q14,
                     advance: block_flags & UORBFY04_ADVANCE_FLAG != 0,
+                    extra,
                 })
             } else {
                 None
@@ -4008,7 +4178,7 @@ impl ButterflyV4Prepared {
         s.tokens_seen += 1;
         let copy = copy_votes(self.kv.as_ref(), s.kv_last.as_ref(), &s.kv_mem, &self.vocab_perm);
         let mix_c = |c: usize, sc: i32| match &copy {
-            Some(v) => kv_mix(sc, v.coarse[c], v.g),
+            Some(v) => v.mix_coarse(sc, c),
             None => sc,
         };
 
@@ -4057,9 +4227,9 @@ impl ButterflyV4Prepared {
         let mut best_f: Option<usize> = None;
         let mut best_f_score = i32::MIN;
         let cell_base = best_c * HIER_FINE;
-        let fine_copy = copy.as_ref().map(|v| (v.g, kv_copy_fine(&v.slots, best_c)));
+        let fine_copy = copy.as_ref().map(|v| (v, v.fine(best_c)));
         let mix_f = |f: usize, sc: i32| match &fine_copy {
-            Some((g, fc)) => kv_mix(sc, fc[f], *g),
+            Some((v, fc)) => v.mix_fine(sc, fc, f),
             None => sc,
         };
         for fg in 0..(HIER_FINE / 4) {
@@ -4158,7 +4328,7 @@ impl ButterflyV4Prepared {
         }
         if let Some(v) = votes {
             for (c, cs) in c_scores.iter_mut().enumerate() {
-                *cs = kv_mix(*cs, v.coarse[c], v.g);
+                *cs = v.mix_coarse(*cs, c);
             }
         }
         let p_c = scores_64_to_q24_probs(&c_scores, self.cfg.loss_kind);
@@ -4177,9 +4347,9 @@ impl ButterflyV4Prepared {
             f_scores[f0..f0 + 4].copy_from_slice(&sc4);
         }
         if let Some(v) = votes {
-            let fc = kv_copy_fine(&v.slots, tgt_c);
+            let fc = v.fine(tgt_c);
             for (f, fs) in f_scores.iter_mut().enumerate() {
-                *fs = kv_mix(*fs, fc[f], v.g);
+                *fs = v.mix_fine(*fs, &fc, f);
             }
         }
         let p_f = scores_64_to_q24_probs(&f_scores, self.cfg.loss_kind);
@@ -5733,17 +5903,17 @@ mod kv_tests {
                     let row = &m.coarse_centroids[c * dim..(c + 1) * dim];
                     *sc = ButterflyV4Model::head_dot_q15(f.last_hidden_coarse_q15(), row);
                     if let Some(v) = &votes {
-                        *sc = kv_mix(*sc, v.coarse[c], v.g);
+                        *sc = v.mix_coarse(*sc, c);
                     }
                 }
-                let fc = votes.as_ref().map(|v| kv_copy_fine(&v.slots, tc));
+                let fc = votes.as_ref().map(|v| v.fine(tc));
                 let mut fs = [0i32; HIER_FINE];
                 for (j, sf) in fs.iter_mut().enumerate() {
                     let s = tc * HIER_FINE + j;
                     let row = &m.readout_emb[s * dim..(s + 1) * dim];
                     *sf = ButterflyV4Model::head_dot_q15(f.last_hidden_fine_q15(), row);
                     if let (Some(v), Some(fc)) = (&votes, &fc) {
-                        *sf = kv_mix(*sf, fc[j], v.g);
+                        *sf = v.mix_fine(*sf, fc, j);
                     }
                 }
                 total = total
@@ -5781,5 +5951,227 @@ mod kv_tests {
         assert_eq!(trained(&plain), sp, "train == serve without the flag");
         assert_eq!(trained(&adv), sa, "train == serve with the advancing copy");
         assert_ne!(sa, sp, "the cursor changes the loss");
+    }
+
+    /// claude-474 pin (G3): the bytes of seeded one-head models, hashed on the base commit
+    /// before the 4-head read existed. A one-head file must stay byte for byte as it was.
+    #[test]
+    fn one_head_file_bytes_are_pinned_to_the_pre_4head_code() {
+        use sha2::{Digest, Sha256};
+        let hex = |b: &[u8]| -> String {
+            Sha256::digest(b).iter().map(|x| format!("{x:02x}")).collect()
+        };
+        let read = live_kv_model();
+        let mut adv = live_copy_model();
+        adv.enable_advancing_copy().unwrap();
+        let got = [hex(&read.to_bytes()), hex(&live_copy_model().to_bytes()), hex(&adv.to_bytes())];
+        eprintln!("one-head pins: {got:?}");
+        assert_eq!(got, ["87a1498cf878d5ead15c92b22748e85f97f7ffe685404935377718920f422281", "e7d3fd77bdb4d69bb2aa3e9812e794b4710085af2298a36571a4fafd8e94df43", "86e8ff365ff14a3a8cba74771ca59d6082a1f9964bdf3096118ccffcd0ec9f91"]);
+    }
+
+    // -----------------------------------------------------------------------
+    // The four-head read (claude-474).
+    // -----------------------------------------------------------------------
+
+    /// Three steps of the full trainer with the trunk gradient on: accumulate, AdamW, repeat.
+    fn train_three(m: &mut ButterflyV4Model) {
+        let mask = [1u8; TOKENS.len()];
+        let mut adam = ButterflyV4AdamState::zeros_for(m);
+        for step in 0..3u64 {
+            let mut grad = ButterflyV4Grad::zeros_for(m);
+            grad.g_kv.as_mut().unwrap().trunk = true;
+            let mut s = m.new_session();
+            m.accumulate_sequence_grad_with_state(
+                &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut grad,
+            )
+            .unwrap();
+            m.apply_adamw_step(&grad, &mut adam, 8192, 20, 16, true, true, 474 ^ step);
+        }
+    }
+
+    /// claude-474 pin (G5): one-head training is unchanged. The hash is of the advancing copy
+    /// model after `train_three`, computed on the base commit `e2cd09c27`.
+    #[test]
+    fn one_head_train_step_bytes_are_pinned_to_the_pre_4head_code() {
+        use sha2::{Digest, Sha256};
+        let mut m = live_copy_model();
+        m.enable_advancing_copy().unwrap();
+        train_three(&mut m);
+        let got: String = Sha256::digest(m.to_bytes()).iter().map(|x| format!("{x:02x}")).collect();
+        eprintln!("one-head train pin: {got}");
+        assert_eq!(got, ONE_HEAD_TRAIN_PIN);
+    }
+
+    const ONE_HEAD_TRAIN_PIN: &str = "7d204921336ee3ee3a805e7de1dbfe5eb79e2bca513624153a8c0842ca4241cf";
+
+    fn heads4_model(advance: bool) -> ButterflyV4Model {
+        let mut m = ButterflyV4Model::new(ButterflyV4Config { dim: 256, ..kv_cfg() }).unwrap();
+        m.enable_kv_read(77).unwrap();
+        let kv = m.kv.as_mut().unwrap();
+        for (d, g) in kv.o_gain_q12.iter_mut().enumerate() {
+            *g = if d % 3 == 0 { -3000 } else { 2500 + (d as i16 % 64) * 16 };
+        }
+        for (i, s) in kv.wv.diag_q12.iter_mut().enumerate() {
+            *s = 4096 * 6 + (i as i16 % 512) * 8;
+        }
+        m.enable_copy_pointer().unwrap();
+        if advance {
+            m.enable_advancing_copy().unwrap();
+        }
+        m.enable_kv_heads(4).unwrap();
+        let gate = m.kv.as_mut().unwrap().copy.as_mut().unwrap();
+        let pat = |h: i16, d: usize| -> i16 {
+            if (d + h as usize) % 2 == 0 {
+                900 - 150 * h
+            } else {
+                -700 + (d as i16 % 97) * 11 + 40 * h
+            }
+        };
+        for (d, w) in gate.w.iter_mut().enumerate() {
+            *w = pat(0, d);
+        }
+        for (h, x) in gate.extra.iter_mut().enumerate() {
+            for (d, w) in x.w.iter_mut().enumerate() {
+                *w = pat(h as i16 + 1, d);
+            }
+        }
+        m
+    }
+
+    #[test]
+    fn heads4_codec_is_lossless_and_needs_the_pointer() {
+        let m = heads4_model(true);
+        let bytes = m.to_bytes();
+        assert_eq!(
+            bytes[38],
+            UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG | UORBFY04_ADVANCE_FLAG | UORBFY04_KV_HEADS4_FLAG
+        );
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        // The three extra gates are `3 * 2 * (dim + 1)` bytes after head 0's.
+        let mut one = m.clone();
+        one.kv.as_mut().unwrap().copy.as_mut().unwrap().extra.clear();
+        let ob = one.to_bytes();
+        assert_eq!(ob[38], UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG | UORBFY04_ADVANCE_FLAG);
+        assert_eq!(ob.len() + 3 * 2 * (m.cfg.dim + 1), bytes.len());
+        // The heads flag without the pointer's flag is refused, even with a fixed checksum.
+        let mut bad = bytes.clone();
+        bad[38] = UORBFY04_KV_FLAG | UORBFY04_KV_HEADS4_FLAG;
+        let n = bad.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&bad[..n]);
+        bad[n..].copy_from_slice(&sum.to_le_bytes());
+        assert!(ButterflyV4Model::from_bytes(&bad).is_err());
+        // Heads need the pointer, four heads need dim 256, and only 1 or 4 are allowed.
+        let mut plain = ButterflyV4Model::new(ButterflyV4Config { dim: 256, ..kv_cfg() }).unwrap();
+        plain.enable_kv_read(77).unwrap();
+        assert!(plain.enable_kv_heads(4).is_err());
+        assert!(live_copy_model().enable_kv_heads(4).is_err());
+        assert!(heads4_model(false).enable_kv_heads(4).is_err());
+        let mut fresh = plain.clone();
+        fresh.enable_copy_pointer().unwrap();
+        assert!(fresh.clone().enable_kv_heads(2).is_err());
+        let one_params = fresh.kv.as_ref().unwrap().param_count();
+        fresh.enable_kv_heads(4).unwrap();
+        assert_eq!(fresh.kv.as_ref().unwrap().param_count(), one_params + 3 * (256 + 1));
+        let g = fresh.kv.as_ref().unwrap().copy.as_ref().unwrap();
+        assert_eq!(g.b_q14, vec![1024]);
+        assert!(g.extra.iter().all(|x| x.b_q14 == vec![1024] && x.w.iter().all(|&w| w == 0)));
+    }
+
+    #[test]
+    fn heads4_prepared_matches_reference_and_heads_differ() {
+        for advance in [false, true] {
+            let m = heads4_model(advance);
+            let p = ButterflyV4Prepared::from_model(&m).unwrap();
+            let (mut s, mut f) = (m.new_session(), p.new_session());
+            let mut differ = 0usize;
+            for &t in &TOKENS {
+                let o = m.step(t, &mut s).unwrap();
+                assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+                assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15());
+                let last = f.kv_last.as_ref().unwrap();
+                assert_eq!(last.extra.len(), 3);
+                assert!((0..=8192).contains(&last.g));
+                for h in &last.extra {
+                    assert!((0..=8192).contains(&h.g));
+                    if h.picked != last.picked {
+                        differ += 1;
+                    }
+                }
+            }
+            assert!(differ > 0, "the four heads never picked differently");
+        }
+    }
+
+    #[test]
+    fn heads4_central_finite_difference_signs_on_every_head() {
+        let m = heads4_model(false);
+        let mask = [1u8; TOKENS.len()];
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        grad.g_kv.as_mut().unwrap().trunk = true;
+        let mut s = m.new_session();
+        m.accumulate_sequence_grad_with_state(
+            &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut grad,
+        )
+        .unwrap();
+        let gkv = grad.g_kv.clone().unwrap();
+        assert_eq!(gkv.copy_w_x.len(), 3);
+        let eval_loss = |model: &ButterflyV4Model| -> i128 {
+            let mut g = ButterflyV4Grad::zeros_for(model);
+            let mut s = model.new_session();
+            i128::from(
+                model
+                    .accumulate_sequence_grad_with_state(
+                        &TOKENS, &mask, &mut s.carry, &mut s.shift_hist, false, 0, &mut g,
+                    )
+                    .unwrap()
+                    .0,
+            )
+        };
+        let check = |name: &str,
+                     eps: i16,
+                     extract: &dyn Fn(&mut ButterflyV4Model) -> &mut [i16],
+                     g: &[i64],
+                     need: usize| {
+            let mut idxs: Vec<usize> = (0..g.len()).filter(|&i| g[i] != 0).collect();
+            idxs.sort_by(|&a, &b| g[b].abs().cmp(&g[a].abs()));
+            let (mut checked, mut aligned) = (0usize, 0usize);
+            for &idx in idxs.iter().take(16) {
+                let (mut mp, mut mm) = (m.clone(), m.clone());
+                if i32::from(extract(&mut mp)[idx]).abs() + i32::from(eps) >= i32::from(Q15_MAX_I16) {
+                    continue;
+                }
+                extract(&mut mp)[idx] += eps;
+                extract(&mut mm)[idx] -= eps;
+                let fd = eval_loss(&mp) - eval_loss(&mm);
+                if fd == 0 {
+                    continue;
+                }
+                checked += 1;
+                if (fd > 0) == (g[idx] > 0) {
+                    aligned += 1;
+                } else {
+                    eprintln!("FD diag {name}[{idx}] eps={eps}: fd={fd} ag={}", g[idx]);
+                }
+                if checked >= 6 {
+                    break;
+                }
+            }
+            eprintln!("FD {name}: {aligned}/{checked}");
+            assert!(checked >= need && aligned == checked, "FD mismatch on {name}: {aligned}/{checked}");
+        };
+        fn gate(x: &mut ButterflyV4Model) -> &mut KvCopyGate {
+            x.kv.as_mut().unwrap().copy.as_mut().unwrap()
+        }
+        check("copy.b", 64, &|x| &mut gate(x).b_q14, &gkv.copy_b, 1);
+        check("copy.w", 512, &|x| &mut gate(x).w, &gkv.copy_w, 3);
+        for h in 0..3 {
+            check(&format!("copy{}.b", h + 1), 64, &|x| &mut gate(x).extra[h].b_q14, &gkv.copy_b_x[h], 1);
+            check(&format!("copy{}.w", h + 1), 512, &|x| &mut gate(x).extra[h].w, &gkv.copy_w_x[h], 3);
+        }
+        check("kv.wq.b_out", 64, &|x| &mut x.kv.as_mut().unwrap().wq.b_out.shears, &gkv.wq.b_out, 3);
+        check("kv.wk.b_out", 64, &|x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out, 3);
+        check("kv.wq.b_in", 64, &|x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in, 3);
     }
 }
