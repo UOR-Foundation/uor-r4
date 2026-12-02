@@ -399,14 +399,18 @@ async function studioLeg(args, conversations, checkpointSha) {
         let pinlessControl = null;
         if (CATALOG_ID) {
             const control = `uor-r4:${PINLESS_CONTROL}`;
-            let refusal = null;
+            // The page's IPC wraps every failure as "The browser operation failed", so the reason is
+            // read from the runtime the IPC calls; the IPC must refuse as well.
+            let ipcRefused = false;
             try {
                 await invoke('uor-r4:select-model', { modelId: control });
-            } catch (error) {
-                refusal = String(error?.message ?? error);
+            } catch {
+                ipcRefused = true;
             }
-            pinlessControl = { listed: names.includes(control), refusal };
+            const refusal = await run(`try { await window.__uorR4.ensureModelLoaded(${JSON.stringify(control)}); return null; } catch (e) { return String(e?.message ?? e); }`);
+            pinlessControl = { listed: names.includes(control), ipc_refused: ipcRefused, refusal };
             check(!pinlessControl.listed, `studio: the pinless control ${control} is listed`);
+            check(ipcRefused, `studio: select-model accepted the pinless control ${control}`);
             check(/cannot be served: missing or invalid artifact_sha256, tokenizer_sha256, size_bytes, artifact_file, tokenizer_file/.test(refusal ?? ''), `studio: the pinless control was not refused by its missing pins: ${refusal}`);
         }
         const loadT0 = Date.now();
