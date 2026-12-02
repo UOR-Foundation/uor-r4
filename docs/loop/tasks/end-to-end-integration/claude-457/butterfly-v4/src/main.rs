@@ -2871,6 +2871,110 @@ mod tests {
         assert_eq!(gflat.len(), model.param_count());
     }
 
+    /// claude-471: a model with three layers, the read, the copy pointer and the advance.
+    fn freeze_test_model() -> (ButterflyV4Model, uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState) {
+        let cfg = ButterflyV4Config {
+            vocab: HIER_VOCAB,
+            dim: 32,
+            layers: 3,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 42,
+        };
+        let mut model = ButterflyV4Model::new(cfg).unwrap();
+        model.enable_kv_read(7).unwrap();
+        model.enable_copy_pointer().unwrap();
+        model.enable_advancing_copy().unwrap();
+        let adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
+        (model, adam)
+    }
+
+    #[test]
+    fn slice_groups_cover_every_slice_once_in_order() {
+        use cuda_backend::V4SliceGroup;
+        let (model, adam) = freeze_test_model();
+        let cfg = model.cfg;
+        let flat = FlatV4AdamWBuffers::pack(&model, &adam);
+        let g = &flat.slices.group;
+        let per_layer = 17 + 6 * cfg.reglu_branches;
+        assert_eq!(g.len(), flat.slices.offsets.len());
+        // embeddings, then the 9 head slices, then each layer's block, then the read.
+        assert_eq!(g[0], V4SliceGroup::Embeddings);
+        assert!(g[1..10].iter().all(|&x| x == V4SliceGroup::Head));
+        for l in 0..cfg.layers {
+            let a = 10 + l * per_layer;
+            assert!(g[a..a + per_layer].iter().all(|&x| x == V4SliceGroup::Layer(l)), "layer {l}");
+        }
+        let read_start = 10 + cfg.layers * per_layer;
+        // norm, wq, wk, wv (3 each), o_gain, copy w and b.
+        assert_eq!(g.len() - read_start, 1 + 9 + 1 + 2);
+        assert!(g[read_start..].iter().all(|&x| x == V4SliceGroup::Read));
+        // The read's slices start at the read's offset in the flat weights.
+        assert_eq!(flat.slices.offsets[read_start] as usize, flat.weights.len() - model.kv.as_ref().unwrap().param_count());
+
+        let mask = flat.slices.freeze_below_mask(2);
+        assert_eq!(mask.len(), g.len());
+        assert_eq!(mask.iter().filter(|&&f| f).count(), 1 + 2 * per_layer);
+        for (i, (&f, &grp)) in mask.iter().zip(g).enumerate() {
+            let want = matches!(grp, V4SliceGroup::Embeddings | V4SliceGroup::Layer(0) | V4SliceGroup::Layer(1));
+            assert_eq!(f, want, "slice {i} {grp:?}");
+        }
+    }
+
+    /// claude-471: one AdamW step with `--freeze-below 1` leaves the embeddings and layer 0 byte-identical
+    /// (weights and moments) and moves the rest; without a mask the same step moves the embeddings.
+    #[cfg(feature = "cuda")]
+    #[test]
+    fn gpu_freeze_below_leaves_frozen_slices_untouched() {
+        let (model, adam) = freeze_test_model();
+        let flat = FlatV4AdamWBuffers::pack(&model, &adam);
+        let stride = 16usize;
+        let batch = 2usize;
+        let mut toks = vec![0u16; batch * stride];
+        let mut mask = vec![0u8; batch * stride];
+        for (i, t) in toks.iter_mut().enumerate() {
+            *t = 1 + ((i * 37 + 11) % 300) as u16;
+        }
+        mask.iter_mut().skip(1).for_each(|m| *m = 1);
+        let lens = vec![stride as u32; batch];
+        let run = |freeze: Option<usize>| -> (Vec<i16>, Vec<i32>, Vec<bool>) {
+            let mut gpu = cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch, stride - 1).unwrap();
+            gpu.set_kv_trunk_grad(true).unwrap();
+            let m = match freeze {
+                Some(l) => gpu.slices.freeze_below_mask(l),
+                None => vec![false; gpu.slices.offsets.len()],
+            };
+            gpu.set_frozen_slices(m.clone()).unwrap();
+            gpu.zero_grads().unwrap();
+            gpu.reset_stream_states().unwrap();
+            gpu.accumulate_batch(&toks, &mask, &lens, stride, true, 2).unwrap();
+            gpu.apply_adamw_step(99, 8_192, 20, 16, true, true).unwrap();
+            let w = gpu.stream.clone_dtoh(&gpu.d_weights).unwrap();
+            let am = gpu.stream.clone_dtoh(&gpu.d_adam_m).unwrap();
+            (w, am, m)
+        };
+        let sl = &flat.slices;
+        let span = |i: usize| sl.offsets[i] as usize..(sl.offsets[i] + sl.lens[i]) as usize;
+        let (w, am, frozen) = run(Some(1));
+        assert!(frozen.iter().any(|&f| f) && frozen.iter().any(|&f| !f));
+        let mut moved_unfrozen = 0;
+        for i in 0..sl.offsets.len() {
+            let r = span(i);
+            if frozen[i] {
+                assert_eq!(w[r.clone()], flat.weights[r.clone()], "frozen slice {i} weights moved");
+                assert_eq!(am[r.clone()], flat.adam_m[r.clone()], "frozen slice {i} moments moved");
+            } else if w[r.clone()] != flat.weights[r] {
+                moved_unfrozen += 1;
+            }
+        }
+        assert!(moved_unfrozen > 0, "no unfrozen slice moved");
+        // The same step without a mask moves the embeddings, so the check above can fail.
+        let (w0, _, _) = run(None);
+        assert_ne!(w0[span(0)], flat.weights[span(0)], "the embeddings do not move without the freeze");
+    }
+
     #[test]
     fn carry_stream_scheduler_packs_dialogues_and_lr_schedule_exact() {
         // 12 complete dialogues of 10 tokens each = 120 tokens -> 4 lanes, seq_len=8.

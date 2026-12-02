@@ -14,6 +14,16 @@ use uor_r4_native_vector::butterfly_rotor_v4::{
     SHIFT_MIX_TAPS_V4,
 };
 
+/// Which part of the model an AdamW slice belongs to (claude-471): the token embeddings, the
+/// output head (readout, centroids, final norm, head projections), trunk layer `i`, or the read.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum V4SliceGroup {
+    Embeddings,
+    Head,
+    Layer(usize),
+    Read,
+}
+
 #[derive(Clone, Debug)]
 pub struct V4AdamWSliceTable {
     pub offsets: Vec<u64>,
@@ -23,6 +33,22 @@ pub struct V4AdamWSliceTable {
     pub is_sparse: Vec<bool>,
     pub no_wd: Vec<bool>,
     pub is_pkm_key: Vec<bool>,
+    pub group: Vec<V4SliceGroup>,
+}
+
+impl V4AdamWSliceTable {
+    /// `--freeze-below L` (claude-471): the token embeddings and trunk layers `0..L` are frozen;
+    /// the head, layers `L..` and the read train. One flag per slice, in slice order.
+    pub fn freeze_below_mask(&self, below: usize) -> Vec<bool> {
+        self.group
+            .iter()
+            .map(|g| match g {
+                V4SliceGroup::Embeddings => true,
+                V4SliceGroup::Layer(i) => *i < below,
+                V4SliceGroup::Head | V4SliceGroup::Read => false,
+            })
+            .collect()
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -47,6 +73,8 @@ impl FlatV4AdamWBuffers {
         let mut is_sparse = Vec::new();
         let mut no_wd = Vec::new();
         let mut is_pkm_key = Vec::new();
+        let mut group = Vec::new();
+        let mut cur_group = V4SliceGroup::Embeddings;
         let mut cursor = 0u64;
 
         macro_rules! push_slice {
@@ -63,6 +91,7 @@ impl FlatV4AdamWBuffers {
                 is_sparse.push($sparse);
                 no_wd.push($nowd);
                 is_pkm_key.push($pkmk);
+                group.push(cur_group);
                 cursor += len;
             }};
         }
@@ -83,13 +112,15 @@ impl FlatV4AdamWBuffers {
         }
 
         push_slice!(&model.embeddings, &adam.m_embeddings, &adam.v_embeddings, false, true, false, false);
+        cur_group = V4SliceGroup::Head;
         push_slice!(&model.readout_emb, &adam.m_readout_emb, &adam.v_readout_emb, false, true, false, false);
         push_slice!(&model.coarse_centroids, &adam.m_coarse_centroids, &adam.v_coarse_centroids, false, false, true, false);
         push_slice!(&model.final_norm_q12, &adam.m_final_norm, &adam.v_final_norm, true, false, false, false);
         push_lin!(&model.head_proj_coarse, &adam.head_proj_coarse);
         push_lin!(&model.head_proj_fine, &adam.head_proj_fine);
 
-        for (l, la) in model.layers.iter().zip(&adam.m_layers) {
+        for (li, (l, la)) in model.layers.iter().zip(&adam.m_layers).enumerate() {
+            cur_group = V4SliceGroup::Layer(li);
             push_slice!(&l.norm1_q12, &la.m_norm1, &la.v_norm1, true, false, false, false);
             push_slice!(&l.shift_mix_q15, &la.m_shift_mix, &la.v_shift_mix, false, false, true, false);
             push_slice!(&l.gate_bias_q15, &la.m_gate_bias, &la.v_gate_bias, false, false, true, false);
@@ -111,6 +142,7 @@ impl FlatV4AdamWBuffers {
         }
         // The read's slices come last (claude-457), in the order of the CPU AdamW step.
         if let (Some(kv), Some(akv)) = (model.kv.as_ref(), adam.kv.as_ref()) {
+            cur_group = V4SliceGroup::Read;
             push_slice!(&kv.norm_q12, &akv.m_norm, &akv.v_norm, true, false, false, false);
             push_lin!(&kv.wq, &akv.wq);
             push_lin!(&kv.wk, &akv.wk);
@@ -142,6 +174,7 @@ impl FlatV4AdamWBuffers {
                 is_sparse,
                 no_wd,
                 is_pkm_key,
+                group,
             },
         }
     }
@@ -361,6 +394,8 @@ pub mod gpu {
         pub max_batch: usize,
         pub max_seq_len: usize,
         pub slices: V4AdamWSliceTable,
+        /// One flag per AdamW slice: a frozen slice gets rate 0 (claude-471, `--freeze-below`).
+        pub slice_frozen: Vec<bool>,
     }
 
     impl CudaV4ButterflyEngine {
@@ -463,6 +498,7 @@ pub mod gpu {
                 d_kv_ws64,
                 max_batch,
                 max_seq_len,
+                slice_frozen: vec![false; flat.slices.offsets.len()],
                 slices: flat.slices,
             })
         }
@@ -478,6 +514,20 @@ pub mod gpu {
             } else {
                 self.kv_on &= !8;
             }
+            Ok(())
+        }
+
+        /// Freeze AdamW slices (claude-471): a frozen slice gets rate 0, and the kernel then leaves
+        /// its weights and moments untouched. One flag per slice, in slice order.
+        pub fn set_frozen_slices(&mut self, mask: Vec<bool>) -> Result<(), String> {
+            if mask.len() != self.slices.offsets.len() {
+                return Err(format!(
+                    "freeze mask has {} flags for {} slices",
+                    mask.len(),
+                    self.slices.offsets.len()
+                ));
+            }
+            self.slice_frozen = mask;
             Ok(())
         }
 
@@ -596,7 +646,9 @@ pub mod gpu {
                 let is_q12 = self.slices.is_q12[i];
                 let is_sp = sparse_skip && self.slices.is_sparse[i];
                 let no_wd = self.slices.no_wd[i];
-                let lr = if self.slices.is_pkm_key[i] && !learn_pkm_keys {
+                let lr = if self.slice_frozen[i] {
+                    0
+                } else if self.slices.is_pkm_key[i] && !learn_pkm_keys {
                     0
                 } else if is_q12 {
                     lr_q12

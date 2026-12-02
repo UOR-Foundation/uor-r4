@@ -657,6 +657,29 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         gpu.set_kv_trunk_grad(true)?;
     }
     println!("[gate0b-train] kv_trunk_grad={kv_trunk_grad}");
+    // claude-471: `--freeze-below L` freezes the token embeddings and trunk layers `0..L` (rate 0 for
+    // every step); the head, layers `L..` and the read train. Without the flag nothing changes.
+    let freeze_below: Option<usize> = match opt_flag(args, "--freeze-below") {
+        None => None,
+        Some(s) => {
+            let l: usize = s.parse().map_err(|_| format!("--freeze-below {s} is not a layer count"))?;
+            if l == 0 || l >= model.cfg.layers {
+                return Err(format!("--freeze-below {l} must be at least 1 and below the layer count {}", model.cfg.layers));
+            }
+            Some(l)
+        }
+    };
+    let (frozen_slices, frozen_params) = match freeze_below {
+        None => (0usize, 0u64),
+        Some(l) => {
+            let mask = gpu.slices.freeze_below_mask(l);
+            let n = mask.iter().filter(|&&f| f).count();
+            let p: u64 = mask.iter().zip(&gpu.slices.lens).filter(|(f, _)| **f).map(|(_, len)| *len).sum();
+            gpu.set_frozen_slices(mask)?;
+            (n, p)
+        }
+    };
+    println!("[gate0b-train] freeze_below={freeze_below:?} frozen_slices={frozen_slices} frozen_params={frozen_params}");
     let mut order: Vec<usize> = (0..docs.len()).collect();
     let mut epoch = 0u64;
     let mut cursor = docs.len(); // forces a shuffle before step 1
@@ -744,6 +767,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "stride": stride, "documents": docs.len(), "supervised_tokens": supervised,
         "batch_order_sha256": sha256_hex(&batch_digest), "seconds": t0.elapsed().as_secs(),
         "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad,
+        "freeze_below": freeze_below, "frozen_slices": frozen_slices, "frozen_params": frozen_params,
     });
     fs::write(&out_report, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
         .map_err(|e| format!("write {}: {e}", out_report.display()))?;
