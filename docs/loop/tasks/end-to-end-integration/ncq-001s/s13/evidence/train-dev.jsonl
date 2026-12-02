@@ -1,0 +1,9 @@
+{"arm":"frozen","grade":{"both_reciprocal":1,"first":0,"margins_mean":885.4722222222222,"mean_rank":5.027777777777778,"median_rank":3.0,"n":36,"top8":29},"split":"train"}
+{"arm":"frozen","grade":{"both_reciprocal":0,"first":0,"margins_mean":-2185.9166666666665,"mean_rank":5.25,"median_rank":3.5,"n":12,"top8":10},"split":"dev"}
+{"arm":"aligned","grade":{"both_reciprocal":0,"first":6,"margins_mean":-2539.4166666666665,"mean_rank":1.6666666666666667,"median_rank":1.5,"n":12,"top8":12},"seed":11,"selected_epoch":16,"split":"dev"}
+{"arm":"exchanged","grade":{"both_reciprocal":0,"first":6,"margins_mean":-2513.5,"mean_rank":2.0,"median_rank":1.5,"n":12,"top8":12},"seed":11,"selected_epoch":8,"split":"dev"}
+{"arm":"aligned","grade":{"both_reciprocal":0,"first":6,"margins_mean":-2553.25,"mean_rank":1.6666666666666667,"median_rank":1.5,"n":12,"top8":12},"seed":23,"selected_epoch":16,"split":"dev"}
+{"arm":"exchanged","grade":{"both_reciprocal":0,"first":6,"margins_mean":-2525.0833333333335,"mean_rank":2.0,"median_rank":1.5,"n":12,"top8":12},"seed":23,"selected_epoch":8,"split":"dev"}
+{"arm":"aligned","grade":{"both_reciprocal":0,"first":6,"margins_mean":-2560.0833333333335,"mean_rank":1.6666666666666667,"median_rank":1.5,"n":12,"top8":12},"seed":37,"selected_epoch":16,"split":"dev"}
+{"arm":"exchanged","grade":{"both_reciprocal":0,"first":6,"margins_mean":-2504.25,"mean_rank":2.0,"median_rank":1.5,"n":12,"top8":12},"seed":37,"selected_epoch":8,"split":"dev"}
+{"choices":6,"manifest_sha":"0b80cc8e81b02cb13bbea9a05d522fc3bc7791a8c936d8dbbbb9987b57304ba8","roster_sha":"965e96bfa8b8327e4b557fa134b84fb98bb5cd6d4583a2ee04c0e53eb3e460fe","stage":"locked","test_text_sha":"2044bfecdcb2d62675a6e96ff49991b6e334afd32d004321da74b04be0805e5e"}

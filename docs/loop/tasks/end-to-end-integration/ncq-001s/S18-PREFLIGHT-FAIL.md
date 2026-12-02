@@ -1,0 +1,5 @@
+# NCQ-001S.18 first registration: instrument failure, no test opened
+
+The fully disjoint actor/value roster and implementation were registered in commit `3f3f26c36` before the first native sample. Rust unit tests passed, but the native TRAIN/DEV preflight exited 101 at article index 1 (after writing only one article record). The matched actor original BPE span-length assertion failed: `left: 27, right: 26` at `s18/src/main.rs` assertion for matched actor-end coordinates. The registered roster used different token-length BPE actor names; fixing that after seeing the preflight would change the experimental instrument. No preflight seal was written, and the TEST roster remained completely unopened. The failed run has no qualification result.
+
+The original code and registration remain unchanged and preserved. A distinct `S18b` registration may carry a *new* fully source-disjoint roster where BPE actor lengths are verified before native replay; preserve the same six milestone measures and controls, and do not silently relabel the failed run as a successful registered experiment.
