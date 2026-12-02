@@ -1,0 +1,33 @@
+{
+  "unit": "claude-473",
+  "panel": "claude-473-sealed",
+  "inputs_sha256": "93460951b3e4f031ec0f9dc773d22e9379b251587f57922a4381b44196475887",
+  "labels_sha256": "9a946bde9b9b4ad77fe6c572d922219a66a69dace5587e283c50f59df0e10caa",
+  "replay_digest": "429435b0714b8561a735e2965d8f1f2090812dc02621cd6470656e4df4bb194e",
+  "decode_tok_per_s_x1000": 1536136,
+  "decode_tokens": 8822,
+  "active_reply_mean_g": 28883,
+  "arms": {
+    "active": {
+      "complete": 116,
+      "eos": 255,
+      "pairs_both_complete_distinct": 15,
+      "rows": 256,
+      "value_in_reply": 121
+    },
+    "no_memory": {
+      "complete": 0,
+      "eos": 208,
+      "pairs_both_complete_distinct": 0,
+      "rows": 256,
+      "value_in_reply": 0
+    },
+    "role_swapped": {
+      "complete": 98,
+      "eos": 255,
+      "pairs_both_complete_distinct": 9,
+      "rows": 256,
+      "value_in_reply": 103
+    }
+  }
+}
