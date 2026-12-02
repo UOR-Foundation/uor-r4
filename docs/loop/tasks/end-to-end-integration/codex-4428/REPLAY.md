@@ -44,3 +44,17 @@ shasum -a 256 "$OUT/replies.jsonl"
 ```
 
 The compact records join the original messages by case ID and exact token-prefix hash. `stdout_base64` preserves the literal output bytes, including truncated UTF-8 byte sequences. `stdout_display` is the decoded display text. The trace hash binds the native state digests and greedy output for each token. A duplicate history must produce exactly the same record apart from the case ID. Existing 468 and 471 results must additionally match the original emitted IDs, stop, and both stdout and trace hashes on all fifteen entries. The banded parent and the four-head trial have their own committed output records.
+
+
+Compare each full capture to the corresponding compact receipt in `evidence/` with `cmp`. For the two retention references also verify the published checkpoint-specific hashes against the current client. With `CHECKPOINT` set to 468 or 471, run:
+
+```bash
+jq -en --arg k "claude$CHECKPOINT" --slurpfile old "$INPUTS" --slurpfile new "$OUT/replies.jsonl" '
+  $new | length == 15 and ([.[].id] | unique | length) == 15 and
+  all(.[]; . as $r | ($old | map(select(.id == $r.id))) as $x |
+    ($x | length) == 1 and $x[0].prefix_u16le_sha256 == $r.prefix_sha256 and
+    ($x[0][$k] | .emitted == $r.emitted and .stop == $r.stop and
+      .stdout_sha256 == $r.stdout_sha256 and .trace_sha256 == $r.trace_sha256))'
+```
+
+[Reproduce the passive first-decision read](OBSERVER.md) using the same client traces. The banded starting checkpoint has no dynamic copy pointer. The observer accepts the three fitted pointer artifacts.
