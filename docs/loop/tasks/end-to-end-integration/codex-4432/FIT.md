@@ -1,0 +1,3 @@
+# [codex] Independent pre-run fitness
+
+A non-author reviewed the frozen roster, learning operators, inference, control isolation, DEV selection and complete greedy grading at `485e73675c6f9627b2da52c4a713482d84563bd0` before TRAIN or scoring the new population. Verdict FIT for this D84 Apple M1 research unit. One fixed form must cover six complete pairs. Independent protection credit requires a check against the protection-off control. The no-op replay against a separately built stock dependency agreed on all 18 native steps and changed 10/18 emissions under a separately labeled structural check. The initial ORDER was committed at `f67b3673d`.
