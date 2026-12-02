@@ -3,6 +3,11 @@
 
 **Status: READY.** It is built and byte-tested: 60 object-store tests pass, and a second-language client reads from it correctly. No model uses it yet, and the durable-memory acceptance bars for milestone M3 (remembering across sessions; see the [milestones](../start/glossary.md)) have not been run.
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
 ## In plain words

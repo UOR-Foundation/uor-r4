@@ -1,5 +1,7 @@
 # Native-space state contract (D85)
 
+**Current state (2 December 2026).** The Q31 contract has a 64-step parity test, not a language model. The backend line still trains float checkpoints, and the converter to a discrete snapshot is the named seam between the tracks. [Journal](../research/JOURNAL.md).
+
 This document records the executable native-space state schema, source-level operator registry, raw-word replay fixture, planted-fault controls, and legacy-vs-native file boundary for [`native-space-state-contract`](../roadmap/items/native-space-state-contract.md) (Issue `#3973`, CHARTER §3.7, `D85`).
 
 - **Machine-checked registry & schema:** [`crates/uor-r4-native-vector/src/contract.rs`](../../crates/uor-r4-native-vector/src/contract.rs)

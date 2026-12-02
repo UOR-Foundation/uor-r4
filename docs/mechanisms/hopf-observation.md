@@ -3,6 +3,11 @@
 
 **Status: split by owner ruling, 24 Oct 2026 (D72): the kept-fibre map is READY; sector routing is PARKED.** The map and the kept-fibre bookkeeping are built and unit-tested, but they run only as telemetry in the integer runtime, and the test that matters for language (does keeping the lost angle help?) has never been run. The forms that were tried for prediction failed or used banned parts: sector routing, softmax attention, and a curved-space read that came out neutral ([mechanism census](../labs/course-correction-2026-10-18/audits/mechanism-census.md)).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).
 
 ## In plain words

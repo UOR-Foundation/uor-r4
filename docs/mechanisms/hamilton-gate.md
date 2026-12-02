@@ -3,6 +3,11 @@
 
 **Status: ACTIVE (29 Oct 2026; was READY).** In the float-trained FBS trunk it is the feed-forward block, trained and served with exact rotations and its DEV export gap inside the bar under `lut-stack/5` (claude-182; see the [pipeline map](../model/pipeline-map.md)). The text below dates from the 256-step micro-rung and is kept as a dated result. The exact forward and backward passes, the GPU kernels, the 120-icosian snap + Q12 `i32` export path, and the first 256-step D37 offline-float language-fit and export-gap sheet (`#2824`) are built and measured on `1 x RTX 5090`. Learned quaternion rotation beats the fixed-random-icosian null by `+1,010..+1,402` DEV `top-1` rows and exports with a `2..23`-row (`0.014..0.161 pp`) gap under hard-forward icosian training (`Hamilton_IcosianHard`), but trails the un-rotated identity control (`IdentityGate_Control`) at the 256-step micro-rung budget.
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md). In the backend line the feed-forward block is a dense ternary MLP, not this gate.
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run or test, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
 ## In plain words

@@ -3,6 +3,11 @@
 
 **Status: PARKED.** Its passes were on question sets the project wrote itself and never reached free prose. Its best score, 437 of 512 on the practice set, fell to 0 of 128 on fresh questions. Its ranking objective used functions the project now bans, and its October kernels were quarantined. The idea of one shared writer lives on in the discrete path. The owner decided on 19 October 2026 to repair the root crate and other legacy crates so they build again; that restores the build, not this mechanism. See [what would reopen it](#what-would-reopen-it).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
 ## In plain words

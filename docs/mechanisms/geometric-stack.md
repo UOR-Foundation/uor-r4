@@ -3,6 +3,11 @@
 
 **Status: PARKED.** The version that was trained leaned on arithmetic the project later banned (softmax reads, sigmoid and SiLU gates, dense matrix products), and it never met the first milestone's bars. Its quaternion "spinner" idea was kept. A rules-compliant rebuild exists only as a small, untrained extract. See [what would reopen it](#what-would-reopen-it).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md). The matched geometric stack stands 0.292 bits behind a matched transformer at equal core size.
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
 ## In plain words

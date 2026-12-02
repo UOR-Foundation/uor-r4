@@ -3,6 +3,11 @@
 
 **Status: ACTIVE.** It is the output step of the current model and the first measured binding limit, seen on rung 0 and for the top-8 bar (after K16, the cause of the weak ranking is open): the correct word often is not in the shortlist at all ([attention-state record](../labs/attention-state-2026-10-18/README.md)).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 **29 Oct 2026, with the current serving result.** On the float-trained FBS trunk, the native writer's admission failed at seed 2: top-1 493 against whole-table nearest's 6,909 (claude-150). The decision is to serve whole-table nearest. Claude-231 built the nearest readout on native and browser paths; [claude-232](../loop/tasks/integer-nearest-readout/claude-232/REPORT.md) then missed greedy parity in every cell, so the mismatch must be localized before p-x. `writer-admission` remains ready as independent work on the cheaper writer, not a substitute for that parity gate. Details in the [pipeline map](../model/pipeline-map.md).
 
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).

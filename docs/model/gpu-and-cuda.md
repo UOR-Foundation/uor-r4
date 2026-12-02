@@ -1,6 +1,8 @@
 <!-- freshness: sources=.github/workflows,crates/uor-r4-discrete,crates/uor-r4-discrete/README.md,crates/uor-r4-discrete/build.rs,crates/uor-r4-discrete/src/discrete.cu,crates/uor-r4-discrete/src/native_vector.cu,crates/uor-r4-float-train/README.md,crates/uor-r4-float-train/build.rs,crates/uor-r4-training/build.rs,scripts/pod/uor-cuda-check-remote,scripts/pod/uor-pod checked=a70d6189df3368575e745d351ed692cb000e9388 -->
 # GPUs and CUDA
 
+**Current state (2 December 2026).** The backend line's 44.2 M ternary core trains on GPU at width 768, dense feed-forward 4,096, batch 3 and 256 rivals; the measured limits are in the handoff. [Journal](../research/JOURNAL.md) · [handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md).
+
 The project trains and tests its model on graphics cards (GPUs), not on the laptop's processor. The programs that run on a GPU are called kernels, and the project writes them in CUDA, NVIDIA's language for GPUs. Every kernel is compiled before it runs. For the active model, an audit reads the compiled result and refuses instructions the project has banned: decimal arithmetic, tensor-core matrix instructions and approximate exponentials. The cards are rented by the hour from a marketplace through one script, under hard limits on how many and how much. The rented GPUs are used for qualification runs and training doses. They produced the saved discrete M1 pair, which passed all six bars at two seeds; no model holds a useful conversation yet.
 
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md) and the [glossary](../start/glossary.md).

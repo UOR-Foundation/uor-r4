@@ -2,6 +2,11 @@
 
 **Status: ACTIVE.** The integer Flock kernel passes its finite CUDA construction controls and runs inside every Relation and control arm. It is also the M1 `FrozenZeroV1` read, with the orbit-root causal pointer and the rest of the M1 composition. No run has isolated what Flock itself contributes ([attention-state record](../labs/attention-state-2026-10-18/README.md), [M1 close](../labs/m1-close-saved-model/README.md)).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 **29 Oct 2026.** On the float-trained FBS trunk, the flock read ran as cell D (claude-144, 145): 235 reply openings against a bar of 236 at seed 1, and 264 against 271 at seed 2, out of 1,226 on DEV. That closes this configuration, not the mechanism (D22). Flock remains the leading track for reading by meaning, and is revisited after the model runs end to end (steps in the [pipeline map](../model/pipeline-map.md)).
 
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).

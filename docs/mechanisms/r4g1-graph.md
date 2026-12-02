@@ -3,6 +3,11 @@
 
 **Status: PARKED.** Its gains were measured while the teacher's own text was supplied, and they never turned into coherent text the model wrote itself. Building the tables also needs a transformer teacher, which the project now bans. The packed file format and the frozen run-time program stay as a tested, multiplier-free reference. The owner decided on 19 October 2026 to repair the legacy crates around this mechanism so they build again; that restores the build, not the mechanism. See [what would reopen it](#what-would-reopen-it).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
 ## In plain words

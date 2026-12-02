@@ -3,6 +3,11 @@
 
 **Status: ACTIVE.** The constructor is built and qualified, and its table is wired in as the start for new training lineages. Rung 0 and K16 began from a seeded 16-vector table, so their early failures are not PrimeZeta verdicts. It is the baseline arm of the 19 October pre-flights and the fallback cell inside the [address-structured table](./address-cells.md). The 25 October zero-update comparison against injective nulls was a **configuration loss**: P8 lost to Q0, Q1, R0 and R1, tied Q2 and won only R2 ([result](../labs/r-prime-zeta-vs-nulls/README.md)). A trained semantic advantage remains unproven ([construction record](../../archive/labs/prime-zeta-construction-2026-10-14/README.md)).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).
 
 ## In plain words

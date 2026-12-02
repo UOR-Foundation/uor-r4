@@ -3,6 +3,11 @@
 
 **Status: PARKED.** The forms that were run either failed or broke a project rule. Three fixed-length runs fell from 437 of 512 correct replies on the development panel (a score that was itself recorded as panel fitting: 0 of 128 on fresh rows) to 0 of 512, the September pilots failed, and the sampled-choice credit used a softmax, which the rules ban ([unified integration record](../../archive/labs/unified-geometric-integration-2026-10-11/README.md)). One part of the idea survives: a single shared token table, now live in [discrete learning](./discrete-learning.md).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
 ## In plain words

@@ -1,6 +1,12 @@
 <!-- freshness: sources=crates/uor-r4-discrete,crates/uor-r4-discrete/build.rs,crates/uor-r4-integer/src/stack/kernels.rs -->
 # The geometry of UOR-R4
 
+**Where the mathematics is used now (2 December 2026).** The forms here are stable; what changes
+is where they sit. The backend line uses ternary weights in a dense MLP, an int8 dot readout and the
+Q31 native state; M1 and FBS use the address, rotation and Hamming forms described in these pages.
+The [research journal](../research/JOURNAL.md) says which line each one is on.
+
+
 Most chat AIs predict the next word by multiplying very large grids of decimal numbers. UOR-R4 is a bet that a different set of tools can do the same job more cheaply: rotations in a few dimensions, exact whole-number addresses built from primes, and lookup tables. This section explains those tools one chapter at a time, with pictures. It also says which ones the model uses today and which are research that has not yet been put to work. The project is pre-alpha: 1 of its 8 milestones is complete, and no model holds a useful conversation yet ([`PLAN.md`](../../PLAN.md) and rendered [`STATE.md`](../../STATE.md)).
 
 ![A map of the geometric pieces and how they connect: the six-prime registry, semiprimes, the complete graph K6, the icosahedral axes, the 120 icosians, quaternions, Z[phi], octonions and the Fano plane, Cl(0,6) bivectors, E8, the Hopf map and VSA codes, with each link marked as verified maths, used in a model, pre-registered, or a labelling choice](../figures/geometry/connections.svg)

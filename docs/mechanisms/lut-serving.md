@@ -2,6 +2,11 @@
 # D11 integer table serving (UORLUT01)
 
 **Status: ACTIVE, by D72's own condition (recorded on 29 Oct 2026 by claude-183).** D72 (owner ruling, 24 Oct 2026) set it READY "until a lawful trained model is exported through it". The condition has been met on three artifact lines:
+
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md). The M1 pair and the FBS stack exports are what this contract serves today; the ternary core has no integer serving path yet.
 - **The discrete Stage T path, 26 Oct (antigravity-96, #2839).** Four Stage T checkpoints were exported through `uor-r4.lut-discrete/1` with an export gap of exactly 0 on the 14,287-row DEV panel.
 - **The closing M1 pair (antigravity-110, #3312).** The 19-table `uor-r4.lut-discrete-trunk/1` artifacts match their reference on all 14,287 DEV rows at both seeds and pass B4.
 - **A separate D37 float-trained SpiralCore/FBS trunk, 29 Oct (claude-182, `uor-r4.lut-stack/5`).** It was inside the export-gap bar on both seeds, at DEV scope.

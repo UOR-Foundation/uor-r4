@@ -3,6 +3,11 @@
 
 **Status: ACTIVE.** It is built, passes 9 of 9 finite CUDA controls, and has trained three times. The first two runs stopped by loss of admission. Stage T's separate `T16_rel` run reached 4,096 batches at Q1 and committed 425 relation moves; its `relation_off` ablation dropped admission and top-1. There is no paired Route-control verdict, and M1's close is Flock + orbit-root pointer, not a Relation result ([A8 dose](../labs/a8-dose-2026-10-19/README.md), [Stage T](../labs/m1-bvg-k-stage-t-training/README.md)).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).
 
 ## In plain words

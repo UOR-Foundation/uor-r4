@@ -1,6 +1,8 @@
 <!-- freshness: sources=crates/uor-r4-discrete/src/d11_export.rs,crates/uor-r4-integer,crates/uor-r4-integer/src/discrete_d11.rs,crates/uor-r4-integer/src/stack/format.rs checked=abfad060460503bbd468f5b8c74b892b2aaca800 -->
 # Serving and export
 
+**Current state (2 December 2026).** The M1 pair and the FBS exports are what this contract serves today. The backend line reads out with an int8 dot product, and its ternary core has no integer serving path yet, so for that line the served model is not the trained one. [Journal](../research/JOURNAL.md).
+
 A finished model must leave the lab and run as an integer artifact on an ordinary device. D11 bans
 floating-point and transcendental arithmetic and excludes dense matmul; D80 and D81 allow the
 hardware integer multiply and divide. **The saved discrete M1 pair and a separate FBS trunk have

@@ -3,6 +3,11 @@
 
 **Status: ACTIVE.** Every current corpus, driver, test panel and trained artifact is bound to one pinned tokenizer with 4,096 pieces (identity `d36d3e87`). A Rust trainer for a 16,384-piece tokenizer landed on 19 October as tooling only, and a three-arm number-aware pre-tokenization comparison (`Digits(individual_digits=false)` + `ByteLevel`) landed on 22 October as host tooling and a draft comparison sheet. No model has been trained or scored on any other tokenizer ([trainer record](../labs/rust-bpe-trainer-2026-10-19/README.md), [donor-corpus sheet](../harness/prep/m1-distill-d1-donor-corpus-DRAFT-2026-10-19.md), [number-aware record](../labs/number-aware-tokenizer/README.md), [number-aware sheet](../harness/prep/number-aware-tokenizer-DRAFT-2026-10-22.md)).
 
+**Where this sits now (2 December 2026).** The status above is the 31 October review; it is not a
+statement about the backend line. That line trains a dense ternary core on the 941 M-token reasoning
+corpus and reads it out with an int8 dot product. The measured state of every line, including this
+one, is in the [research journal](../research/JOURNAL.md).
+
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).
 
 ## In plain words

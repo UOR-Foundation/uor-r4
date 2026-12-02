@@ -1,6 +1,8 @@
 <!-- freshness: sources=crates/uor-r4-discrete/src/bvgk_source.rs,crates/uor-r4-discrete/src/device.rs,crates/uor-r4-discrete/src/rows_source.rs,crates/uor-r4-discrete/src/training.rs,scripts/pod/uor-pod -->
 # How the model learns
 
+**Current state (2 December 2026).** The discrete learning described here produced M1 and remains the qualified path. The backend line trains a 44.2 M dense ternary core on the reasoning corpus by gradient; bits rise after about 4,096 steps, which is unresolved. [Journal](../research/JOURNAL.md) · [handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md).
+
 The discrete model learns by trying every legal geometric move of a table entry and keeping a move
 only when the integer loss strictly improves. The method is exact and runs on the GPU. **It has now
 produced a saved model that passes M1 on two seeds.** Earlier failures remain useful negative
