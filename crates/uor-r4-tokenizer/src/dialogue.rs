@@ -279,15 +279,7 @@ impl DialogueEncoder<'_> {
         &self,
         messages: &[Message<'_>],
     ) -> (EncodedDialogue, Option<Range<usize>>) {
-        let mut user_range = None;
-        let encoded = self.encode_with_user_range(
-            messages,
-            Ending::AssistantPrefix,
-            true,
-            false,
-            Some(&mut user_range),
-        );
-        (encoded, user_range)
+        self.encode_with_range(messages, Ending::AssistantPrefix, true, false)
     }
 
     /// Serialize a single real user message and the pending assistant marker.
@@ -296,8 +288,7 @@ impl DialogueEncoder<'_> {
         if !self.protocol.spaced_content() {
             return None;
         }
-        let mut user_range = None;
-        let encoded = self.encode_with_user_range(
+        let (encoded, user_range) = self.encode_with_range(
             &[Message {
                 role: "user",
                 content,
@@ -305,7 +296,6 @@ impl DialogueEncoder<'_> {
             Ending::AssistantPrefix,
             true,
             false,
-            Some(&mut user_range),
         );
         if encoded.emitted_turns != 1 || encoded.special_token_occurrences != 0 {
             return None;
@@ -478,6 +468,29 @@ impl DialogueEncoder<'_> {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn assistant_prefix_user_range_and_single_opening_share_encoder() {
+        let tok = fixture(true, true);
+        let protocol = DialogueProtocol::literal_roles_v2(&tok).unwrap();
+        let encoder = protocol.bind(&tok).unwrap();
+        let msgs = [Message {
+            role: "user",
+            content: " Hello world? ",
+        }];
+        let (with_range, range) = encoder.encode_assistant_prefix_with_user_range(&msgs);
+        assert_eq!(with_range, encoder.encode_assistant_prefix(&msgs));
+        let span = range.expect("user content span");
+        assert_eq!(
+            &with_range.tokens[span.clone()],
+            tok.encode(" Hello world?")
+        );
+        let opening = encoder
+            .encode_single_user_opening(" Hello world? ")
+            .unwrap();
+        assert_eq!(opening.tokens(), with_range.tokens.as_slice());
+        assert_eq!(opening.user_range(), span);
+    }
 
     #[test]
     fn user_range_originates_in_encoding_even_with_literal_role_markers() {
