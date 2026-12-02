@@ -100,8 +100,9 @@ Labels: **proof**, **measurement**, **hypothesis**. See [`docs/formal_vocabulary
 
 The real exports are `init`, `tickClock`, `loadStack`, `step`, `saveSession`, `restoreSession`,
 `memoryInfo`, `markReplyStart`, `clearReplyStart`, `weightsPerToken`, `allocEvents` and
-`leakedModels` for the stack engine; `loadDiscrete`, `predictDiscrete` and `discreteInfo` for
-discrete next-token prediction; and `exactArithmetic`, which answers a strict decimal expression
+`leakedModels` for the stack engine; `loadDiscrete`, `predictDiscrete`, `discreteInfo` and
+`unloadDiscrete` (which frees a discrete model before the next load) for discrete next-token
+prediction; and `exactArithmetic`, which answers a strict decimal expression
 without a model
 ([`wasm_bindgen_exports.rs`](../../crates/uor-r4-integer/src/wasm_bindgen_exports.rs)). Serving an
 exported D11 artifact on a client device is allowed; the GPU-first research-compute rule does not
