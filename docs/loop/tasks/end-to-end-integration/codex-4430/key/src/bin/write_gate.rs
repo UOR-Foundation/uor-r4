@@ -172,8 +172,8 @@ fn check_decode(
 }
 fn main() -> Res<()> {
     let a: Vec<_> = std::env::args().collect();
-    if a.len() != 5 {
-        return Err("usage: write_gate TOKENIZER ORIGINAL PRIMARY_DIR NEW_DIRECTORY".into());
+    if a.len() != 5 && a.len() != 6 {
+        return Err("usage: write_gate TOKENIZER ORIGINAL PRIMARY_DIR NEW_DIRECTORY [PINNED_GATE_FOR_COLLISIONS]".into());
     }
     let primary = Path::new(&a[3]);
     let root = Path::new(&a[4]);
@@ -211,11 +211,20 @@ fn main() -> Res<()> {
     for name in ["tapped", "direct", "tapped_exchanged", "constant"] {
         enc.push((name, endpoint(name)?));
     }
-    let train = data::make(&tok, false)?
-        .iter()
-        .map(|r| data::observe(&p, r, None))
-        .collect::<Res<Vec<_>>>()?;
-    let trained = fit(&train)?;
+    let collision = a.len() == 6;
+    let trained = if collision {
+        let saved = fs::read(&a[5])?;
+        if sha(&saved) != "8647a842aa6c20c2b95804b16a51f7a7b18493032f55753a7e34eff04a21b3a2" {
+            return Err("collision read needs pinned gate".into());
+        }
+        serde_json::from_slice(&saved)?
+    } else {
+        let train = data::make(&tok, false)?
+            .iter()
+            .map(|r| data::observe(&p, r, None))
+            .collect::<Res<Vec<_>>>()?;
+        fit(&train)?
+    };
     let bytes = serde_json::to_vec(&trained)?;
     fs::write(root.join("gate.json"), &bytes)?;
     let gate: Gate = serde_json::from_slice(&fs::read(root.join("gate.json"))?)?;
@@ -234,9 +243,18 @@ fn main() -> Res<()> {
         ("write_changed", 1, 0, false),
         ("question_changed", 0, 1, false),
         ("decoy", 0, 0, true),
+        ("collision_familiar", 0, 0, false),
+        ("collision_changed", 1, 1, false),
     ] {
+        if collision != scope.starts_with("collision_") {
+            continue;
+        }
         let dev = scope != "train";
-        let rows = data::make_variant(&tok, dev, Some((wf, qf, decoy)))?;
+        let rows = if collision {
+            data::collision(&tok, wf, qf)?
+        } else {
+            data::make_variant(&tok, dev, Some((wf, qf, decoy)))?
+        };
         for row in rows {
             let c = data::observe(&p, &row, None)?;
             let allowed = gate.entries(&c.s);
@@ -245,8 +263,19 @@ fn main() -> Res<()> {
             }
             let gold = row.value[row.side];
             let other = row.value[1 - row.side];
-            let f = if scope == "changed" { 1 } else { 0 };
+            let f = if scope == "changed" || scope == "collision_changed" {
+                1
+            } else {
+                0
+            };
             let id = format!("{}-{f}-{}-{}-{}", row.pair, row.swap, row.rev, row.side);
+            if collision {
+                writeln!(
+                    out,
+                    "{}",
+                    json!({"event":"collision_case","id":id,"scope":scope,"names":row.names,"source_name_end_tokens":[row.ids[row.actor[0]],row.ids[row.actor[1]]],"query_cue_token":row.ids[row.cue]})
+                )?;
+            }
             let book = tok.encode(" book");
             if book.len() != 1 {
                 return Err("unexpected decoy tokenization".into());

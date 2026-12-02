@@ -77,6 +77,27 @@ pub fn make_variant(
         variant,
     )
 }
+#[allow(dead_code)]
+pub fn collision(tok: &ByteBpeTokenizer, wf: usize, qf: usize) -> Res<Vec<Row>> {
+    let mut names = Vec::new();
+    for [a, b] in [
+        ["Adela", "Annika"],
+        ["Aurelia", "Cordelia"],
+        ["Callahan", "Fintan"],
+        ["Avalon", "Halcyon"],
+        ["Bastian", "Cillian"],
+        ["Celina", "Evelina"],
+        ["Delphine", "Emmeline"],
+    ] {
+        let x = toks(tok, a)?;
+        let y = toks(tok, b)?;
+        if x == y || x.last() != y.last() || TRAIN.split_whitespace().any(|v| v == a || v == b) {
+            return Err("lexical challenge control failed".into());
+        }
+        names.push([a.to_string(), b.to_string()]);
+    }
+    build(tok, names, true, false, Some((wf, qf, false)))
+}
 pub fn gallery(tok: &ByteBpeTokenizer, names: Vec<[String; 2]>) -> Res<Vec<Row>> {
     build(tok, names, true, true, None)
 }
