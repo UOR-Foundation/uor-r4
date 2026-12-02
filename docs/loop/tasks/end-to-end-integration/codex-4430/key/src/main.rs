@@ -105,7 +105,7 @@ fn main() -> Res<()> {
     }
     // No observations from the development names enter the fit or feature selection.
     let dev = collect(data::make(&tok, true)?)?;
-    let vocab = (0..tok.vocab_size())
+    let vocab = (1..m.cfg.vocab)
         .map(|i| {
             let id = u16::try_from(i)?;
             Ok((id, code(id)))

@@ -87,6 +87,12 @@ pub fn run(
                 return Err("self-transplant mismatch".into());
             }
             for (kind, name, ordinal) in [
+                ("same_actor_same_position", &c.row.names[side], pos),
+                (
+                    "other_actor_other_position",
+                    &c.row.names[1 - side],
+                    1 - pos,
+                ),
                 ("same_actor_other_position", &c.row.names[side], 1 - pos),
                 ("other_actor_same_position", &c.row.names[1 - side], pos),
             ] {
