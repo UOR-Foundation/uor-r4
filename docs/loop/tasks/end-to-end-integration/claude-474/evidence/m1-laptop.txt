@@ -1,0 +1,10 @@
+[claude] claude-474 M1 step, laptop (Apple Silicon, macOS), 2026-12-02T16:54:50Z
+checkpoint bf462fabf8404580165d264100948e93ce4aa06478f041360ea665c6395e3208 (s5000, copied from Wick)
+tokenizer a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377
+panel inputs 1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a labels 3b5c54771b8dc62e3c30aef2b30de28c09dfe79625f333854af046e6e354e2be
+uor-chat (laptop) 560d14536b7b5985bbe59275bd9b77831a30623f5dbfe095fc0480f19054b2fd
+butterfly-v4 (laptop, non-CUDA) f8bc8a8d79a534a98132d1085c32321b77eda1facec0015ae4ad27f1d237d647
+client replies (k, reply, stop) laptop sha f9d391c2e539dc5d169db9a211e4a66684f0e15680fd515e64d2c35ba591602b wick sha f9d391c2e539dc5d169db9a211e4a66684f0e15680fd515e64d2c35ba591602b
+client: laptop == Wick on 256/256 rows (text and stop)
+replay digest laptop f213b09967118db6c959bab643751b5d22ca3c5f85c08356b2aca4c64030165b wick f213b09967118db6c959bab643751b5d22ca3c5f85c08356b2aca4c64030165b
+decode_tok_per_s_x1000 laptop CPU 1439376; Wick GPU replay 762343
