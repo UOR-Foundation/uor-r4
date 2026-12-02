@@ -7,9 +7,9 @@ provenance, self-fed output grading and episode capture/release logic.
 """
 from collections import defaultdict
 from pathlib import Path
-import hashlib,json,sys
+import hashlib,json,sys,os
 ROOT=Path(__file__).resolve().parent
-PUBLISHED=Path('/Users/casey.allard/uor-r4/docs/loop/tasks/end-to-end-integration/codex-4432/evidence/raw')
+PUBLISHED=Path(os.environ.get('S32_PUBLISHED_EVIDENCE_ROOT',str(Path.home()/'uor-r4/docs/loop/tasks/end-to-end-integration/codex-4432/evidence/raw')))
 SHA={'dev':'5836f23fad6941df8e6c10c964566bb336aeab6e4fcfa399f0c8510282a39bc6',
      'holdout':'edf8bf2da04fdb0d57643219aec86d0aa483b54a74d12b602a3e6eb83d35b37b'}
 ORIGINAL=('stock','learned','wrong','exchanged','oracle_capture','oracle_all','instant','unprotected')
