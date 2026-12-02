@@ -8,7 +8,7 @@ Lab: claude. Item: [m7-parity-library-cli-browser](../../../../roadmap/items/m7-
 - [claude] The `score_record` host compares reply bytes and stop only. The recorded Wick folders hold no token ids, so ids are compared on the other four hosts only.
 - [claude] The model served here fails M2: claude-470's `s5000` scored 44/128 pairs on its development panel against the bar of 52. This unit lists no model. The test catalog exists only inside the parity script's local server, and the published `models.json` is unchanged.
 - [claude] Through the Studio's IPC, a refused load shows only "PrismError: The browser operation failed". The refusal reason is readable only from `window.__uorR4.ensureModelLoaded`, which the parity script uses. A user who picks a pinless entry in the UI sees the generic text. That is a UX gap, left open.
-- [claude] Speed: 638.3 steps/s in headless Chrome and 663.9 in the Node engine, against about 1,500 tok/s for the native laptop client (claude-469's measurement, not re-run here). WASM is single-threaded and unvectorized.
+- [claude] Speed: 675.0 steps/s in headless Chrome and 693.1 in the Node engine, against about 1,500 tok/s for the native laptop client (claude-469's measurement, not re-run here). WASM is single-threaded and unvectorized.
 
 ## What changed
 
@@ -27,14 +27,14 @@ Lab: claude. Item: [m7-parity-library-cli-browser](../../../../roadmap/items/m7-
 - [claude] **Parity: 128 of 128 conversations equal on every host:** `cli` (`uor-chat --butterfly-v4` at `6f670c82f`), `score_record` (claude-468's pinned client, recorded on Wick, read only), `engine` (WASM under Node), `worker` (Node) and `studio` (built Studio, headless Chrome, through the catalog entry `butterfly-v4-c470-s5000`). Stops: `eos` 117, `cap` 11. Failures: none.
 - [claude] Checkpoint `5df4db0582f3cffd7e547365e4a3ba19faddfe5e36512336b85ce8df91edec4b` (cancel probe held); WASM `d692bdc92f7fcb6ba3af2d1e9a21c235ecef7f53727f432fd073aa72cddcaf14`.
 - [claude] Controls. Engine and worker refuse a changed checkpoint byte and a changed tokenizer byte. The pinless entry is not listed, the IPC refuses it, and the reason reads "missing or invalid artifact_sha256, tokenizer_sha256, size_bytes, artifact_file, tokenizer_file".
-- [claude] Studio: load 0.32 s; 638.3 steps/s; 0 off-origin requests; 2 worker requests. Home Chat shows 64 of 64 one-turn replies equal to the CLI's.
+- [claude] Studio: load 0.29 s; 675.0 steps/s; 0 off-origin requests; 2 worker requests. Home Chat shows 64 of 64 one-turn replies equal to the CLI's.
 - [claude] `verify_foundry_studio.mjs` (unchanged from `main`) passed in 535 s at both `/` and `/uor-r4/studio/`. Models are `uor-r4:qwen3-0.6b`, `uor-r4:qwen3-1.7b` and `uor-r4:m2-question-reader`, the same list as before.
 
 ## Checks run at the head
 
-- [claude] `node --test tools/butterfly_catalog_entry.test.mjs tools/reader_model_entry.test.mjs`: 21 pass, 0 fail.
+- [claude] `node --test tools/butterfly_catalog_entry.test.mjs tools/reader_model_entry.test.mjs`: 21 pass, 0 fail. Across all of `tools/*.test.mjs`, 85 tests fail at the head. The same 85 fail with this unit's runtime and route set aside (suites that need build products), plus this unit's six. None is new.
 - [claude] Negative gate: with the runtime and route diffs reverted against `e2e248857`, all five new tests fail. Restored, all five pass. Review round 1 added a sixth test (a `butterfly-v4-` id in another format); it fails with the new resolve and listing hunks set aside, and passes with them.
-- [claude] `node web/studio/verify_butterfly_v4_parity.mjs … --catalog-id butterfly-v4-c470-s5000 --score-record …`: PASS in 97 s at the final runtime (dist rebuilt). Without `--dist`, `--catalog-id` is refused.
+- [claude] `node web/studio/verify_butterfly_v4_parity.mjs … --catalog-id butterfly-v4-c470-s5000 --score-record …`: PASS in 89 s at the final runtime (dist rebuilt). Without `--dist`, `--catalog-id` is refused.
 - [claude] `node web/studio/verify_foundry_studio.mjs <dist>`: ALL FOUNDRY STUDIO CDP CHECKS PASSED.
 
 ## Review
@@ -44,10 +44,10 @@ Lab: claude. Item: [m7-parity-library-cli-browser](../../../../roadmap/items/m7-
   - The IPC refusal check counted any error. It now requires the IPC's own "The browser operation failed".
   - A `butterfly-v4-` id in a non-`UORBFY04` entry fell through to V13. It is now refused by name and left out of the V13 listing.
   - A refused Butterfly load left the previous worker and entry in place. The previous Butterfly worker is now released first.
-- [claude] Kept, with reason: `ensureModelLoaded`'s `allowOffOriginHydration = true` default.
-  - That default predates this unit and is the contract for V13 and the reader. The UI passes `false` until the user consents.
-  - Butterfly entries follow the same gate. No published entry carries public URLs.
-  - Changing the default for one engine would split the contract. That is left for a unit that owns consent.
+- [claude] Off-origin consent. `ensureModelLoaded` and `generate` default `allowOffOriginHydration` to `true`, and no Studio caller passes it. So a catalog entry with public URLs would have downloaded without consent.
+  - Now a Butterfly entry reads public addresses only on an explicit `true`.
+  - V13 and the reader keep their omitted-means-yes default, unchanged.
+  - A test pins this: it fails with `?? true` in place of `=== true`.
 - [claude] Left open (nits):
   - The same id refreshed with different pins keeps the old weights until reload.
   - The mirror wins over an entry's URLs, with no fallback.

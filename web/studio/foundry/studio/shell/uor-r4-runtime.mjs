@@ -1376,7 +1376,7 @@ async function loadV13Entry(entry, { signal, allowOffOriginHydration = false } =
   }
 }
 
-async function ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydration = false } = {}) {
+async function ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydration } = {}) {
   if (loadedModelId === shortId && loadedCapabilities) {
     return {
       modelId: toFullModelId(shortId),
@@ -1390,15 +1390,17 @@ async function ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydratio
   // put in its place.
   if (shortId === NATIVE_READER_MODEL.id) {
     releaseButterflyV4Worker();
-    return loadReaderEntry(NATIVE_READER_MODEL, { signal, allowOffOriginHydration });
+    return loadReaderEntry(NATIVE_READER_MODEL, { signal, allowOffOriginHydration: allowOffOriginHydration ?? true });
   }
   // A Butterfly V4 id (built-in or catalog) loads through the Butterfly worker or is refused with
   // the reason; it never falls through to the V13 path.
   const butterfly = await resolveButterflyV4(shortId);
   if (butterfly) {
     if (butterfly.error) throw new Error(butterfly.error);
+    // A catalog entry's public addresses are read only when the caller says the user consented;
+    // unlike V13 and the reader, an omitted flag means no.
     releaseReaderWorker();
-    return loadButterflyV4Entry(butterfly.entry, { signal, allowOffOriginHydration });
+    return loadButterflyV4Entry(butterfly.entry, { signal, allowOffOriginHydration: allowOffOriginHydration === true });
   }
   const cat = await getCatalog();
   const entry = cat.models.find((m) => m.id === shortId);
@@ -1407,10 +1409,10 @@ async function ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydratio
   }
   releaseReaderWorker();
   releaseButterflyV4Worker();
-  return loadV13Entry(entry, { signal, allowOffOriginHydration });
+  return loadV13Entry(entry, { signal, allowOffOriginHydration: allowOffOriginHydration ?? true });
 }
 
-export async function ensureModelLoaded(modelId, { signal, allowOffOriginHydration = true } = {}) {
+export async function ensureModelLoaded(modelId, { signal, allowOffOriginHydration } = {}) {
   const shortId = normalizeModelId(modelId);
   return serializeOp(() => ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydration }));
 }
@@ -1425,7 +1427,7 @@ export async function generate({
   sliceTokens = 4,
   prefillSliceTokens = 64,
   speculative,
-  allowOffOriginHydration = true,
+  allowOffOriginHydration,
   signal,
   onToken,
 } = {}) {

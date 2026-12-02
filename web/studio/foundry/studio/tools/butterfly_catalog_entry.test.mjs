@@ -137,6 +137,8 @@ test('a public address is not read without consent', async () => {
       uorR4.ensureModelLoaded(`uor-r4:${PUBLIC.id}`, { allowOffOriginHydration: false }),
       (err) => err.code === 'ConsentRequiredForWeightDownload',
     );
+    // Unlike V13 and the reader, an omitted flag is not consent.
+    await assert.rejects(uorR4.ensureModelLoaded(`uor-r4:${PUBLIC.id}`), (err) => err.code === 'ConsentRequiredForWeightDownload');
     assert.ok(!fetched.some((u) => u.startsWith('https://example.invalid/')));
   });
 });
