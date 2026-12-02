@@ -459,23 +459,33 @@ pub(crate) fn gpu_replay(model: &ButterflyV4Model, seqs: &[Reply]) -> Res<Value>
                 tok_diffs += 1;
             }
             if model.kv.is_some() {
-                let row = (i * reads.max_seq + pos) * KV_TOP_K;
-                let nsel = reads.nsel[i * reads.max_seq + pos] as usize;
-                let cpu = &r.reads[pos];
-                // GPU entry `e` holds the value of position `e + 1` (one record, no mid-sequence BOS).
-                if nsel != cpu.len()
-                    || (0..nsel).any(|k| reads.picked[row + k] as usize + 1 != cpu[k].0 || reads.p[row + k] != cpu[k].1)
-                {
-                    read_diffs += 1;
+                // Every read head (claude-474): rows `(record, position, head)`; the CPU's per-head
+                // picks and gates are `r.heads[pos]`, head 0 first. A position counts once.
+                let hn = reads.heads;
+                let (mut rd, mut gd) = (r.heads[pos].len() != hn, false);
+                let mut gsum = 0i32;
+                for (h, (cpu, cg)) in r.heads[pos].iter().enumerate().take(hn) {
+                    let rh = (i * reads.max_seq + pos) * hn + h;
+                    let (row, nsel) = (rh * KV_TOP_K, reads.nsel[rh] as usize);
+                    // GPU entry `e` holds the value of position `e + 1` (one record, no mid-sequence BOS).
+                    if nsel != cpu.len()
+                        || (0..nsel).any(|k| reads.picked[row + k] as usize + 1 != cpu[k].0 || reads.p[row + k] != cpu[k].1)
+                    {
+                        rd = true;
+                    }
+                    if !reads.g.is_empty() {
+                        gd |= reads.g[rh] != *cg;
+                        gsum += reads.g[rh];
+                    }
                 }
-                if !reads.g.is_empty() && reads.g[i * reads.max_seq + pos] != r.gates[pos] {
-                    gate_diffs += 1;
-                }
+                gd |= !reads.g.is_empty() && gsum != r.gates[pos];
+                read_diffs += usize::from(rd || r.heads[pos].first().map(|x| &x.0) != Some(&r.reads[pos]));
+                gate_diffs += usize::from(gd);
             }
         }
     }
-    println!("[gate0-replay gpu] positions={checked} token_diffs={tok_diffs} read_diffs={read_diffs} gate_diffs={gate_diffs} gates_checked={}", !reads.g.is_empty());
-    Ok(json!({"positions": checked, "token_diffs": tok_diffs, "read_diffs": read_diffs, "gate_diffs": gate_diffs, "gates_checked": !reads.g.is_empty()}))
+    println!("[gate0-replay gpu] heads={} positions={checked} token_diffs={tok_diffs} read_diffs={read_diffs} gate_diffs={gate_diffs} gates_checked={}", reads.heads, !reads.g.is_empty());
+    Ok(json!({"heads": reads.heads, "positions": checked, "token_diffs": tok_diffs, "read_diffs": read_diffs, "gate_diffs": gate_diffs, "gates_checked": !reads.g.is_empty()}))
 }
 
 #[cfg(not(feature = "cuda"))]
