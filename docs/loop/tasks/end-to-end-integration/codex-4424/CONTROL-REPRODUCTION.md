@@ -1,6 +1,6 @@
 # Claude-468 published development reproduction
 
-Sources on Wick are `work/claude/c468/run1/kv-ptr-adv.uorbfy04` and `work/claude/c461/panel/{inputs,labels}.json`. Only the original public development panel was scored. The SHA-256s for the model, tokenizer, panel files and two original 468 worktree executables are in `identities.sha256`. The output contains exact replies, stops and elapsed times. From the Foundation checkout, recover the archived reply sequence as follows.
+Sources on Wick are `work/claude/c468/run1/kv-ptr-adv.uorbfy04` and `work/claude/c461/panel/{inputs,labels}.json`. Only the original public development panel was scored. The SHA-256s for the model, tokenizer, panel files and two original 468 worktree executables are in the [reproduction receipt](evidence/468-ordinary-control.json). The output contains exact replies, stops and elapsed times. From the Foundation checkout, recover the archived reply sequence as follows.
 
 ```sh
 set -eu

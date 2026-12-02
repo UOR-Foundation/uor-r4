@@ -2,7 +2,7 @@
 
 ## Frozen checkpoints
 
-The Wick 468 checkpoint reproduced 233/256 complete answers and 105/128 complete question pairs on its original exposed panel. The Mac ordinary client reproduced every archived reply and stop. On S23, both checkpoints ran on the same private-memory-free, generated factual passages, with ordinary per-turn user messages. The runner received token IDs only. Offline evaluation tracked the original source occurrence at every emitted step. The independent ordinary-client executable reproduced all 384 fresh active reply traces and stop reasons, including capped replies.
+The Wick 468 checkpoint reproduced 233/256 complete answers and 105/128 complete question pairs on its original exposed panel. The Mac ordinary client reproduced every archived reply and stop. On S23, both checkpoints ran on the same synthetic passages with explicitly supplied facts and ordinary per-turn user messages. The runner received token IDs only. Offline evaluation tracked the original source occurrence at every emitted step. The independent ordinary-client executable reproduced all 384 fresh active reply traces and stop reasons, including capped replies.
 
 Each task has 96 questions per checkpoint. A context contains two questions on identical facts; a reciprocal read means both questions prefer their requested value over the competing value at the ordinary answer boundary. A complete pair requires two accepted byte-exact generated answers and natural EOS. A fully crossed article/form/load cell adds both factual assignments and both source orders, eight successful questions. Each task has 48 contexts and 12 fully crossed cells, covering three underlying articles.
 

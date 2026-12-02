@@ -4,9 +4,7 @@ use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use uor_r4_native_vector::{
     butterfly_rotor::{ButterflyLinear, ButterflyLinearGrad},
-    butterfly_rotor_v4::{
-        ButterflyV4AdamState, ButterflyV4Grad, ButterflyV4Model,
-    },
+    butterfly_rotor_v4::{ButterflyV4AdamState, ButterflyV4Grad, ButterflyV4Model},
 };
 
 pub struct Gradient {

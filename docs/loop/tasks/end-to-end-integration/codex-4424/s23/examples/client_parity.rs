@@ -1,5 +1,5 @@
-//! Compare the unmodified Claude-468 ordinary client with every S23 frozen DEV output.
-//! Usage: client_parity SURFACE_JSONL ACTIVE_JSONL TOKENIZER CHECKPOINT CLIENT NEW_OUT_DIR
+//! Compare the unmodified Claude-468 ordinary client with every S23 DEV output of a hash-bound checkpoint.
+//! Usage: client_parity SURFACE_JSONL ACTIVE_JSONL TOKENIZER CHECKPOINT CLIENT NEW_OUT_DIR [TRAIN_RECEIPT TRUSTED_RECEIPT_SHA]
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, error::Error, fs, io::Write, path::Path, process::Command};
@@ -32,7 +32,9 @@ fn wanted(rows: &[Value], event: &str) -> Result<BTreeMap<String, Value>> {
 }
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    let [surfaces, active, tokenizer, checkpoint, client, directory] = args.as_slice() else {
+    let [surfaces, active, tokenizer, checkpoint, client, directory, training @ ..] =
+        args.as_slice()
+    else {
         return Err(
             "expected SURFACE_JSONL ACTIVE_JSONL TOKENIZER CHECKPOINT CLIENT NEW_OUT_DIR".into(),
         );
@@ -43,28 +45,83 @@ fn main() -> Result<()> {
     let cp_sha = sha(&fs::read(checkpoint)?);
     let tok_sha = sha(&fs::read(tokenizer)?);
     let bin_sha = sha(&fs::read(client)?);
-    if !matches!(
-        cp_sha.as_str(),
-        "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e"
-            | "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d"
-    ) || tok_sha != "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+    if tok_sha != "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
         || bin_sha != "b7c0f0274e075f9c40340beba3356039d80b1852cf65b4f80c053d4d9c317136"
     {
-        return Err("unexpected original inputs/client".into());
+        return Err("unregistered tokenizer or ordinary client".into());
     }
+    let original = "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e";
     let head = active.first().ok_or("missing identity")?;
+    let (expected_rows, source) = match training {
+        [] => {
+            if cp_sha != original
+                && cp_sha != "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d"
+            {
+                return Err("unregistered frozen checkpoint".into());
+            }
+            (192, Value::Null)
+        }
+        [path, pin] => {
+            let data = fs::read(path)?;
+            let pin = pin.to_str().ok_or("invalid trusted training receipt SHA")?;
+            if sha(&data) != pin {
+                return Err("wrong training receipt SHA".into());
+            }
+            let doc: Value = serde_json::from_slice(&data)?;
+            let name = Path::new(checkpoint)
+                .file_name()
+                .and_then(|s| s.to_str())
+                .ok_or("invalid model filename")?;
+            let records = doc["models"].as_array().ok_or("no training endpoints")?;
+            let found: Vec<_> = records
+                .iter()
+                .filter(|r| r["filename"] == name && r["checkpoint_sha"] == cp_sha)
+                .collect();
+            if doc["base_sha"] != original
+                || doc["tokenizer_sha"] != tok_sha
+                || records.len() != 14
+                || found.len() != 1
+            {
+                return Err("unexpected trainer custody, checkpoint or tokenizer".into());
+            }
+            let arm = found[0]["arm"].as_str().ok_or("missing learned arm")?;
+            let seed = found[0]["seed"].as_u64().ok_or("missing schedule")?;
+            if !matches!(
+                arm,
+                "local"
+                    | "trunk"
+                    | "odd"
+                    | "local_exchanged"
+                    | "trunk_exchanged"
+                    | "zero"
+                    | "frozen"
+            ) || !matches!(seed, 11 | 29)
+            {
+                return Err("unregistered training arm or schedule".into());
+            }
+            (
+                48,
+                json!({"receipt_sha":pin,"base_sha":original,"arm":arm,"seed":seed,"filename":name}),
+            )
+        }
+        _ => return Err("expected optional TRAIN_RECEIPT and TRUSTED_RECEIPT_SHA together".into()),
+    };
     let tail = active.last().ok_or("missing complete")?;
     if head["checkpoint_sha"] != cp_sha
         || head["tokenizer_sha"] != tok_sha
         || head["output_cap"] != 32
         || tail["event"] != "complete"
-        || tail["active"] != 192
+        || head["registered_training"] != source
+        || tail["active"] != expected_rows
     {
         return Err("incomplete or wrong native scored file".into());
     }
-    let cases = wanted(&surface, "surface")?;
+    let mut cases = wanted(&surface, "surface")?;
+    if !source.is_null() {
+        cases.retain(|_, r| r["task"] == "actor" && r["load"] == 2);
+    }
     let active = wanted(&active, "row")?;
-    if cases.len() != 192 || active.keys().ne(cases.keys()) {
+    if cases.len() != expected_rows || active.keys().ne(cases.keys()) {
         return Err("missing DEV rows".into());
     }
     fs::create_dir(directory)?;
@@ -128,9 +185,12 @@ fn main() -> Result<()> {
         writeln!(log)?;
     }
     log.sync_all()?;
-    let receipt = json!({"schema":"s23-ordinary-client-parity/v1","checkpoint_sha":cp_sha,"tokenizer_sha":tok_sha,
+    let mut receipt = json!({"schema":"s23-ordinary-client-parity/v1","checkpoint_sha":cp_sha,"tokenizer_sha":tok_sha,
         "client_binary_sha":bin_sha,"manifest_sha":man_sha,"rows":cases.len(),"mismatches":mismatches,
         "parity_sha":sha(&fs::read(directory.join("parity.jsonl"))?)});
+    if !source.is_null() {
+        receipt["registered_training"] = source;
+    }
     fs::write(
         directory.join("receipt.json"),
         serde_json::to_vec_pretty(&receipt)?,
