@@ -38,6 +38,8 @@ In the familiar form, the gate admitted exactly both values on all 64 DEV questi
 
 The Apple M1 ran the preregistered primary study in 45.44 seconds and the write experiment in 13.69 seconds with Rust 1.97.1. Every primary encoder round-tripped through its exact JSON representation and produced the same full sequence of keys and measured read outputs. An independent verifier checked all 4,135 primary records. The gate study reproduced 896 frozen primary reads and cross-checked 384 gated/ungated vocabulary winners and ties with an independently summed Hamming-correlation evaluator. Another 128 decoder comparisons passed on the lexical challenge. The tokenization and checkpoint hashes matched the originals. No reserved TEST panel was opened. [Reproduction and hashes](REPLAY.md) · [Primary verifier](verify.jq) · [Gate verifier](verify-write.jq)
 
+The standalone streaming reader accepts ordinary user messages and the fitted artifacts without a training roster or source annotations. It reproduced the prefix hash, source address/token, vocabulary token, both tie counts, admission count and ordinary first ID on all 64 familiar DEV prompts. The vocabulary decoder was uniquely correct on 2, tied on 33, and uniquely wrong on 29. Replaying all three research runs on the Mac reproduced the complete primary, write-gate and collision JSONL byte for byte. [Plain-text reader](key/src/bin/native_key_read.rs) · [Independent receipt](reader-replay/receipt.json)
+
 ## Skills used
 
 [codex] recorded the typed integer observations, actual prior-token key timing, signed-permutation action, shared forward and serialization checks, and the separate research attachment under the D84 CPU and D85 native-state contracts.

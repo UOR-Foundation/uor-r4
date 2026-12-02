@@ -34,3 +34,19 @@ cmp "$tmpdir/write-summary.json" "$unit/evidence/write-summary.json"
 | Suffix-collision observations | `f38f87f17eebc89672f3db9db91ec6b79534223b934009518e060bdbaeabb87d` |
 
 The primary data include keyed hashes of the full entry-key sequence and the observed strict winners and ties. Replaying the pinned inputs verifies the underlying entry scores and vocabulary search. The independent JSON verifiers audit identities, completeness, arithmetic and internal consistency; hashes alone cannot reconstruct unrecorded arrays. Both development forms and the public lexical challenge use previously exposed material. The reserved S21 and S22 TEST panels are independent of these commands.
+
+## Run the reader on ordinary language
+
+The separate inference-only program takes one JSON array of user-turn strings per line. It loads the frozen checkpoint, learned history encoder and write gate. The selected source token and the independently decoded superposition token have their own tie counts. It abstains on ambiguity. Research annotations and training rosters are absent from this executable.
+
+```sh
+printf '%s\n' '["Sophie carried the candle.","Evan carried the glove.","What did Sophie carry?"]' '["Sophie carried the candle.","Evan carried the glove.","What did Evan carry?"]' |
+  "$CARGO_TARGET_DIR/release/native_key_read" "$tok" "$model" "$unit/evidence/encoders/tapped.json" "$unit/evidence/write/gate.json"
+jq -cs -f "$unit/reader-replay/prepare.jq" "$unit/evidence/observations.jsonl" > "$tmpdir/turns.jsonl"
+"$CARGO_TARGET_DIR/release/native_key_read" "$tok" "$model" "$unit/evidence/encoders/tapped.json" "$unit/evidence/write/gate.json" < "$tmpdir/turns.jsonl" > "$tmpdir/actual.jsonl"
+shasum -a 256 "$tmpdir/actual.jsonl"
+```
+
+Expected 64-row stdout SHA-256 is `06e3eda605b7325a9637f381170e93fb9a4c545514e6a7652a16d2f92f8ac1f4`. The two hand-entered questions recovered the candle and glove as distinct source tokens. The separate superposition read tied on these two questions. [Verifier and receipt](reader-replay/receipt.json)
+
+The [pinned result archive](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/375df8252e9a927cce018c0bcf9690fb09600d96/results/codex/native-language-keys-4430-20261202) contains the three raw observation files, six key artifacts, and writer gate. Its SHA256SUMS digest is `7cf094810f47f9080002131ba0ab23195a8b8c2145bd225624fbc77b8aa3899d`. All ten payloads matched after download.
