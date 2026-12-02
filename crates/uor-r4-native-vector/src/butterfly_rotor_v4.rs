@@ -5782,4 +5782,20 @@ mod kv_tests {
         assert_eq!(trained(&adv), sa, "train == serve with the advancing copy");
         assert_ne!(sa, sp, "the cursor changes the loss");
     }
+
+    /// claude-474 pin (G3): the bytes of seeded one-head models, hashed on the base commit
+    /// before the 4-head read existed. A one-head file must stay byte for byte as it was.
+    #[test]
+    fn one_head_file_bytes_are_pinned_to_the_pre_4head_code() {
+        use sha2::{Digest, Sha256};
+        let hex = |b: &[u8]| -> String {
+            Sha256::digest(b).iter().map(|x| format!("{x:02x}")).collect()
+        };
+        let read = live_kv_model();
+        let mut adv = live_copy_model();
+        adv.enable_advancing_copy().unwrap();
+        let got = [hex(&read.to_bytes()), hex(&live_copy_model().to_bytes()), hex(&adv.to_bytes())];
+        eprintln!("one-head pins: {got:?}");
+        assert_eq!(got, ["87a1498cf878d5ead15c92b22748e85f97f7ffe685404935377718920f422281", "e7d3fd77bdb4d69bb2aa3e9812e794b4710085af2298a36571a4fafd8e94df43", "86e8ff365ff14a3a8cba74771ca59d6082a1f9964bdf3096118ccffcd0ec9f91"]);
+    }
 }
