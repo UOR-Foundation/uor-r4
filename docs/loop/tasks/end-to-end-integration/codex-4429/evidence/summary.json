@@ -1,0 +1,160 @@
+{
+  "registered_training_support": true,
+  "historical": {
+    "matched_state_observations": 12,
+    "cosine_precision": "floating diagnostic from native integer norms/dot",
+    "all_wq_cosine_range": [
+      0.6633597521443224,
+      0.7231881798045174
+    ],
+    "all_wk_cosine_range": [
+      0.7216132862953418,
+      0.7735675504856915
+    ],
+    "same_rival_entry_steps": 12,
+    "same_nonvalue_rival_steps": 12,
+    "by_trajectory": [
+      {
+        "trajectory": "correct",
+        "wq_range": [
+          0.6633597521443224,
+          0.7054171547566664
+        ],
+        "wk_range": [
+          0.7220617039749855,
+          0.7688542921546381
+        ]
+      },
+      {
+        "trajectory": "disabled",
+        "wq_range": [
+          0.66589068142388,
+          0.7231881798045174
+        ],
+        "wk_range": [
+          0.7253413495950298,
+          0.7735675504856915
+        ]
+      },
+      {
+        "trajectory": "exchanged",
+        "wq_range": [
+          0.66589068142388,
+          0.707032147009274
+        ],
+        "wk_range": [
+          0.7216132862953418,
+          0.7652029247723886
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "arm": "frozen",
+      "train": {
+        "questions": 8,
+        "correct": 4,
+        "exchanged": 4,
+        "minimum": -40732,
+        "maximum": 56273,
+        "reciprocal": 0,
+        "reciprocal_exchanged": 0,
+        "fully_crossed_correct": 0,
+        "fully_crossed_exchanged": 0,
+        "passage_rank1": 0,
+        "memory_rank1": 0,
+        "sparse_positive": 0
+      },
+      "transfer": {
+        "questions": 16,
+        "correct": 8,
+        "exchanged": 8,
+        "minimum": -40920,
+        "maximum": 46769,
+        "reciprocal": 0,
+        "reciprocal_exchanged": 0,
+        "fully_crossed_correct": 0,
+        "fully_crossed_exchanged": 0,
+        "passage_rank1": 0,
+        "memory_rank1": 0,
+        "sparse_positive": 0
+      },
+      "fit": null
+    },
+    {
+      "arm": "correct",
+      "train": {
+        "questions": 8,
+        "correct": 8,
+        "exchanged": 0,
+        "minimum": 6726,
+        "maximum": 45117,
+        "reciprocal": 4,
+        "reciprocal_exchanged": 0,
+        "fully_crossed_correct": 1,
+        "fully_crossed_exchanged": 0,
+        "passage_rank1": 0,
+        "memory_rank1": 0,
+        "sparse_positive": 0
+      },
+      "transfer": {
+        "questions": 16,
+        "correct": 8,
+        "exchanged": 8,
+        "minimum": -30589,
+        "maximum": 36718,
+        "reciprocal": 0,
+        "reciprocal_exchanged": 0,
+        "fully_crossed_correct": 0,
+        "fully_crossed_exchanged": 0,
+        "passage_rank1": 0,
+        "memory_rank1": 0,
+        "sparse_positive": 0
+      },
+      "fit": {
+        "attempts": 5,
+        "accepted": 5,
+        "oriented_min": 6726
+      }
+    },
+    {
+      "arm": "exchanged",
+      "train": {
+        "questions": 8,
+        "correct": 0,
+        "exchanged": 8,
+        "minimum": -29293,
+        "maximum": -2115,
+        "reciprocal": 0,
+        "reciprocal_exchanged": 4,
+        "fully_crossed_correct": 0,
+        "fully_crossed_exchanged": 1,
+        "passage_rank1": 0,
+        "memory_rank1": 0,
+        "sparse_positive": 0
+      },
+      "transfer": {
+        "questions": 16,
+        "correct": 8,
+        "exchanged": 8,
+        "minimum": -32047,
+        "maximum": 38551,
+        "reciprocal": 0,
+        "reciprocal_exchanged": 0,
+        "fully_crossed_correct": 0,
+        "fully_crossed_exchanged": 0,
+        "passage_rank1": 0,
+        "memory_rank1": 0,
+        "sparse_positive": 0
+      },
+      "fit": {
+        "attempts": 6,
+        "accepted": 6,
+        "oriented_min": 2115
+      }
+    }
+  ],
+  "original_sha": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "tokenizer_sha": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

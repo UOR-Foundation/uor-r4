@@ -1,0 +1,12 @@
+a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377  /home/callard/work/claude/c453/chat/tokenizer.json
+03987e056ce6ef4e905d2fb6c006fcfa9186b56a6ead10f3984427666c9a9561  /home/callard/work/claude/c471/data/dialogs-v3.json
+93460951b3e4f031ec0f9dc773d22e9379b251587f57922a4381b44196475887  /home/callard/work/claude/c473/draw/sealed/inputs.json
+9a946bde9b9b4ad77fe6c572d922219a66a69dace5587e283c50f59df0e10caa  /home/callard/work/claude/c473/draw/sealed/labels.json
+968bc39ea35f9404524d4dcdd23555eb00a6852ac279225489aa70a376f24454  /home/callard/work/claude/c473/src-run/docs/loop/tasks/end-to-end-integration/claude-473/gate0l/run-blind.sh
+b5c90e2c957c57e688fddd0f9c3ef9aae0de8b244d7924f664aaf150147961e4  /home/callard/work/claude/c473/src-run/docs/loop/tasks/end-to-end-integration/claude-473/gate0l/../../claude-468/gate0h/wording.jq
+4545159df79cb1a7b73f3f45285b4dd763a381246f11d4746384d47914b0388a  /home/callard/work/claude/c473/src-run/docs/loop/tasks/end-to-end-integration/claude-473/gate0l/../../claude-466/gate0f/fresh-client.sh
+284a1722d18ec01268585af2e4fb13d8ac2a718e025fadcba3a0d71bd4a28d41  /home/callard/work/claude/c471/target-cuda/release/butterfly-v4
+213238951bd5bb5618c59254e4c1ca91f0c35d00a330cde5d3b64c59b99d30c5  /home/callard/work/claude/c468/target-chat/release/uor-chat
+e820d9132d7092df24b108cf2aed84dad68b0166302d78c41001fc5b093f101f  /home/callard/work/claude/c471/run1/kv-ptr-adv.uorbfy04
+ffa9f61742d1ef2a4776a4e80ea4c21de92d091ca2723da1168b8038a6d397c3  /home/callard/work/claude/c471/run1/kv-ptr-adv-ablated.uorbfy04
+1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0  /home/callard/work/claude/c471/run1/nokv.uorbfy04

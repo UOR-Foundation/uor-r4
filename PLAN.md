@@ -13,6 +13,12 @@ conversation, memory, coding and reasoning, served integer-only (D11) on a consu
 Pre-alpha: 1 of 8 milestones complete (M1, 30 Oct 2026: a saved D11 model passes bars (a)–(f); #2029's owner log, reversible); no model holds a useful conversation yet. Milestones
 M1–M8 are issues #2029–#2036; #2028 is the shared board.
 
+## Native conversation handoff
+
+On December 2, 2026, the integrated model follows [D94](#approved-sequences). Codex owns the [ordinary-client comparison and replay](docs/loop/tasks/end-to-end-integration/codex-4427/REPORT.md). Its reference is Claude-468 `s5000` (`2770e0d0…4b66d`); the candidate compared is Claude-471 `s5000` (`e820d913…101f`). Both are frozen `UORBFY04` files. The [native client command](docs/loop/tasks/end-to-end-integration/codex-4427/REPLAY.md) takes the checkpoint, its manifest, the tokenizer and complete user/assistant history.
+
+Claude owns the [blind decision record for 471](https://github.com/UOR-Foundation/uor-r4/pull/4404). It reports 15/128 pairs against 52 required. The owner subsequently assigned Claude the [four-head memory-read trial on Wick](https://github.com/UOR-Foundation/uor-r4/pull/4407), starting from the banded `fa` checkpoint on unchanged v3 data. That trial has its own parent; use 468 and 471 as behavior references. On the same public client histories, both files recalled a job in the same turn; after an intervening home fact, 468 gave each of the two jobs and 471 acknowledged both. Use those before/after replies alongside the existing recall, unseen-prose, stopping and speed measurements for each file. M2 still requires the [saved and fresh bars on one native student](docs/roadmap/items/m2-train-grounded-replies.md). Earlier standalone-reader and backend scores belong to their respective artifacts.
+
 ## Premises
 
 The load-bearing assumptions, each with the probe that tests it and the line that cancels it.

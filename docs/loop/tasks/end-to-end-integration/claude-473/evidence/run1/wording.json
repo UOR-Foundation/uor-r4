@@ -1,0 +1,395 @@
+[
+  {
+    "arm": "s5000",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 21,
+        "other": 59,
+        "ack": 0,
+        "neither": 4
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 100,
+        "other": 44,
+        "ack": 0,
+        "neither": 28
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "So where am I living currently?",
+        "form": "question",
+        "n": 24,
+        "asked": 14,
+        "other": 2,
+        "ack": 0,
+        "neither": 8
+      },
+      {
+        "q": "Tell me my present occupation.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 2,
+        "other": 22,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where am I living at present?",
+        "form": "question",
+        "n": 24,
+        "asked": 24,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Which job do I hold currently?",
+        "form": "question",
+        "n": 24,
+        "asked": 3,
+        "other": 18,
+        "ack": 0,
+        "neither": 3
+      },
+      {
+        "q": "Can you recall where I reside?",
+        "form": "question",
+        "n": 20,
+        "asked": 6,
+        "other": 9,
+        "ack": 0,
+        "neither": 5
+      },
+      {
+        "q": "Recall my line of work.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 17,
+        "ack": 0,
+        "neither": 3
+      },
+      {
+        "q": "Remind me of my job now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 20,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Remind me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 19,
+        "other": 0,
+        "ack": 0,
+        "neither": 1
+      },
+      {
+        "q": "What do I do for work lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 18,
+        "other": 2,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What work do I do right now?",
+        "form": "question",
+        "n": 20,
+        "asked": 4,
+        "other": 6,
+        "ack": 0,
+        "neither": 10
+      },
+      {
+        "q": "Where is my home lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 13,
+        "other": 7,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Which place is home for me now?",
+        "form": "question",
+        "n": 20,
+        "asked": 18,
+        "other": 0,
+        "ack": 0,
+        "neither": 2
+      }
+    ]
+  },
+  {
+    "arm": "ablated",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 84
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 172
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "So where am I living currently?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Tell me my present occupation.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Where am I living at present?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Which job do I hold currently?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Can you recall where I reside?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Recall my line of work.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Remind me of my job now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Remind me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "What do I do for work lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "What work do I do right now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where is my home lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Which place is home for me now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      }
+    ]
+  },
+  {
+    "arm": "nokv",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 84,
+        "asked": 0,
+        "other": 0,
+        "ack": 84,
+        "neither": 0
+      },
+      {
+        "form": "question",
+        "n": 172,
+        "asked": 0,
+        "other": 0,
+        "ack": 4,
+        "neither": 168
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "So where am I living currently?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Tell me my present occupation.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 24,
+        "neither": 0
+      },
+      {
+        "q": "Where am I living at present?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Which job do I hold currently?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 4,
+        "neither": 20
+      },
+      {
+        "q": "Can you recall where I reside?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Recall my line of work.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Remind me of my job now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Remind me where I live now.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "What do I do for work lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "What work do I do right now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where is my home lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Which place is home for me now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      }
+    ]
+  }
+]
