@@ -43,3 +43,5 @@ cmp "$tmp/fit/observations.jsonl" "$unit/evidence/observations.jsonl"
 cmp "$tmp/crossover.jsonl" "$unit/evidence/crossover.jsonl"
 shasum -a 256 "$tmp/fit/"*.uorbfy04
 ```
+
+The [pinned research archive](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/1c429c1ee1d9faebbf188682a9d4e34cab0ed3b6/results/codex/ncq-s24-relational-step-2026-12-02-0581054) contains both trained endpoints, both raw observations, the two reconstructed summaries and SHA256SUMS. An authenticated download from this exact revision matched the original checksums for all six data files. The original training inputs retain their prior custody.
