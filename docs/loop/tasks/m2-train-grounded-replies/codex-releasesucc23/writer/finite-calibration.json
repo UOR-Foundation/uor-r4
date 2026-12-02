@@ -1,0 +1,192 @@
+{
+  "historical_cases": 14,
+  "next_only": {
+    "stock": {
+      "entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "form": 123,
+      "source": 80,
+      "token": 971
+    },
+    "after": {
+      "entry": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "form": 123,
+      "source": 80,
+      "token": 971
+    }
+  },
+  "address_only": {
+    "stock": {
+      "entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "form": 123,
+      "source": 80,
+      "token": 971
+    },
+    "after": {
+      "entry": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "form": null,
+      "source": null,
+      "token": 971
+    }
+  },
+  "job": {
+    "accepted": {
+      "emitted_token": 2997,
+      "expected_source": 11,
+      "expected_token": 261,
+      "form": 1223,
+      "proposed_source": 11,
+      "proposed_token": 261,
+      "same_token": true,
+      "status": "authenticated"
+    },
+    "refused": {
+      "emitted_token": 2997,
+      "expected_source": 11,
+      "expected_token": 261,
+      "form": 1223,
+      "proposed_source": 72,
+      "proposed_token": 261,
+      "same_token": true,
+      "status": "wrong_address"
+    },
+    "final": {
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        2997
+      ],
+      "form": 1223,
+      "source": null,
+      "token": 2997
+    }
+  },
+  "terminal": {
+    "verified_false_stop": {
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "form": 9,
+      "source": null,
+      "token": 1
+    },
+    "verified_false_home": {
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        617
+      ],
+      "form": 1553,
+      "source": null,
+      "token": 617
+    },
+    "signed_omit": {
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "form": 1223,
+      "source": null,
+      "token": 1
+    }
+  },
+  "false_held": {
+    "native_result": null,
+    "applied_result": false
+  },
+  "protected": {
+    "after_block": null,
+    "block_applied": false,
+    "block_requested": true,
+    "current_user": [
+      42,
+      176
+    ],
+    "decision": "repeat",
+    "destination": {
+      "emitted_token": 2997,
+      "expected_source": 11,
+      "expected_token": 261,
+      "form": 1223,
+      "proposed_source": 11,
+      "proposed_token": 261,
+      "same_token": true,
+      "status": "stock_kept"
+    },
+    "destination_applied": false,
+    "destination_requested": true,
+    "final": {
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        2997
+      ],
+      "form": 1223,
+      "source": null,
+      "token": 2997
+    },
+    "first_period": {
+      "index": 10,
+      "source": 18
+    },
+    "incoming_cursor": 79,
+    "index": 22,
+    "lookup_cursor": 79,
+    "mode": "both",
+    "order": "job_first",
+    "protected_fact": false,
+    "second_period": {
+      "index": 21,
+      "source": 79
+    },
+    "stock": {
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        2997
+      ],
+      "form": 1223,
+      "source": null,
+      "token": 2997
+    },
+    "stock_crossing": false
+  }
+}

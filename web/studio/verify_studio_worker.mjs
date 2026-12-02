@@ -5,7 +5,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { buildArtifact, parseStackHeader } from './tools/make_tokenizer.mjs';
 import {
@@ -1243,8 +1243,8 @@ assert(/Pre-alpha[^']*M1 complete[^']*1 of 8/.test(modelPickerSrc) && /Pre-alpha
 assert(!['uor-foundation.github.io/template/frame/backdrops', 'r4-laboratories.github.io/template/frame/backdrops'].some((u) => projectShellSrc.includes(u)),
     'project_shell.rs must not default to an external backdrop URL');
 // The frame host: the publisher rebases the frame by finding this exact string, so every
-// file that names it must name the same one, the R4-Laboratories template Pages site.
-const FRAME_HOST_URL = 'https://r4-laboratories.github.io/template/frame/';
+// file that names it must name the same one, the UOR-Foundation template Pages site.
+const FRAME_HOST_URL = 'https://uor-foundation.github.io/template/frame/';
 for (const [file, name] of [['foundry/frame/frame.mjs', 'FRAME_HOST'], ['foundry/frame/panels.mjs', 'FRAME_HOST'],
     ['foundry/studio/shell/appearance.js', 'FRAME_HOST'], ['foundry/frame/publish.mjs', 'PUBLISHED_HOST'],
     ['foundry/identity/dev.mjs', 'PUBLISHED_HOST']]) {
@@ -1267,6 +1267,48 @@ assert(
         && !modelPickerSrc.includes('type="file"'),
     'hologram.ModelPicker.tsx must link Custom AI API endpoints and omit local weight uploads',
 );
+// 7. Discrete models are owned by their WASM slot and freed on reload (#4372).
+// The worker's glue module is the same instance imported here, so its exports
+// and linear memory are the ones the worker uses.
+const glue = await import(pathToFileURL(resolve(__dirname, 'pkg/uor_r4_integer.js')).href);
+const glueWasm = await glue.default({ module_or_path: wasmBytes });
+let unknownUnloadRefused = false;
+try {
+    glue.unloadDiscrete(4096);
+} catch (error) {
+    unknownUnloadRefused = /unknown discrete handle 4096/.test(String(error && error.message));
+}
+assert(unknownUnloadRefused, 'unloadDiscrete must refuse a handle that holds no model');
+const loadModelSrc = workerSrc.slice(workerSrc.indexOf("if (action === 'load_model') {"));
+assert(
+    loadModelSrc.indexOf('releaseDiscrete();') !== -1
+        && loadModelSrc.indexOf('releaseDiscrete();') < loadModelSrc.indexOf('ensureWasmLoaded()'),
+    'load_model must release the previous discrete model before parsing the next artifact',
+);
+// With UOR_M1_TRUNK_PATH set to the public M1 trunk (`t16-frozen-zero-seed1-trunk.d11`),
+// reload it through the worker and require flat linear memory and the receipt's top-8.
+let discreteReload = null;
+if (process.env.UOR_M1_TRUNK_PATH) {
+    const m1Bytes = readFileSync(process.env.UOR_M1_TRUNK_PATH);
+    const m1Prefix = [413, 2743, 3695, 372, 3704, 1651, 435];
+    const m1Top8 = [223, 952, 2359, 2471, 23, 263, 964, 1520];
+    const memoryMiB = [];
+    for (let load = 1; load <= 4; load++) {
+        await sendToWorker({ action: 'load_model', id: `m1_reload_${load}`, payload: { bytes: m1Bytes.slice(), source: 'file' } });
+        const m1Loaded = await waitForMessage((m) => m.action === 'model_loaded' || m.action === 'operation_error', 60000);
+        assert(m1Loaded.action === 'model_loaded', `M1 reload ${load} failed: ${JSON.stringify(m1Loaded)}`);
+        await sendToWorker({ action: 'predict_discrete', id: `m1_predict_${load}`, payload: { tokenIds: m1Prefix } });
+        const m1Pred = await waitForMessage((m) => m.action === 'discrete_prediction_result' || m.action === 'operation_error');
+        assert(
+            m1Pred.action === 'discrete_prediction_result' && JSON.stringify(m1Pred.top8) === JSON.stringify(m1Top8),
+            `M1 reload ${load} changed the prediction: ${JSON.stringify(m1Pred)}`,
+        );
+        memoryMiB.push(glueWasm.memory.buffer.byteLength / 1048576);
+    }
+    assert(memoryMiB.every((mib) => mib === memoryMiB[0]), `M1 reloads must reuse freed memory, got MiB ${JSON.stringify(memoryMiB)}`);
+    discreteReload = { loads: memoryMiB.length, memoryMiB, top8: m1Top8 };
+}
+
 assert(remoteRequests.length === 0, `expected 0 remote requests, got ${JSON.stringify(remoteRequests)}`);
 
 console.log(JSON.stringify({
@@ -1285,4 +1327,6 @@ console.log(JSON.stringify({
     midGenCloseResetGuarded: true,
     trapSelfTestHits: 6,
     remoteRequests: remoteRequests.length,
+    unknownDiscreteUnloadRefused: unknownUnloadRefused,
+    discreteReload,
 }));

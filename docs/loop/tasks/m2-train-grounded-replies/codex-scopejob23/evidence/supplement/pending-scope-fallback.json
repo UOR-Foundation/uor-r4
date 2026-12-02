@@ -1,0 +1,128 @@
+{
+  "total": 1024,
+  "prefix_gate_mismatches": [],
+  "recognized_mismatches": [],
+  "abstained": 896,
+  "abstained_vs_baseline": [
+    {
+      "value": [
+        null,
+        true
+      ],
+      "n": 896
+    }
+  ],
+  "abstained_vs_slotbind": [
+    {
+      "value": [
+        null,
+        true,
+        "native_fallback",
+        "native_fallback"
+      ],
+      "n": 864
+    },
+    {
+      "value": [
+        false,
+        false,
+        "native_fallback",
+        "terminal"
+      ],
+      "n": 8
+    },
+    {
+      "value": [
+        false,
+        true,
+        "native_fallback",
+        "terminal"
+      ],
+      "n": 8
+    },
+    {
+      "value": [
+        true,
+        false,
+        "native_fallback",
+        "saved_job"
+      ],
+      "n": 8
+    },
+    {
+      "value": [
+        true,
+        true,
+        "native_fallback",
+        "native_job"
+      ],
+      "n": 8
+    }
+  ],
+  "mismatch_details": [
+    {
+      "value": [
+        false,
+        "native_fallback",
+        "terminal",
+        2997,
+        1,
+        true,
+        false
+      ],
+      "n": 4
+    },
+    {
+      "value": [
+        false,
+        "native_fallback",
+        "terminal",
+        2997,
+        617,
+        true,
+        false
+      ],
+      "n": 4
+    },
+    {
+      "value": [
+        true,
+        "native_fallback",
+        "saved_job",
+        1,
+        2997,
+        false,
+        true
+      ],
+      "n": 4
+    },
+    {
+      "value": [
+        true,
+        "native_fallback",
+        "saved_job",
+        617,
+        2997,
+        false,
+        true
+      ],
+      "n": 4
+    }
+  ],
+  "example": {
+    "id": "0054793e79c0e1f5766030978f5ef1c6247859ce693630b836f89b9ac7dc4776",
+    "bit": null,
+    "baseline_bit": null,
+    "slot_bit": false,
+    "same_prefix": true,
+    "same_gate": true,
+    "same_baseline": true,
+    "same_slotbind": false,
+    "same_true": true,
+    "same_false": false,
+    "branch": "native_fallback",
+    "slot_branch": "terminal",
+    "first_token": 2997,
+    "slot_token": 617
+  }
+}

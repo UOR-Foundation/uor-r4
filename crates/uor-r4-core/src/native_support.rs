@@ -6,6 +6,10 @@ compile_error!(
     "historical core numerical/benchmark features are excluded from native qualification"
 );
 pub mod answer_oracle;
+pub mod harmonic_mix;
+pub mod octonion;
+pub mod prime_read;
+pub mod sh_mix;
 #[cfg(feature = "integer-runtime")]
 #[path = "native_geometric/native_support.rs"]
 pub mod native_geometric;

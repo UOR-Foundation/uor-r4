@@ -1,0 +1,11 @@
+--- join.jq
++++ join-readback.jq
+@@ -16,7 +16,7 @@
+   candidate($loc;($row.address.command|address)) as $primary_candidate |
+   candidate($loc;($row.address.other|address)) as $other_candidate |
+   need($loc!=null and ($loc.candidates|type)=="array" and $seen==($seen|unique)
+-    and all($seen[];. as $span|$eligible|index($span)!=null)
++    and all($seen[];. as $span|any($eligible[];.==$span))
+     and all($loc.candidates[];
+       (.status|type)=="string" and
+       (if .admission=="admitted" then (.bit|type)=="boolean"

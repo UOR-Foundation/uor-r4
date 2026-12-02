@@ -1,0 +1,27 @@
+[
+  {
+    "arm": "native",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "force_true",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "force_false",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "correct",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "swapped",
+    "cases": 512,
+    "mismatches": []
+  }
+]

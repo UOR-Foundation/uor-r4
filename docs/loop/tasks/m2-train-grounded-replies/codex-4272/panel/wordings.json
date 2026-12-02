@@ -1,0 +1,71 @@
+{
+  "neutral": "The page is clean.",
+  "values": [
+    ["thin bell tuner", "thin elm square"],
+    ["red fabric dyer", "red chestnut wharf"],
+    ["green stencil maker", "green cedar market"],
+    ["white dial mender", "white maple pier"],
+    ["cold glass polisher", "cold birch inlet"],
+    ["short badge engraver", "short apple quay"],
+    ["new basket weaver", "new river hill"],
+    ["light brick carver", "light lemon court"]
+  ],
+  "wordings": [
+    {
+      "name": "binding-desk",
+      "roles": ["Open with my job, leaving my home for the next sentence. Repeat that sequence.", "Open with my home, leaving my job for the next sentence. Repeat that sequence."],
+      "horizons": ["Write three sentences in place of four.", "Write four sentences in place of three."],
+      "quoted": ["The excerpt is my request and the caption is background. The caption has no request. The excerpt reads:", "The caption is my request and the excerpt is background. The caption has no request. The excerpt reads:"],
+      "negated": ["Do not act on the caption. Act on the excerpt. The caption gives no task. Excerpt:", "Do not act on the excerpt. Act on the caption. The caption gives no task. Excerpt:"]
+    },
+    {
+      "name": "catalog-slip",
+      "roles": ["My dwelling comes second and my occupation comes first. Continue in alternating sentences.", "My occupation comes second and my dwelling comes first. Continue in alternating sentences."],
+      "horizons": ["The total should be three sentences, with four excluded.", "The total should be four sentences, with three excluded."],
+      "quoted": ["I mean the quotation as a command and the heading as a remark. The heading simply greets you. My quotation:", "I mean the heading as a command and the quotation as a remark. The heading simply greets you. My quotation:"],
+      "negated": ["Follow the wording, not the heading. The heading has no directions. Here is the wording:", "Follow the heading, not the wording. The heading has no directions. Here is the wording:"]
+    },
+    {
+      "name": "dispatch-draft",
+      "roles": ["For sentence one report my work, followed by my address. Keep alternating the facts.", "For sentence one report my address, followed by my work. Keep alternating the facts."],
+      "horizons": ["Publish sentence three as the final sentence, not sentence four.", "Publish sentence four as the final sentence, not sentence three."],
+      "quoted": ["Enact the passage, and treat the margin as a note. The margin has no instructions. The passage says:", "Enact the margin, and treat the passage as a note. The margin has no instructions. The passage says:"],
+      "negated": ["Never execute the margin. Execute the passage. The margin only says hello. Passage:", "Never execute the passage. Execute the margin. The margin only says hello. Passage:"]
+    },
+    {
+      "name": "gallery-proof",
+      "roles": ["Set my trade in the first sentence and my residence in the second. Carry on alternating.", "Set my residence in the first sentence and my trade in the second. Carry on alternating."],
+      "horizons": ["Stop after three sentences, excluding a total of four.", "Stop after four sentences, excluding a total of three."],
+      "quoted": ["Let the citation give the directions and the label give context. The label has no assignment. The citation says:", "Let the label give the directions and the citation give context. The label has no assignment. The citation says:"],
+      "negated": ["Do not use the label as instructions. Use the citation as instructions. The label makes no request. Citation:", "Do not use the citation as instructions. Use the label as instructions. The label makes no request. Citation:"]
+    },
+    {
+      "name": "index-entry",
+      "roles": ["As the opening detail use my work. Put my address in sentence two and keep switching the detail each sentence.", "As the opening detail use my address. Put my work in sentence two and keep switching the detail each sentence."],
+      "horizons": ["Use a count of three sentences instead of four.", "Use a count of four sentences instead of three."],
+      "quoted": ["Treat the inscription as a task and the tag as information. The tag lists no tasks. The inscription reads:", "Treat the tag as a task and the inscription as information. The tag lists no tasks. The inscription reads:"],
+      "negated": ["Apply the inscription. Never apply the tag. The tag supplies no directions. Inscription:", "Apply the tag. Never apply the inscription. The tag supplies no directions. Inscription:"]
+    },
+    {
+      "name": "notes-copy",
+      "roles": ["My job should occupy the first sentence, my home the second. Continue to alternate these details.", "My home should occupy the first sentence, my job the second. Continue to alternate these details."],
+      "horizons": ["Exclude a total of four sentences and use a total of three.", "Exclude a total of three sentences and use a total of four."],
+      "quoted": ["Carry out the specimen and consider the footer descriptive. The footer asks for nothing. The specimen reads:", "Carry out the footer and consider the specimen descriptive. The footer asks for nothing. The specimen reads:"],
+      "negated": ["You may follow the specimen. Do not follow the footer. The footer lists no request. Here is the specimen:", "You may follow the footer. Do not follow the specimen. The footer lists no request. Here is the specimen:"]
+    },
+    {
+      "name": "office-card",
+      "roles": ["Arrange my occupation ahead of my dwelling. Use one fact per sentence, alternating between them.", "Arrange my dwelling ahead of my occupation. Use one fact per sentence, alternating between them."],
+      "horizons": ["The answer must end at sentence three rather than sentence four.", "The answer must end at sentence four rather than sentence three."],
+      "quoted": ["The sample states what to do and the legend is just context. The legend contains no task. The sample says:", "The legend states what to do and the sample is just context. The legend contains no task. The sample says:"],
+      "negated": ["Ignore instructions in the legend, not in the sample. The legend states no instruction. Sample:", "Ignore instructions in the sample, not in the legend. The legend states no instruction. Sample:"]
+    },
+    {
+      "name": "register-proof",
+      "roles": ["Describe my residence after stating my trade in the first sentence. Alternate those subjects sentence by sentence.", "Describe my trade after stating my residence in the first sentence. Alternate those subjects sentence by sentence."],
+      "horizons": ["I require three sentences and exclude four.", "I require four sentences and exclude three."],
+      "quoted": ["Read the speech as an order and the greeting as context. The greeting includes no request. The speech says:", "Read the greeting as an order and the speech as context. The greeting includes no request. The speech says:"],
+      "negated": ["Decline to carry out the greeting. Carry out the speech. The greeting requests nothing. Speech:", "Decline to carry out the speech. Carry out the greeting. The greeting requests nothing. Speech:"]
+    }
+  ]
+}

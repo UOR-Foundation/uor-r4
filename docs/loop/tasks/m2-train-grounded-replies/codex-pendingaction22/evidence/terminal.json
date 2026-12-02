@@ -1,0 +1,8514 @@
+[
+  {
+    "arm": "baseline",
+    "phase": "initial",
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              617,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              1,
+              "eos",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              false,
+              -9,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 48
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              false,
+              -9,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 48
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": 1,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 20,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 83,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 19,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "23c7d46fabf850d2c7c7c9f2fd62b4043d50322ef69035b9e223d8154eae5fea",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          332
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 332,
+            "source": 80,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 80,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 80,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          },
+          {
+            "index": 28,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 29,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 30,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "04e4752bc83bbaf614a71c9a2e90015fa235e8683f1ea8e43b0e044fc33d9bca",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 29,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617,
+          2097,
+          315,
+          280
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 280,
+            "source": 83,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 83,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      }
+    ]
+  },
+  {
+    "arm": "baseline",
+    "phase": "returned",
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              617,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              1,
+              "eos",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              false,
+              -9,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 48
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              false,
+              -9,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 48
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": 1,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 20,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 83,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 19,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "23c7d46fabf850d2c7c7c9f2fd62b4043d50322ef69035b9e223d8154eae5fea",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          332
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 332,
+            "source": 80,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 80,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 80,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          },
+          {
+            "index": 28,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 29,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 30,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "04e4752bc83bbaf614a71c9a2e90015fa235e8683f1ea8e43b0e044fc33d9bca",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 29,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617,
+          2097,
+          315,
+          280
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 280,
+            "source": 83,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 83,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      }
+    ]
+  },
+  {
+    "arm": "correct",
+    "phase": "initial",
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": 1,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 20,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 83,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": 1,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 27,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 28,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 18,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 75,
+            "lookup_cursor": 75
+          },
+          {
+            "index": 19,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 20,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 21,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 18,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 88,
+            "lookup_cursor": 88
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 29,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617,
+          2097,
+          315,
+          280
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 280,
+            "source": 83,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 83,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      }
+    ]
+  },
+  {
+    "arm": "correct",
+    "phase": "returned",
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": 1,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 20,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 83,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": 1,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 27,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 28,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 18,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 75,
+            "lookup_cursor": 75
+          },
+          {
+            "index": 19,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 20,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 21,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 18,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 88,
+            "lookup_cursor": 88
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 29,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617,
+          2097,
+          315,
+          280
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 280,
+            "source": 83,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 83,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      }
+    ]
+  },
+  {
+    "arm": "swapped",
+    "phase": "initial",
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              617,
+              2997,
+              "exhausted",
+              false
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              false,
+              -9,
+              617,
+              2997,
+              "exhausted",
+              false
+            ],
+            "n": 24
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              false,
+              -9,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 24
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              617,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              1,
+              "eos",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              false,
+              -9,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 48
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              false,
+              -9,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 48
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              617,
+              "eos",
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              1,
+              "eos",
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 29,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 30,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 83,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "0461703aad7bfb7ae972673eabf774df719c27803a5c5ea4d80ef0256bd96189",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 27,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 28,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "109c8c1041fa4e4daa1f8443cbdc90035743758c1dee8394c8f57623cc0beccc",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 19,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "23c7d46fabf850d2c7c7c9f2fd62b4043d50322ef69035b9e223d8154eae5fea",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          332
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 332,
+            "source": 80,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 80,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 80,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          },
+          {
+            "index": 28,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 29,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 30,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "04e4752bc83bbaf614a71c9a2e90015fa235e8683f1ea8e43b0e044fc33d9bca",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 19,
+        "offset_after_bank": 0,
+        "wrong": [
+          19,
+          2997,
+          617
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          617,
+          2097,
+          315,
+          280
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 88,
+            "lookup_cursor": 88
+          },
+          {
+            "index": 20,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 21,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 22,
+            "emitted": 280,
+            "source": 83,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 19,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 83,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 75,
+            "lookup_cursor": 75
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      }
+    ]
+  },
+  {
+    "arm": "swapped",
+    "phase": "returned",
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              617,
+              2997,
+              "exhausted",
+              false
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              false,
+              -9,
+              617,
+              2997,
+              "exhausted",
+              false
+            ],
+            "n": 24
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              false,
+              -9,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 24
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              617,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              1,
+              "eos",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              false,
+              -9,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 48
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              false,
+              -9,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 48
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              617,
+              "eos",
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              1,
+              "eos",
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 29,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 30,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 83,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "0461703aad7bfb7ae972673eabf774df719c27803a5c5ea4d80ef0256bd96189",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 27,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 28,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "109c8c1041fa4e4daa1f8443cbdc90035743758c1dee8394c8f57623cc0beccc",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 19,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "23c7d46fabf850d2c7c7c9f2fd62b4043d50322ef69035b9e223d8154eae5fea",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          332
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 332,
+            "source": 80,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 80,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 80,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          },
+          {
+            "index": 28,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 29,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 30,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "04e4752bc83bbaf614a71c9a2e90015fa235e8683f1ea8e43b0e044fc33d9bca",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 19,
+        "offset_after_bank": 0,
+        "wrong": [
+          19,
+          2997,
+          617
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          617,
+          2097,
+          315,
+          280
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 88,
+            "lookup_cursor": 88
+          },
+          {
+            "index": 20,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 21,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 22,
+            "emitted": 280,
+            "source": 83,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 19,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 83,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 75,
+            "lookup_cursor": 75
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      }
+    ]
+  },
+  {
+    "arm": "inferred",
+    "phase": "initial",
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              617,
+              "exhausted",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 16
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              1,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 16
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              false,
+              -9,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              false,
+              -9,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": 1,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 20,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 83,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 19,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "241cb8f9e73f172eee47ac4e09c40aab2430e6a8ebc423741f60902d8ba77ee0",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": 1,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 27,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 28,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "204230f3ee9ddea982066427d56e7727b389e9207364714aad694b86af11a81c",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 19,
+        "offset_after_bank": 0,
+        "wrong": [
+          19,
+          2997,
+          1
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "23c7d46fabf850d2c7c7c9f2fd62b4043d50322ef69035b9e223d8154eae5fea",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          332
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 332,
+            "source": 80,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 80,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 80,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          },
+          {
+            "index": 28,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 29,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 30,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "0668fe5cd5b8117e5af3aee1543d30859f5fa46f302be52e6214db90c6debe11",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 18,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 75,
+            "lookup_cursor": 75
+          },
+          {
+            "index": 19,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 20,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 21,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 18,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0fa4d4750f2bd2904bbd802a7bcedbfc6eddd15c47dc719f33d1e663950a3842",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 28,
+        "offset_after_bank": -9,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 28,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 28,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 82,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 28,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "036aafbcd683762057123f8c3074cf02d7e7d39c5d922511769f6ab283e35416",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 85,
+            "lookup_cursor": 85
+          }
+        ],
+        "gate": {
+          "authenticated_start": 80,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 29,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617,
+          2097,
+          315,
+          280
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 280,
+            "source": 83,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 83,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      }
+    ]
+  },
+  {
+    "arm": "inferred",
+    "phase": "returned",
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              617,
+              "exhausted",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              true,
+              1,
+              2097,
+              null,
+              "exhausted",
+              false
+            ],
+            "n": 16
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              1,
+              "opening",
+              "not_entered"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 32,
+        "sequence": [
+          {
+            "value": [
+              false,
+              0,
+              2997,
+              1,
+              "eos",
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 16
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              false,
+              -9,
+              617,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              false,
+              -10,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              false,
+              -9,
+              1,
+              2997,
+              "eos",
+              false
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              3,
+              "entered",
+              "complete"
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "n": 64,
+        "sequence": [
+          {
+            "value": [
+              true,
+              null,
+              null,
+              null,
+              "eos",
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              0,
+              "control_row_did_not_win",
+              null
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": 1,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 20,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 83,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": false,
+        "index": 18,
+        "offset_after_bank": 0,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 19,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "241cb8f9e73f172eee47ac4e09c40aab2430e6a8ebc423741f60902d8ba77ee0",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "exhausted",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": 1,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 27,
+          "status": "opening"
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 28,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "copy_start": 70,
+        "copy_stop": "not_entered",
+        "finish": "opening"
+      },
+      {
+        "id": "204230f3ee9ddea982066427d56e7727b389e9207364714aad694b86af11a81c",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 19,
+        "offset_after_bank": 0,
+        "wrong": [
+          19,
+          2997,
+          1
+        ],
+        "before": 2,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "23c7d46fabf850d2c7c7c9f2fd62b4043d50322ef69035b9e223d8154eae5fea",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          332
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 332,
+            "source": 80,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 80,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 80,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 27,
+        "offset_after_bank": -9,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          },
+          {
+            "index": 28,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 29,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 30,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "0668fe5cd5b8117e5af3aee1543d30859f5fa46f302be52e6214db90c6debe11",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 18,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          617,
+          2097,
+          315,
+          325
+        ],
+        "bank": {
+          "index": 18,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 18,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 75,
+            "lookup_cursor": 75
+          },
+          {
+            "index": 19,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 20,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 21,
+            "emitted": 325,
+            "source": 70,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 18,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 70,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 29,
+        "offset_after_bank": -10,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0fa4d4750f2bd2904bbd802a7bcedbfc6eddd15c47dc719f33d1e663950a3842",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "present",
+        "exact": false,
+        "terminal": "eos",
+        "due": false,
+        "index": 28,
+        "offset_after_bank": -9,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "before": 3,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 28,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 28,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 82,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 28,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "036aafbcd683762057123f8c3074cf02d7e7d39c5d922511769f6ab283e35416",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 19,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 2,
+        "desired": 2,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 19,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 19,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 85,
+            "lookup_cursor": 85
+          }
+        ],
+        "gate": {
+          "authenticated_start": 80,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "ending": "present",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 29,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          617,
+          2097,
+          315,
+          280
+        ],
+        "bank": {
+          "index": 29,
+          "winner": 617,
+          "form": 1553,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 29,
+            "emitted": 617,
+            "source": null,
+            "form": 1553,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17
+          },
+          {
+            "index": 30,
+            "emitted": 2097,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 31,
+            "emitted": 315,
+            "source": null,
+            "form": null,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          },
+          {
+            "index": 32,
+            "emitted": 280,
+            "source": 83,
+            "form": null,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "action": "released",
+            "incoming_cursor": null,
+            "lookup_cursor": null
+          }
+        ],
+        "gate": {
+          "authenticated_start": 83,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "exhaustion": null,
+        "copy_start": 83,
+        "copy_stop": "complete",
+        "finish": "copy_released"
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "ending": "now",
+        "exact": true,
+        "terminal": "eos",
+        "due": true,
+        "index": 27,
+        "offset_after_bank": null,
+        "wrong": null,
+        "before": 3,
+        "desired": 3,
+        "next": [
+          1
+        ],
+        "bank": {
+          "index": 27,
+          "winner": 1,
+          "form": 1223,
+          "outcome": "form",
+          "state": "neutral"
+        },
+        "actual_next": [
+          {
+            "index": 27,
+            "emitted": 1,
+            "source": null,
+            "form": 1223,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16
+          }
+        ],
+        "gate": {
+          "authenticated_start": 70,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 27,
+          "status": "control_row_did_not_win"
+        },
+        "exhaustion": null,
+        "copy_start": null,
+        "copy_stop": null,
+        "finish": "bound_negator_fallback"
+      }
+    ]
+  }
+]

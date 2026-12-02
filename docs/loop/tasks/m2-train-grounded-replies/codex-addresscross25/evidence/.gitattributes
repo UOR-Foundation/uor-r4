@@ -1,0 +1,2 @@
+# The signed TSV retains empty terminal columns on exact replies.
+fresh-cases.tsv whitespace=-blank-at-eol

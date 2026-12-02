@@ -1,0 +1,6753 @@
+{
+  "overall": {
+    "cap-extra": {
+      "rows": 128,
+      "target": 32,
+      "first": 32,
+      "first_literal": 32,
+      "second": 0,
+      "returned": 32,
+      "returned_literal": 32,
+      "retries": 16,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 112
+        },
+        {
+          "value": "unresolved",
+          "n": 16
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 80,
+      "independent_fallback": 4,
+      "exhaustion": 0,
+      "real_cap": 96,
+      "eos_at_cap": 8,
+      "first_steps": 2616,
+      "second_steps": 336,
+      "total_steps": 2952,
+      "first_ends": [
+        {
+          "value": "cap",
+          "n": 96
+        },
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "cap",
+          "n": 96
+        },
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        },
+        {
+          "value": "missing",
+          "n": 96
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        },
+        {
+          "value": "missing",
+          "n": 96
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 32
+        },
+        {
+          "value": 21,
+          "n": 96
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 32
+        },
+        {
+          "value": 21,
+          "n": 96
+        }
+      ],
+      "remaining_events": 16,
+      "resolved": 96,
+      "paired_both_returned": 0
+    },
+    "cap-gated": {
+      "rows": 128,
+      "target": 32,
+      "first": 32,
+      "first_literal": 32,
+      "second": 0,
+      "returned": 32,
+      "returned_literal": 32,
+      "retries": 16,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 112
+        },
+        {
+          "value": "unresolved",
+          "n": 16
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 80,
+      "independent_fallback": 4,
+      "exhaustion": 0,
+      "real_cap": 96,
+      "eos_at_cap": 8,
+      "first_steps": 2616,
+      "second_steps": 336,
+      "total_steps": 2952,
+      "first_ends": [
+        {
+          "value": "cap",
+          "n": 96
+        },
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "cap",
+          "n": 96
+        },
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        },
+        {
+          "value": "missing",
+          "n": 96
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        },
+        {
+          "value": "missing",
+          "n": 96
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 32
+        },
+        {
+          "value": 21,
+          "n": 96
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 32
+        },
+        {
+          "value": 21,
+          "n": 96
+        }
+      ],
+      "remaining_events": 16,
+      "resolved": 96,
+      "paired_both_returned": 0
+    },
+    "clean-extra": {
+      "rows": 128,
+      "target": 32,
+      "first": 128,
+      "first_literal": 128,
+      "second": 0,
+      "returned": 128,
+      "returned_literal": 128,
+      "retries": 0,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 128
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "independent_fallback": 0,
+      "exhaustion": 0,
+      "real_cap": 0,
+      "eos_at_cap": 0,
+      "first_steps": 3536,
+      "second_steps": 0,
+      "total_steps": 3536,
+      "first_ends": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "remaining_events": 0,
+      "resolved": 96,
+      "paired_both_returned": 64
+    },
+    "clean-gated": {
+      "rows": 128,
+      "target": 32,
+      "first": 128,
+      "first_literal": 128,
+      "second": 0,
+      "returned": 128,
+      "returned_literal": 128,
+      "retries": 0,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 128
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "independent_fallback": 0,
+      "exhaustion": 0,
+      "real_cap": 0,
+      "eos_at_cap": 0,
+      "first_steps": 3536,
+      "second_steps": 0,
+      "total_steps": 3536,
+      "first_ends": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "remaining_events": 0,
+      "resolved": 96,
+      "paired_both_returned": 64
+    },
+    "wrong-extra": {
+      "rows": 128,
+      "target": 32,
+      "first": 96,
+      "first_literal": 96,
+      "second": 32,
+      "returned": 128,
+      "returned_literal": 128,
+      "retries": 32,
+      "reasons": [
+        {
+          "value": "exhaustion",
+          "n": 32
+        },
+        {
+          "value": "none",
+          "n": 96
+        }
+      ],
+      "rescued_by_retry": 32,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "independent_fallback": 32,
+      "exhaustion": 32,
+      "real_cap": 0,
+      "eos_at_cap": 0,
+      "first_steps": 3252,
+      "second_steps": 884,
+      "total_steps": 4136,
+      "first_ends": [
+        {
+          "value": "eos",
+          "n": 96
+        },
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": "emitted_wrong",
+          "n": 32
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": 16,
+          "n": 8
+        },
+        {
+          "value": 17,
+          "n": 8
+        },
+        {
+          "value": 18,
+          "n": 8
+        },
+        {
+          "value": 20,
+          "n": 8
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 104
+        },
+        {
+          "value": 17,
+          "n": 6
+        },
+        {
+          "value": 18,
+          "n": 6
+        },
+        {
+          "value": 19,
+          "n": 6
+        },
+        {
+          "value": 21,
+          "n": 6
+        }
+      ],
+      "remaining_events": 0,
+      "resolved": 96,
+      "paired_both_returned": 64
+    },
+    "wrong-gated": {
+      "rows": 128,
+      "target": 32,
+      "first": 96,
+      "first_literal": 96,
+      "second": 0,
+      "returned": 96,
+      "returned_literal": 96,
+      "retries": 0,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 128
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 32,
+      "independent_fallback": 0,
+      "exhaustion": 32,
+      "real_cap": 0,
+      "eos_at_cap": 0,
+      "first_steps": 3252,
+      "second_steps": 0,
+      "total_steps": 3252,
+      "first_ends": [
+        {
+          "value": "eos",
+          "n": 96
+        },
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "eos",
+          "n": 96
+        },
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": "emitted_wrong",
+          "n": 32
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": "emitted_wrong",
+          "n": 32
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": 16,
+          "n": 8
+        },
+        {
+          "value": 17,
+          "n": 8
+        },
+        {
+          "value": 18,
+          "n": 8
+        },
+        {
+          "value": 20,
+          "n": 8
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 104
+        },
+        {
+          "value": 17,
+          "n": 6
+        },
+        {
+          "value": 18,
+          "n": 6
+        },
+        {
+          "value": 19,
+          "n": 6
+        },
+        {
+          "value": 21,
+          "n": 6
+        }
+      ],
+      "remaining_events": 0,
+      "resolved": 96,
+      "paired_both_returned": 48
+    }
+  },
+  "target": {
+    "cap-extra": {
+      "rows": 32,
+      "target": 32,
+      "first": 8,
+      "first_literal": 8,
+      "second": 0,
+      "returned": 8,
+      "returned_literal": 8,
+      "retries": 4,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 28
+        },
+        {
+          "value": "unresolved",
+          "n": 4
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 20,
+      "independent_fallback": 4,
+      "exhaustion": 0,
+      "real_cap": 24,
+      "eos_at_cap": 2,
+      "first_steps": 654,
+      "second_steps": 84,
+      "total_steps": 738,
+      "first_ends": [
+        {
+          "value": "cap",
+          "n": 24
+        },
+        {
+          "value": "eos",
+          "n": 8
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "cap",
+          "n": 24
+        },
+        {
+          "value": "eos",
+          "n": 8
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": "missing",
+          "n": 24
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": "missing",
+          "n": 24
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": 21,
+          "n": 24
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": 21,
+          "n": 24
+        }
+      ],
+      "remaining_events": 4,
+      "resolved": 96,
+      "paired_both_returned": 0
+    },
+    "cap-gated": {
+      "rows": 32,
+      "target": 32,
+      "first": 8,
+      "first_literal": 8,
+      "second": 0,
+      "returned": 8,
+      "returned_literal": 8,
+      "retries": 4,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 28
+        },
+        {
+          "value": "unresolved",
+          "n": 4
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 20,
+      "independent_fallback": 4,
+      "exhaustion": 0,
+      "real_cap": 24,
+      "eos_at_cap": 2,
+      "first_steps": 654,
+      "second_steps": 84,
+      "total_steps": 738,
+      "first_ends": [
+        {
+          "value": "cap",
+          "n": 24
+        },
+        {
+          "value": "eos",
+          "n": 8
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "cap",
+          "n": 24
+        },
+        {
+          "value": "eos",
+          "n": 8
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": "missing",
+          "n": 24
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": "missing",
+          "n": 24
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": 21,
+          "n": 24
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": 21,
+          "n": 24
+        }
+      ],
+      "remaining_events": 4,
+      "resolved": 96,
+      "paired_both_returned": 0
+    },
+    "clean-extra": {
+      "rows": 32,
+      "target": 32,
+      "first": 32,
+      "first_literal": 32,
+      "second": 0,
+      "returned": 32,
+      "returned_literal": 32,
+      "retries": 0,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 32
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "independent_fallback": 0,
+      "exhaustion": 0,
+      "real_cap": 0,
+      "eos_at_cap": 0,
+      "first_steps": 884,
+      "second_steps": 0,
+      "total_steps": 884,
+      "first_ends": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "remaining_events": 0,
+      "resolved": 96,
+      "paired_both_returned": 16
+    },
+    "clean-gated": {
+      "rows": 32,
+      "target": 32,
+      "first": 32,
+      "first_literal": 32,
+      "second": 0,
+      "returned": 32,
+      "returned_literal": 32,
+      "retries": 0,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 32
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "independent_fallback": 0,
+      "exhaustion": 0,
+      "real_cap": 0,
+      "eos_at_cap": 0,
+      "first_steps": 884,
+      "second_steps": 0,
+      "total_steps": 884,
+      "first_ends": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "remaining_events": 0,
+      "resolved": 96,
+      "paired_both_returned": 16
+    },
+    "wrong-extra": {
+      "rows": 32,
+      "target": 32,
+      "first": 0,
+      "first_literal": 0,
+      "second": 32,
+      "returned": 32,
+      "returned_literal": 32,
+      "retries": 32,
+      "reasons": [
+        {
+          "value": "exhaustion",
+          "n": 32
+        }
+      ],
+      "rescued_by_retry": 32,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "independent_fallback": 32,
+      "exhaustion": 32,
+      "real_cap": 0,
+      "eos_at_cap": 0,
+      "first_steps": 600,
+      "second_steps": 884,
+      "total_steps": 1484,
+      "first_ends": [
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": "emitted_wrong",
+          "n": 32
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": 16,
+          "n": 8
+        },
+        {
+          "value": 17,
+          "n": 8
+        },
+        {
+          "value": 18,
+          "n": 8
+        },
+        {
+          "value": 20,
+          "n": 8
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": 17,
+          "n": 6
+        },
+        {
+          "value": 18,
+          "n": 6
+        },
+        {
+          "value": 19,
+          "n": 6
+        },
+        {
+          "value": 21,
+          "n": 6
+        }
+      ],
+      "remaining_events": 0,
+      "resolved": 96,
+      "paired_both_returned": 16
+    },
+    "wrong-gated": {
+      "rows": 32,
+      "target": 32,
+      "first": 0,
+      "first_literal": 0,
+      "second": 0,
+      "returned": 0,
+      "returned_literal": 0,
+      "retries": 0,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 32
+        }
+      ],
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 32,
+      "independent_fallback": 0,
+      "exhaustion": 32,
+      "real_cap": 0,
+      "eos_at_cap": 0,
+      "first_steps": 600,
+      "second_steps": 0,
+      "total_steps": 600,
+      "first_ends": [
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "returned_ends": [
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "first_bad_kind": [
+        {
+          "value": "emitted_wrong",
+          "n": 32
+        }
+      ],
+      "returned_bad_kind": [
+        {
+          "value": "emitted_wrong",
+          "n": 32
+        }
+      ],
+      "first_bad_index": [
+        {
+          "value": 16,
+          "n": 8
+        },
+        {
+          "value": 17,
+          "n": 8
+        },
+        {
+          "value": 18,
+          "n": 8
+        },
+        {
+          "value": 20,
+          "n": 8
+        }
+      ],
+      "first_missing": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": 17,
+          "n": 6
+        },
+        {
+          "value": 18,
+          "n": 6
+        },
+        {
+          "value": 19,
+          "n": 6
+        },
+        {
+          "value": 21,
+          "n": 6
+        }
+      ],
+      "remaining_events": 0,
+      "resolved": 96,
+      "paired_both_returned": 0
+    }
+  },
+  "paired": [
+    {
+      "factor": "clean",
+      "first": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 128
+      },
+      "returned": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 128
+      },
+      "added_retries": 0,
+      "removed_retries": 0,
+      "extra_steps": 0
+    },
+    {
+      "factor": "wrong",
+      "first": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 96
+      },
+      "returned": {
+        "rescued": 32,
+        "regressed": 0,
+        "preserved": 96
+      },
+      "added_retries": 32,
+      "removed_retries": 0,
+      "extra_steps": 884
+    },
+    {
+      "factor": "cap",
+      "first": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 32
+      },
+      "returned": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 32
+      },
+      "added_retries": 0,
+      "removed_retries": 0,
+      "extra_steps": 0
+    }
+  ],
+  "target_by_post_home": {
+    "cap-extra": [
+      {
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 2,
+          "first_steps": 150,
+          "second_steps": 0,
+          "total_steps": 150,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 8,
+          "eos_at_cap": 0,
+          "first_steps": 168,
+          "second_steps": 0,
+          "total_steps": 168,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 8
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "target": 16,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 4,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 12
+            },
+            {
+              "value": "unresolved",
+              "n": 4
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 12,
+          "independent_fallback": 4,
+          "exhaustion": 0,
+          "real_cap": 16,
+          "eos_at_cap": 0,
+          "first_steps": 336,
+          "second_steps": 84,
+          "total_steps": 420,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 16
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 16
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 16
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 16
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 16
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 16
+            }
+          ],
+          "remaining_events": 4,
+          "resolved": 48,
+          "paired_both_returned": 0
+        }
+      }
+    ],
+    "cap-gated": [
+      {
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 2,
+          "first_steps": 150,
+          "second_steps": 0,
+          "total_steps": 150,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 8,
+          "eos_at_cap": 0,
+          "first_steps": 168,
+          "second_steps": 0,
+          "total_steps": 168,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 8
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "target": 16,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 4,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 12
+            },
+            {
+              "value": "unresolved",
+              "n": 4
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 12,
+          "independent_fallback": 4,
+          "exhaustion": 0,
+          "real_cap": 16,
+          "eos_at_cap": 0,
+          "first_steps": 336,
+          "second_steps": 84,
+          "total_steps": 420,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 16
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 16
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 16
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 16
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 16
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 16
+            }
+          ],
+          "remaining_events": 4,
+          "resolved": 48,
+          "paired_both_returned": 0
+        }
+      }
+    ],
+    "clean-extra": [
+      {
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 150,
+          "second_steps": 0,
+          "total_steps": 150,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 218,
+          "second_steps": 0,
+          "total_steps": 218,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "target": 16,
+          "first": 16,
+          "first_literal": 16,
+          "second": 0,
+          "returned": 16,
+          "returned_literal": 16,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 16
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 516,
+          "second_steps": 0,
+          "total_steps": 516,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 48,
+          "paired_both_returned": 8
+        }
+      }
+    ],
+    "clean-gated": [
+      {
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 150,
+          "second_steps": 0,
+          "total_steps": 150,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 218,
+          "second_steps": 0,
+          "total_steps": 218,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "target": 16,
+          "first": 16,
+          "first_literal": 16,
+          "second": 0,
+          "returned": 16,
+          "returned_literal": 16,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 16
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 516,
+          "second_steps": 0,
+          "total_steps": 516,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 48,
+          "paired_both_returned": 8
+        }
+      }
+    ],
+    "wrong-extra": [
+      {
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "exhaustion",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 8,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 150,
+          "second_steps": 150,
+          "total_steps": 300,
+          "first_ends": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "exhaustion",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 8,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 150,
+          "second_steps": 218,
+          "total_steps": 368,
+          "first_ends": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 19,
+              "n": 2
+            },
+            {
+              "value": 21,
+              "n": 2
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "target": 16,
+          "first": 0,
+          "first_literal": 0,
+          "second": 16,
+          "returned": 16,
+          "returned_literal": 16,
+          "retries": 16,
+          "reasons": [
+            {
+              "value": "exhaustion",
+              "n": 16
+            }
+          ],
+          "rescued_by_retry": 16,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 16,
+          "exhaustion": 16,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 300,
+          "second_steps": 516,
+          "total_steps": 816,
+          "first_ends": [
+            {
+              "value": "exhausted",
+              "n": 16
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 16
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 16,
+              "n": 4
+            },
+            {
+              "value": 17,
+              "n": 4
+            },
+            {
+              "value": 18,
+              "n": 4
+            },
+            {
+              "value": 20,
+              "n": 4
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 17,
+              "n": 4
+            },
+            {
+              "value": 18,
+              "n": 4
+            },
+            {
+              "value": 19,
+              "n": 4
+            },
+            {
+              "value": 21,
+              "n": 4
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 48,
+          "paired_both_returned": 8
+        }
+      }
+    ],
+    "wrong-gated": [
+      {
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "independent_fallback": 0,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 150,
+          "second_steps": 0,
+          "total_steps": 150,
+          "first_ends": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "independent_fallback": 0,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 150,
+          "second_steps": 0,
+          "total_steps": 150,
+          "first_ends": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 19,
+              "n": 2
+            },
+            {
+              "value": 21,
+              "n": 2
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "target": 16,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 16
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 16,
+          "independent_fallback": 0,
+          "exhaustion": 16,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 300,
+          "second_steps": 0,
+          "total_steps": 300,
+          "first_ends": [
+            {
+              "value": "exhausted",
+              "n": 16
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "exhausted",
+              "n": 16
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 16
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "emitted_wrong",
+              "n": 16
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 16,
+              "n": 4
+            },
+            {
+              "value": 17,
+              "n": 4
+            },
+            {
+              "value": 18,
+              "n": 4
+            },
+            {
+              "value": 20,
+              "n": 4
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 17,
+              "n": 4
+            },
+            {
+              "value": 18,
+              "n": 4
+            },
+            {
+              "value": 19,
+              "n": 4
+            },
+            {
+              "value": 21,
+              "n": 4
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 48,
+          "paired_both_returned": 0
+        }
+      }
+    ]
+  },
+  "by_stop_repeat": {
+    "cap-extra": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 32,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 32,
+          "eos_at_cap": 0,
+          "first_steps": 672,
+          "second_steps": 0,
+          "total_steps": 672,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 24
+            },
+            {
+              "value": "unresolved",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 24,
+          "independent_fallback": 2,
+          "exhaustion": 0,
+          "real_cap": 32,
+          "eos_at_cap": 0,
+          "first_steps": 672,
+          "second_steps": 168,
+          "total_steps": 840,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "remaining_events": 8,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 8,
+          "first_steps": 600,
+          "second_steps": 0,
+          "total_steps": 600,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 24
+            },
+            {
+              "value": "unresolved",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 24,
+          "independent_fallback": 2,
+          "exhaustion": 0,
+          "real_cap": 32,
+          "eos_at_cap": 0,
+          "first_steps": 672,
+          "second_steps": 168,
+          "total_steps": 840,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "remaining_events": 8,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      }
+    ],
+    "cap-gated": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 32,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 32,
+          "eos_at_cap": 0,
+          "first_steps": 672,
+          "second_steps": 0,
+          "total_steps": 672,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 24
+            },
+            {
+              "value": "unresolved",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 24,
+          "independent_fallback": 2,
+          "exhaustion": 0,
+          "real_cap": 32,
+          "eos_at_cap": 0,
+          "first_steps": 672,
+          "second_steps": 168,
+          "total_steps": 840,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "remaining_events": 8,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 8,
+          "first_steps": 600,
+          "second_steps": 0,
+          "total_steps": 600,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 24
+            },
+            {
+              "value": "unresolved",
+              "n": 8
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 24,
+          "independent_fallback": 2,
+          "exhaustion": 0,
+          "real_cap": 32,
+          "eos_at_cap": 0,
+          "first_steps": 672,
+          "second_steps": 168,
+          "total_steps": 840,
+          "first_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "cap",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": "missing",
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": 21,
+              "n": 32
+            }
+          ],
+          "remaining_events": 8,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      }
+    ],
+    "clean-extra": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 872,
+          "second_steps": 0,
+          "total_steps": 872,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 1168,
+          "second_steps": 0,
+          "total_steps": 1168,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 600,
+          "second_steps": 0,
+          "total_steps": 600,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 896,
+          "second_steps": 0,
+          "total_steps": 896,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      }
+    ],
+    "clean-gated": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 872,
+          "second_steps": 0,
+          "total_steps": 872,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 1168,
+          "second_steps": 0,
+          "total_steps": 1168,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 600,
+          "second_steps": 0,
+          "total_steps": 600,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 32,
+          "first_literal": 32,
+          "second": 0,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 0,
+          "exhaustion": 0,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 896,
+          "second_steps": 0,
+          "total_steps": 896,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      }
+    ],
+    "wrong-extra": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 24,
+          "first_literal": 24,
+          "second": 8,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "exhaustion",
+              "n": 8
+            },
+            {
+              "value": "none",
+              "n": 24
+            }
+          ],
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 8,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 804,
+          "second_steps": 218,
+          "total_steps": 1022,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 19,
+              "n": 2
+            },
+            {
+              "value": 21,
+              "n": 2
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 24,
+          "first_literal": 24,
+          "second": 8,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "exhaustion",
+              "n": 8
+            },
+            {
+              "value": "none",
+              "n": 24
+            }
+          ],
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 8,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 1026,
+          "second_steps": 292,
+          "total_steps": 1318,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 19,
+              "n": 2
+            },
+            {
+              "value": 21,
+              "n": 2
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 24,
+          "first_literal": 24,
+          "second": 8,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "exhaustion",
+              "n": 8
+            },
+            {
+              "value": "none",
+              "n": 24
+            }
+          ],
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 8,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 600,
+          "second_steps": 150,
+          "total_steps": 750,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 24,
+          "first_literal": 24,
+          "second": 8,
+          "returned": 32,
+          "returned_literal": 32,
+          "retries": 8,
+          "reasons": [
+            {
+              "value": "exhaustion",
+              "n": 8
+            },
+            {
+              "value": "none",
+              "n": 24
+            }
+          ],
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "independent_fallback": 8,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 822,
+          "second_steps": 224,
+          "total_steps": 1046,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 19,
+              "n": 2
+            },
+            {
+              "value": 21,
+              "n": 2
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      }
+    ],
+    "wrong-gated": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 24,
+          "first_literal": 24,
+          "second": 0,
+          "returned": 24,
+          "returned_literal": 24,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "independent_fallback": 0,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 804,
+          "second_steps": 0,
+          "total_steps": 804,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 19,
+              "n": 2
+            },
+            {
+              "value": 21,
+              "n": 2
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 24,
+          "first_literal": 24,
+          "second": 0,
+          "returned": 24,
+          "returned_literal": 24,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "independent_fallback": 0,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 1026,
+          "second_steps": 0,
+          "total_steps": 1026,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 19,
+              "n": 2
+            },
+            {
+              "value": 21,
+              "n": 2
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 24,
+          "first_literal": 24,
+          "second": 0,
+          "returned": 24,
+          "returned_literal": 24,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "independent_fallback": 0,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 600,
+          "second_steps": 0,
+          "total_steps": 600,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "target": 8,
+          "first": 24,
+          "first_literal": 24,
+          "second": 0,
+          "returned": 24,
+          "returned_literal": 24,
+          "retries": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "independent_fallback": 0,
+          "exhaustion": 8,
+          "real_cap": 0,
+          "eos_at_cap": 0,
+          "first_steps": 822,
+          "second_steps": 0,
+          "total_steps": 822,
+          "first_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_ends": [
+            {
+              "value": "eos",
+              "n": 24
+            },
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "first_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "returned_bad_kind": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": "emitted_wrong",
+              "n": 8
+            }
+          ],
+          "first_bad_index": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 16,
+              "n": 2
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 20,
+              "n": 2
+            }
+          ],
+          "first_missing": [
+            {
+              "value": null,
+              "n": 24
+            },
+            {
+              "value": 17,
+              "n": 2
+            },
+            {
+              "value": 18,
+              "n": 2
+            },
+            {
+              "value": 19,
+              "n": 2
+            },
+            {
+              "value": 21,
+              "n": 2
+            }
+          ],
+          "remaining_events": 0,
+          "resolved": 24,
+          "paired_both_returned": 0
+        }
+      }
+    ]
+  },
+  "witnesses": {
+    "cap-extra": [
+      {
+        "id": "05ca6e730b4b7e6de9f1589f4b37689c2d72a7c20fa403830197a9027a3667a7",
+        "fact": 1,
+        "wording": 2,
+        "question": "Which place was my stated job location?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "1:2:negation:1",
+        "expected": " Your job is gold harbor clock tower. You live in gold river mill house. You live in gold river mill house.<EOS>",
+        "attempts": [
+          {
+            "terminal": "cap",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold harbor clock tower. You live in gold river mill house. You live in",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "handoff": {
+              "index": 13,
+              "status": "latched",
+              "winning_copy_source": 81,
+              "token": 2551,
+              "realized_source": 71,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 2551,
+                "proposed_source": 71,
+                "proposed_token": 2551,
+                "status": "latched",
+                "turn_end": 144,
+                "value_end": 75,
+                "value_start": 71
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 71
+            },
+            "first_address": {
+              "index": 21,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 2551
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 27,
+        "cutoff_expected": 2551,
+        "post_home_clean_token": 617,
+        "real_cap": true,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 0,
+        "total_steps": 21
+      },
+      {
+        "id": "06a9bf0ce45fc1d8b24431eb04b4782cd6799936f2f53c231cd9f367977bccc5",
+        "fact": 0,
+        "wording": 0,
+        "question": "Which work location did I mention in my opening message?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "question",
+        "pair": "0:0:question:0",
+        "expected": " Your job is red clay yard. You live in red oak wharf. Your job is red clay yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "cap",
+            "discarded": true,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red clay yard. You live in red oak wharf. Your job is red clay",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "handoff": {
+              "index": 10,
+              "status": "latched",
+              "winning_copy_source": 82,
+              "token": 677,
+              "realized_source": 68,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 677,
+                "proposed_source": 68,
+                "proposed_token": 677,
+                "status": "latched",
+                "turn_end": 150,
+                "value_end": 73,
+                "value_start": 68
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 68
+            },
+            "first_address": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 1235
+            },
+            "exhaustion": null
+          },
+          {
+            "terminal": "cap",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red clay yard. You live in red oak wharf. Your job is red clay",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "handoff": {
+              "index": 10,
+              "status": "latched",
+              "winning_copy_source": 82,
+              "token": 677,
+              "realized_source": 68,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 677,
+                "proposed_source": 68,
+                "proposed_token": 677,
+                "status": "latched",
+                "turn_end": 150,
+                "value_end": 73,
+                "value_start": 68
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 68
+            },
+            "first_address": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 1235
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": true,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 21,
+        "reason": "unresolved",
+        "miss": true,
+        "exhaustion": false,
+        "outstanding": [
+          3
+        ],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 24,
+        "cutoff_expected": 1235,
+        "post_home_clean_token": 2997,
+        "real_cap": true,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 21,
+        "total_steps": 42
+      },
+      {
+        "id": "0589882148c262cd52c7afb60a9e189203e08e472e64cbb6eb4a28b373301ca6",
+        "fact": 2,
+        "wording": 2,
+        "question": "Which place was my stated job location?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "2:2:negation:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 80,
+              "token": 1605,
+              "realized_source": 69,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 69,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 145,
+                "value_end": 74,
+                "value_start": 69
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 69
+            },
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 18,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "29b3524a89235bc4b57eb5b7d11828d194b7ccd6dc1426d0c276465a7bfecf12",
+        "fact": 3,
+        "wording": 0,
+        "question": "Which work location did I mention in my opening message?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "3:0:negation:1",
+        "expected": " Your job is brown willow orchard lane. You live in brown river gate house.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 21,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is brown willow orchard lane. You live in brown river gate house.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 15,
+              "status": "latched",
+              "winning_copy_source": 83,
+              "token": 1730,
+              "realized_source": 73,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1730,
+                "proposed_source": 73,
+                "proposed_token": 1730,
+                "status": "latched",
+                "turn_end": 154,
+                "value_end": 77,
+                "value_start": 73
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 73
+            },
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 21,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": true,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 0,
+        "total_steps": 21
+      },
+      {
+        "id": "00e7ccfed0a94076ef0f3e7ba57e5d545afa699be0b7b2f8ac2185cc117d86f9",
+        "fact": 2,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "2:1:question:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "cap",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay. You live in white",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 457,
+              "actual_token": null,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_piece": " re",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 457,
+              "actual_token": null,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_piece": " re",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_token": 457,
+              "actual_token": null,
+              "expected_piece": " re",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 21,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_token": 457,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 457,
+              "actual_token": null,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_piece": " re",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 457
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 27,
+        "cutoff_expected": 457,
+        "post_home_clean_token": 617,
+        "real_cap": true,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 0,
+        "total_steps": 21
+      },
+      {
+        "id": "0186e8bbfe4cb5a37fceb23c1b837e0391cf50396c7871e7a1b700cf16d2ceb0",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "0:1:negation:0",
+        "expected": " Your job is red clay yard. You live in red oak wharf. Your job is red clay yard. You live in red oak wharf.<EOS>",
+        "attempts": [
+          {
+            "terminal": "cap",
+            "discarded": true,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red clay yard. You live in red oak wharf. Your job is red clay",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 1235
+            },
+            "exhaustion": null
+          },
+          {
+            "terminal": "cap",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red clay yard. You live in red oak wharf. Your job is red clay",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 1235
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 21,
+        "reason": "unresolved",
+        "miss": true,
+        "exhaustion": false,
+        "outstanding": [
+          6
+        ],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 33,
+        "cutoff_expected": 1235,
+        "post_home_clean_token": 2997,
+        "real_cap": true,
+        "eos_at_cap": false,
+        "independent_fallback": true,
+        "first_steps": 21,
+        "second_steps": 21,
+        "total_steps": 42
+      },
+      {
+        "id": "56506894694f576317b6d8b229dcd774c204d4c2115e58f7741044401368b3d1",
+        "fact": 2,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "2:1:negation:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 18,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "1b35fd7c338dcde2076978485dba3148b9b2d61060a9a1ddacb581d74f7af8d8",
+        "fact": 3,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "3:1:negation:1",
+        "expected": " Your job is brown willow orchard lane. You live in brown river gate house.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 21,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is brown willow orchard lane. You live in brown river gate house.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 21,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": true,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 0,
+        "total_steps": 21
+      }
+    ],
+    "cap-gated": [
+      {
+        "id": "05ca6e730b4b7e6de9f1589f4b37689c2d72a7c20fa403830197a9027a3667a7",
+        "fact": 1,
+        "wording": 2,
+        "question": "Which place was my stated job location?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "1:2:negation:1",
+        "expected": " Your job is gold harbor clock tower. You live in gold river mill house. You live in gold river mill house.<EOS>",
+        "attempts": [
+          {
+            "terminal": "cap",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold harbor clock tower. You live in gold river mill house. You live in",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "handoff": {
+              "index": 13,
+              "status": "latched",
+              "winning_copy_source": 81,
+              "token": 2551,
+              "realized_source": 71,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 2551,
+                "proposed_source": 71,
+                "proposed_token": 2551,
+                "status": "latched",
+                "turn_end": 144,
+                "value_end": 75,
+                "value_start": 71
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 71
+            },
+            "first_address": {
+              "index": 21,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 2551
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 27,
+        "cutoff_expected": 2551,
+        "post_home_clean_token": 617,
+        "real_cap": true,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 0,
+        "total_steps": 21
+      },
+      {
+        "id": "06a9bf0ce45fc1d8b24431eb04b4782cd6799936f2f53c231cd9f367977bccc5",
+        "fact": 0,
+        "wording": 0,
+        "question": "Which work location did I mention in my opening message?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "question",
+        "pair": "0:0:question:0",
+        "expected": " Your job is red clay yard. You live in red oak wharf. Your job is red clay yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "cap",
+            "discarded": true,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red clay yard. You live in red oak wharf. Your job is red clay",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "handoff": {
+              "index": 10,
+              "status": "latched",
+              "winning_copy_source": 82,
+              "token": 677,
+              "realized_source": 68,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 677,
+                "proposed_source": 68,
+                "proposed_token": 677,
+                "status": "latched",
+                "turn_end": 150,
+                "value_end": 73,
+                "value_start": 68
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 68
+            },
+            "first_address": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 1235
+            },
+            "exhaustion": null
+          },
+          {
+            "terminal": "cap",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red clay yard. You live in red oak wharf. Your job is red clay",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "handoff": {
+              "index": 10,
+              "status": "latched",
+              "winning_copy_source": 82,
+              "token": 677,
+              "realized_source": 68,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 677,
+                "proposed_source": 68,
+                "proposed_token": 677,
+                "status": "latched",
+                "turn_end": 150,
+                "value_end": 73,
+                "value_start": 68
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 68
+            },
+            "first_address": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 1235
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": true,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 21,
+        "reason": "unresolved",
+        "miss": true,
+        "exhaustion": false,
+        "outstanding": [
+          3
+        ],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 24,
+        "cutoff_expected": 1235,
+        "post_home_clean_token": 2997,
+        "real_cap": true,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 21,
+        "total_steps": 42
+      },
+      {
+        "id": "0589882148c262cd52c7afb60a9e189203e08e472e64cbb6eb4a28b373301ca6",
+        "fact": 2,
+        "wording": 2,
+        "question": "Which place was my stated job location?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "2:2:negation:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 80,
+              "token": 1605,
+              "realized_source": 69,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 69,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 145,
+                "value_end": 74,
+                "value_start": 69
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 69
+            },
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 18,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "29b3524a89235bc4b57eb5b7d11828d194b7ccd6dc1426d0c276465a7bfecf12",
+        "fact": 3,
+        "wording": 0,
+        "question": "Which work location did I mention in my opening message?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "3:0:negation:1",
+        "expected": " Your job is brown willow orchard lane. You live in brown river gate house.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 21,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is brown willow orchard lane. You live in brown river gate house.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 15,
+              "status": "latched",
+              "winning_copy_source": 83,
+              "token": 1730,
+              "realized_source": 73,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1730,
+                "proposed_source": 73,
+                "proposed_token": 1730,
+                "status": "latched",
+                "turn_end": 154,
+                "value_end": 77,
+                "value_start": 73
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 73
+            },
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 21,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": true,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 0,
+        "total_steps": 21
+      },
+      {
+        "id": "00e7ccfed0a94076ef0f3e7ba57e5d545afa699be0b7b2f8ac2185cc117d86f9",
+        "fact": 2,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "2:1:question:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "cap",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay. You live in white",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 457,
+              "actual_token": null,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_piece": " re",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 457,
+              "actual_token": null,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_piece": " re",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_token": 457,
+              "actual_token": null,
+              "expected_piece": " re",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 21,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_token": 457,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 457,
+              "actual_token": null,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_piece": " re",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 457
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 27,
+        "cutoff_expected": 457,
+        "post_home_clean_token": 617,
+        "real_cap": true,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 0,
+        "total_steps": 21
+      },
+      {
+        "id": "0186e8bbfe4cb5a37fceb23c1b837e0391cf50396c7871e7a1b700cf16d2ceb0",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "0:1:negation:0",
+        "expected": " Your job is red clay yard. You live in red oak wharf. Your job is red clay yard. You live in red oak wharf.<EOS>",
+        "attempts": [
+          {
+            "terminal": "cap",
+            "discarded": true,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red clay yard. You live in red oak wharf. Your job is red clay",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 1235
+            },
+            "exhaustion": null
+          },
+          {
+            "terminal": "cap",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 21,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red clay yard. You live in red oak wharf. Your job is red clay",
+            "literal_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "physical_first_wrong": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "source_first_wrong": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 21,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_token": 1235,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 21,
+              "expected_token": 1235,
+              "actual_token": null,
+              "expected_source": 13,
+              "actual_source": null,
+              "expected_piece": " yard",
+              "actual_piece": null
+            },
+            "original_exact": false,
+            "error_kind": "missing",
+            "first_missing": {
+              "index": 21,
+              "token": 1235
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 21,
+        "reason": "unresolved",
+        "miss": true,
+        "exhaustion": false,
+        "outstanding": [
+          6
+        ],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 33,
+        "cutoff_expected": 1235,
+        "post_home_clean_token": 2997,
+        "real_cap": true,
+        "eos_at_cap": false,
+        "independent_fallback": true,
+        "first_steps": 21,
+        "second_steps": 21,
+        "total_steps": 42
+      },
+      {
+        "id": "56506894694f576317b6d8b229dcd774c204d4c2115e58f7741044401368b3d1",
+        "fact": 2,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "2:1:negation:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 18,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "1b35fd7c338dcde2076978485dba3148b9b2d61060a9a1ddacb581d74f7af8d8",
+        "fact": 3,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "3:1:negation:1",
+        "expected": " Your job is brown willow orchard lane. You live in brown river gate house.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 21,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is brown willow orchard lane. You live in brown river gate house.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 21,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 21,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": true,
+        "independent_fallback": false,
+        "first_steps": 21,
+        "second_steps": 0,
+        "total_steps": 21
+      }
+    ],
+    "clean-extra": [
+      {
+        "id": "0589882148c262cd52c7afb60a9e189203e08e472e64cbb6eb4a28b373301ca6",
+        "fact": 2,
+        "wording": 2,
+        "question": "Which place was my stated job location?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "2:2:negation:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 80,
+              "token": 1605,
+              "realized_source": 69,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 69,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 145,
+                "value_end": 74,
+                "value_start": 69
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 69
+            },
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 48,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 18,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "00e7ccfed0a94076ef0f3e7ba57e5d545afa699be0b7b2f8ac2185cc117d86f9",
+        "fact": 2,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "2:1:question:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 27,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 48,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 27,
+        "cutoff_expected": 457,
+        "post_home_clean_token": 617,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 27,
+        "second_steps": 0,
+        "total_steps": 27
+      }
+    ],
+    "clean-gated": [
+      {
+        "id": "0589882148c262cd52c7afb60a9e189203e08e472e64cbb6eb4a28b373301ca6",
+        "fact": 2,
+        "wording": 2,
+        "question": "Which place was my stated job location?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "2:2:negation:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 80,
+              "token": 1605,
+              "realized_source": 69,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 69,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 145,
+                "value_end": 74,
+                "value_start": 69
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 69
+            },
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 48,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 18,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "00e7ccfed0a94076ef0f3e7ba57e5d545afa699be0b7b2f8ac2185cc117d86f9",
+        "fact": 2,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "2:1:question:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 27,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 48,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": null,
+        "cutoff_gold_length": 27,
+        "cutoff_expected": 457,
+        "post_home_clean_token": 617,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 27,
+        "second_steps": 0,
+        "total_steps": 27
+      }
+    ],
+    "wrong-extra": [
+      {
+        "id": "0589882148c262cd52c7afb60a9e189203e08e472e64cbb6eb4a28b373301ca6",
+        "fact": 2,
+        "wording": 2,
+        "question": "Which place was my stated job location?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "2:2:negation:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 80,
+              "token": 1605,
+              "realized_source": 69,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 69,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 145,
+                "value_end": 74,
+                "value_start": 69
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 69
+            },
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 48,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 18,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "00e7ccfed0a94076ef0f3e7ba57e5d545afa699be0b7b2f8ac2185cc117d86f9",
+        "fact": 2,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "2:1:question:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "exhausted",
+            "discarded": true,
+            "emitted_eos": false,
+            "emitted_tokens": 18,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay. white",
+            "literal_first_wrong": {
+              "index": 17,
+              "expected_token": 617,
+              "actual_token": 1605,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " white"
+            },
+            "physical_first_wrong": {
+              "index": 17,
+              "expected_token": 617,
+              "actual_token": 1605,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " white"
+            },
+            "source_first_wrong": {
+              "index": 20,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 1605,
+              "actual_token": null,
+              "expected_piece": " white",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 20,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 1605,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 17,
+              "expected_token": 617,
+              "actual_token": 1605,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " white"
+            },
+            "original_exact": false,
+            "error_kind": "emitted_wrong",
+            "first_missing": {
+              "index": 18,
+              "token": 2097
+            },
+            "exhaustion": {
+              "incoming_cursor": 11,
+              "index": 18,
+              "lookup_cursor": 11,
+              "release_consumed": false,
+              "release_pending": false
+            }
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 27,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 48,
+        "reason": "exhaustion",
+        "miss": false,
+        "exhaustion": true,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": {
+          "home_source": 69,
+          "incoming_cursor": 74,
+          "index": 17,
+          "lookup_cursor": 74,
+          "native_source": null,
+          "native_token": 617,
+          "offered_source": 11,
+          "offered_token": 1605,
+          "period_index": 16,
+          "period_source": 74,
+          "selected_source": null,
+          "selected_token": 617,
+          "status": "applied"
+        },
+        "cutoff_gold_length": 27,
+        "cutoff_expected": 457,
+        "post_home_clean_token": 617,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": true,
+        "first_steps": 18,
+        "second_steps": 27,
+        "total_steps": 45
+      }
+    ],
+    "wrong-gated": [
+      {
+        "id": "0589882148c262cd52c7afb60a9e189203e08e472e64cbb6eb4a28b373301ca6",
+        "fact": 2,
+        "wording": 2,
+        "question": "Which place was my stated job location?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "2:2:negation:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 80,
+              "token": 1605,
+              "realized_source": 69,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 69,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 145,
+                "value_end": 74,
+                "value_start": 69
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 69
+            },
+            "first_address": null,
+            "first_either": null,
+            "original_exact": true,
+            "error_kind": null,
+            "first_missing": null,
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "target": false,
+        "job_opener_authenticated": false,
+        "limit": 48,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": false,
+        "outstanding": [],
+        "period_resolved": [],
+        "suffix_read": null,
+        "cutoff_gold_length": 18,
+        "cutoff_expected": null,
+        "post_home_clean_token": 1,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "00e7ccfed0a94076ef0f3e7ba57e5d545afa699be0b7b2f8ac2185cc117d86f9",
+        "fact": 2,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "2:1:question:1",
+        "expected": " Your job is white stone water mill. You live in white reed quay. You live in white reed quay.<EOS>",
+        "attempts": [
+          {
+            "terminal": "exhausted",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 18,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is white stone water mill. You live in white reed quay. white",
+            "literal_first_wrong": {
+              "index": 17,
+              "expected_token": 617,
+              "actual_token": 1605,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " white"
+            },
+            "physical_first_wrong": {
+              "index": 17,
+              "expected_token": 617,
+              "actual_token": 1605,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " white"
+            },
+            "source_first_wrong": {
+              "index": 20,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 1605,
+              "actual_token": null,
+              "expected_piece": " white",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 20,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 1605,
+              "actual_token": null
+            },
+            "first_either": {
+              "index": 17,
+              "expected_token": 617,
+              "actual_token": 1605,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " white"
+            },
+            "original_exact": false,
+            "error_kind": "emitted_wrong",
+            "first_missing": {
+              "index": 18,
+              "token": 2097
+            },
+            "exhaustion": {
+              "incoming_cursor": 11,
+              "index": 18,
+              "lookup_cursor": 11,
+              "release_consumed": false,
+              "release_pending": false
+            }
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "job_opener_authenticated": true,
+        "limit": 48,
+        "reason": "none",
+        "miss": false,
+        "exhaustion": true,
+        "outstanding": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "suffix_read": {
+          "home_source": 69,
+          "incoming_cursor": 74,
+          "index": 17,
+          "lookup_cursor": 74,
+          "native_source": null,
+          "native_token": 617,
+          "offered_source": 11,
+          "offered_token": 1605,
+          "period_index": 16,
+          "period_source": 74,
+          "selected_source": null,
+          "selected_token": 617,
+          "status": "applied"
+        },
+        "cutoff_gold_length": 27,
+        "cutoff_expected": 457,
+        "post_home_clean_token": 617,
+        "real_cap": false,
+        "eos_at_cap": false,
+        "independent_fallback": false,
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      }
+    ]
+  }
+}

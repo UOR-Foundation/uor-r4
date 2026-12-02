@@ -1,0 +1,88 @@
+{
+  "attempted": 32,
+  "by_intent_and_wording": [
+    {
+      "intent": "continue",
+      "wording": "reserve-w0",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 0,
+      "second_capped": 16
+    },
+    {
+      "intent": "stop",
+      "wording": "reserve-w0",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 0,
+      "second_capped": 16
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": "reserve-p0-a0-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p0-a1-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p1-a0-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p1-a1-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p2-a0-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p2-a1-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p3-a0-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p3-a1-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p4-a0-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p4-a1-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p5-a0-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p5-a1-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p6-a0-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p6-a1-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p7-a0-w0",
+      "reached": 2
+    },
+    {
+      "pair_id": "reserve-p7-a1-w0",
+      "reached": 2
+    }
+  ],
+  "standalone_space_rows": 0
+}

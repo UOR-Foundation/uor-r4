@@ -1,0 +1,2 @@
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/scored.DqTQd2/joined.json:1): Cannot index array with string "ordinary_eos"
+Rebuilt joined grade matches pre-repair joined bytes. Only a jq aggregate predicate binding changed.

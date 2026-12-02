@@ -1,0 +1,16 @@
+59b79940b8a62b8e74df0145df09e0e53ff2408438de2352c6fa71eb295f6025  candidate-finite.jq
+82b5203ef2ef19bf094f31834dffde7458eb08e5c40fbc296a83dbdb208bd565  tuple.jq
+4f01f51c41c64e26556fc35e6f9acae1e29bedb13c88cd198b2e128c6f2b00d0  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/cases.json
+623e716c8cf71f9cc49ec3d1670135910c350f2d286c8789cc255b5c46fb2c1b  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/input.json
+11e45886f949a3354aed28f8a761a095c1b2ac266f194fac0be594c940858f1e  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/correct-addresses.jsonl
+13638f3b599a62aedd4a86a09e5dd511b0d2224571f26683972a784bebdfe2b7  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/wrong-addresses.jsonl
+5789e23ab5e6675b6219e41458f570a4d99c1d29fc104db1992934078c5fc357  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/prior.json
+5789e23ab5e6675b6219e41458f570a4d99c1d29fc104db1992934078c5fc357  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/baseline.json
+8c7e40401592cf0fe141b61f4653bad854da7b182a1a3f4e7510da9e4b22dfcf  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/owner.json
+83817d811295e8f45998b2e426df22752ccb3e23b40eae4b659a1b82a07dae9f  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/supply.json
+4cd89eaeda0866ca8da260355e6901b53a8668117acfb1404528ecf2ead3b351  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/both.json
+549eb8b35546a7a8764f974ea8d47b0bafee61eb3c7d023eecd1c3493a7bf6c5  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/wrong.json
+6595106b7ef52f3cda0c36b641ee07a4c82c2af1c4f959900512663614001c9c  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/writer/finite/owner_wrong.json
+5f3603af0dd6d48e3634c95ddbdb4a67f9519966f5b5165dd7d4a525a0f10d67  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/candidate-finite.4wcAYL/graded.json
+afcbf31e1ab61de4edeefb4b318df4640d873a875a0821676b5956d955aa8192  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/candidate-finite.4wcAYL/bad-owner.stderr
+0cc5a12d882584f340f245e53024776ae3e1430bb6b9c81f5d78a0a4c9852154  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/candidate-finite.4wcAYL/bad-slot.stderr

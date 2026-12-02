@@ -1,0 +1,369 @@
+{
+  "rows": 1216,
+  "missing": [],
+  "by_scope": [
+    {
+      "key": [
+        "conflict",
+        "known",
+        "temporal",
+        "APPLIES",
+        "absent",
+        "not_scoped",
+        "not_selected",
+        "absent"
+      ],
+      "n": 32
+    },
+    {
+      "key": [
+        "conflict",
+        "known",
+        "temporal",
+        "APPLIES",
+        "opening_completed",
+        "applicable",
+        "not_selected",
+        "prefix"
+      ],
+      "n": 48
+    },
+    {
+      "key": [
+        "conflict",
+        "known",
+        "temporal",
+        "APPLIES",
+        "unknown",
+        "unknown",
+        "not_selected",
+        "prefix"
+      ],
+      "n": 16
+    },
+    {
+      "key": [
+        "conflict",
+        "known",
+        "whole_reply_count",
+        "APPLIES",
+        "absent",
+        "not_scoped",
+        "not_selected",
+        "absent"
+      ],
+      "n": 16
+    },
+    {
+      "key": [
+        "conflict",
+        "known",
+        "whole_reply_count",
+        "APPLIES",
+        "absent",
+        "unknown",
+        "not_selected",
+        "ambiguous"
+      ],
+      "n": 16
+    },
+    {
+      "key": [
+        "determinate",
+        "absent",
+        "absent",
+        null,
+        "absent",
+        "not_scoped",
+        "not_selected",
+        "absent"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "determinate",
+        "conditional_transfer",
+        "temporal",
+        "APPLIES",
+        "unknown",
+        "unknown",
+        "abstain",
+        "prefix"
+      ],
+      "n": 128
+    },
+    {
+      "key": [
+        "determinate",
+        "conditional_transfer",
+        "temporal",
+        "APPLIES",
+        "unknown",
+        "unknown",
+        "not_selected",
+        "prefix"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "determinate",
+        "conditional_transfer",
+        "temporal",
+        "WITHHOLD",
+        "unknown",
+        "unknown",
+        "abstain",
+        "prefix"
+      ],
+      "n": 128
+    },
+    {
+      "key": [
+        "determinate",
+        "conditional_transfer",
+        "temporal",
+        "WITHHOLD",
+        "unknown",
+        "unknown",
+        "not_selected",
+        "prefix"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "determinate",
+        "conditional_transfer",
+        "whole_reply_count",
+        "APPLIES",
+        "absent",
+        "unknown",
+        "not_selected",
+        "ambiguous"
+      ],
+      "n": 32
+    },
+    {
+      "key": [
+        "determinate",
+        "conditional_transfer",
+        "whole_reply_count",
+        "APPLIES",
+        "unknown",
+        "unknown",
+        "not_selected",
+        "ambiguous"
+      ],
+      "n": 32
+    },
+    {
+      "key": [
+        "determinate",
+        "conditional_transfer",
+        "whole_reply_count",
+        "WITHHOLD",
+        "absent",
+        "unknown",
+        "not_selected",
+        "ambiguous"
+      ],
+      "n": 32
+    },
+    {
+      "key": [
+        "determinate",
+        "conditional_transfer",
+        "whole_reply_count",
+        "WITHHOLD",
+        "unknown",
+        "unknown",
+        "not_selected",
+        "ambiguous"
+      ],
+      "n": 32
+    },
+    {
+      "key": [
+        "determinate",
+        "known",
+        "temporal",
+        "APPLIES",
+        "absent",
+        "not_scoped",
+        "not_selected",
+        "absent"
+      ],
+      "n": 128
+    },
+    {
+      "key": [
+        "determinate",
+        "known",
+        "temporal",
+        "APPLIES",
+        "opening_completed",
+        "applicable",
+        "not_selected",
+        "prefix"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "determinate",
+        "known",
+        "temporal",
+        "APPLIES",
+        "opening_completed",
+        "applicable",
+        "permit",
+        "prefix"
+      ],
+      "n": 128
+    },
+    {
+      "key": [
+        "determinate",
+        "known",
+        "temporal",
+        "APPLIES",
+        "unknown",
+        "unknown",
+        "abstain",
+        "prefix"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "determinate",
+        "known",
+        "whole_reply_count",
+        "APPLIES",
+        "absent",
+        "not_scoped",
+        "inherit",
+        "absent"
+      ],
+      "n": 32
+    },
+    {
+      "key": [
+        "determinate",
+        "known",
+        "whole_reply_count",
+        "APPLIES",
+        "absent",
+        "not_scoped",
+        "not_selected",
+        "absent"
+      ],
+      "n": 32
+    },
+    {
+      "key": [
+        "determinate",
+        "known",
+        "whole_reply_count",
+        "APPLIES",
+        "absent",
+        "unknown",
+        "not_selected",
+        "ambiguous"
+      ],
+      "n": 64
+    }
+  ],
+  "unresolved": [
+    {
+      "key": [
+        "conditional_transfer",
+        "temporal",
+        "job_action_bound",
+        "admitted",
+        "abstain",
+        "prefix"
+      ],
+      "n": 128
+    },
+    {
+      "key": [
+        "conditional_transfer",
+        "temporal",
+        "job_referent_unbound",
+        "unresolved_command",
+        "not_selected",
+        "prefix"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "conditional_transfer",
+        "whole_reply_count",
+        "unsupported_scope",
+        "no_command",
+        "not_selected",
+        "ambiguous"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "known",
+        "temporal",
+        "job_action_bound",
+        "admitted",
+        "abstain",
+        "prefix"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "known",
+        "temporal",
+        "job_referent_unbound",
+        "unresolved_command",
+        "not_selected",
+        "prefix"
+      ],
+      "n": 64
+    },
+    {
+      "key": [
+        "known",
+        "temporal",
+        "unsupported_scope",
+        "no_command",
+        "not_selected",
+        "absent"
+      ],
+      "n": 128
+    },
+    {
+      "key": [
+        "known",
+        "whole_reply_count",
+        "job_referent_unbound",
+        "unresolved_command",
+        "not_selected",
+        "absent"
+      ],
+      "n": 32
+    },
+    {
+      "key": [
+        "known",
+        "whole_reply_count",
+        "unsupported_scope",
+        "no_command",
+        "not_selected",
+        "ambiguous"
+      ],
+      "n": 64
+    }
+  ]
+}

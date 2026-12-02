@@ -1,0 +1,120 @@
+{
+  "offers": 32,
+  "patterns": [
+    {
+      "value": [
+        true,
+        true,
+        " You",
+        " You",
+        true,
+        true,
+        " live",
+        "closed",
+        1,
+        true
+      ],
+      "n": 32
+    }
+  ],
+  "unresolved_indices": [
+    {
+      "value": [
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          2,
+          1223
+        ]
+      ],
+      "n": 32
+    }
+  ],
+  "examples": [
+    {
+      "id": "09c2939c9dcd0fc42dda5c3e73a141043e6356a89baef7d63e64f9b276168300",
+      "gold_job_period": 8,
+      "correct_job_sentence": true,
+      "correct_job_sources": true,
+      "assistant_address": true,
+      "expected_next_source": 24,
+      "tape_next_piece": " live",
+      "period": {
+        "index": 8,
+        "emitted": 16,
+        "piece": ".",
+        "source": 16,
+        "incoming_cursor": 15,
+        "form": 67,
+        "entry": [
+          2,
+          6,
+          0,
+          0,
+          0
+        ],
+        "action": "continue"
+      },
+      "you": {
+        "index": 9,
+        "emitted": 617,
+        "piece": " You",
+        "source": 23,
+        "incoming_cursor": 16,
+        "form": 9,
+        "entry": [
+          2,
+          0,
+          1,
+          1,
+          28
+        ],
+        "action": "released"
+      },
+      "next": {
+        "index": 10,
+        "emitted": 617,
+        "piece": " You",
+        "source": 23,
+        "incoming_cursor": 23,
+        "form": 67,
+        "entry": [
+          2,
+          0,
+          1,
+          1,
+          28
+        ],
+        "action": "released"
+      },
+      "gate": {
+        "job_period_index": 8,
+        "opener_matched": 1,
+        "phase": "closed",
+        "policy": "rebase",
+        "requested_source": 70
+      },
+      "unresolved": [
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          2,
+          1223
+        ]
+      ],
+      "retried": true
+    }
+  ]
+}

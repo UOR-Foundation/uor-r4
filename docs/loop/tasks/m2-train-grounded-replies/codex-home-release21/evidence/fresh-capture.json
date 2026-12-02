@@ -1,0 +1,11 @@
+{
+  "attempted": 192,
+  "reached": 192,
+  "triplets": 64,
+  "historical_rows": 544,
+  "shared_ids": 0,
+  "shared_values": 0,
+  "shared_turns": 0,
+  "current_user_home_sources": 192,
+  "dispatch_has_only_entry_addresses": true
+}

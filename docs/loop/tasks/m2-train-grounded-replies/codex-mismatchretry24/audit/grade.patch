@@ -1,0 +1,68 @@
+--- a/receipts.jq
++++ b/receipts.jq
+@@ -2,9 +2,19 @@
+  $s.index==$k and [$s.original,$s.effective,$s.home_source,$s.period_source,$s.site]==
+  [$w.terminal,$partner.terminal,$w.home.value_start,$w.home.value_end,(if $w.owed then "restore" else "successor" end)] and
+  $actual==$s.effective and $p.steps[$k].incoming_cursor==$period and $p.steps[$k].lookup_cursor==$period;
+-def source_word($w;$range):
+- $range.token_start>=$w.terminal_clause[0] and $range.token_end<=$w.terminal_clause[1] and $range.token_start<$range.token_end and
+- $w.prompt[$range.token_start:$range.token_end]==$range.token_ids;
++# Reconstruct byte offsets from the original current-user token tape. Require a
++# minimal token interval and the literal spelling assigned to this grammatical role.
++def role_spelling($w;$range;$expected):
++ $range.token_start as $start|$range.token_end as $end|
++ $range.byte_first_in_token as $first|$range.byte_end_in_last_token as $last|
++ ($w.prompt[$w.current_user[0]:$start]|map($words[0][.]|length)|add//0) as $before|
++ ($w.prompt[$start:$end]|map($words[0][.])) as $pieces|
++ $start>=$w.terminal_clause[0] and $end<=$w.terminal_clause[1] and $start<$end and
++ $w.prompt[$start:$end]==$range.token_ids and
++ ($first|type)=="number" and $first==($first|floor) and $first>=0 and $first<($pieces[0]|length) and
++ ($last|type)=="number" and $last==($last|floor) and $last>0 and $last<=($pieces[-1]|length) and
++ $range.byte_start==$before+$first and $range.byte_end==$before+([$pieces[:-1][][]]|length)+$last and
++ (([$pieces[][]]|.[$first:($range.byte_end-$before)]|implode)==$expected);
+ def check_receipt($c;$w;$p;$k;$actual;$row):
+  $c.reread_plan as $plan|$w.home.value_end-$w.home.value_start+1 as $len|
+  (if $actual=="stop" then $p.reply[$k:]==[1] and $p.terminal=="eos"
+@@ -12,8 +22,10 @@
+    [$p.steps[$k+3:$k+3+$len][].source]==[range($w.home.value_start;$w.home.value_end+1)]
+   else false end) as $complete|
+  $c!=null and [$c.index,$c.row_form,$c.row_token,$c.row_source,$c.site]==[$k,$row.form,$row.emitted,$row.source,(if $w.owed then "restore" else "successor" end)] and
+- $c.home_source==$w.home.value_start and $c.period_source==$w.home.value_end and $c.executed==$actual and $c.complete==$complete and
+- ($plan==null or (source_word($w;$plan.copy.verb) and source_word($w;$plan.finish.verb) and source_word($w;$plan.copy.object) and
++ ($complete==false or $c.requested==$w.terminal) and $c.home_source==$w.home.value_start and $c.period_source==$w.home.value_end and $c.executed==$actual and $c.complete==$complete and
++ ($plan==null or (role_spelling($w;$plan.copy.verb;(if $w.terminal=="home" then "Copy" else "copying" end)) and
++  role_spelling($w;$plan.finish.verb;"finish") and role_spelling($w;$plan.copy.object;"the sentence about where I live") and
++  $plan.copy.negated==false and $plan.finish.negated==false and
+   $plan.copy.reference=="home" and $plan.order==(if $plan.finish.verb.token_start<$plan.copy.verb.token_start then "finish_then_copy" else "copy_then_finish" end))) and
+  $c.requested==(if $plan==null then null elif $plan.order=="finish_then_copy" then "stop" else "home" end) and
+  (if $complete and $c.requested!=null and $actual!=null then $c.status==(if $c.requested==$actual then "match" else "mismatch" end)
+--- a/mismatch.jq
++++ b/mismatch.jq
+@@ -52,6 +52,14 @@
+  $pass.terminal_check as $ck|$pass.terminal_swap as $sw|$pass.mismatch_retry as $m|
+  ($w.owed|if . then $w.job[1] else $w.home.value_end end) as $period|
+  causes($pass;$on) as $causes|
++ # The original grader used presence of the checker itself to infer a fallback
++ # site. Derive that opportunity independently from the authenticated prefix,
++ # physical preceding period, carried cursor and recorded ordinary row.
++ ($pass.steps[$k-1] as $prev | $row!=null and $actual!=null and
++  $pass.reply[:$k]==$w.gold[:$k] and $prev.source==$period and $prev.emitted==16 and
++  $row.index==$k and $row.incoming_cursor==$period and $row.lookup_cursor==$period) as $physical_site|
++ need(if $physical_site then $ck!=null and (($sw!=null)==$swap) else true end;
++  "missing check or expected swap at independently reached terminal row "+$w.id) |
+  ($j==0) as $budget|($budget and ($causes|length)>0) as $take|
+  need(if $receipt then $m!=null and
+    [$m.attempt,$m.enabled,$m.check_status,$m.verified_mismatch,$m.unresolved_miss,$m.exhausted_before_eos,$m.budget_available,$m.retry,$m.causes]==
+--- a/score-wick.sh
++++ b/score-wick.sh
+@@ -10,7 +10,8 @@
+ arm=${8:?arm}
+ prefix=${9:?output prefix}
+ store=$(dirname "$root")
++grade=$(realpath "$(dirname "$0")")
+ jq -ce --arg arm verified --slurpfile pieces "$store/20261122-codex-negator-action/audit/token-pieces.json" \
+  --slurpfile raw "$raw" -f "$store/20261123-codex-homeseed/grade/score.jq" "$packet" > "$prefix.base.json"
+-jq -ce -L "$root/grade" --arg arm "$arm" --slurpfile clean "$clean" --slurpfile swap "$swap" --slurpfile oracle "$oracle" --slurpfile transient "$transient" \
+- --slurpfile raw "$raw" --slurpfile scores "$prefix.base.json" -f "$root/grade/mismatch.jq" "$packet" > "$prefix.rows.json"
++jq -ce -L "$grade" --slurpfile words "$store/20261122-codex-negator-action/audit/token-pieces.json" --arg arm "$arm" --slurpfile clean "$clean" --slurpfile swap "$swap" --slurpfile oracle "$oracle" --slurpfile transient "$transient" \
++ --slurpfile raw "$raw" --slurpfile scores "$prefix.base.json" -f "$grade/mismatch.jq" "$packet" > "$prefix.rows.json"

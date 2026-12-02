@@ -1,0 +1,291 @@
+{
+  "schema": "uor-r4.archived-role-calibration/1",
+  "source_sha256": "3e928734f8eb9258d83a65664fc202fc6220eeda04043d08ea1ed37ab776af3b",
+  "artifact_sha256": "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "opening_only_binary_sha256": "a7bbe08632e92ffc3b88f8aea4e6646245a289294bd26fb877f2a7e5fdc68538",
+  "carried_form_binary_sha256": "0dc8e29485990c2b21fca4c3b812286aea52122850a9dc39ddf31e566c26e433",
+  "raw_inventory_sha256": "19806e29c9c44c363e7a9d8f52606cceca7bfb4d2aa9d1e0f1f95686a9e1c44f",
+  "wick_paths": {
+    "per_case": "/mnt/plexpool/uor-r4-corpus/runs/20261124-codex-rolecursor/role/role-decisions.json",
+    "opening_only": "/mnt/plexpool/uor-r4-corpus/runs/20261124-codex-rolecursor/role/roles-traced",
+    "carried_form": "/mnt/plexpool/uor-r4-corpus/runs/20261124-codex-rolecursor/role/carry/roles-traced",
+    "regression": "/mnt/plexpool/uor-r4-corpus/runs/20261124-codex-rolecursor/role/regress-traced",
+    "longer": "/mnt/plexpool/uor-r4-corpus/runs/20261124-codex-rolecursor/role/long-traced",
+    "role_tests": "/mnt/plexpool/uor-r4-corpus/runs/20261124-codex-rolecursor/role/verify/role-tests.log",
+    "plain_trace": "/mnt/plexpool/uor-r4-corpus/runs/20261124-codex-rolecursor/role/plain-traced.check"
+  },
+  "archived_roles": 64,
+  "archived_pairs": 32,
+  "both_complete_pairs": {
+    "pair_agreement": 0,
+    "role_opening": 0,
+    "carried_form": 0
+  },
+  "by_role_and_wording": [
+    {
+      "role": "home",
+      "wording": 0,
+      "n": 16,
+      "pair_agreement": {
+        "correct_first": 0,
+        "correct_retained": 0,
+        "exact": 0,
+        "first_steps": 768,
+        "retry_steps": 768,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 0,
+            "count": 16
+          }
+        ]
+      },
+      "role_opening": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 188,
+        "retry_steps": 0,
+        "retried": 0,
+        "first_wrong": [
+          {
+            "offset": 8,
+            "count": 2
+          },
+          {
+            "offset": 9,
+            "count": 2
+          },
+          {
+            "offset": 10,
+            "count": 10
+          },
+          {
+            "offset": 11,
+            "count": 2
+          }
+        ]
+      },
+      "carried_form": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 418,
+        "retry_steps": 418,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 9,
+            "count": 2
+          },
+          {
+            "offset": 10,
+            "count": 2
+          },
+          {
+            "offset": 11,
+            "count": 10
+          },
+          {
+            "offset": 12,
+            "count": 2
+          }
+        ]
+      },
+      "home_original_value": 16,
+      "home_original_value_and_period": {
+        "role_opening": 0,
+        "carried_form": 16
+      }
+    },
+    {
+      "role": "home",
+      "wording": 1,
+      "n": 16,
+      "pair_agreement": {
+        "correct_first": 0,
+        "correct_retained": 0,
+        "exact": 0,
+        "first_steps": 112,
+        "retry_steps": 112,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 0,
+            "count": 16
+          }
+        ]
+      },
+      "role_opening": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 208,
+        "retry_steps": 0,
+        "retried": 0,
+        "first_wrong": [
+          {
+            "offset": 3,
+            "count": 16
+          }
+        ]
+      },
+      "carried_form": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 208,
+        "retry_steps": 0,
+        "retried": 0,
+        "first_wrong": [
+          {
+            "offset": 3,
+            "count": 16
+          }
+        ]
+      },
+      "home_original_value": 0,
+      "home_original_value_and_period": {
+        "role_opening": 0,
+        "carried_form": 0
+      }
+    },
+    {
+      "role": "job",
+      "wording": 0,
+      "n": 16,
+      "pair_agreement": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 282,
+        "retry_steps": 677,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 3,
+            "count": 8
+          },
+          {
+            "offset": 4,
+            "count": 7
+          },
+          {
+            "offset": 5,
+            "count": 1
+          }
+        ]
+      },
+      "role_opening": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 282,
+        "retry_steps": 677,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 3,
+            "count": 8
+          },
+          {
+            "offset": 4,
+            "count": 7
+          },
+          {
+            "offset": 5,
+            "count": 1
+          }
+        ]
+      },
+      "carried_form": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 282,
+        "retry_steps": 677,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 3,
+            "count": 8
+          },
+          {
+            "offset": 4,
+            "count": 7
+          },
+          {
+            "offset": 5,
+            "count": 1
+          }
+        ]
+      },
+      "home_original_value": null,
+      "home_original_value_and_period": null
+    },
+    {
+      "role": "job",
+      "wording": 1,
+      "n": 16,
+      "pair_agreement": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 208,
+        "retry_steps": 208,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 3,
+            "count": 16
+          }
+        ]
+      },
+      "role_opening": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 208,
+        "retry_steps": 208,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 3,
+            "count": 16
+          }
+        ]
+      },
+      "carried_form": {
+        "correct_first": 16,
+        "correct_retained": 16,
+        "exact": 0,
+        "first_steps": 208,
+        "retry_steps": 208,
+        "retried": 16,
+        "first_wrong": [
+          {
+            "offset": 3,
+            "count": 16
+          }
+        ]
+      },
+      "home_original_value": null,
+      "home_original_value_and_period": null
+    }
+  ],
+  "previously_exact": {
+    "issued": 16,
+    "pair_agreement": 16,
+    "role_opening": 16
+  },
+  "long": {
+    "issued": 64,
+    "pair_agreement_exact": 0,
+    "role_opening_exact": 0,
+    "unchanged_replies": 64
+  },
+  "matching_plain_traced": 144,
+  "repeated_traces": 80,
+  "finite_native_tests_passed": 2
+}

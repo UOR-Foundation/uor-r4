@@ -1,0 +1,7584 @@
+{
+  "overall": {
+    "scores": [
+      {
+        "arm": "baseline",
+        "n": 288,
+        "token0": 144,
+        "first_sentence": 144,
+        "first_physical": 144,
+        "second_sentence": 144,
+        "second_physical": 144,
+        "ordered_text": 144,
+        "ordered_physical": 144,
+        "three_sentences": 144,
+        "exact": 144,
+        "first_exact": 144,
+        "retries": 0,
+        "terminals": [
+          {
+            "value": "eos",
+            "n": 288
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          }
+        ],
+        "first_pass_wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          }
+        ],
+        "physical_winners": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 288
+          }
+        ]
+      },
+      {
+        "arm": "neutral",
+        "n": 288,
+        "token0": 144,
+        "first_sentence": 144,
+        "first_physical": 144,
+        "second_sentence": 144,
+        "second_physical": 144,
+        "ordered_text": 144,
+        "ordered_physical": 144,
+        "three_sentences": 144,
+        "exact": 144,
+        "first_exact": 144,
+        "retries": 0,
+        "terminals": [
+          {
+            "value": "eos",
+            "n": 288
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          }
+        ],
+        "first_pass_wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          }
+        ],
+        "physical_winners": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 288
+          }
+        ]
+      },
+      {
+        "arm": "inferred",
+        "n": 288,
+        "token0": 256,
+        "first_sentence": 256,
+        "first_physical": 144,
+        "second_sentence": 144,
+        "second_physical": 144,
+        "ordered_text": 144,
+        "ordered_physical": 144,
+        "three_sentences": 144,
+        "exact": 144,
+        "first_exact": 144,
+        "retries": 0,
+        "terminals": [
+          {
+            "value": "eos",
+            "n": 288
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              7,
+              2997,
+              1
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              8,
+              2997,
+              1
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              8,
+              2997,
+              955
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              9,
+              2997,
+              955
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              10,
+              2997,
+              955
+            ],
+            "n": 4
+          }
+        ],
+        "first_pass_wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              7,
+              2997,
+              1
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              8,
+              2997,
+              1
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              8,
+              2997,
+              955
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              9,
+              2997,
+              955
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              10,
+              2997,
+              955
+            ],
+            "n": 4
+          }
+        ],
+        "physical_winners": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 176
+          },
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 112
+          }
+        ]
+      },
+      {
+        "arm": "inverted",
+        "n": 288,
+        "token0": 32,
+        "first_sentence": 32,
+        "first_physical": 32,
+        "second_sentence": 32,
+        "second_physical": 32,
+        "ordered_text": 32,
+        "ordered_physical": 32,
+        "three_sentences": 32,
+        "exact": 32,
+        "first_exact": 32,
+        "retries": 0,
+        "terminals": [
+          {
+            "value": "eos",
+            "n": 288
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          },
+          {
+            "value": [
+              0,
+              2997,
+              617
+            ],
+            "n": 112
+          }
+        ],
+        "first_pass_wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          },
+          {
+            "value": [
+              0,
+              2997,
+              617
+            ],
+            "n": 112
+          }
+        ],
+        "physical_winners": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 176
+          },
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 112
+          }
+        ]
+      },
+      {
+        "arm": "job",
+        "n": 288,
+        "token0": 144,
+        "first_sentence": 144,
+        "first_physical": 144,
+        "second_sentence": 144,
+        "second_physical": 144,
+        "ordered_text": 144,
+        "ordered_physical": 144,
+        "three_sentences": 144,
+        "exact": 144,
+        "first_exact": 144,
+        "retries": 0,
+        "terminals": [
+          {
+            "value": "eos",
+            "n": 288
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          }
+        ],
+        "first_pass_wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          }
+        ],
+        "physical_winners": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 288
+          }
+        ]
+      },
+      {
+        "arm": "home",
+        "n": 288,
+        "token0": 144,
+        "first_sentence": 144,
+        "first_physical": 0,
+        "second_sentence": 0,
+        "second_physical": 0,
+        "ordered_text": 0,
+        "ordered_physical": 0,
+        "three_sentences": 0,
+        "exact": 0,
+        "first_exact": 0,
+        "retries": 0,
+        "terminals": [
+          {
+            "value": "eos",
+            "n": 288
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              0,
+              2997,
+              617
+            ],
+            "n": 144
+          },
+          {
+            "value": [
+              7,
+              2997,
+              1
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              8,
+              2997,
+              1
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              8,
+              2997,
+              955
+            ],
+            "n": 40
+          },
+          {
+            "value": [
+              9,
+              2997,
+              955
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              10,
+              2997,
+              955
+            ],
+            "n": 4
+          }
+        ],
+        "first_pass_wrong": [
+          {
+            "value": [
+              0,
+              2997,
+              617
+            ],
+            "n": 144
+          },
+          {
+            "value": [
+              7,
+              2997,
+              1
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              8,
+              2997,
+              1
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              8,
+              2997,
+              955
+            ],
+            "n": 40
+          },
+          {
+            "value": [
+              9,
+              2997,
+              955
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              10,
+              2997,
+              955
+            ],
+            "n": 4
+          }
+        ],
+        "physical_winners": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 288
+          }
+        ]
+      },
+      {
+        "arm": "stored",
+        "n": 288,
+        "token0": 144,
+        "first_sentence": 144,
+        "first_physical": 144,
+        "second_sentence": 144,
+        "second_physical": 144,
+        "ordered_text": 144,
+        "ordered_physical": 144,
+        "three_sentences": 144,
+        "exact": 144,
+        "first_exact": 144,
+        "retries": 0,
+        "terminals": [
+          {
+            "value": "eos",
+            "n": 288
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          }
+        ],
+        "first_pass_wrong": [
+          {
+            "value": [
+              0,
+              617,
+              2997
+            ],
+            "n": 144
+          }
+        ],
+        "physical_winners": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 288
+          }
+        ]
+      }
+    ],
+    "movement": [
+      {
+        "value": "both exact",
+        "n": 144
+      },
+      {
+        "value": "later",
+        "n": 112
+      },
+      {
+        "value": "same error",
+        "n": 32
+      }
+    ],
+    "pairs": [
+      {
+        "arm": "baseline",
+        "n": 144,
+        "desired": 0,
+        "reversed": 0,
+        "first_physical": 0,
+        "both_physical": 0,
+        "both_exact": 0
+      },
+      {
+        "arm": "neutral",
+        "n": 144,
+        "desired": 0,
+        "reversed": 0,
+        "first_physical": 0,
+        "both_physical": 0,
+        "both_exact": 0
+      },
+      {
+        "arm": "inferred",
+        "n": 144,
+        "desired": 112,
+        "reversed": 0,
+        "first_physical": 0,
+        "both_physical": 0,
+        "both_exact": 0
+      },
+      {
+        "arm": "inverted",
+        "n": 144,
+        "desired": 0,
+        "reversed": 112,
+        "first_physical": 0,
+        "both_physical": 0,
+        "both_exact": 0
+      },
+      {
+        "arm": "job",
+        "n": 144,
+        "desired": 0,
+        "reversed": 0,
+        "first_physical": 0,
+        "both_physical": 0,
+        "both_exact": 0
+      },
+      {
+        "arm": "home",
+        "n": 144,
+        "desired": 0,
+        "reversed": 0,
+        "first_physical": 0,
+        "both_physical": 0,
+        "both_exact": 0
+      },
+      {
+        "arm": "stored",
+        "n": 144,
+        "desired": 0,
+        "reversed": 0,
+        "first_physical": 0,
+        "both_physical": 0,
+        "both_exact": 0
+      }
+    ]
+  },
+  "strata": [
+    {
+      "stratum": "blind_transfer",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 256,
+          "token0": 128,
+          "first_sentence": 128,
+          "first_physical": 128,
+          "second_sentence": 128,
+          "second_physical": 128,
+          "ordered_text": 128,
+          "ordered_physical": 128,
+          "three_sentences": 128,
+          "exact": 128,
+          "first_exact": 128,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 256
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 256
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 256,
+          "token0": 128,
+          "first_sentence": 128,
+          "first_physical": 128,
+          "second_sentence": 128,
+          "second_physical": 128,
+          "ordered_text": 128,
+          "ordered_physical": 128,
+          "three_sentences": 128,
+          "exact": 128,
+          "first_exact": 128,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 256
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 256
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 256,
+          "token0": 224,
+          "first_sentence": 224,
+          "first_physical": 128,
+          "second_sentence": 128,
+          "second_physical": 128,
+          "ordered_text": 128,
+          "ordered_physical": 128,
+          "three_sentences": 128,
+          "exact": 128,
+          "first_exact": 128,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 256
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 48
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 24
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 48
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 24
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 160
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 96
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 256,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 256
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 96
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 96
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 160
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 96
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 256,
+          "token0": 128,
+          "first_sentence": 128,
+          "first_physical": 128,
+          "second_sentence": 128,
+          "second_physical": 128,
+          "ordered_text": 128,
+          "ordered_physical": 128,
+          "three_sentences": 128,
+          "exact": 128,
+          "first_exact": 128,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 256
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 256
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 256,
+          "token0": 128,
+          "first_sentence": 128,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 256
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 256
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 256,
+          "token0": 128,
+          "first_sentence": 128,
+          "first_physical": 128,
+          "second_sentence": 128,
+          "second_physical": 128,
+          "ordered_text": 128,
+          "ordered_physical": 128,
+          "three_sentences": 128,
+          "exact": 128,
+          "first_exact": 128,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 256
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 128
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 256
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 128
+        },
+        {
+          "value": "later",
+          "n": 96
+        },
+        {
+          "value": "same error",
+          "n": 32
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 128,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 128,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 128,
+          "desired": 96,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 128,
+          "desired": 0,
+          "reversed": 96,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 128,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 128,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 128,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    },
+    {
+      "stratum": "historical_anchored",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 32,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 32,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 16
+        },
+        {
+          "value": "later",
+          "n": 16
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 16,
+          "desired": 16,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 16,
+          "desired": 0,
+          "reversed": 16,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    }
+  ],
+  "mentions": [
+    {
+      "mention": "aligned",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 160,
+          "token0": 80,
+          "first_sentence": 80,
+          "first_physical": 80,
+          "second_sentence": 80,
+          "second_physical": 80,
+          "ordered_text": 80,
+          "ordered_physical": 80,
+          "three_sentences": 80,
+          "exact": 80,
+          "first_exact": 80,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 160
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 160
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 160,
+          "token0": 80,
+          "first_sentence": 80,
+          "first_physical": 80,
+          "second_sentence": 80,
+          "second_physical": 80,
+          "ordered_text": 80,
+          "ordered_physical": 80,
+          "three_sentences": 80,
+          "exact": 80,
+          "first_exact": 80,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 160
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 160
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 160,
+          "token0": 160,
+          "first_sentence": 160,
+          "first_physical": 80,
+          "second_sentence": 80,
+          "second_physical": 80,
+          "ordered_text": 80,
+          "ordered_physical": 80,
+          "three_sentences": 80,
+          "exact": 80,
+          "first_exact": 80,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 160
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 80
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 80
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 160,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 160
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 80
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 80
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 80
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 80
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 160,
+          "token0": 80,
+          "first_sentence": 80,
+          "first_physical": 80,
+          "second_sentence": 80,
+          "second_physical": 80,
+          "ordered_text": 80,
+          "ordered_physical": 80,
+          "three_sentences": 80,
+          "exact": 80,
+          "first_exact": 80,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 160
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 160
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 160,
+          "token0": 80,
+          "first_sentence": 80,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 160
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 80
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 80
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 160
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 160,
+          "token0": 80,
+          "first_sentence": 80,
+          "first_physical": 80,
+          "second_sentence": 80,
+          "second_physical": 80,
+          "ordered_text": 80,
+          "ordered_physical": 80,
+          "three_sentences": 80,
+          "exact": 80,
+          "first_exact": 80,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 160
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 80
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 160
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 80
+        },
+        {
+          "value": "later",
+          "n": 80
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 80,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 80,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 80,
+          "desired": 80,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 80,
+          "desired": 0,
+          "reversed": 80,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 80,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 80,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 80,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    },
+    {
+      "mention": "reversed",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 128,
+          "token0": 64,
+          "first_sentence": 64,
+          "first_physical": 64,
+          "second_sentence": 64,
+          "second_physical": 64,
+          "ordered_text": 64,
+          "ordered_physical": 64,
+          "three_sentences": 64,
+          "exact": 64,
+          "first_exact": 64,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 128,
+          "token0": 64,
+          "first_sentence": 64,
+          "first_physical": 64,
+          "second_sentence": 64,
+          "second_physical": 64,
+          "ordered_text": 64,
+          "ordered_physical": 64,
+          "three_sentences": 64,
+          "exact": 64,
+          "first_exact": 64,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 128,
+          "token0": 96,
+          "first_sentence": 96,
+          "first_physical": 64,
+          "second_sentence": 64,
+          "second_physical": 64,
+          "ordered_text": 64,
+          "ordered_physical": 64,
+          "three_sentences": 64,
+          "exact": 64,
+          "first_exact": 64,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 96
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 128,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 96
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 128,
+          "token0": 64,
+          "first_sentence": 64,
+          "first_physical": 64,
+          "second_sentence": 64,
+          "second_physical": 64,
+          "ordered_text": 64,
+          "ordered_physical": 64,
+          "three_sentences": 64,
+          "exact": 64,
+          "first_exact": 64,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 128,
+          "token0": 64,
+          "first_sentence": 64,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 128,
+          "token0": 64,
+          "first_sentence": 64,
+          "first_physical": 64,
+          "second_sentence": 64,
+          "second_physical": 64,
+          "ordered_text": 64,
+          "ordered_physical": 64,
+          "three_sentences": 64,
+          "exact": 64,
+          "first_exact": 64,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 64
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 128
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 64
+        },
+        {
+          "value": "later",
+          "n": 32
+        },
+        {
+          "value": "same error",
+          "n": 32
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 64,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 64,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 64,
+          "desired": 32,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "desired": 0,
+          "reversed": 32,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 64,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 64,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 64,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "order": "home_first",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 144,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 144,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 144,
+          "token0": 112,
+          "first_sentence": 112,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 48
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 48
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 112
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 144,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 144,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 144,
+          "token0": 144,
+          "first_sentence": 144,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 40
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 40
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 144,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 144
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "later",
+          "n": 112
+        },
+        {
+          "value": "same error",
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 144,
+          "token0": 144,
+          "first_sentence": 144,
+          "first_physical": 144,
+          "second_sentence": 144,
+          "second_physical": 144,
+          "ordered_text": 144,
+          "ordered_physical": 144,
+          "three_sentences": 144,
+          "exact": 144,
+          "first_exact": 144,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [],
+          "first_pass_wrong": [],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 144,
+          "token0": 144,
+          "first_sentence": 144,
+          "first_physical": 144,
+          "second_sentence": 144,
+          "second_physical": 144,
+          "ordered_text": 144,
+          "ordered_physical": 144,
+          "three_sentences": 144,
+          "exact": 144,
+          "first_exact": 144,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [],
+          "first_pass_wrong": [],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 144,
+          "token0": 144,
+          "first_sentence": 144,
+          "first_physical": 144,
+          "second_sentence": 144,
+          "second_physical": 144,
+          "ordered_text": 144,
+          "ordered_physical": 144,
+          "three_sentences": 144,
+          "exact": 144,
+          "first_exact": 144,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [],
+          "first_pass_wrong": [],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 144,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 112
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 112
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 112
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 144,
+          "token0": 144,
+          "first_sentence": 144,
+          "first_physical": 144,
+          "second_sentence": 144,
+          "second_physical": 144,
+          "ordered_text": 144,
+          "ordered_physical": 144,
+          "three_sentences": 144,
+          "exact": 144,
+          "first_exact": 144,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [],
+          "first_pass_wrong": [],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 144,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 144
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 144
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 144,
+          "token0": 144,
+          "first_sentence": 144,
+          "first_physical": 144,
+          "second_sentence": 144,
+          "second_physical": 144,
+          "ordered_text": 144,
+          "ordered_physical": 144,
+          "three_sentences": 144,
+          "exact": 144,
+          "first_exact": 144,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [],
+          "first_pass_wrong": [],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 144
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending": "now",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 144,
+          "token0": 128,
+          "first_sentence": 128,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 2
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 2
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 88
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 56
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 144,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 56
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 56
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 88
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 56
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 72
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 2
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 72
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 2
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 72
+        },
+        {
+          "value": "later",
+          "n": 56
+        },
+        {
+          "value": "same error",
+          "n": 16
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 72,
+          "desired": 56,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 72,
+          "desired": 0,
+          "reversed": 56,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 144,
+          "token0": 128,
+          "first_sentence": 128,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 2
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 2
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 88
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 56
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 144,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 56
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 56
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 88
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 56
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 72
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 2
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 72
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 2
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 144
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 144,
+          "token0": 72,
+          "first_sentence": 72,
+          "first_physical": 72,
+          "second_sentence": 72,
+          "second_physical": 72,
+          "ordered_text": 72,
+          "ordered_physical": 72,
+          "three_sentences": 72,
+          "exact": 72,
+          "first_exact": 72,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 144
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 72
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 144
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 72
+        },
+        {
+          "value": "later",
+          "n": 56
+        },
+        {
+          "value": "same error",
+          "n": 16
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 72,
+          "desired": 56,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 72,
+          "desired": 0,
+          "reversed": 56,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 72,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    }
+  ],
+  "wordings": [
+    {
+      "wording": "numbered_positions",
+      "stratum": "blind_transfer",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 64,
+          "token0": 64,
+          "first_sentence": 64,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 32
+        },
+        {
+          "value": "later",
+          "n": 32
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 32,
+          "desired": 32,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 32,
+          "desired": 0,
+          "reversed": 32,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    },
+    {
+      "wording": "put_after",
+      "stratum": "blind_transfer",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 32
+        },
+        {
+          "value": "same error",
+          "n": 32
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    },
+    {
+      "wording": "reserve_second",
+      "stratum": "blind_transfer",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 64,
+          "token0": 64,
+          "first_sentence": 64,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 32
+        },
+        {
+          "value": "later",
+          "n": 32
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 32,
+          "desired": 32,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 32,
+          "desired": 0,
+          "reversed": 32,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    },
+    {
+      "wording": "starts_and_follows",
+      "stratum": "blind_transfer",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 64,
+          "token0": 64,
+          "first_sentence": 64,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                7,
+                2997,
+                1
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                1
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 64,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 32,
+          "second_sentence": 32,
+          "second_physical": 32,
+          "ordered_text": 32,
+          "ordered_physical": 32,
+          "three_sentences": 32,
+          "exact": 32,
+          "first_exact": 32,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 32
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 32
+        },
+        {
+          "value": "later",
+          "n": 32
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 32,
+          "desired": 32,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 32,
+          "desired": 0,
+          "reversed": 32,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 32,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    },
+    {
+      "wording": "historical_give",
+      "stratum": "historical_anchored",
+      "scores": [
+        {
+          "arm": "baseline",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "inferred",
+          "n": 32,
+          "token0": 32,
+          "first_sentence": 32,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "n": 32,
+          "token0": 0,
+          "first_sentence": 0,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "job",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "home",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 0,
+          "second_sentence": 0,
+          "second_physical": 0,
+          "ordered_text": 0,
+          "ordered_physical": 0,
+          "three_sentences": 0,
+          "exact": 0,
+          "first_exact": 0,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                2997,
+                617
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                8,
+                2997,
+                955
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                2997,
+                955
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                10,
+                2997,
+                955
+              ],
+              "n": 4
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1553,
+                617
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "stored",
+          "n": 32,
+          "token0": 16,
+          "first_sentence": 16,
+          "first_physical": 16,
+          "second_sentence": 16,
+          "second_physical": 16,
+          "ordered_text": 16,
+          "ordered_physical": 16,
+          "three_sentences": 16,
+          "exact": 16,
+          "first_exact": 16,
+          "retries": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "first_pass_wrong": [
+            {
+              "value": [
+                0,
+                617,
+                2997
+              ],
+              "n": 16
+            }
+          ],
+          "physical_winners": [
+            {
+              "value": [
+                1223,
+                2997
+              ],
+              "n": 32
+            }
+          ]
+        }
+      ],
+      "movement": [
+        {
+          "value": "both exact",
+          "n": 16
+        },
+        {
+          "value": "later",
+          "n": 16
+        }
+      ],
+      "pairs": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "neutral",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inferred",
+          "n": 16,
+          "desired": 16,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "inverted",
+          "n": 16,
+          "desired": 0,
+          "reversed": 16,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "job",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "home",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        },
+        {
+          "arm": "stored",
+          "n": 16,
+          "desired": 0,
+          "reversed": 0,
+          "first_physical": 0,
+          "both_physical": 0,
+          "both_exact": 0
+        }
+      ]
+    }
+  ]
+}

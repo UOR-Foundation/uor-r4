@@ -1,0 +1,12 @@
+[
+  {
+    "wording": "reserve-w0",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "reserve-w0",
+    "intent": "stop",
+    "rows": 16
+  }
+]

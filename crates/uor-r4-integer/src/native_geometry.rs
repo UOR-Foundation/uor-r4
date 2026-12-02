@@ -39,6 +39,8 @@ pub mod butterfly_v4_chat;
 pub mod count_mixer;
 #[cfg(not(feature = "serving-wasm"))]
 pub mod discrete_d11;
+pub mod clifford_address;
+pub mod slot_memory;
 #[cfg(not(feature = "serving-wasm"))]
 pub mod content_selector;
 #[cfg(not(feature = "serving-wasm"))]
@@ -52,6 +54,8 @@ pub mod occurrence_selector;
 pub mod paired_role;
 pub mod ordered_role;
 pub mod relation_retrieval;
+#[cfg(feature = "reader-serving")]
+pub mod role_action;
 #[cfg(not(feature = "serving-wasm"))]
 pub mod fbs_address;
 #[cfg(not(feature = "serving-wasm"))]

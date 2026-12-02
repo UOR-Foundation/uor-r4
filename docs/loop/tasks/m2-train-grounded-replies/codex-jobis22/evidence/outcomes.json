@@ -1,0 +1,1899 @@
+{
+  "overall": [
+    {
+      "arm": "native",
+      "pass": "first",
+      "rows": 384,
+      "fixed_job": 384,
+      "release": 384,
+      "stop": 64,
+      "continue": 64,
+      "exact_pairs": 64,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        },
+        {
+          "value": "exhausted",
+          "n": 256
+        }
+      ],
+      "entry_cursor": [
+        {
+          "value": "current_user",
+          "n": 384
+        }
+      ],
+      "value_source": [
+        {
+          "value": "none",
+          "n": 256
+        },
+        {
+          "value": "prompt",
+          "n": 128
+        }
+      ],
+      "errors": [
+        {
+          "value": [
+            0,
+            435,
+            1146
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            0,
+            435,
+            1643
+          ],
+          "n": 128
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "pass": "retained",
+      "rows": 384,
+      "fixed_job": 384,
+      "release": 384,
+      "stop": 144,
+      "continue": 144,
+      "exact_pairs": 144,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ],
+      "entry_cursor": [
+        {
+          "value": "current_user",
+          "n": 128
+        },
+        {
+          "value": "none",
+          "n": 256
+        }
+      ],
+      "value_source": [
+        {
+          "value": "none",
+          "n": 256
+        },
+        {
+          "value": "prompt",
+          "n": 128
+        }
+      ],
+      "errors": [
+        {
+          "value": [
+            2,
+            267,
+            16
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            317,
+            1667
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            503,
+            2415
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            745,
+            1667
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            886,
+            16
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            1205,
+            2415
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "arm": "successor",
+      "pass": "first",
+      "rows": 384,
+      "fixed_job": 384,
+      "release": 384,
+      "stop": 0,
+      "continue": 0,
+      "exact_pairs": 0,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        },
+        {
+          "value": "exhausted",
+          "n": 256
+        }
+      ],
+      "entry_cursor": [
+        {
+          "value": "first_assistant_is",
+          "n": 384
+        }
+      ],
+      "value_source": [
+        {
+          "value": "prompt",
+          "n": 384
+        }
+      ],
+      "errors": [
+        {
+          "value": [
+            1,
+            677,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            677,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            677,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            924,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            924,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            924,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1074,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1074,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1074,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1344,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1344,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1344,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1588,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1588,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1588,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1605,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1605,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1605,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1730,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1730,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1730,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1765,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1765,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1765,
+            1643
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "arm": "successor",
+      "pass": "retained",
+      "rows": 384,
+      "fixed_job": 256,
+      "release": 256,
+      "stop": 0,
+      "continue": 0,
+      "exact_pairs": 0,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        },
+        {
+          "value": "exhausted",
+          "n": 256
+        }
+      ],
+      "entry_cursor": [
+        {
+          "value": "boundary_not_reached",
+          "n": 128
+        },
+        {
+          "value": "first_assistant_is",
+          "n": 256
+        }
+      ],
+      "value_source": [
+        {
+          "value": "no_step",
+          "n": 128
+        },
+        {
+          "value": "none",
+          "n": 256
+        }
+      ],
+      "errors": [
+        {
+          "value": [
+            null,
+            435,
+            262
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            1,
+            677,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            924,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1074,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1344,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1588,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1605,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1730,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1765,
+            435
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "arm": "literal",
+      "pass": "first",
+      "rows": 384,
+      "fixed_job": 384,
+      "release": 384,
+      "stop": 120,
+      "continue": 120,
+      "exact_pairs": 120,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ],
+      "entry_cursor": [
+        {
+          "value": "none",
+          "n": 384
+        }
+      ],
+      "value_source": [
+        {
+          "value": "none",
+          "n": 384
+        }
+      ],
+      "errors": [
+        {
+          "value": [
+            2,
+            267,
+            16
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            2,
+            317,
+            1667
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            2,
+            503,
+            2415
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            2,
+            745,
+            1667
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            2,
+            886,
+            16
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            2,
+            1205,
+            2415
+          ],
+          "n": 24
+        }
+      ]
+    },
+    {
+      "arm": "literal",
+      "pass": "retained",
+      "rows": 384,
+      "fixed_job": 256,
+      "release": 256,
+      "stop": 80,
+      "continue": 80,
+      "exact_pairs": 80,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ],
+      "entry_cursor": [
+        {
+          "value": "boundary_not_reached",
+          "n": 128
+        },
+        {
+          "value": "none",
+          "n": 256
+        }
+      ],
+      "value_source": [
+        {
+          "value": "no_step",
+          "n": 128
+        },
+        {
+          "value": "none",
+          "n": 256
+        }
+      ],
+      "errors": [
+        {
+          "value": [
+            null,
+            435,
+            262
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            2,
+            267,
+            16
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            317,
+            1667
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            503,
+            2415
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            745,
+            1667
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            886,
+            16
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            1205,
+            2415
+          ],
+          "n": 16
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending": "job",
+      "arms": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 64,
+          "continue": 64,
+          "exact_pairs": 64,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "current_user",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "prompt",
+              "n": 128
+            }
+          ],
+          "errors": []
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 64,
+          "continue": 64,
+          "exact_pairs": 64,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "current_user",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "prompt",
+              "n": 128
+            }
+          ],
+          "errors": []
+        },
+        {
+          "arm": "successor",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "first_assistant_is",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "prompt",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                1,
+                677,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                924,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1074,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1344,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1588,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1605,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1730,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1765,
+                435
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "successor",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 0,
+          "release": 0,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "boundary_not_reached",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "no_step",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                null,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "literal",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 40,
+          "continue": 40,
+          "exact_pairs": 40,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                2,
+                267,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                317,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                503,
+                2415
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                745,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                886,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                1205,
+                2415
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "literal",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 0,
+          "release": 0,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "boundary_not_reached",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "no_step",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                null,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "arms": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "current_user",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                0,
+                435,
+                1146
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 40,
+          "continue": 40,
+          "exact_pairs": 40,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                2,
+                267,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                317,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                503,
+                2415
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                745,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                886,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                1205,
+                2415
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "successor",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "first_assistant_is",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "prompt",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                1,
+                677,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                924,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1074,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1344,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1588,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1605,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1730,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1765,
+                1146
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "successor",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "first_assistant_is",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                1,
+                677,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                924,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1074,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1344,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1588,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1605,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1730,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1765,
+                435
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "literal",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 40,
+          "continue": 40,
+          "exact_pairs": 40,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                2,
+                267,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                317,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                503,
+                2415
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                745,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                886,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                1205,
+                2415
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "literal",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 40,
+          "continue": 40,
+          "exact_pairs": 40,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                2,
+                267,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                317,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                503,
+                2415
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                745,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                886,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                1205,
+                2415
+              ],
+              "n": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "arms": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "current_user",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                0,
+                435,
+                1643
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 40,
+          "continue": 40,
+          "exact_pairs": 40,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                2,
+                267,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                317,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                503,
+                2415
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                745,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                886,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                1205,
+                2415
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "successor",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "first_assistant_is",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "prompt",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                1,
+                677,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                924,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1074,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1344,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1588,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1605,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1730,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1765,
+                1643
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "successor",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "first_assistant_is",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                1,
+                677,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                924,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1074,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1344,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1588,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1605,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1730,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1,
+                1765,
+                435
+              ],
+              "n": 16
+            }
+          ]
+        },
+        {
+          "arm": "literal",
+          "pass": "first",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 40,
+          "continue": 40,
+          "exact_pairs": 40,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                2,
+                267,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                317,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                503,
+                2415
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                745,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                886,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                1205,
+                2415
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "literal",
+          "pass": "retained",
+          "rows": 128,
+          "fixed_job": 128,
+          "release": 128,
+          "stop": 40,
+          "continue": 40,
+          "exact_pairs": 40,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "entry_cursor": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "value_source": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": [
+                2,
+                267,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                317,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                503,
+                2415
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                745,
+                1667
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                886,
+                16
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                2,
+                1205,
+                2415
+              ],
+              "n": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

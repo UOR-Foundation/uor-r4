@@ -1,0 +1,9 @@
+prior-clean.json: OK
+prior-persistent.json: OK
+prior-transient.json: OK
+clean.json: OK
+persistent.json: OK
+verified.json: OK
+matching.json: OK
+wrong.json: OK
+Eight raw arrays, per-attempt grades and paired comparison replayed byte for byte.

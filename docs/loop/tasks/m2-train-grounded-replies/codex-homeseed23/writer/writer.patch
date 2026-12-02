@@ -1,0 +1,398 @@
+diff --git a/crates/uor-r4-discrete/src/conjunction.rs b/crates/uor-r4-discrete/src/conjunction.rs
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -44,7 +44,7 @@
+ pub use assistant_next::AssistantNextMode;
+ #[path = "home_handoff.rs"]
+ mod home_handoff;
+-pub use home_handoff::HomeHandoffMode;
++pub use home_handoff::{HomeHandoffMode, HomeSeed};
+ use persistent_cursor_diagnostic::CursorTrace;
+ pub use persistent_cursor_diagnostic::{
+     CursorArm, CursorPass, CursorStep, EntryCursorMode, PostJobKeyMode,
+diff --git a/crates/uor-r4-discrete/src/home_handoff.rs b/crates/uor-r4-discrete/src/home_handoff.rs
+--- a/crates/uor-r4-discrete/src/home_handoff.rs
++++ b/crates/uor-r4-discrete/src/home_handoff.rs
+@@ -1,4 +1,5 @@
+-use super::persistent_cursor_diagnostic::{CursorArm, CursorDecision};
++use super::job_relation::read_from;
++use super::persistent_cursor_diagnostic::{CursorArm, CursorDecision, PERIOD};
+ use super::{valid_home_entry, Entry, Named, Place};
+ 
+ #[derive(Clone, Copy, PartialEq, Eq, serde::Serialize)]
+@@ -15,9 +16,102 @@
+     expected_source: Option<usize>,
+     rival_source: Option<usize>,
+     event: Option<HandoffEvent>,
++    #[serde(skip)]
++    pub(super) seed: Option<HomeSeed>,
+ }
+ 
++#[derive(Clone, Copy)]
++pub struct HomeSeed {
++    pub rival: bool,
++    pub value_start: usize,
++    pub value_end: usize,
++    pub turn_end: usize,
++}
++
+ #[derive(serde::Serialize)]
++struct SeedEvent {
++    mode: &'static str,
++    value_start: usize,
++    value_end: usize,
++    turn_end: usize,
++    proposed_source: Option<usize>,
++    proposed_token: Option<u32>,
++    native_source: Option<usize>,
++    native_token: u32,
++    status: &'static str,
++}
++
++impl HomeSeed {
++    fn offer(self, prompt: &[u32], winning: Option<usize>) -> Option<usize> {
++        if !self.rival {
++            return Some(self.value_start);
++        }
++        let token = *prompt.get(self.value_start)?;
++        let start = self.value_end.checked_add(1)?;
++        let tail = prompt.get(start..self.turn_end)?;
++        if let Some(winner) = winning.filter(|&addr| {
++            (start..self.turn_end).contains(&addr) && prompt.get(addr) == Some(&token)
++        }) {
++            return Some(winner);
++        }
++        // When the native proposal lacks a usable address, offer the unique
++        // same-token address in the original user text after the assertion.
++        let mut candidates = tail.iter().enumerate().filter(|(_, word)| **word == token);
++        let (offset, _) = candidates.next()?;
++        candidates.next().is_none().then_some(start + offset)
++    }
++
++    fn authenticate(
++        self,
++        at: &Place,
++        expected: usize,
++        valid_home_source: bool,
++        winning: Option<usize>,
++        native: Named,
++        realized: Named,
++        eos: u32,
++    ) -> (SeedEvent, Option<Named>) {
++        let prompt = &at.tokens[..at.start];
++        let proposed = self.offer(prompt, winning);
++        let read = proposed
++            .and_then(|addr| read_from(at, addr))
++            .map(|(read, _)| read);
++        let token = read.map(|word| word.token);
++        let status = if !valid_home_source
++            || self.value_start != expected
++            || self.value_start >= self.value_end
++            || self.value_end >= self.turn_end
++            || self.turn_end > prompt.len()
++            || prompt.get(self.value_end) != Some(&PERIOD)
++        {
++            "source_unverified"
++        } else if native != realized || native.token == eos {
++            "native_proposal_not_realized"
++        } else if proposed.is_none() {
++            "rival_unavailable"
++        } else if token.is_none() || token != prompt.get(expected).copied() {
++            "source_unverified"
++        } else if proposed != Some(expected) {
++            "wrong_address"
++        } else {
++            "latched"
++        };
++        let event = SeedEvent {
++            mode: if self.rival { "rival" } else { "seed" },
++            value_start: self.value_start,
++            value_end: self.value_end,
++            turn_end: self.turn_end,
++            proposed_source: proposed,
++            proposed_token: token,
++            native_source: native.source,
++            native_token: native.token,
++            status,
++        };
++        (event, read.filter(|_| status == "latched"))
++    }
++}
++
++#[derive(serde::Serialize)]
+ struct HandoffEvent {
+     index: usize,
+     expected_source: usize,
+@@ -28,6 +122,8 @@
+     token: u32,
+     realized_source: Option<usize>,
+     status: &'static str,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    seed: Option<SeedEvent>,
+ }
+ 
+ fn rival(prompt: &[u32], source: usize, token: u32) -> Option<usize> {
+@@ -46,6 +142,7 @@
+             expected_source: source,
+             rival_source: source.and_then(|source| rival(prompt, source, *prompt.get(source)?)),
+             event: None,
++            seed: None,
+         }
+     }
+ 
+@@ -69,10 +166,25 @@
+             HomeHandoffMode::Wrong => rival_source,
+             _ => Some(expected_source),
+         };
+-        let status = if self.expected_source != Some(expected_source)
+-            || !matches!(arm, CursorArm::Combined(job) if valid_home_entry(prompt, eos, job, expected_source))
+-        {
++        let valid_home_source = self.expected_source == Some(expected_source)
++            && matches!(arm, CursorArm::Combined(job) if valid_home_entry(prompt, eos, job, expected_source));
++        let intervention = self.seed.map(|seed| {
++            seed.authenticate(
++                at,
++                expected_source,
++                valid_home_source,
++                winning_copy_source,
++                proposal,
++                *named,
++                eos,
++            )
++        });
++        let seeded = intervention.as_ref().and_then(|(_, read)| *read);
++        let status = if !valid_home_source {
+             "invalid_home_source"
++        } else if let Some(read) = seeded {
++            *named = read;
++            "latched"
+         } else if *named != proposal || proposal.token == eos {
+             "native_proposal_not_realized"
+         } else if winning_copy_source.is_none() {
+@@ -100,6 +212,7 @@
+             token: proposal.token,
+             realized_source: named.source,
+             status,
++            seed: intervention.map(|(event, _)| event),
+         });
+         status == "latched"
+     }
+diff --git a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -3,7 +3,7 @@
+ use super::form_order::{FormOrder, FormOrderMode};
+ use super::fourth_home::{FourthHome, FourthHomePolicy};
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
+-use super::home_handoff::{HomeHandoff, HomeHandoffMode};
++use super::home_handoff::{HomeHandoff, HomeHandoffMode, HomeSeed};
+ use super::home_release::{HomeFactorial, HomeSpan};
+ use super::instruction_carry::{source_finish::SourceFinish, InstructionCarry};
+ use super::job_carry::{CarryPolicy, JobCarry};
+@@ -114,7 +114,7 @@
+ enum PassEvidence {
+     Is(IsWitnessPolicy),
+     Copy(CopyEvidencePolicy, EntryCursorMode),
+-    DirectRetry(DirectRetryEvidencePolicy),
++    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>),
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -624,6 +624,22 @@
+         policy: DirectRetryEvidencePolicy,
+         source: Option<usize>,
+     ) -> Vec<CursorPass> {
++        self.direct_retry_seed_diagnostic(ladder, prompt, limit, forms, arm, third, policy, source, None)
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn direct_retry_seed_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        policy: DirectRetryEvidencePolicy,
++        source: Option<usize>,
++        seed: Option<HomeSeed>,
++    ) -> Vec<CursorPass> {
+         self.run_persistent_retry_diagnostic(
+             ladder,
+             prompt,
+@@ -631,7 +647,7 @@
+             forms,
+             arm,
+             third,
+-            PassEvidence::DirectRetry(policy),
++            PassEvidence::DirectRetry(policy, seed),
+             source,
+         )
+     }
+@@ -768,7 +784,7 @@
+             let mut trace = CursorTrace::new(arm);
+             trace.entry_cursor = match evidence {
+                 Some(PassEvidence::Copy(_, mode)) => mode,
+-                Some(PassEvidence::DirectRetry(_)) => EntryCursorMode::Direct,
++                Some(PassEvidence::DirectRetry(..)) => EntryCursorMode::Direct,
+                 _ => trace.entry_cursor,
+             };
+             trace.post_home_policy = post_home;
+@@ -817,6 +833,11 @@
+             trace.home_handoff = fourth_home_policy
+                 .and_then(|(_, _, _, mode, _)| mode)
+                 .map(|mode| HomeHandoff::new(mode, prompt, home.map(|(_, source)| source)));
++            if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed))) =
++                (trace.home_handoff.as_mut(), evidence)
++            {
++                trace.seed = seed;
++            }
+             trace.form_order = fourth_home_policy
+                 .and_then(|(_, _, _, _, mode)| mode)
+                 .map(FormOrder::new);
+@@ -841,7 +862,7 @@
+             }
+             let is_witness_policy = evidence.map(|evidence| match evidence {
+                 PassEvidence::Is(policy) => policy,
+-                PassEvidence::Copy(..) | PassEvidence::DirectRetry(_) => {
++                PassEvidence::Copy(..) | PassEvidence::DirectRetry(..) => {
+                     IsWitnessPolicy::Authenticated
+                 }
+             });
+@@ -859,7 +880,7 @@
+             let at = self.place(&self.stand, prompt, prompt.len(), None);
+             let copy_policy = match evidence {
+                 Some(PassEvidence::Copy(policy, _)) => Some(policy),
+-                Some(PassEvidence::DirectRetry(_)) => Some(CopyEvidencePolicy::Both),
++                Some(PassEvidence::DirectRetry(..)) => Some(CopyEvidencePolicy::Both),
+                 _ => None,
+             };
+             let copy_evidence = copy_policy.map(|copy| {
+@@ -875,7 +896,7 @@
+                 )
+             });
+             let direct_retry_evidence = match evidence {
+-                Some(PassEvidence::DirectRetry(evidence_policy)) => {
++                Some(PassEvidence::DirectRetry(evidence_policy, _)) => {
+                     Some(trace.retry.finish_direct_retry_evidence(
+                         evidence_policy,
+                         arm,
+diff --git a/docs/labs/question-causal-state/direct-retry/main.rs b/docs/labs/question-causal-state/direct-retry/main.rs
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -4,7 +4,7 @@
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+     saved::Reader, valid_home_entry, CursorArm, DirectRetryEvidencePolicy, EntryCursorMode,
+-    FirstRoleMode, RoleHandoffMode, ThirdPeriodPolicy, NO_WORD, POST_HOME_EOS_FORM,
++    FirstRoleMode, HomeSeed, RoleHandoffMode, ThirdPeriodPolicy, NO_WORD, POST_HOME_EOS_FORM,
+     POST_HOME_JOB_FORM, STEP_WORDS,
+ };
+ 
+@@ -155,7 +155,8 @@
+     prompt: &[u32],
+     job: Option<usize>,
+     mode: HomeLocatorMode,
+-) -> (Option<usize>, Value) {
++    rival: Option<bool>,
++) -> (Option<usize>, Value, Option<HomeSeed>) {
+     let location = match mode {
+         HomeLocatorMode::Relation => reader.asked.locate_home_relation(prompt),
+         HomeLocatorMode::Auth | HomeLocatorMode::Wrong => reader.asked.locate_home_value(prompt),
+@@ -199,7 +200,14 @@
+         "proposed_token":proposed_token,"same_token":same_token,"source_verified":verified,
+         "admitted_start":admitted,
+     });
+-    (admitted, receipt)
++    let seed = rival.and_then(|rival| {
++        let value = location.candidate.as_ref()?;
++        (admitted == Some(value.value_start)).then_some(HomeSeed {
++            rival, value_start: value.value_start, value_end: value.value_end,
++            turn_end: location.current_user?[1],
++        })
++    });
++    (admitted, receipt, seed)
+ }
+ 
+ fn step(prefix: &[u32], i: usize, raw: &[u32], token: u32) -> Result<Value> {
+@@ -241,6 +249,7 @@
+     policy: ThirdPeriodPolicy,
+     mode: Option<DirectRetryEvidencePolicy>,
+     source: Option<usize>,
++    seed: Option<HomeSeed>,
+ ) -> Result<Value> {
+     let raw = match mode {
+         None => reader.asked.entry_cursor_diagnostic(
+@@ -253,7 +262,7 @@
+             EntryCursorMode::Direct,
+             source,
+         ),
+-        Some(evidence) => reader.asked.direct_retry_evidence_diagnostic(
++        Some(evidence) => reader.asked.direct_retry_seed_diagnostic(
+             &reader.ladder,
+             prompt,
+             LIMIT,
+@@ -262,6 +271,7 @@
+             policy,
+             evidence,
+             source,
++            seed,
+         ),
+     };
+     let mut passes = Vec::with_capacity(raw.len());
+@@ -578,6 +588,8 @@
+         | "pending-home-locate-auth"
+         | "pending-home-locate-wrong"
+         | "pending-home-relation-auth"
++        | "pending-home-relation-seed"
++        | "pending-home-relation-rival"
+         | "pending-home-supplied-oracle" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeValueAuth)
+         }
+@@ -623,7 +635,8 @@
+     let locator = match args[2].as_str() {
+         "pending-home-locate-auth" => Some(HomeLocatorMode::Auth),
+         "pending-home-locate-wrong" => Some(HomeLocatorMode::Wrong),
+-        "pending-home-relation-auth" => Some(HomeLocatorMode::Relation),
++        "pending-home-relation-auth" | "pending-home-relation-seed" | "pending-home-relation-rival" =>
++            Some(HomeLocatorMode::Relation),
+         _ => None,
+     };
+     let supplied_oracle = args[2] == "pending-home-supplied-oracle";
+@@ -717,9 +730,15 @@
+             (Role::Home, None) => (input.home_form, None),
+             _ => return Err(format!("invalid job_entry_start on {}", row.id).into()),
+         };
+-        let (home_entry_start, home_locator) = if let Some(locator) = locator {
+-            let (admitted, receipt) = home_admission(&reader, &row.prompt, entry_start, locator);
+-            (admitted, Some(receipt))
++        let (home_entry_start, home_locator, seed) = if let Some(locator) = locator {
++            let rival = match args[2].as_str() {
++                "pending-home-relation-seed" => Some(false),
++                "pending-home-relation-rival" => Some(true),
++                _ => None,
++            };
++            let (admitted, receipt, seed) =
++                home_admission(&reader, &row.prompt, entry_start, locator, rival);
++            (admitted, Some(receipt), seed)
+         } else {
+             match (entry_start, row.home_entry_start) {
+                 (Some(job), Some(home))
+@@ -731,7 +750,7 @@
+                 (None, None) => {}
+                 _ => return Err(format!("invalid home_entry_start on {}", row.id).into()),
+             }
+-            (row.home_entry_start, None)
++            (row.home_entry_start, None, None)
+         };
+         verify_ordinary(&reader, &row.prompt, &row.ordinary_reply)
+             .map_err(|e| format!("row {}: {e}", row.id))?;
+@@ -754,6 +773,7 @@
+             policy,
+             mode,
+             home_entry_start,
++            seed,
+         )?;
+         let candidate_words: Vec<_> = forms
+             .iter()

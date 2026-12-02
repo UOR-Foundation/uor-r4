@@ -1,0 +1,41 @@
+[
+  {
+    "ending": "job",
+    "rows": 128,
+    "question_lengths": [
+      9
+    ],
+    "final_word_ids": [
+      1541
+    ],
+    "question_mark_ids": [
+      33
+    ]
+  },
+  {
+    "ending": "now",
+    "rows": 128,
+    "question_lengths": [
+      9
+    ],
+    "final_word_ids": [
+      960
+    ],
+    "question_mark_ids": [
+      33
+    ]
+  },
+  {
+    "ending": "present",
+    "rows": 128,
+    "question_lengths": [
+      14
+    ],
+    "final_word_ids": [
+      2911
+    ],
+    "question_mark_ids": [
+      33
+    ]
+  }
+]

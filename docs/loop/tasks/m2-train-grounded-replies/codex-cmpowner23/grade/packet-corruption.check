@@ -1,0 +1,2 @@
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/preflight.iWkmJf/base-packet.json:980705): correct or wrong supplied slot is not physically verified: 003dd5f22e28294d40c306dcbb8b7b8974c7b869bc35fc5604b094940ea5b381
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/preflight.iWkmJf/bad-negative.json:980692): invalid comparison ownership or genuine qualifier negation witness: 0bb857f031a3ce6c9ec72b731fc8b5112dad830b57ab107f14a98ffaf599ecaf

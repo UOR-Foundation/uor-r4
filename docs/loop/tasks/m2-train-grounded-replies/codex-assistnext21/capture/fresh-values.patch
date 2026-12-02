@@ -1,0 +1,21 @@
+--- tool/main.rs
++++ tool/main.rs
+@@ -13,10 +13,10 @@
+ const PAIRS: [(&str, &str); 8] = [
+-    ("birch ledger", "chalk cove"),
+-    ("amber quarry", "oat turret"),
+-    ("pine dock", "copper bluff"),
+-    ("maple plaza", "flax tunnel"),
+-    ("wool spire", "spruce kiln"),
+-    ("ash terrace", "salt spout"),
+-    ("rye beacon", "willow bank"),
+-    ("lime cellar", "reed depot"),
++    ("indigo breakwater", "hazel granary"),
++    ("juniper veranda", "sorghum meadow"),
++    ("aspen jetty", "basalt pavilion"),
++    ("quartz orchard", "larch basin"),
++    ("millet landing", "alder outpost"),
++    ("acorn aqueduct", "linen courtyard"),
++    ("hemlock wharf", "saffron vineyard"),
++    ("ochre atrium", "beech causeway"),
+ ];

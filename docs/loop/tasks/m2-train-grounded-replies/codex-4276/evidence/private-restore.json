@@ -1,0 +1,49 @@
+{
+  "repo": "caseyallard/uor-r4-store",
+  "private": true,
+  "revision": "3e2f25a989dcebba9ae648521f4640bafa8c3668",
+  "path": "results/codex/admission-quartets-20261125-5f315ee7c367",
+  "bundle_sha256": "5f315ee7c36735f03c8b9ac15f6908feab7067807a73df7f99b7bff9ac2fd666",
+  "bytes": 215975,
+  "compressed_archive_bytes": 209341,
+  "members": 67,
+  "parent_sha256": "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302",
+  "reconstructed_d11": 36,
+  "reconstruction_sha256": "5bb7fcb000754889626798767aea636dbaa6815ec23fe498dc36e30686602bff",
+  "pinned_download_verified": true,
+  "replayed_conversations": 64,
+  "raw_replay_byte_identical": true,
+  "replay_sha256": "ce1f37c67a2319048883f011fda38b928ef28b6c3adc103d3954b5604e66a085",
+  "replay_path": "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-admission-quartets/private-restore-replay-v1",
+  "replay_complete_utc": "2026-11-25T23:23:33.667219504Z",
+  "arms": [
+    {
+      "arm": "capped",
+      "artifact_sha256": "756c5d45f82025a5e5b26c6d1b4cf7a216231b2df397a09ec6f2792dc714c2e7",
+      "raw_rows_sha256": "9cd3697fb09da230c0dda0d7ef92b3ccb40f0e043f7b42acb085b2a06906de8a",
+      "conversations": 16,
+      "plain_trace_and_repeats_byte_identical": true
+    },
+    {
+      "arm": "uncapped",
+      "artifact_sha256": "6719527cb73efab3ea53126b0ac38ef9324be2448d520ad90e5db4d970e47b6e",
+      "raw_rows_sha256": "9e987c26a817e32cd6080f9f7818a6a49623518cdb2fc9c6702b71507f9dfd38",
+      "conversations": 16,
+      "plain_trace_and_repeats_byte_identical": true
+    },
+    {
+      "arm": "matched",
+      "artifact_sha256": "35ad2a3a871d40f23f6fca3bd9c0327c51a1bbe2df741aa277182932c8b2af3d",
+      "raw_rows_sha256": "2e6786a93a6019c241144b226f5afa4d50df80298be4b4c6a10930e65cb2df88",
+      "conversations": 16,
+      "plain_trace_and_repeats_byte_identical": true
+    },
+    {
+      "arm": "displaced",
+      "artifact_sha256": "ee412bae07f58386fd415fd19af56e2b1f3e4eb4f2a7693e9463e9c0a0a5d061",
+      "raw_rows_sha256": "60bbada46240a52d23a105db5cb46833d9ec78506b410b21a7e36059ac5aff6c",
+      "conversations": 16,
+      "plain_trace_and_repeats_byte_identical": true
+    }
+  ]
+}

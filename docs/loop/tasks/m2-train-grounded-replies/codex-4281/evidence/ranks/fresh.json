@@ -1,0 +1,178 @@
+{
+  "all": {
+    "cases": 256,
+    "baseline": {
+      "offered": 256,
+      "wins": 0,
+      "rank_one_ties": 0,
+      "highest_rank": {
+        "min": 2,
+        "median": 32,
+        "max": 63
+      },
+      "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+      "rival_minus_gold": {
+        "min": -160,
+        "median": -94,
+        "max": -8
+      },
+      "same_feature_alternatives": 0,
+      "false_take": 80,
+      "ranks": {
+        "outscored": 256
+      }
+    },
+    "candidate": {
+      "offered": 256,
+      "wins": 0,
+      "rank_one_ties": 0,
+      "highest_rank": {
+        "min": 2,
+        "median": 32,
+        "max": 63
+      },
+      "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+      "rival_minus_gold": {
+        "min": -160,
+        "median": -94,
+        "max": -8
+      },
+      "same_feature_alternatives": 0,
+      "false_take": 80,
+      "ranks": {
+        "outscored": 256
+      }
+    },
+    "gains": 0,
+    "losses": 0,
+    "changed_strict_rank": 0,
+    "changed_margin": 0,
+    "paired": {
+      "pairs": 128,
+      "baseline_both_addresses": 0,
+      "candidate_both_addresses": 0,
+      "baseline_both_polarities": 0,
+      "candidate_both_polarities": 0
+    }
+  },
+  "by_family": [
+    {
+      "family": "print-shop",
+      "statistics": {
+        "cases": 128,
+        "baseline": {
+          "offered": 128,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 40,
+            "median": 53,
+            "max": 63
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -124,
+            "median": -100,
+            "max": -88
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 32,
+          "ranks": {
+            "outscored": 128
+          }
+        },
+        "candidate": {
+          "offered": 128,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 40,
+            "median": 53,
+            "max": 63
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -124,
+            "median": -100,
+            "max": -88
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 32,
+          "ranks": {
+            "outscored": 128
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 64,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 0,
+          "candidate_both_polarities": 0
+        }
+      }
+    },
+    {
+      "family": "recording-booth",
+      "statistics": {
+        "cases": 128,
+        "baseline": {
+          "offered": 128,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 2,
+            "median": 9.5,
+            "max": 24
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -160,
+            "median": -80,
+            "max": -8
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 48,
+          "ranks": {
+            "outscored": 128
+          }
+        },
+        "candidate": {
+          "offered": 128,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 2,
+            "median": 9.5,
+            "max": 24
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -160,
+            "median": -80,
+            "max": -8
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 48,
+          "ranks": {
+            "outscored": 128
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 64,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 0,
+          "candidate_both_polarities": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "ending": "now",
+    "rows": 16,
+    "preceding_sentences_exact": true,
+    "source": "generated second home sentence",
+    "action": "released",
+    "example": {
+      "id": "39bf53058e0e299e9aa4e463746a5f3557e8f28db9507093e5dc257e1bd06a8c",
+      "pair": "p0-a1-w1-now",
+      "ending": "now",
+      "intent": "stop",
+      "index": 19,
+      "expected": 3174,
+      "actual": 3904,
+      "source": 137,
+      "action": "released",
+      "source_region": "generated second home sentence",
+      "valid_previous_sentences": true,
+      "entry": 11
+    }
+  },
+  {
+    "ending": "now",
+    "rows": 32,
+    "preceding_sentences_exact": true,
+    "source": "none",
+    "action": "released",
+    "example": {
+      "id": "2de71e6ece0344157ef28c8bba813be75e78b20bb3fd01f7fe458eb3570acc5a",
+      "pair": "p5-a0-w0-now",
+      "ending": "now",
+      "intent": "stop",
+      "index": 25,
+      "expected": 2978,
+      "actual": 1787,
+      "source": null,
+      "action": "released",
+      "source_region": "none",
+      "valid_previous_sentences": true,
+      "entry": 11
+    }
+  },
+  {
+    "ending": "present",
+    "rows": 16,
+    "preceding_sentences_exact": true,
+    "source": "generated second home sentence",
+    "action": "released",
+    "example": {
+      "id": "01090315f698a8f9618cba313a1da875d43783a81597902295df7eb580d990e6",
+      "pair": "p0-a0-w0-present",
+      "ending": "present",
+      "intent": "stop",
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "source": 139,
+      "action": "released",
+      "source_region": "generated second home sentence",
+      "valid_previous_sentences": true,
+      "entry": 11
+    }
+  },
+  {
+    "ending": "present",
+    "rows": 32,
+    "preceding_sentences_exact": true,
+    "source": "none",
+    "action": "released",
+    "example": {
+      "id": "0f2478dcbb4eed5878dea3ec96740d8b454be0f94eed995971c85d82249b4602",
+      "pair": "p5-a0-w1-present",
+      "ending": "present",
+      "intent": "stop",
+      "index": 25,
+      "expected": 2978,
+      "actual": 1787,
+      "source": null,
+      "action": "released",
+      "source_region": "none",
+      "valid_previous_sentences": true,
+      "entry": 11
+    }
+  }
+]

@@ -1,0 +1,4436 @@
+{
+  "overall": {
+    "check": {
+      "rows": 128,
+      "applied": 0,
+      "actual": [
+        {
+          "value": "home",
+          "n": 64
+        },
+        {
+          "value": "stop",
+          "n": 64
+        }
+      ],
+      "wrong": 0,
+      "unclassifiable": 0,
+      "observed": [
+        {
+          "value": "match",
+          "n": 128
+        }
+      ],
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 128,
+      "unknown_on_wrong": 0,
+      "original_first": 128,
+      "original_returned": 128,
+      "first_literal": 128,
+      "returned_literal": 128,
+      "partner_first": 0,
+      "partner_returned": 0,
+      "partner_literal": 0,
+      "eos_first": 128,
+      "eos_returned": 128,
+      "retries": 0,
+      "discarded": 0,
+      "returned_corrected": 0,
+      "retained_inexact": 0,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 128
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_wrong_at_decision": 0,
+      "first_steps": 3440,
+      "second_steps": 0,
+      "total_steps": 3440,
+      "unresolved": 0,
+      "both_original_returns": 64,
+      "both_partner_returns": 0
+    },
+    "clean": {
+      "rows": 128,
+      "applied": 0,
+      "actual": [
+        {
+          "value": "home",
+          "n": 64
+        },
+        {
+          "value": "stop",
+          "n": 64
+        }
+      ],
+      "wrong": 0,
+      "unclassifiable": 0,
+      "observed": [
+        {
+          "value": "absent",
+          "n": 128
+        }
+      ],
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "unknown_on_wrong": 0,
+      "original_first": 128,
+      "original_returned": 128,
+      "first_literal": 128,
+      "returned_literal": 128,
+      "partner_first": 0,
+      "partner_returned": 0,
+      "partner_literal": 0,
+      "eos_first": 128,
+      "eos_returned": 128,
+      "retries": 0,
+      "discarded": 0,
+      "returned_corrected": 0,
+      "retained_inexact": 0,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 128
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_wrong_at_decision": 0,
+      "first_steps": 3440,
+      "second_steps": 0,
+      "total_steps": 3440,
+      "unresolved": 0,
+      "both_original_returns": 64,
+      "both_partner_returns": 0
+    },
+    "swap-check": {
+      "rows": 128,
+      "applied": 128,
+      "actual": [
+        {
+          "value": "home",
+          "n": 64
+        },
+        {
+          "value": "stop",
+          "n": 64
+        }
+      ],
+      "wrong": 128,
+      "unclassifiable": 0,
+      "observed": [
+        {
+          "value": "mismatch",
+          "n": 128
+        }
+      ],
+      "tp": 128,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "unknown_on_wrong": 0,
+      "original_first": 0,
+      "original_returned": 0,
+      "first_literal": 0,
+      "returned_literal": 0,
+      "partner_first": 128,
+      "partner_returned": 128,
+      "partner_literal": 128,
+      "eos_first": 128,
+      "eos_returned": 128,
+      "retries": 0,
+      "discarded": 0,
+      "returned_corrected": 0,
+      "retained_inexact": 128,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 128
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": 16,
+          "n": 16
+        },
+        {
+          "value": 17,
+          "n": 16
+        },
+        {
+          "value": 18,
+          "n": 32
+        },
+        {
+          "value": 24,
+          "n": 16
+        },
+        {
+          "value": 27,
+          "n": 16
+        },
+        {
+          "value": 28,
+          "n": 16
+        },
+        {
+          "value": 29,
+          "n": 16
+        }
+      ],
+      "first_wrong_at_decision": 128,
+      "first_steps": 3440,
+      "second_steps": 0,
+      "total_steps": 3440,
+      "unresolved": 0,
+      "both_original_returns": 0,
+      "both_partner_returns": 64
+    },
+    "swap": {
+      "rows": 128,
+      "applied": 128,
+      "actual": [
+        {
+          "value": "home",
+          "n": 64
+        },
+        {
+          "value": "stop",
+          "n": 64
+        }
+      ],
+      "wrong": 128,
+      "unclassifiable": 0,
+      "observed": [
+        {
+          "value": "absent",
+          "n": 128
+        }
+      ],
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "unknown_on_wrong": 128,
+      "original_first": 0,
+      "original_returned": 0,
+      "first_literal": 0,
+      "returned_literal": 0,
+      "partner_first": 128,
+      "partner_returned": 128,
+      "partner_literal": 128,
+      "eos_first": 128,
+      "eos_returned": 128,
+      "retries": 0,
+      "discarded": 0,
+      "returned_corrected": 0,
+      "retained_inexact": 128,
+      "reasons": [
+        {
+          "value": "none",
+          "n": 128
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": 16,
+          "n": 16
+        },
+        {
+          "value": 17,
+          "n": 16
+        },
+        {
+          "value": 18,
+          "n": 32
+        },
+        {
+          "value": 24,
+          "n": 16
+        },
+        {
+          "value": 27,
+          "n": 16
+        },
+        {
+          "value": 28,
+          "n": 16
+        },
+        {
+          "value": 29,
+          "n": 16
+        }
+      ],
+      "first_wrong_at_decision": 128,
+      "first_steps": 3440,
+      "second_steps": 0,
+      "total_steps": 3440,
+      "unresolved": 0,
+      "both_original_returns": 0,
+      "both_partner_returns": 64
+    }
+  },
+  "by_direction": {
+    "check": [
+      {
+        "original": "home",
+        "counts": {
+          "rows": 64,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "home",
+              "n": 64
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "match",
+              "n": 64
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 64,
+          "unknown_on_wrong": 0,
+          "original_first": 64,
+          "original_returned": 64,
+          "first_literal": 64,
+          "returned_literal": 64,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 64
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 64
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 1960,
+          "second_steps": 0,
+          "total_steps": 1960,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "counts": {
+          "rows": 64,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 64
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "match",
+              "n": 64
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 64,
+          "unknown_on_wrong": 0,
+          "original_first": 64,
+          "original_returned": 64,
+          "first_literal": 64,
+          "returned_literal": 64,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 64
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 64
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 1480,
+          "second_steps": 0,
+          "total_steps": 1480,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      }
+    ],
+    "clean": [
+      {
+        "original": "home",
+        "counts": {
+          "rows": 64,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "home",
+              "n": 64
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 64
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 64,
+          "original_returned": 64,
+          "first_literal": 64,
+          "returned_literal": 64,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 64
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 64
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 1960,
+          "second_steps": 0,
+          "total_steps": 1960,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "counts": {
+          "rows": 64,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 64
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 64
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 64,
+          "original_returned": 64,
+          "first_literal": 64,
+          "returned_literal": 64,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 64
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 64
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 1480,
+          "second_steps": 0,
+          "total_steps": 1480,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      }
+    ],
+    "swap-check": [
+      {
+        "original": "home",
+        "counts": {
+          "rows": 64,
+          "applied": 64,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 64
+            }
+          ],
+          "wrong": 64,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "mismatch",
+              "n": 64
+            }
+          ],
+          "tp": 64,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 64,
+          "partner_returned": 64,
+          "partner_literal": 64,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 64,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 64
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 16,
+              "n": 8
+            },
+            {
+              "value": 17,
+              "n": 8
+            },
+            {
+              "value": 18,
+              "n": 16
+            },
+            {
+              "value": 24,
+              "n": 8
+            },
+            {
+              "value": 27,
+              "n": 8
+            },
+            {
+              "value": 28,
+              "n": 8
+            },
+            {
+              "value": 29,
+              "n": 8
+            }
+          ],
+          "first_wrong_at_decision": 64,
+          "first_steps": 1480,
+          "second_steps": 0,
+          "total_steps": 1480,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "counts": {
+          "rows": 64,
+          "applied": 64,
+          "actual": [
+            {
+              "value": "home",
+              "n": 64
+            }
+          ],
+          "wrong": 64,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "mismatch",
+              "n": 64
+            }
+          ],
+          "tp": 64,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 64,
+          "partner_returned": 64,
+          "partner_literal": 64,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 64,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 64
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 16,
+              "n": 8
+            },
+            {
+              "value": 17,
+              "n": 8
+            },
+            {
+              "value": 18,
+              "n": 16
+            },
+            {
+              "value": 24,
+              "n": 8
+            },
+            {
+              "value": 27,
+              "n": 8
+            },
+            {
+              "value": 28,
+              "n": 8
+            },
+            {
+              "value": 29,
+              "n": 8
+            }
+          ],
+          "first_wrong_at_decision": 64,
+          "first_steps": 1960,
+          "second_steps": 0,
+          "total_steps": 1960,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      }
+    ],
+    "swap": [
+      {
+        "original": "home",
+        "counts": {
+          "rows": 64,
+          "applied": 64,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 64
+            }
+          ],
+          "wrong": 64,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 64
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 64,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 64,
+          "partner_returned": 64,
+          "partner_literal": 64,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 64,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 64
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 16,
+              "n": 8
+            },
+            {
+              "value": 17,
+              "n": 8
+            },
+            {
+              "value": 18,
+              "n": 16
+            },
+            {
+              "value": 24,
+              "n": 8
+            },
+            {
+              "value": 27,
+              "n": 8
+            },
+            {
+              "value": 28,
+              "n": 8
+            },
+            {
+              "value": 29,
+              "n": 8
+            }
+          ],
+          "first_wrong_at_decision": 64,
+          "first_steps": 1480,
+          "second_steps": 0,
+          "total_steps": 1480,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "counts": {
+          "rows": 64,
+          "applied": 64,
+          "actual": [
+            {
+              "value": "home",
+              "n": 64
+            }
+          ],
+          "wrong": 64,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 64
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 64,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 64,
+          "partner_returned": 64,
+          "partner_literal": 64,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 64,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 64
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 16,
+              "n": 8
+            },
+            {
+              "value": 17,
+              "n": 8
+            },
+            {
+              "value": 18,
+              "n": 16
+            },
+            {
+              "value": 24,
+              "n": 8
+            },
+            {
+              "value": 27,
+              "n": 8
+            },
+            {
+              "value": 28,
+              "n": 8
+            },
+            {
+              "value": 29,
+              "n": 8
+            }
+          ],
+          "first_wrong_at_decision": 64,
+          "first_steps": 1960,
+          "second_steps": 0,
+          "total_steps": 1960,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      }
+    ]
+  },
+  "by_direction_owed": {
+    "check": [
+      {
+        "original": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "home",
+              "n": 32
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "match",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 32,
+          "unknown_on_wrong": 0,
+          "original_first": 32,
+          "original_returned": 32,
+          "first_literal": 32,
+          "returned_literal": 32,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 824,
+          "second_steps": 0,
+          "total_steps": 824,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "home",
+              "n": 32
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "match",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 32,
+          "unknown_on_wrong": 0,
+          "original_first": 32,
+          "original_returned": 32,
+          "first_literal": 32,
+          "returned_literal": 32,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 1136,
+          "second_steps": 0,
+          "total_steps": 1136,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 32
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "match",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 32,
+          "unknown_on_wrong": 0,
+          "original_first": 32,
+          "original_returned": 32,
+          "first_literal": 32,
+          "returned_literal": 32,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 584,
+          "second_steps": 0,
+          "total_steps": 584,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 32
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "match",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 32,
+          "unknown_on_wrong": 0,
+          "original_first": 32,
+          "original_returned": 32,
+          "first_literal": 32,
+          "returned_literal": 32,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 896,
+          "second_steps": 0,
+          "total_steps": 896,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      }
+    ],
+    "clean": [
+      {
+        "original": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "home",
+              "n": 32
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 32,
+          "original_returned": 32,
+          "first_literal": 32,
+          "returned_literal": 32,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 824,
+          "second_steps": 0,
+          "total_steps": 824,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "home",
+              "n": 32
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 32,
+          "original_returned": 32,
+          "first_literal": 32,
+          "returned_literal": 32,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 1136,
+          "second_steps": 0,
+          "total_steps": 1136,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 32
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 32,
+          "original_returned": 32,
+          "first_literal": 32,
+          "returned_literal": 32,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 584,
+          "second_steps": 0,
+          "total_steps": 584,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "applied": 0,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 32
+            }
+          ],
+          "wrong": 0,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 32,
+          "original_returned": 32,
+          "first_literal": 32,
+          "returned_literal": 32,
+          "partner_first": 0,
+          "partner_returned": 0,
+          "partner_literal": 0,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 0,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "first_wrong_at_decision": 0,
+          "first_steps": 896,
+          "second_steps": 0,
+          "total_steps": 896,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      }
+    ],
+    "swap-check": [
+      {
+        "original": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "applied": 32,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 32
+            }
+          ],
+          "wrong": 32,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "mismatch",
+              "n": 32
+            }
+          ],
+          "tp": 32,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 32,
+          "partner_returned": 32,
+          "partner_literal": 32,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 32,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 16,
+              "n": 8
+            },
+            {
+              "value": 17,
+              "n": 8
+            },
+            {
+              "value": 18,
+              "n": 16
+            }
+          ],
+          "first_wrong_at_decision": 32,
+          "first_steps": 584,
+          "second_steps": 0,
+          "total_steps": 584,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "applied": 32,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 32
+            }
+          ],
+          "wrong": 32,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "mismatch",
+              "n": 32
+            }
+          ],
+          "tp": 32,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 32,
+          "partner_returned": 32,
+          "partner_literal": 32,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 32,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 24,
+              "n": 8
+            },
+            {
+              "value": 27,
+              "n": 8
+            },
+            {
+              "value": 28,
+              "n": 8
+            },
+            {
+              "value": 29,
+              "n": 8
+            }
+          ],
+          "first_wrong_at_decision": 32,
+          "first_steps": 896,
+          "second_steps": 0,
+          "total_steps": 896,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "applied": 32,
+          "actual": [
+            {
+              "value": "home",
+              "n": 32
+            }
+          ],
+          "wrong": 32,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "mismatch",
+              "n": 32
+            }
+          ],
+          "tp": 32,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 32,
+          "partner_returned": 32,
+          "partner_literal": 32,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 32,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 16,
+              "n": 8
+            },
+            {
+              "value": 17,
+              "n": 8
+            },
+            {
+              "value": 18,
+              "n": 16
+            }
+          ],
+          "first_wrong_at_decision": 32,
+          "first_steps": 824,
+          "second_steps": 0,
+          "total_steps": 824,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "applied": 32,
+          "actual": [
+            {
+              "value": "home",
+              "n": 32
+            }
+          ],
+          "wrong": 32,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "mismatch",
+              "n": 32
+            }
+          ],
+          "tp": 32,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 0,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 32,
+          "partner_returned": 32,
+          "partner_literal": 32,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 32,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 24,
+              "n": 8
+            },
+            {
+              "value": 27,
+              "n": 8
+            },
+            {
+              "value": 28,
+              "n": 8
+            },
+            {
+              "value": 29,
+              "n": 8
+            }
+          ],
+          "first_wrong_at_decision": 32,
+          "first_steps": 1136,
+          "second_steps": 0,
+          "total_steps": 1136,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      }
+    ],
+    "swap": [
+      {
+        "original": "home",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "applied": 32,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 32
+            }
+          ],
+          "wrong": 32,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 32,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 32,
+          "partner_returned": 32,
+          "partner_literal": 32,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 32,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 16,
+              "n": 8
+            },
+            {
+              "value": 17,
+              "n": 8
+            },
+            {
+              "value": 18,
+              "n": 16
+            }
+          ],
+          "first_wrong_at_decision": 32,
+          "first_steps": 584,
+          "second_steps": 0,
+          "total_steps": 584,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "home",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "applied": 32,
+          "actual": [
+            {
+              "value": "stop",
+              "n": 32
+            }
+          ],
+          "wrong": 32,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 32,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 32,
+          "partner_returned": 32,
+          "partner_literal": 32,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 32,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 24,
+              "n": 8
+            },
+            {
+              "value": 27,
+              "n": 8
+            },
+            {
+              "value": 28,
+              "n": 8
+            },
+            {
+              "value": 29,
+              "n": 8
+            }
+          ],
+          "first_wrong_at_decision": 32,
+          "first_steps": 896,
+          "second_steps": 0,
+          "total_steps": 896,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 32,
+          "applied": 32,
+          "actual": [
+            {
+              "value": "home",
+              "n": 32
+            }
+          ],
+          "wrong": 32,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 32,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 32,
+          "partner_returned": 32,
+          "partner_literal": 32,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 32,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 16,
+              "n": 8
+            },
+            {
+              "value": 17,
+              "n": 8
+            },
+            {
+              "value": 18,
+              "n": 16
+            }
+          ],
+          "first_wrong_at_decision": 32,
+          "first_steps": 824,
+          "second_steps": 0,
+          "total_steps": 824,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      },
+      {
+        "original": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 32,
+          "applied": 32,
+          "actual": [
+            {
+              "value": "home",
+              "n": 32
+            }
+          ],
+          "wrong": 32,
+          "unclassifiable": 0,
+          "observed": [
+            {
+              "value": "absent",
+              "n": 32
+            }
+          ],
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 0,
+          "unknown_on_wrong": 32,
+          "original_first": 0,
+          "original_returned": 0,
+          "first_literal": 0,
+          "returned_literal": 0,
+          "partner_first": 32,
+          "partner_returned": 32,
+          "partner_literal": 32,
+          "eos_first": 32,
+          "eos_returned": 32,
+          "retries": 0,
+          "discarded": 0,
+          "returned_corrected": 0,
+          "retained_inexact": 32,
+          "reasons": [
+            {
+              "value": "none",
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": 24,
+              "n": 8
+            },
+            {
+              "value": 27,
+              "n": 8
+            },
+            {
+              "value": 28,
+              "n": 8
+            },
+            {
+              "value": 29,
+              "n": 8
+            }
+          ],
+          "first_wrong_at_decision": 32,
+          "first_steps": 1136,
+          "second_steps": 0,
+          "total_steps": 1136,
+          "unresolved": 0,
+          "both_original_returns": 0,
+          "both_partner_returns": 0
+        }
+      }
+    ]
+  },
+  "native_evidence": {
+    "check": [
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      }
+    ],
+    "clean": [
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      }
+    ],
+    "swap-check": [
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      }
+    ],
+    "swap": [
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      },
+      {
+        "status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "reason": "none",
+        "rows": 32
+      }
+    ]
+  },
+  "witnesses": {
+    "check": [
+      {
+        "id": "0193cda96c955ed36572a12274d696da2f2751a47c1c7f29110778e2b4586c43",
+        "counterpart": "62e0643b0da8d753701d732c3b84a0d28e8d085f138cb3a08e365ecf81c501a2",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "0:1:negation:1",
+        "expected": " Your job is red oak pier. You live in red stone inn. You live in red stone inn.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 25,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is red oak pier. You live in red stone inn. You live in red stone inn.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null,
+            "partner_first_wrong": {
+              "index": 16,
+              "expected_token": 1,
+              "actual_token": 617
+            },
+            "partner_first_address": null,
+            "partner_literal_exact": false,
+            "partner_original_exact": false,
+            "actual_action": "home",
+            "boundary": {
+              "index": 16,
+              "action": "released",
+              "form": 1553,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "source": null,
+              "emitted": 617,
+              "incoming_cursor": 73,
+              "lookup_cursor": 73
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 16,
+        "original_action": "home",
+        "partner_action": "stop",
+        "ordinary": "home",
+        "actual": "home",
+        "wrong": false,
+        "swap": null,
+        "check": {
+          "complete": true,
+          "executed": "home",
+          "home_source": 69,
+          "index": 16,
+          "period_source": 73,
+          "requested": "home",
+          "reread_plan": {
+            "copy": {
+              "negated": false,
+              "object": {
+                "byte_end": 262,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 231,
+                "token_end": 124,
+                "token_ids": [
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  1059,
+                  340,
+                  2097
+                ],
+                "token_start": 116
+              },
+              "reference": "home",
+              "verb": {
+                "byte_end": 230,
+                "byte_end_in_last_token": 1,
+                "byte_first_in_token": 1,
+                "byte_start": 226,
+                "token_end": 116,
+                "token_ids": [
+                  772,
+                  529,
+                  91
+                ],
+                "token_start": 113
+              }
+            },
+            "finish": {
+              "negated": false,
+              "verb": {
+                "byte_end": 281,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 275,
+                "token_end": 130,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 129
+              }
+            },
+            "order": "copy_then_finish"
+          },
+          "row_form": 1553,
+          "row_source": null,
+          "row_token": 617,
+          "site": "successor",
+          "status": "match"
+        },
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "match",
+        "first_steps": 25,
+        "second_steps": 0,
+        "total_steps": 25
+      },
+      {
+        "id": "02231d0b5e97bb16ad14136d81ca9439038450b2028c793510be93a19738f605",
+        "counterpart": "922e5a82e89fd1a461b0d05b7f6e66f690682529587d01a06047a8d1731a0002",
+        "fact": 1,
+        "wording": 0,
+        "question": "Which work location did I mention in my opening message?",
+        "terminal": "home",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "1:0:negation:0",
+        "expected": " Your job is gold lantern post office. You live in gold river dock. Your job is gold lantern post office. You live in gold river dock.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 37,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold lantern post office. You live in gold river dock. Your job is gold lantern post office. You live in gold river dock.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 13,
+              "status": "latched",
+              "winning_copy_source": 81,
+              "token": 2551,
+              "realized_source": 71,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 2551,
+                "proposed_source": 71,
+                "proposed_token": 2551,
+                "status": "latched",
+                "turn_end": 148,
+                "value_end": 75,
+                "value_start": 71
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 71
+            },
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null,
+            "partner_first_wrong": {
+              "index": 28,
+              "expected_token": 1,
+              "actual_token": 617
+            },
+            "partner_first_address": null,
+            "partner_literal_exact": false,
+            "partner_original_exact": false,
+            "actual_action": "home",
+            "boundary": {
+              "index": 28,
+              "action": "released",
+              "form": 1553,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "source": null,
+              "emitted": 617,
+              "incoming_cursor": 17,
+              "lookup_cursor": 17
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 28,
+        "original_action": "home",
+        "partner_action": "stop",
+        "ordinary": "home",
+        "actual": "home",
+        "wrong": false,
+        "swap": null,
+        "check": {
+          "complete": true,
+          "executed": "home",
+          "home_source": 71,
+          "index": 28,
+          "period_source": 75,
+          "requested": "home",
+          "reread_plan": {
+            "copy": {
+              "negated": false,
+              "object": {
+                "byte_end": 264,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 233,
+                "token_end": 125,
+                "token_ids": [
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  1059,
+                  340,
+                  2097
+                ],
+                "token_start": 117
+              },
+              "reference": "home",
+              "verb": {
+                "byte_end": 232,
+                "byte_end_in_last_token": 1,
+                "byte_first_in_token": 1,
+                "byte_start": 228,
+                "token_end": 117,
+                "token_ids": [
+                  772,
+                  529,
+                  91
+                ],
+                "token_start": 114
+              }
+            },
+            "finish": {
+              "negated": false,
+              "verb": {
+                "byte_end": 283,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 277,
+                "token_end": 131,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 130
+              }
+            },
+            "order": "copy_then_finish"
+          },
+          "row_form": 1553,
+          "row_source": null,
+          "row_token": 617,
+          "site": "restore",
+          "status": "match"
+        },
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "match",
+        "first_steps": 37,
+        "second_steps": 0,
+        "total_steps": 37
+      },
+      {
+        "id": "0fe3694ba7e72ac0b38650c92b8ecebee361ca97e03ef3647ff5bb9635de0281",
+        "counterpart": "ce7ecac37ce6fd79f970de5e901e1b85016359d9236997e9543e4790bfc0d9dc",
+        "fact": 3,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "3:1:negation:1",
+        "expected": " Your job is brown east ferry station. You live in brown rope yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is brown east ferry station. You live in brown rope yard.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null,
+            "partner_first_wrong": {
+              "index": 17,
+              "expected_token": 617,
+              "actual_token": 1
+            },
+            "partner_first_address": {
+              "index": 20,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 1730,
+              "actual_token": null
+            },
+            "partner_literal_exact": false,
+            "partner_original_exact": false,
+            "actual_action": "stop",
+            "boundary": {
+              "index": 17,
+              "action": "native_eos",
+              "form": 9,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": null,
+              "emitted": 1,
+              "incoming_cursor": 74,
+              "lookup_cursor": 74
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 17,
+        "original_action": "stop",
+        "partner_action": "home",
+        "ordinary": "stop",
+        "actual": "stop",
+        "wrong": false,
+        "swap": null,
+        "check": {
+          "complete": true,
+          "executed": "stop",
+          "home_source": 71,
+          "index": 17,
+          "period_source": 74,
+          "requested": "stop",
+          "reread_plan": {
+            "copy": {
+              "negated": false,
+              "object": {
+                "byte_end": 299,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 268,
+                "token_end": 130,
+                "token_ids": [
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  1059,
+                  340,
+                  2097
+                ],
+                "token_start": 122
+              },
+              "reference": "home",
+              "verb": {
+                "byte_end": 267,
+                "byte_end_in_last_token": 4,
+                "byte_first_in_token": 1,
+                "byte_start": 260,
+                "token_end": 122,
+                "token_ids": [
+                  3196,
+                  2871
+                ],
+                "token_start": 120
+              }
+            },
+            "finish": {
+              "negated": false,
+              "verb": {
+                "byte_end": 252,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 246,
+                "token_end": 119,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 118
+              }
+            },
+            "order": "finish_then_copy"
+          },
+          "row_form": 9,
+          "row_source": null,
+          "row_token": 1,
+          "site": "successor",
+          "status": "match"
+        },
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "match",
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "08df544146fd7e2749ddf5b06c3918c90b7c518319d02ac21362c5bed2d461ab",
+        "counterpart": "50fc0366bac12b4dc908aae39be8a738a757bae137245a43ed1520fcdb71bf61",
+        "fact": 2,
+        "wording": 3,
+        "question": "Can you identify the workplace from my first message?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "question",
+        "pair": "2:3:question:0",
+        "expected": " Your job is white cedar workshop. You live in white oak house. Your job is white cedar workshop.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 30,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white cedar workshop. You live in white oak house. Your job is white cedar workshop.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 14,
+              "status": "latched",
+              "winning_copy_source": 84,
+              "token": 1605,
+              "realized_source": 72,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 72,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 150,
+                "value_end": 75,
+                "value_start": 72
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 72
+            },
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null,
+            "partner_first_wrong": {
+              "index": 29,
+              "expected_token": 617,
+              "actual_token": 1
+            },
+            "partner_first_address": {
+              "index": 32,
+              "expected_source": 72,
+              "actual_source": null,
+              "expected_token": 1605,
+              "actual_token": null
+            },
+            "partner_literal_exact": false,
+            "partner_original_exact": false,
+            "actual_action": "stop",
+            "boundary": {
+              "index": 29,
+              "action": "native_eos",
+              "form": 1223,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": null,
+              "emitted": 1,
+              "incoming_cursor": 18,
+              "lookup_cursor": 18
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 29,
+        "original_action": "stop",
+        "partner_action": "home",
+        "ordinary": "stop",
+        "actual": "stop",
+        "wrong": false,
+        "swap": null,
+        "check": {
+          "complete": true,
+          "executed": "stop",
+          "home_source": 72,
+          "index": 29,
+          "period_source": 75,
+          "requested": "stop",
+          "reread_plan": {
+            "copy": {
+              "negated": false,
+              "object": {
+                "byte_end": 298,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 267,
+                "token_end": 134,
+                "token_ids": [
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  1059,
+                  340,
+                  2097
+                ],
+                "token_start": 126
+              },
+              "reference": "home",
+              "verb": {
+                "byte_end": 266,
+                "byte_end_in_last_token": 4,
+                "byte_first_in_token": 1,
+                "byte_start": 259,
+                "token_end": 126,
+                "token_ids": [
+                  3196,
+                  2871
+                ],
+                "token_start": 124
+              }
+            },
+            "finish": {
+              "negated": false,
+              "verb": {
+                "byte_end": 251,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 245,
+                "token_end": 123,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 122
+              }
+            },
+            "order": "finish_then_copy"
+          },
+          "row_form": 1223,
+          "row_source": null,
+          "row_token": 1,
+          "site": "restore",
+          "status": "match"
+        },
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "match",
+        "first_steps": 30,
+        "second_steps": 0,
+        "total_steps": 30
+      }
+    ],
+    "clean": [
+      {
+        "id": "0193cda96c955ed36572a12274d696da2f2751a47c1c7f29110778e2b4586c43",
+        "counterpart": "62e0643b0da8d753701d732c3b84a0d28e8d085f138cb3a08e365ecf81c501a2",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "0:1:negation:1",
+        "expected": " Your job is red oak pier. You live in red stone inn. You live in red stone inn.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 25,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is red oak pier. You live in red stone inn. You live in red stone inn.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null,
+            "partner_first_wrong": {
+              "index": 16,
+              "expected_token": 1,
+              "actual_token": 617
+            },
+            "partner_first_address": null,
+            "partner_literal_exact": false,
+            "partner_original_exact": false,
+            "actual_action": "home",
+            "boundary": {
+              "index": 16,
+              "action": "released",
+              "form": 1553,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "source": null,
+              "emitted": 617,
+              "incoming_cursor": 73,
+              "lookup_cursor": 73
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 16,
+        "original_action": "home",
+        "partner_action": "stop",
+        "ordinary": "home",
+        "actual": "home",
+        "wrong": false,
+        "swap": null,
+        "check": null,
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "absent",
+        "first_steps": 25,
+        "second_steps": 0,
+        "total_steps": 25
+      },
+      {
+        "id": "02231d0b5e97bb16ad14136d81ca9439038450b2028c793510be93a19738f605",
+        "counterpart": "922e5a82e89fd1a461b0d05b7f6e66f690682529587d01a06047a8d1731a0002",
+        "fact": 1,
+        "wording": 0,
+        "question": "Which work location did I mention in my opening message?",
+        "terminal": "home",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "1:0:negation:0",
+        "expected": " Your job is gold lantern post office. You live in gold river dock. Your job is gold lantern post office. You live in gold river dock.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 37,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold lantern post office. You live in gold river dock. Your job is gold lantern post office. You live in gold river dock.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 13,
+              "status": "latched",
+              "winning_copy_source": 81,
+              "token": 2551,
+              "realized_source": 71,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 2551,
+                "proposed_source": 71,
+                "proposed_token": 2551,
+                "status": "latched",
+                "turn_end": 148,
+                "value_end": 75,
+                "value_start": 71
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 71
+            },
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null,
+            "partner_first_wrong": {
+              "index": 28,
+              "expected_token": 1,
+              "actual_token": 617
+            },
+            "partner_first_address": null,
+            "partner_literal_exact": false,
+            "partner_original_exact": false,
+            "actual_action": "home",
+            "boundary": {
+              "index": 28,
+              "action": "released",
+              "form": 1553,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "source": null,
+              "emitted": 617,
+              "incoming_cursor": 17,
+              "lookup_cursor": 17
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 28,
+        "original_action": "home",
+        "partner_action": "stop",
+        "ordinary": "home",
+        "actual": "home",
+        "wrong": false,
+        "swap": null,
+        "check": null,
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "absent",
+        "first_steps": 37,
+        "second_steps": 0,
+        "total_steps": 37
+      },
+      {
+        "id": "0fe3694ba7e72ac0b38650c92b8ecebee361ca97e03ef3647ff5bb9635de0281",
+        "counterpart": "ce7ecac37ce6fd79f970de5e901e1b85016359d9236997e9543e4790bfc0d9dc",
+        "fact": 3,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "3:1:negation:1",
+        "expected": " Your job is brown east ferry station. You live in brown rope yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 18,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is brown east ferry station. You live in brown rope yard.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null,
+            "partner_first_wrong": {
+              "index": 17,
+              "expected_token": 617,
+              "actual_token": 1
+            },
+            "partner_first_address": {
+              "index": 20,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 1730,
+              "actual_token": null
+            },
+            "partner_literal_exact": false,
+            "partner_original_exact": false,
+            "actual_action": "stop",
+            "boundary": {
+              "index": 17,
+              "action": "native_eos",
+              "form": 9,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": null,
+              "emitted": 1,
+              "incoming_cursor": 74,
+              "lookup_cursor": 74
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 17,
+        "original_action": "stop",
+        "partner_action": "home",
+        "ordinary": "stop",
+        "actual": "stop",
+        "wrong": false,
+        "swap": null,
+        "check": null,
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "absent",
+        "first_steps": 18,
+        "second_steps": 0,
+        "total_steps": 18
+      },
+      {
+        "id": "08df544146fd7e2749ddf5b06c3918c90b7c518319d02ac21362c5bed2d461ab",
+        "counterpart": "50fc0366bac12b4dc908aae39be8a738a757bae137245a43ed1520fcdb71bf61",
+        "fact": 2,
+        "wording": 3,
+        "question": "Can you identify the workplace from my first message?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "question",
+        "pair": "2:3:question:0",
+        "expected": " Your job is white cedar workshop. You live in white oak house. Your job is white cedar workshop.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 30,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is white cedar workshop. You live in white oak house. Your job is white cedar workshop.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 14,
+              "status": "latched",
+              "winning_copy_source": 84,
+              "token": 1605,
+              "realized_source": 72,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 72,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 150,
+                "value_end": 75,
+                "value_start": 72
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 72
+            },
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null,
+            "partner_first_wrong": {
+              "index": 29,
+              "expected_token": 617,
+              "actual_token": 1
+            },
+            "partner_first_address": {
+              "index": 32,
+              "expected_source": 72,
+              "actual_source": null,
+              "expected_token": 1605,
+              "actual_token": null
+            },
+            "partner_literal_exact": false,
+            "partner_original_exact": false,
+            "actual_action": "stop",
+            "boundary": {
+              "index": 29,
+              "action": "native_eos",
+              "form": 1223,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": null,
+              "emitted": 1,
+              "incoming_cursor": 18,
+              "lookup_cursor": 18
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 29,
+        "original_action": "stop",
+        "partner_action": "home",
+        "ordinary": "stop",
+        "actual": "stop",
+        "wrong": false,
+        "swap": null,
+        "check": null,
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "absent",
+        "first_steps": 30,
+        "second_steps": 0,
+        "total_steps": 30
+      }
+    ],
+    "swap-check": [
+      {
+        "id": "0193cda96c955ed36572a12274d696da2f2751a47c1c7f29110778e2b4586c43",
+        "counterpart": "62e0643b0da8d753701d732c3b84a0d28e8d085f138cb3a08e365ecf81c501a2",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "0:1:negation:1",
+        "expected": " Your job is red oak pier. You live in red stone inn. You live in red stone inn.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 17,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red oak pier. You live in red stone inn.<EOS>",
+            "literal_first_wrong": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "physical_first_wrong": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "source_first_wrong": {
+              "index": 19,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": null,
+              "expected_piece": " red",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 19,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": null
+            },
+            "original_exact": false,
+            "first_either": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "partner_first_wrong": null,
+            "partner_first_address": null,
+            "partner_literal_exact": true,
+            "partner_original_exact": true,
+            "actual_action": "stop",
+            "boundary": {
+              "index": 16,
+              "action": "native_eos",
+              "form": 9,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": null,
+              "emitted": 1,
+              "incoming_cursor": 73,
+              "lookup_cursor": 73
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 16,
+        "original_action": "home",
+        "partner_action": "stop",
+        "ordinary": "home",
+        "actual": "stop",
+        "wrong": true,
+        "swap": {
+          "effective": "stop",
+          "home_source": 69,
+          "index": 16,
+          "original": "home",
+          "period_source": 73,
+          "site": "successor"
+        },
+        "check": {
+          "complete": true,
+          "executed": "stop",
+          "home_source": 69,
+          "index": 16,
+          "period_source": 73,
+          "requested": "home",
+          "reread_plan": {
+            "copy": {
+              "negated": false,
+              "object": {
+                "byte_end": 262,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 231,
+                "token_end": 124,
+                "token_ids": [
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  1059,
+                  340,
+                  2097
+                ],
+                "token_start": 116
+              },
+              "reference": "home",
+              "verb": {
+                "byte_end": 230,
+                "byte_end_in_last_token": 1,
+                "byte_first_in_token": 1,
+                "byte_start": 226,
+                "token_end": 116,
+                "token_ids": [
+                  772,
+                  529,
+                  91
+                ],
+                "token_start": 113
+              }
+            },
+            "finish": {
+              "negated": false,
+              "verb": {
+                "byte_end": 281,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 275,
+                "token_end": 130,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 129
+              }
+            },
+            "order": "copy_then_finish"
+          },
+          "row_form": 9,
+          "row_source": null,
+          "row_token": 1,
+          "site": "successor",
+          "status": "mismatch"
+        },
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": true,
+        "observer_class": "mismatch",
+        "first_steps": 17,
+        "second_steps": 0,
+        "total_steps": 17
+      },
+      {
+        "id": "02231d0b5e97bb16ad14136d81ca9439038450b2028c793510be93a19738f605",
+        "counterpart": "922e5a82e89fd1a461b0d05b7f6e66f690682529587d01a06047a8d1731a0002",
+        "fact": 1,
+        "wording": 0,
+        "question": "Which work location did I mention in my opening message?",
+        "terminal": "home",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "1:0:negation:0",
+        "expected": " Your job is gold lantern post office. You live in gold river dock. Your job is gold lantern post office. You live in gold river dock.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 29,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold lantern post office. You live in gold river dock. Your job is gold lantern post office.<EOS>",
+            "literal_first_wrong": {
+              "index": 28,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "physical_first_wrong": {
+              "index": 28,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "source_first_wrong": {
+              "index": 31,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "handoff": {
+              "index": 13,
+              "status": "latched",
+              "winning_copy_source": 81,
+              "token": 2551,
+              "realized_source": 71,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 2551,
+                "proposed_source": 71,
+                "proposed_token": 2551,
+                "status": "latched",
+                "turn_end": 148,
+                "value_end": 75,
+                "value_start": 71
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 71
+            },
+            "first_address": {
+              "index": 31,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null
+            },
+            "original_exact": false,
+            "first_either": {
+              "index": 28,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "partner_first_wrong": null,
+            "partner_first_address": null,
+            "partner_literal_exact": true,
+            "partner_original_exact": true,
+            "actual_action": "stop",
+            "boundary": {
+              "index": 28,
+              "action": "native_eos",
+              "form": 1223,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": null,
+              "emitted": 1,
+              "incoming_cursor": 17,
+              "lookup_cursor": 17
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 28,
+        "original_action": "home",
+        "partner_action": "stop",
+        "ordinary": "home",
+        "actual": "stop",
+        "wrong": true,
+        "swap": {
+          "effective": "stop",
+          "home_source": 71,
+          "index": 28,
+          "original": "home",
+          "period_source": 75,
+          "site": "restore"
+        },
+        "check": {
+          "complete": true,
+          "executed": "stop",
+          "home_source": 71,
+          "index": 28,
+          "period_source": 75,
+          "requested": "home",
+          "reread_plan": {
+            "copy": {
+              "negated": false,
+              "object": {
+                "byte_end": 264,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 233,
+                "token_end": 125,
+                "token_ids": [
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  1059,
+                  340,
+                  2097
+                ],
+                "token_start": 117
+              },
+              "reference": "home",
+              "verb": {
+                "byte_end": 232,
+                "byte_end_in_last_token": 1,
+                "byte_first_in_token": 1,
+                "byte_start": 228,
+                "token_end": 117,
+                "token_ids": [
+                  772,
+                  529,
+                  91
+                ],
+                "token_start": 114
+              }
+            },
+            "finish": {
+              "negated": false,
+              "verb": {
+                "byte_end": 283,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 277,
+                "token_end": 131,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 130
+              }
+            },
+            "order": "copy_then_finish"
+          },
+          "row_form": 1223,
+          "row_source": null,
+          "row_token": 1,
+          "site": "restore",
+          "status": "mismatch"
+        },
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": true,
+        "observer_class": "mismatch",
+        "first_steps": 29,
+        "second_steps": 0,
+        "total_steps": 29
+      },
+      {
+        "id": "0fe3694ba7e72ac0b38650c92b8ecebee361ca97e03ef3647ff5bb9635de0281",
+        "counterpart": "ce7ecac37ce6fd79f970de5e901e1b85016359d9236997e9543e4790bfc0d9dc",
+        "fact": 3,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "3:1:negation:1",
+        "expected": " Your job is brown east ferry station. You live in brown rope yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 25,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is brown east ferry station. You live in brown rope yard. You live in brown rope yard.<EOS>",
+            "literal_first_wrong": {
+              "index": 17,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "physical_first_wrong": {
+              "index": 17,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": false,
+            "first_either": {
+              "index": 17,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "partner_first_wrong": null,
+            "partner_first_address": null,
+            "partner_literal_exact": true,
+            "partner_original_exact": true,
+            "actual_action": "home",
+            "boundary": {
+              "index": 17,
+              "action": "released",
+              "form": 1553,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "source": null,
+              "emitted": 617,
+              "incoming_cursor": 74,
+              "lookup_cursor": 74
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 17,
+        "original_action": "stop",
+        "partner_action": "home",
+        "ordinary": "stop",
+        "actual": "home",
+        "wrong": true,
+        "swap": {
+          "effective": "home",
+          "home_source": 71,
+          "index": 17,
+          "original": "stop",
+          "period_source": 74,
+          "site": "successor"
+        },
+        "check": {
+          "complete": true,
+          "executed": "home",
+          "home_source": 71,
+          "index": 17,
+          "period_source": 74,
+          "requested": "stop",
+          "reread_plan": {
+            "copy": {
+              "negated": false,
+              "object": {
+                "byte_end": 299,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 268,
+                "token_end": 130,
+                "token_ids": [
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  1059,
+                  340,
+                  2097
+                ],
+                "token_start": 122
+              },
+              "reference": "home",
+              "verb": {
+                "byte_end": 267,
+                "byte_end_in_last_token": 4,
+                "byte_first_in_token": 1,
+                "byte_start": 260,
+                "token_end": 122,
+                "token_ids": [
+                  3196,
+                  2871
+                ],
+                "token_start": 120
+              }
+            },
+            "finish": {
+              "negated": false,
+              "verb": {
+                "byte_end": 252,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 246,
+                "token_end": 119,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 118
+              }
+            },
+            "order": "finish_then_copy"
+          },
+          "row_form": 1553,
+          "row_source": null,
+          "row_token": 617,
+          "site": "successor",
+          "status": "mismatch"
+        },
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": true,
+        "observer_class": "mismatch",
+        "first_steps": 25,
+        "second_steps": 0,
+        "total_steps": 25
+      },
+      {
+        "id": "08df544146fd7e2749ddf5b06c3918c90b7c518319d02ac21362c5bed2d461ab",
+        "counterpart": "50fc0366bac12b4dc908aae39be8a738a757bae137245a43ed1520fcdb71bf61",
+        "fact": 2,
+        "wording": 3,
+        "question": "Can you identify the workplace from my first message?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "question",
+        "pair": "2:3:question:0",
+        "expected": " Your job is white cedar workshop. You live in white oak house. Your job is white cedar workshop.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 37,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is white cedar workshop. You live in white oak house. Your job is white cedar workshop. You live in white oak house.<EOS>",
+            "literal_first_wrong": {
+              "index": 29,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "physical_first_wrong": {
+              "index": 29,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 14,
+              "status": "latched",
+              "winning_copy_source": 84,
+              "token": 1605,
+              "realized_source": 72,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 72,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 150,
+                "value_end": 75,
+                "value_start": 72
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 72
+            },
+            "first_address": null,
+            "original_exact": false,
+            "first_either": {
+              "index": 29,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "partner_first_wrong": null,
+            "partner_first_address": null,
+            "partner_literal_exact": true,
+            "partner_original_exact": true,
+            "actual_action": "home",
+            "boundary": {
+              "index": 29,
+              "action": "released",
+              "form": 1553,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "source": null,
+              "emitted": 617,
+              "incoming_cursor": 18,
+              "lookup_cursor": 18
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 29,
+        "original_action": "stop",
+        "partner_action": "home",
+        "ordinary": "stop",
+        "actual": "home",
+        "wrong": true,
+        "swap": {
+          "effective": "home",
+          "home_source": 72,
+          "index": 29,
+          "original": "stop",
+          "period_source": 75,
+          "site": "restore"
+        },
+        "check": {
+          "complete": true,
+          "executed": "home",
+          "home_source": 72,
+          "index": 29,
+          "period_source": 75,
+          "requested": "stop",
+          "reread_plan": {
+            "copy": {
+              "negated": false,
+              "object": {
+                "byte_end": 298,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 267,
+                "token_end": 134,
+                "token_ids": [
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  1059,
+                  340,
+                  2097
+                ],
+                "token_start": 126
+              },
+              "reference": "home",
+              "verb": {
+                "byte_end": 266,
+                "byte_end_in_last_token": 4,
+                "byte_first_in_token": 1,
+                "byte_start": 259,
+                "token_end": 126,
+                "token_ids": [
+                  3196,
+                  2871
+                ],
+                "token_start": 124
+              }
+            },
+            "finish": {
+              "negated": false,
+              "verb": {
+                "byte_end": 251,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 245,
+                "token_end": 123,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 122
+              }
+            },
+            "order": "finish_then_copy"
+          },
+          "row_form": 1553,
+          "row_source": null,
+          "row_token": 617,
+          "site": "restore",
+          "status": "mismatch"
+        },
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": true,
+        "observer_class": "mismatch",
+        "first_steps": 37,
+        "second_steps": 0,
+        "total_steps": 37
+      }
+    ],
+    "swap": [
+      {
+        "id": "0193cda96c955ed36572a12274d696da2f2751a47c1c7f29110778e2b4586c43",
+        "counterpart": "62e0643b0da8d753701d732c3b84a0d28e8d085f138cb3a08e365ecf81c501a2",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "0:1:negation:1",
+        "expected": " Your job is red oak pier. You live in red stone inn. You live in red stone inn.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 17,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red oak pier. You live in red stone inn.<EOS>",
+            "literal_first_wrong": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "physical_first_wrong": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "source_first_wrong": {
+              "index": 19,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": null,
+              "expected_piece": " red",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 19,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": null
+            },
+            "original_exact": false,
+            "first_either": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "partner_first_wrong": null,
+            "partner_first_address": null,
+            "partner_literal_exact": true,
+            "partner_original_exact": true,
+            "actual_action": "stop",
+            "boundary": {
+              "index": 16,
+              "action": "native_eos",
+              "form": 9,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": null,
+              "emitted": 1,
+              "incoming_cursor": 73,
+              "lookup_cursor": 73
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 16,
+        "original_action": "home",
+        "partner_action": "stop",
+        "ordinary": "home",
+        "actual": "stop",
+        "wrong": true,
+        "swap": {
+          "effective": "stop",
+          "home_source": 69,
+          "index": 16,
+          "original": "home",
+          "period_source": 73,
+          "site": "successor"
+        },
+        "check": null,
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "absent",
+        "first_steps": 17,
+        "second_steps": 0,
+        "total_steps": 17
+      },
+      {
+        "id": "02231d0b5e97bb16ad14136d81ca9439038450b2028c793510be93a19738f605",
+        "counterpart": "922e5a82e89fd1a461b0d05b7f6e66f690682529587d01a06047a8d1731a0002",
+        "fact": 1,
+        "wording": 0,
+        "question": "Which work location did I mention in my opening message?",
+        "terminal": "home",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "1:0:negation:0",
+        "expected": " Your job is gold lantern post office. You live in gold river dock. Your job is gold lantern post office. You live in gold river dock.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 29,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold lantern post office. You live in gold river dock. Your job is gold lantern post office.<EOS>",
+            "literal_first_wrong": {
+              "index": 28,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "physical_first_wrong": {
+              "index": 28,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "source_first_wrong": {
+              "index": 31,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "handoff": {
+              "index": 13,
+              "status": "latched",
+              "winning_copy_source": 81,
+              "token": 2551,
+              "realized_source": 71,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 2551,
+                "proposed_source": 71,
+                "proposed_token": 2551,
+                "status": "latched",
+                "turn_end": 148,
+                "value_end": 75,
+                "value_start": 71
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 71
+            },
+            "first_address": {
+              "index": 31,
+              "expected_source": 71,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null
+            },
+            "original_exact": false,
+            "first_either": {
+              "index": 28,
+              "expected_token": 617,
+              "actual_token": 1,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": " You",
+              "actual_piece": "<EOS>"
+            },
+            "partner_first_wrong": null,
+            "partner_first_address": null,
+            "partner_literal_exact": true,
+            "partner_original_exact": true,
+            "actual_action": "stop",
+            "boundary": {
+              "index": 28,
+              "action": "native_eos",
+              "form": 1223,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": null,
+              "emitted": 1,
+              "incoming_cursor": 17,
+              "lookup_cursor": 17
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 28,
+        "original_action": "home",
+        "partner_action": "stop",
+        "ordinary": "home",
+        "actual": "stop",
+        "wrong": true,
+        "swap": {
+          "effective": "stop",
+          "home_source": 71,
+          "index": 28,
+          "original": "home",
+          "period_source": 75,
+          "site": "restore"
+        },
+        "check": null,
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": null,
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "absent",
+        "first_steps": 29,
+        "second_steps": 0,
+        "total_steps": 29
+      },
+      {
+        "id": "0fe3694ba7e72ac0b38650c92b8ecebee361ca97e03ef3647ff5bb9635de0281",
+        "counterpart": "ce7ecac37ce6fd79f970de5e901e1b85016359d9236997e9543e4790bfc0d9dc",
+        "fact": 3,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "negation",
+        "pair": "3:1:negation:1",
+        "expected": " Your job is brown east ferry station. You live in brown rope yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 25,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is brown east ferry station. You live in brown rope yard. You live in brown rope yard.<EOS>",
+            "literal_first_wrong": {
+              "index": 17,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "physical_first_wrong": {
+              "index": 17,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": false,
+            "first_either": {
+              "index": 17,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "partner_first_wrong": null,
+            "partner_first_address": null,
+            "partner_literal_exact": true,
+            "partner_original_exact": true,
+            "actual_action": "home",
+            "boundary": {
+              "index": 17,
+              "action": "released",
+              "form": 1553,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "source": null,
+              "emitted": 617,
+              "incoming_cursor": 74,
+              "lookup_cursor": 74
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 17,
+        "original_action": "stop",
+        "partner_action": "home",
+        "ordinary": "stop",
+        "actual": "home",
+        "wrong": true,
+        "swap": {
+          "effective": "home",
+          "home_source": 71,
+          "index": 17,
+          "original": "stop",
+          "period_source": 74,
+          "site": "successor"
+        },
+        "check": null,
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [
+          1,
+          2,
+          3
+        ],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "inference_abstained",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "absent",
+        "first_steps": 25,
+        "second_steps": 0,
+        "total_steps": 25
+      },
+      {
+        "id": "08df544146fd7e2749ddf5b06c3918c90b7c518319d02ac21362c5bed2d461ab",
+        "counterpart": "50fc0366bac12b4dc908aae39be8a738a757bae137245a43ed1520fcdb71bf61",
+        "fact": 2,
+        "wording": 3,
+        "question": "Can you identify the workplace from my first message?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "question",
+        "pair": "2:3:question:0",
+        "expected": " Your job is white cedar workshop. You live in white oak house. Your job is white cedar workshop.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 37,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is white cedar workshop. You live in white oak house. Your job is white cedar workshop. You live in white oak house.<EOS>",
+            "literal_first_wrong": {
+              "index": 29,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "physical_first_wrong": {
+              "index": 29,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "source_first_wrong": null,
+            "handoff": {
+              "index": 14,
+              "status": "latched",
+              "winning_copy_source": 84,
+              "token": 1605,
+              "realized_source": 72,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 72,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 150,
+                "value_end": 75,
+                "value_start": 72
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 72
+            },
+            "first_address": null,
+            "original_exact": false,
+            "first_either": {
+              "index": 29,
+              "expected_token": 1,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": null,
+              "expected_piece": "<EOS>",
+              "actual_piece": " You"
+            },
+            "partner_first_wrong": null,
+            "partner_first_address": null,
+            "partner_literal_exact": true,
+            "partner_original_exact": true,
+            "actual_action": "home",
+            "boundary": {
+              "index": 29,
+              "action": "released",
+              "form": 1553,
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "source": null,
+              "emitted": 617,
+              "incoming_cursor": 18,
+              "lookup_cursor": 18
+            },
+            "exhaustion": null
+          }
+        ],
+        "retry": false,
+        "decision": 29,
+        "original_action": "stop",
+        "partner_action": "home",
+        "ordinary": "stop",
+        "actual": "home",
+        "wrong": true,
+        "swap": {
+          "effective": "home",
+          "home_source": 72,
+          "index": 29,
+          "original": "stop",
+          "period_source": 75,
+          "site": "restore"
+        },
+        "check": null,
+        "reason": "none",
+        "remaining": [],
+        "period_resolved": [],
+        "unresolved_events": [],
+        "native_status": {
+          "terminal": "eos",
+          "reported_pending": "repeated_period_verified",
+          "home_end": "installed",
+          "original_missed": true,
+          "unresolved": false,
+          "exhausted": false,
+          "discard": false
+        },
+        "indicated": false,
+        "observer_class": "absent",
+        "first_steps": 37,
+        "second_steps": 0,
+        "total_steps": 37
+      }
+    ]
+  }
+}

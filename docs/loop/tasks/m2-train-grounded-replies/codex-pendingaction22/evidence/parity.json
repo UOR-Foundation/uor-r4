@@ -1,0 +1,60 @@
+[
+  {
+    "arm": "none",
+    "n": 512,
+    "matched_first_prefix": [
+      {
+        "value": true,
+        "n": 512
+      }
+    ],
+    "inactive_full": [],
+    "inferred_control": null
+  },
+  {
+    "arm": "job",
+    "n": 512,
+    "matched_first_prefix": [
+      {
+        "value": true,
+        "n": 512
+      }
+    ],
+    "inactive_full": [],
+    "inferred_control": null
+  },
+  {
+    "arm": "inferred",
+    "n": 512,
+    "matched_first_prefix": [
+      {
+        "value": true,
+        "n": 512
+      }
+    ],
+    "inactive_full": [],
+    "inferred_control": [
+      {
+        "value": [
+          null,
+          true
+        ],
+        "n": 256
+      },
+      {
+        "value": [
+          false,
+          true
+        ],
+        "n": 128
+      },
+      {
+        "value": [
+          true,
+          true
+        ],
+        "n": 128
+      }
+    ]
+  }
+]

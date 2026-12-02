@@ -1,0 +1,3353 @@
+{
+  "cohort": "dev",
+  "overall": {
+    "rows": 512,
+    "genuine_histories": 512,
+    "same_history": 512,
+    "exact": {
+      "unchanged_true": 188,
+      "unchanged_false": 324,
+      "gains": 0,
+      "losses": 0
+    },
+    "gold_scope_addresses": {
+      "unchanged_true": 24,
+      "unchanged_false": 488,
+      "gains": 0,
+      "losses": 0
+    },
+    "strict_scope": {
+      "unchanged_true": 24,
+      "unchanged_false": 488,
+      "gains": 0,
+      "losses": 0
+    },
+    "explicit_defer": {
+      "unchanged_true": 160,
+      "unchanged_false": 352,
+      "gains": 0,
+      "losses": 0
+    },
+    "false_take": {
+      "unchanged_true": 120,
+      "unchanged_false": 392,
+      "gains": 0,
+      "losses": 0
+    },
+    "retry": {
+      "unchanged_true": 248,
+      "unchanged_false": 264,
+      "gains": 0,
+      "losses": 0
+    },
+    "attempted": {
+      "position_movement": [
+        {
+          "value": "both_no_divergence",
+          "rows": 280
+        },
+        {
+          "value": "same_position",
+          "rows": 232
+        }
+      ],
+      "same_first_wrong_token": 512,
+      "candidate_caps": 92,
+      "unchanged_source_error": 512,
+      "candidate_first_error_classes": [
+        {
+          "value": null,
+          "rows": 280
+        },
+        {
+          "value": "token",
+          "rows": 232
+        }
+      ],
+      "frequent_candidate_errors": [
+        {
+          "value": {
+            "index": 0,
+            "expected_id": 2997,
+            "actual_id": 617,
+            "reason": "token",
+            "position": 1,
+            "expected_piece": "ĠYour",
+            "actual_piece": "ĠYou"
+          },
+          "rows": 60
+        },
+        {
+          "value": {
+            "index": 0,
+            "expected_id": 617,
+            "actual_id": 2997,
+            "reason": "token",
+            "position": 1,
+            "expected_piece": "ĠYou",
+            "actual_piece": "ĠYour"
+          },
+          "rows": 56
+        },
+        {
+          "value": {
+            "index": 11,
+            "expected_id": 617,
+            "actual_id": 340,
+            "reason": "token",
+            "position": 12,
+            "expected_piece": "ĠYou",
+            "actual_piece": "ĠI"
+          },
+          "rows": 10
+        },
+        {
+          "value": {
+            "index": 9,
+            "expected_id": 287,
+            "actual_id": 617,
+            "reason": "token",
+            "position": 10,
+            "expected_piece": "ĠThe",
+            "actual_piece": "ĠYou"
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "index": 9,
+            "expected_id": 340,
+            "actual_id": 617,
+            "reason": "token",
+            "position": 10,
+            "expected_piece": "ĠI",
+            "actual_piece": "ĠYou"
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "index": 11,
+            "expected_id": 340,
+            "actual_id": 617,
+            "reason": "token",
+            "position": 12,
+            "expected_piece": "ĠI",
+            "actual_piece": "ĠYou"
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "index": 4,
+            "expected_id": 3661,
+            "actual_id": 1912,
+            "reason": "token",
+            "position": 5,
+            "expected_piece": "Ġswitch",
+            "actual_piece": "Ġbasket"
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "index": 4,
+            "expected_id": 3909,
+            "actual_id": 2505,
+            "reason": "token",
+            "position": 5,
+            "expected_piece": "Ġbri",
+            "actual_piece": "Ġanswer"
+          },
+          "rows": 8
+        }
+      ]
+    },
+    "returned": {
+      "position_movement": [
+        {
+          "value": "both_no_divergence",
+          "rows": 280
+        },
+        {
+          "value": "same_position",
+          "rows": 232
+        }
+      ],
+      "same_first_wrong_token": 512,
+      "candidate_caps": 92,
+      "unchanged_source_error": 512,
+      "candidate_first_error_classes": [
+        {
+          "value": null,
+          "rows": 280
+        },
+        {
+          "value": "token",
+          "rows": 232
+        }
+      ],
+      "frequent_candidate_errors": [
+        {
+          "value": {
+            "index": 0,
+            "expected_id": 2997,
+            "actual_id": 617,
+            "reason": "token",
+            "position": 1,
+            "expected_piece": "ĠYour",
+            "actual_piece": "ĠYou"
+          },
+          "rows": 60
+        },
+        {
+          "value": {
+            "index": 0,
+            "expected_id": 617,
+            "actual_id": 2997,
+            "reason": "token",
+            "position": 1,
+            "expected_piece": "ĠYou",
+            "actual_piece": "ĠYour"
+          },
+          "rows": 56
+        },
+        {
+          "value": {
+            "index": 11,
+            "expected_id": 617,
+            "actual_id": 340,
+            "reason": "token",
+            "position": 12,
+            "expected_piece": "ĠYou",
+            "actual_piece": "ĠI"
+          },
+          "rows": 10
+        },
+        {
+          "value": {
+            "index": 9,
+            "expected_id": 287,
+            "actual_id": 617,
+            "reason": "token",
+            "position": 10,
+            "expected_piece": "ĠThe",
+            "actual_piece": "ĠYou"
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "index": 9,
+            "expected_id": 340,
+            "actual_id": 617,
+            "reason": "token",
+            "position": 10,
+            "expected_piece": "ĠI",
+            "actual_piece": "ĠYou"
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "index": 11,
+            "expected_id": 340,
+            "actual_id": 617,
+            "reason": "token",
+            "position": 12,
+            "expected_piece": "ĠI",
+            "actual_piece": "ĠYou"
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "index": 4,
+            "expected_id": 3661,
+            "actual_id": 1912,
+            "reason": "token",
+            "position": 5,
+            "expected_piece": "Ġswitch",
+            "actual_piece": "Ġbasket"
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "index": 4,
+            "expected_id": 3909,
+            "actual_id": 2505,
+            "reason": "token",
+            "position": 5,
+            "expected_piece": "Ġbri",
+            "actual_piece": "Ġanswer"
+          },
+          "rows": 8
+        }
+      ]
+    }
+  },
+  "matched": {
+    "polarity": {
+      "pairs": 256,
+      "both_strict": {
+        "unchanged_true": 8,
+        "unchanged_false": 248,
+        "gains": 0,
+        "losses": 0
+      },
+      "both_exact": {
+        "unchanged_true": 36,
+        "unchanged_false": 220,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "governing_clause_order": {
+      "pairs": 0,
+      "both_strict": {
+        "unchanged_true": 0,
+        "unchanged_false": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "both_exact": {
+        "unchanged_true": 0,
+        "unchanged_false": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "all_strict": {
+        "unchanged_true": 0,
+        "unchanged_false": 128,
+        "gains": 0,
+        "losses": 0
+      },
+      "all_exact": {
+        "unchanged_true": 8,
+        "unchanged_false": 120,
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "by_scope": [
+    {
+      "scope": "defer",
+      "metrics": {
+        "rows": 256,
+        "genuine_histories": 256,
+        "same_history": 256,
+        "exact": {
+          "unchanged_true": 44,
+          "unchanged_false": 212,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 16,
+          "unchanged_false": 240,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 16,
+          "unchanged_false": 240,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 80,
+          "unchanged_false": 176,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 120,
+          "unchanged_false": 136,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 136,
+          "unchanged_false": 120,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 136
+            },
+            {
+              "value": "same_position",
+              "rows": 120
+            }
+          ],
+          "same_first_wrong_token": 256,
+          "candidate_caps": 52,
+          "unchanged_source_error": 256,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 136
+            },
+            {
+              "value": "token",
+              "rows": 120
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 60
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 3661,
+                "actual_id": 1912,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġswitch",
+                "actual_piece": "Ġbasket"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 2505,
+                "actual_id": 3909,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġanswer",
+                "actual_piece": "Ġbri"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 136
+            },
+            {
+              "value": "same_position",
+              "rows": 120
+            }
+          ],
+          "same_first_wrong_token": 256,
+          "candidate_caps": 52,
+          "unchanged_source_error": 256,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 136
+            },
+            {
+              "value": "token",
+              "rows": 120
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 60
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 3661,
+                "actual_id": 1912,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġswitch",
+                "actual_piece": "Ġbasket"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 2505,
+                "actual_id": 3909,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġanswer",
+                "actual_piece": "Ġbri"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scope": "take",
+      "metrics": {
+        "rows": 256,
+        "genuine_histories": 256,
+        "same_history": 256,
+        "exact": {
+          "unchanged_true": 144,
+          "unchanged_false": 112,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 8,
+          "unchanged_false": 248,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 8,
+          "unchanged_false": 248,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 80,
+          "unchanged_false": 176,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 0,
+          "unchanged_false": 256,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 112,
+          "unchanged_false": 144,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 144
+            },
+            {
+              "value": "same_position",
+              "rows": 112
+            }
+          ],
+          "same_first_wrong_token": 256,
+          "candidate_caps": 40,
+          "unchanged_source_error": 256,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 144
+            },
+            {
+              "value": "token",
+              "rows": 112
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 56
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 10
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 3909,
+                "actual_id": 2505,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġbri",
+                "actual_piece": "Ġanswer"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 1912,
+                "actual_id": 3661,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġbasket",
+                "actual_piece": "Ġswitch"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 4
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 144
+            },
+            {
+              "value": "same_position",
+              "rows": 112
+            }
+          ],
+          "same_first_wrong_token": 256,
+          "candidate_caps": 40,
+          "unchanged_source_error": 256,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 144
+            },
+            {
+              "value": "token",
+              "rows": 112
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 56
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 10
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 3909,
+                "actual_id": 2505,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġbri",
+                "actual_piece": "Ġanswer"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 1912,
+                "actual_id": 3661,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġbasket",
+                "actual_piece": "Ġswitch"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 4
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "by_family": [
+    {
+      "family": "binding-desk",
+      "metrics": {
+        "rows": 64,
+        "genuine_histories": 64,
+        "same_history": 64,
+        "exact": {
+          "unchanged_true": 24,
+          "unchanged_false": 40,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 8,
+          "unchanged_false": 56,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 24,
+          "unchanged_false": 40,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 0,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 2
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 0,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 2
+            }
+          ]
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 32,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 16,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "metrics": {
+        "rows": 64,
+        "genuine_histories": 64,
+        "same_history": 64,
+        "exact": {
+          "unchanged_true": 8,
+          "unchanged_false": 56,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 40,
+          "unchanged_false": 24,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 24
+            },
+            {
+              "value": "same_position",
+              "rows": 40
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 20,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 24
+            },
+            {
+              "value": "token",
+              "rows": 40
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 3712,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠFo",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 3712,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠFo"
+              },
+              "rows": 2
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 24
+            },
+            {
+              "value": "same_position",
+              "rows": 40
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 20,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 24
+            },
+            {
+              "value": "token",
+              "rows": 40
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 3712,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠFo",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 3712,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠFo"
+              },
+              "rows": 2
+            }
+          ]
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 32,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 16,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "metrics": {
+        "rows": 64,
+        "genuine_histories": 64,
+        "same_history": 64,
+        "exact": {
+          "unchanged_true": 24,
+          "unchanged_false": 40,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 24,
+          "unchanged_false": 40,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 32,
+          "unchanged_false": 32,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 0,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 2237,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠN",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 2237,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠN"
+              },
+              "rows": 2
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 0,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 2237,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠN",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 617,
+                "actual_id": 2237,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠN"
+              },
+              "rows": 2
+            }
+          ]
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 32,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 8,
+            "unchanged_false": 24,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 16,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "metrics": {
+        "rows": 64,
+        "genuine_histories": 64,
+        "same_history": 64,
+        "exact": {
+          "unchanged_true": 12,
+          "unchanged_false": 52,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 40,
+          "unchanged_false": 24,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 8,
+          "unchanged_false": 56,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 48,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 40,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 1042,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠLet",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 1042,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠLet"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 1201,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠDo"
+              },
+              "rows": 2
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 40,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 6
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 1042,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠLet",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 1042,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠLet"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 617,
+                "actual_id": 1201,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠDo"
+              },
+              "rows": 2
+            }
+          ]
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 32,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 16,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "metrics": {
+        "rows": 64,
+        "genuine_histories": 64,
+        "same_history": 64,
+        "exact": {
+          "unchanged_true": 32,
+          "unchanged_false": 32,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 24,
+          "unchanged_false": 40,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 24,
+          "unchanged_false": 40,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 8,
+          "unchanged_false": 56,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 32,
+          "unchanged_false": 32,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 48
+            },
+            {
+              "value": "same_position",
+              "rows": 16
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 20,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 48
+            },
+            {
+              "value": "token",
+              "rows": 16
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 48
+            },
+            {
+              "value": "same_position",
+              "rows": 16
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 20,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 48
+            },
+            {
+              "value": "token",
+              "rows": 16
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 287,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠThe"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 617,
+                "actual_id": 340,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠI"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 9,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 10,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            }
+          ]
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 32,
+          "both_strict": {
+            "unchanged_true": 8,
+            "unchanged_false": 24,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 4,
+            "unchanged_false": 28,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 16,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "metrics": {
+        "rows": 64,
+        "genuine_histories": 64,
+        "same_history": 64,
+        "exact": {
+          "unchanged_true": 32,
+          "unchanged_false": 32,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 8,
+          "unchanged_false": 56,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 48
+            },
+            {
+              "value": "same_position",
+              "rows": 16
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 12,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 48
+            },
+            {
+              "value": "token",
+              "rows": 16
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 283,
+                "actual_id": 2097,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "Ġm",
+                "actual_piece": "Ġlive"
+              },
+              "rows": 2
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 48
+            },
+            {
+              "value": "same_position",
+              "rows": 16
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 12,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 48
+            },
+            {
+              "value": "token",
+              "rows": 16
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 340,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠI",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 10,
+                "expected_id": 287,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 11,
+                "expected_piece": "ĠThe",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 2
+            },
+            {
+              "value": {
+                "index": 11,
+                "expected_id": 283,
+                "actual_id": 2097,
+                "reason": "token",
+                "position": 12,
+                "expected_piece": "Ġm",
+                "actual_piece": "Ġlive"
+              },
+              "rows": 2
+            }
+          ]
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 32,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 16,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "metrics": {
+        "rows": 64,
+        "genuine_histories": 64,
+        "same_history": 64,
+        "exact": {
+          "unchanged_true": 24,
+          "unchanged_false": 40,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 32,
+          "unchanged_false": 32,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 0,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 3661,
+                "actual_id": 1912,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġswitch",
+                "actual_piece": "Ġbasket"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 1912,
+                "actual_id": 3661,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġbasket",
+                "actual_piece": "Ġswitch"
+              },
+              "rows": 8
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 0,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 3661,
+                "actual_id": 1912,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġswitch",
+                "actual_piece": "Ġbasket"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 1912,
+                "actual_id": 3661,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġbasket",
+                "actual_piece": "Ġswitch"
+              },
+              "rows": 8
+            }
+          ]
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 32,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 8,
+            "unchanged_false": 24,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 16,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "metrics": {
+        "rows": 64,
+        "genuine_histories": 64,
+        "same_history": 64,
+        "exact": {
+          "unchanged_true": 32,
+          "unchanged_false": 32,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 64,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 32,
+          "unchanged_false": 32,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 16,
+          "unchanged_false": 48,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 32,
+          "unchanged_false": 32,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 0,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 3909,
+                "actual_id": 2505,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġbri",
+                "actual_piece": "Ġanswer"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 2505,
+                "actual_id": 3909,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġanswer",
+                "actual_piece": "Ġbri"
+              },
+              "rows": 8
+            }
+          ]
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 32
+            },
+            {
+              "value": "same_position",
+              "rows": 32
+            }
+          ],
+          "same_first_wrong_token": 64,
+          "candidate_caps": 0,
+          "unchanged_source_error": 64,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 32
+            },
+            {
+              "value": "token",
+              "rows": 32
+            }
+          ],
+          "frequent_candidate_errors": [
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 2997,
+                "actual_id": 617,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYour",
+                "actual_piece": "ĠYou"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 3909,
+                "actual_id": 2505,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġbri",
+                "actual_piece": "Ġanswer"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 0,
+                "expected_id": 617,
+                "actual_id": 2997,
+                "reason": "token",
+                "position": 1,
+                "expected_piece": "ĠYou",
+                "actual_piece": "ĠYour"
+              },
+              "rows": 8
+            },
+            {
+              "value": {
+                "index": 4,
+                "expected_id": 2505,
+                "actual_id": 3909,
+                "reason": "token",
+                "position": 5,
+                "expected_piece": "Ġanswer",
+                "actual_piece": "Ġbri"
+              },
+              "rows": 8
+            }
+          ]
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 32,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 32,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 16,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 16,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 16,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 8,
+            "unchanged_false": 8,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    }
+  ],
+  "previously_unobserved_take": {
+    "rows": 36,
+    "genuine_histories": 36,
+    "same_history": 36,
+    "exact": {
+      "unchanged_true": 32,
+      "unchanged_false": 4,
+      "gains": 0,
+      "losses": 0
+    },
+    "gold_scope_addresses": {
+      "unchanged_true": 0,
+      "unchanged_false": 36,
+      "gains": 0,
+      "losses": 0
+    },
+    "strict_scope": {
+      "unchanged_true": 0,
+      "unchanged_false": 36,
+      "gains": 0,
+      "losses": 0
+    },
+    "explicit_defer": {
+      "unchanged_true": 0,
+      "unchanged_false": 36,
+      "gains": 0,
+      "losses": 0
+    },
+    "false_take": {
+      "unchanged_true": 0,
+      "unchanged_false": 36,
+      "gains": 0,
+      "losses": 0
+    },
+    "retry": {
+      "unchanged_true": 4,
+      "unchanged_false": 32,
+      "gains": 0,
+      "losses": 0
+    },
+    "attempted": {
+      "position_movement": [
+        {
+          "value": "both_no_divergence",
+          "rows": 32
+        },
+        {
+          "value": "same_position",
+          "rows": 4
+        }
+      ],
+      "same_first_wrong_token": 36,
+      "candidate_caps": 4,
+      "unchanged_source_error": 36,
+      "candidate_first_error_classes": [
+        {
+          "value": null,
+          "rows": 32
+        },
+        {
+          "value": "token",
+          "rows": 4
+        }
+      ],
+      "frequent_candidate_errors": [
+        {
+          "value": {
+            "index": 0,
+            "expected_id": 617,
+            "actual_id": 2997,
+            "reason": "token",
+            "position": 1,
+            "expected_piece": "ĠYou",
+            "actual_piece": "ĠYour"
+          },
+          "rows": 4
+        }
+      ]
+    },
+    "returned": {
+      "position_movement": [
+        {
+          "value": "both_no_divergence",
+          "rows": 32
+        },
+        {
+          "value": "same_position",
+          "rows": 4
+        }
+      ],
+      "same_first_wrong_token": 36,
+      "candidate_caps": 4,
+      "unchanged_source_error": 36,
+      "candidate_first_error_classes": [
+        {
+          "value": null,
+          "rows": 32
+        },
+        {
+          "value": "token",
+          "rows": 4
+        }
+      ],
+      "frequent_candidate_errors": [
+        {
+          "value": {
+            "index": 0,
+            "expected_id": 617,
+            "actual_id": 2997,
+            "reason": "token",
+            "position": 1,
+            "expected_piece": "ĠYou",
+            "actual_piece": "ĠYour"
+          },
+          "rows": 4
+        }
+      ]
+    }
+  },
+  "first_error_changes": []
+}

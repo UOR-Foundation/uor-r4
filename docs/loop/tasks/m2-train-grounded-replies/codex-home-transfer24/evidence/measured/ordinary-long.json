@@ -1,0 +1,139 @@
+{
+  "issued": 64,
+  "pairs": 32,
+  "stock": {
+    "exact": 0,
+    "reached": 64,
+    "earlier_assistant_eos": 64,
+    "pairs_both_complete_distinct": 0,
+    "stops": [
+      {
+        "stop": "max_tokens",
+        "n": 64
+      }
+    ],
+    "first_errors": [
+      {
+        "offset": 2,
+        "expected": 435,
+        "actual": 16,
+        "n": 8
+      },
+      {
+        "offset": 2,
+        "expected": 435,
+        "actual": 259,
+        "n": 16
+      },
+      {
+        "offset": 2,
+        "expected": 435,
+        "actual": 315,
+        "n": 8
+      },
+      {
+        "offset": 2,
+        "expected": 435,
+        "actual": 324,
+        "n": 8
+      },
+      {
+        "offset": 2,
+        "expected": 435,
+        "actual": 331,
+        "n": 8
+      },
+      {
+        "offset": 2,
+        "expected": 435,
+        "actual": 1225,
+        "n": 16
+      }
+    ],
+    "steps": 3072
+  },
+  "candidate": {
+    "exact": 0,
+    "reached": 64,
+    "earlier_assistant_eos": 64,
+    "pairs_both_complete_distinct": 0,
+    "stops": [
+      {
+        "stop": "max_tokens",
+        "n": 64
+      }
+    ],
+    "first_errors": [
+      {
+        "offset": 4,
+        "expected": 274,
+        "actual": 1730,
+        "n": 8
+      },
+      {
+        "offset": 4,
+        "expected": 889,
+        "actual": 1765,
+        "n": 8
+      },
+      {
+        "offset": 4,
+        "expected": 2495,
+        "actual": 1344,
+        "n": 8
+      },
+      {
+        "offset": 4,
+        "expected": 2527,
+        "actual": 924,
+        "n": 8
+      },
+      {
+        "offset": 4,
+        "expected": 2537,
+        "actual": 1481,
+        "n": 8
+      },
+      {
+        "offset": 4,
+        "expected": 3646,
+        "actual": 1588,
+        "n": 8
+      },
+      {
+        "offset": 5,
+        "expected": 279,
+        "actual": 1074,
+        "n": 8
+      },
+      {
+        "offset": 5,
+        "expected": 1150,
+        "actual": 1605,
+        "n": 8
+      }
+    ],
+    "steps": 3072
+  },
+  "same_first_assistant": 64,
+  "movement": [
+    {
+      "movement": "later",
+      "n": 64
+    }
+  ],
+  "by_role": [
+    {
+      "role": "home",
+      "issued": 32,
+      "stock": 0,
+      "candidate": 0
+    },
+    {
+      "role": "stop",
+      "issued": 32,
+      "stock": 0,
+      "candidate": 0
+    }
+  ]
+}

@@ -1,0 +1,6376 @@
+{
+  "all": [
+    {
+      "arm": "baseline",
+      "rows": 384,
+      "retried": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 344,
+      "discarded_exact": 288,
+      "exact_pairs": 80,
+      "targets_first": [
+        {
+          "value": "unresolved",
+          "n": 384
+        }
+      ],
+      "first_outstanding": [
+        {
+          "value": [
+            -21,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -19,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -18,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -16,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -15,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -13,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            1223,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 128
+        }
+      ],
+      "next_other_action": [
+        {
+          "value": [
+            -21,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -19,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -18,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -16,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -15,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -13,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1223,
+            "job_value_user",
+            11
+          ],
+          "n": 128
+        }
+      ],
+      "wrong_first": [
+        {
+          "value": [
+            23,
+            345,
+            1070
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            23,
+            1070,
+            345
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            274,
+            2192
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            484,
+            770
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            770,
+            484
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            2192,
+            274
+          ],
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": [
+            2,
+            435,
+            262
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            23,
+            345,
+            1070
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            23,
+            1070,
+            345
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            274,
+            2192
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            484,
+            770
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            770,
+            484
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            2192,
+            274
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "arm": "authenticated",
+      "rows": 384,
+      "retried": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 344,
+      "discarded_exact": 288,
+      "exact_pairs": 80,
+      "targets_first": [
+        {
+          "value": "is_alternative",
+          "n": 384
+        }
+      ],
+      "first_outstanding": [
+        {
+          "value": [
+            -21,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -19,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -18,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -16,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -15,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -13,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1223,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 128
+        }
+      ],
+      "next_other_action": [
+        {
+          "value": [
+            -21,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -19,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -18,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -16,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -15,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -13,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1223,
+            "job_value_user",
+            11
+          ],
+          "n": 128
+        }
+      ],
+      "wrong_first": [
+        {
+          "value": [
+            23,
+            345,
+            1070
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            23,
+            1070,
+            345
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            274,
+            2192
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            484,
+            770
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            770,
+            484
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            2192,
+            274
+          ],
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": [
+            2,
+            435,
+            262
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            23,
+            345,
+            1070
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            23,
+            1070,
+            345
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            274,
+            2192
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            484,
+            770
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            770,
+            484
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            2192,
+            274
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "arm": "wrong",
+      "rows": 384,
+      "retried": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 344,
+      "discarded_exact": 288,
+      "exact_pairs": 80,
+      "targets_first": [
+        {
+          "value": "unresolved",
+          "n": 384
+        }
+      ],
+      "first_outstanding": [
+        {
+          "value": [
+            -21,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -19,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -18,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -16,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -15,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -13,
+            123,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            1223,
+            0,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand"
+          ],
+          "n": 128
+        }
+      ],
+      "next_other_action": [
+        {
+          "value": [
+            -21,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -19,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            -18,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -16,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -15,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            -13,
+            123,
+            "before_slot",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            1,
+            1223,
+            "job_value_user",
+            11
+          ],
+          "n": 128
+        }
+      ],
+      "wrong_first": [
+        {
+          "value": [
+            23,
+            345,
+            1070
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            23,
+            1070,
+            345
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            274,
+            2192
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            484,
+            770
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            770,
+            484
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            2192,
+            274
+          ],
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": [
+            2,
+            435,
+            262
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            23,
+            345,
+            1070
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            23,
+            1070,
+            345
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            274,
+            2192
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            484,
+            770
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            770,
+            484
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            2192,
+            274
+          ],
+          "n": 16
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending": "job",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 88,
+          "discarded_exact": 128,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                0,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 128
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 128
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 88,
+          "discarded_exact": 128,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                1,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 128
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 128
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 88,
+          "discarded_exact": 128,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                0,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 128
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 128
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "discarded_exact": 80,
+          "exact_pairs": 40,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "discarded_exact": 80,
+          "exact_pairs": 40,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "discarded_exact": 80,
+          "exact_pairs": 40,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "discarded_exact": 80,
+          "exact_pairs": 40,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "discarded_exact": 80,
+          "exact_pairs": 40,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 128,
+          "retried": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "discarded_exact": 80,
+          "exact_pairs": 40,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 128
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 8
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "ending": "job",
+      "intent": "continue",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 44,
+          "discarded_exact": 64,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                0,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 64
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 64
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 44,
+          "discarded_exact": 64,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                1,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 64
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 64
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 44,
+          "discarded_exact": 64,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                0,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 64
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 64
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "job",
+      "intent": "stop",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 44,
+          "discarded_exact": 64,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                0,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 64
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 64
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 44,
+          "discarded_exact": 64,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                1,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 64
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 64
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 44,
+          "discarded_exact": 64,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                0,
+                1223,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 64
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                1,
+                1223,
+                "job_value_user",
+                11
+              ],
+              "n": 64
+            }
+          ],
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": [
+                2,
+                435,
+                262
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "continue",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        },
+        {
+          "arm": "authenticated",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "is_alternative",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retried": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "discarded_exact": 40,
+          "exact_pairs": 0,
+          "targets_first": [
+            {
+              "value": "unresolved",
+              "n": 64
+            }
+          ],
+          "first_outstanding": [
+            {
+              "value": [
+                -21,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                0,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "no_bound_stand"
+              ],
+              "n": 8
+            }
+          ],
+          "next_other_action": [
+            {
+              "value": [
+                -21,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -19,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                -18,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -16,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -15,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                -13,
+                123,
+                "before_slot",
+                null
+              ],
+              "n": 8
+            }
+          ],
+          "wrong_first": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": [
+                23,
+                345,
+                1070
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                23,
+                1070,
+                345
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                274,
+                2192
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                484,
+                770
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                770,
+                484
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                26,
+                2192,
+                274
+              ],
+              "n": 4
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parity": [
+    {
+      "arm": "authenticated",
+      "first_reply_diff": 0,
+      "returned_reply_diff": 0,
+      "retry_diff": 0
+    },
+    {
+      "arm": "wrong",
+      "first_reply_diff": 0,
+      "returned_reply_diff": 0,
+      "retry_diff": 0
+    }
+  ]
+}

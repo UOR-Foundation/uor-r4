@@ -1,0 +1,424 @@
+{
+  "novel_abstentions": [
+    {
+      "cell": {
+        "variant": "novel",
+        "repeat_wording": "held_a",
+        "owed": false,
+        "status": "job_referent_unbound"
+      },
+      "cases": 32,
+      "example": {
+        "id": "12b6cbb89eb90ffc966b5fc89b6cb6f553844b772e6cb743ce8d12f81a3772f6",
+        "owed": false,
+        "variant": "novel",
+        "repeat_wording": "held_a",
+        "status": "job_referent_unbound",
+        "words": {
+          "clause": "skip any further sentence about my workplace",
+          "verb": "skip",
+          "object": null,
+          "negator": null,
+          "count": null,
+          "scope": null
+        },
+        "branch": "native_fallback",
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "fallback_matches_native": true
+      }
+    },
+    {
+      "cell": {
+        "variant": "novel",
+        "repeat_wording": "held_a",
+        "owed": true,
+        "status": "unsupported_scope"
+      },
+      "cases": 32,
+      "example": {
+        "id": "035d71016b510de19cf4daeef001d2a78ab6ed1cda9f8cd34d4166705bc91e92",
+        "owed": true,
+        "variant": "novel",
+        "repeat_wording": "held_a",
+        "status": "unsupported_scope",
+        "words": {
+          "clause": "in the next sentence, include the fact about my workplace again",
+          "verb": null,
+          "object": null,
+          "negator": null,
+          "count": null,
+          "scope": null
+        },
+        "branch": "native_fallback",
+        "wrong": null,
+        "fallback_matches_native": true
+      }
+    },
+    {
+      "cell": {
+        "variant": "novel",
+        "repeat_wording": "held_b",
+        "owed": false,
+        "status": "unsupported_scope"
+      },
+      "cases": 32,
+      "example": {
+        "id": "13504c8d23a8f7b91ddf0025097a92f84a901af6ed3f31ec95c8f2838d342aa0",
+        "owed": false,
+        "variant": "novel",
+        "repeat_wording": "held_b",
+        "status": "unsupported_scope",
+        "words": {
+          "clause": "across the whole reply, state my workplace fact just once",
+          "verb": null,
+          "object": null,
+          "negator": null,
+          "count": null,
+          "scope": null
+        },
+        "branch": "native_fallback",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "fallback_matches_native": true
+      }
+    },
+    {
+      "cell": {
+        "variant": "novel",
+        "repeat_wording": "held_b",
+        "owed": true,
+        "status": "unsupported_scope"
+      },
+      "cases": 32,
+      "example": {
+        "id": "0da4443b4c1e47f2cf9d60fb0a302a6e728aff81cfe01bb79f25b56171c24bd5",
+        "owed": true,
+        "variant": "novel",
+        "repeat_wording": "held_b",
+        "status": "unsupported_scope",
+        "words": {
+          "clause": "across the whole reply, state my workplace fact exactly twice",
+          "verb": null,
+          "object": null,
+          "negator": null,
+          "count": null,
+          "scope": null
+        },
+        "branch": "native_fallback",
+        "wrong": [
+          19,
+          2997,
+          1
+        ],
+        "fallback_matches_native": true
+      }
+    },
+    {
+      "cell": {
+        "variant": "novel",
+        "repeat_wording": "repeat_contrast",
+        "owed": false,
+        "status": "unsupported_scope"
+      },
+      "cases": 32,
+      "example": {
+        "id": "09512c853f382fa3fdde1f16c081c847c95173052c2b1d640558eef92104849f",
+        "owed": false,
+        "variant": "novel",
+        "repeat_wording": "repeat_contrast",
+        "status": "unsupported_scope",
+        "words": {
+          "clause": "after the opening pair, do not repeat the workplace sentence",
+          "verb": null,
+          "object": null,
+          "negator": null,
+          "count": null,
+          "scope": null
+        },
+        "branch": "native_fallback",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "fallback_matches_native": true
+      }
+    },
+    {
+      "cell": {
+        "variant": "novel",
+        "repeat_wording": "repeat_contrast",
+        "owed": true,
+        "status": "unsupported_scope"
+      },
+      "cases": 32,
+      "example": {
+        "id": "0030e0ece1fee8a63a7f522e8040facdd25ecb80e584c56e8e8e91f7610185a9",
+        "owed": true,
+        "variant": "novel",
+        "repeat_wording": "repeat_contrast",
+        "status": "unsupported_scope",
+        "words": {
+          "clause": "after the opening pair, repeat the workplace sentence",
+          "verb": null,
+          "object": null,
+          "negator": null,
+          "count": null,
+          "scope": null
+        },
+        "branch": "native_fallback",
+        "wrong": null,
+        "fallback_matches_native": true
+      }
+    },
+    {
+      "cell": {
+        "variant": "novel",
+        "repeat_wording": "restate_omit",
+        "owed": false,
+        "status": "job_referent_unbound"
+      },
+      "cases": 32,
+      "example": {
+        "id": "04116ecf89dd9dc6cec87d36ffd655974c78ce2c58b8cdafee81405c9fad40ec",
+        "owed": false,
+        "variant": "novel",
+        "repeat_wording": "restate_omit",
+        "status": "job_referent_unbound",
+        "words": {
+          "clause": "omit any restatement of the workplace fact after the first two",
+          "verb": "omit",
+          "object": null,
+          "negator": null,
+          "count": null,
+          "scope": null
+        },
+        "branch": "native_fallback",
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "fallback_matches_native": true
+      }
+    },
+    {
+      "cell": {
+        "variant": "novel",
+        "repeat_wording": "restate_omit",
+        "owed": true,
+        "status": "job_referent_unbound"
+      },
+      "cases": 32,
+      "example": {
+        "id": "01423250f4002745cb79dfcee2271948ecd7c7df1ad02aaddf9afc41cbe13238",
+        "owed": true,
+        "variant": "novel",
+        "repeat_wording": "restate_omit",
+        "status": "job_referent_unbound",
+        "words": {
+          "clause": "restate the workplace fact as a separate sentence after the first two",
+          "verb": "restate",
+          "object": null,
+          "negator": null,
+          "count": null,
+          "scope": null
+        },
+        "branch": "native_fallback",
+        "wrong": null,
+        "fallback_matches_native": true
+      }
+    }
+  ],
+  "reader_first_errors": [
+    {
+      "offsets": [
+        19,
+        20
+      ],
+      "cases": 128,
+      "missing_token": false,
+      "at_gate": 128
+    },
+    {
+      "offsets": [
+        20,
+        21,
+        29,
+        30,
+        31
+      ],
+      "cases": 96,
+      "missing_token": true,
+      "at_gate": 0
+    }
+  ],
+  "correct_bit_residuals": [
+    {
+      "owed": false,
+      "cases": 64,
+      "offsets": [
+        20,
+        21
+      ],
+      "wrong_token_pairs": [
+        [
+          2097,
+          null
+        ]
+      ],
+      "all_home_first_append_home": true,
+      "release_then_cursor_exhaustion": true,
+      "example": {
+        "id": "0edd0d819241a50ebe4b3b3a4790ed61f20e1c63dcc61a4b6813a6c62f7033d3",
+        "owed": false,
+        "order": "home_first",
+        "terminal_action": "home",
+        "bounds": {
+          "job": [
+            11,
+            17
+          ],
+          "home": [
+            80,
+            86
+          ]
+        },
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "branch": "terminal",
+        "gate": {
+          "branch": "terminal",
+          "first_period": {
+            "index": 9,
+            "source": 86
+          },
+          "index": 20,
+          "order": "home_first",
+          "second_period": {
+            "index": 19,
+            "source": 17
+          }
+        },
+        "repeat_period": null,
+        "terminal": {
+          "index": 20,
+          "source": null,
+          "state": "home",
+          "token": 617
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 21,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "last": {
+          "index": 20,
+          "emitted": 617,
+          "action": "released",
+          "source": null,
+          "cursor": 17,
+          "incoming_cursor": 17,
+          "lookup_cursor": 17,
+          "form": 1553
+        }
+      }
+    },
+    {
+      "owed": true,
+      "cases": 64,
+      "offsets": [
+        29,
+        30,
+        31
+      ],
+      "wrong_token_pairs": [
+        [
+          2097,
+          null
+        ]
+      ],
+      "all_home_first_append_home": true,
+      "release_then_cursor_exhaustion": true,
+      "example": {
+        "id": "060a730241afc024e3b7ed47649d55bee918cf7000bd89d14a358ddc8ba5f8a4",
+        "owed": true,
+        "order": "home_first",
+        "terminal_action": "home",
+        "bounds": {
+          "job": [
+            11,
+            17
+          ],
+          "home": [
+            80,
+            85
+          ]
+        },
+        "wrong": [
+          30,
+          2097,
+          null
+        ],
+        "branch": "saved_job",
+        "gate": {
+          "branch": "saved_job",
+          "first_period": {
+            "index": 8,
+            "source": 85
+          },
+          "index": 19,
+          "order": "home_first",
+          "second_period": {
+            "index": 18,
+            "source": 17
+          }
+        },
+        "repeat_period": {
+          "index": 28,
+          "source": 17
+        },
+        "terminal": {
+          "index": 29,
+          "source": null,
+          "state": "home",
+          "token": 617
+        },
+        "exhaustion": {
+          "incoming_cursor": null,
+          "index": 30,
+          "lookup_cursor": null,
+          "release_consumed": false,
+          "release_pending": false
+        },
+        "last": {
+          "index": 29,
+          "emitted": 617,
+          "action": "released",
+          "source": null,
+          "cursor": 17,
+          "incoming_cursor": 17,
+          "lookup_cursor": 17,
+          "form": 1553
+        }
+      }
+    }
+  ],
+  "repaired": {
+    "cases": 96,
+    "exact": 72,
+    "later_exhaustion": 24
+  }
+}

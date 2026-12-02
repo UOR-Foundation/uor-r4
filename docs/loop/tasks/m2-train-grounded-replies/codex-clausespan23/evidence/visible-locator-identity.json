@@ -1,0 +1,12 @@
+{
+  "rows": 1024,
+  "whitespace_only_pieces": [
+    {
+      "token": 223,
+      "count": 256
+    }
+  ],
+  "invalid": [],
+  "early": 512,
+  "late": 512
+}

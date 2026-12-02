@@ -1,0 +1,53 @@
+{
+  "issued": 16,
+  "pairs": 16,
+  "stock": {
+    "exact": 16,
+    "reached": 16,
+    "earlier_assistant_eos": 16,
+    "pairs_both_complete_distinct": 0,
+    "stops": [
+      {
+        "stop": "eos",
+        "n": 16
+      }
+    ],
+    "first_errors": [],
+    "steps": 159
+  },
+  "candidate": {
+    "exact": 16,
+    "reached": 16,
+    "earlier_assistant_eos": 16,
+    "pairs_both_complete_distinct": 0,
+    "stops": [
+      {
+        "stop": "eos",
+        "n": 16
+      }
+    ],
+    "first_errors": [],
+    "steps": 159
+  },
+  "same_first_assistant": 16,
+  "movement": [
+    {
+      "movement": "kept exact",
+      "n": 16
+    }
+  ],
+  "by_role": [
+    {
+      "role": "home",
+      "issued": 4,
+      "stock": 4,
+      "candidate": 4
+    },
+    {
+      "role": "job",
+      "issued": 12,
+      "stock": 12,
+      "candidate": 12
+    }
+  ]
+}

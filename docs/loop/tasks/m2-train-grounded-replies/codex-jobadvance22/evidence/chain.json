@@ -1,0 +1,505 @@
+[
+  {
+    "ending": "job",
+    "arms": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "user_v0",
+              "target_entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "target_correct": false,
+              "next_cursor": "user_v0",
+              "next_source": "user_v1",
+              "next_entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": 0
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              1223,
+              "no_bound_stand",
+              false,
+              false
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "native",
+        "pass": "returned",
+        "selections": [
+          {
+            "value": {
+              "boundary": "absent"
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              1223,
+              "no_bound_stand",
+              false,
+              false
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "advance",
+        "pass": "first",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "user_v1",
+              "target_entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "user_v1",
+              "next_source": "user_v0",
+              "next_entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "terminal": "eos",
+              "wrong_from_target": 1
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              1223,
+              "no_bound_stand",
+              false,
+              false
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "advance",
+        "pass": "returned",
+        "selections": [
+          {
+            "value": {
+              "boundary": "absent"
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              1223,
+              "no_bound_stand",
+              false,
+              false
+            ],
+            "n": 128
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "now",
+    "arms": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "assistant_v1",
+              "target_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "assistant_v1",
+              "next_source": "assistant_v2",
+              "next_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": null
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              123,
+              "no_bound_stand",
+              true,
+              true
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "native",
+        "pass": "returned",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "assistant_v1",
+              "target_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "assistant_v1",
+              "next_source": "assistant_v2",
+              "next_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": null
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              123,
+              "no_bound_stand",
+              true,
+              true
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "advance",
+        "pass": "first",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "assistant_v1",
+              "target_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "assistant_v1",
+              "next_source": "assistant_v2",
+              "next_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": null
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              123,
+              "no_bound_stand",
+              true,
+              true
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "advance",
+        "pass": "returned",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "assistant_v1",
+              "target_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "assistant_v1",
+              "next_source": "assistant_v2",
+              "next_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": null
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              123,
+              "no_bound_stand",
+              true,
+              true
+            ],
+            "n": 128
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "present",
+    "arms": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "assistant_v1",
+              "target_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "assistant_v1",
+              "next_source": "assistant_v2",
+              "next_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": null
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              123,
+              "no_bound_stand",
+              true,
+              true
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "native",
+        "pass": "returned",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "assistant_v1",
+              "target_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "assistant_v1",
+              "next_source": "assistant_v2",
+              "next_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": null
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              123,
+              "no_bound_stand",
+              true,
+              true
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "advance",
+        "pass": "first",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "assistant_v1",
+              "target_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "assistant_v1",
+              "next_source": "assistant_v2",
+              "next_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": null
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              123,
+              "no_bound_stand",
+              true,
+              true
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "advance",
+        "pass": "returned",
+        "selections": [
+          {
+            "value": {
+              "entry": "user_v0",
+              "target": "assistant_v1",
+              "target_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "target_correct": true,
+              "next_cursor": "assistant_v1",
+              "next_source": "assistant_v2",
+              "next_entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "terminal": "eos",
+              "wrong_from_target": null
+            },
+            "n": 128
+          }
+        ],
+        "retried": [
+          {
+            "value": [
+              2,
+              123,
+              "no_bound_stand",
+              true,
+              true
+            ],
+            "n": 128
+          }
+        ]
+      }
+    ]
+  }
+]

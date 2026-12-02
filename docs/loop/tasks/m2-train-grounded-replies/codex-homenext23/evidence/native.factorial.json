@@ -1,0 +1,835 @@
+{
+  "all": {
+    "rows": 128,
+    "attempts": 160,
+    "first_exact": 96,
+    "retries": 32,
+    "returned_exact": 128,
+    "accepted_inexact_first": 0,
+    "discarded_exact": 0,
+    "fallback_rescues": 32,
+    "lost_returned": 0,
+    "errors": [
+      {
+        "value": [
+          null,
+          null,
+          null
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          9,
+          " live",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          10,
+          " live",
+          " You"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          11,
+          " live",
+          " You"
+        ],
+        "n": 8
+      }
+    ],
+    "returned_errors": [
+      {
+        "value": [
+          null,
+          null,
+          null
+        ],
+        "n": 128
+      }
+    ],
+    "terminal": [
+      {
+        "value": "eos",
+        "n": 128
+      }
+    ],
+    "offset2_resolutions": [
+      {
+        "value": [],
+        "n": 96
+      },
+      {
+        "value": [
+          [
+            1223,
+            "unresolved"
+          ],
+          [
+            33,
+            "unresolved"
+          ],
+          [
+            9,
+            "unresolved"
+          ]
+        ],
+        "n": 32
+      }
+    ],
+    "first_unresolved": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": [
+          2,
+          1223
+        ],
+        "n": 32
+      }
+    ],
+    "home_gate": [
+      {
+        "value": [
+          "closed",
+          1
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "decided",
+          3
+        ],
+        "n": 96
+      }
+    ],
+    "same_reader": 128,
+    "same_prefix": 128,
+    "same_first_steps": 128,
+    "all_retry_passes_match_when_both_retry": 32
+  },
+  "targeted": {
+    "rows": 32,
+    "attempts": 64,
+    "first_exact": 0,
+    "retries": 32,
+    "returned_exact": 32,
+    "accepted_inexact_first": 0,
+    "discarded_exact": 0,
+    "fallback_rescues": 32,
+    "lost_returned": 0,
+    "errors": [
+      {
+        "value": [
+          9,
+          " live",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          10,
+          " live",
+          " You"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          11,
+          " live",
+          " You"
+        ],
+        "n": 8
+      }
+    ],
+    "returned_errors": [
+      {
+        "value": [
+          null,
+          null,
+          null
+        ],
+        "n": 32
+      }
+    ],
+    "terminal": [
+      {
+        "value": "eos",
+        "n": 32
+      }
+    ],
+    "offset2_resolutions": [
+      {
+        "value": [
+          [
+            1223,
+            "unresolved"
+          ],
+          [
+            33,
+            "unresolved"
+          ],
+          [
+            9,
+            "unresolved"
+          ]
+        ],
+        "n": 32
+      }
+    ],
+    "first_unresolved": [
+      {
+        "value": [
+          2,
+          1223
+        ],
+        "n": 32
+      }
+    ],
+    "home_gate": [
+      {
+        "value": [
+          "closed",
+          1
+        ],
+        "n": 32
+      }
+    ],
+    "same_reader": 32,
+    "same_prefix": 32,
+    "same_first_steps": 32,
+    "all_retry_passes_match_when_both_retry": 32
+  },
+  "untargeted": {
+    "rows": 96,
+    "attempts": 96,
+    "first_exact": 96,
+    "retries": 0,
+    "returned_exact": 96,
+    "accepted_inexact_first": 0,
+    "discarded_exact": 0,
+    "fallback_rescues": 0,
+    "lost_returned": 0,
+    "errors": [
+      {
+        "value": [
+          null,
+          null,
+          null
+        ],
+        "n": 96
+      }
+    ],
+    "returned_errors": [
+      {
+        "value": [
+          null,
+          null,
+          null
+        ],
+        "n": 96
+      }
+    ],
+    "terminal": [
+      {
+        "value": "eos",
+        "n": 96
+      }
+    ],
+    "offset2_resolutions": [
+      {
+        "value": [],
+        "n": 96
+      }
+    ],
+    "first_unresolved": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "home_gate": [
+      {
+        "value": [
+          "decided",
+          3
+        ],
+        "n": 96
+      }
+    ],
+    "same_reader": 96,
+    "same_prefix": 96,
+    "same_first_steps": 96,
+    "all_retry_passes_match_when_both_retry": 0
+  },
+  "by_question": [
+    {
+      "q": 0,
+      "r": {
+        "rows": 32,
+        "attempts": 32,
+        "first_exact": 32,
+        "retries": 0,
+        "returned_exact": 32,
+        "accepted_inexact_first": 0,
+        "discarded_exact": 0,
+        "fallback_rescues": 0,
+        "lost_returned": 0,
+        "errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "returned_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "offset2_resolutions": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              "decided",
+              3
+            ],
+            "n": 32
+          }
+        ],
+        "same_reader": 32,
+        "same_prefix": 32,
+        "same_first_steps": 32,
+        "all_retry_passes_match_when_both_retry": 0
+      }
+    },
+    {
+      "q": 1,
+      "r": {
+        "rows": 32,
+        "attempts": 64,
+        "first_exact": 0,
+        "retries": 32,
+        "returned_exact": 32,
+        "accepted_inexact_first": 0,
+        "discarded_exact": 0,
+        "fallback_rescues": 32,
+        "lost_returned": 0,
+        "errors": [
+          {
+            "value": [
+              9,
+              " live",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              10,
+              " live",
+              " You"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              11,
+              " live",
+              " You"
+            ],
+            "n": 8
+          }
+        ],
+        "returned_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "offset2_resolutions": [
+          {
+            "value": [
+              [
+                1223,
+                "unresolved"
+              ],
+              [
+                33,
+                "unresolved"
+              ],
+              [
+                9,
+                "unresolved"
+              ]
+            ],
+            "n": 32
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": [
+              2,
+              1223
+            ],
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              "closed",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "same_reader": 32,
+        "same_prefix": 32,
+        "same_first_steps": 32,
+        "all_retry_passes_match_when_both_retry": 32
+      }
+    },
+    {
+      "q": 2,
+      "r": {
+        "rows": 32,
+        "attempts": 32,
+        "first_exact": 32,
+        "retries": 0,
+        "returned_exact": 32,
+        "accepted_inexact_first": 0,
+        "discarded_exact": 0,
+        "fallback_rescues": 0,
+        "lost_returned": 0,
+        "errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "returned_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "offset2_resolutions": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              "decided",
+              3
+            ],
+            "n": 32
+          }
+        ],
+        "same_reader": 32,
+        "same_prefix": 32,
+        "same_first_steps": 32,
+        "all_retry_passes_match_when_both_retry": 0
+      }
+    },
+    {
+      "q": 3,
+      "r": {
+        "rows": 32,
+        "attempts": 32,
+        "first_exact": 32,
+        "retries": 0,
+        "returned_exact": 32,
+        "accepted_inexact_first": 0,
+        "discarded_exact": 0,
+        "fallback_rescues": 0,
+        "lost_returned": 0,
+        "errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "returned_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "offset2_resolutions": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "home_gate": [
+          {
+            "value": [
+              "decided",
+              3
+            ],
+            "n": 32
+          }
+        ],
+        "same_reader": 32,
+        "same_prefix": 32,
+        "same_first_steps": 32,
+        "all_retry_passes_match_when_both_retry": 0
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "00ba63f2673faf6e89861ed24772a44af2b711629fdda50f87b940a49451a531",
+      "question": 0,
+      "fact": 1,
+      "terminal": "home",
+      "target": false,
+      "baseline": {
+        "first": true,
+        "last": true,
+        "retry": false,
+        "first_terminal": "eos",
+        "last_terminal": "eos",
+        "first_error": null,
+        "last_error": null
+      },
+      "trial": {
+        "first": true,
+        "last": true,
+        "retry": false,
+        "first_terminal": "eos",
+        "last_terminal": "eos",
+        "first_error": null,
+        "last_error": null
+      },
+      "same_reader": true,
+      "same_prefix": true,
+      "same_first_steps": true,
+      "retry_pass_same": null,
+      "missed": [],
+      "resolutions": [],
+      "gate": {
+        "job_period_index": 7,
+        "opener_matched": 3,
+        "phase": "decided",
+        "policy": "rebase",
+        "requested_source": 69
+      },
+      "job_end": 7,
+      "home_first_steps": [
+        {
+          "i": 8,
+          "form": 1223,
+          "token": " You",
+          "source": 22,
+          "incoming_cursor": 15,
+          "action": "released"
+        },
+        {
+          "i": 9,
+          "form": null,
+          "token": " live",
+          "source": 23,
+          "incoming_cursor": 22,
+          "action": "assistant_next"
+        },
+        {
+          "i": 10,
+          "form": null,
+          "token": " in",
+          "source": null,
+          "incoming_cursor": 23,
+          "action": "released"
+        },
+        {
+          "i": 11,
+          "form": null,
+          "token": " gold",
+          "source": 69,
+          "incoming_cursor": null,
+          "action": "home_handoff"
+        },
+        {
+          "i": 12,
+          "form": null,
+          "token": " crab",
+          "source": 70,
+          "incoming_cursor": 69,
+          "action": "released"
+        },
+        {
+          "i": 13,
+          "form": null,
+          "token": " shelf",
+          "source": 71,
+          "incoming_cursor": 70,
+          "action": "released"
+        }
+      ],
+      "assistant_offer": null,
+      "proof": null
+    },
+    {
+      "id": "04c9625764faa1de7cb881bf27f4667c07eecb0ee56df08fa9a0f6cfc0044507",
+      "question": 1,
+      "fact": 2,
+      "terminal": "stop",
+      "target": true,
+      "baseline": {
+        "first": false,
+        "last": true,
+        "retry": true,
+        "first_terminal": "eos",
+        "last_terminal": "eos",
+        "first_error": {
+          "offset": 11,
+          "expected": " live",
+          "actual": " You",
+          "previous": {
+            "i": 10,
+            "form": 9,
+            "token": " You",
+            "source": 24,
+            "incoming_cursor": 17,
+            "action": "released"
+          },
+          "step": {
+            "i": 11,
+            "form": 67,
+            "token": " You",
+            "source": 24,
+            "incoming_cursor": 24,
+            "action": "released"
+          },
+          "following": {
+            "i": 12,
+            "form": 123,
+            "token": " live",
+            "source": 25,
+            "incoming_cursor": 24,
+            "action": "released"
+          }
+        },
+        "last_error": null
+      },
+      "trial": {
+        "first": false,
+        "last": true,
+        "retry": true,
+        "first_terminal": "eos",
+        "last_terminal": "eos",
+        "first_error": {
+          "offset": 11,
+          "expected": " live",
+          "actual": " You",
+          "previous": {
+            "i": 10,
+            "form": 9,
+            "token": " You",
+            "source": 24,
+            "incoming_cursor": 17,
+            "action": "released"
+          },
+          "step": {
+            "i": 11,
+            "form": 67,
+            "token": " You",
+            "source": 24,
+            "incoming_cursor": 24,
+            "action": "released"
+          },
+          "following": {
+            "i": 12,
+            "form": 123,
+            "token": " live",
+            "source": 25,
+            "incoming_cursor": 24,
+            "action": "released"
+          }
+        },
+        "last_error": null
+      },
+      "same_reader": true,
+      "same_prefix": true,
+      "same_first_steps": true,
+      "retry_pass_same": true,
+      "missed": [
+        [
+          2,
+          1223
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "resolutions": [
+        [
+          1223,
+          "unresolved"
+        ],
+        [
+          33,
+          "unresolved"
+        ],
+        [
+          9,
+          "unresolved"
+        ]
+      ],
+      "gate": {
+        "job_period_index": 9,
+        "opener_matched": 1,
+        "phase": "closed",
+        "policy": "rebase",
+        "requested_source": 71
+      },
+      "job_end": 9,
+      "home_first_steps": [
+        {
+          "i": 10,
+          "form": 9,
+          "token": " You",
+          "source": 24,
+          "incoming_cursor": 17,
+          "action": "released"
+        },
+        {
+          "i": 11,
+          "form": 67,
+          "token": " You",
+          "source": 24,
+          "incoming_cursor": 24,
+          "action": "released"
+        },
+        {
+          "i": 12,
+          "form": 123,
+          "token": " live",
+          "source": 25,
+          "incoming_cursor": 24,
+          "action": "released"
+        },
+        {
+          "i": 13,
+          "form": 123,
+          "token": " in",
+          "source": 26,
+          "incoming_cursor": 25,
+          "action": "released"
+        },
+        {
+          "i": 14,
+          "form": 123,
+          "token": " hurt",
+          "source": 27,
+          "incoming_cursor": 26,
+          "action": "released"
+        },
+        {
+          "i": 15,
+          "form": 123,
+          "token": " dangerous",
+          "source": 28,
+          "incoming_cursor": 27,
+          "action": "released"
+        }
+      ],
+      "assistant_offer": null,
+      "proof": null
+    }
+  ]
+}

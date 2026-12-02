@@ -1,0 +1,468 @@
+{
+  "overall": [
+    {
+      "arm": "key",
+      "n": 320,
+      "original_handles": 320,
+      "by_handle": [
+        {
+          "value": [
+            1223,
+            2997,
+            "captured"
+          ],
+          "n": 176
+        },
+        {
+          "value": [
+            1223,
+            2997,
+            "consumed"
+          ],
+          "n": 144
+        }
+      ],
+      "reached_release": 144,
+      "native_opened": 0,
+      "tried_key": 144,
+      "rereads": 144,
+      "accepted": 144,
+      "confirmed_emission": 144,
+      "rejected_reciprocal": 0,
+      "authentic_two": 0,
+      "exact_after_release": 0
+    },
+    {
+      "arm": "badkey",
+      "n": 320,
+      "original_handles": 320,
+      "by_handle": [
+        {
+          "value": [
+            1553,
+            617,
+            "captured"
+          ],
+          "n": 176
+        },
+        {
+          "value": [
+            1553,
+            617,
+            "pending_role_mismatch"
+          ],
+          "n": 144
+        }
+      ],
+      "reached_release": 144,
+      "native_opened": 0,
+      "tried_key": 144,
+      "rereads": 0,
+      "accepted": 0,
+      "confirmed_emission": 0,
+      "rejected_reciprocal": 144,
+      "authentic_two": 0,
+      "exact_after_release": 0
+    }
+  ],
+  "wording": [
+    {
+      "wording": "assign_line_two",
+      "results": [
+        {
+          "arm": "key",
+          "n": 64,
+          "original_handles": 64,
+          "by_handle": [
+            {
+              "value": [
+                1223,
+                2997,
+                "captured"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1223,
+                2997,
+                "consumed"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 32,
+          "native_opened": 0,
+          "tried_key": 32,
+          "rereads": 32,
+          "accepted": 32,
+          "confirmed_emission": 32,
+          "rejected_reciprocal": 0,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        },
+        {
+          "arm": "badkey",
+          "n": 64,
+          "original_handles": 64,
+          "by_handle": [
+            {
+              "value": [
+                1553,
+                617,
+                "captured"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617,
+                "pending_role_mismatch"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 32,
+          "native_opened": 0,
+          "tried_key": 32,
+          "rereads": 0,
+          "accepted": 0,
+          "confirmed_emission": 0,
+          "rejected_reciprocal": 32,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        }
+      ]
+    },
+    {
+      "wording": "historical_give",
+      "results": [
+        {
+          "arm": "key",
+          "n": 32,
+          "original_handles": 32,
+          "by_handle": [
+            {
+              "value": [
+                1223,
+                2997,
+                "captured"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1223,
+                2997,
+                "consumed"
+              ],
+              "n": 16
+            }
+          ],
+          "reached_release": 16,
+          "native_opened": 0,
+          "tried_key": 16,
+          "rereads": 16,
+          "accepted": 16,
+          "confirmed_emission": 16,
+          "rejected_reciprocal": 0,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        },
+        {
+          "arm": "badkey",
+          "n": 32,
+          "original_handles": 32,
+          "by_handle": [
+            {
+              "value": [
+                1553,
+                617,
+                "captured"
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                1553,
+                617,
+                "pending_role_mismatch"
+              ],
+              "n": 16
+            }
+          ],
+          "reached_release": 16,
+          "native_opened": 0,
+          "tried_key": 16,
+          "rereads": 0,
+          "accepted": 0,
+          "confirmed_emission": 0,
+          "rejected_reciprocal": 16,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        }
+      ]
+    },
+    {
+      "wording": "historical_put_after",
+      "results": [
+        {
+          "arm": "key",
+          "n": 32,
+          "original_handles": 32,
+          "by_handle": [
+            {
+              "value": [
+                1223,
+                2997,
+                "captured"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 0,
+          "native_opened": 0,
+          "tried_key": 0,
+          "rereads": 0,
+          "accepted": 0,
+          "confirmed_emission": 0,
+          "rejected_reciprocal": 0,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        },
+        {
+          "arm": "badkey",
+          "n": 32,
+          "original_handles": 32,
+          "by_handle": [
+            {
+              "value": [
+                1553,
+                617,
+                "captured"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 0,
+          "native_opened": 0,
+          "tried_key": 0,
+          "rereads": 0,
+          "accepted": 0,
+          "confirmed_emission": 0,
+          "rejected_reciprocal": 0,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        }
+      ]
+    },
+    {
+      "wording": "identify_two_statements",
+      "results": [
+        {
+          "arm": "key",
+          "n": 64,
+          "original_handles": 64,
+          "by_handle": [
+            {
+              "value": [
+                1223,
+                2997,
+                "captured"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1223,
+                2997,
+                "consumed"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 32,
+          "native_opened": 0,
+          "tried_key": 32,
+          "rereads": 32,
+          "accepted": 32,
+          "confirmed_emission": 32,
+          "rejected_reciprocal": 0,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        },
+        {
+          "arm": "badkey",
+          "n": 64,
+          "original_handles": 64,
+          "by_handle": [
+            {
+              "value": [
+                1553,
+                617,
+                "captured"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617,
+                "pending_role_mismatch"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 32,
+          "native_opened": 0,
+          "tried_key": 32,
+          "rereads": 0,
+          "accepted": 0,
+          "confirmed_emission": 0,
+          "rejected_reciprocal": 32,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        }
+      ]
+    },
+    {
+      "wording": "report_and_state",
+      "results": [
+        {
+          "arm": "key",
+          "n": 64,
+          "original_handles": 64,
+          "by_handle": [
+            {
+              "value": [
+                1223,
+                2997,
+                "captured"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1223,
+                2997,
+                "consumed"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 32,
+          "native_opened": 0,
+          "tried_key": 32,
+          "rereads": 32,
+          "accepted": 32,
+          "confirmed_emission": 32,
+          "rejected_reciprocal": 0,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        },
+        {
+          "arm": "badkey",
+          "n": 64,
+          "original_handles": 64,
+          "by_handle": [
+            {
+              "value": [
+                1553,
+                617,
+                "captured"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617,
+                "pending_role_mismatch"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 32,
+          "native_opened": 0,
+          "tried_key": 32,
+          "rereads": 0,
+          "accepted": 0,
+          "confirmed_emission": 0,
+          "rejected_reciprocal": 32,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        }
+      ]
+    },
+    {
+      "wording": "second_statement_first",
+      "results": [
+        {
+          "arm": "key",
+          "n": 64,
+          "original_handles": 64,
+          "by_handle": [
+            {
+              "value": [
+                1223,
+                2997,
+                "captured"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1223,
+                2997,
+                "consumed"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 32,
+          "native_opened": 0,
+          "tried_key": 32,
+          "rereads": 32,
+          "accepted": 32,
+          "confirmed_emission": 32,
+          "rejected_reciprocal": 0,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        },
+        {
+          "arm": "badkey",
+          "n": 64,
+          "original_handles": 64,
+          "by_handle": [
+            {
+              "value": [
+                1553,
+                617,
+                "captured"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                1553,
+                617,
+                "pending_role_mismatch"
+              ],
+              "n": 32
+            }
+          ],
+          "reached_release": 32,
+          "native_opened": 0,
+          "tried_key": 32,
+          "rereads": 0,
+          "accepted": 0,
+          "confirmed_emission": 0,
+          "rejected_reciprocal": 32,
+          "authentic_two": 0,
+          "exact_after_release": 0
+        }
+      ]
+    }
+  ]
+}

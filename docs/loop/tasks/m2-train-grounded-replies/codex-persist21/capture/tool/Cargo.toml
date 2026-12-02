@@ -1,0 +1,15 @@
+[package]
+name = "persistent-ordinary-capture"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "persistent-ordinary-capture"
+path = "main.rs"
+
+[dependencies]
+serde_json = "1"
+uor-r4-tokenizer = { path = "/mnt/plexpool/uor-r4-corpus/runs/20261121-orderfree-trunk/integrated-client-v1/source/crates/uor-r4-tokenizer" }

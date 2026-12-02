@@ -1,0 +1,63 @@
+{
+  "count": 64,
+  "stock_matches_capture": 64,
+  "same_first_turn": 64,
+  "same_second_prompt": 64,
+  "stock_first_site_correct": 64,
+  "stock_returned_site_correct": 0,
+  "stock_returned_site_tokens": [
+    {
+      "token": 16,
+      "count": 24
+    },
+    {
+      "token": 262,
+      "count": 8
+    },
+    {
+      "token": 315,
+      "count": 16
+    },
+    {
+      "token": 602,
+      "count": 16
+    }
+  ],
+  "stock_returned_site_forms": [
+    33
+  ],
+  "stock_returned_site_entries": [
+    [
+      2,
+      7,
+      1,
+      0,
+      1541
+    ]
+  ],
+  "stock_returned_site_retries": 64,
+  "candidate_first_site_correct": 64,
+  "candidate_returned_site_correct": 64,
+  "candidate_returns_earlier_statement": 64,
+  "candidate_returned_first_errors": [
+    {
+      "offset": 4,
+      "count": 64
+    }
+  ],
+  "candidate_retried": 64,
+  "stock_exact": 0,
+  "candidate_exact": 0,
+  "stock_stop": [
+    {
+      "stop": "max_tokens",
+      "count": 64
+    }
+  ],
+  "candidate_stop": [
+    {
+      "stop": "max_tokens",
+      "count": 64
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "rows": 512,
+  "values": 8,
+  "openings": [
+    "historical_give",
+    "role_then_assignment"
+  ],
+  "cubes": 16,
+  "wording_groups": 128,
+  "intent_pairs": 256,
+  "terminal_pairs": 256,
+  "order_pairs": 256,
+  "strata": {
+    "held_transfer": 256,
+    "predecessor_gap": 128,
+    "recognized_anchor": 128
+  },
+  "families": {
+    "held_a": 128,
+    "held_b": 128,
+    "repeat_contrast": 128,
+    "restate_omit": 128
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "schema": "uor-r4.role-action-loader-compatibility/1",
+  "completed_utc": "2026-11-25T15:53:20.679397329Z",
+  "wick_run": "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-role-action-loader-compat",
+  "baseline_archive": "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-learned-role-action-archive",
+  "source": {
+    "amended": "d08bb7944f94979c1751d674ea954745a8c7945d",
+    "measured": "c80f04ef794044656b719f0b2eed0b4f1d193026",
+    "source_archive_sha256": "f69149ee87914935a4901c370163df7d9a987da15ee4a1460127ffd1d4951ef0",
+    "source_git_tree_sha256": "7afdb79246ee3cc10d5985dd07eb983bc049a356aa7a51d319e22184d6111612",
+    "toolchain": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "identities": {
+    "amended_binary_sha256": "756219637353cffecb2aac39bac8affca6280ed70ef352e41a7d8e0b884c6296",
+    "measured_candidate_binary_sha256": "abbf1725677aca8fbd0bf590c2970ff622ff4397fc8a2ccd2ffc34a767fce09e",
+    "measured_signed_stock_binary_sha256": "1a73d3a2823f54161155514841b723d4544f272876d19e06a108024801b8dce9",
+    "signed_parent_sha256": "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302",
+    "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "freeze_sha256": "cb4ff04cc8997d5f5651aa3477d105bcc6043674f35182c5c971a6871d1c9d6c",
+    "students": {
+      "token.d11": "729aa373230e33488a3848668b762e3bae328569a99e62dc43832290a54aa376",
+      "joint.d11": "0cb1cfa3560f20b5b02a4421dbc125bb15701897ed1cacaa9c1e1549e4743cd1",
+      "token.reader": "70e375a48353432b80c1da88ce24c620746cd407701e2a3fe228c3081e819807",
+      "joint.reader": "42c90037ff653de5857cae6747933a1ab98e3417bfcae39d89a8559a2f75a632"
+    },
+    "prior_parent_compatibility_sha256": "b3dbfb883104baadd64b690be7df668f6c11ba5ec9f41fed33b803f1cb302d7a"
+  },
+  "tests": {
+    "case_names": [
+      "discrete_d11::question_reader::tests::carried_home_release_requires_the_feature_and_exact_metadata_on_every_mode",
+      "discrete_d11::question_reader::tests::ordinary_question_reader_and_its_parent_load_in_their_declared_slots",
+      "discrete_d11::question_reader::tests::a_carried_reader_replies_as_its_file_and_bad_bindings_are_refused"
+    ],
+    "failed": 0,
+    "serving_wasm_only_check": {
+      "exit": 0,
+      "passed": true
+    }
+  },
+  "comparisons": {
+    "conversations": 1632,
+    "arm_cohorts": 15,
+    "normalizations": [
+      "executable, model and tokenizer path positions in dispatch args"
+    ],
+    "plain": 1632,
+    "trace": 1632,
+    "repeat_trace": 60,
+    "stdout_equal": 3324,
+    "stderr_equal": 3324,
+    "exit_equal": 3324,
+    "semantic_trace_streams": 15,
+    "grade_row_files": 15,
+    "grade_summary_files": 15,
+    "deterministic_output_files": 9972,
+    "semantic_files": 45,
+    "historical_regressions": [
+      {
+        "arm": "stock",
+        "issued": 16,
+        "exact_returned": 16,
+        "returned_eos": 16
+      },
+      {
+        "arm": "token",
+        "issued": 16,
+        "exact_returned": 4,
+        "returned_eos": 16
+      },
+      {
+        "arm": "joint",
+        "issued": 16,
+        "exact_returned": 0,
+        "returned_eos": 8
+      }
+    ],
+    "historical_stops": [
+      {
+        "arm": "stock",
+        "issued": 16,
+        "exact_returned": 0,
+        "returned_eos": 0
+      },
+      {
+        "arm": "token",
+        "issued": 16,
+        "exact_returned": 0,
+        "returned_eos": 11
+      },
+      {
+        "arm": "joint",
+        "issued": 16,
+        "exact_returned": 0,
+        "returned_eos": 16
+      }
+    ],
+    "returned_eos": 1078
+  },
+  "digests": {
+    "deterministic_output_manifest_sha256": "ab29375bc52c283b2961903a26ef6191d5b0c2081f9e4e83829b0168c733903c",
+    "semantic_manifest_sha256": "ecaaaa037a11b944dfa554ef4f079552d35e46f23da5a82c5eeb6b7675a349ec",
+    "verification_manifest_sha256": "0f80625ef980cfbddf843988f0317e8bdcede9715a0f83b8621401e9b1b1673e",
+    "run_receipts_manifest_sha256": "77e2bd5aeaa2e8288ef1ae19623172997a59b8d8d728044182568564f34d37f6"
+  },
+  "rerun": {
+    "build_and_test": [
+      "cargo +1.97.1 build --offline --locked --release --features reader-serving --bin uor-chat -p uor-r4-integer -j4",
+      "cargo +1.97.1 test --offline --locked --features reader-serving --lib -p uor-r4-integer -j4 question_reader",
+      "cargo +1.97.1 check --locked --offline -p uor-r4-integer --features serving-wasm --lib -j1"
+    ],
+    "execute": [
+      "bash",
+      "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-role-action-loader-compat/compat-wick.sh",
+      "<fresh work with target/release/uor-chat>",
+      "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-learned-role-action-archive",
+      "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-learned-role-action/trained"
+    ],
+    "verify": [
+      "bash",
+      "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-role-action-loader-compat/receipt-wick.sh",
+      "<fresh work>",
+      "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-learned-role-action-archive"
+    ],
+    "replay_script_sha256": "1dad47eee3647ff25afed3b719e147e2dbef3ff021a3c86f2f12cb2ee05ea5b9",
+    "receipt_script_sha256": "568dbd965ed3610b7d7db70ed1d301da4077f9b66c55ed23433aa27ebec63310"
+  },
+  "cost": {
+    "build": {
+      "wall_s": 24.31,
+      "user_s": 64.38,
+      "system_s": 2.32,
+      "maxrss_kib": 1304752
+    },
+    "test": {
+      "wall_s": 43.64,
+      "user_s": 130.12,
+      "system_s": 5.17,
+      "maxrss_kib": 2214972
+    },
+    "serving_wasm_only_check": {
+      "wall_s": 8.45,
+      "user_s": 7.69,
+      "system_s": 0.74,
+      "maxrss_kib": 887088
+    },
+    "group_workers": 4,
+    "capture_wall_ns": 739801231323,
+    "plain_user_s": 1100.73,
+    "plain_system_s": 323.87,
+    "max_rss_kib": 918840
+  },
+  "groups": [
+    {
+      "arm": "stock",
+      "cohort": "held",
+      "issued": 256,
+      "plain_equal": 256,
+      "trace_equal": 256,
+      "repeated_trace_equal": 4,
+      "returned_eos": 0,
+      "exact_returned": 0,
+      "plain_user_s": 157.97000000000008,
+      "plain_system_s": 49.74000000000003,
+      "maxrss_kib": 918508,
+      "capture_wall_ns": 107046253711
+    },
+    {
+      "arm": "token",
+      "cohort": "held",
+      "issued": 256,
+      "plain_equal": 256,
+      "trace_equal": 256,
+      "repeated_trace_equal": 4,
+      "returned_eos": 251,
+      "exact_returned": 0,
+      "plain_user_s": 180.21999999999986,
+      "plain_system_s": 49.620000000000005,
+      "maxrss_kib": 918588,
+      "capture_wall_ns": 117974862351
+    },
+    {
+      "arm": "joint",
+      "cohort": "held",
+      "issued": 256,
+      "plain_equal": 256,
+      "trace_equal": 256,
+      "repeated_trace_equal": 4,
+      "returned_eos": 256,
+      "exact_returned": 64,
+      "plain_user_s": 180.58999999999986,
+      "plain_system_s": 50.03000000000002,
+      "maxrss_kib": 918840,
+      "capture_wall_ns": 118303685570
+    },
+    {
+      "arm": "stock",
+      "cohort": "role-order",
+      "issued": 128,
+      "plain_equal": 128,
+      "trace_equal": 128,
+      "repeated_trace_equal": 4,
+      "returned_eos": 0,
+      "exact_returned": 0,
+      "plain_user_s": 78.85000000000001,
+      "plain_system_s": 25.34000000000001,
+      "maxrss_kib": 918508,
+      "capture_wall_ns": 54204242085
+    },
+    {
+      "arm": "token",
+      "cohort": "role-order",
+      "issued": 128,
+      "plain_equal": 128,
+      "trace_equal": 128,
+      "repeated_trace_equal": 4,
+      "returned_eos": 120,
+      "exact_returned": 0,
+      "plain_user_s": 90.07999999999996,
+      "plain_system_s": 25.010000000000005,
+      "maxrss_kib": 918588,
+      "capture_wall_ns": 59531379226
+    },
+    {
+      "arm": "joint",
+      "cohort": "role-order",
+      "issued": 128,
+      "plain_equal": 128,
+      "trace_equal": 128,
+      "repeated_trace_equal": 4,
+      "returned_eos": 128,
+      "exact_returned": 48,
+      "plain_user_s": 90.33999999999996,
+      "plain_system_s": 25.209999999999997,
+      "maxrss_kib": 918588,
+      "capture_wall_ns": 59729591981
+    },
+    {
+      "arm": "stock",
+      "cohort": "regress",
+      "issued": 16,
+      "plain_equal": 16,
+      "trace_equal": 16,
+      "repeated_trace_equal": 4,
+      "returned_eos": 16,
+      "exact_returned": 16,
+      "plain_user_s": 10.100000000000001,
+      "plain_system_s": 3.1300000000000003,
+      "maxrss_kib": 918380,
+      "capture_wall_ns": 7578656671
+    },
+    {
+      "arm": "token",
+      "cohort": "regress",
+      "issued": 16,
+      "plain_equal": 16,
+      "trace_equal": 16,
+      "repeated_trace_equal": 4,
+      "returned_eos": 16,
+      "exact_returned": 4,
+      "plain_user_s": 11.400000000000002,
+      "plain_system_s": 3.2100000000000004,
+      "maxrss_kib": 918520,
+      "capture_wall_ns": 8387256186
+    },
+    {
+      "arm": "joint",
+      "cohort": "regress",
+      "issued": 16,
+      "plain_equal": 16,
+      "trace_equal": 16,
+      "repeated_trace_equal": 4,
+      "returned_eos": 8,
+      "exact_returned": 0,
+      "plain_user_s": 11.43,
+      "plain_system_s": 3.24,
+      "maxrss_kib": 918372,
+      "capture_wall_ns": 8400519075
+    },
+    {
+      "arm": "stock",
+      "cohort": "stops",
+      "issued": 16,
+      "plain_equal": 16,
+      "trace_equal": 16,
+      "repeated_trace_equal": 4,
+      "returned_eos": 0,
+      "exact_returned": 0,
+      "plain_user_s": 9.889999999999999,
+      "plain_system_s": 3.2800000000000002,
+      "maxrss_kib": 918508,
+      "capture_wall_ns": 7588958240
+    },
+    {
+      "arm": "token",
+      "cohort": "stops",
+      "issued": 16,
+      "plain_equal": 16,
+      "trace_equal": 16,
+      "repeated_trace_equal": 4,
+      "returned_eos": 11,
+      "exact_returned": 0,
+      "plain_user_s": 11.41,
+      "plain_system_s": 3.2100000000000004,
+      "maxrss_kib": 918540,
+      "capture_wall_ns": 8359450316
+    },
+    {
+      "arm": "joint",
+      "cohort": "stops",
+      "issued": 16,
+      "plain_equal": 16,
+      "trace_equal": 16,
+      "repeated_trace_equal": 4,
+      "returned_eos": 16,
+      "exact_returned": 0,
+      "plain_user_s": 11.349999999999998,
+      "plain_system_s": 3.3300000000000005,
+      "maxrss_kib": 918588,
+      "capture_wall_ns": 8382424835
+    },
+    {
+      "arm": "stock",
+      "cohort": "prior",
+      "issued": 128,
+      "plain_equal": 128,
+      "trace_equal": 128,
+      "repeated_trace_equal": 4,
+      "returned_eos": 0,
+      "exact_returned": 0,
+      "plain_user_s": 78.87000000000002,
+      "plain_system_s": 25.27000000000001,
+      "maxrss_kib": 918504,
+      "capture_wall_ns": 54170648190
+    },
+    {
+      "arm": "token",
+      "cohort": "prior",
+      "issued": 128,
+      "plain_equal": 128,
+      "trace_equal": 128,
+      "repeated_trace_equal": 4,
+      "returned_eos": 128,
+      "exact_returned": 0,
+      "plain_user_s": 89.20000000000003,
+      "plain_system_s": 26.540000000000003,
+      "maxrss_kib": 918520,
+      "capture_wall_ns": 59839411497
+    },
+    {
+      "arm": "joint",
+      "cohort": "prior",
+      "issued": 128,
+      "plain_equal": 128,
+      "trace_equal": 128,
+      "repeated_trace_equal": 4,
+      "returned_eos": 128,
+      "exact_returned": 16,
+      "plain_user_s": 89.02999999999996,
+      "plain_system_s": 27.71000000000001,
+      "maxrss_kib": 918600,
+      "capture_wall_ns": 60303891389
+    }
+  ]
+}

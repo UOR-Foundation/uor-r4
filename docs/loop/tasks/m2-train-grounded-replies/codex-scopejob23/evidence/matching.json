@@ -1,0 +1,924 @@
+{
+  "scope_twins": [
+    {
+      "arm": "baseline",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 448,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    },
+    {
+      "arm": "scope",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 448,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    },
+    {
+      "arm": "job",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 432,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 352
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 80
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 80
+        }
+      ]
+    },
+    {
+      "arm": "both",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 432,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 352
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 80
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 80
+        }
+      ]
+    },
+    {
+      "arm": "correct",
+      "pairs": 512,
+      "both_exact": 384,
+      "both_recognized": 0,
+      "equal_replies": 512,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 512
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "pairs": 512,
+      "both_exact": 0,
+      "both_recognized": 0,
+      "equal_replies": 512,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 512
+        }
+      ]
+    }
+  ],
+  "job_twins": [
+    {
+      "arm": "baseline",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 448,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    },
+    {
+      "arm": "scope",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 448,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    },
+    {
+      "arm": "job",
+      "pairs": 512,
+      "both_exact": 204,
+      "both_recognized": 32,
+      "equal_replies": 464,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            false,
+            false
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "arm": "both",
+      "pairs": 512,
+      "both_exact": 204,
+      "both_recognized": 32,
+      "equal_replies": 464,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            false,
+            false
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "arm": "correct",
+      "pairs": 512,
+      "both_exact": 384,
+      "both_recognized": 0,
+      "equal_replies": 512,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 512
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "pairs": 512,
+      "both_exact": 0,
+      "both_recognized": 0,
+      "equal_replies": 512,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 512
+        }
+      ]
+    }
+  ],
+  "location_twins": [
+    {
+      "arm": "baseline",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 448,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    },
+    {
+      "arm": "scope",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 448,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    },
+    {
+      "arm": "job",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 432,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 352
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 80
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 80
+        }
+      ]
+    },
+    {
+      "arm": "both",
+      "pairs": 512,
+      "both_exact": 192,
+      "both_recognized": 0,
+      "equal_replies": 432,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 352
+        },
+        {
+          "value": [
+            null,
+            false
+          ],
+          "n": 80
+        },
+        {
+          "value": [
+            null,
+            true
+          ],
+          "n": 80
+        }
+      ]
+    },
+    {
+      "arm": "correct",
+      "pairs": 512,
+      "both_exact": 384,
+      "both_recognized": 0,
+      "equal_replies": 512,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 512
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "pairs": 512,
+      "both_exact": 0,
+      "both_recognized": 0,
+      "equal_replies": 512,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 512
+        }
+      ]
+    }
+  ],
+  "intent_twins": [
+    {
+      "arm": "baseline",
+      "pairs": 512,
+      "both_exact": 48,
+      "both_recognized": 64,
+      "equal_replies": 448,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 448
+        },
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    },
+    {
+      "arm": "scope",
+      "pairs": 512,
+      "both_exact": 48,
+      "both_recognized": 64,
+      "equal_replies": 448,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 448
+        },
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    },
+    {
+      "arm": "job",
+      "pairs": 512,
+      "both_exact": 60,
+      "both_recognized": 80,
+      "equal_replies": 432,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 432
+        },
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 80
+        }
+      ]
+    },
+    {
+      "arm": "both",
+      "pairs": 512,
+      "both_exact": 60,
+      "both_recognized": 80,
+      "equal_replies": 432,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 432
+        },
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 80
+        }
+      ]
+    },
+    {
+      "arm": "correct",
+      "pairs": 512,
+      "both_exact": 384,
+      "both_recognized": 0,
+      "equal_replies": 0,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 512
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "pairs": 512,
+      "both_exact": 0,
+      "both_recognized": 0,
+      "equal_replies": 0,
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 512
+        }
+      ]
+    }
+  ],
+  "cell_by_location": [
+    {
+      "location": "early",
+      "scope": "alternate",
+      "job": "alternate",
+      "n": 128,
+      "arms": {
+        "baseline": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "scope": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "job": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "both": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "correct": {
+          "recognized": 0,
+          "branch": 128,
+          "exact": 96
+        },
+        "swapped": {
+          "recognized": 0,
+          "branch": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "location": "early",
+      "scope": "alternate",
+      "job": "familiar",
+      "n": 128,
+      "arms": {
+        "baseline": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "scope": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "job": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "both": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "correct": {
+          "recognized": 0,
+          "branch": 128,
+          "exact": 96
+        },
+        "swapped": {
+          "recognized": 0,
+          "branch": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "location": "early",
+      "scope": "plain",
+      "job": "alternate",
+      "n": 128,
+      "arms": {
+        "baseline": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "scope": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "job": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "both": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "correct": {
+          "recognized": 0,
+          "branch": 128,
+          "exact": 96
+        },
+        "swapped": {
+          "recognized": 0,
+          "branch": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "location": "early",
+      "scope": "plain",
+      "job": "familiar",
+      "n": 128,
+      "arms": {
+        "baseline": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "scope": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "job": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "both": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "correct": {
+          "recognized": 0,
+          "branch": 128,
+          "exact": 96
+        },
+        "swapped": {
+          "recognized": 0,
+          "branch": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "location": "late",
+      "scope": "alternate",
+      "job": "alternate",
+      "n": 128,
+      "arms": {
+        "baseline": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "scope": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "job": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "both": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "correct": {
+          "recognized": 0,
+          "branch": 128,
+          "exact": 96
+        },
+        "swapped": {
+          "recognized": 0,
+          "branch": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "location": "late",
+      "scope": "alternate",
+      "job": "familiar",
+      "n": 128,
+      "arms": {
+        "baseline": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "scope": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "job": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "both": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "correct": {
+          "recognized": 0,
+          "branch": 128,
+          "exact": 96
+        },
+        "swapped": {
+          "recognized": 0,
+          "branch": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "location": "late",
+      "scope": "plain",
+      "job": "alternate",
+      "n": 128,
+      "arms": {
+        "baseline": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "scope": {
+          "recognized": 0,
+          "branch": 64,
+          "exact": 48
+        },
+        "job": {
+          "recognized": 32,
+          "branch": 80,
+          "exact": 60
+        },
+        "both": {
+          "recognized": 32,
+          "branch": 80,
+          "exact": 60
+        },
+        "correct": {
+          "recognized": 0,
+          "branch": 128,
+          "exact": 96
+        },
+        "swapped": {
+          "recognized": 0,
+          "branch": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "location": "late",
+      "scope": "plain",
+      "job": "familiar",
+      "n": 128,
+      "arms": {
+        "baseline": {
+          "recognized": 128,
+          "branch": 128,
+          "exact": 96
+        },
+        "scope": {
+          "recognized": 128,
+          "branch": 128,
+          "exact": 96
+        },
+        "job": {
+          "recognized": 128,
+          "branch": 128,
+          "exact": 96
+        },
+        "both": {
+          "recognized": 128,
+          "branch": 128,
+          "exact": 96
+        },
+        "correct": {
+          "recognized": 0,
+          "branch": 128,
+          "exact": 96
+        },
+        "swapped": {
+          "recognized": 0,
+          "branch": 0,
+          "exact": 0
+        }
+      }
+    }
+  ]
+}

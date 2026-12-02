@@ -1,0 +1,13 @@
+{
+  "pairs": 32,
+  "attempts": 64,
+  "reached": 64,
+  "reached_pairs": 32,
+  "distinct_job_home_pairs": 8,
+  "families": [
+    "after-answering",
+    "after-first-answer",
+    "answer-first",
+    "once-answered"
+  ]
+}

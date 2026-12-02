@@ -1,0 +1,920 @@
+{
+  "initial": [
+    {
+      "arm": "bound",
+      "results": {
+        "n": 512,
+        "status": [
+          {
+            "value": "bound",
+            "n": 384
+          },
+          {
+            "value": "incomplete_slots",
+            "n": 128
+          }
+        ],
+        "fallback": 128,
+        "fully_assigned": 384,
+        "selected_requested": 512,
+        "opener_correct": 512,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 256
+          },
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 256
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 128
+          },
+          {
+            "value": [
+              "after",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "before",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 256
+          }
+        ]
+      }
+    },
+    {
+      "arm": "correct",
+      "results": {
+        "n": 512,
+        "status": [
+          {
+            "value": "constant",
+            "n": 512
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 512,
+        "selected_requested": 512,
+        "opener_correct": 512,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 256
+          },
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 256
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 128
+          },
+          {
+            "value": [
+              "after",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "before",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 256
+          }
+        ]
+      }
+    },
+    {
+      "arm": "swapped",
+      "results": {
+        "n": 512,
+        "status": [
+          {
+            "value": "constant",
+            "n": 512
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 512,
+        "selected_requested": 0,
+        "opener_correct": 0,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 256
+          },
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 256
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 128
+          },
+          {
+            "value": [
+              "after",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "before",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 256
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "arm": "bound",
+      "results": {
+        "n": 512,
+        "status": [
+          {
+            "value": "bound",
+            "n": 384
+          },
+          {
+            "value": "incomplete_slots",
+            "n": 128
+          }
+        ],
+        "fallback": 128,
+        "fully_assigned": 384,
+        "selected_requested": 512,
+        "opener_correct": 512,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 256
+          },
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 256
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 128
+          },
+          {
+            "value": [
+              "after",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "before",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 256
+          }
+        ]
+      }
+    },
+    {
+      "arm": "correct",
+      "results": {
+        "n": 512,
+        "status": [
+          {
+            "value": "constant",
+            "n": 512
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 512,
+        "selected_requested": 512,
+        "opener_correct": 512,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 256
+          },
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 256
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 128
+          },
+          {
+            "value": [
+              "after",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "before",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 256
+          }
+        ]
+      }
+    },
+    {
+      "arm": "swapped",
+      "results": {
+        "n": 512,
+        "status": [
+          {
+            "value": "constant",
+            "n": 512
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 512,
+        "selected_requested": 0,
+        "opener_correct": 0,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 256
+          },
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 256
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 128
+          },
+          {
+            "value": [
+              "after",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "before",
+              "ordinal"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 256
+          }
+        ]
+      }
+    }
+  ],
+  "wording": [
+    {
+      "wording": "historical_give",
+      "order": "home_first",
+      "mention": "home",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "historical_give",
+      "order": "home_first",
+      "mention": "job",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "historical_give",
+      "order": "job_first",
+      "mention": "home",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "historical_give",
+      "order": "job_first",
+      "mention": "job",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "historical_put_after",
+      "order": "home_first",
+      "mention": "home",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "before",
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "historical_put_after",
+      "order": "home_first",
+      "mention": "job",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "after",
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "historical_put_after",
+      "order": "job_first",
+      "mention": "home",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "after",
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "historical_put_after",
+      "order": "job_first",
+      "mention": "job",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "before",
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "location_then_instruction",
+      "order": "home_first",
+      "mention": "home",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "incomplete_slots",
+            "n": 32
+          }
+        ],
+        "fallback": 32,
+        "fully_assigned": 0,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "location_then_instruction",
+      "order": "home_first",
+      "mention": "job",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "incomplete_slots",
+            "n": 32
+          }
+        ],
+        "fallback": 32,
+        "fully_assigned": 0,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "location_then_instruction",
+      "order": "job_first",
+      "mention": "home",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "incomplete_slots",
+            "n": 32
+          }
+        ],
+        "fallback": 32,
+        "fully_assigned": 0,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "location_then_instruction",
+      "order": "job_first",
+      "mention": "job",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "incomplete_slots",
+            "n": 32
+          }
+        ],
+        "fallback": 32,
+        "fully_assigned": 0,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "role_then_assignment",
+      "order": "home_first",
+      "mention": "home",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "role_then_assignment",
+      "order": "home_first",
+      "mention": "job",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1553,
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "role_then_assignment",
+      "order": "job_first",
+      "mention": "home",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "wording": "role_then_assignment",
+      "order": "job_first",
+      "mention": "job",
+      "results": {
+        "n": 32,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ],
+        "fallback": 0,
+        "fully_assigned": 32,
+        "selected_requested": 32,
+        "opener_correct": 32,
+        "actual_row": [
+          {
+            "value": [
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": [
+              "ordinal"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    }
+  ]
+}

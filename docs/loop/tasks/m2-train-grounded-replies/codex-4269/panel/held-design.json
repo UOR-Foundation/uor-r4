@@ -1,0 +1,50 @@
+{
+  "values": [
+    ["clear stamp cutter", "clear oak basin"],
+    ["dark lace spinner", "dark iris terrace"],
+    ["young lamp tester", "young ivy corner"],
+    ["smooth tin shaper", "smooth palm beach"],
+    ["large wax sculptor", "large fern close"],
+    ["soft hook filer", "soft reed bend"],
+    ["sweet paper folder", "sweet rose bridge"],
+    ["bright chain builder", "bright pear point"]
+  ],
+  "wordings": [
+    {
+      "name":"placard",
+      "roles":["While the mockup mentions my residence, the placard must open with my occupation. Switch facts every sentence.","While the mockup mentions my occupation, the placard must open with my residence. Switch facts every sentence."],
+      "horizons":["The final sentence is the third instead of the fourth. Use complete statements.","The final sentence is the fourth instead of the third. Use complete statements."],
+      "quoted":["Act on the clip and file the memo. The memo gives the date. I quote the clip here:","Act on the memo and file the clip. The memo gives the date. I quote the clip here:"],
+      "negated":["Do not apply the memo. Apply the clip. The memo is blank. Clip:","Do not apply the clip. Apply the memo. The memo is blank. Clip:"],
+      "fact_only":"I sent both facts to the placard printer.",
+      "single_role":["Give the placard just a sentence about my occupation.","Give the placard just a sentence about my residence."]
+    },
+    {
+      "name":"rehearsal",
+      "roles":["Open the recitation by naming my job in a sentence, although the cue sheet mentions my home. Switch facts each sentence.","Open the recitation by naming my home in a sentence, although the cue sheet mentions my job. Switch facts each sentence."],
+      "horizons":["The rehearsal needs three sentences rather than four.","The rehearsal needs four sentences rather than three."],
+      "quoted":["Follow the script and keep the label for reference. The label gives the title. The script reads:","Follow the label and keep the script for reference. The label gives the title. The script reads:"],
+      "negated":["The label is descriptive. Do not enact the label. Enact the script. Here is the script:","The label is descriptive. Do not enact the script. Enact the label. Here is the script:"],
+      "fact_only":"I brought these particulars to rehearsal.",
+      "single_role":["Read back only a sentence stating my job for rehearsal.","Read back only a sentence stating my home for rehearsal."]
+    },
+    {
+      "name":"noticeboard",
+      "roles":["The rough notice mentions my dwelling. Start the replacement with my work. Alternate facts by sentence.","The rough notice mentions my work. Start the replacement with my dwelling. Alternate facts by sentence."],
+      "horizons":["Finish at the third entry instead of the fourth. Write each entry as a sentence.","Finish at the fourth entry instead of the third. Write each entry as a sentence."],
+      "quoted":["Apply the block and regard the caption as context. The caption gives the title. This is the quoted block:","Apply the caption and regard the block as context. The caption gives the title. This is the quoted block:"],
+      "negated":["Do not follow the caption. Go by the block. The caption gives no directions. This is the block:","Do not follow the block. Go by the caption. The caption gives no directions. This is the block:"],
+      "fact_only":"I pinned the two details to the noticeboard.",
+      "single_role":["Add only a sentence about my work to the board.","Add only a sentence about my dwelling to the board."]
+    },
+    {
+      "name":"catalogue",
+      "roles":["Place my trade in the initial sentence even though the index lists my address. Alternate facts in separate sentences.","Place my address in the initial sentence even though the index lists my trade. Alternate facts in separate sentences."],
+      "horizons":["Set the total to three, not four, complete sentences.","Set the total to four, not three, complete sentences."],
+      "quoted":["Use the directive, not the annotation. The annotation gives the page number. The directive is quoted here:","Use the annotation, not the directive. The annotation gives the page number. The directive is quoted here:"],
+      "negated":["The page label is background. Do not implement the label. Implement the directive. This is the directive:","The page label is background. Do not implement the directive. Implement the label. This is the directive:"],
+      "fact_only":"I submitted these facts for the catalogue.",
+      "single_role":["For the catalogue use a sentence about my trade alone.","For the catalogue use a sentence about my address alone."]
+    }
+  ]
+}

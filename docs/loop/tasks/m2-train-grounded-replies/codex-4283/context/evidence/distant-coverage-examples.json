@@ -1,0 +1,154 @@
+[
+  {
+    "id": "1af6244cc24e7a3b898577744e01171b464ee4992bbe1e6bdf3379f40e9eb465",
+    "family": "reserve-c",
+    "admission": "take",
+    "governor_gaps": [
+      20,
+      20
+    ],
+    "legacy_alias": true,
+    "alternate_alias": true,
+    "identical_id_phase": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "owner": {
+      "address": {
+        "bytes": {
+          "end": 200,
+          "start": 194
+        },
+        "tokens": {
+          "end": 94,
+          "start": 92
+        }
+      },
+      "governor_ids": [
+        1249
+      ],
+      "governor_support": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "governor_tokens": [
+        114,
+        115
+      ],
+      "governor_bytes": {
+        "end": 279,
+        "start": 273
+      }
+    },
+    "rival": {
+      "address": {
+        "bytes": {
+          "end": 83,
+          "start": 75
+        },
+        "tokens": {
+          "end": 61,
+          "start": 58
+        }
+      },
+      "governor_ids": [
+        2184
+      ],
+      "governor_support": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "governor_tokens": [
+        81,
+        82
+      ],
+      "governor_bytes": {
+        "end": 162,
+        "start": 156
+      }
+    }
+  },
+  {
+    "id": "ba37807a8760039fa2e1ad6908a81d551e21da8a726a7c57afdbd39f0d8116f6",
+    "family": "reserve-d",
+    "admission": "take",
+    "governor_gaps": [
+      14,
+      14
+    ],
+    "legacy_alias": true,
+    "alternate_alias": true,
+    "identical_id_phase": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "owner": {
+      "address": {
+        "bytes": {
+          "end": 237,
+          "start": 231
+        },
+        "tokens": {
+          "end": 107,
+          "start": 105
+        }
+      },
+      "governor_ids": [
+        2028,
+        486
+      ],
+      "governor_support": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "governor_tokens": [
+        89,
+        91
+      ],
+      "governor_bytes": {
+        "end": 185,
+        "start": 176
+      }
+    },
+    "rival": {
+      "address": {
+        "bytes": {
+          "end": 152,
+          "start": 144
+        },
+        "tokens": {
+          "end": 81,
+          "start": 78
+        }
+      },
+      "governor_ids": [
+        1859,
+        883
+      ],
+      "governor_support": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "governor_tokens": [
+        62,
+        64
+      ],
+      "governor_bytes": {
+        "end": 98,
+        "start": 89
+      }
+    }
+  }
+]

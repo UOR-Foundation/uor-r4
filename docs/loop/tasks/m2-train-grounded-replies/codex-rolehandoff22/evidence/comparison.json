@@ -1,0 +1,769 @@
+{
+  "comparisons": [
+    {
+      "from": "baseline",
+      "to": "eligible",
+      "changed_reply": 144,
+      "changed_span_endpoints": 144,
+      "gains": 0,
+      "losses": 0,
+      "gained_first_home": 0,
+      "gained_two": 0,
+      "gained_first_home_same_reply": 0,
+      "gained_first_home_same_first_error": 0
+    },
+    {
+      "from": "baseline",
+      "to": "handoff",
+      "changed_reply": 0,
+      "changed_span_endpoints": 0,
+      "gains": 0,
+      "losses": 0,
+      "gained_first_home": 0,
+      "gained_two": 0,
+      "gained_first_home_same_reply": 0,
+      "gained_first_home_same_first_error": 0
+    },
+    {
+      "from": "baseline",
+      "to": "both",
+      "changed_reply": 144,
+      "changed_span_endpoints": 144,
+      "gains": 0,
+      "losses": 0,
+      "gained_first_home": 144,
+      "gained_two": 0,
+      "gained_first_home_same_reply": 0,
+      "gained_first_home_same_first_error": 0
+    },
+    {
+      "from": "eligible",
+      "to": "both",
+      "changed_reply": 32,
+      "changed_span_endpoints": 144,
+      "gains": 0,
+      "losses": 0,
+      "gained_first_home": 144,
+      "gained_two": 0,
+      "gained_first_home_same_reply": 112,
+      "gained_first_home_same_first_error": 112
+    },
+    {
+      "from": "handoff",
+      "to": "both",
+      "changed_reply": 144,
+      "changed_span_endpoints": 144,
+      "gains": 0,
+      "losses": 0,
+      "gained_first_home": 144,
+      "gained_two": 0,
+      "gained_first_home_same_reply": 0,
+      "gained_first_home_same_first_error": 0
+    },
+    {
+      "from": "wrong",
+      "to": "both",
+      "changed_reply": 208,
+      "changed_span_endpoints": 320,
+      "gains": 160,
+      "losses": 0,
+      "gained_first_home": 144,
+      "gained_two": 160,
+      "gained_first_home_same_reply": 112,
+      "gained_first_home_same_first_error": 112
+    },
+    {
+      "from": "both",
+      "to": "key",
+      "changed_reply": 144,
+      "changed_span_endpoints": 0,
+      "gains": 0,
+      "losses": 0,
+      "gained_first_home": 0,
+      "gained_two": 0,
+      "gained_first_home_same_reply": 0,
+      "gained_first_home_same_first_error": 0
+    },
+    {
+      "from": "badkey",
+      "to": "key",
+      "changed_reply": 144,
+      "changed_span_endpoints": 0,
+      "gains": 0,
+      "losses": 0,
+      "gained_first_home": 0,
+      "gained_two": 0,
+      "gained_first_home_same_reply": 0,
+      "gained_first_home_same_first_error": 0
+    }
+  ],
+  "arms": [
+    {
+      "arm": "baseline",
+      "home_first_wrong": [
+        {
+          "value": [
+            0,
+            617,
+            2997
+          ],
+          "n": 160
+        }
+      ],
+      "source_home_then_actual_job": [],
+      "by_terminal": [
+        {
+          "order": "home_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "home_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 80
+        },
+        {
+          "order": "job_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 80
+        }
+      ]
+    },
+    {
+      "arm": "eligible",
+      "home_first_wrong": [
+        {
+          "value": [
+            0,
+            617,
+            2997
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            4,
+            752,
+            16
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            4,
+            3869,
+            16
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            7,
+            2997,
+            1
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            8,
+            2997,
+            1
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            9,
+            2997,
+            1
+          ],
+          "n": 20
+        },
+        {
+          "value": [
+            10,
+            2997,
+            1
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            10,
+            2997,
+            955
+          ],
+          "n": 48
+        }
+      ],
+      "source_home_then_actual_job": [],
+      "by_terminal": [
+        {
+          "order": "home_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "home_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 80
+        },
+        {
+          "order": "job_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 80
+        }
+      ]
+    },
+    {
+      "arm": "handoff",
+      "home_first_wrong": [
+        {
+          "value": [
+            0,
+            617,
+            2997
+          ],
+          "n": 160
+        }
+      ],
+      "source_home_then_actual_job": [],
+      "by_terminal": [
+        {
+          "order": "home_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "home_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 80
+        },
+        {
+          "order": "job_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 80
+        }
+      ]
+    },
+    {
+      "arm": "both",
+      "home_first_wrong": [
+        {
+          "value": [
+            0,
+            617,
+            2997
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            7,
+            2997,
+            1
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            8,
+            2997,
+            1
+          ],
+          "n": 40
+        },
+        {
+          "value": [
+            9,
+            2997,
+            1
+          ],
+          "n": 20
+        },
+        {
+          "value": [
+            10,
+            2997,
+            1
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            10,
+            2997,
+            955
+          ],
+          "n": 64
+        }
+      ],
+      "source_home_then_actual_job": [
+        {
+          "value": [
+            1,
+            null,
+            "other",
+            false
+          ],
+          "n": 80
+        },
+        {
+          "value": [
+            955,
+            null,
+            "other",
+            false
+          ],
+          "n": 64
+        }
+      ],
+      "by_terminal": [
+        {
+          "order": "home_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "home_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 80
+        },
+        {
+          "order": "job_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 80
+        }
+      ]
+    },
+    {
+      "arm": "wrong",
+      "home_first_wrong": [
+        {
+          "value": [
+            4,
+            752,
+            16
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            4,
+            3869,
+            16
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            7,
+            2997,
+            1
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            8,
+            2997,
+            1
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            9,
+            2997,
+            1
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            10,
+            2997,
+            1
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            10,
+            2997,
+            955
+          ],
+          "n": 48
+        }
+      ],
+      "source_home_then_actual_job": [],
+      "by_terminal": [
+        {
+          "order": "home_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "home_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "arm": "home",
+      "home_first_wrong": [
+        {
+          "value": [
+            7,
+            2997,
+            1
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            8,
+            2997,
+            1
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            9,
+            2997,
+            1
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            10,
+            2997,
+            1
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            10,
+            2997,
+            955
+          ],
+          "n": 64
+        }
+      ],
+      "source_home_then_actual_job": [
+        {
+          "value": [
+            1,
+            null,
+            "other",
+            false
+          ],
+          "n": 96
+        },
+        {
+          "value": [
+            955,
+            null,
+            "other",
+            false
+          ],
+          "n": 64
+        }
+      ],
+      "by_terminal": [
+        {
+          "order": "home_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "home_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "arm": "key",
+      "home_first_wrong": [
+        {
+          "value": [
+            0,
+            617,
+            2997
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            8,
+            1541,
+            960
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            8,
+            1541,
+            2911
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            9,
+            1541,
+            960
+          ],
+          "n": 20
+        },
+        {
+          "value": [
+            9,
+            1541,
+            2911
+          ],
+          "n": 20
+        },
+        {
+          "value": [
+            10,
+            1541,
+            960
+          ],
+          "n": 10
+        },
+        {
+          "value": [
+            10,
+            1541,
+            2911
+          ],
+          "n": 10
+        },
+        {
+          "value": [
+            11,
+            1541,
+            960
+          ],
+          "n": 40
+        },
+        {
+          "value": [
+            11,
+            1541,
+            2911
+          ],
+          "n": 40
+        }
+      ],
+      "source_home_then_actual_job": [
+        {
+          "value": [
+            2997,
+            1223,
+            "other",
+            false
+          ],
+          "n": 144
+        }
+      ],
+      "by_terminal": [
+        {
+          "order": "home_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "home_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 80
+        },
+        {
+          "order": "job_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 80
+        }
+      ]
+    },
+    {
+      "arm": "badkey",
+      "home_first_wrong": [
+        {
+          "value": [
+            0,
+            617,
+            2997
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            7,
+            2997,
+            1
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            8,
+            2997,
+            1
+          ],
+          "n": 40
+        },
+        {
+          "value": [
+            9,
+            2997,
+            1
+          ],
+          "n": 20
+        },
+        {
+          "value": [
+            10,
+            2997,
+            1
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            10,
+            2997,
+            955
+          ],
+          "n": 64
+        }
+      ],
+      "source_home_then_actual_job": [
+        {
+          "value": [
+            1,
+            null,
+            "other",
+            false
+          ],
+          "n": 80
+        },
+        {
+          "value": [
+            955,
+            null,
+            "other",
+            false
+          ],
+          "n": 64
+        }
+      ],
+      "by_terminal": [
+        {
+          "order": "home_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "home_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 0
+        },
+        {
+          "order": "job_first",
+          "fourth": "home",
+          "n": 80,
+          "exact": 80
+        },
+        {
+          "order": "job_first",
+          "fourth": "stop",
+          "n": 80,
+          "exact": 80
+        }
+      ]
+    }
+  ]
+}

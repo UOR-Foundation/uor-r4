@@ -1,0 +1,85 @@
+{
+  "failed": 342,
+  "at_release": 198,
+  "post_release_missing_live": 144,
+  "direct_copy": 162,
+  "matching_stock_successor": 162,
+  "direct_by_branch": [
+    {
+      "branch": "native_fallback",
+      "read": null,
+      "retried": true,
+      "form": 123,
+      "entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 108
+    },
+    {
+      "branch": "native_job",
+      "read": true,
+      "retried": true,
+      "form": 123,
+      "entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": 54
+    }
+  ],
+  "origin": [
+    {
+      "source": "neutral",
+      "n": 81
+    },
+    {
+      "source": "primary",
+      "n": 81
+    }
+  ],
+  "other_release_errors": [
+    {
+      "actual": 2997,
+      "outcome": "false",
+      "read": null,
+      "n": 36
+    }
+  ],
+  "example": {
+    "id": "019b9c300202924ddd6da2f9e411607b4717adab0961791e8b52bb357b402064",
+    "gate": 22,
+    "period_source": 79,
+    "next_source": 80,
+    "cursor": 79,
+    "form": 123,
+    "entry": [
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actual": 934,
+    "read": true,
+    "outcome": "applies",
+    "branch": "native_job",
+    "first_wrong": [
+      22,
+      2997,
+      934
+    ],
+    "origin": "primary",
+    "original_clause_start": 80,
+    "retried": true,
+    "copied_first_user_clause": true,
+    "is_next_address_lookup": true,
+    "later_missing_live": false
+  }
+}

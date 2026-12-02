@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "dataset": "caseyallard/uor-r4-store",
+  "path": "results/codex/bound-instruction-20261125-f6da8e648ea1",
+  "revision": "84d23202518900eacfe0d3750900879bdb241520",
+  "archive_sha256": "f6da8e648ea1b699bc61218fd4125a23a26d7786727b97e8cd8078840972e320",
+  "compressed_bytes": 29126,
+  "reconstructed_d11": 9,
+  "verified_model_list_sha256": "fbdbace8a2ad28aca5e04c5eefb5d283ebd75536bd38e63502c333e4d0622365"
+}

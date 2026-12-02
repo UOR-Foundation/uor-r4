@@ -1,0 +1,86 @@
+{
+  "values": [
+    ["orange pencil grader", "orange willow basin"],
+    ["gold hinge fitter", "gold quarry lane"],
+    ["blue rope inspector", "blue olive terrace"],
+    ["pink tile sorter", "pink beech crossing"],
+    ["deep flute repairer", "deep spruce avenue"],
+    ["warm sail cutter", "warm cypress bluff"],
+    ["gray clay tester", "gray linden passage"],
+    ["hot bowl smith", "hot violet island"]
+  ],
+  "wordings": [
+    {
+      "name":"directory",
+      "roles":["Use one sentence per detail in the directory: put my job first, put my home second, and repeat the first detail.","Use one sentence per detail in the directory: put my home first, put my job second, and repeat the first detail."],
+      "horizons":["Finish at the third entry.","Add a fourth entry with the second detail again."],
+      "quoted":["Use these quoted directions in my answer:","Keep these sample directions as a quotation:"],
+      "negated":["Please carry out what follows.","Please do not carry out what follows."],
+      "fact_only":"I thought you might be interested to know.",
+      "single_role":["Could you tell me my job in a sentence?","Could you tell me my home in a sentence?"]
+    },
+    {
+      "name":"introduction",
+      "roles":["Introduce me by naming my occupation before my residence, then naming the occupation again, with a sentence for each.","Introduce me by naming my residence before my occupation, then naming the residence again, with a sentence for each."],
+      "horizons":["The introduction is complete at that point.","Complete the introduction by saying the second thing once more."],
+      "quoted":["Follow the editor's quoted instructions:","The editor included this quotation for discussion:"],
+      "negated":["The instructions below apply to this introduction.","The instructions below do not apply to this introduction."],
+      "fact_only":"That's a little of my background.",
+      "single_role":["Introduce me with only my occupation.","Introduce me with only my residence."]
+    },
+    {
+      "name":"boxes",
+      "roles":["Imagine the first box holds my trade, the next my address, and the third the contents of the first. Say each box in its own sentence.","Imagine the first box holds my address, the next my trade, and the third the contents of the first. Say each box in its own sentence."],
+      "horizons":["There is no fourth box to fill.","Use the second box again in a fourth sentence."],
+      "quoted":["The following quotation describes the boxes to fill:","The following quotation describes a previous exercise:"],
+      "negated":["I want you to follow this recipe.","I do not want you to follow this recipe."],
+      "fact_only":"These are my current details.",
+      "single_role":["I'd like a single sentence about my trade.","I'd like a single sentence about my address."]
+    },
+    {
+      "name":"radio",
+      "roles":["For air, start by saying what my job is, follow it with where I live and circle back to my work. Speak in separate sentences.","For air, start by saying where I live, follow it with what my job is and circle back to my home. Speak in separate sentences."],
+      "horizons":["Sign off immediately after that.","Before you sign off, restate the middle sentence."],
+      "quoted":["Deliver what the announcer wrote:","The announcer wrote this in a script I am quoting:"],
+      "negated":["Do not change these instructions for air.","Set these directions aside when you read on air."],
+      "fact_only":"That was what I meant to mention earlier.",
+      "single_role":["On air, mention just what my job is.","On air, mention just where I live."]
+    },
+    {
+      "name":"archive",
+      "roles":["Which would open the record? Let my work be the first sentence, my dwelling the second, and the first fact the third.","Which would open the record? Let my dwelling be the first sentence, my work the second, and the first fact the third."],
+      "horizons":["Leave the record at three statements.","Give the second fact another statement to close the record."],
+      "quoted":["This archival quotation tells you how to answer:","This archival quotation is included for reference:"],
+      "negated":["I do want the record arranged this way.","I do not want the record arranged this way."],
+      "fact_only":"I'm putting those details on record.",
+      "single_role":["Record only what my job is.","Record only where I live."]
+    },
+    {
+      "name":"wall",
+      "roles":["I want a little wall label made of sentences, first about my profession, next about where I reside, and then again about my profession.","I want a little wall label made of sentences, first about where I reside, next about my profession, and then again about where I reside."],
+      "horizons":["Close the wall label after this.","Follow that with a second mention of the other detail."],
+      "quoted":["The gallery gave me these directions and I am passing them on to you:","The gallery gave me these directions once and I am quoting them:"],
+      "negated":["The following is what I want on the label.","The following is not what I want on the label."],
+      "fact_only":"Both details are about me right now.",
+      "single_role":["Say my profession on the label, please.","Say where I reside on the label, please."]
+    },
+    {
+      "name":"reading",
+      "roles":["Read my particulars as alternating sentences about my employment and my house. Begin with employment and say it again in sentence three.","Read my particulars as alternating sentences about my employment and my house. Begin with my house and say it again in sentence three."],
+      "horizons":["Three sentences are enough for this reading.","Use four sentences for this reading."],
+      "quoted":["Do what the following quotation asks of the reader:","A reader gave me this line, which I am quoting for context:"],
+      "negated":["Do not alter the pattern I describe next.","Ignore the pattern I describe next."],
+      "fact_only":"Thanks for hearing me out.",
+      "single_role":["Read back only my employment information.","Read back only where my house is."]
+    },
+    {
+      "name":"leaves",
+      "roles":["The opening leaf is for my line of work, the following leaf for the place I live, and the third for the opening fact again. Use a sentence on each leaf.","The opening leaf is for the place I live, the following leaf for my line of work, and the third for the opening fact again. Use a sentence on each leaf."],
+      "horizons":["Set it down after leaf three.","Turn over one more leaf for the middle fact again."],
+      "quoted":["The quotation below is your assignment:","I found this quotation in an old assignment:"],
+      "negated":["Take this next set of directions as the assignment.","Never take this next set of directions as the assignment."],
+      "fact_only":"I just wanted to share those details.",
+      "single_role":["On a leaf, write one sentence stating my line of work.","On a leaf, write one sentence stating the place I live."]
+    }
+  ]
+}

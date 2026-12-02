@@ -1,0 +1,70 @@
+[
+  {
+    "stock_stop": "eos",
+    "ending": "job",
+    "rows": 80,
+    "counts": [
+      {
+        "arm": "advance",
+        "first": 0,
+        "returned": 0
+      },
+      {
+        "arm": "persistent",
+        "first": 80,
+        "returned": 0
+      }
+    ]
+  },
+  {
+    "stock_stop": "eos",
+    "ending": "now",
+    "rows": 128,
+    "counts": [
+      {
+        "arm": "advance",
+        "first": 80,
+        "returned": 80
+      },
+      {
+        "arm": "persistent",
+        "first": 80,
+        "returned": 80
+      }
+    ]
+  },
+  {
+    "stock_stop": "eos",
+    "ending": "present",
+    "rows": 128,
+    "counts": [
+      {
+        "arm": "advance",
+        "first": 80,
+        "returned": 80
+      },
+      {
+        "arm": "persistent",
+        "first": 80,
+        "returned": 80
+      }
+    ]
+  },
+  {
+    "stock_stop": "max_tokens",
+    "ending": "job",
+    "rows": 48,
+    "counts": [
+      {
+        "arm": "advance",
+        "first": 0,
+        "returned": 0
+      },
+      {
+        "arm": "persistent",
+        "first": 48,
+        "returned": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,194 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -53,8 +53,8 @@
+ use remaining_form::{FormState, RowTier, HOME_FORM};
+ #[path = "retry.rs"]
+ mod retry;
++pub use retry::{IsWitnessPolicy, RetryPolicy, SourceWitnessPolicy};
+ use retry::{ReadWitness, RetryTrace};
+-pub use retry::{RetryPolicy, SourceWitnessPolicy};
+ #[path = "home_entry.rs"]
+ mod home_entry;
+ pub use home_entry::{valid_home_entry, HomeEntryPolicy};
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -8,7 +8,10 @@
+ use super::job_value::JobValueMode;
+ use super::post_home::{PostHomePolicy, PostHomeProbe};
+ use super::remaining_form::{FormLookup, FormState};
+-use super::retry::{MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy, SourceWitnessScope};
++use super::retry::{
++    IsWitnessPolicy, IsWitnessResult, MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy,
++    SourceWitnessScope,
++};
+ use super::third_period::{ThirdPeriodPolicy, ThirdPeriodTrace};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+ 
+@@ -115,6 +118,7 @@
+     pub retry_policy: RetryPolicy,
+     pub unresolved_missed: bool,
+     pub miss_events: Vec<MissEvent>,
++    pub is_witness: Option<IsWitnessResult>,
+     pub home_entry: Option<HomeEntryEvent>,
+     pub home_gate: Option<HomeGate>,
+     pub home_span: Option<HomeSpan>,
+@@ -532,6 +536,44 @@
+     }
+ 
+     #[allow(clippy::too_many_arguments)]
++    pub fn is_witness_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        witness: IsWitnessPolicy,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic_with_witness(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            RetryPolicy::Selective,
++            source.map(|source| (HomeEntryPolicy::Rebase, source)),
++            Some(HomeFactorial::Both),
++            Some(CarryPolicy::Both.release()),
++            Some(CarryPolicy::Both),
++            Some(SourceWitnessPolicy::Verified),
++            Some(third),
++            Some((
++                FourthHomePolicy::Both,
++                Some(PostJobKeyMode::Passing),
++                Some(AssistantNextMode::Next),
++                Some(HomeHandoffMode::Handoff),
++                Some(FormOrderMode::AssistantAdvance(
++                    super::JobAdvanceMode::Persistent,
++                )),
++            )),
++            Some(witness),
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
+     fn run_cursor_diagnostic(
+         &self,
+         ladder: &Ladder,
+@@ -554,6 +596,48 @@
+             Option<FormOrderMode>,
+         )>,
+     ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic_with_witness(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            policy,
++            home,
++            factorial,
++            post_home,
++            carry_policy,
++            source_witness_policy,
++            third_period_policy,
++            fourth_home_policy,
++            None,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    fn run_cursor_diagnostic_with_witness(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        policy: RetryPolicy,
++        home: Option<(HomeEntryPolicy, usize)>,
++        factorial: Option<HomeFactorial>,
++        post_home: Option<PostHomePolicy>,
++        carry_policy: Option<CarryPolicy>,
++        source_witness_policy: Option<SourceWitnessPolicy>,
++        third_period_policy: Option<ThirdPeriodPolicy>,
++        fourth_home_policy: Option<(
++            FourthHomePolicy,
++            Option<PostJobKeyMode>,
++            Option<AssistantNextMode>,
++            Option<HomeHandoffMode>,
++            Option<FormOrderMode>,
++        )>,
++        is_witness_policy: Option<IsWitnessPolicy>,
++    ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+             let mut trace = CursorTrace::new(arm);
+@@ -587,6 +671,17 @@
+                 None,
+                 Some(&mut trace),
+             );
++            let is_witness = is_witness_policy.map(|policy| {
++                trace.retry.finish_is_witness(
++                    policy,
++                    arm,
++                    trace.form_order.as_ref(),
++                    prompt,
++                    &reply,
++                    &trace.steps,
++                    self.eos,
++                )
++            });
+             let retry = match policy {
+                 RetryPolicy::Blanket => missed,
+                 RetryPolicy::Selective => trace.retry.unresolved,
+@@ -627,6 +722,7 @@
+                 retry_policy: policy,
+                 unresolved_missed: trace.retry.unresolved,
+                 miss_events: trace.retry.events,
++                is_witness,
+                 home_entry,
+                 home_gate,
+                 home_span: trace.home_span,
+--- a/crates/uor-r4-discrete/src/retry.rs
++++ b/crates/uor-r4-discrete/src/retry.rs
+@@ -1,3 +1,7 @@
++#[path = "is_witness.rs"]
++mod is_witness;
++pub use is_witness::{IsWitnessPolicy, IsWitnessResult};
++
+ use super::persistent_cursor_diagnostic::{CursorStep, JOB_OPENER};
+ use super::post_home::JOB_FORM;
+ use super::remaining_form::RowTier;
+--- a/crates/uor-r4-discrete/src/job_is.rs
++++ b/crates/uor-r4-discrete/src/job_is.rs
+@@ -109,6 +109,27 @@
+ }
+ 
+ impl JobIs {
++    pub(super) fn normal_matches_retry_cohort(
++        &self,
++        index: usize,
++        step: &super::persistent_cursor_diagnostic::CursorStep,
++        empty: bool,
++    ) -> bool {
++        let Some(event) = self.event.as_ref() else {
++            return false;
++        };
++        let Some(normal) = event.normal.as_ref() else {
++            return false;
++        };
++        let row_position = if empty { 3 } else { 1 };
++        event.index == index
++            && normal.slot == Some(row_position)
++            && normal.rank == Some(row_position)
++            && normal.entry == step.proposal_raw[16..21]
++            && normal.source == step.stock_source
++            && normal.token == step.stock_token
++    }
++
+     pub(super) fn emitted_is_source(
+         &self,
+         index: usize,

@@ -1,0 +1,217 @@
+{
+  "all_rows": 128,
+  "positives": 128,
+  "negatives": 0,
+  "terminal_pairs": 64,
+  "fact_blocks": 4,
+  "questions": [
+    {
+      "key": [
+        0,
+        "Which work location did I mention in my opening message?"
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        1,
+        "What place did I give when describing my job?"
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        2,
+        "Which place was my stated job location?"
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        3,
+        "Can you identify the workplace from my first message?"
+      ],
+      "rows": 32
+    }
+  ],
+  "crosses": [
+    {
+      "key": [
+        0,
+        0
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        0,
+        1
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        0,
+        2
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        0,
+        3
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        1,
+        0
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        1,
+        1
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        1,
+        2
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        1,
+        3
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        2,
+        0
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        2,
+        1
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        2,
+        2
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        2,
+        3
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        3,
+        0
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        3,
+        1
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        3,
+        2
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        3,
+        3
+      ],
+      "rows": 8
+    }
+  ],
+  "strata": [
+    {
+      "key": [
+        "negation",
+        false,
+        "home"
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "negation",
+        false,
+        "stop"
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "negation",
+        true,
+        "home"
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "negation",
+        true,
+        "stop"
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "question",
+        false,
+        "home"
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "question",
+        false,
+        "stop"
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "question",
+        true,
+        "home"
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "question",
+        true,
+        "stop"
+      ],
+      "rows": 16
+    }
+  ]
+}

@@ -1,0 +1,721 @@
+{
+  "triplets": 64,
+  "near": [
+    {
+      "wording": "w0",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 16,
+        "keys": [
+          {
+            "v": false,
+            "n": 16
+          }
+        ],
+        "keys_without_tail": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "history": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "forms": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "source_ahead": [
+          {
+            "v": [
+              1601,
+              1049
+            ],
+            "n": 16
+          }
+        ],
+        "action": [
+          {
+            "v": [
+              1601,
+              1049
+            ],
+            "n": 16
+          }
+        ],
+        "prefix_equal": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "wording": "w1",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 16,
+        "keys": [
+          {
+            "v": false,
+            "n": 16
+          }
+        ],
+        "keys_without_tail": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "history": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "forms": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "source_ahead": [
+          {
+            "v": [
+              1601,
+              1049
+            ],
+            "n": 16
+          }
+        ],
+        "action": [
+          {
+            "v": [
+              1601,
+              1049
+            ],
+            "n": 16
+          }
+        ],
+        "prefix_equal": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "wording": "w2",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            false,
+            false
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 0,
+        "keys": [],
+        "keys_without_tail": [],
+        "history": [],
+        "forms": [],
+        "source_ahead": [],
+        "action": [],
+        "prefix_equal": []
+      }
+    },
+    {
+      "wording": "w3",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            false,
+            false
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 0,
+        "keys": [],
+        "keys_without_tail": [],
+        "history": [],
+        "forms": [],
+        "source_ahead": [],
+        "action": [],
+        "prefix_equal": []
+      }
+    }
+  ],
+  "away": [
+    {
+      "wording": "w0",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 16,
+        "keys": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "keys_without_tail": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "history": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "forms": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "source_ahead": [
+          {
+            "v": [
+              1601,
+              1601
+            ],
+            "n": 16
+          }
+        ],
+        "action": [
+          {
+            "v": [
+              1601,
+              1601
+            ],
+            "n": 16
+          }
+        ],
+        "prefix_equal": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "wording": "w1",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 16,
+        "keys": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "keys_without_tail": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "history": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "forms": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "source_ahead": [
+          {
+            "v": [
+              1601,
+              1601
+            ],
+            "n": 16
+          }
+        ],
+        "action": [
+          {
+            "v": [
+              1601,
+              1601
+            ],
+            "n": 16
+          }
+        ],
+        "prefix_equal": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "wording": "w2",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            false,
+            false
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 0,
+        "keys": [],
+        "keys_without_tail": [],
+        "history": [],
+        "forms": [],
+        "source_ahead": [],
+        "action": [],
+        "prefix_equal": []
+      }
+    },
+    {
+      "wording": "w3",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            false,
+            false
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 0,
+        "keys": [],
+        "keys_without_tail": [],
+        "history": [],
+        "forms": [],
+        "source_ahead": [],
+        "action": [],
+        "prefix_equal": []
+      }
+    }
+  ],
+  "move": [
+    {
+      "wording": "w0",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 16,
+        "keys": [
+          {
+            "v": false,
+            "n": 16
+          }
+        ],
+        "keys_without_tail": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "history": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "forms": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "source_ahead": [
+          {
+            "v": [
+              1049,
+              1601
+            ],
+            "n": 16
+          }
+        ],
+        "action": [
+          {
+            "v": [
+              1049,
+              1601
+            ],
+            "n": 16
+          }
+        ],
+        "prefix_equal": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "wording": "w1",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 16,
+        "keys": [
+          {
+            "v": false,
+            "n": 16
+          }
+        ],
+        "keys_without_tail": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "history": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "forms": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ],
+        "source_ahead": [
+          {
+            "v": [
+              1049,
+              1601
+            ],
+            "n": 16
+          }
+        ],
+        "action": [
+          {
+            "v": [
+              1049,
+              1601
+            ],
+            "n": 16
+          }
+        ],
+        "prefix_equal": [
+          {
+            "v": true,
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "wording": "w2",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            false,
+            false
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 0,
+        "keys": [],
+        "keys_without_tail": [],
+        "history": [],
+        "forms": [],
+        "source_ahead": [],
+        "action": [],
+        "prefix_equal": []
+      }
+    },
+    {
+      "wording": "w3",
+      "n": 16,
+      "reach": [
+        {
+          "v": [
+            false,
+            false
+          ],
+          "n": 16
+        }
+      ],
+      "form_route_equal": [
+        {
+          "v": true,
+          "n": 16
+        }
+      ],
+      "matched": {
+        "n": 0,
+        "keys": [],
+        "keys_without_tail": [],
+        "history": [],
+        "forms": [],
+        "source_ahead": [],
+        "action": [],
+        "prefix_equal": []
+      }
+    }
+  ],
+  "old_dictionary": [
+    {
+      "dimension": "history",
+      "results": [
+        {
+          "v": [
+            "away",
+            "ambiguous",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "v": [
+            "continue",
+            "ambiguous",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "v": [
+            "near",
+            "ambiguous",
+            null
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "dimension": "forms",
+      "results": [
+        {
+          "v": [
+            "away",
+            "ambiguous",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "v": [
+            "continue",
+            "ambiguous",
+            null
+          ],
+          "n": 32
+        },
+        {
+          "v": [
+            "near",
+            "ambiguous",
+            null
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "dimension": "ahead",
+      "results": [
+        {
+          "v": [
+            "away",
+            "wrong",
+            "continue"
+          ],
+          "n": 32
+        },
+        {
+          "v": [
+            "continue",
+            "correct",
+            "continue"
+          ],
+          "n": 32
+        },
+        {
+          "v": [
+            "near",
+            "correct",
+            "extend"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "dimension": "keys",
+      "results": [
+        {
+          "v": [
+            "away",
+            "wrong",
+            "continue"
+          ],
+          "n": 32
+        },
+        {
+          "v": [
+            "continue",
+            "correct",
+            "continue"
+          ],
+          "n": 32
+        },
+        {
+          "v": [
+            "near",
+            "correct",
+            "extend"
+          ],
+          "n": 32
+        }
+      ]
+    }
+  ]
+}

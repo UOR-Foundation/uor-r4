@@ -1,0 +1,1752 @@
+{
+  "address_chains": [
+    {
+      "ending": "job",
+      "arms": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "question",
+                "target_entry": [
+                  2,
+                  13,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "second_role": "other_prompt",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "boundary_absent",
+                "target_entry": null,
+                "second_entry": null,
+                "second_role": "no_step",
+                "second_inherits": false
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "first_assistant_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  2,
+                  13,
+                  0,
+                  0,
+                  0
+                ],
+                "second_role": "other_prompt",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "boundary_absent",
+                "target_entry": null,
+                "second_entry": null,
+                "second_role": "no_step",
+                "second_inherits": false
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "original_user_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "second_role": "other_prompt",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "boundary_absent",
+                "target_entry": null,
+                "second_entry": null,
+                "second_role": "no_step",
+                "second_inherits": false
+              },
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "arms": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "question",
+                "target_entry": [
+                  2,
+                  13,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  3910
+                ],
+                "second_role": "none",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "none",
+                "target_entry": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  435
+                ],
+                "second_entry": null,
+                "second_role": "none",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "first_assistant_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  2,
+                  13,
+                  0,
+                  0,
+                  0
+                ],
+                "second_role": "other_prompt",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "first_assistant_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  435
+                ],
+                "second_role": "none",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "original_user_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_role": "next_assistant_value",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "original_user_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_role": "next_assistant_value",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "arms": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "question",
+                "target_entry": [
+                  2,
+                  13,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  3910
+                ],
+                "second_role": "none",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "none",
+                "target_entry": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  435
+                ],
+                "second_entry": null,
+                "second_role": "none",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "first_assistant_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  2,
+                  13,
+                  0,
+                  0,
+                  0
+                ],
+                "second_role": "other_prompt",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "first_assistant_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  435
+                ],
+                "second_role": "none",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "first",
+          "joint": [
+            {
+              "value": {
+                "value_source": "original_user_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_role": "next_assistant_value",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "retained",
+          "joint": [
+            {
+              "value": {
+                "value_source": "original_user_value",
+                "target_entry": [
+                  3,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_entry": [
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "second_role": "next_assistant_value",
+                "second_inherits": true
+              },
+              "n": 128
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cross_source": [
+    {
+      "ending": "job",
+      "rows": 128,
+      "first_equal": 0,
+      "retained_equal": 128
+    },
+    {
+      "ending": "now",
+      "rows": 128,
+      "first_equal": 0,
+      "retained_equal": 0
+    },
+    {
+      "ending": "present",
+      "rows": 128,
+      "first_equal": 0,
+      "retained_equal": 0
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "b004d4ef482fe8f20516fde96df8437b7abea35f7196175f33ef7b014fe72476",
+      "pair": "p0-a0-w0-job",
+      "intent": "continue",
+      "ending": "job",
+      "prompt_length": 147,
+      "native": [
+        {
+          "exact": false,
+          "terminal": "eos",
+          "value_index": 20,
+          "value_source_role": "question",
+          "value": {
+            "index": 20,
+            "action": "released",
+            "entry": [
+              2,
+              13,
+              0,
+              0,
+              0
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 435,
+            "source": 133,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": 435
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              2,
+              7,
+              2,
+              0,
+              435
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 1074,
+            "source": 11,
+            "incoming_cursor": 133,
+            "lookup_cursor": 133,
+            "readback": 1074
+          },
+          "first_wrong": {
+            "index": 20,
+            "relative": 0,
+            "expected": 1074,
+            "actual": 435,
+            "step": {
+              "index": 20,
+              "action": "released",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 435,
+              "source": 133,
+              "incoming_cursor": 149,
+              "lookup_cursor": 149,
+              "readback": 435
+            }
+          },
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "eos",
+          "value_index": null,
+          "value_source_role": "boundary_absent",
+          "value": null,
+          "following": null,
+          "first_wrong": {
+            "index": 2,
+            "relative": null,
+            "expected": 435,
+            "actual": 262,
+            "step": {
+              "index": 2,
+              "action": "before_slot",
+              "entry": [
+                2,
+                7,
+                1,
+                0,
+                1541
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 262,
+              "source": 92,
+              "incoming_cursor": 139,
+              "lookup_cursor": 139,
+              "readback": 262
+            }
+          },
+          "first_unresolved": {
+            "index": 2,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "assistant": [
+        {
+          "exact": false,
+          "terminal": "eos",
+          "value_index": 20,
+          "value_source_role": "first_assistant_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_assistant",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 150,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              2,
+              13,
+              0,
+              0,
+              0
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 435,
+            "source": 133,
+            "incoming_cursor": 150,
+            "lookup_cursor": 150,
+            "readback": 435
+          },
+          "first_wrong": {
+            "index": 21,
+            "relative": 1,
+            "expected": 2048,
+            "actual": 435,
+            "step": {
+              "index": 21,
+              "action": "released",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 435,
+              "source": 133,
+              "incoming_cursor": 150,
+              "lookup_cursor": 150,
+              "readback": 435
+            }
+          },
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "eos",
+          "value_index": null,
+          "value_source_role": "boundary_absent",
+          "value": null,
+          "following": null,
+          "first_wrong": {
+            "index": 2,
+            "relative": null,
+            "expected": 435,
+            "actual": 262,
+            "step": {
+              "index": 2,
+              "action": "before_slot",
+              "entry": [
+                2,
+                7,
+                1,
+                0,
+                1541
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 262,
+              "source": 92,
+              "incoming_cursor": 139,
+              "lookup_cursor": 139,
+              "readback": 262
+            }
+          },
+          "first_unresolved": {
+            "index": 2,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "user": [
+        {
+          "exact": false,
+          "terminal": "eos",
+          "value_index": 20,
+          "value_source_role": "original_user_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_user",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 11,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              2,
+              7,
+              2,
+              0,
+              435
+            ],
+            "kind": 1,
+            "form": 1223,
+            "emitted": 1074,
+            "source": 11,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "readback": 1074
+          },
+          "first_wrong": {
+            "index": 21,
+            "relative": 1,
+            "expected": 2048,
+            "actual": 1074,
+            "step": {
+              "index": 21,
+              "action": "released",
+              "entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "kind": 1,
+              "form": 1223,
+              "emitted": 1074,
+              "source": 11,
+              "incoming_cursor": 11,
+              "lookup_cursor": 11,
+              "readback": 1074
+            }
+          },
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "eos",
+          "value_index": null,
+          "value_source_role": "boundary_absent",
+          "value": null,
+          "following": null,
+          "first_wrong": {
+            "index": 2,
+            "relative": null,
+            "expected": 435,
+            "actual": 262,
+            "step": {
+              "index": 2,
+              "action": "before_slot",
+              "entry": [
+                2,
+                7,
+                1,
+                0,
+                1541
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 262,
+              "source": 92,
+              "incoming_cursor": 139,
+              "lookup_cursor": 139,
+              "readback": 262
+            }
+          },
+          "first_unresolved": {
+            "index": 2,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1951cdecf4fe22e717187193698eabdaec4bfece0f67a09ae370fa408978ffa7",
+      "pair": "p0-a0-w0-now",
+      "intent": "continue",
+      "ending": "now",
+      "prompt_length": 147,
+      "native": [
+        {
+          "exact": false,
+          "terminal": "exhausted",
+          "value_index": 20,
+          "value_source_role": "question",
+          "value": {
+            "index": 20,
+            "action": "released",
+            "entry": [
+              2,
+              13,
+              0,
+              0,
+              0
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 1146,
+            "source": 133,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": 1146
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              3910
+            ],
+            "kind": 1,
+            "form": 1223,
+            "emitted": 3910,
+            "source": null,
+            "incoming_cursor": 133,
+            "lookup_cursor": 133,
+            "readback": null
+          },
+          "first_wrong": {
+            "index": 20,
+            "relative": 0,
+            "expected": 1074,
+            "actual": 1146,
+            "step": {
+              "index": 20,
+              "action": "released",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 1146,
+              "source": 133,
+              "incoming_cursor": 149,
+              "lookup_cursor": 149,
+              "readback": 1146
+            }
+          },
+          "first_unresolved": {
+            "index": 1,
+            "form": 123,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "exhausted",
+          "value_index": 20,
+          "value_source_role": "none",
+          "value": {
+            "index": 20,
+            "action": "released",
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              435
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 435,
+            "source": null,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": null
+          },
+          "following": {
+            "index": 21,
+            "action": null,
+            "entry": null,
+            "kind": null,
+            "form": null,
+            "emitted": null,
+            "source": null,
+            "incoming_cursor": null,
+            "lookup_cursor": null,
+            "readback": null
+          },
+          "first_wrong": {
+            "index": 20,
+            "relative": 0,
+            "expected": 1074,
+            "actual": 435,
+            "step": {
+              "index": 20,
+              "action": "released",
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 435,
+              "source": null,
+              "incoming_cursor": 149,
+              "lookup_cursor": 149,
+              "readback": null
+            }
+          },
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "assistant": [
+        {
+          "exact": false,
+          "terminal": "exhausted",
+          "value_index": 20,
+          "value_source_role": "first_assistant_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_assistant",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 150,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              2,
+              13,
+              0,
+              0,
+              0
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 1146,
+            "source": 133,
+            "incoming_cursor": 150,
+            "lookup_cursor": 150,
+            "readback": 1146
+          },
+          "first_wrong": {
+            "index": 21,
+            "relative": 1,
+            "expected": 2048,
+            "actual": 1146,
+            "step": {
+              "index": 21,
+              "action": "released",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 1146,
+              "source": 133,
+              "incoming_cursor": 150,
+              "lookup_cursor": 150,
+              "readback": 1146
+            }
+          },
+          "first_unresolved": {
+            "index": 1,
+            "form": 123,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "exhausted",
+          "value_index": 20,
+          "value_source_role": "first_assistant_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_assistant",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 150,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              435
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 435,
+            "source": null,
+            "incoming_cursor": 150,
+            "lookup_cursor": 150,
+            "readback": null
+          },
+          "first_wrong": {
+            "index": 21,
+            "relative": 1,
+            "expected": 2048,
+            "actual": 435,
+            "step": {
+              "index": 21,
+              "action": "released",
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 435,
+              "source": null,
+              "incoming_cursor": 150,
+              "lookup_cursor": 150,
+              "readback": null
+            }
+          },
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "user": [
+        {
+          "exact": true,
+          "terminal": "eos",
+          "value_index": 20,
+          "value_source_role": "original_user_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_user",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 11,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 1,
+            "form": 1223,
+            "emitted": 2048,
+            "source": 151,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "readback": 2048
+          },
+          "first_wrong": null,
+          "first_unresolved": {
+            "index": 1,
+            "form": 123,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": true,
+          "terminal": "eos",
+          "value_index": 20,
+          "value_source_role": "original_user_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_user",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 11,
+            "incoming_cursor": 149,
+            "lookup_cursor": 149,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 1,
+            "form": 1223,
+            "emitted": 2048,
+            "source": 151,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "readback": 2048
+          },
+          "first_wrong": null,
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4299b0170745ee391bf3658d97ceaf26aba7938036740053c24fdc8f3570df1",
+      "pair": "p0-a0-w0-present",
+      "intent": "continue",
+      "ending": "present",
+      "prompt_length": 152,
+      "native": [
+        {
+          "exact": false,
+          "terminal": "exhausted",
+          "value_index": 20,
+          "value_source_role": "question",
+          "value": {
+            "index": 20,
+            "action": "released",
+            "entry": [
+              2,
+              13,
+              0,
+              0,
+              0
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 1643,
+            "source": 138,
+            "incoming_cursor": 154,
+            "lookup_cursor": 154,
+            "readback": 1643
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              3910
+            ],
+            "kind": 1,
+            "form": 1223,
+            "emitted": 3910,
+            "source": null,
+            "incoming_cursor": 138,
+            "lookup_cursor": 138,
+            "readback": null
+          },
+          "first_wrong": {
+            "index": 20,
+            "relative": 0,
+            "expected": 1074,
+            "actual": 1643,
+            "step": {
+              "index": 20,
+              "action": "released",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 1643,
+              "source": 138,
+              "incoming_cursor": 154,
+              "lookup_cursor": 154,
+              "readback": 1643
+            }
+          },
+          "first_unresolved": {
+            "index": 1,
+            "form": 123,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "exhausted",
+          "value_index": 20,
+          "value_source_role": "none",
+          "value": {
+            "index": 20,
+            "action": "released",
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              435
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 435,
+            "source": null,
+            "incoming_cursor": 154,
+            "lookup_cursor": 154,
+            "readback": null
+          },
+          "following": {
+            "index": 21,
+            "action": null,
+            "entry": null,
+            "kind": null,
+            "form": null,
+            "emitted": null,
+            "source": null,
+            "incoming_cursor": null,
+            "lookup_cursor": null,
+            "readback": null
+          },
+          "first_wrong": {
+            "index": 20,
+            "relative": 0,
+            "expected": 1074,
+            "actual": 435,
+            "step": {
+              "index": 20,
+              "action": "released",
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 435,
+              "source": null,
+              "incoming_cursor": 154,
+              "lookup_cursor": 154,
+              "readback": null
+            }
+          },
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "assistant": [
+        {
+          "exact": false,
+          "terminal": "exhausted",
+          "value_index": 20,
+          "value_source_role": "first_assistant_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_assistant",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 155,
+            "incoming_cursor": 154,
+            "lookup_cursor": 154,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              2,
+              13,
+              0,
+              0,
+              0
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 1643,
+            "source": 138,
+            "incoming_cursor": 155,
+            "lookup_cursor": 155,
+            "readback": 1643
+          },
+          "first_wrong": {
+            "index": 21,
+            "relative": 1,
+            "expected": 2048,
+            "actual": 1643,
+            "step": {
+              "index": 21,
+              "action": "released",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 1643,
+              "source": 138,
+              "incoming_cursor": 155,
+              "lookup_cursor": 155,
+              "readback": 1643
+            }
+          },
+          "first_unresolved": {
+            "index": 1,
+            "form": 123,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "exhausted",
+          "value_index": 20,
+          "value_source_role": "first_assistant_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_assistant",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 155,
+            "incoming_cursor": 154,
+            "lookup_cursor": 154,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              435
+            ],
+            "kind": 0,
+            "form": 1223,
+            "emitted": 435,
+            "source": null,
+            "incoming_cursor": 155,
+            "lookup_cursor": 155,
+            "readback": null
+          },
+          "first_wrong": {
+            "index": 21,
+            "relative": 1,
+            "expected": 2048,
+            "actual": 435,
+            "step": {
+              "index": 21,
+              "action": "released",
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 435,
+              "source": null,
+              "incoming_cursor": 155,
+              "lookup_cursor": 155,
+              "readback": null
+            }
+          },
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "user": [
+        {
+          "exact": true,
+          "terminal": "eos",
+          "value_index": 20,
+          "value_source_role": "original_user_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_user",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 11,
+            "incoming_cursor": 154,
+            "lookup_cursor": 154,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 1,
+            "form": 1223,
+            "emitted": 2048,
+            "source": 156,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "readback": 2048
+          },
+          "first_wrong": null,
+          "first_unresolved": {
+            "index": 1,
+            "form": 123,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": true,
+          "terminal": "eos",
+          "value_index": 20,
+          "value_source_role": "original_user_value",
+          "value": {
+            "index": 20,
+            "action": "job_value_user",
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 6,
+            "form": null,
+            "emitted": 1074,
+            "source": 11,
+            "incoming_cursor": 154,
+            "lookup_cursor": 154,
+            "readback": 1074
+          },
+          "following": {
+            "index": 21,
+            "action": "released",
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "kind": 1,
+            "form": 1223,
+            "emitted": 2048,
+            "source": 156,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "readback": 2048
+          },
+          "first_wrong": null,
+          "first_unresolved": {
+            "index": 19,
+            "form": 1223,
+            "slot": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ]
+    }
+  ]
+}

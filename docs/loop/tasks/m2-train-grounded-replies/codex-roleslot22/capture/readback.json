@@ -1,0 +1,58 @@
+{
+  "rows": 512,
+  "first_stock_eos": 512,
+  "second_stock_eos": 232,
+  "second_stock_max_tokens": 280,
+  "stock_exact": 0,
+  "original_source_and_decoy_bound": 512,
+  "verified_current_user_fences": 512,
+  "verified_physical_bindings": 1024,
+  "distinct_decoy_count_per_row": [
+    {
+      "same_id_rivals": 1,
+      "rows": 512
+    }
+  ],
+  "gold_tokens": {
+    "min": 19,
+    "max": 41
+  },
+  "prompt_tokens": {
+    "min": 135,
+    "max": 155
+  },
+  "mention_pairs": 256,
+  "opposite_order_pairs": 256,
+  "repeat_pairs": 256,
+  "terminal_pairs": 256,
+  "stock_by_factor": [
+    {
+      "order": "home_first",
+      "mention_first": "home",
+      "rows": 128,
+      "eos": 58,
+      "exact": 0
+    },
+    {
+      "order": "home_first",
+      "mention_first": "job",
+      "rows": 128,
+      "eos": 58,
+      "exact": 0
+    },
+    {
+      "order": "job_first",
+      "mention_first": "home",
+      "rows": 128,
+      "eos": 58,
+      "exact": 0
+    },
+    {
+      "order": "job_first",
+      "mention_first": "job",
+      "rows": 128,
+      "eos": 58,
+      "exact": 0
+    }
+  ]
+}

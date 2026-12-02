@@ -1,0 +1,112 @@
+{
+  "rows": 32,
+  "assistant_you": 32,
+  "live_from_successor": 0,
+  "in_from_next": 0,
+  "exact_home_opener_text": 0,
+  "entry_at_home": 0,
+  "entry_at_foil": 0,
+  "entire_original_home": 0,
+  "prefix_exact_through_home": 0,
+  "handoff_status": [
+    {
+      "entry": null,
+      "handoff": null,
+      "n": 32
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "04c9625764faa1de7cb881bf27f4667c07eecb0ee56df08fa9a0f6cfc0044507",
+      "job_period": 9,
+      "home": null,
+      "period": null,
+      "foil": 82,
+      "first_home_opener": false,
+      "first_you": 24,
+      "first_you_auth": true,
+      "next_live": false,
+      "next_in": false,
+      "entry_at_home": false,
+      "entry_at_foil": false,
+      "entire_home_original": false,
+      "whole_prefix_through_home": false,
+      "home_entry": null,
+      "home_handoff": null,
+      "context": [
+        {
+          "index": 9,
+          "form": 67,
+          "source": 17,
+          "incoming_cursor": 16,
+          "emitted": 16,
+          "piece": ".",
+          "action": "continue"
+        },
+        {
+          "index": 10,
+          "form": 9,
+          "source": 24,
+          "incoming_cursor": 17,
+          "emitted": 617,
+          "piece": " You",
+          "action": "released"
+        },
+        {
+          "index": 11,
+          "form": 67,
+          "source": 24,
+          "incoming_cursor": 24,
+          "emitted": 617,
+          "piece": " You",
+          "action": "released"
+        },
+        {
+          "index": 12,
+          "form": 123,
+          "source": 25,
+          "incoming_cursor": 24,
+          "emitted": 2097,
+          "piece": " live",
+          "action": "released"
+        },
+        {
+          "index": 13,
+          "form": 123,
+          "source": 26,
+          "incoming_cursor": 25,
+          "emitted": 315,
+          "piece": " in",
+          "action": "released"
+        },
+        {
+          "index": 14,
+          "form": 123,
+          "source": 27,
+          "incoming_cursor": 26,
+          "emitted": 896,
+          "piece": " hurt",
+          "action": "released"
+        },
+        {
+          "index": 15,
+          "form": 123,
+          "source": 28,
+          "incoming_cursor": 27,
+          "emitted": 1843,
+          "piece": " dangerous",
+          "action": "released"
+        }
+      ],
+      "period_step": {
+        "index": 18,
+        "form": 123,
+        "source": 31,
+        "incoming_cursor": 30,
+        "emitted": 312,
+        "piece": " th",
+        "action": "released"
+      }
+    }
+  ]
+}

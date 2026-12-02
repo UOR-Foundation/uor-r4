@@ -1,0 +1,12 @@
+{
+  "path": "results/codex/learned-role-action-20261125-92e42e4a8f4b",
+  "revision": "2fb2912bd051c0f6c4e5732b677b00255809456e",
+  "private": true,
+  "files": 3,
+  "bytes": 1153629,
+  "packet_sha256": "92e42e4a8f4b95bb95d65472834c304689b69a569895431feb30cafdae9a6693",
+  "members_sha256": "4af94d27a4c34564fbcb4b7a2beaec9d7d294924a3d967e355120ba573776433",
+  "sha256sums_sha256": "ccba645dd986dd1466f2f32c9f8526072647905c86c2db1b0e744e84904570ba",
+  "download_and_extraction_verified": true,
+  "signed_parent_student_reconstruction_verified": true
+}

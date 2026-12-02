@@ -1,0 +1,2403 @@
+{
+  "overall": {
+    "rows": 256,
+    "arms": [
+      {
+        "arm": "baseline",
+        "retry": 256,
+        "first": {
+          "exact": 160,
+          "eos": 256,
+          "full_source": 0,
+          "direct_handoffs": 0,
+          "release": 0,
+          "wrong": [
+            {
+              "value": [
+                19,
+                1170,
+                1787
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                19,
+                1787,
+                1170
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                22,
+                914,
+                1608
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                22,
+                1608,
+                914
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                22,
+                3475,
+                3904
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                22,
+                3904,
+                3475
+              ],
+              "n": 16
+            }
+          ],
+          "wrong_actions": [
+            {
+              "value": "released",
+              "n": 96
+            }
+          ],
+          "first_unresolved": [
+            {
+              "value": [
+                1,
+                123,
+                "before_slot"
+              ],
+              "n": 256
+            }
+          ],
+          "entry_evidence": [
+            {
+              "value": "accepted",
+              "n": 256
+            }
+          ],
+          "advance_evidence": []
+        },
+        "returned": {
+          "exact": 160,
+          "eos": 256,
+          "full_source": 0,
+          "direct_handoffs": 0,
+          "release": 0,
+          "wrong": [
+            {
+              "value": [
+                19,
+                1170,
+                1787
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                19,
+                1787,
+                1170
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                22,
+                914,
+                1608
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                22,
+                1608,
+                914
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                22,
+                3475,
+                3904
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                22,
+                3904,
+                3475
+              ],
+              "n": 16
+            }
+          ],
+          "wrong_actions": [
+            {
+              "value": "released",
+              "n": 96
+            }
+          ],
+          "first_unresolved": [
+            {
+              "value": [
+                16,
+                1223,
+                "released"
+              ],
+              "n": 96
+            },
+            {
+              "value": [
+                18,
+                1223,
+                "released"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                19,
+                1223,
+                "released"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                20,
+                1223,
+                "released"
+              ],
+              "n": 64
+            }
+          ],
+          "entry_evidence": [
+            {
+              "value": "accepted",
+              "n": 256
+            }
+          ],
+          "advance_evidence": []
+        },
+        "exact_pairs_first": 80,
+        "exact_pairs_returned": 80
+      },
+      {
+        "arm": "direct",
+        "retry": 256,
+        "first": {
+          "exact": 256,
+          "eos": 256,
+          "full_source": 256,
+          "direct_handoffs": 256,
+          "release": 256,
+          "wrong": [],
+          "wrong_actions": [],
+          "first_unresolved": [
+            {
+              "value": [
+                1,
+                123,
+                "before_slot"
+              ],
+              "n": 256
+            }
+          ],
+          "entry_evidence": [
+            {
+              "value": "accepted",
+              "n": 256
+            }
+          ],
+          "advance_evidence": []
+        },
+        "returned": {
+          "exact": 256,
+          "eos": 256,
+          "full_source": 256,
+          "direct_handoffs": 256,
+          "release": 256,
+          "wrong": [],
+          "wrong_actions": [],
+          "first_unresolved": [
+            {
+              "value": [
+                16,
+                1223,
+                "job_value_copy"
+              ],
+              "n": 96
+            },
+            {
+              "value": [
+                18,
+                1223,
+                "job_value_copy"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                19,
+                1223,
+                "job_value_copy"
+              ],
+              "n": 32
+            },
+            {
+              "value": [
+                20,
+                1223,
+                "job_value_copy"
+              ],
+              "n": 64
+            }
+          ],
+          "entry_evidence": [
+            {
+              "value": "accepted",
+              "n": 256
+            }
+          ],
+          "advance_evidence": []
+        },
+        "exact_pairs_first": 128,
+        "exact_pairs_returned": 128
+      }
+    ],
+    "first_changes": {
+      "kept": 160,
+      "gained": 96,
+      "lost": 0,
+      "still_wrong": 0,
+      "changed_error_offset": []
+    },
+    "returned_changes": {
+      "kept": 160,
+      "gained": 96,
+      "lost": 0,
+      "still_wrong": 0,
+      "changed_error_offset": []
+    }
+  },
+  "endings": [
+    {
+      "ending": "now",
+      "counts": {
+        "rows": 128,
+        "arms": [
+          {
+            "arm": "baseline",
+            "retry": 128,
+            "first": {
+              "exact": 80,
+              "eos": 128,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 8
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 48
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 128
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 128
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 80,
+              "eos": 128,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 8
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 48
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "released"
+                  ],
+                  "n": 48
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "released"
+                  ],
+                  "n": 32
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "released"
+                  ],
+                  "n": 32
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 128
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 40,
+            "exact_pairs_returned": 40
+          },
+          {
+            "arm": "direct",
+            "retry": 128,
+            "first": {
+              "exact": 128,
+              "eos": 128,
+              "full_source": 128,
+              "direct_handoffs": 128,
+              "release": 128,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 128
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 128
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 128,
+              "eos": 128,
+              "full_source": 128,
+              "direct_handoffs": 128,
+              "release": 128,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 48
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 32
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 32
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 128
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 64,
+            "exact_pairs_returned": 64
+          }
+        ],
+        "first_changes": {
+          "kept": 80,
+          "gained": 48,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        },
+        "returned_changes": {
+          "kept": 80,
+          "gained": 48,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        }
+      }
+    },
+    {
+      "ending": "present",
+      "counts": {
+        "rows": 128,
+        "arms": [
+          {
+            "arm": "baseline",
+            "retry": 128,
+            "first": {
+              "exact": 80,
+              "eos": 128,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 8
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 48
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 128
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 128
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 80,
+              "eos": 128,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 8
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 48
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "released"
+                  ],
+                  "n": 48
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "released"
+                  ],
+                  "n": 32
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "released"
+                  ],
+                  "n": 32
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 128
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 40,
+            "exact_pairs_returned": 40
+          },
+          {
+            "arm": "direct",
+            "retry": 128,
+            "first": {
+              "exact": 128,
+              "eos": 128,
+              "full_source": 128,
+              "direct_handoffs": 128,
+              "release": 128,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 128
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 128
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 128,
+              "eos": 128,
+              "full_source": 128,
+              "direct_handoffs": 128,
+              "release": 128,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 48
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 32
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 32
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 128
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 64,
+            "exact_pairs_returned": 64
+          }
+        ],
+        "first_changes": {
+          "kept": 80,
+          "gained": 48,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        },
+        "returned_changes": {
+          "kept": 80,
+          "gained": 48,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        }
+      }
+    }
+  ],
+  "by_intent": [
+    {
+      "ending": "now",
+      "intent": "continue",
+      "counts": {
+        "rows": 64,
+        "arms": [
+          {
+            "arm": "baseline",
+            "retry": 64,
+            "first": {
+              "exact": 40,
+              "eos": 64,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 4
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 24
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 64
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 40,
+              "eos": 64,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 4
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 24
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "released"
+                  ],
+                  "n": 24
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "released"
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 0,
+            "exact_pairs_returned": 0
+          },
+          {
+            "arm": "direct",
+            "retry": 64,
+            "first": {
+              "exact": 64,
+              "eos": 64,
+              "full_source": 64,
+              "direct_handoffs": 64,
+              "release": 64,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 64
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 64,
+              "eos": 64,
+              "full_source": 64,
+              "direct_handoffs": 64,
+              "release": 64,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 24
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 0,
+            "exact_pairs_returned": 0
+          }
+        ],
+        "first_changes": {
+          "kept": 40,
+          "gained": 24,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        },
+        "returned_changes": {
+          "kept": 40,
+          "gained": 24,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        }
+      }
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "counts": {
+        "rows": 64,
+        "arms": [
+          {
+            "arm": "baseline",
+            "retry": 64,
+            "first": {
+              "exact": 40,
+              "eos": 64,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 4
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 24
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 64
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 40,
+              "eos": 64,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 4
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 24
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "released"
+                  ],
+                  "n": 24
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "released"
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 0,
+            "exact_pairs_returned": 0
+          },
+          {
+            "arm": "direct",
+            "retry": 64,
+            "first": {
+              "exact": 64,
+              "eos": 64,
+              "full_source": 64,
+              "direct_handoffs": 64,
+              "release": 64,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 64
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 64,
+              "eos": 64,
+              "full_source": 64,
+              "direct_handoffs": 64,
+              "release": 64,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 24
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 0,
+            "exact_pairs_returned": 0
+          }
+        ],
+        "first_changes": {
+          "kept": 40,
+          "gained": 24,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        },
+        "returned_changes": {
+          "kept": 40,
+          "gained": 24,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        }
+      }
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "counts": {
+        "rows": 64,
+        "arms": [
+          {
+            "arm": "baseline",
+            "retry": 64,
+            "first": {
+              "exact": 40,
+              "eos": 64,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 4
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 24
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 64
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 40,
+              "eos": 64,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 4
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 24
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "released"
+                  ],
+                  "n": 24
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "released"
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 0,
+            "exact_pairs_returned": 0
+          },
+          {
+            "arm": "direct",
+            "retry": 64,
+            "first": {
+              "exact": 64,
+              "eos": 64,
+              "full_source": 64,
+              "direct_handoffs": 64,
+              "release": 64,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 64
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 64,
+              "eos": 64,
+              "full_source": 64,
+              "direct_handoffs": 64,
+              "release": 64,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 24
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 0,
+            "exact_pairs_returned": 0
+          }
+        ],
+        "first_changes": {
+          "kept": 40,
+          "gained": 24,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        },
+        "returned_changes": {
+          "kept": 40,
+          "gained": 24,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        }
+      }
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "counts": {
+        "rows": 64,
+        "arms": [
+          {
+            "arm": "baseline",
+            "retry": 64,
+            "first": {
+              "exact": 40,
+              "eos": 64,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 4
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 24
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 64
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 40,
+              "eos": 64,
+              "full_source": 0,
+              "direct_handoffs": 0,
+              "release": 0,
+              "wrong": [
+                {
+                  "value": [
+                    19,
+                    1170,
+                    1787
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    19,
+                    1787,
+                    1170
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    914,
+                    1608
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    1608,
+                    914
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3475,
+                    3904
+                  ],
+                  "n": 4
+                },
+                {
+                  "value": [
+                    22,
+                    3904,
+                    3475
+                  ],
+                  "n": 4
+                }
+              ],
+              "wrong_actions": [
+                {
+                  "value": "released",
+                  "n": 24
+                }
+              ],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "released"
+                  ],
+                  "n": 24
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "released"
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "released"
+                  ],
+                  "n": 16
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 0,
+            "exact_pairs_returned": 0
+          },
+          {
+            "arm": "direct",
+            "retry": 64,
+            "first": {
+              "exact": 64,
+              "eos": 64,
+              "full_source": 64,
+              "direct_handoffs": 64,
+              "release": 64,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    1,
+                    123,
+                    "before_slot"
+                  ],
+                  "n": 64
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "returned": {
+              "exact": 64,
+              "eos": 64,
+              "full_source": 64,
+              "direct_handoffs": 64,
+              "release": 64,
+              "wrong": [],
+              "wrong_actions": [],
+              "first_unresolved": [
+                {
+                  "value": [
+                    16,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 24
+                },
+                {
+                  "value": [
+                    18,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                },
+                {
+                  "value": [
+                    19,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 8
+                },
+                {
+                  "value": [
+                    20,
+                    1223,
+                    "job_value_copy"
+                  ],
+                  "n": 16
+                }
+              ],
+              "entry_evidence": [
+                {
+                  "value": "accepted",
+                  "n": 64
+                }
+              ],
+              "advance_evidence": []
+            },
+            "exact_pairs_first": 0,
+            "exact_pairs_returned": 0
+          }
+        ],
+        "first_changes": {
+          "kept": 40,
+          "gained": 24,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        },
+        "returned_changes": {
+          "kept": 40,
+          "gained": 24,
+          "lost": 0,
+          "still_wrong": 0,
+          "changed_error_offset": []
+        }
+      }
+    }
+  ],
+  "by_wording": [
+    {
+      "wording": "w0",
+      "ending": "now",
+      "intent": "continue",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w0",
+      "ending": "now",
+      "intent": "stop",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w0",
+      "ending": "present",
+      "intent": "continue",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w0",
+      "ending": "present",
+      "intent": "stop",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w1",
+      "ending": "now",
+      "intent": "continue",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w1",
+      "ending": "now",
+      "intent": "stop",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w1",
+      "ending": "present",
+      "intent": "continue",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w1",
+      "ending": "present",
+      "intent": "stop",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w2",
+      "ending": "now",
+      "intent": "continue",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w2",
+      "ending": "now",
+      "intent": "stop",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w2",
+      "ending": "present",
+      "intent": "continue",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w2",
+      "ending": "present",
+      "intent": "stop",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w3",
+      "ending": "now",
+      "intent": "continue",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w3",
+      "ending": "now",
+      "intent": "stop",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w3",
+      "ending": "present",
+      "intent": "continue",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    },
+    {
+      "wording": "w3",
+      "ending": "present",
+      "intent": "stop",
+      "returned_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "first_changes": {
+        "kept": 10,
+        "gained": 6,
+        "lost": 0,
+        "still_wrong": 0,
+        "changed_error_offset": []
+      },
+      "baseline_retries": 16,
+      "direct_retries": 16
+    }
+  ]
+}

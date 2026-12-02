@@ -1,0 +1,14 @@
+[
+  {
+    "class": "both right",
+    "pairs": 105
+  },
+  {
+    "class": "different, one right",
+    "pairs": 1
+  },
+  {
+    "class": "same reply, one right",
+    "pairs": 22
+  }
+]

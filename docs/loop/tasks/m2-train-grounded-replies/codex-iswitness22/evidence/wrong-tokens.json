@@ -1,0 +1,377 @@
+[
+  {
+    "ending": "job",
+    "stage": "returned",
+    "index": 2,
+    "expected": {
+      "id": 435,
+      "piece": "Ġis"
+    },
+    "actual": {
+      "id": 262,
+      "piece": "Ġs"
+    },
+    "action": "before_slot",
+    "rows": 128
+  },
+  {
+    "ending": "now",
+    "stage": "first",
+    "index": 26,
+    "expected": {
+      "id": 2192,
+      "piece": "Ġca"
+    },
+    "actual": {
+      "id": 274,
+      "piece": "Ġwa"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "returned",
+    "index": 26,
+    "expected": {
+      "id": 2192,
+      "piece": "Ġca"
+    },
+    "actual": {
+      "id": 274,
+      "piece": "Ġwa"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "first",
+    "index": 26,
+    "expected": {
+      "id": 2192,
+      "piece": "Ġca"
+    },
+    "actual": {
+      "id": 274,
+      "piece": "Ġwa"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "returned",
+    "index": 26,
+    "expected": {
+      "id": 2192,
+      "piece": "Ġca"
+    },
+    "actual": {
+      "id": 274,
+      "piece": "Ġwa"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "first",
+    "index": 23,
+    "expected": {
+      "id": 1070,
+      "piece": "Ġde"
+    },
+    "actual": {
+      "id": 345,
+      "piece": "Ġst"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "returned",
+    "index": 23,
+    "expected": {
+      "id": 1070,
+      "piece": "Ġde"
+    },
+    "actual": {
+      "id": 345,
+      "piece": "Ġst"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "first",
+    "index": 23,
+    "expected": {
+      "id": 1070,
+      "piece": "Ġde"
+    },
+    "actual": {
+      "id": 345,
+      "piece": "Ġst"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "returned",
+    "index": 23,
+    "expected": {
+      "id": 1070,
+      "piece": "Ġde"
+    },
+    "actual": {
+      "id": 345,
+      "piece": "Ġst"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "first",
+    "index": 26,
+    "expected": {
+      "id": 770,
+      "piece": "Ġor"
+    },
+    "actual": {
+      "id": 484,
+      "piece": "Ġare"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "returned",
+    "index": 26,
+    "expected": {
+      "id": 770,
+      "piece": "Ġor"
+    },
+    "actual": {
+      "id": 484,
+      "piece": "Ġare"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "first",
+    "index": 26,
+    "expected": {
+      "id": 770,
+      "piece": "Ġor"
+    },
+    "actual": {
+      "id": 484,
+      "piece": "Ġare"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "returned",
+    "index": 26,
+    "expected": {
+      "id": 770,
+      "piece": "Ġor"
+    },
+    "actual": {
+      "id": 484,
+      "piece": "Ġare"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "first",
+    "index": 26,
+    "expected": {
+      "id": 484,
+      "piece": "Ġare"
+    },
+    "actual": {
+      "id": 770,
+      "piece": "Ġor"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "returned",
+    "index": 26,
+    "expected": {
+      "id": 484,
+      "piece": "Ġare"
+    },
+    "actual": {
+      "id": 770,
+      "piece": "Ġor"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "first",
+    "index": 26,
+    "expected": {
+      "id": 484,
+      "piece": "Ġare"
+    },
+    "actual": {
+      "id": 770,
+      "piece": "Ġor"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "returned",
+    "index": 26,
+    "expected": {
+      "id": 484,
+      "piece": "Ġare"
+    },
+    "actual": {
+      "id": 770,
+      "piece": "Ġor"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "first",
+    "index": 23,
+    "expected": {
+      "id": 345,
+      "piece": "Ġst"
+    },
+    "actual": {
+      "id": 1070,
+      "piece": "Ġde"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "returned",
+    "index": 23,
+    "expected": {
+      "id": 345,
+      "piece": "Ġst"
+    },
+    "actual": {
+      "id": 1070,
+      "piece": "Ġde"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "first",
+    "index": 23,
+    "expected": {
+      "id": 345,
+      "piece": "Ġst"
+    },
+    "actual": {
+      "id": 1070,
+      "piece": "Ġde"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "returned",
+    "index": 23,
+    "expected": {
+      "id": 345,
+      "piece": "Ġst"
+    },
+    "actual": {
+      "id": 1070,
+      "piece": "Ġde"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "first",
+    "index": 26,
+    "expected": {
+      "id": 274,
+      "piece": "Ġwa"
+    },
+    "actual": {
+      "id": 2192,
+      "piece": "Ġca"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "now",
+    "stage": "returned",
+    "index": 26,
+    "expected": {
+      "id": 274,
+      "piece": "Ġwa"
+    },
+    "actual": {
+      "id": 2192,
+      "piece": "Ġca"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "first",
+    "index": 26,
+    "expected": {
+      "id": 274,
+      "piece": "Ġwa"
+    },
+    "actual": {
+      "id": 2192,
+      "piece": "Ġca"
+    },
+    "action": "released",
+    "rows": 8
+  },
+  {
+    "ending": "present",
+    "stage": "returned",
+    "index": 26,
+    "expected": {
+      "id": 274,
+      "piece": "Ġwa"
+    },
+    "actual": {
+      "id": 2192,
+      "piece": "Ġca"
+    },
+    "action": "released",
+    "rows": 8
+  }
+]

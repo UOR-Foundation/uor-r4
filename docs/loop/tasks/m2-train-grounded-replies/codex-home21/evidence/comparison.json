@@ -1,0 +1,990 @@
+{
+  "mixed": {
+    "all": {
+      "attempts": 128,
+      "reached": 128,
+      "inherited_exact": 32,
+      "rebase_exact": 32,
+      "gained": 0,
+      "lost": 0,
+      "first_wrong_moved_later": 32,
+      "first_wrong_moved_earlier": 0,
+      "same_first_wrong_offset_changed_token": 0,
+      "text_through_final_period": [
+        64,
+        96
+      ],
+      "exact_pairs": {
+        "inherited": 0,
+        "rebase": 0
+      }
+    },
+    "by_intent": {
+      "continue": {
+        "attempts": 64,
+        "reached": 64,
+        "inherited_exact": 0,
+        "rebase_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "first_wrong_moved_later": 32,
+        "first_wrong_moved_earlier": 0,
+        "same_first_wrong_offset_changed_token": 0,
+        "text_through_final_period": [
+          0,
+          32
+        ],
+        "exact_pairs": {
+          "inherited": 0,
+          "rebase": 0
+        }
+      },
+      "stop": {
+        "attempts": 64,
+        "reached": 64,
+        "inherited_exact": 32,
+        "rebase_exact": 32,
+        "gained": 0,
+        "lost": 0,
+        "first_wrong_moved_later": 0,
+        "first_wrong_moved_earlier": 0,
+        "same_first_wrong_offset_changed_token": 0,
+        "text_through_final_period": [
+          64,
+          64
+        ],
+        "exact_pairs": {
+          "inherited": 0,
+          "rebase": 0
+        }
+      }
+    },
+    "by_wording_and_intent": [
+      {
+        "wording": "w0",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 16,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w0",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 16,
+          "rebase_exact": 16,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w1",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 16,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w1",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 16,
+          "rebase_exact": 16,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w2",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w2",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w3",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w3",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      }
+    ]
+  },
+  "promoted": {
+    "all": {
+      "attempts": 128,
+      "reached": 128,
+      "inherited_exact": 0,
+      "rebase_exact": 0,
+      "gained": 0,
+      "lost": 0,
+      "first_wrong_moved_later": 32,
+      "first_wrong_moved_earlier": 0,
+      "same_first_wrong_offset_changed_token": 0,
+      "text_through_final_period": [
+        64,
+        96
+      ],
+      "exact_pairs": {
+        "inherited": 0,
+        "rebase": 0
+      }
+    },
+    "by_intent": {
+      "continue": {
+        "attempts": 64,
+        "reached": 64,
+        "inherited_exact": 0,
+        "rebase_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "first_wrong_moved_later": 32,
+        "first_wrong_moved_earlier": 0,
+        "same_first_wrong_offset_changed_token": 0,
+        "text_through_final_period": [
+          0,
+          32
+        ],
+        "exact_pairs": {
+          "inherited": 0,
+          "rebase": 0
+        }
+      },
+      "stop": {
+        "attempts": 64,
+        "reached": 64,
+        "inherited_exact": 0,
+        "rebase_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "first_wrong_moved_later": 0,
+        "first_wrong_moved_earlier": 0,
+        "same_first_wrong_offset_changed_token": 0,
+        "text_through_final_period": [
+          64,
+          64
+        ],
+        "exact_pairs": {
+          "inherited": 0,
+          "rebase": 0
+        }
+      }
+    },
+    "by_wording_and_intent": [
+      {
+        "wording": "w0",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 16,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w0",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w1",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 16,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w1",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w2",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w2",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w3",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w3",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      }
+    ]
+  },
+  "supplied_correct": {
+    "all": {
+      "attempts": 128,
+      "reached": 128,
+      "inherited_exact": 32,
+      "rebase_exact": 32,
+      "gained": 0,
+      "lost": 0,
+      "first_wrong_moved_later": 0,
+      "first_wrong_moved_earlier": 0,
+      "same_first_wrong_offset_changed_token": 0,
+      "text_through_final_period": [
+        64,
+        64
+      ],
+      "exact_pairs": {
+        "inherited": 0,
+        "rebase": 0
+      }
+    },
+    "by_intent": {
+      "continue": {
+        "attempts": 64,
+        "reached": 64,
+        "inherited_exact": 0,
+        "rebase_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "first_wrong_moved_later": 0,
+        "first_wrong_moved_earlier": 0,
+        "same_first_wrong_offset_changed_token": 0,
+        "text_through_final_period": [
+          0,
+          0
+        ],
+        "exact_pairs": {
+          "inherited": 0,
+          "rebase": 0
+        }
+      },
+      "stop": {
+        "attempts": 64,
+        "reached": 64,
+        "inherited_exact": 32,
+        "rebase_exact": 32,
+        "gained": 0,
+        "lost": 0,
+        "first_wrong_moved_later": 0,
+        "first_wrong_moved_earlier": 0,
+        "same_first_wrong_offset_changed_token": 0,
+        "text_through_final_period": [
+          64,
+          64
+        ],
+        "exact_pairs": {
+          "inherited": 0,
+          "rebase": 0
+        }
+      }
+    },
+    "by_wording_and_intent": [
+      {
+        "wording": "w0",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w0",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 16,
+          "rebase_exact": 16,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w1",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w1",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 16,
+          "rebase_exact": 16,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w2",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w2",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w3",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w3",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      }
+    ]
+  },
+  "supplied_swapped": {
+    "all": {
+      "attempts": 128,
+      "reached": 128,
+      "inherited_exact": 0,
+      "rebase_exact": 0,
+      "gained": 0,
+      "lost": 0,
+      "first_wrong_moved_later": 0,
+      "first_wrong_moved_earlier": 0,
+      "same_first_wrong_offset_changed_token": 0,
+      "text_through_final_period": [
+        64,
+        64
+      ],
+      "exact_pairs": {
+        "inherited": 0,
+        "rebase": 0
+      }
+    },
+    "by_intent": {
+      "continue": {
+        "attempts": 64,
+        "reached": 64,
+        "inherited_exact": 0,
+        "rebase_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "first_wrong_moved_later": 0,
+        "first_wrong_moved_earlier": 0,
+        "same_first_wrong_offset_changed_token": 0,
+        "text_through_final_period": [
+          0,
+          0
+        ],
+        "exact_pairs": {
+          "inherited": 0,
+          "rebase": 0
+        }
+      },
+      "stop": {
+        "attempts": 64,
+        "reached": 64,
+        "inherited_exact": 0,
+        "rebase_exact": 0,
+        "gained": 0,
+        "lost": 0,
+        "first_wrong_moved_later": 0,
+        "first_wrong_moved_earlier": 0,
+        "same_first_wrong_offset_changed_token": 0,
+        "text_through_final_period": [
+          64,
+          64
+        ],
+        "exact_pairs": {
+          "inherited": 0,
+          "rebase": 0
+        }
+      }
+    },
+    "by_wording_and_intent": [
+      {
+        "wording": "w0",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w0",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w1",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w1",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w2",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w2",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w3",
+        "intent": "continue",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            0,
+            0
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      },
+      {
+        "wording": "w3",
+        "intent": "stop",
+        "counts": {
+          "attempts": 16,
+          "reached": 16,
+          "inherited_exact": 0,
+          "rebase_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "first_wrong_moved_later": 0,
+          "first_wrong_moved_earlier": 0,
+          "same_first_wrong_offset_changed_token": 0,
+          "text_through_final_period": [
+            16,
+            16
+          ],
+          "exact_pairs": {
+            "inherited": 0,
+            "rebase": 0
+          }
+        }
+      }
+    ]
+  }
+}

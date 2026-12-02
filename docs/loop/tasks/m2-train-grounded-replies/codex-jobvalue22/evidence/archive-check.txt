@@ -1,0 +1,12 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+prior-nothing.json: OK
+prior-home.json: OK
+native-nothing.json: OK
+native-home.json: OK
+assistant-nothing.json: OK
+assistant-home.json: OK
+user-nothing.json: OK
+user-home.json: OK
+    26 /mnt/plexpool/uor-r4-corpus/archives/codex-job-value-20261122/changed-source
+  1948 /mnt/plexpool/uor-r4-corpus/archives/codex-job-value-20261122/members
+  1974 total

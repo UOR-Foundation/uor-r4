@@ -1,0 +1,51 @@
+running 43 tests
+test conjunction::bind::tests::the_conjugate_undoes_the_bind ... ok
+test conjunction::bind::tests::the_product_is_alternative_and_keeps_the_norm ... ok
+test conjunction::bind::tests::a_census_counts_each_pair_of_a_small_codebook ... ok
+test conjunction::persistent_cursor_diagnostic::tests::current_is_a_one_shot ... ok
+test conjunction::persistent_cursor_diagnostic::tests::entry_and_continuation_distinguish_duplicate_whitespace_and_addresses ... ok
+test conjunction::persistent_cursor_diagnostic::tests::incidental_period_and_copy_boundary_do_not_arm_release ... ok
+test conjunction::persistent_cursor_diagnostic::tests::miss_mismatch_boundary_and_native_eos ... ok
+test conjunction::tests::one_slot_gives_way_only_after_its_count_is_spent ... ok
+test conjunction::flat::tests::every_saved_row_is_found_by_its_key_words ... ok
+test conjunction::saved::tests::a_changed_or_cut_file_is_refused ... ok
+test conjunction::flat::tests::a_reader_of_other_read_choices_is_refused ... ok
+test conjunction::tests::the_copy_read_takes_the_latest_earlier_place_of_the_pair ... ok
+test conjunction::tests::slots_keep_the_commonest_pointer_through_other_targets ... ok
+test conjunction::tests::a_sparse_specific_row_does_not_hide_a_read_under_another_form ... ok
+test conjunction::tests::a_row_is_stored_only_on_an_output_error ... ok
+test conjunction::tests::a_ladder_reads_the_longest_suffix_and_backs_off_to_the_pair ... ok
+test conjunction::tests::slots_rank_by_how_often_they_were_right_when_they_spoke ... ok
+test conjunction::tests::a_reply_is_generated_until_eos_the_limit_or_no_answer ... ok
+test conjunction::tests::pair_and_reading_follow_the_stream ... ok
+test conjunction::saved::tests::a_saved_reader_replies_as_the_trained_one_with_fewer_rows ... ok
+test conjunction::tests::a_held_form_answers_a_name_it_never_saw_through_a_pointer ... ok
+test conjunction::persistent_cursor_diagnostic::tests::release_changes_the_real_next_lookup_and_preserves_emitted_history ... ok
+test conjunction::persistent_cursor_diagnostic::tests::remaining_state_wrong_and_absent_rows_use_native_ladder ... ok
+test conjunction::trained::tests::jobs_that_share_a_form_are_levelled_in_order ... ok
+test conjunction::tests::a_pointer_is_bound_to_the_word_before_its_value ... ok
+test conjunction::tests::the_window_stops_at_the_record_start_and_the_context ... ok
+test conjunction::tests::trust_counts_decide_between_the_copy_read_and_the_row ... ok
+test conjunction::persistent_cursor_diagnostic::tests::remaining_state_selects_eligible_eos_or_home_at_the_same_keys ... ok
+test conjunction::persistent_cursor_diagnostic::tests::release_exhaustion_cap_and_discarded_retry_remain_native ... ok
+test conjunction::saved::tests::a_replay_compares_raw_step_words ... ok
+test conjunction::persistent_cursor_diagnostic::tests::release_is_consumed_once_and_forced_keeps_an_existing_eos ... ok
+test conjunction::persistent_cursor_diagnostic::tests::canonical_slot_requires_a_native_proposal ... ok
+test conjunction::saved::tests::a_value_is_read_where_relation_and_is_stand_together ... ok
+test conjunction::trained::tests::pair_groups_are_the_rows_the_ladder_wrote ... ok
+test conjunction::tests::unordered_address_is_the_prime_product ... ok
+test conjunction::trained::tests::tables_make_the_reader_they_were_taken_from ... ok
+test conjunction::free::tests::kept_slots_stand_first_in_a_row_most_often_right_first ... ok
+test conjunction::saved::tests::a_question_in_new_words_of_known_classes_is_answered ... ok
+test conjunction::free::tests::a_counted_form_answers_a_name_it_never_saw_and_an_untold_fact ... ok
+test conjunction::free::tests::the_rows_do_not_depend_on_the_order_of_the_replies ... ok
+test conjunction::tests::ordered_address_gives_the_nearer_token_its_own_primes ... ok
+test conjunction::saved::tests::read_choices_are_saved_with_the_wrong_counts ... ok
+test conjunction::saved::tests::a_long_turn_is_held_by_its_opening_and_copied ... ok
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 2 tests
+test conjunction::persistent_cursor_diagnostic::tests::remaining_state_wrong_and_absent_rows_use_native_ladder ... ok
+test conjunction::persistent_cursor_diagnostic::tests::remaining_state_selects_eligible_eos_or_home_at_the_same_keys ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 41 filtered out; finished in 0.01s

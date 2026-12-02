@@ -1,0 +1,25 @@
+{
+  "annotations_sha256": "8ad99096a84bccc53375df7ba50468a0d56c47f08eeb61ebb319ecfd06df49e3",
+  "baseline_sha256": "af4dca2e0a5b75dd3401264165df13fdb4d9b82ddc18fc625b68804e997a4934",
+  "candidates": 179712,
+  "equal_point_rivals": 0,
+  "family_rows": [
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512
+  ],
+  "folds_sha256": "ed1d0953fe09af48f01e0a993059337b51fd5cbf9301f78ca9fb9f2317ddba0e",
+  "ignored_unbound_sentinels": 48,
+  "packet_sha256": "5c839432291d5c23466221d70f0bc758fe05a424f56ff352dfaa4aae88b4f2c2",
+  "pair_order": "ascending signed pair ID, take then defer",
+  "pairs": 2048,
+  "rows": 4096,
+  "same_polarity_rivals": 85760,
+  "teacher_sha256": "92d9fda9fed2c4ffefd707b84afa471c13426f96f42ae46a6b42fcfa7f46525d",
+  "version": 2
+}

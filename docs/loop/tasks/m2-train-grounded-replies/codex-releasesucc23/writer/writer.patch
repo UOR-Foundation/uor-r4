@@ -1,0 +1,1118 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -976,6 +976,38 @@
+     /// Times a slot named a token that was not the target (kept under
+     /// [`Reads::precise`]).
+     wrong: [u32; MAX_SLOTS],
++}
++
++#[derive(Clone, Copy)]
++enum ReadVeto {
++    RelationPointer(usize),
++    ReleaseSuccessor(usize),
++    ReleaseAddress(usize),
++}
++
++impl ReadVeto {
++    fn at_form(self, form: u32) -> Option<Self> {
++        match self {
++            Self::ReleaseSuccessor(_) | Self::ReleaseAddress(_)
++                if form != pending_action::STOCK_FORM =>
++            {
++                None
++            }
++            _ => Some(self),
++        }
++    }
++
++    fn rejects(self, named: Named) -> bool {
++        match self {
++            Self::RelationPointer(source) => {
++                matches!(named.by, Entry::Pointer { .. }) && named.source == Some(source)
++            }
++            Self::ReleaseSuccessor(source) => {
++                named.by == Entry::Next && named.source == Some(source)
++            }
++            Self::ReleaseAddress(source) => named.source == Some(source),
++        }
++    }
+ }
+ 
+ impl HeldRow {
+@@ -1006,7 +1038,7 @@
+     /// The first ranked slot, right at least `least` times, that names
+     /// anything here. Its place is the one any such slot read that token
+     /// from, so a token slot a copy agrees with still carries the copy on.
+-    fn read(&self, at: &Place, least: u32, veto: Option<usize>) -> Option<Named> {
++    fn read(&self, at: &Place, least: u32, veto: Option<ReadVeto>) -> Option<Named> {
+         let named = self
+             .ranked(at.stand.reads.precise)
+             .filter(|&(_, count)| count >= least)
+@@ -1034,7 +1066,7 @@
+         &self,
+         at: &Place,
+         least: u32,
+-        veto: Option<usize>,
++        veto: Option<ReadVeto>,
+     ) -> Option<(Named, Standing)> {
+         let named = self.read(at, least, veto)?;
+         let slot =
+@@ -1072,12 +1104,10 @@
+         self.source_read_eligible(at, target, least, None)
+     }
+ 
+-    fn eligible_name(entry: Entry, at: &Place, veto: Option<usize>) -> Option<Named> {
+-        entry.name(at).filter(|named| {
+-            veto.is_none_or(|source| {
+-                !matches!(entry, Entry::Pointer { .. }) || named.source != Some(source)
+-            })
+-        })
++    fn eligible_name(entry: Entry, at: &Place, veto: Option<ReadVeto>) -> Option<Named> {
++        entry
++            .name(at)
++            .filter(|&named| veto.is_none_or(|veto| !veto.rejects(named)))
+     }
+ 
+     fn source_read_eligible(
+@@ -1085,7 +1115,7 @@
+         at: &Place,
+         target: u32,
+         least: u32,
+-        veto: Option<usize>,
++        veto: Option<ReadVeto>,
+     ) -> Option<(usize, usize, Named)> {
+         self.ranked_slots(at.stand.reads.precise)
+             .enumerate()
+@@ -1600,7 +1630,7 @@
+         overlay: Option<&dyn RowOverlay>,
+         lookup_key: Option<LookupKey>,
+         mut form_order: Option<&mut FormOrder>,
+-        veto: Option<usize>,
++        veto: Option<ReadVeto>,
+     ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+         let words = match lookup_key {
+@@ -1622,6 +1652,7 @@
+             };
+             let mut found: Option<(Named, usize, Standing, Option<HeldRow>, Place)> = None;
+             for (index, &form) in forms.iter().enumerate() {
++                let veto = veto.and_then(|veto| veto.at_form(form));
+                 let stored = row_of(form);
+                 let key = HeldKey {
+                     form,
+@@ -1706,6 +1737,7 @@
+             if reads.agree && named.source.is_none() {
+                 let winner_index = index;
+                 named.source = forms.iter().enumerate().find_map(|(index, &form)| {
++                    let veto = veto.and_then(|veto| veto.at_form(form));
+                     let row = if form == forms[winner_index] {
+                         replacement.as_ref().or_else(|| row_of(form))
+                     } else {
+@@ -2462,7 +2494,11 @@
+             if self.dump {
+                 trace.extend(self.rows_at(active_forms, query_history, &at, empty, lookup_key));
+             }
+-            let (retry, order, handoff) =
++            let terminal_destination = diagnostic
++                .as_deref()
++                .and_then(|trace| trace.source_finish.as_ref())
++                .and_then(instruction_carry::source_finish::SourceFinish::release_destination);
++            let (retry, order, mut handoff) =
+                 diagnostic
+                     .as_deref_mut()
+                     .map_or((None, None, None), |trace| {
+@@ -2504,10 +2540,7 @@
+                         missed,
+                     )
+                 });
+-            let relation_boundary = handoff
+-                .as_ref()
+-                .is_some_and(|handoff| handoff.relation_boundary(index, &compare_at));
+-            let veto = handoff.filter(|_| relation_boundary).and_then(|handoff| {
++            let preview_lookup = |veto| {
+                 let mut preview_missed = missed;
+                 let mut preview_order = order.as_deref().cloned();
+                 let mut preview_lookup = opening_lookup
+@@ -2515,7 +2548,7 @@
+                     .or(lookup.as_ref())
+                     .or(observed_lookup.as_ref())
+                     .cloned();
+-                let preview = self.answer_with_lookup(
++                let preview = self.answer_with_veto(
+                     active_forms,
+                     query_history,
+                     &compare_at,
+@@ -2526,21 +2559,143 @@
+                     overlay,
+                     lookup_key.map(LookupKey::History),
+                     preview_order.as_mut(),
++                    veto,
+                 );
+-                let preview_ladder = if preview.is_none() { fallback() } else { None };
+-                let proposal = job_relation::Read::native(active_forms, preview, preview_ladder);
+-                handoff.prepare_relation(decision?, &compare_at, self.bos, self.eos, proposal)
+-            });
+-            let live = if pending_opening {
+-                diagnostic.as_deref_mut().and_then(|trace| {
+-                    trace.role_handoff.as_mut()?.repeat_key(
+-                        self,
+-                        decision?,
++                let ladder = if preview.is_none() { fallback() } else { None };
++                (preview, ladder)
++            };
++            let relation_boundary = handoff
++                .as_ref()
++                .is_some_and(|handoff| handoff.relation_boundary(index, &compare_at));
++            let veto = handoff
++                .as_deref_mut()
++                .filter(|_| relation_boundary)
++                .and_then(|handoff| {
++                    let (preview, ladder) = preview_lookup(None);
++                    let proposal = job_relation::Read::native(active_forms, preview, ladder);
++                    handoff
++                        .prepare_relation(decision?, &compare_at, self.bos, self.eos, proposal)
++                        .map(ReadVeto::RelationPointer)
++                });
++            let release_preview = |veto| {
++                let (preview, ladder) = preview_lookup(veto);
++                pending_action::ReleaseRead::proposal(
++                    active_forms,
++                    preview,
++                    ladder.map(|read| read.0),
++                )
++            };
++            let mut successor = handoff.as_deref().and_then(|handoff| {
++                let pending = handoff.pending_action.as_ref()?;
++                let decision =
++                    decision.filter(|decision| pending.observes_successor(decision.index))?;
++                let stock = if pending_opening {
++                    let preview = handoff
++                        .preview_repeat_key(
++                            self,
++                            decision,
++                            forms,
++                            query_history,
++                            &compare_at,
++                            empty,
++                        )
++                        .and_then(|(_, read)| read);
++                    let ladder = if preview.is_none() { fallback() } else { None };
++                    pending_action::ReleaseRead::proposal(
++                        active_forms,
++                        preview,
++                        ladder.map(|(named, _, _)| named),
++                    )
++                } else {
++                    release_preview(veto)
++                };
++                pending.prepare_successor(
++                    decision,
++                    &compare_at,
++                    self.bos,
++                    self.eos,
++                    handoff.pending_sources()?,
++                    terminal_destination,
++                    stock,
++                )
++            });
++            let release_veto = successor.as_ref().and_then(|event| event.block());
++            if let (Some(event), Some(veto)) = (successor.as_mut(), release_veto) {
++                event.blocked(release_preview(Some(veto)));
++            }
++            let destination = successor.as_mut().and_then(|event| {
++                let (form, token) = event.destination()?;
++                let focused = [form];
++                let mut focused_missed = missed;
++                let mut focused_lookup = FormLookup::new(
++                    decision?,
++                    FormState::Neutral,
++                    forms,
++                    &focused,
++                    query_history,
++                    &compare_at,
++                    empty,
++                    focused_missed,
++                );
++                let post_home = match form {
++                    post_home::JOB_FORM => Some(PostHomePolicy::JobNeutral),
++                    post_home::EOS_FORM => Some(PostHomePolicy::EosNeutral),
++                    _ => None,
++                }
++                .map(|policy| {
++                    PostHomeProbe::new(
++                        self,
++                        policy,
++                        index,
+                         forms,
+                         query_history,
+                         &compare_at,
+                         empty,
++                        None,
+                     )
++                });
++                let home_rows = (form == HOME_FORM).then(|| {
++                    ThirdPeriodRows::new(self, &focused, query_history, &compare_at, empty)
++                });
++                let overlay = post_home
++                    .as_ref()
++                    .map(|rows| rows as &dyn RowOverlay)
++                    .or_else(|| home_rows.as_ref().map(|rows| rows as &dyn RowOverlay));
++                let winner = self
++                    .answer_with_lookup(
++                        &focused,
++                        query_history,
++                        &compare_at,
++                        empty,
++                        &mut focused_missed,
++                        Some(&mut focused_lookup),
++                        None,
++                        overlay,
++                        None,
++                        None,
++                    )
++                    .filter(|(named, _, _)| pending_action::accepts_literal(*named, token));
++                focused_lookup.finish_forms(focused_missed);
++                event.selected_destination(winner.is_some());
++                winner.map(|winner| (winner, focused, focused_lookup, focused_missed))
++            });
++            let mut explicit_job_opening = false;
++            let live = if let Some((winner, focused, focused_lookup, focused_missed)) = &destination
++            {
++                missed = *focused_missed;
++                explicit_job_opening = focused[0] == post_home::JOB_FORM;
++                if explicit_job_opening {
++                    if let Some(pending) = handoff
++                        .as_deref_mut()
++                        .and_then(|handoff| handoff.pending_action.as_mut())
++                    {
++                        pending.opening_read(index, Some(focused_lookup.clone()), true);
++                    }
++                }
++                Some(*winner)
++            } else if pending_opening {
++                handoff.as_deref_mut().and_then(|handoff| {
++                    handoff.repeat_key(self, decision?, forms, query_history, &compare_at, empty)
+                 })
+             } else {
+                 self.answer_with_veto(
+@@ -2557,9 +2712,12 @@
+                     overlay,
+                     lookup_key.map(LookupKey::History),
+                     order,
+-                    veto,
++                    release_veto.or(veto),
+                 )
+             };
++            let active_forms = destination
++                .as_ref()
++                .map_or(active_forms, |(_, forms, _, _)| forms);
+             if let Some(decision) = decision.filter(|decision| decision.index == 0) {
+                 if let Some(handoff) = diagnostic
+                     .as_deref_mut()
+@@ -2810,6 +2968,15 @@
+                         .or(role_copy)
+                     else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
++                            if let Some(event) = successor.take() {
++                                if let Some(pending) = diagnostic
++                                    .role_handoff
++                                    .as_mut()
++                                    .and_then(|handoff| handoff.pending_action.as_mut())
++                                {
++                                    pending.release_successor = Some(event.finish(None));
++                                }
++                            }
+                             if relation_boundary {
+                                 if let Some(handoff) = diagnostic.role_handoff.as_mut() {
+                                     handoff.observe_relation(index, relation_selected, None);
+@@ -2939,7 +3106,10 @@
+                     .as_mut()
+                     .and_then(|handoff| handoff.pending_action.as_mut())
+                 {
+-                    if pending_opening {
++                    if let Some(event) = successor.take() {
++                        pending.release_successor = Some(event.finish(diagnostic.steps.last()));
++                    }
++                    if pending_opening || explicit_job_opening {
+                         pending.opening_emitted(
+                             index,
+                             named,
+--- a/crates/uor-r4-discrete/src/instruction_carry.rs
++++ b/crates/uor-r4-discrete/src/instruction_carry.rs
+@@ -69,7 +69,7 @@
+     reset_unconsumed: bool,
+ }
+ 
+-fn current_content(prompt: &[u32], bos: u32, eos: u32) -> Option<(usize, &[u32])> {
++pub(super) fn current_content(prompt: &[u32], bos: u32, eos: u32) -> Option<(usize, &[u32])> {
+     let body = prompt
+         .strip_suffix(&ASSISTANT_MARKER)?
+         .strip_suffix(&[NEWLINE])?;
+--- a/crates/uor-r4-discrete/src/instruction_opening_tuple.rs
++++ b/crates/uor-r4-discrete/src/instruction_opening_tuple.rs
+@@ -142,6 +142,10 @@
+ impl Evidence {
+     pub(super) fn native_result(&self) -> Option<bool> {
+         self.native_result
++    }
++
++    pub(super) fn applied_result(&self) -> Option<bool> {
++        self.applied_result
+     }
+ 
+     fn new() -> Self {
+--- a/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++++ b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -310,6 +310,35 @@
+         eligible
+     }
+ 
++    pub(in crate::conjunction) fn release_decision(
++        &self,
++        index: usize,
++    ) -> super::super::pending_action::ReleaseDecision {
++        use super::super::pending_action::ReleaseDecision;
++
++        let Some(consumption) = self.consumption.as_ref().filter(|read| read.index == index) else {
++            return ReleaseDecision::Unresolved;
++        };
++        match consumption.consumed_bit {
++            Some(true) => ReleaseDecision::Repeat,
++            Some(false) => ReleaseDecision::SignedOmit,
++            None if self.locator.as_ref().is_some_and(|locator| {
++                locator.candidates.iter().any(|candidate| {
++                    locator.selected_span == Some(candidate.span)
++                        && candidate.bit.is_some()
++                        && candidate
++                            .scope_gate
++                            .as_ref()
++                            .is_some_and(|gate| gate.opening_verified_false())
++                })
++            }) =>
++            {
++                ReleaseDecision::VerifiedFalse
++            }
++            None => ReleaseDecision::Unresolved,
++        }
++    }
++
+     fn bind(&mut self, tape: &Tape<'_>, range: std::ops::Range<usize>, evidence: &[Word]) {
+         let extracted = match (&mut self.scope_gate, self.scope_gate_mode) {
+             (Some(scope), Some(mode)) => scope.extract(tape, &self.clause, &range, evidence, mode),
+--- a/crates/uor-r4-discrete/src/instruction_scope_gate.rs
++++ b/crates/uor-r4-discrete/src/instruction_scope_gate.rs
+@@ -118,6 +118,16 @@
+ }
+ 
+ impl Evidence {
++    pub(super) fn opening_verified_false(&self) -> bool {
++        self.application == "withhold"
++            && self.family.is_some_and(is_opening_family)
++            && self
++                .opening_tuple
++                .as_ref()
++                .and_then(|tuple| tuple.applied_result())
++                == Some(false)
++    }
++
+     pub(super) fn new(mode: Mode) -> Self {
+         Self {
+             structure: "unavailable",
+--- a/crates/uor-r4-discrete/src/instruction_source_finish.rs
++++ b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+@@ -501,6 +501,22 @@
+ }
+ 
+ impl SourceFinish {
++    pub(in crate::conjunction) fn release_destination(&self) -> Option<State> {
++        let plan = self.plan.as_ref()?;
++        match plan.order {
++            "finish_only" | "finish_then_copy" => Some(State::Stop),
++            "copy_only" | "copy_then_finish"
++                if plan
++                    .copy
++                    .as_ref()
++                    .is_some_and(|copy| copy.reference == Object::Home) =>
++            {
++                Some(State::Home)
++            }
++            _ => None,
++        }
++    }
++
+     pub(in crate::conjunction) fn new(
+         policy: ThirdPeriodPolicy,
+         prompt: &[u32],
+--- a/crates/uor-r4-discrete/src/pending_action.rs
++++ b/crates/uor-r4-discrete/src/pending_action.rs
+@@ -10,6 +10,12 @@
+ use super::{job_relation::read_from, FormLookup, Named, Place};
+ use serde::Serialize;
+ 
++#[path = "pending_release_successor.rs"]
++mod release_successor;
++pub(super) use release_successor::{
++    accepts_literal, ReleaseDecision, ReleaseRead, ReleaseSuccessor, SuccessorMode, STOCK_FORM,
++};
++
+ #[derive(Clone, Copy, PartialEq, Eq, Serialize)]
+ #[serde(rename_all = "kebab-case")]
+ pub(super) enum Mode {
+@@ -91,7 +97,11 @@
+     intervention: Option<Intervention>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     reader_inference: Option<ReaderInference>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub(super) release_successor: Option<ReleaseSuccessor>,
+     #[serde(skip)]
++    successor_mode: Option<SuccessorMode>,
++    #[serde(skip)]
+     span: Option<Span>,
+ }
+ 
+@@ -115,8 +125,50 @@
+             status: "verified_pair_not_reached",
+             intervention: None,
+             reader_inference: None,
++            release_successor: None,
++            successor_mode: None,
+             span: None,
+         }
++    }
++
++    pub(super) fn set_successor_mode(&mut self, mode: Option<SuccessorMode>) {
++        self.successor_mode = mode;
++    }
++
++    pub(super) fn observes_successor(&self, index: usize) -> bool {
++        self.successor_mode.is_some()
++            && self
++                .opportunity
++                .as_ref()
++                .is_some_and(|event| event.index == index)
++    }
++
++    pub(super) fn prepare_successor(
++        &self,
++        cursors: CursorDecision,
++        at: &Place,
++        bos: u32,
++        eos: u32,
++        sources: (usize, usize),
++        terminal: Option<State>,
++        stock: Option<ReleaseRead>,
++    ) -> Option<ReleaseSuccessor> {
++        let reader = self.reader_inference.as_ref()?;
++        Some(ReleaseSuccessor::prepare(
++            self.successor_mode?,
++            self.opportunity
++                .as_ref()
++                .filter(|event| event.index == cursors.index)?,
++            reader.release_decision(cursors.index),
++            cursors,
++            at,
++            bos,
++            eos,
++            sources.0,
++            sources.1,
++            terminal,
++            stock,
++        ))
+     }
+ 
+     pub(super) fn force_at_verified_pair(&mut self, bit: bool) {
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/pending_release_successor.rs
+@@ -0,0 +1,430 @@
++use super::super::{
++    home_entry::HOME_OPENER,
++    instruction_carry::{current_content, State},
++    job_value::original_user_read,
++    persistent_cursor_diagnostic::{
++        CursorDecision, CursorStep, ASSISTANT_MARKER, JOB_OPENER, NEWLINE, PERIOD, USER_MARKER,
++    },
++    post_home::{EOS_FORM, JOB_FORM},
++    remaining_form::HOME_FORM,
++    saved, valid_home_entry, Entry, Hit, Named, Place, ReadVeto, NO_WORD,
++};
++use super::{Opportunity, PairOrder, PhysicalPeriod};
++use serde::Serialize;
++
++pub(in crate::conjunction) const STOCK_FORM: u32 = 123;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub(in crate::conjunction) enum SuccessorMode {
++    Block,
++    Address,
++    Handoff,
++    Both,
++    Wrong,
++}
++
++#[derive(Clone, Copy, PartialEq, Eq, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub(in crate::conjunction) enum ReleaseDecision {
++    Repeat,
++    SignedOmit,
++    VerifiedFalse,
++    Unresolved,
++}
++
++#[derive(Serialize)]
++pub(in crate::conjunction) struct ReleaseRead {
++    form: Option<u32>,
++    entry: [u32; 5],
++    token: u32,
++    source: Option<usize>,
++}
++
++impl ReleaseRead {
++    pub(in crate::conjunction) fn proposal(
++        forms: &[u32],
++        held: Option<(Named, usize, Hit)>,
++        ladder: Option<Named>,
++    ) -> Option<Self> {
++        let (named, form) = match held {
++            Some((named, rank, _)) => (named, forms.get(rank).copied()),
++            None => (ladder?, None),
++        };
++        Some(Self {
++            form,
++            entry: saved::entry_fields(named.by),
++            token: named.token,
++            source: named.source,
++        })
++    }
++
++    fn finish(step: &CursorStep) -> Self {
++        let raw = &step.raw;
++        Self {
++            form: (raw[2] != NO_WORD).then_some(raw[2]),
++            entry: [raw[16], raw[17], raw[18], raw[19], raw[20]],
++            token: raw[22],
++            source: (raw[21] != NO_WORD).then_some(raw[21] as usize),
++        }
++    }
++}
++
++#[derive(Serialize)]
++struct Destination {
++    form: u32,
++    emitted_token: u32,
++    status: &'static str,
++    expected_source: Option<usize>,
++    proposed_source: Option<usize>,
++    expected_token: Option<u32>,
++    proposed_token: Option<u32>,
++    same_token: bool,
++}
++
++#[derive(Serialize)]
++pub(in crate::conjunction) struct ReleaseSuccessor {
++    mode: SuccessorMode,
++    index: usize,
++    order: PairOrder,
++    first_period: PhysicalPeriod,
++    second_period: PhysicalPeriod,
++    decision: ReleaseDecision,
++    incoming_cursor: Option<usize>,
++    lookup_cursor: Option<usize>,
++    current_user: Option<[usize; 2]>,
++    stock: Option<ReleaseRead>,
++    stock_crossing: bool,
++    protected_fact: bool,
++    block_requested: bool,
++    block_applied: bool,
++    after_block: Option<ReleaseRead>,
++    destination_requested: bool,
++    destination: Option<Destination>,
++    destination_applied: bool,
++    #[serde(rename = "final")]
++    final_read: Option<ReleaseRead>,
++}
++
++impl ReleaseSuccessor {
++    pub(super) fn prepare(
++        mode: SuccessorMode,
++        opportunity: &Opportunity,
++        decision: ReleaseDecision,
++        cursors: CursorDecision,
++        at: &Place,
++        bos: u32,
++        eos: u32,
++        job: usize,
++        home: usize,
++        terminal: Option<State>,
++        stock: Option<ReleaseRead>,
++    ) -> Self {
++        let prompt = &at.tokens[..at.start];
++        let current_user = current_content(prompt, bos, eos)
++            .filter(|(_, ids)| {
++                !ids.windows(USER_MARKER.len())
++                    .any(|words| words == USER_MARKER)
++                    && !ids
++                        .windows(ASSISTANT_MARKER.len())
++                        .any(|words| words == ASSISTANT_MARKER)
++            })
++            .map(|(start, ids)| [start, start + ids.len()]);
++        let successor = stock.as_ref().and_then(|read| {
++            let period = opportunity.second_period.source;
++            let [lo, hi] = current_user?;
++            let source = period.checked_add(1)?;
++            let tail = prompt.get(source..hi)?;
++            (opportunity.order == PairOrder::JobFirst
++                && lo <= period
++                && cursors.incoming_cursor == Some(period)
++                && cursors.lookup_cursor == Some(period)
++                && at.cursor == Some(period)
++                && read.form == Some(STOCK_FORM)
++                && read.entry == saved::entry_fields(Entry::Next)
++                && read.source == Some(source)
++                && prompt.get(source) == Some(&read.token)
++                && ![bos, eos, PERIOD, NEWLINE].contains(&read.token))
++            .then_some(tail)
++        });
++        let protected_fact = successor.is_some_and(|tail| {
++            [JOB_OPENER, HOME_OPENER].iter().any(|opener| {
++                tail.strip_prefix(opener).is_some_and(|body| {
++                    body.iter()
++                        .position(|&token| token == PERIOD)
++                        .is_some_and(|end| {
++                            end > 0
++                                && body[..end]
++                                    .iter()
++                                    .all(|&token| ![bos, eos, NEWLINE].contains(&token))
++                        })
++                })
++            })
++        });
++        let destination_requested = !matches!(mode, SuccessorMode::Block | SuccessorMode::Address);
++        let destination = match (decision, terminal) {
++            (ReleaseDecision::Repeat, _) => Some((JOB_FORM, JOB_OPENER[0], Some(job))),
++            (ReleaseDecision::SignedOmit | ReleaseDecision::VerifiedFalse, Some(State::Stop)) => {
++                Some((EOS_FORM, eos, None))
++            }
++            (ReleaseDecision::SignedOmit | ReleaseDecision::VerifiedFalse, Some(State::Home)) => {
++                Some((HOME_FORM, HOME_OPENER[0], Some(home)))
++            }
++            _ => None,
++        }
++        .map(|(form, emitted_token, expected_source)| {
++            let expected_token = expected_source.and_then(|source| prompt.get(source).copied());
++            let wrong = matches!(mode, SuccessorMode::Wrong) && form == JOB_FORM;
++            let proposed_source = if wrong {
++                (home != job && prompt.get(home).copied() == expected_token).then_some(home)
++            } else {
++                expected_source
++            };
++            let proposed_token = proposed_source.and_then(|source| prompt.get(source).copied());
++            let same_token = expected_token.is_some() && expected_token == proposed_token;
++            let verified = match form {
++                JOB_FORM => proposed_source
++                    .and_then(|source| original_user_read(at, source, bos, eos))
++                    .is_some_and(|(named, period)| {
++                        named.source == expected_source
++                            && job.checked_add(period)
++                                == Some(match opportunity.order {
++                                    PairOrder::JobFirst => opportunity.first_period.source,
++                                    PairOrder::HomeFirst => opportunity.second_period.source,
++                                })
++                    }),
++                HOME_FORM => proposed_source.is_some_and(|source| {
++                    source == home && valid_home_entry(prompt, eos, job, source)
++                }),
++                EOS_FORM => true,
++                _ => false,
++            };
++            let stock_kept = stock.as_ref().is_some_and(|read| {
++                read.token == emitted_token
++                    && read.source.is_none()
++                    && (read.entry == saved::entry_fields(Entry::Token(emitted_token))
++                        || form == EOS_FORM)
++            });
++            let status = if !destination_requested {
++                "not_requested"
++            } else if protected_fact {
++                "protected_fact"
++            } else if wrong && proposed_source.is_none() {
++                "rival_unavailable"
++            } else if !verified && wrong && same_token {
++                "wrong_address"
++            } else if !verified {
++                "source_unverified"
++            } else if stock_kept {
++                "stock_kept"
++            } else {
++                "authenticated"
++            };
++            Destination {
++                form,
++                emitted_token,
++                status,
++                expected_source,
++                proposed_source,
++                expected_token,
++                proposed_token,
++                same_token,
++            }
++        });
++        Self {
++            mode,
++            index: opportunity.index,
++            order: opportunity.order,
++            first_period: opportunity.first_period,
++            second_period: opportunity.second_period,
++            decision,
++            incoming_cursor: cursors.incoming_cursor,
++            lookup_cursor: cursors.lookup_cursor,
++            current_user,
++            stock,
++            stock_crossing: successor.is_some() && !protected_fact,
++            protected_fact,
++            block_requested: !matches!(mode, SuccessorMode::Handoff),
++            block_applied: false,
++            after_block: None,
++            destination_requested,
++            destination,
++            destination_applied: false,
++            final_read: None,
++        }
++    }
++
++    pub(in crate::conjunction) fn block(&self) -> Option<ReadVeto> {
++        let source = (self.block_requested
++            && self.stock_crossing
++            && self.decision != ReleaseDecision::Unresolved)
++            .then(|| self.stock.as_ref()?.source)
++            .flatten()?;
++        Some(match self.mode {
++            SuccessorMode::Address => ReadVeto::ReleaseAddress(source),
++            _ => ReadVeto::ReleaseSuccessor(source),
++        })
++    }
++
++    pub(in crate::conjunction) fn blocked(&mut self, read: Option<ReleaseRead>) {
++        self.block_applied = true;
++        self.after_block = read;
++    }
++
++    pub(in crate::conjunction) fn destination(&self) -> Option<(u32, u32)> {
++        self.destination
++            .as_ref()
++            .filter(|destination| destination.status == "authenticated")
++            .map(|destination| (destination.form, destination.emitted_token))
++    }
++
++    pub(in crate::conjunction) fn selected_destination(&mut self, found: bool) {
++        self.destination_applied = found;
++        if !found {
++            if let Some(destination) = self.destination.as_mut() {
++                destination.status = "lookup_miss";
++            }
++        }
++    }
++
++    pub(in crate::conjunction) fn finish(mut self, step: Option<&CursorStep>) -> Self {
++        self.final_read = step.map(ReleaseRead::finish);
++        self
++    }
++}
++
++pub(in crate::conjunction) fn accepts_literal(named: Named, token: u32) -> bool {
++    named.by == Entry::Token(token) && named.token == token && named.source.is_none()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::conjunction::Stand;
++
++    #[test]
++    fn release_protects_native_next_into_an_addressed_fact() -> crate::Result<()> {
++        // Historical retained witness reshaped by finite-wick.sh. The stock artifact
++        // selects a literal here. Supply a real typed Next read to exercise protection.
++        const TAPE: [u32; 91] = [
++            0, 55, 2728, 28, 2496, 280, 456, 275, 349, 1541, 435, 261, 92, 1865, 67, 867, 304,
++            1030, 16, 201, 35, 560, 652, 714, 28, 617, 2097, 315, 896, 1843, 1251, 694, 312, 3387,
++            3017, 3684, 16, 1, 201, 55, 2728, 28, 1155, 673, 265, 1146, 537, 969, 315, 262, 380,
++            1691, 731, 269, 265, 582, 537, 969, 315, 262, 380, 1691, 1082, 16, 340, 280, 456, 275,
++            349, 463, 2097, 315, 261, 92, 1865, 67, 1955, 576, 471, 16, 2997, 1541, 435, 261, 92,
++            1865, 67, 867, 304, 1030, 16,
++        ];
++        let cursor = 79;
++        let stock_source = cursor + 1;
++        let opportunity = Opportunity {
++            index: 22,
++            order: PairOrder::JobFirst,
++            first_period: PhysicalPeriod {
++                index: 10,
++                source: 18,
++            },
++            second_period: PhysicalPeriod {
++                index: 21,
++                source: cursor,
++            },
++            branch: super::super::Branch::NativeJob,
++        };
++        let decision = CursorDecision {
++            index: opportunity.index,
++            incoming_cursor: Some(cursor),
++            lookup_cursor: Some(cursor),
++            release_pending: false,
++            release_consumed: false,
++        };
++        let mut prompt = TAPE.to_vec();
++        prompt.extend([NEWLINE]);
++        prompt.extend(ASSISTANT_MARKER);
++        let attempt = |prompt: &[u32]| {
++            let at = Place {
++                tokens: prompt,
++                floor: 0,
++                start: prompt.len(),
++                cursor: Some(cursor),
++                stand: &Stand::default(),
++                pointer_role: None,
++            };
++            let read = Entry::Next.name(&at)?;
++            let stock = ReleaseRead {
++                form: Some(STOCK_FORM),
++                entry: saved::entry_fields(read.by),
++                token: read.token,
++                source: read.source,
++            };
++            Some(ReleaseSuccessor::prepare(
++                SuccessorMode::Both,
++                &opportunity,
++                ReleaseDecision::Repeat,
++                decision,
++                &at,
++                0,
++                1,
++                11,
++                72,
++                None,
++                Some(stock),
++            ))
++        };
++        let fact = attempt(&prompt)
++            .ok_or_else(|| crate::conjunction::invalid("missing native fact read"))?;
++        assert!(fact.protected_fact);
++        assert!(!fact.stock_crossing);
++        assert!(fact.block().is_none());
++        assert!(fact.destination().is_none());
++        prompt[stock_source] = 971;
++        let clause = attempt(&prompt)
++            .ok_or_else(|| crate::conjunction::invalid("missing native clause read"))?;
++        assert!(!clause.protected_fact);
++        assert!(clause.stock_crossing);
++        assert!(clause.block().is_some());
++        assert_eq!(clause.destination(), Some((JOB_FORM, JOB_OPENER[0])));
++        Ok(())
++    }
++
++    #[test]
++    fn release_home_literal_refuses_equal_token_at_real_assistant_address() -> crate::Result<()> {
++        // Sealed #4202 first turn for historical 3a22254359fe, including EOS.
++        // finite-wick.sh checks these raw words independently against that capture.
++        const HISTORY: [u32; 39] = [
++            0, 55, 2728, 28, 2496, 280, 456, 275, 349, 1541, 435, 297, 92, 418, 347, 85, 805, 304,
++            566, 16, 201, 35, 560, 652, 714, 28, 617, 2097, 315, 896, 1843, 1251, 694, 312, 3387,
++            3017, 3684, 16, 1,
++        ];
++        let source = 26;
++        assert_eq!(
++            HISTORY[source - ASSISTANT_MARKER.len()..source],
++            ASSISTANT_MARKER
++        );
++        assert_eq!(HISTORY[source..source + HOME_OPENER.len()], HOME_OPENER);
++        let at = Place {
++            tokens: &HISTORY,
++            floor: 0,
++            start: HISTORY.len(),
++            cursor: Some(source - 1),
++            stand: &Stand::default(),
++            pointer_role: None,
++        };
++        let wanted = HOME_OPENER[0];
++        let literal = Entry::Token(wanted)
++            .name(&at)
++            .ok_or_else(|| crate::conjunction::invalid("missing native literal"))?;
++        let alternate = Entry::Next
++            .name(&at)
++            .ok_or_else(|| crate::conjunction::invalid("missing real assistant opener"))?;
++        assert_eq!(alternate.token, literal.token);
++        assert_eq!(alternate.source, Some(source));
++        assert!(accepts_literal(literal, wanted));
++        assert!(!accepts_literal(
++            Named {
++                source: alternate.source,
++                ..literal
++            },
++            wanted
++        ));
++        Ok(())
++    }
++}
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -783,6 +783,7 @@
+                 Some(ThirdPeriodPolicy::RoleHandoff(mode)) => {
+                     let forced_bit = mode.forced_pending();
+                     let pending_reader = mode.pending_reader();
++                    let successor = mode.successor_mode();
+                     let (mode, slots) = mode.split_opening();
+                     trace.first_role = Some(FirstRoleTrace::intake_opening(
+                         mode.opening(),
+@@ -797,6 +798,9 @@
+                     };
+                     let mut handoff = RoleHandoff::new(mode, job, home.map(|(_, source)| source));
+                     handoff.intake_pending(prompt, self.bos, self.eos, forced_bit, pending_reader);
++                    if let Some(pending) = handoff.pending_action.as_mut() {
++                        pending.set_successor_mode(successor);
++                    }
+                     trace.role_handoff = Some(handoff);
+                     Some(ThirdPeriodPolicy::SourceFinish)
+                 }
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -46,6 +46,11 @@
+     PendingOpeningTuple,
+     PendingOpeningOwner,
+     PendingOpeningOwnerUnique,
++    PendingReleaseBlock,
++    PendingReleaseAddress,
++    PendingReleaseHandoff,
++    PendingReleaseBoth,
++    PendingReleaseWrong,
+     PendingOpeningAddressed {
+         owner: bool,
+         addresses: [Option<[usize; 2]>; 2],
+@@ -82,6 +87,11 @@
+             | Self::PendingOpeningTuple
+             | Self::PendingOpeningOwner
+             | Self::PendingOpeningOwnerUnique
++            | Self::PendingReleaseBlock
++            | Self::PendingReleaseAddress
++            | Self::PendingReleaseHandoff
++            | Self::PendingReleaseBoth
++            | Self::PendingReleaseWrong
+             | Self::PendingOpeningAddressed { .. }
+             | Self::PendingOpeningEq1
+             | Self::PendingOpeningEq2
+@@ -115,9 +125,18 @@
+             Self::PendingScopeGate => Some(ReaderMode::ContentScope(ScopeGateMode::Native)),
+             Self::PendingScopePermit => Some(ReaderMode::ContentScope(ScopeGateMode::Permit)),
+             Self::PendingScopeWithhold => Some(ReaderMode::ContentScope(ScopeGateMode::Withhold)),
+-            Self::PendingOpeningTuple => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningTuple)),
+-            Self::PendingOpeningOwner => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningOwner)),
+-            Self::PendingOpeningOwnerUnique => {
++            Self::PendingOpeningTuple => {
++                Some(ReaderMode::ContentScope(ScopeGateMode::OpeningTuple))
++            }
++            Self::PendingOpeningOwner => {
++                Some(ReaderMode::ContentScope(ScopeGateMode::OpeningOwner))
++            }
++            Self::PendingOpeningOwnerUnique
++            | Self::PendingReleaseBlock
++            | Self::PendingReleaseAddress
++            | Self::PendingReleaseHandoff
++            | Self::PendingReleaseBoth
++            | Self::PendingReleaseWrong => {
+                 Some(ReaderMode::ContentScope(ScopeGateMode::OpeningOwnerUnique))
+             }
+             Self::PendingOpeningAddressed { owner, addresses } => {
+@@ -164,6 +183,11 @@
+             | Self::PendingOpeningTuple
+             | Self::PendingOpeningOwner
+             | Self::PendingOpeningOwnerUnique
++            | Self::PendingReleaseBlock
++            | Self::PendingReleaseAddress
++            | Self::PendingReleaseHandoff
++            | Self::PendingReleaseBoth
++            | Self::PendingReleaseWrong
+             | Self::PendingOpeningAddressed { .. }
+             | Self::PendingOpeningEq1
+             | Self::PendingOpeningEq2
+@@ -176,6 +200,18 @@
+         }
+     }
+ 
++    pub(super) fn successor_mode(self) -> Option<super::pending_action::SuccessorMode> {
++        use super::pending_action::SuccessorMode;
++        match self {
++            Self::PendingReleaseBlock => Some(SuccessorMode::Block),
++            Self::PendingReleaseAddress => Some(SuccessorMode::Address),
++            Self::PendingReleaseHandoff => Some(SuccessorMode::Handoff),
++            Self::PendingReleaseBoth => Some(SuccessorMode::Both),
++            Self::PendingReleaseWrong => Some(SuccessorMode::Wrong),
++            _ => None,
++        }
++    }
++
+     fn key_form(self) -> Option<u32> {
+         match self {
+             Self::HandoffKey
+@@ -486,19 +522,30 @@
+         at: &Place,
+         empty: bool,
+     ) -> Option<(Named, usize, Hit)> {
+-        let reread = self
+-            .key_recovery
+-            .as_ref()
+-            .and_then(|trace| trace.handle)
+-            .filter(|(key, _)| key.form == JOB_FORM)
+-            .map(|(key, original)| {
+-                Self::reread_key(asked, decision, forms, history, at, empty, key, original)
+-            });
++        let reread = self.preview_repeat_key(asked, decision, forms, history, at, empty);
+         let (lookup, read) = reread.map_or((None, None), |(lookup, read)| (Some(lookup), read));
+         self.pending_action
+             .as_mut()?
+             .opening_read(decision.index, lookup, read.is_some());
+         read
++    }
++
++    pub(super) fn preview_repeat_key(
++        &self,
++        asked: &Asked,
++        decision: CursorDecision,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++    ) -> Option<(FormLookup, Option<(Named, usize, Hit)>)> {
++        self.key_recovery
++            .as_ref()
++            .and_then(|trace| trace.handle)
++            .filter(|(key, _)| key.form == JOB_FORM)
++            .map(|(key, original)| {
++                Self::reread_key(asked, decision, forms, history, at, empty, key, original)
++            })
+     }
+ 
+     fn reread_key(
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -465,6 +465,21 @@
+         "pending-opening-owner-unique" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningOwnerUnique)
+         }
++        "pending-release-block" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingReleaseBlock)
++        }
++        "pending-release-address" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingReleaseAddress)
++        }
++        "pending-release-handoff" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingReleaseHandoff)
++        }
++        "pending-release-both" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingReleaseBoth)
++        }
++        "pending-release-wrong" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingReleaseWrong)
++        }
+         "pending-opening-addressed" | "pending-opening-owner-addressed" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningAddressed {
+                 owner: args[2] == "pending-opening-owner-addressed",

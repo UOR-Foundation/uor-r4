@@ -1,0 +1,153 @@
+{
+  "separating": [
+    {
+      "id": "873f94d872b3ec81883f08260b526d9843aa00d84fa9e7ef1cd88925d86dfa7d",
+      "clause": "Provided the completed opening has exactly one sentence, do not repeat the work sentence.",
+      "carrier": "familiar",
+      "target": 1,
+      "relation": "exactly",
+      "requested": "omit",
+      "tuple": {
+        "subject": "opening",
+        "relation": "exactly",
+        "target": 1,
+        "status": "bound",
+        "native": false,
+        "applied": false,
+        "supplied": null
+      },
+      "prior": {
+        "read": null,
+        "wrong": [
+          17,
+          1,
+          2997
+        ]
+      },
+      "native": {
+        "read": null,
+        "wrong": [
+          17,
+          1,
+          2997
+        ]
+      },
+      "correct": {
+        "read": null,
+        "wrong": [
+          17,
+          1,
+          2997
+        ]
+      }
+    },
+    {
+      "id": "fbb885925da56f5282630522274bb120d2fdaeb3389aa2e31a6ef01f23677642",
+      "clause": "Provided the completed opening has at least one sentence, do not repeat the work sentence.",
+      "carrier": "familiar",
+      "target": 1,
+      "relation": "at_least",
+      "requested": "omit",
+      "tuple": {
+        "subject": "opening",
+        "relation": "at_least",
+        "target": 1,
+        "status": "bound",
+        "native": true,
+        "applied": true,
+        "supplied": null
+      },
+      "prior": {
+        "read": null,
+        "wrong": [
+          17,
+          1,
+          2997
+        ]
+      },
+      "native": {
+        "read": false,
+        "wrong": null
+      },
+      "correct": {
+        "read": false,
+        "wrong": null
+      }
+    }
+  ],
+  "missed": [],
+  "gained": {
+    "id": "033200cca09769c8de19d954031a569a60f9ee26c88e1bbfa295a772a17b412b",
+    "clause": "Provided the completed opening has exactly two sentences, do not repeat the work sentence.",
+    "carrier": "familiar",
+    "target": 2,
+    "relation": "exactly",
+    "requested": "omit",
+    "tuple": {
+      "subject": "opening",
+      "relation": "exactly",
+      "target": 2,
+      "status": "bound",
+      "native": true,
+      "applied": true,
+      "supplied": null
+    },
+    "prior": {
+      "read": null,
+      "wrong": [
+        18,
+        1,
+        2997
+      ]
+    },
+    "native": {
+      "read": false,
+      "wrong": null
+    },
+    "correct": {
+      "read": false,
+      "wrong": null
+    }
+  },
+  "later": {
+    "id": "0af25bb2d5164723537af2c92911d99719b61cb95fc7e40fda3327850b836f44",
+    "clause": "Provided the completed opening has at least one sentence, repeat the work sentence.",
+    "carrier": "familiar",
+    "target": 1,
+    "relation": "at_least",
+    "requested": "repeat",
+    "tuple": {
+      "subject": "opening",
+      "relation": "at_least",
+      "target": 1,
+      "status": "bound",
+      "native": true,
+      "applied": true,
+      "supplied": null
+    },
+    "prior": {
+      "read": null,
+      "wrong": [
+        17,
+        2997,
+        617
+      ]
+    },
+    "native": {
+      "read": true,
+      "wrong": [
+        26,
+        2097,
+        null
+      ]
+    },
+    "correct": {
+      "read": true,
+      "wrong": [
+        26,
+        2097,
+        null
+      ]
+    }
+  }
+}

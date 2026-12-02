@@ -1,0 +1,7 @@
+prior-native.json: OK
+prior-gated.json: OK
+native.json: OK
+gated.json: OK
+wrong-native.json: OK
+wrong-gated.json: OK
+Six raw arrays, per-attempt grades and paired comparison replayed byte for byte.

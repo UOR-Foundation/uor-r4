@@ -1,0 +1,190 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -82,6 +82,9 @@
+ #[path = "job_value.rs"]
+ mod job_value;
+ pub use job_value::JobValueMode;
++#[path = "job_advance.rs"]
++mod job_advance;
++pub use job_advance::JobAdvanceMode;
+ #[path = "job_carry.rs"]
+ mod job_carry;
+ pub use job_carry::CarryPolicy;
+@@ -2424,6 +2427,11 @@
+                     else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.finish_assistant_next(index, None);
++                            if let Some(decision) = decision {
++                                diagnostic.observe_job_advance(
++                                    decision, &at, None, None, self.bos, self.eos,
++                                );
++                            }
+                             diagnostic.exhaustion = decision;
+                             if let (Some(home), Some(decision)) = (&mut diagnostic.home, decision) {
+                                 home.exhausted(decision);
+--- a/crates/uor-r4-discrete/src/form_order.rs
++++ b/crates/uor-r4-discrete/src/form_order.rs
+@@ -1,3 +1,4 @@
++use super::job_advance::{JobAdvance, JobAdvanceMode};
+ use super::job_is::{JobIs, JobIsMode};
+ use super::job_value::{JobValue, JobValueMode};
+ use super::persistent_cursor_diagnostic::{
+@@ -26,6 +27,7 @@
+     Assistant,
+     AssistantIs(JobIsMode),
+     AssistantValue(JobValueMode),
++    AssistantAdvance(JobAdvanceMode),
+ }
+ 
+ /// Supplied control for one candidate, with a reply-relative anchor.
+@@ -58,6 +60,8 @@
+     pub(super) job_is: Option<JobIs>,
+     #[serde(skip)]
+     pub(super) job_value: Option<JobValue>,
++    #[serde(skip)]
++    pub(super) job_advance: Option<JobAdvance>,
+ }
+ 
+ #[derive(Clone, serde::Serialize)]
+@@ -146,7 +150,15 @@
+ 
+ impl FormOrder {
+     pub(super) fn new(mode: FormOrderMode) -> Self {
++        let job_advance = match mode {
++            FormOrderMode::AssistantAdvance(mode) => Some(JobAdvance { mode, event: None }),
++            _ => None,
++        };
+         let job_value = match mode {
++            FormOrderMode::AssistantAdvance(_) => Some(JobValue {
++                mode: JobValueMode::User,
++                event: None,
++            }),
+             FormOrderMode::AssistantValue(mode) => Some(JobValue { mode, event: None }),
+             _ => None,
+         };
+@@ -166,7 +178,12 @@
+             event: None,
+             job_is,
+             job_value,
++            job_advance,
+         }
++    }
++
++    pub fn job_advance(&self) -> Option<&JobAdvance> {
++        self.job_advance.as_ref()
+     }
+ 
+     pub fn job_value(&self) -> Option<&JobValue> {
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -770,6 +770,29 @@
+             eos,
+         )?;
+         Some((replacement, value.mode))
++    }
++
++    pub(super) fn observe_job_advance(
++        &mut self,
++        decision: CursorDecision,
++        at: &Place,
++        native: Option<Named>,
++        actual: Option<Named>,
++        bos: u32,
++        eos: u32,
++    ) -> Option<Named> {
++        let order = self.form_order.as_mut()?;
++        let value = order.job_value.as_ref()?;
++        order.job_advance.as_mut()?.observe(
++            value,
++            decision,
++            at,
++            native,
++            actual,
++            &self.steps,
++            bos,
++            eos,
++        )
+     }
+ 
+     pub(super) fn finish_assistant_next(&mut self, index: usize, actual: Option<Named>) {
+@@ -1010,6 +1033,20 @@
+         if !native_exhausted {
+             step_words(&mut words, forms, held, empty, history, at, proposal);
+         }
++        let job_advance = self.observe_job_advance(
++            decision,
++            at,
++            (!native_exhausted).then_some(proposal),
++            Some(*named),
++            bos,
++            eos,
++        );
++        let (action, attempt_source) = if let Some(replacement) = job_advance {
++            *named = replacement;
++            ("job_value_advance", replacement.source)
++        } else {
++            (action, attempt_source)
++        };
+         let mut proposal_raw = [NO_WORD; STEP_WORDS];
+         if words.len() == STEP_WORDS {
+             proposal_raw.copy_from_slice(&words);
+@@ -1036,6 +1073,11 @@
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+             raw[0] = if job_value.is_some() { 6 } else { 4 };
++        } else if job_advance.is_some() {
++            words.clear();
++            step_words(&mut words, forms, None, empty, history, at, *named);
++            raw.copy_from_slice(&words);
++            raw[0] = 7;
+         } else if handoff || (*named != before_fourth && named.by == super::Entry::Next) {
+             raw[16..21].copy_from_slice(&super::saved::entry_fields(named.by));
+         }
+--- a/crates/uor-r4-discrete/src/job_value.rs
++++ b/crates/uor-r4-discrete/src/job_value.rs
+@@ -64,7 +64,12 @@
+ // enter this check. The value is read from the live tape using the integer read.
+ const FIRST_FACT_PREFIX: [u32; 7] = [2496, 280, 456, 275, 349, 1541, 435];
+ 
+-fn original_user_read(at: &Place, source: usize, bos: u32, eos: u32) -> Option<(Named, usize)> {
++pub(super) fn original_user_read(
++    at: &Place,
++    source: usize,
++    bos: u32,
++    eos: u32,
++) -> Option<(Named, usize)> {
+     let prompt = at.tokens.get(..at.start)?;
+     let first_user = prompt.strip_prefix(&[bos])?.strip_prefix(&USER_MARKER)?;
+     let start = 1 + USER_MARKER.len();
+@@ -85,7 +90,7 @@
+     Some((named, period))
+ }
+ 
+-fn authenticated_user(
++pub(super) fn authenticated_user(
+     at: &Place,
+     source: usize,
+     bos: u32,
+@@ -142,6 +147,22 @@
+ }
+ 
+ impl JobValue {
++    pub(super) fn emitted_user_source(&self, index: usize, prior: &CursorStep) -> Option<usize> {
++        let event = self.event.as_ref()?;
++        let supplied = event.supplied.as_ref()?;
++        let source = supplied.source?;
++        (event.index.checked_add(1) == Some(index)
++            && prior.decision.index == event.index
++            && event.status == "supplied"
++            && event.original_user_entry == Some(source)
++            && prior.action == "job_value_user"
++            && prior.attempt_source == Some(source)
++            && prior.raw[16..21] == supplied.entry
++            && prior.raw[22] == supplied.token
++            && u32::try_from(source).ok() == Some(prior.raw[21]))
++        .then_some(source)
++    }
++
+     pub(super) fn observe(
+         &mut self,
+         job_is: &JobIs,

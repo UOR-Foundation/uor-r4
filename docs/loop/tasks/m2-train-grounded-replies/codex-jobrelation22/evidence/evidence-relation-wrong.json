@@ -1,0 +1,642 @@
+{
+  "phases": [
+    {
+      "attempt": 0,
+      "n": 112,
+      "at_key_successor": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "states": [
+        {
+          "value": "wrong_address",
+          "n": 112
+        }
+      ],
+      "native_question": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "native_rejected": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "bound_emission": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "changed_address": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "real_same_token_rival": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "rival_followed_by_is": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "candidate_decl": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "annotated_relation": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_question": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_rival": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "actual_decl_through_period": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "selection": [
+        {
+          "value": [
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            1223,
+            960
+          ],
+          "n": 56
+        },
+        {
+          "value": [
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            1223,
+            2911
+          ],
+          "n": 56
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "n": 112,
+      "at_key_successor": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "states": [
+        {
+          "value": "wrong_address",
+          "n": 112
+        }
+      ],
+      "native_question": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "native_rejected": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "bound_emission": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "changed_address": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "real_same_token_rival": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "rival_followed_by_is": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "candidate_decl": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "annotated_relation": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_question": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_rival": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "actual_decl_through_period": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "selection": [
+        {
+          "value": [
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            1223,
+            960
+          ],
+          "n": 56
+        },
+        {
+          "value": [
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            1223,
+            2911
+          ],
+          "n": 56
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+      "attempt": 0,
+      "discarded": true,
+      "mode": "wrong",
+      "status": "wrong_address",
+      "index": 9,
+      "expected": 9,
+      "source_period": 15,
+      "observed": 139,
+      "emitted": 960,
+      "form": 1223,
+      "actual_entry": [
+        2,
+        7,
+        0,
+        0,
+        0
+      ],
+      "proposal": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "selected": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "rejected": {
+        "source": 87,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "returned": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "source": 87,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "at_key_successor": true,
+      "native_question": true,
+      "native_rejected": false,
+      "bound_emission": true,
+      "changed_address": false,
+      "real_same_token_rival": true,
+      "rival_followed_by_is": false,
+      "annotated_relation": true,
+      "annotated_question": true,
+      "annotated_rival": true,
+      "source_target": false,
+      "actual_decl_through_period": false,
+      "incumbent_reads": [],
+      "period_read": null
+    },
+    {
+      "id": "0a34bef115314365724e0be5679268392917a0f0d1b639837b449f8f017d7ee4",
+      "attempt": 0,
+      "discarded": true,
+      "mode": "wrong",
+      "status": "wrong_address",
+      "index": 9,
+      "expected": 9,
+      "source_period": 15,
+      "observed": 139,
+      "emitted": 2911,
+      "form": 1223,
+      "actual_entry": [
+        2,
+        7,
+        0,
+        0,
+        0
+      ],
+      "proposal": {
+        "source": 139,
+        "token": 2911,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "selected": {
+        "source": 139,
+        "token": 2911,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "rejected": {
+        "source": 90,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "returned": {
+        "source": 139,
+        "token": 2911,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "source": 90,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "at_key_successor": true,
+      "native_question": true,
+      "native_rejected": false,
+      "bound_emission": true,
+      "changed_address": false,
+      "real_same_token_rival": true,
+      "rival_followed_by_is": false,
+      "annotated_relation": true,
+      "annotated_question": true,
+      "annotated_rival": true,
+      "source_target": false,
+      "actual_decl_through_period": false,
+      "incumbent_reads": [],
+      "period_read": null
+    },
+    {
+      "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+      "attempt": 1,
+      "discarded": false,
+      "mode": "wrong",
+      "status": "wrong_address",
+      "index": 9,
+      "expected": 9,
+      "source_period": 15,
+      "observed": 139,
+      "emitted": 960,
+      "form": 1223,
+      "actual_entry": [
+        2,
+        7,
+        0,
+        0,
+        0
+      ],
+      "proposal": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "selected": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "rejected": {
+        "source": 87,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "returned": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "source": 87,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "at_key_successor": true,
+      "native_question": true,
+      "native_rejected": false,
+      "bound_emission": true,
+      "changed_address": false,
+      "real_same_token_rival": true,
+      "rival_followed_by_is": false,
+      "annotated_relation": true,
+      "annotated_question": true,
+      "annotated_rival": true,
+      "source_target": false,
+      "actual_decl_through_period": false,
+      "incumbent_reads": [],
+      "period_read": null
+    },
+    {
+      "id": "0a34bef115314365724e0be5679268392917a0f0d1b639837b449f8f017d7ee4",
+      "attempt": 1,
+      "discarded": false,
+      "mode": "wrong",
+      "status": "wrong_address",
+      "index": 9,
+      "expected": 9,
+      "source_period": 15,
+      "observed": 139,
+      "emitted": 2911,
+      "form": 1223,
+      "actual_entry": [
+        2,
+        7,
+        0,
+        0,
+        0
+      ],
+      "proposal": {
+        "source": 139,
+        "token": 2911,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "selected": {
+        "source": 139,
+        "token": 2911,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "rejected": {
+        "source": 90,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "returned": {
+        "source": 139,
+        "token": 2911,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "source": 90,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "at_key_successor": true,
+      "native_question": true,
+      "native_rejected": false,
+      "bound_emission": true,
+      "changed_address": false,
+      "real_same_token_rival": true,
+      "rival_followed_by_is": false,
+      "annotated_relation": true,
+      "annotated_question": true,
+      "annotated_rival": true,
+      "source_target": false,
+      "actual_decl_through_period": false,
+      "incumbent_reads": [],
+      "period_read": null
+    }
+  ]
+}

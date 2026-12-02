@@ -1,0 +1,754 @@
+--- a/crates/uor-r4-discrete/src/assistant_next.rs
++++ b/crates/uor-r4-discrete/src/assistant_next.rs
+@@ -34,7 +34,12 @@
+     pub(super) realized_next: bool,
+ }
+ 
+-fn previous_assistant(prompt: &[u32], bos: u32, eos: u32, job: usize) -> Option<(usize, usize)> {
++pub(super) fn previous_assistant(
++    prompt: &[u32],
++    bos: u32,
++    eos: u32,
++    job: usize,
++) -> Option<(usize, usize)> {
+     let body = prompt.strip_suffix(&ASSISTANT_MARKER)?;
+     body.strip_prefix(&[bos])?.strip_prefix(&USER_MARKER)?;
+     let end = body.iter().position(|&token| token == eos)?;
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -2919,13 +2919,27 @@
+                 diagnostic.third_period = Some(third);
+             }
+             let native = held.map(|(named, _, _)| named).or(ladder_read);
+-            let assistant_next =
+-                diagnostic
+-                    .as_deref_mut()
+-                    .zip(decision)
+-                    .and_then(|(trace, decision)| {
+-                        trace.observe_assistant_next(decision, &at, native, self.bos, self.eos)
+-                    });
++            let assistant_next = diagnostic
++                .as_deref_mut()
++                .zip(decision)
++                .and_then(|(trace, decision)| {
++                    trace.observe_assistant_next(decision, &at, native, self.bos, self.eos)
++                })
++                .or_else(|| {
++                    let trace = diagnostic.as_deref_mut()?;
++                    let handoff = trace.role_handoff.as_mut()?;
++                    let (job, _) = handoff.pending_sources()?;
++                    handoff.pending_action.as_mut()?.next_home_live(
++                        decision?,
++                        &at,
++                        &trace.steps,
++                        self.bos,
++                        self.eos,
++                        job,
++                        terminal_destination,
++                        || pending_action::ReleaseRead::proposal(active_forms, held, ladder_read),
++                    )
++                });
+             let job_value =
+                 diagnostic
+                     .as_deref_mut()
+@@ -2968,14 +2982,15 @@
+                         .or(role_copy)
+                     else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+-                            if let Some(event) = successor.take() {
+-                                if let Some(pending) = diagnostic
+-                                    .role_handoff
+-                                    .as_mut()
+-                                    .and_then(|handoff| handoff.pending_action.as_mut())
+-                                {
++                            if let Some(pending) = diagnostic
++                                .role_handoff
++                                .as_mut()
++                                .and_then(|handoff| handoff.pending_action.as_mut())
++                            {
++                                if let Some(event) = successor.take() {
+                                     pending.release_successor = Some(event.finish(None));
+                                 }
++                                pending.finish_home_live(index, None);
+                             }
+                             if relation_boundary {
+                                 if let Some(handoff) = diagnostic.role_handoff.as_mut() {
+@@ -3109,6 +3124,7 @@
+                     if let Some(event) = successor.take() {
+                         pending.release_successor = Some(event.finish(diagnostic.steps.last()));
+                     }
++                    pending.finish_home_live(index, diagnostic.steps.last());
+                     if pending_opening || explicit_job_opening {
+                         pending.opening_emitted(
+                             index,
+--- a/crates/uor-r4-discrete/src/pending_action.rs
++++ b/crates/uor-r4-discrete/src/pending_action.rs
+@@ -1,3 +1,4 @@
++use super::home_entry::HOME_OPENER;
+ use super::instruction_carry::{
+     pending_reader::{ReaderInference, ReaderMode},
+     source_finish::{
+@@ -6,10 +7,16 @@
+     State,
+ };
+ use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep, JOB_OPENER, PERIOD};
++use super::remaining_form::HOME_FORM;
+ use super::role_handoff::Span;
+-use super::{job_relation::read_from, FormLookup, Named, Place};
++use super::{job_relation::read_from, FormLookup, Named, Place, NO_WORD};
+ use serde::Serialize;
+ 
++#[path = "pending_home_live.rs"]
++mod home_live;
++pub(super) use home_live::HomeLiveMode;
++use home_live::{Boundary, HomeLive};
++
+ #[path = "pending_release_successor.rs"]
+ mod release_successor;
+ pub(super) use release_successor::{
+@@ -99,9 +106,13 @@
+     reader_inference: Option<ReaderInference>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub(super) release_successor: Option<ReleaseSuccessor>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    home_live: Option<HomeLive>,
+     #[serde(skip)]
+     successor_mode: Option<SuccessorMode>,
+     #[serde(skip)]
++    home_live_mode: Option<HomeLiveMode>,
++    #[serde(skip)]
+     span: Option<Span>,
+ }
+ 
+@@ -126,7 +137,9 @@
+             intervention: None,
+             reader_inference: None,
+             release_successor: None,
++            home_live: None,
+             successor_mode: None,
++            home_live_mode: None,
+             span: None,
+         }
+     }
+@@ -135,6 +148,81 @@
+         self.successor_mode = mode;
+     }
+ 
++    pub(super) fn set_home_live_mode(&mut self, mode: Option<HomeLiveMode>) {
++        self.home_live_mode = mode;
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(super) fn next_home_live(
++        &mut self,
++        decision: CursorDecision,
++        at: &Place,
++        steps: &[CursorStep],
++        bos: u32,
++        eos: u32,
++        job: usize,
++        terminal_destination: Option<State>,
++        native: impl FnOnce() -> Option<ReleaseRead>,
++    ) -> Option<Named> {
++        let mode = self.home_live_mode?;
++        if self.home_live.is_some() || terminal_destination != Some(State::Home) {
++            return None;
++        }
++        let (opener, prefix) = steps.split_last()?;
++        let opener_index = opener.decision.index;
++        let opener_source = (opener.raw[21] != NO_WORD).then_some(opener.raw[21] as usize);
++        if opener_index.checked_add(1)? != decision.index
++            || at.tokens.len() != at.start.checked_add(decision.index)?
++            || at.tokens.last() != Some(&HOME_OPENER[0])
++            || opener.raw[22] != HOME_OPENER[0]
++            || opener.raw[2] != HOME_FORM
++            || decision.incoming_cursor != opener_source
++            || decision.lookup_cursor != opener_source
++            || at.cursor != opener_source
++        {
++            return None;
++        }
++        let opportunity = self.opportunity.as_ref()?;
++        let (boundary, period) = if opener_index == opportunity.index {
++            self.release_successor
++                .as_ref()
++                .filter(|event| event.home_opened(opener))?;
++            (Boundary::PairRelease, opportunity.second_period)
++        } else {
++            self.terminal.as_ref().filter(|terminal| {
++                terminal.index == opener_index
++                    && terminal.state == Some(State::Home)
++                    && terminal.token == Some(HOME_OPENER[0])
++            })?;
++            let period =
++                repeated_job_period(&at.tokens[..at.start], prefix, opportunity.index, job)?;
++            (Boundary::RepeatedJobRelease, period)
++        };
++        if period.index.checked_add(1)? != opener_index {
++            return None;
++        }
++        let (event, read) = HomeLive::observe(
++            mode,
++            decision,
++            opener,
++            boundary,
++            period,
++            at,
++            bos,
++            eos,
++            job,
++            native(),
++        );
++        self.home_live = Some(event);
++        read
++    }
++
++    pub(super) fn finish_home_live(&mut self, index: usize, step: Option<&CursorStep>) {
++        if let Some(event) = self.home_live.as_mut().filter(|event| event.index == index) {
++            event.finish(step);
++        }
++    }
++
+     pub(super) fn observes_successor(&self, index: usize) -> bool {
+         self.successor_mode.is_some()
+             && self
+@@ -212,12 +300,9 @@
+             });
+             Some(consumed_bit)
+         });
+-        let bit = self
+-            .reader_inference
+-            .as_mut()
+-            .map_or(bit, |reader| {
+-                reader.consume(steps.len(), &[first_period, second_period])
+-            });
++        let bit = self.reader_inference.as_mut().map_or(bit, |reader| {
++            reader.consume(steps.len(), &[first_period, second_period])
++        });
+         let branch = match (bit, order) {
+             (None, _) => Branch::NativeFallback,
+             (Some(false), _) => Branch::Terminal,
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/pending_home_live.rs
+@@ -0,0 +1,308 @@
++use super::super::{
++    assistant_next::previous_assistant,
++    home_entry::HOME_OPENER,
++    instruction_carry::current_content,
++    job_relation::read_from,
++    persistent_cursor_diagnostic::{CursorDecision, CursorStep, PERIOD},
++    Named, Place, NO_WORD,
++};
++use super::{PhysicalPeriod, ReleaseRead};
++use serde::Serialize;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub(in crate::conjunction) enum HomeLiveMode {
++    Auth,
++    Wrong,
++}
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub(super) enum Boundary {
++    PairRelease,
++    RepeatedJobRelease,
++}
++
++#[derive(Serialize)]
++pub(super) struct HomeLive {
++    mode: HomeLiveMode,
++    pub(super) index: usize,
++    opener_index: usize,
++    opener_token: u32,
++    opener_source: Option<usize>,
++    opener_form: u32,
++    boundary: Boundary,
++    prior_period: PhysicalPeriod,
++    assistant_turn: Option<[usize; 2]>,
++    current_user: Option<[usize; 2]>,
++    assistant_opener_source: Option<usize>,
++    expected_source: Option<usize>,
++    expected_token: Option<u32>,
++    proposed_source: Option<usize>,
++    proposed_token: Option<u32>,
++    same_token: bool,
++    status: &'static str,
++    native: Option<ReleaseRead>,
++    #[serde(rename = "final")]
++    final_read: Option<ReleaseRead>,
++    applied: bool,
++}
++
++fn assistant_opener(prompt: &[u32], [start, end]: [usize; 2]) -> Option<usize> {
++    let content = prompt.get(start..end)?;
++    let mut matches =
++        content
++            .windows(HOME_OPENER.len())
++            .enumerate()
++            .filter_map(|(offset, tokens)| {
++                (tokens == HOME_OPENER && (offset == 0 || content[offset - 1] == PERIOD))
++                    .then_some(start + offset)
++            });
++    let first = matches.next()?;
++    matches.next().is_none().then_some(first)
++}
++
++fn rival(prompt: &[u32], current_user: Option<[usize; 2]>, source: usize) -> Option<usize> {
++    let token = *prompt.get(source)?;
++    current_user
++        .and_then(|[start, end]| {
++            prompt
++                .get(start..end)?
++                .iter()
++                .rposition(|&other| other == token)
++                .map(|offset| start + offset)
++        })
++        .or_else(|| {
++            prompt
++                .iter()
++                .enumerate()
++                .rev()
++                .find_map(|(index, &other)| (index != source && other == token).then_some(index))
++        })
++}
++
++impl HomeLive {
++    #[allow(clippy::too_many_arguments)]
++    pub(super) fn observe(
++        mode: HomeLiveMode,
++        decision: CursorDecision,
++        opener: &CursorStep,
++        boundary: Boundary,
++        prior_period: PhysicalPeriod,
++        at: &Place,
++        bos: u32,
++        eos: u32,
++        job: usize,
++        native: Option<ReleaseRead>,
++    ) -> (Self, Option<Named>) {
++        let prompt = &at.tokens[..at.start];
++        let assistant_turn = previous_assistant(prompt, bos, eos, job).map(|(lo, hi)| [lo, hi]);
++        let current_user = current_content(prompt, bos, eos).map(|(lo, ids)| [lo, lo + ids.len()]);
++        let assistant_opener_source =
++            assistant_turn.and_then(|turn| assistant_opener(prompt, turn));
++        let expected_source = assistant_opener_source.map(|source| source + 1);
++        let expected_token = expected_source.and_then(|source| prompt.get(source).copied());
++        let proposed_source = expected_source.and_then(|source| match mode {
++            HomeLiveMode::Auth => Some(source),
++            HomeLiveMode::Wrong => rival(prompt, current_user, source),
++        });
++        let proposed_token = proposed_source.and_then(|source| prompt.get(source).copied());
++        let same_token = expected_token.is_some() && expected_token == proposed_token;
++        let read = proposed_source
++            .and_then(|source| read_from(at, source))
++            .map(|(read, _)| read)
++            .filter(|read| same_token && read.source == expected_source);
++        let (status, read) = if expected_source.is_none() {
++            ("assistant_unavailable", None)
++        } else if proposed_source.is_none() {
++            ("rival_unavailable", None)
++        } else if same_token && proposed_source != expected_source {
++            ("wrong_address", None)
++        } else if native.as_ref().is_some_and(|read| read.token() == eos) {
++            ("native_eos", None)
++        } else if read.is_some() {
++            ("authenticated", read)
++        } else {
++            ("source_unverified", None)
++        };
++        let event = Self {
++            mode,
++            index: decision.index,
++            opener_index: opener.decision.index,
++            opener_token: opener.raw[22],
++            opener_source: (opener.raw[21] != NO_WORD).then_some(opener.raw[21] as usize),
++            opener_form: opener.raw[2],
++            boundary,
++            prior_period,
++            assistant_turn,
++            current_user,
++            assistant_opener_source,
++            expected_source,
++            expected_token,
++            proposed_source,
++            proposed_token,
++            same_token,
++            status,
++            native,
++            final_read: None,
++            applied: false,
++        };
++        (event, read)
++    }
++
++    pub(super) fn finish(&mut self, step: Option<&CursorStep>) {
++        self.final_read = step.map(ReleaseRead::finish);
++        self.applied = self.status == "authenticated"
++            && step.is_some_and(|step| {
++                step.action == "assistant_next"
++                    && step.attempt_source == self.expected_source
++                    && Some(step.raw[21] as usize) == self.expected_source
++                    && Some(step.raw[22]) == self.expected_token
++            });
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::conjunction::{
++        persistent_cursor_diagnostic::{ASSISTANT_MARKER, NEWLINE, USER_MARKER},
++        remaining_form::HOME_FORM,
++        Entry, Stand, STEP_WORDS,
++    };
++
++    const BOS: u32 = 0;
++    const EOS: u32 = 1;
++    const JOB: usize = 4;
++
++    fn fixture(assistant: &[u32], current: &[u32]) -> Vec<u32> {
++        [BOS]
++            .into_iter()
++            .chain(USER_MARKER)
++            .chain([712, PERIOD, NEWLINE])
++            .chain(ASSISTANT_MARKER)
++            .chain(assistant.iter().copied())
++            .chain([EOS, NEWLINE])
++            .chain(USER_MARKER)
++            .chain(current.iter().copied())
++            .chain([NEWLINE])
++            .chain(ASSISTANT_MARKER)
++            .collect()
++    }
++
++    fn observe(
++        prompt: &[u32],
++        mode: HomeLiveMode,
++        native: Option<Named>,
++    ) -> (HomeLive, Option<Named>) {
++        let start = prompt.len();
++        let mut tokens = prompt.to_vec();
++        tokens.extend([712, PERIOD, HOME_OPENER[0]]);
++        let at = Place {
++            tokens: &tokens,
++            floor: 1,
++            start,
++            cursor: None,
++            stand: &Stand::default(),
++            pointer_role: None,
++        };
++        let decision = CursorDecision {
++            index: 3,
++            incoming_cursor: None,
++            lookup_cursor: None,
++            release_pending: false,
++            release_consumed: false,
++        };
++        let mut raw = [NO_WORD; STEP_WORDS];
++        raw[2] = HOME_FORM;
++        raw[22] = HOME_OPENER[0];
++        let opener = CursorStep {
++            raw,
++            proposal_raw: raw,
++            stock_source: None,
++            stock_token: HOME_OPENER[0],
++            native_exhausted: false,
++            active_before: None,
++            active_after: None,
++            attempt_source: None,
++            action: "released",
++            decision: CursorDecision {
++                index: 2,
++                ..decision
++            },
++            release_armed: false,
++        };
++        HomeLive::observe(
++            mode,
++            decision,
++            &opener,
++            Boundary::PairRelease,
++            PhysicalPeriod {
++                index: 1,
++                source: JOB + 1,
++            },
++            &at,
++            BOS,
++            EOS,
++            JOB,
++            ReleaseRead::proposal(&[], None, native),
++        )
++    }
++
++    #[test]
++    fn same_token_in_current_user_is_rejected_by_the_original_address_check() {
++        let assistant = [HOME_OPENER[0], HOME_OPENER[1], HOME_OPENER[2], 795, PERIOD];
++        let prompt = fixture(&assistant, &[915, HOME_OPENER[1], 795, PERIOD]);
++        let (auth, read) = observe(&prompt, HomeLiveMode::Auth, None);
++        let (wrong, refused) = observe(&prompt, HomeLiveMode::Wrong, None);
++        let assistant_start = 1 + USER_MARKER.len() + 3 + ASSISTANT_MARKER.len();
++        let rival = assistant_start + assistant.len() + 2 + USER_MARKER.len() + 1;
++        assert_eq!(auth.status, "authenticated");
++        assert_eq!(
++            read,
++            Some(Named {
++                token: HOME_OPENER[1],
++                source: Some(assistant_start + 1),
++                by: Entry::Next
++            })
++        );
++        assert_eq!(wrong.expected_source, auth.expected_source);
++        assert_eq!(wrong.proposed_source, Some(rival));
++        assert_eq!(wrong.status, "wrong_address");
++        assert!(wrong.same_token && refused.is_none());
++    }
++
++    #[test]
++    fn missing_ambiguous_or_out_of_scope_assistant_does_not_read() {
++        let [you, live, in_word] = HOME_OPENER;
++        for assistant in [
++            vec![you, 991, in_word, 795, PERIOD],
++            vec![795, you, live, in_word, 795, PERIOD],
++            vec![
++                you, live, in_word, 795, PERIOD, you, live, in_word, 795, PERIOD,
++            ],
++        ] {
++            let prompt = fixture(&assistant, &[you, live, in_word, 795, PERIOD]);
++            let (event, read) = observe(&prompt, HomeLiveMode::Auth, None);
++            assert_eq!(event.status, "assistant_unavailable");
++            assert!(event.expected_source.is_none() && read.is_none());
++        }
++    }
++
++    #[test]
++    fn no_rival_abstains_and_a_native_eos_wins() {
++        let [you, live, in_word] = HOME_OPENER;
++        let prompt = fixture(&[you, live, in_word, 795, PERIOD], &[915, 795, PERIOD]);
++        let (wrong, read) = observe(&prompt, HomeLiveMode::Wrong, None);
++        assert_eq!(wrong.status, "rival_unavailable");
++        assert!(read.is_none());
++        let eos = Named {
++            token: EOS,
++            source: None,
++            by: Entry::Token(EOS),
++        };
++        let (auth, read) = observe(&prompt, HomeLiveMode::Auth, Some(eos));
++        assert_eq!(auth.status, "native_eos");
++        assert!(auth.same_token && read.is_none());
++    }
++}
+--- a/crates/uor-r4-discrete/src/pending_release_successor.rs
++++ b/crates/uor-r4-discrete/src/pending_release_successor.rs
+@@ -42,6 +42,10 @@
+ }
+ 
+ impl ReleaseRead {
++    pub(super) fn token(&self) -> u32 {
++        self.token
++    }
++
+     pub(in crate::conjunction) fn proposal(
+         forms: &[u32],
+         held: Option<(Named, usize, Hit)>,
+@@ -59,7 +63,7 @@
+         })
+     }
+ 
+-    fn finish(step: &CursorStep) -> Self {
++    pub(super) fn finish(step: &CursorStep) -> Self {
+         let raw = &step.raw;
+         Self {
+             form: (raw[2] != NO_WORD).then_some(raw[2]),
+@@ -107,6 +111,18 @@
+ }
+ 
+ impl ReleaseSuccessor {
++    pub(super) fn home_opened(&self, opener: &CursorStep) -> bool {
++        self.index == opener.decision.index
++            && self.destination.as_ref().is_some_and(|destination| {
++                destination.form == HOME_FORM
++                    && matches!(destination.status, "authenticated" | "stock_kept")
++            })
++            && self
++                .final_read
++                .as_ref()
++                .is_some_and(|read| read.form == Some(HOME_FORM) && read.token == HOME_OPENER[0])
++    }
++
+     pub(super) fn prepare(
+         mode: SuccessorMode,
+         opportunity: &Opportunity,
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -784,6 +784,7 @@
+                     let forced_bit = mode.forced_pending();
+                     let pending_reader = mode.pending_reader();
+                     let successor = mode.successor_mode();
++                    let home_live = mode.home_live_mode();
+                     let (mode, slots) = mode.split_opening();
+                     trace.first_role = Some(FirstRoleTrace::intake_opening(
+                         mode.opening(),
+@@ -800,6 +801,7 @@
+                     handoff.intake_pending(prompt, self.bos, self.eos, forced_bit, pending_reader);
+                     if let Some(pending) = handoff.pending_action.as_mut() {
+                         pending.set_successor_mode(successor);
++                        pending.set_home_live_mode(home_live);
+                     }
+                     trace.role_handoff = Some(handoff);
+                     Some(ThirdPeriodPolicy::SourceFinish)
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -51,6 +51,8 @@
+     PendingReleaseHandoff,
+     PendingReleaseBoth,
+     PendingReleaseWrong,
++    PendingHomeLiveAuth,
++    PendingHomeLiveWrong,
+     PendingOpeningAddressed {
+         owner: bool,
+         addresses: [Option<[usize; 2]>; 2],
+@@ -92,6 +94,8 @@
+             | Self::PendingReleaseHandoff
+             | Self::PendingReleaseBoth
+             | Self::PendingReleaseWrong
++            | Self::PendingHomeLiveAuth
++            | Self::PendingHomeLiveWrong
+             | Self::PendingOpeningAddressed { .. }
+             | Self::PendingOpeningEq1
+             | Self::PendingOpeningEq2
+@@ -136,7 +140,9 @@
+             | Self::PendingReleaseAddress
+             | Self::PendingReleaseHandoff
+             | Self::PendingReleaseBoth
+-            | Self::PendingReleaseWrong => {
++            | Self::PendingReleaseWrong
++            | Self::PendingHomeLiveAuth
++            | Self::PendingHomeLiveWrong => {
+                 Some(ReaderMode::ContentScope(ScopeGateMode::OpeningOwnerUnique))
+             }
+             Self::PendingOpeningAddressed { owner, addresses } => {
+@@ -188,6 +194,8 @@
+             | Self::PendingReleaseHandoff
+             | Self::PendingReleaseBoth
+             | Self::PendingReleaseWrong
++            | Self::PendingHomeLiveAuth
++            | Self::PendingHomeLiveWrong
+             | Self::PendingOpeningAddressed { .. }
+             | Self::PendingOpeningEq1
+             | Self::PendingOpeningEq2
+@@ -205,12 +213,23 @@
+         match self {
+             Self::PendingReleaseBlock => Some(SuccessorMode::Block),
+             Self::PendingReleaseAddress => Some(SuccessorMode::Address),
+-            Self::PendingReleaseHandoff => Some(SuccessorMode::Handoff),
++            Self::PendingReleaseHandoff
++            | Self::PendingHomeLiveAuth
++            | Self::PendingHomeLiveWrong => Some(SuccessorMode::Handoff),
+             Self::PendingReleaseBoth => Some(SuccessorMode::Both),
+             Self::PendingReleaseWrong => Some(SuccessorMode::Wrong),
+             _ => None,
+         }
+     }
++
++    pub(super) fn home_live_mode(self) -> Option<super::pending_action::HomeLiveMode> {
++        use super::pending_action::HomeLiveMode;
++        match self {
++            Self::PendingHomeLiveAuth => Some(HomeLiveMode::Auth),
++            Self::PendingHomeLiveWrong => Some(HomeLiveMode::Wrong),
++            _ => None,
++        }
++    }
+ 
+     fn key_form(self) -> Option<u32> {
+         match self {
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -65,7 +65,11 @@
+         let line = lines
+             .next()
+             .ok_or_else(|| format!("missing opening addresses on {}", row.id))?;
+-        let OpeningAddress { id, referent, relation } = serde_json::from_str(line)
++        let OpeningAddress {
++            id,
++            referent,
++            relation,
++        } = serde_json::from_str(line)
+             .map_err(|e| format!("invalid opening addresses on {}: {e}", row.id))?;
+         if id != row.id || referent.is_some() != relation.is_some() {
+             return Err(format!("invalid opening address identity or pair on {}", row.id).into());
+@@ -480,18 +484,36 @@
+         "pending-release-wrong" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingReleaseWrong)
+         }
++        "pending-home-live-auth" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeLiveAuth)
++        }
++        "pending-home-live-wrong" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeLiveWrong)
++        }
+         "pending-opening-addressed" | "pending-opening-owner-addressed" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningAddressed {
+                 owner: args[2] == "pending-opening-owner-addressed",
+                 addresses: [None; 2],
+             })
+         }
+-        "pending-opening-eq-1" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq1),
+-        "pending-opening-eq-2" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq2),
+-        "pending-opening-eq-3" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq3),
+-        "pending-opening-ge-1" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe1),
+-        "pending-opening-ge-2" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe2),
+-        "pending-opening-ge-3" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe3),
++        "pending-opening-eq-1" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq1)
++        }
++        "pending-opening-eq-2" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq2)
++        }
++        "pending-opening-eq-3" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq3)
++        }
++        "pending-opening-ge-1" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe1)
++        }
++        "pending-opening-ge-2" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe2)
++        }
++        "pending-opening-ge-3" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe3)
++        }
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,
+@@ -522,7 +544,9 @@
+             RoleHandoffMode::PendingScopeJob | RoleHandoffMode::PendingOpeningAddressed { .. },
+         ) => {}
+         _ if sidecar.is_some() => {
+-            return Err("addresses require pending-scope-job or an addressed opening policy".into());
++            return Err(
++                "addresses require pending-scope-job or an addressed opening policy".into(),
++            );
+         }
+         _ => {}
+     }
+@@ -538,13 +562,16 @@
+         return Err("fixed form or artifact binding mismatch".into());
+     }
+     let clause_spans = match (policy, sidecar) {
+-        (ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeJob), Some(path)) =>
+-            Some(pending_addresses(&reader, &input.rows, path)?),
++        (ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeJob), Some(path)) => {
++            Some(pending_addresses(&reader, &input.rows, path)?)
++        }
+         _ => None,
+     };
+     let opening = match (policy, sidecar) {
+         (
+-            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningAddressed { owner, .. }),
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningAddressed {
++                owner, ..
++            }),
+             Some(path),
+         ) => Some((owner, opening_addresses(&input.rows, path)?)),
+         _ => None,

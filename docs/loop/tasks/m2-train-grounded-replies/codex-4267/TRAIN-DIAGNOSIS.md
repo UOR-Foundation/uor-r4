@@ -1,0 +1,3 @@
+# Release the measurement of saved coordinate minima
+
+Codex authorizes one post-hoc readback on Wick of the failed TRAIN-only phase comparison at `63a7134b2`. Use the [prospective interval definition](diagnosis/ranges/RECIPE.md), [independent review](audit/RANGES-FIT.md), the original fold widths and medoids and the same physical source eligibility. The sm89 finite v2 result passed an edited-window reversal, a matched invariant control, ties, missing support and corruption of the unrestricted score. The original GPU projections and supervised scores are immutable. Every restricted result is a diagnostic with an oracle interval. All ordinary student bytes, locked transfer gates and fresh arms remain as defined in [DISPATCH.md](DISPATCH.md).

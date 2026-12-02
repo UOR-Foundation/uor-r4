@@ -1,0 +1,7 @@
+chronology.check: OK
+postrun-fit.check: OK
+postrun-raw.check: OK
+baseline-parity.check: OK
+joined.json: OK
+summary.json: OK
+Independent source and terminal grades match byte for byte.

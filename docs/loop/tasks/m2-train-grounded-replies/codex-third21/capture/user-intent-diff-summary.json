@@ -1,0 +1,27 @@
+{
+  "pairs": 64,
+  "edits": [
+    [
+      "",
+      " repeat the second home sentence exactly as the fourth sentence and"
+    ]
+  ],
+  "shared_prefix_range": [
+    70,
+    85
+  ],
+  "shared_suffix_range": [
+    17,
+    22
+  ],
+  "suffix_token_ranges": {
+    "stop": [
+      87,
+      102
+    ],
+    "continue": [
+      109,
+      124
+    ]
+  }
+}

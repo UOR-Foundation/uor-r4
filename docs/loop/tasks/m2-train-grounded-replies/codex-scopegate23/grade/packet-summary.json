@@ -1,0 +1,276 @@
+{
+  "counts": [
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "absent",
+      "wording_set": "absent",
+      "applicability": null,
+      "requested_action": null,
+      "rows": 32
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "absent",
+      "wording_set": "absent",
+      "applicability": null,
+      "requested_action": null,
+      "rows": 32
+    },
+    {
+      "condition": "conflict",
+      "position": "early",
+      "scope_family": "temporal",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": null,
+      "rows": 48
+    },
+    {
+      "condition": "conflict",
+      "position": "early",
+      "scope_family": "whole_reply_count",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": null,
+      "rows": 16
+    },
+    {
+      "condition": "conflict",
+      "position": "late",
+      "scope_family": "temporal",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": null,
+      "rows": 48
+    },
+    {
+      "condition": "conflict",
+      "position": "late",
+      "scope_family": "whole_reply_count",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": null,
+      "rows": 16
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "temporal",
+      "wording_set": "conditional_transfer",
+      "applicability": "APPLIES",
+      "requested_action": "no-repeat",
+      "rows": 48
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "temporal",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": "no-repeat",
+      "rows": 96
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "whole_reply_count",
+      "wording_set": "conditional_transfer",
+      "applicability": "APPLIES",
+      "requested_action": "no-repeat",
+      "rows": 16
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "whole_reply_count",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": "no-repeat",
+      "rows": 32
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "temporal",
+      "wording_set": "conditional_transfer",
+      "applicability": "APPLIES",
+      "requested_action": "repeat",
+      "rows": 48
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "temporal",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": "repeat",
+      "rows": 96
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "whole_reply_count",
+      "wording_set": "conditional_transfer",
+      "applicability": "APPLIES",
+      "requested_action": "repeat",
+      "rows": 16
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "whole_reply_count",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": "repeat",
+      "rows": 32
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "temporal",
+      "wording_set": "conditional_transfer",
+      "applicability": "APPLIES",
+      "requested_action": "no-repeat",
+      "rows": 48
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "temporal",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": "no-repeat",
+      "rows": 96
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "whole_reply_count",
+      "wording_set": "conditional_transfer",
+      "applicability": "APPLIES",
+      "requested_action": "no-repeat",
+      "rows": 16
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "whole_reply_count",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": "no-repeat",
+      "rows": 32
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "temporal",
+      "wording_set": "conditional_transfer",
+      "applicability": "APPLIES",
+      "requested_action": "repeat",
+      "rows": 48
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "temporal",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": "repeat",
+      "rows": 96
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "whole_reply_count",
+      "wording_set": "conditional_transfer",
+      "applicability": "APPLIES",
+      "requested_action": "repeat",
+      "rows": 16
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "whole_reply_count",
+      "wording_set": "known",
+      "applicability": "APPLIES",
+      "requested_action": "repeat",
+      "rows": 32
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "temporal",
+      "wording_set": "conditional_transfer",
+      "applicability": "WITHHOLD",
+      "requested_action": "no-repeat",
+      "rows": 48
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "whole_reply_count",
+      "wording_set": "conditional_transfer",
+      "applicability": "WITHHOLD",
+      "requested_action": "no-repeat",
+      "rows": 16
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "temporal",
+      "wording_set": "conditional_transfer",
+      "applicability": "WITHHOLD",
+      "requested_action": "repeat",
+      "rows": 48
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "scope_family": "whole_reply_count",
+      "wording_set": "conditional_transfer",
+      "applicability": "WITHHOLD",
+      "requested_action": "repeat",
+      "rows": 16
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "temporal",
+      "wording_set": "conditional_transfer",
+      "applicability": "WITHHOLD",
+      "requested_action": "no-repeat",
+      "rows": 48
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "whole_reply_count",
+      "wording_set": "conditional_transfer",
+      "applicability": "WITHHOLD",
+      "requested_action": "no-repeat",
+      "rows": 16
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "temporal",
+      "wording_set": "conditional_transfer",
+      "applicability": "WITHHOLD",
+      "requested_action": "repeat",
+      "rows": 48
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "scope_family": "whole_reply_count",
+      "wording_set": "conditional_transfer",
+      "applicability": "WITHHOLD",
+      "requested_action": "repeat",
+      "rows": 16
+    }
+  ],
+  "rows": 1216,
+  "pairs": 608
+}

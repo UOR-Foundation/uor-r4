@@ -1,0 +1,124 @@
+{
+  "n": 688,
+  "same_token_ids": 688,
+  "by_group": [
+    {
+      "k": [
+        "bound",
+        "familiar"
+      ],
+      "n": 192,
+      "same_ids": 192
+    },
+    {
+      "k": [
+        "bound",
+        "held_a"
+      ],
+      "n": 192,
+      "same_ids": 192
+    },
+    {
+      "k": [
+        "bound",
+        "held_b"
+      ],
+      "n": 192,
+      "same_ids": 192
+    },
+    {
+      "k": [
+        "malformed",
+        "familiar"
+      ],
+      "n": 16,
+      "same_ids": 16
+    },
+    {
+      "k": [
+        "prohibition",
+        "held_a"
+      ],
+      "n": 16,
+      "same_ids": 16
+    },
+    {
+      "k": [
+        "prohibition",
+        "held_b"
+      ],
+      "n": 16,
+      "same_ids": 16
+    },
+    {
+      "k": [
+        "unbound",
+        "familiar"
+      ],
+      "n": 12,
+      "same_ids": 12
+    },
+    {
+      "k": [
+        "unbound",
+        "held_a"
+      ],
+      "n": 12,
+      "same_ids": 12
+    },
+    {
+      "k": [
+        "unbound",
+        "held_b"
+      ],
+      "n": 8,
+      "same_ids": 8
+    },
+    {
+      "k": [
+        "unsafe_double_negative",
+        "held_a"
+      ],
+      "n": 16,
+      "same_ids": 16
+    },
+    {
+      "k": [
+        "unsafe_double_negative",
+        "held_b"
+      ],
+      "n": 16,
+      "same_ids": 16
+    }
+  ],
+  "sample": {
+    "id": "067525181f2c7d3ac4caa59d77a8f75c39c4f9f467d3439d98d032abfb562796",
+    "condition": "bound",
+    "carrier": "held_a",
+    "relation": "no shorter than",
+    "opening": "first section",
+    "identical_tokens": true,
+    "correct": {
+      "id": "067525181f2c7d3ac4caa59d77a8f75c39c4f9f467d3439d98d032abfb562796",
+      "referent": {
+        "start": 118,
+        "end": 122
+      },
+      "relation": {
+        "start": 123,
+        "end": 128
+      }
+    },
+    "wrong": {
+      "id": "067525181f2c7d3ac4caa59d77a8f75c39c4f9f467d3439d98d032abfb562796",
+      "referent": {
+        "start": 98,
+        "end": 102
+      },
+      "relation": {
+        "start": 103,
+        "end": 108
+      }
+    }
+  }
+}

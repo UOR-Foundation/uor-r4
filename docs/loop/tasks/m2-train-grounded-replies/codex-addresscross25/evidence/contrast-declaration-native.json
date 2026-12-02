@@ -1,0 +1,66 @@
+[
+  {
+    "phase": "first",
+    "order": 0,
+    "completion": "continue",
+    "same_earlier_reply": true,
+    "result": "earlier",
+    "n": 32
+  },
+  {
+    "phase": "first",
+    "order": 0,
+    "completion": "stop",
+    "same_earlier_reply": true,
+    "result": "lost_exact",
+    "n": 32
+  },
+  {
+    "phase": "first",
+    "order": 1,
+    "completion": "continue",
+    "same_earlier_reply": true,
+    "result": "same_error",
+    "n": 32
+  },
+  {
+    "phase": "first",
+    "order": 1,
+    "completion": "stop",
+    "same_earlier_reply": true,
+    "result": "same_error",
+    "n": 32
+  },
+  {
+    "phase": "returned",
+    "order": 0,
+    "completion": "continue",
+    "same_earlier_reply": true,
+    "result": "earlier",
+    "n": 32
+  },
+  {
+    "phase": "returned",
+    "order": 0,
+    "completion": "stop",
+    "same_earlier_reply": true,
+    "result": "lost_exact",
+    "n": 32
+  },
+  {
+    "phase": "returned",
+    "order": 1,
+    "completion": "continue",
+    "same_earlier_reply": true,
+    "result": "same_error",
+    "n": 32
+  },
+  {
+    "phase": "returned",
+    "order": 1,
+    "completion": "stop",
+    "same_earlier_reply": true,
+    "result": "same_error",
+    "n": 32
+  }
+]

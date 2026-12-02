@@ -1,0 +1,11 @@
+[
+  {
+    "expected_token_id": 617,
+    "expected_is_you": true,
+    "rows": 128,
+    "distinct_original_replies": 1,
+    "openers": [
+      "You"
+    ]
+  }
+]

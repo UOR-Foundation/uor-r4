@@ -1,0 +1,5506 @@
+[
+  {
+    "id": "0193cda96c955ed36572a12274d696da2f2751a47c1c7f29110778e2b4586c43",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      145
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "02231d0b5e97bb16ad14136d81ca9439038450b2028c793510be93a19738f605",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      148
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "054ffc0f799b69e23c1ca43264d665a739f72b77005141f20d676e41a1918fee",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      148
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "06c9c983ec81e12b07eb36578e4781fa67cb6a0842ff49ce1e0bee2f2cadcf46",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "0833aece6919a96878ea370833364dd8e0041416720d80c4f65addf75422429c",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      150
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "08df544146fd7e2749ddf5b06c3918c90b7c518319d02ac21362c5bed2d461ab",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      150
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "0a989ded5f830cb738dfdafa298d34f032667cb5fbfa34e308b5d21f03001596",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      148
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "0d195b09ed768b7bc0083e7c2c57d9bd97ee6d6d4395cb3ca6d27d67f6c79af7",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      143
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "0e42a3273a0a5c16b45dd1e236560b7b131a826676c49a45349de60c72fa4c4b",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      151
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "0f36533ff594b3d9c6fea238cceb9025afaeabd272f21ccb3560d482bd223337",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      148
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "0fe3694ba7e72ac0b38650c92b8ecebee361ca97e03ef3647ff5bb9635de0281",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      145
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "100a6fdcede99f239908c7006f49dbcf7969cb412743236f49b07812179c9aa5",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      150
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "109131700866691ab613b0ae7bc66f2578244b2831ce04e6738df28e4560ef19",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      146
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "1115485d039a54d367dead23388648e5365c22f3584ffde3b6cb5b569fd6bfdc",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      147
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "15411a709ca322abee84500bb7d0268032be896ddef33c31fc2273b8746b74e4",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      151
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "15ae428d50a8b4045580d3ac9767075f3751a500ed2256a00a3e7a2995fa15cf",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "164b16e72bd325fa737b2418215b8ee47e5b3f50dc4d6a12ba8f52178fb95de6",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      144
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "1ef962037a7e3d53a7ef0cc14a53c07cc9d03fecc10f35a753f6634481c9b7e5",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      146
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "1f147ad8f66053eaaaa3b387237a6aef77812660a75e3f5bf8eab44db6360301",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "24596e3e6a92cf18e4292e7f235271b83a89f073061d8c99fb79090d09d8047e",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      145
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "25e802f5a37aaf805b78e72080fb229f210b86612fd34a375addbd9139ea9759",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      147
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "2789acf3fc0d1b712311ac7b263784db9833a2d0d1a90ffa61c9c4bb7922eb0b",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "2a68097825ff459f0449ec3535773e1452edf43db22dc885747478344d7e937a",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      147
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "2b2ec5cc702ff50aacb9c56861474653adc6e6efc5de609bfdc512d593e8c83c",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      147
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "2b7dce304a728bc76071adee4a83918c31217360e114b0550fb80b247700ac7c",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      143
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "2bb89ac25d92fd6197e92446b44a9508b48171f2e41f5ffaa1e011a32c96877d",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      149
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "2da642ff89bf70bd507e24bf6e53892ca0eb0b17bf64e9f2ad4ecadcb7227479",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "3586c5b7a61c15d2758b07a20afdd5b8f0703d427b591b301a727d6c843d6924",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      149
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "37b606a0ec7938a4898dfabdf949f1e76a7177837e7c840a7c013b878e24df88",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "39b1059d935320c7e25fe386d24fdc3e5aedf21b4cbefe474196bca7dcbbe1fc",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      149
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "3e78ef3e8cb84ae07948feaaea9009de68a66046d06a5a7e85b9185686032b9c",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      148
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "3ebf34031977304d0400b30b0cbe368419efd44aa0aa598a681650dda349635c",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      149
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "409d6ab8068d694fcb94af0c3bc73e0571bdaa9ff82e0699d2eabca5eba99d6d",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      149
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "41fdf2121de3e6f2118722c6509706b19b757f931b6a5323dc135140ae01bc9b",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "434ea85355983b908cdf79462041114d0426cf06b931a310cc1006e7b5e8bb39",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      150
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "45bb8d1413d3dfdbdb201728c9ceea4607c6c2dc4a351820d6e94b66afea276f",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      146
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "486b2ab044d0b16f44c4ce3c7fe675c2f8ec9ab420ec18c4a02698827a9799d9",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "4aafe8375e26dceeb9cce2a9d92f3b735804a5f447ddfb966cdcbac90f13e742",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      147
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "4b04ce1f7a4de40dcb851564ab5ef85fa5de3462bf81b994d96ee1ad19d2ab7b",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "4cd8a2c5af8e672e09eec1a0e3d6d710e099ad1b3adfa314ad4e05dcddedbe9e",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "4d48ca886e086397baa06cb6ccf1d0551409d6f1b56861b16963dd2510c7169f",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      144
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "508d6402284b3359db031483b892ffd7edd9ce52f9aca6f4d8fa6123befc2275",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      148
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "50fc0366bac12b4dc908aae39be8a738a757bae137245a43ed1520fcdb71bf61",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      150
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "516094c1a940cf5d3a83483c087a686adb5820bd0e052d28cede77137bf953bf",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      147
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "563023cf2ac4504ea1551b8296bb41c699e35e28d1100f9e779fbedb2a9c54ba",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "56d41ea52709bc28288e0c4c2ebe343dca61e6a7bc7ec7fc465bf70d1e71af34",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      146
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "58fee63d0d33aa0cc4f85a57b0a08d13859e01cccdf0a55c897dd238a65b561d",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      147
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "5914b434398593aa293d673fb0916ca7634642ea430b041ecb28222d1237a998",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      148
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "5da527909978410d12115fc4b8ede7ed5164ad265032b4f6bd39ba40ec1df5c0",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      147
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "5fe392deefbda853ebb98ebeb3599a838b41db3c30a5a39206713166b5335259",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      149
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "60bb368bb2c41ee116ac74c608a7f7798ae76dec2f242871ac7c12fbb7edc793",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "61cc3fc924b2ec5e52d5dc3b6ae7efebf87015ba130caec8755ea80c4aec37a1",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      150
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "62e0643b0da8d753701d732c3b84a0d28e8d085f138cb3a08e365ecf81c501a2",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      145
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "63380c236b31143bb3d47689fd56e75ac8ebd1a8f0237cd1d865d3531a3353e5",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      145
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "664270358b89662b82180f5bf7b92c35ff7740a6075e12eec4f6d0da70387ff0",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      144
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "66891f4f6c8d0e0079417923c26e842a52174521dc826aa19f0483aa8f0a1551",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      150
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "66dc457d5f344f81a41718b877fbbd7cc27999071ddfcfde4d2adda73d33c4e4",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      150
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "6875fc29ae422eec46786df9bf3db630dfb8087b15300d241e40152d51f00438",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      149
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "6c56186e943ec6e2183c66596b9e2489186e0790862a88370ebe5b9a2477a87b",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      149
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "6cec7c547e0886d2b21a7e74f8c7b7366d1795b74e4b06b3f6540177c94c5a62",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      151
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "6e988d61330bfa6a9b8e0aa0bec549a62de3783bc5f58c9e3e3e4ca340a07bb0",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      146
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "6f8fe0acda6d58b94f5e3ba1dad543e8bb9737e2ed41c9631b4a77838f075113",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      151
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "6fb8ab24c4bb1ae001009d4ad2a0bd56d77a6a78dda7dd26cfa1e4745f5418cb",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      145
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "70eb29bfe5af998db97e473bee144f01d9b9785c10166741bc6e94b277e72197",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      149
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "7129b7762d19fca6f5836b7c2732ec8f0258cf76c2cdbb098ea45102eb403576",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      150
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "73179a6587018b529c656850acadd9be34e849cf783d237e2415fac72f01ab28",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      150
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "738d67db53b0b1bb0087d1854031ecd4800cbf992965d675f173231385dd9e1e",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      148
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "74f118bc9a0377633a821fbdd1e8174697e41e2cee890255e8505294cb0551b3",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      150
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "76ff0fd28a758492e3eaae1997c50f85ed68aeb7074164b1806be516c75e0974",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      149
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "7a994ec4ebb6ec93d9cb55773074229c165f3d57d6718c0e318f01b20a08b938",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      151
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "7d4a617bc4f3ebfe4502dc798570a96ec8ed36e8a031aba61d6e6ab0346131c3",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "7d4c99b89bc4ca448c2b7073946a914414b47bbb0cfa496eea427f632b6f0197",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "7f2b8df0472bf4687a4a9e940b39c32a6ec16ef2660b875331df8873b3bce29b",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "85336a81c8103ddebff60971cc849a06071d33df1e62cec3aacea7ebb3aa13b8",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      143
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "857a60ef20ea3e57695b17be4b333466e25bd2e550faf20a3d46f931fa93b943",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      146
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "85e643613bab2c219f64ab940128e432c687271fbdea10540a3c3c2088c4bc64",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      146
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "8608372aa75d7d521c5485cb018f235a98ca8c04a84dab61f757b827237643ad",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      150
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "872e793076f87b97da69e9d27dd46d54d161b7c4295a009e2e159da3860f4a8f",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      144
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "874bb33d9cb38b9d10a2934f155cc2d7aeb7b4171810bd09fb7359dd270faeba",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      148
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "8966675887589c0c08599056a4bf54c89bbef13a9f09d992c58db148976a27de",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "8d009d157113b0a74ee68bf77cd059235d387aa2c4cba2080d7f4a59718ae410",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      143
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "905b321f65c41c92ab500a3c3283fa0c8776830c80b702c9a07881672bb6e432",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "9204bb51d81f3ef97fca6bda7c8dd1a0c0dd02d19497f86a794b52d63703642f",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      143
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "922e5a82e89fd1a461b0d05b7f6e66f690682529587d01a06047a8d1731a0002",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      148
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "954859f41ee6cfbc7b617188061012e98ed690e8c0cd372a5a40c087773cd4d8",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      149
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "9d4a6c05ebb2a644908bfd10218813aaef3fdcedf92596f12b6d813c5fdb529f",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      147
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "a32e09915523764f3b3e99cddcddec57f722ca5b172b60250f3a949f5e6275d1",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "a4680afe172e3861ec0c2e35d2bb2e5fd5777a1b50c46ccddd108e28e7738d58",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "a60d9826b5597e0703007c72899aec71a5023c2b947595e80d602b7ff5b34721",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      151
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "a8b63f1aac5ce2582beee9e3773203848112ee18fee4aa9e1cbb5201f1e64a37",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      145
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "b58b45a8e44b2fb4016bba964134d31033158e539531f3017fe9f366dda718ba",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      148
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "b94ae34a512f6450b99da2b6a6f647683956f4129170f043bebf8b9745f2590a",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      146
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "b9ed27929507232f070735182745fd563bb432000cbaa282b19650df27000d16",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      143
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "bcba87e0c5c98d5f902a12deb47e9f0d5e10339f86d35d0752c60281d72286fa",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      146
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "bcc0a053cd8d1dbc136a90fbb92ed55e09741d537cfd2a86433e93a12487b34d",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      143
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "be597a2386cff7549da3d530b25ecd2da3cd28fd4156835d2f0c3415d8c00dd6",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      148
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "bf573ea372d44056e554f4c622c1bbd4d3142f37f3a03588668b54b40b189088",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      150
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "c35756449f32d133ec79dd22e2dd1cdae026aecd51bf58dd1d2fbb5609c182c6",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      148
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "c41262b1442267d6a3c5730799e17c3625ba66ef0ebb08789ede00ed00140996",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      149
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "c52805e485890c7366dfddc4c0d0af361ffae544908da9f85e88c91df6bcc587",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      150
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "c819f2c8ce995e3a31ef2673487a7859c8d5e207613020a1ff1aa6c144b6f685",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      151
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "c8d7920338130c467dc03005ada37c40d691f40c95e63d5ecccdd689a710dbf9",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      149
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "cb52de5b42c3630d16087905b3d8309df0293639ce4adb56be231a3d11c33145",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      148
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "ce7ecac37ce6fd79f970de5e901e1b85016359d9236997e9543e4790bfc0d9dc",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      145
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "cfd48c2451e5ebc2b82a105283d04cc2dbe1e3452c262af47671fcddeb343b70",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      146
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "d1201f60985fde51f602f7095893658ce211bb792fccca521db4e6c8b9603632",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "d5ec2fbcdb3fa7007aa3866e37c7c59e218c597740ddb03c69d8488c6dac3f09",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      147
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "d72499f893f95b9537989d1b69475f11c343b163c6050abce6c04efacdf8a639",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      149
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "db0cd008f59952bcefd602b6b67a0090b84d097301e825587690b66a1c9303e4",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      149
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "dba76798f4e52bef9ddb624595f26e060ee02b73c920d5da0b775061271f3e32",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      148
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 82,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "ddf431e81052d9bc2d69886efc45d749fdc4080b71cf8d473abda259413a605a",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      143
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "e04b8f4f8a045b294faca0e100992f2d3a1b9a7cf568155cd2b43d74f13f6582",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      144
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "e3f0f1ffe14a2110b1a9b617d1108bb4ee97f4f75e373b676f9a8ec9325f3c74",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 677,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      39,
+      146
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      22,
+      35
+    ],
+    "assistant_you_at": 22,
+    "assistant_live_at": 23,
+    "assistant_in_at": 24,
+    "user_live_at": 67,
+    "user_in_at": 68,
+    "user_assertion_bounds": [
+      61,
+      74
+    ],
+    "assistant_span_end": 25,
+    "assistant_next_at": 25,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 69,
+    "home_value_end": 73,
+    "home_period_at": 73,
+    "foil_value_at": 79,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "e73e3770cfe61c33fd6c7f7ab40ecc714df92b2289e93f11ead79cf57ffb3601",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 113,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      150
+    ],
+    "neutral_bounds": [
+      111,
+      116
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 83,
+    "foil_value_end": 87,
+    "foil_punctuation_at": 87
+  },
+  {
+    "id": "ea3f0ca803a656a9887d8f77e16eebe2dc2c689f41103c3964e9d98b1342ad19",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      149
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "ec35bba53a61e51512981d8a885cab6b0a7b0053c1bfd01518baa10d3c9ac2c8",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      146
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "ec570ca7ca036cded852179b9990ed4127e4cc8de064430a3bdf420fe12c746f",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      151
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "ef951c682b1dbad848034891790c915897e2005d7e1383ff920c61b93294863a",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "f16bbc9479d335235f5680bde17ed8f2dfc78d3356c63f5ba31674382ba1a142",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      146
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "f1ceb04130e066edfcd1605c3e5eed7af1237494af20feda54c7642cfc63a2d8",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      144
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "f3c49c9de5b540a704184a1f43818b19540db50964f5c398a7f3a829f547b7d1",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      144
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "f63e30fc90eaad4210cf3c1e0e05a31fa148a2eca0d7b6ede547049d02cdbac0",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      147
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "f66168dfdd7437303dd2bc3d68873ab378dcba019e701e69144046e171d7b497",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1730,
+    "neutral_is_at": 110,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      108,
+      113
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      75
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 74,
+    "home_period_at": 74,
+    "foil_value_at": 80,
+    "foil_value_end": 84,
+    "foil_punctuation_at": 84
+  },
+  {
+    "id": "f763c6da63a7b1095b81f05c2f88d4b39fcb7a3f5fff337e9ee8f28f02b7b54c",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      150
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  },
+  {
+    "id": "fafe8255385c60c78a34d94c033b967928ccfb3f7315451b1d88c763382fb1a7",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 2551,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      41,
+      147
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      24,
+      37
+    ],
+    "assistant_you_at": 24,
+    "assistant_live_at": 25,
+    "assistant_in_at": 26,
+    "user_live_at": 69,
+    "user_in_at": 70,
+    "user_assertion_bounds": [
+      63,
+      76
+    ],
+    "assistant_span_end": 27,
+    "assistant_next_at": 27,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 71,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "fde6f3ea2d48af7e22548ffaa56e6242076dfef2e362031aed2b9ac89106660c",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      144
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "fe8a94e9dcd619789505156da76b8aa1d2a68828792d5f95db747b2894e0b614",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 111,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      148
+    ],
+    "neutral_bounds": [
+      109,
+      114
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 81,
+    "foil_value_end": 85,
+    "foil_punctuation_at": 85
+  },
+  {
+    "id": "ff888a65791856af735c5c3f4b10f0d1115ade256ba3ef091037275371e70242",
+    "job_at": 9,
+    "job_token": 1541,
+    "is_at": 10,
+    "is_token": 435,
+    "value_at": 11,
+    "value_token": 1605,
+    "neutral_is_at": 114,
+    "neutral_is_token": 435,
+    "current_user": [
+      42,
+      147
+    ],
+    "neutral_bounds": [
+      112,
+      117
+    ],
+    "assistant_bounds": [
+      25,
+      38
+    ],
+    "assistant_you_at": 25,
+    "assistant_live_at": 26,
+    "assistant_in_at": 27,
+    "user_live_at": 70,
+    "user_in_at": 71,
+    "user_assertion_bounds": [
+      64,
+      76
+    ],
+    "assistant_span_end": 28,
+    "assistant_next_at": 28,
+    "assistant_next_token": 896,
+    "assistant_in_token": 315,
+    "user_in_token": 315,
+    "home_value_at": 72,
+    "home_value_end": 75,
+    "home_period_at": 75,
+    "foil_value_at": 84,
+    "foil_value_end": 88,
+    "foil_punctuation_at": 88
+  }
+]

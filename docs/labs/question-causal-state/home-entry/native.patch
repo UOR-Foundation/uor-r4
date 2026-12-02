@@ -1,0 +1,22 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -49,6 +49,9 @@
+ mod retry;
+ pub use retry::RetryPolicy;
+ use retry::{ReadWitness, RetryTrace};
++#[path = "home_entry.rs"]
++mod home_entry;
++pub use home_entry::{valid_home_entry, HomeEntryPolicy};
+
+ fn invalid(message: impl Into<String>) -> Error {
+     Error::Invalid(format!("conjunction: {}", message.into()))
+@@ -1859,6 +1862,9 @@
+                     let Some(token) = ladder.next(seen, true) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.exhaustion = decision;
++                            if let (Some(home), Some(decision)) = (&mut diagnostic.home, decision) {
++                                home.exhausted(decision);
++                            }
+                             diagnostic.retry.finish_step(None, None, &at, self.eos);
+                             if lookup.is_some() {
+                                 diagnostic.form_lookup = lookup;

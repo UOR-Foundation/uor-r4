@@ -1,0 +1,532 @@
+{
+  "rows": 256,
+  "carry": {
+    "first": {
+      "reached": 256,
+      "exact": 160,
+      "branch_exact": 160,
+      "states": [
+        {
+          "key": "abstain",
+          "rows": 32
+        },
+        {
+          "key": "home",
+          "rows": 224
+        }
+      ],
+      "wrong": [
+        {
+          "key": [
+            0,
+            1,
+            617
+          ],
+          "rows": 96
+        }
+      ]
+    },
+    "retained": {
+      "reached": 256,
+      "exact": 160,
+      "branch_exact": 160,
+      "states": [
+        {
+          "key": "abstain",
+          "rows": 32
+        },
+        {
+          "key": "home",
+          "rows": 224
+        }
+      ],
+      "wrong": [
+        {
+          "key": [
+            0,
+            1,
+            617
+          ],
+          "rows": 96
+        }
+      ]
+    }
+  },
+  "disabled": {
+    "first": {
+      "reached": 256,
+      "exact": 128,
+      "branch_exact": 128,
+      "states": [
+        {
+          "key": "abstain",
+          "rows": 256
+        }
+      ],
+      "wrong": [
+        {
+          "key": [
+            0,
+            617,
+            1
+          ],
+          "rows": 128
+        }
+      ]
+    },
+    "retained": {
+      "reached": 256,
+      "exact": 128,
+      "branch_exact": 128,
+      "states": [
+        {
+          "key": "abstain",
+          "rows": 256
+        }
+      ],
+      "wrong": [
+        {
+          "key": [
+            0,
+            617,
+            1
+          ],
+          "rows": 128
+        }
+      ]
+    }
+  },
+  "inverted": {
+    "first": {
+      "reached": 256,
+      "exact": 128,
+      "branch_exact": 128,
+      "states": [
+        {
+          "key": "abstain",
+          "rows": 32
+        },
+        {
+          "key": "stop",
+          "rows": 224
+        }
+      ],
+      "wrong": [
+        {
+          "key": [
+            0,
+            617,
+            1
+          ],
+          "rows": 128
+        }
+      ]
+    },
+    "retained": {
+      "reached": 256,
+      "exact": 128,
+      "branch_exact": 128,
+      "states": [
+        {
+          "key": "abstain",
+          "rows": 32
+        },
+        {
+          "key": "stop",
+          "rows": 224
+        }
+      ],
+      "wrong": [
+        {
+          "key": [
+            0,
+            617,
+            1
+          ],
+          "rows": 128
+        }
+      ]
+    }
+  },
+  "matched": {
+    "first": {
+      "reached": 256,
+      "exact": 256,
+      "branch_exact": 256,
+      "target_wrong": 0,
+      "wrong": []
+    },
+    "retained": {
+      "reached": 256,
+      "exact": 256,
+      "branch_exact": 256,
+      "target_wrong": 0,
+      "wrong": []
+    }
+  },
+  "crossed": {
+    "first": {
+      "reached": 256,
+      "exact": 0,
+      "branch_exact": 0,
+      "target_wrong": 256,
+      "wrong": [
+        {
+          "key": [
+            0,
+            1,
+            617
+          ],
+          "rows": 128
+        },
+        {
+          "key": [
+            0,
+            617,
+            1
+          ],
+          "rows": 128
+        }
+      ]
+    },
+    "retained": {
+      "reached": 256,
+      "exact": 0,
+      "branch_exact": 0,
+      "target_wrong": 256,
+      "wrong": [
+        {
+          "key": [
+            0,
+            1,
+            617
+          ],
+          "rows": 128
+        },
+        {
+          "key": [
+            0,
+            617,
+            1
+          ],
+          "rows": 128
+        }
+      ]
+    }
+  },
+  "feature_reasons": [
+    {
+      "key": "home_overlap",
+      "rows": 224
+    },
+    {
+      "key": "no_overlap",
+      "rows": 32
+    }
+  ],
+  "vote_scope": {
+    "row_count_by_hit_location": [
+      {
+        "key": "inside",
+        "rows": 128
+      },
+      {
+        "key": "outside",
+        "rows": 192
+      }
+    ],
+    "hit_locations": [
+      {
+        "key": "inside",
+        "rows": 224
+      },
+      {
+        "key": "outside",
+        "rows": 704
+      }
+    ],
+    "rows_with_only_inside_votes": 32,
+    "rows_with_outside_or_boundary_votes": 192,
+    "rows_without_votes": 32
+  },
+  "families": [
+    {
+      "wording": "w0",
+      "intent": "continue",
+      "reasons": [
+        {
+          "key": "home_overlap",
+          "rows": 32
+        }
+      ],
+      "scope": {
+        "row_count_by_hit_location": [
+          {
+            "key": "inside",
+            "rows": 32
+          },
+          {
+            "key": "outside",
+            "rows": 32
+          }
+        ],
+        "hit_locations": [
+          {
+            "key": "inside",
+            "rows": 32
+          },
+          {
+            "key": "outside",
+            "rows": 96
+          }
+        ],
+        "rows_with_only_inside_votes": 0,
+        "rows_with_outside_or_boundary_votes": 32,
+        "rows_without_votes": 0
+      },
+      "winning_state": [
+        {
+          "key": "home",
+          "rows": 32
+        }
+      ]
+    },
+    {
+      "wording": "w0",
+      "intent": "stop",
+      "reasons": [
+        {
+          "key": "home_overlap",
+          "rows": 32
+        }
+      ],
+      "scope": {
+        "row_count_by_hit_location": [
+          {
+            "key": "inside",
+            "rows": 32
+          },
+          {
+            "key": "outside",
+            "rows": 32
+          }
+        ],
+        "hit_locations": [
+          {
+            "key": "inside",
+            "rows": 64
+          },
+          {
+            "key": "outside",
+            "rows": 96
+          }
+        ],
+        "rows_with_only_inside_votes": 0,
+        "rows_with_outside_or_boundary_votes": 32,
+        "rows_without_votes": 0
+      },
+      "winning_state": [
+        {
+          "key": "home",
+          "rows": 32
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "intent": "continue",
+      "reasons": [
+        {
+          "key": "home_overlap",
+          "rows": 32
+        }
+      ],
+      "scope": {
+        "row_count_by_hit_location": [
+          {
+            "key": "outside",
+            "rows": 32
+          }
+        ],
+        "hit_locations": [
+          {
+            "key": "outside",
+            "rows": 32
+          }
+        ],
+        "rows_with_only_inside_votes": 0,
+        "rows_with_outside_or_boundary_votes": 32,
+        "rows_without_votes": 0
+      },
+      "winning_state": [
+        {
+          "key": "home",
+          "rows": 32
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "intent": "stop",
+      "reasons": [
+        {
+          "key": "home_overlap",
+          "rows": 32
+        }
+      ],
+      "scope": {
+        "row_count_by_hit_location": [
+          {
+            "key": "outside",
+            "rows": 32
+          }
+        ],
+        "hit_locations": [
+          {
+            "key": "outside",
+            "rows": 32
+          }
+        ],
+        "rows_with_only_inside_votes": 0,
+        "rows_with_outside_or_boundary_votes": 32,
+        "rows_without_votes": 0
+      },
+      "winning_state": [
+        {
+          "key": "home",
+          "rows": 32
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "intent": "continue",
+      "reasons": [
+        {
+          "key": "home_overlap",
+          "rows": 32
+        }
+      ],
+      "scope": {
+        "row_count_by_hit_location": [
+          {
+            "key": "outside",
+            "rows": 32
+          }
+        ],
+        "hit_locations": [
+          {
+            "key": "outside",
+            "rows": 224
+          }
+        ],
+        "rows_with_only_inside_votes": 0,
+        "rows_with_outside_or_boundary_votes": 32,
+        "rows_without_votes": 0
+      },
+      "winning_state": [
+        {
+          "key": "home",
+          "rows": 32
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "intent": "stop",
+      "reasons": [
+        {
+          "key": "home_overlap",
+          "rows": 32
+        }
+      ],
+      "scope": {
+        "row_count_by_hit_location": [
+          {
+            "key": "inside",
+            "rows": 32
+          },
+          {
+            "key": "outside",
+            "rows": 32
+          }
+        ],
+        "hit_locations": [
+          {
+            "key": "inside",
+            "rows": 64
+          },
+          {
+            "key": "outside",
+            "rows": 224
+          }
+        ],
+        "rows_with_only_inside_votes": 0,
+        "rows_with_outside_or_boundary_votes": 32,
+        "rows_without_votes": 0
+      },
+      "winning_state": [
+        {
+          "key": "home",
+          "rows": 32
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "intent": "continue",
+      "reasons": [
+        {
+          "key": "home_overlap",
+          "rows": 32
+        }
+      ],
+      "scope": {
+        "row_count_by_hit_location": [
+          {
+            "key": "inside",
+            "rows": 32
+          }
+        ],
+        "hit_locations": [
+          {
+            "key": "inside",
+            "rows": 64
+          }
+        ],
+        "rows_with_only_inside_votes": 32,
+        "rows_with_outside_or_boundary_votes": 0,
+        "rows_without_votes": 0
+      },
+      "winning_state": [
+        {
+          "key": "home",
+          "rows": 32
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "intent": "stop",
+      "reasons": [
+        {
+          "key": "no_overlap",
+          "rows": 32
+        }
+      ],
+      "scope": {
+        "row_count_by_hit_location": [],
+        "hit_locations": [],
+        "rows_with_only_inside_votes": 0,
+        "rows_with_outside_or_boundary_votes": 0,
+        "rows_without_votes": 32
+      },
+      "winning_state": [
+        {
+          "key": "abstain",
+          "rows": 32
+        }
+      ]
+    }
+  ]
+}

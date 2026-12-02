@@ -1,0 +1,42 @@
+[
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "w0",
+    "intent": "extend",
+    "rows": 16
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "w1",
+    "intent": "extend",
+    "rows": 16
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "w2",
+    "intent": "extend",
+    "rows": 16
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "w3",
+    "intent": "extend",
+    "rows": 16
+  }
+]

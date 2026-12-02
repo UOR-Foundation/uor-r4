@@ -1,0 +1,1432 @@
+{
+  "all": {
+    "attempted": 128,
+    "reached": 128,
+    "arms": {
+      "baseline": {
+        "replies_changed": 64,
+        "first_wrong_move": {
+          "later": 64,
+          "same_offset": 64
+        },
+        "blanket": {
+          "exact": 0,
+          "through_period": 64,
+          "correct_next": 0,
+          "offsets": {
+            "2": 64,
+            "9": 4,
+            "10": 32,
+            "11": 12,
+            "12": 12,
+            "13": 4
+          },
+          "first_tokens": {
+            "[1,201]": 28,
+            "[1,273]": 2,
+            "[1,955]": 2,
+            "[435,1544]": 16,
+            "[435,269]": 32,
+            "[435,315]": 16,
+            "[617,201]": 28,
+            "[617,273]": 2,
+            "[617,955]": 2
+          }
+        },
+        "selective": {
+          "exact": 0,
+          "through_period": 128,
+          "correct_next": 32,
+          "offsets": {
+            "9": 6,
+            "10": 48,
+            "11": 18,
+            "12": 20,
+            "13": 22,
+            "14": 6,
+            "15": 6,
+            "16": 2
+          },
+          "first_tokens": {
+            "[1,201]": 28,
+            "[1,273]": 2,
+            "[1,617]": 32,
+            "[1,955]": 2,
+            "[1277,896]": 2,
+            "[223,896]": 2,
+            "[261,896]": 2,
+            "[280,896]": 6,
+            "[281,896]": 2,
+            "[283,896]": 2,
+            "[2874,896]": 2,
+            "[332,896]": 2,
+            "[347,896]": 2,
+            "[459,896]": 2,
+            "[526,896]": 2,
+            "[554,896]": 2,
+            "[617,201]": 28,
+            "[617,273]": 2,
+            "[617,955]": 2,
+            "[641,896]": 2,
+            "[745,896]": 2
+          }
+        }
+      },
+      "correct": {
+        "replies_changed": 64,
+        "first_wrong_move": {
+          "later": 32,
+          "recovered_exact": 32,
+          "same_offset": 64
+        },
+        "blanket": {
+          "exact": 0,
+          "through_period": 64,
+          "correct_next": 0,
+          "offsets": {
+            "2": 64,
+            "9": 4,
+            "10": 32,
+            "11": 12,
+            "12": 12,
+            "13": 4
+          },
+          "first_tokens": {
+            "[1,201]": 28,
+            "[1,273]": 2,
+            "[1,955]": 2,
+            "[435,1544]": 16,
+            "[435,269]": 32,
+            "[435,315]": 16,
+            "[617,201]": 28,
+            "[617,273]": 2,
+            "[617,955]": 2
+          }
+        },
+        "selective": {
+          "exact": 32,
+          "through_period": 128,
+          "correct_next": 32,
+          "offsets": {
+            "9": 6,
+            "10": 48,
+            "11": 18,
+            "12": 18,
+            "13": 6,
+            "exact": 32
+          },
+          "first_tokens": {
+            "[1,201]": 28,
+            "[1,273]": 2,
+            "[1,955]": 2,
+            "[617,1155]": 2,
+            "[617,1601]": 2,
+            "[617,201]": 56,
+            "[617,273]": 2,
+            "[617,955]": 2
+          }
+        }
+      },
+      "swapped": {
+        "replies_changed": 64,
+        "first_wrong_move": {
+          "later": 64,
+          "same_offset": 64
+        },
+        "blanket": {
+          "exact": 0,
+          "through_period": 64,
+          "correct_next": 0,
+          "offsets": {
+            "2": 64,
+            "9": 4,
+            "10": 32,
+            "11": 12,
+            "12": 12,
+            "13": 4
+          },
+          "first_tokens": {
+            "[1,201]": 28,
+            "[1,273]": 2,
+            "[1,955]": 2,
+            "[435,1544]": 16,
+            "[435,269]": 32,
+            "[435,315]": 16,
+            "[617,201]": 28,
+            "[617,273]": 2,
+            "[617,955]": 2
+          }
+        },
+        "selective": {
+          "exact": 0,
+          "through_period": 128,
+          "correct_next": 0,
+          "offsets": {
+            "9": 8,
+            "10": 64,
+            "11": 24,
+            "12": 24,
+            "13": 8
+          },
+          "first_tokens": {
+            "[1,1155]": 2,
+            "[1,1601]": 2,
+            "[1,201]": 56,
+            "[1,273]": 2,
+            "[1,955]": 2,
+            "[617,1]": 32,
+            "[617,201]": 28,
+            "[617,273]": 2,
+            "[617,955]": 2
+          }
+        }
+      }
+    }
+  },
+  "intent": {
+    "continue": {
+      "attempted": 64,
+      "reached": 64,
+      "arms": {
+        "baseline": {
+          "replies_changed": 32,
+          "first_wrong_move": {
+            "later": 32,
+            "same_offset": 32
+          },
+          "blanket": {
+            "exact": 0,
+            "through_period": 32,
+            "correct_next": 0,
+            "offsets": {
+              "2": 32,
+              "9": 2,
+              "10": 16,
+              "11": 6,
+              "12": 6,
+              "13": 2
+            },
+            "first_tokens": {
+              "[435,269]": 16,
+              "[435,315]": 16,
+              "[617,201]": 28,
+              "[617,273]": 2,
+              "[617,955]": 2
+            }
+          },
+          "selective": {
+            "exact": 0,
+            "through_period": 64,
+            "correct_next": 32,
+            "offsets": {
+              "9": 2,
+              "10": 16,
+              "11": 6,
+              "12": 8,
+              "13": 18,
+              "14": 6,
+              "15": 6,
+              "16": 2
+            },
+            "first_tokens": {
+              "[1277,896]": 2,
+              "[223,896]": 2,
+              "[261,896]": 2,
+              "[280,896]": 6,
+              "[281,896]": 2,
+              "[283,896]": 2,
+              "[2874,896]": 2,
+              "[332,896]": 2,
+              "[347,896]": 2,
+              "[459,896]": 2,
+              "[526,896]": 2,
+              "[554,896]": 2,
+              "[617,201]": 28,
+              "[617,273]": 2,
+              "[617,955]": 2,
+              "[641,896]": 2,
+              "[745,896]": 2
+            }
+          }
+        },
+        "correct": {
+          "replies_changed": 32,
+          "first_wrong_move": {
+            "later": 32,
+            "same_offset": 32
+          },
+          "blanket": {
+            "exact": 0,
+            "through_period": 32,
+            "correct_next": 0,
+            "offsets": {
+              "2": 32,
+              "9": 2,
+              "10": 16,
+              "11": 6,
+              "12": 6,
+              "13": 2
+            },
+            "first_tokens": {
+              "[435,269]": 16,
+              "[435,315]": 16,
+              "[617,201]": 28,
+              "[617,273]": 2,
+              "[617,955]": 2
+            }
+          },
+          "selective": {
+            "exact": 0,
+            "through_period": 64,
+            "correct_next": 0,
+            "offsets": {
+              "9": 4,
+              "10": 32,
+              "11": 12,
+              "12": 12,
+              "13": 4
+            },
+            "first_tokens": {
+              "[617,1155]": 2,
+              "[617,1601]": 2,
+              "[617,201]": 56,
+              "[617,273]": 2,
+              "[617,955]": 2
+            }
+          }
+        },
+        "swapped": {
+          "replies_changed": 32,
+          "first_wrong_move": {
+            "later": 32,
+            "same_offset": 32
+          },
+          "blanket": {
+            "exact": 0,
+            "through_period": 32,
+            "correct_next": 0,
+            "offsets": {
+              "2": 32,
+              "9": 2,
+              "10": 16,
+              "11": 6,
+              "12": 6,
+              "13": 2
+            },
+            "first_tokens": {
+              "[435,269]": 16,
+              "[435,315]": 16,
+              "[617,201]": 28,
+              "[617,273]": 2,
+              "[617,955]": 2
+            }
+          },
+          "selective": {
+            "exact": 0,
+            "through_period": 64,
+            "correct_next": 0,
+            "offsets": {
+              "9": 4,
+              "10": 32,
+              "11": 12,
+              "12": 12,
+              "13": 4
+            },
+            "first_tokens": {
+              "[617,1]": 32,
+              "[617,201]": 28,
+              "[617,273]": 2,
+              "[617,955]": 2
+            }
+          }
+        }
+      }
+    },
+    "stop": {
+      "attempted": 64,
+      "reached": 64,
+      "arms": {
+        "baseline": {
+          "replies_changed": 32,
+          "first_wrong_move": {
+            "later": 32,
+            "same_offset": 32
+          },
+          "blanket": {
+            "exact": 0,
+            "through_period": 32,
+            "correct_next": 0,
+            "offsets": {
+              "2": 32,
+              "9": 2,
+              "10": 16,
+              "11": 6,
+              "12": 6,
+              "13": 2
+            },
+            "first_tokens": {
+              "[1,201]": 28,
+              "[1,273]": 2,
+              "[1,955]": 2,
+              "[435,1544]": 16,
+              "[435,269]": 16
+            }
+          },
+          "selective": {
+            "exact": 0,
+            "through_period": 64,
+            "correct_next": 0,
+            "offsets": {
+              "9": 4,
+              "10": 32,
+              "11": 12,
+              "12": 12,
+              "13": 4
+            },
+            "first_tokens": {
+              "[1,201]": 28,
+              "[1,273]": 2,
+              "[1,617]": 32,
+              "[1,955]": 2
+            }
+          }
+        },
+        "correct": {
+          "replies_changed": 32,
+          "first_wrong_move": {
+            "recovered_exact": 32,
+            "same_offset": 32
+          },
+          "blanket": {
+            "exact": 0,
+            "through_period": 32,
+            "correct_next": 0,
+            "offsets": {
+              "2": 32,
+              "9": 2,
+              "10": 16,
+              "11": 6,
+              "12": 6,
+              "13": 2
+            },
+            "first_tokens": {
+              "[1,201]": 28,
+              "[1,273]": 2,
+              "[1,955]": 2,
+              "[435,1544]": 16,
+              "[435,269]": 16
+            }
+          },
+          "selective": {
+            "exact": 32,
+            "through_period": 64,
+            "correct_next": 32,
+            "offsets": {
+              "9": 2,
+              "10": 16,
+              "11": 6,
+              "12": 6,
+              "13": 2,
+              "exact": 32
+            },
+            "first_tokens": {
+              "[1,201]": 28,
+              "[1,273]": 2,
+              "[1,955]": 2
+            }
+          }
+        },
+        "swapped": {
+          "replies_changed": 32,
+          "first_wrong_move": {
+            "later": 32,
+            "same_offset": 32
+          },
+          "blanket": {
+            "exact": 0,
+            "through_period": 32,
+            "correct_next": 0,
+            "offsets": {
+              "2": 32,
+              "9": 2,
+              "10": 16,
+              "11": 6,
+              "12": 6,
+              "13": 2
+            },
+            "first_tokens": {
+              "[1,201]": 28,
+              "[1,273]": 2,
+              "[1,955]": 2,
+              "[435,1544]": 16,
+              "[435,269]": 16
+            }
+          },
+          "selective": {
+            "exact": 0,
+            "through_period": 64,
+            "correct_next": 0,
+            "offsets": {
+              "9": 4,
+              "10": 32,
+              "11": 12,
+              "12": 12,
+              "13": 4
+            },
+            "first_tokens": {
+              "[1,1155]": 2,
+              "[1,1601]": 2,
+              "[1,201]": 56,
+              "[1,273]": 2,
+              "[1,955]": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "wording": [
+    {
+      "wording": "w0",
+      "intent": "continue",
+      "result": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,315]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 16,
+              "offsets": {
+                "12": 1,
+                "13": 8,
+                "14": 3,
+                "15": 3,
+                "16": 1
+              },
+              "first_tokens": {
+                "[1277,896]": 1,
+                "[223,896]": 1,
+                "[261,896]": 1,
+                "[280,896]": 3,
+                "[281,896]": 1,
+                "[283,896]": 1,
+                "[2874,896]": 1,
+                "[332,896]": 1,
+                "[347,896]": 1,
+                "[459,896]": 1,
+                "[526,896]": 1,
+                "[554,896]": 1,
+                "[641,896]": 1,
+                "[745,896]": 1
+              }
+            }
+          },
+          "correct": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,315]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,1155]": 2,
+                "[617,201]": 14
+              }
+            }
+          },
+          "swapped": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,315]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,1]": 16
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w0",
+      "intent": "stop",
+      "result": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,1544]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,617]": 16
+              }
+            }
+          },
+          "correct": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "recovered_exact": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,1544]": 16
+              }
+            },
+            "selective": {
+              "exact": 16,
+              "through_period": 16,
+              "correct_next": 16,
+              "offsets": {
+                "exact": 16
+              },
+              "first_tokens": {}
+            }
+          },
+          "swapped": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,1544]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,1155]": 2,
+                "[1,201]": 14
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w1",
+      "intent": "continue",
+      "result": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,269]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 16,
+              "offsets": {
+                "12": 1,
+                "13": 8,
+                "14": 3,
+                "15": 3,
+                "16": 1
+              },
+              "first_tokens": {
+                "[1277,896]": 1,
+                "[223,896]": 1,
+                "[261,896]": 1,
+                "[280,896]": 3,
+                "[281,896]": 1,
+                "[283,896]": 1,
+                "[2874,896]": 1,
+                "[332,896]": 1,
+                "[347,896]": 1,
+                "[459,896]": 1,
+                "[526,896]": 1,
+                "[554,896]": 1,
+                "[641,896]": 1,
+                "[745,896]": 1
+              }
+            }
+          },
+          "correct": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,269]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,1601]": 2,
+                "[617,201]": 14
+              }
+            }
+          },
+          "swapped": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,269]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,1]": 16
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w1",
+      "intent": "stop",
+      "result": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,269]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,617]": 16
+              }
+            }
+          },
+          "correct": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "recovered_exact": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,269]": 16
+              }
+            },
+            "selective": {
+              "exact": 16,
+              "through_period": 16,
+              "correct_next": 16,
+              "offsets": {
+                "exact": 16
+              },
+              "first_tokens": {}
+            }
+          },
+          "swapped": {
+            "replies_changed": 16,
+            "first_wrong_move": {
+              "later": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 0,
+              "correct_next": 0,
+              "offsets": {
+                "2": 16
+              },
+              "first_tokens": {
+                "[435,269]": 16
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,1601]": 2,
+                "[1,201]": 14
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w2",
+      "intent": "continue",
+      "result": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,955]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,955]": 2
+              }
+            }
+          },
+          "correct": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,955]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,955]": 2
+              }
+            }
+          },
+          "swapped": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,955]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,955]": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w2",
+      "intent": "stop",
+      "result": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,955]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,955]": 2
+              }
+            }
+          },
+          "correct": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,955]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,955]": 2
+              }
+            }
+          },
+          "swapped": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,955]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,955]": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w3",
+      "intent": "continue",
+      "result": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,273]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,273]": 2
+              }
+            }
+          },
+          "correct": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,273]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,273]": 2
+              }
+            }
+          },
+          "swapped": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,273]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[617,201]": 14,
+                "[617,273]": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w3",
+      "intent": "stop",
+      "result": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,273]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,273]": 2
+              }
+            }
+          },
+          "correct": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,273]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,273]": 2
+              }
+            }
+          },
+          "swapped": {
+            "replies_changed": 0,
+            "first_wrong_move": {
+              "same_offset": 16
+            },
+            "blanket": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,273]": 2
+              }
+            },
+            "selective": {
+              "exact": 0,
+              "through_period": 16,
+              "correct_next": 0,
+              "offsets": {
+                "9": 1,
+                "10": 8,
+                "11": 3,
+                "12": 3,
+                "13": 1
+              },
+              "first_tokens": {
+                "[1,201]": 14,
+                "[1,273]": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "pairs_exact": {
+    "blanket": 0,
+    "selective": 0
+  }
+}

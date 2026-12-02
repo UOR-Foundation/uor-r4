@@ -1,0 +1,65 @@
+{
+  "pinned_data_plane": [
+    {
+      "revision": "7e60f9da0bf63317956418e53492433fe598f556",
+      "path": "local-archive/2026-10-20/harness-state.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/2854848512",
+      "first_512_bytes_sha256": "58db03d47cd6691617fff5c5e855e435594ba3913cb72593b1f7f1c0e4a3e42a"
+    },
+    {
+      "revision": "7e60f9da0bf63317956418e53492433fe598f556",
+      "path": "local-archive/2026-10-20/spiralcore-fbs-review.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/1859174400",
+      "first_512_bytes_sha256": "ffdb20573c73ac7d45fbb65fb005ef3b33cc32d76709c01b1556419afd2045af"
+    },
+    {
+      "revision": "7e60f9da0bf63317956418e53492433fe598f556",
+      "path": "local-archive/2026-10-20/uor-r4-local.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/6431587840",
+      "first_512_bytes_sha256": "36881054c59cf1d369ae35b23352de2536ef2a7a9790cf4ac31d97ecd7122e55"
+    },
+    {
+      "revision": "7e60f9da0bf63317956418e53492433fe598f556",
+      "path": "local-archive/2026-10-20/home-loose.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/51927040",
+      "first_512_bytes_sha256": "a0eb5099a2be46727b37775d26c0b269e7e521b71e123b12a66013bc9f04f382"
+    },
+    {
+      "revision": "1255168e2db446709b79998d486c9f968587b0b9",
+      "path": "local-archive/2026-10-20/harness-state.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/2854848512",
+      "first_512_bytes_sha256": "58db03d47cd6691617fff5c5e855e435594ba3913cb72593b1f7f1c0e4a3e42a"
+    },
+    {
+      "revision": "1255168e2db446709b79998d486c9f968587b0b9",
+      "path": "local-archive/2026-10-20/spiralcore-fbs-review.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/1859174400",
+      "first_512_bytes_sha256": "ffdb20573c73ac7d45fbb65fb005ef3b33cc32d76709c01b1556419afd2045af"
+    },
+    {
+      "revision": "1255168e2db446709b79998d486c9f968587b0b9",
+      "path": "local-archive/2026-10-20/uor-r4-local.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/6431587840",
+      "first_512_bytes_sha256": "36881054c59cf1d369ae35b23352de2536ef2a7a9790cf4ac31d97ecd7122e55"
+    },
+    {
+      "revision": "1255168e2db446709b79998d486c9f968587b0b9",
+      "path": "local-archive/2026-10-20/home-loose.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/51927040",
+      "first_512_bytes_sha256": "a0eb5099a2be46727b37775d26c0b269e7e521b71e123b12a66013bc9f04f382"
+    }
+  ],
+  "private_datasets_used_storage": {
+    "caseyallard/uor-r4-store": 91893896827,
+    "caseyallard/spiralcore-experiment-artifacts": 8106099292
+  },
+  "total_private_storage": 99999996119
+}

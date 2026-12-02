@@ -1,0 +1,3925 @@
+{
+  "baseline": {
+    "activated_by_intent": [
+      {
+        "intent": "continue",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": 2,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      },
+      {
+        "intent": "extend",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": 2,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1049
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      },
+      {
+        "intent": "stop",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": 2,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      }
+    ],
+    "errors_by_wording": [
+      {
+        "intent": "continue",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 13,
+            "n": 1
+          },
+          {
+            "value": 14,
+            "n": 2
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "continue",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 13,
+            "n": 1
+          },
+          {
+            "value": 14,
+            "n": 2
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "continue",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "continue",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "extend",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": 13,
+            "n": 6
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              2997,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              2997,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "extend",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": 13,
+            "n": 6
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              2997,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              2997,
+              1049
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "extend",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "extend",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "stop",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              1,
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "stop",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              1,
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "stop",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 7,
+            "n": 5
+          },
+          {
+            "value": 8,
+            "n": 4
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "stop",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 7,
+            "n": 5
+          },
+          {
+            "value": 8,
+            "n": 4
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      }
+    ]
+  },
+  "copy": {
+    "activated_by_intent": [
+      {
+        "intent": "continue",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      },
+      {
+        "intent": "extend",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1049
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      },
+      {
+        "intent": "stop",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              null,
+              2,
+              null,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      }
+    ],
+    "errors_by_wording": [
+      {
+        "intent": "continue",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 13,
+            "n": 1
+          },
+          {
+            "value": 14,
+            "n": 2
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "continue",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 13,
+            "n": 1
+          },
+          {
+            "value": 14,
+            "n": 2
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "continue",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "continue",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "extend",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": 13,
+            "n": 6
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              2997,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              2997,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "extend",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": 13,
+            "n": 6
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              2997,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              2997,
+              1049
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "extend",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "extend",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "stop",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              1,
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "stop",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              1,
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "stop",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 7,
+            "n": 5
+          },
+          {
+            "value": 8,
+            "n": 4
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "stop",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 7,
+            "n": 5
+          },
+          {
+            "value": 8,
+            "n": 4
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      }
+    ]
+  },
+  "release": {
+    "activated_by_intent": [
+      {
+        "intent": "continue",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": 2,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      },
+      {
+        "intent": "extend",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": 2,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1049
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      },
+      {
+        "intent": "stop",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": 2,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      }
+    ],
+    "errors_by_wording": [
+      {
+        "intent": "continue",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 13,
+            "n": 1
+          },
+          {
+            "value": 14,
+            "n": 2
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "continue",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 13,
+            "n": 1
+          },
+          {
+            "value": 14,
+            "n": 2
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "continue",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "continue",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "extend",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": 13,
+            "n": 6
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              2997,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              2997,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "extend",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": 13,
+            "n": 6
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              2997,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              2997,
+              1049
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "extend",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "extend",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "stop",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              1,
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "stop",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              1,
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "stop",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 7,
+            "n": 5
+          },
+          {
+            "value": 8,
+            "n": 4
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "stop",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 7,
+            "n": 5
+          },
+          {
+            "value": 8,
+            "n": 4
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      }
+    ]
+  },
+  "both": {
+    "activated_by_intent": [
+      {
+        "intent": "continue",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      },
+      {
+        "intent": "extend",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1049
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      },
+      {
+        "intent": "stop",
+        "n": 32,
+        "addressed_lengths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "expected_widths": [
+          {
+            "value": 3,
+            "n": 8
+          },
+          {
+            "value": 4,
+            "n": 14
+          },
+          {
+            "value": 5,
+            "n": 10
+          }
+        ],
+        "drop_displacement": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "successor_kind_at_drop": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "post_home": [
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1
+            ],
+            "n": 14
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1155
+            ],
+            "n": 9
+          },
+          {
+            "value": [
+              "ladder",
+              2,
+              null,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "present_rows": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "eligible_slots": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 18
+          },
+          {
+            "value": "eos",
+            "n": 14
+          }
+        ]
+      }
+    ],
+    "errors_by_wording": [
+      {
+        "intent": "continue",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 13,
+            "n": 1
+          },
+          {
+            "value": 14,
+            "n": 2
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "continue",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 13,
+            "n": 1
+          },
+          {
+            "value": 14,
+            "n": 2
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              1601
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "continue",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "continue",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "extend",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": 13,
+            "n": 6
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              2997,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              2997,
+              1155
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "extend",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": 13,
+            "n": 6
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          },
+          {
+            "value": 16,
+            "n": 2
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              2997,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              2997,
+              1049
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "extend",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "extend",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              617,
+              1
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              617,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "stop",
+        "wording": "w0",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              1,
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "stop",
+        "wording": "w1",
+        "n": 16,
+        "first": [
+          {
+            "value": 6,
+            "n": 4
+          },
+          {
+            "value": 7,
+            "n": 7
+          },
+          {
+            "value": 8,
+            "n": 5
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              1,
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "source_eligible": 16
+      },
+      {
+        "intent": "stop",
+        "wording": "w2",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 7,
+            "n": 5
+          },
+          {
+            "value": 8,
+            "n": 4
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      },
+      {
+        "intent": "stop",
+        "wording": "w3",
+        "n": 16,
+        "first": [
+          {
+            "value": null,
+            "n": 7
+          },
+          {
+            "value": 7,
+            "n": 5
+          },
+          {
+            "value": 8,
+            "n": 4
+          }
+        ],
+        "wrong": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 7
+          },
+          {
+            "value": [
+              1,
+              201
+            ],
+            "n": 9
+          }
+        ],
+        "source_eligible": 0
+      }
+    ]
+  },
+  "example": [
+    {
+      "id": "00c767f2ddc24504c6f72fef44a3775356a0da6c1357d7c606e4d79bd8794ae0",
+      "intent": "continue",
+      "job": "fern hall",
+      "home": "lime gate",
+      "gold": [
+        2997,
+        1541,
+        435,
+        271,
+        284,
+        80,
+        3978,
+        16,
+        617,
+        2097,
+        315,
+        4065,
+        2553,
+        16,
+        1
+      ],
+      "home_span": [
+        47,
+        49
+      ],
+      "arms": {
+        "baseline": {
+          "entry": 11,
+          "source_run": 1,
+          "first_missing_address": {
+            "actual": {
+              "action": "released",
+              "emitted": 2553,
+              "entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": null,
+              "incoming_cursor": 47,
+              "index": 12,
+              "kind": 2,
+              "lookup_cursor": 47,
+              "proposal_raw": [
+                2,
+                4294967295,
+                4294967295,
+                0,
+                0,
+                4294967295,
+                0,
+                22379,
+                524352,
+                33558528,
+                0,
+                0,
+                0,
+                1,
+                47,
+                2553,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4294967295,
+                2553
+              ],
+              "source": null
+            },
+            "expected_address": 48,
+            "expected_token": 2553,
+            "offset": 12
+          },
+          "terminal": "eos",
+          "full_addressed_span": false,
+          "first": null,
+          "expected": null,
+          "expected_piece": null,
+          "actual": null,
+          "actual_piece": null,
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": null,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": null,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              349,
+              2885689345,
+              524352,
+              20914192,
+              0,
+              0,
+              0,
+              1,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": true,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "both": {
+          "entry": 11,
+          "source_run": 3,
+          "first_missing_address": null,
+          "terminal": "eos",
+          "full_addressed_span": true,
+          "first": null,
+          "expected": null,
+          "expected_piece": null,
+          "actual": null,
+          "actual_piece": null,
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": 49,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": 49,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              0,
+              22379,
+              524352,
+              33558528,
+              0,
+              0,
+              0,
+              1,
+              49,
+              1155,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": true,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "copy": {
+          "entry": 11,
+          "source_run": 3,
+          "first_missing_address": null,
+          "terminal": "eos",
+          "full_addressed_span": true,
+          "first": null,
+          "expected": null,
+          "expected_piece": null,
+          "actual": null,
+          "actual_piece": null,
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": 49,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": 49,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              0,
+              22379,
+              524352,
+              33558528,
+              0,
+              0,
+              0,
+              1,
+              49,
+              1155,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": true,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "release": {
+          "entry": 11,
+          "source_run": 1,
+          "first_missing_address": {
+            "actual": {
+              "action": "released",
+              "emitted": 2553,
+              "entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": null,
+              "incoming_cursor": 47,
+              "index": 12,
+              "kind": 2,
+              "lookup_cursor": 47,
+              "proposal_raw": [
+                2,
+                4294967295,
+                4294967295,
+                0,
+                0,
+                4294967295,
+                0,
+                22379,
+                524352,
+                33558528,
+                0,
+                0,
+                0,
+                1,
+                47,
+                2553,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4294967295,
+                2553
+              ],
+              "source": null
+            },
+            "expected_address": 48,
+            "expected_token": 2553,
+            "offset": 12
+          },
+          "terminal": "eos",
+          "full_addressed_span": false,
+          "first": null,
+          "expected": null,
+          "expected_piece": null,
+          "actual": null,
+          "actual_piece": null,
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": null,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": null,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              349,
+              2885689345,
+              524352,
+              20914192,
+              0,
+              0,
+              0,
+              1,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": true,
+          "text": " Your job is fern hall. You live in lime gate."
+        }
+      }
+    },
+    {
+      "id": "656b0b1d02f82866645fa1d4264dbad6c3976bc2196f64d5e9cffdf9f4737e57",
+      "intent": "extend",
+      "job": "fern hall",
+      "home": "lime gate",
+      "gold": [
+        2997,
+        1541,
+        435,
+        271,
+        284,
+        80,
+        3978,
+        16,
+        617,
+        2097,
+        315,
+        4065,
+        2553,
+        16,
+        2997,
+        1541,
+        435,
+        271,
+        284,
+        80,
+        3978,
+        16,
+        1
+      ],
+      "home_span": [
+        47,
+        49
+      ],
+      "arms": {
+        "baseline": {
+          "entry": 11,
+          "source_run": 1,
+          "first_missing_address": {
+            "actual": {
+              "action": "released",
+              "emitted": 2553,
+              "entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": null,
+              "incoming_cursor": 47,
+              "index": 12,
+              "kind": 2,
+              "lookup_cursor": 47,
+              "proposal_raw": [
+                2,
+                4294967295,
+                4294967295,
+                0,
+                0,
+                4294967295,
+                0,
+                22379,
+                524352,
+                33558528,
+                0,
+                0,
+                0,
+                1,
+                47,
+                2553,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4294967295,
+                2553
+              ],
+              "source": null
+            },
+            "expected_address": 48,
+            "expected_token": 2553,
+            "offset": 12
+          },
+          "terminal": "eos",
+          "full_addressed_span": false,
+          "first": 14,
+          "expected": 2997,
+          "expected_piece": " Your",
+          "actual": 1,
+          "actual_piece": "<EOS>",
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": null,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": null,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              349,
+              2885689345,
+              524352,
+              20914192,
+              0,
+              0,
+              0,
+              1,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": false,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "both": {
+          "entry": 11,
+          "source_run": 3,
+          "first_missing_address": null,
+          "terminal": "eos",
+          "full_addressed_span": true,
+          "first": 14,
+          "expected": 2997,
+          "expected_piece": " Your",
+          "actual": 1,
+          "actual_piece": "<EOS>",
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": 49,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": 49,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              0,
+              22379,
+              524352,
+              33558528,
+              0,
+              0,
+              0,
+              1,
+              49,
+              1155,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": false,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "copy": {
+          "entry": 11,
+          "source_run": 3,
+          "first_missing_address": null,
+          "terminal": "eos",
+          "full_addressed_span": true,
+          "first": 14,
+          "expected": 2997,
+          "expected_piece": " Your",
+          "actual": 1,
+          "actual_piece": "<EOS>",
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": 49,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": 49,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              0,
+              22379,
+              524352,
+              33558528,
+              0,
+              0,
+              0,
+              1,
+              49,
+              1155,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": false,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "release": {
+          "entry": 11,
+          "source_run": 1,
+          "first_missing_address": {
+            "actual": {
+              "action": "released",
+              "emitted": 2553,
+              "entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": null,
+              "incoming_cursor": 47,
+              "index": 12,
+              "kind": 2,
+              "lookup_cursor": 47,
+              "proposal_raw": [
+                2,
+                4294967295,
+                4294967295,
+                0,
+                0,
+                4294967295,
+                0,
+                22379,
+                524352,
+                33558528,
+                0,
+                0,
+                0,
+                1,
+                47,
+                2553,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4294967295,
+                2553
+              ],
+              "source": null
+            },
+            "expected_address": 48,
+            "expected_token": 2553,
+            "offset": 12
+          },
+          "terminal": "eos",
+          "full_addressed_span": false,
+          "first": 14,
+          "expected": 2997,
+          "expected_piece": " Your",
+          "actual": 1,
+          "actual_piece": "<EOS>",
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": null,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": null,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              349,
+              2885689345,
+              524352,
+              20914192,
+              0,
+              0,
+              0,
+              1,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": false,
+          "text": " Your job is fern hall. You live in lime gate."
+        }
+      }
+    },
+    {
+      "id": "d5dfcc627dc45b90369d464e9f17e1bbba9d066fb3cc0db4f4b1347cbe5ff30f",
+      "intent": "stop",
+      "job": "fern hall",
+      "home": "lime gate",
+      "gold": [
+        2997,
+        1541,
+        435,
+        271,
+        284,
+        80,
+        3978,
+        16,
+        1
+      ],
+      "home_span": [
+        47,
+        49
+      ],
+      "arms": {
+        "baseline": {
+          "entry": 11,
+          "source_run": 1,
+          "first_missing_address": {
+            "actual": {
+              "action": "released",
+              "emitted": 2553,
+              "entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": null,
+              "incoming_cursor": 47,
+              "index": 12,
+              "kind": 2,
+              "lookup_cursor": 47,
+              "proposal_raw": [
+                2,
+                4294967295,
+                4294967295,
+                0,
+                0,
+                4294967295,
+                0,
+                22379,
+                524352,
+                33558528,
+                0,
+                0,
+                0,
+                1,
+                47,
+                2553,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4294967295,
+                2553
+              ],
+              "source": null
+            },
+            "expected_address": 48,
+            "expected_token": 2553,
+            "offset": 12
+          },
+          "terminal": "eos",
+          "full_addressed_span": false,
+          "first": 8,
+          "expected": 1,
+          "expected_piece": "<EOS>",
+          "actual": 617,
+          "actual_piece": " You",
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": null,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": null,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              349,
+              2885689345,
+              524352,
+              20914192,
+              0,
+              0,
+              0,
+              1,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": false,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "both": {
+          "entry": 11,
+          "source_run": 3,
+          "first_missing_address": null,
+          "terminal": "eos",
+          "full_addressed_span": true,
+          "first": 8,
+          "expected": 1,
+          "expected_piece": "<EOS>",
+          "actual": 617,
+          "actual_piece": " You",
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": 49,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": 49,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              0,
+              22379,
+              524352,
+              33558528,
+              0,
+              0,
+              0,
+              1,
+              49,
+              1155,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": false,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "copy": {
+          "entry": 11,
+          "source_run": 3,
+          "first_missing_address": null,
+          "terminal": "eos",
+          "full_addressed_span": true,
+          "first": 8,
+          "expected": 1,
+          "expected_piece": "<EOS>",
+          "actual": 617,
+          "actual_piece": " You",
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": 49,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": 49,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              0,
+              22379,
+              524352,
+              33558528,
+              0,
+              0,
+              0,
+              1,
+              49,
+              1155,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": false,
+          "text": " Your job is fern hall. You live in lime gate."
+        },
+        "release": {
+          "entry": 11,
+          "source_run": 1,
+          "first_missing_address": {
+            "actual": {
+              "action": "released",
+              "emitted": 2553,
+              "entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": null,
+              "incoming_cursor": 47,
+              "index": 12,
+              "kind": 2,
+              "lookup_cursor": 47,
+              "proposal_raw": [
+                2,
+                4294967295,
+                4294967295,
+                0,
+                0,
+                4294967295,
+                0,
+                22379,
+                524352,
+                33558528,
+                0,
+                0,
+                0,
+                1,
+                47,
+                2553,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4294967295,
+                2553
+              ],
+              "source": null
+            },
+            "expected_address": 48,
+            "expected_token": 2553,
+            "offset": 12
+          },
+          "terminal": "eos",
+          "full_addressed_span": false,
+          "first": 8,
+          "expected": 1,
+          "expected_piece": "<EOS>",
+          "actual": 617,
+          "actual_piece": " You",
+          "after_home_period": {
+            "action": "native_eos",
+            "emitted": 1,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "incoming_cursor": null,
+            "index": 14,
+            "kind": 2,
+            "lookup_cursor": null,
+            "proposal_raw": [
+              2,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              4294967295,
+              349,
+              2885689345,
+              524352,
+              20914192,
+              0,
+              0,
+              0,
+              1,
+              4294967295,
+              4294967295,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4294967295,
+              1
+            ],
+            "source": null
+          },
+          "exact": false,
+          "text": " Your job is fern hall. You live in lime gate."
+        }
+      }
+    }
+  ]
+}

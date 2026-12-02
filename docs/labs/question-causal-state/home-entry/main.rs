@@ -1,0 +1,248 @@
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::{collections::HashSet, env, fs};
+use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+use uor_r4_reader_runtime::conjunction::{
+    saved::Reader, valid_home_entry, CursorArm, HomeEntryPolicy, NO_WORD, STEP_WORDS,
+};
+
+type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+const LIMIT: usize = 48;
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Dispatch {
+    job_form: u32,
+    home_form: u32,
+    rows: Vec<Row>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Row {
+    id: String,
+    role: Role,
+    prompt: Vec<u32>,
+    ordinary_reply: Vec<u32>,
+    job_entry_start: Option<usize>,
+    home_entry_start: Option<usize>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Role {
+    Job,
+    Home,
+}
+
+fn step(prefix: &[u32], i: usize, raw: &[u32], token: u32) -> Result<Value> {
+    let optional = |word| (word != NO_WORD).then_some(word);
+    if raw.len() != STEP_WORDS || raw[22] != token {
+        return Err("invalid emitted step".into());
+    }
+    let source = optional(raw[21]);
+    if let Some(addr) = source {
+        if prefix.get(addr as usize) != Some(&token) {
+            return Err(format!("invalid emitted source at step {i}, address {addr}").into());
+        }
+    }
+    Ok(json!({
+        "index":i,"kind":raw[0],"form_index":optional(raw[1]),"form":optional(raw[2]),
+        "empty_pass":raw[3],"empty_row":raw[4],"cursor":optional(raw[14]),"source":source,
+        "entry":raw[16..21],"emitted":token,"fallback":raw[0]>=2,"raw":raw
+    }))
+}
+
+fn verify_ordinary(reader: &Reader, prompt: &[u32], expected: &[u32]) -> Result<()> {
+    let (reply, raw, _) = reader.asked.reply_words(&reader.ladder, prompt, LIMIT);
+    if reply != expected || raw.len() != reply.len() * STEP_WORDS {
+        return Err("ordinary reply replay mismatch".into());
+    }
+    let mut prefix = prompt.to_vec();
+    for (i, (&token, words)) in reply.iter().zip(raw.chunks_exact(STEP_WORDS)).enumerate() {
+        step(&prefix, i, words, token)?;
+        prefix.push(token);
+    }
+    Ok(())
+}
+
+fn run_arm(
+    reader: &Reader,
+    prompt: &[u32],
+    forms: &[u32],
+    arm: CursorArm,
+    policy: HomeEntryPolicy,
+    source: Option<usize>,
+) -> Result<Value> {
+    let raw = reader.asked.home_entry_diagnostic(
+        &reader.ladder,
+        prompt,
+        LIMIT,
+        forms,
+        arm,
+        policy,
+        source,
+    );
+    let mut passes = Vec::with_capacity(raw.len());
+    for pass in raw {
+        if pass.reply.len() != pass.steps.len() {
+            return Err("pass output length mismatch".into());
+        }
+        let mut prefix = prompt.to_vec();
+        let mut steps = Vec::with_capacity(pass.steps.len());
+        let mut incoming_cursor = None;
+        let mut release_pending = false;
+        for (i, (event, token)) in pass.steps.iter().zip(&pass.reply).enumerate() {
+            let words = &event.proposal_raw;
+            if words[21] != event.stock_source.map_or(NO_WORD, |addr| addr as u32) {
+                return Err("stock source field mismatch".into());
+            }
+            let decision = event.decision;
+            if (
+                decision.index,
+                decision.incoming_cursor,
+                decision.release_pending,
+            ) != (i, incoming_cursor, release_pending)
+                || words[14] != decision.lookup_cursor.map_or(NO_WORD, |addr| addr as u32)
+            {
+                return Err(format!("invalid decision at step {i}").into());
+            }
+            step(&prefix, i, words, event.stock_token)?;
+            let mut value = step(&prefix, i, &event.raw, *token)?;
+            let fields = value.as_object_mut().ok_or("step JSON must be object")?;
+            fields.extend([
+                ("proposal_raw".into(), json!(words)),
+                ("stock_source".into(), json!(event.stock_source)),
+                ("stock_token".into(), json!(event.stock_token)),
+                ("active_before".into(), json!(event.active_before)),
+                ("active_after".into(), json!(event.active_after)),
+                ("attempt_source".into(), json!(event.attempt_source)),
+                ("action".into(), json!(event.action)),
+                ("incoming_cursor".into(), json!(decision.incoming_cursor)),
+                ("lookup_cursor".into(), json!(decision.lookup_cursor)),
+                ("release_pending".into(), json!(decision.release_pending)),
+                ("release_consumed".into(), json!(decision.release_consumed)),
+                ("release_armed".into(), json!(event.release_armed)),
+            ]);
+            steps.push(value);
+            prefix.push(*token);
+            incoming_cursor = (event.raw[21] != NO_WORD).then_some(event.raw[21] as usize);
+            release_pending = event.release_armed;
+        }
+        if let Some(decision) = pass.exhaustion {
+            if (
+                decision.index,
+                decision.incoming_cursor,
+                decision.release_pending,
+            ) != (steps.len(), incoming_cursor, release_pending)
+                || pass.terminal != "exhausted"
+            {
+                return Err("invalid exhaustion decision".into());
+            }
+            release_pending = false;
+        }
+        if release_pending != pass.release_pending_at_end {
+            return Err("invalid pending state at pass end".into());
+        }
+        passes.push(json!({
+            "discarded":pass.discarded,"empty_read":pass.empty_read,"missed":pass.missed,
+            "reply":pass.reply,"steps":steps,"terminal":pass.terminal,
+            "exhaustion":pass.exhaustion,"release_pending_at_end":pass.release_pending_at_end,
+            "form_lookup":pass.form_lookup,"retry_policy":pass.retry_policy,
+            "unresolved_missed":pass.unresolved_missed,"miss_events":pass.miss_events,
+            "home_entry":pass.home_entry,"home_gate":pass.home_gate
+        }));
+    }
+    let retained = passes.last().ok_or("no retained pass")?;
+    Ok(json!({
+        "reply":retained["reply"],"steps":retained["steps"],"empty_read_retry":retained["empty_read"],
+        "passes":passes
+    }))
+}
+
+fn main() -> Result<()> {
+    let args: Vec<_> = env::args().collect();
+    if args.len() != 4 {
+        return Err("usage: home-entry-trace ARTIFACT {inherited|rebase} INPUT".into());
+    }
+    let policy = match args[2].as_str() {
+        "inherited" => HomeEntryPolicy::Inherited,
+        "rebase" => HomeEntryPolicy::Rebase,
+        _ => return Err("unknown home entry policy".into()),
+    };
+    let model = IntegerDiscreteModel::from_bytes(&fs::read(&args[1])?)?;
+    let reader = model.question_reader().ok_or("missing reader")?;
+    let input: Dispatch = serde_json::from_slice(&fs::read(&args[3])?)?;
+    if (input.job_form, input.home_form) != (1223, 1553)
+        || model.artifact_sha256()
+            != "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302"
+        || model.question_reader_sha256()
+            != Some("9db7e8348bb0bdadee7502a35716d39dacb8e9c25e57f76338fe3fea91e1227b")
+    {
+        return Err("fixed form or artifact binding mismatch".into());
+    }
+    let mut out = Vec::with_capacity(input.rows.len());
+    let mut ids = HashSet::with_capacity(input.rows.len());
+    for row in input.rows {
+        if row.id.is_empty() || !ids.insert(row.id.clone()) {
+            return Err(format!("empty or repeated row id: {}", row.id).into());
+        }
+        let (form, entry_start) = match (row.role, row.job_entry_start) {
+            (Role::Job, Some(start)) if start < row.prompt.len() => (input.job_form, Some(start)),
+            (Role::Home, None) => (input.home_form, None),
+            _ => return Err(format!("invalid job_entry_start on {}", row.id).into()),
+        };
+        match (entry_start, row.home_entry_start) {
+            (Some(job), Some(home))
+                if valid_home_entry(&row.prompt, reader.asked.eos(), job, home) => {}
+            (None, None) => {}
+            _ => return Err(format!("invalid home_entry_start on {}", row.id).into()),
+        }
+        verify_ordinary(&reader, &row.prompt, &row.ordinary_reply)
+            .map_err(|e| format!("row {}: {e}", row.id))?;
+        let mut forms = vec![form];
+        forms.extend(
+            reader
+                .asked
+                .form_ids(&row.prompt)
+                .into_iter()
+                .filter(|&f| f != form),
+        );
+        let arm = entry_start.map_or(CursorArm::Promoted, CursorArm::Combined);
+        let baseline = run_arm(
+            &reader,
+            &row.prompt,
+            &forms,
+            arm,
+            policy,
+            row.home_entry_start,
+        )?;
+        let (nothing, home) = if let Some(start) = entry_start {
+            (
+                run_arm(
+                    &reader,
+                    &row.prompt,
+                    &forms,
+                    CursorArm::Nothing(start),
+                    policy,
+                    row.home_entry_start,
+                )?,
+                run_arm(
+                    &reader,
+                    &row.prompt,
+                    &forms,
+                    CursorArm::Home(start),
+                    policy,
+                    row.home_entry_start,
+                )?,
+            )
+        } else {
+            (baseline.clone(), baseline.clone())
+        };
+        out.push(json!({
+            "id":row.id,"prompt":row.prompt,"baseline":baseline,"nothing":nothing,"home":home
+        }));
+    }
+    println!("{}", serde_json::to_string_pretty(&out)?);
+    Ok(())
+}

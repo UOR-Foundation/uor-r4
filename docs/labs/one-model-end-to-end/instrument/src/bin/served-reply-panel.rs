@@ -42,6 +42,13 @@ const SCHEMA: &str = "uor-r4.served-reply-panel/1";
 const WINDOWS_SCHEMA: &str = "uor-r4.panel-windows/1";
 const RENDERING: &str = "one-user-turn/v1";
 const PER_TURN_RENDERING: &str = "per-turn/v1";
+/// The corpus's own shape (codex-36): the facts in one user turn, the assistant's acknowledgment,
+/// then the question in its own turn. `one-user-turn` never shows the model this shape, and
+/// `per-turn` joins two user turns with no assistant turn between, which the corpus never shows
+/// either.
+const CORPUS_SHAPE_RENDERING: &str = "corpus-shape/v1";
+/// The acknowledgment that stands between the facts and the question, as the corpus writes them.
+const CORPUS_SHAPE_ACK: &str = "Got it.";
 const BOS: u32 = 0;
 const EOS: u32 = 1;
 const STRATA: [(&str, usize); 5] = [
@@ -142,6 +149,16 @@ struct Row {
     reply_text: String,
     stop: Stop,
     complete: bool,
+    /// Whether an accepted answer appears anywhere in the reply, trimmed and case-insensitive.
+    /// The item's value-present measure: a framing sentence with the right value scores here and
+    /// not in `complete`.
+    value_present: bool,
+    /// Whether the reply shares a four-token span with its prompt: an echo of the user's own
+    /// sentence rather than the model's answer (codex-36).
+    echo: bool,
+    /// The value is present and the reply is not a prompt echo: the measure that can tell an
+    /// answer from a repetition.
+    answered: bool,
 }
 
 #[derive(Serialize)]
@@ -224,6 +241,9 @@ struct NearestRank {
 struct Tally {
     rows: usize,
     complete: usize,
+    value_present: usize,
+    echo: usize,
+    answered: usize,
     pairs: usize,
     pairs_both_complete_distinct: usize,
 }
@@ -266,12 +286,22 @@ fn run_with_args(args: impl Iterator<Item = String>) -> Result<()> {
         .get("rendering")
         .map(String::as_str)
         .unwrap_or(RENDERING);
-    if rendering != RENDERING && rendering != PER_TURN_RENDERING {
+    if rendering != RENDERING && rendering != PER_TURN_RENDERING && rendering != CORPUS_SHAPE_RENDERING
+    {
         return Err(format!(
-            "--rendering wants {RENDERING} or {PER_TURN_RENDERING}"
+            "--rendering wants {RENDERING}, {PER_TURN_RENDERING} or {CORPUS_SHAPE_RENDERING}"
         ));
     }
     let (teacher_forced, paired_first) = rank_switches(&args)?;
+    let no_turn_memory = parse_switch("no-turn-memory", args.get("no-turn-memory"))?;
+    let corpus_ack = args
+        .get("corpus-ack")
+        .map(String::as_str)
+        .unwrap_or(CORPUS_SHAPE_ACK)
+        .to_owned();
+    if no_turn_memory && engine_switch(&args)? != Engine::Integer {
+        return Err("--no-turn-memory applies to --engine integer".to_owned());
+    }
     let engine = engine_switch(&args)?;
     let read = |name: &str| -> Result<(Vec<u8>, String)> {
         let path = PathBuf::from(flag(name)?);
@@ -319,6 +349,9 @@ fn run_with_args(args: impl Iterator<Item = String>) -> Result<()> {
         ));
     }
     let mut model = IntegerStackModel::parse(&artifact).map_err(|e| format!("artifact: {e}"))?;
+    if no_turn_memory && !model.drop_turn_memory() {
+        return Err("--no-turn-memory needs an artifact that carries a turn memory".to_owned());
+    }
     if !model.shape().head_nearest() {
         return Err(
             "artifact serves the writer head; this scorer reads the nearest head".to_owned(),
@@ -376,7 +409,7 @@ fn run_with_args(args: impl Iterator<Item = String>) -> Result<()> {
         let stratum = strata
             .get(&label.pair_id)
             .ok_or(format!("{}: no plan history", label.pair_id))?;
-        let (prompt_text, prompt) = render(&tokenizer, &encoder, case, rendering)?;
+        let (prompt_text, prompt) = render(&tokenizer, &encoder, case, rendering, &corpus_ack)?;
         let (reply_ids, stop) = match &fresh_forward {
             Some(fresh) => {
                 let mut forward = fresh.clone();
@@ -399,6 +432,9 @@ fn run_with_args(args: impl Iterator<Item = String>) -> Result<()> {
         }));
         let bytes = tokenizer.decode_bytes(&reply_ids);
         let (reply_text, complete) = score(stop, &bytes, &label.answers, &protocol);
+        let value_present = row_value_present(&label.answers, &reply_text);
+        let echo = shares_span(&prompt, &reply_ids, ECHO_SPAN);
+        let answered = value_present && !echo;
         pair_rows.push((
             label.pair_id.clone(),
             stratum.clone(),
@@ -414,6 +450,9 @@ fn run_with_args(args: impl Iterator<Item = String>) -> Result<()> {
             reply_text,
             stop,
             complete,
+            value_present,
+            echo,
+            answered,
         });
     }
     let wall_milliseconds = started.elapsed().as_millis().max(1);
@@ -471,6 +510,9 @@ fn run_with_args(args: impl Iterator<Item = String>) -> Result<()> {
         let tally = per_stratum.entry(row.stratum.clone()).or_default();
         tally.rows += 1;
         tally.complete += usize::from(row.complete);
+        tally.value_present += usize::from(row.value_present);
+        tally.echo += usize::from(row.echo);
+        tally.answered += usize::from(row.answered);
     }
     for (stratum, pairs, distinct) in pair_metric(&pair_rows)? {
         let tally = per_stratum.entry(stratum).or_default();
@@ -500,10 +542,14 @@ fn run_with_args(args: impl Iterator<Item = String>) -> Result<()> {
         },
         "settings": {"reply_tokens": cap, "head": "nearest", "decoding": "greedy",
                      "context_length": context_length, "eos_id": EOS, "bos_id": BOS},
-        "rendering": {"name": rendering, "protocol": SCHEMA_V2, "ending": "assistant-prefix"},
+        "rendering": {"name": rendering, "protocol": SCHEMA_V2, "ending": "assistant-prefix",
+                      "no_turn_memory": no_turn_memory},
         "totals": {
             "rows": rows.len(),
             "complete": rows.iter().filter(|row| row.complete).count(),
+            "value_present": rows.iter().filter(|row| row.value_present).count(),
+            "echo": rows.iter().filter(|row| row.echo).count(),
+            "answered": rows.iter().filter(|row| row.answered).count(),
             "eos_stops": stops(Stop::Eos),
             "bos_stops": stops(Stop::Bos),
             "cap_stops": stops(Stop::Cap),
@@ -564,6 +610,7 @@ fn render(
     encoder: &DialogueEncoder<'_>,
     case: &InputCase,
     rendering: &str,
+    corpus_ack: &str,
 ) -> Result<(String, Vec<u32>)> {
     let mut contexts: Vec<&Segment> = case
         .segments
@@ -585,6 +632,34 @@ fn render(
                     content: &content,
                 }])
                 .tokens;
+            (content, ids)
+        }
+        CORPUS_SHAPE_RENDERING => {
+            if parts.len() < 2 {
+                return Err(format!(
+                    "{}: the corpus shape needs facts and a question",
+                    case.id
+                ));
+            }
+            let (facts, question) = parts.split_at(parts.len() - 1);
+            let facts = facts.join(" ");
+            let question = question[0].clone();
+            let messages = [
+                Message {
+                    role: "user",
+                    content: &facts,
+                },
+                Message {
+                    role: "assistant",
+                    content: &corpus_ack,
+                },
+                Message {
+                    role: "user",
+                    content: &question,
+                },
+            ];
+            let content = format!("{facts}\n{corpus_ack}\n{question}");
+            let ids = encoder.encode_assistant_prefix(&messages).tokens;
             (content, ids)
         }
         PER_TURN_RENDERING => {
@@ -763,7 +838,7 @@ fn teacher_forced_row(
     stratum: &str,
     rendering: &str,
 ) -> Result<TeacherForcedRow> {
-    let (_, prompt) = render(tokenizer, encoder, case, rendering)?;
+    let (_, prompt) = render(tokenizer, encoder, case, rendering, CORPUS_SHAPE_ACK)?;
     let (answer, reference_ids) = reference_ids(encoder, &label.answers)?;
     let mut forward = fresh.clone();
     if prompt.is_empty() {
@@ -950,7 +1025,7 @@ fn paired_first_row(
     teacher: &TeacherForcedRow,
     rendering: &str,
 ) -> Result<PairedFirstRow> {
-    let (_, prompt) = render(tokenizer, encoder, case, rendering)?;
+    let (_, prompt) = render(tokenizer, encoder, case, rendering, CORPUS_SHAPE_ACK)?;
     let (other_answer, other_ids) = reference_ids(encoder, &other.answers)?;
     let asked_token = *teacher
         .reference_ids
@@ -1258,6 +1333,30 @@ fn prime_cpu_prompt(forward: &mut CpuFbsForward, prompt: &[u32]) -> Result<CpuFb
     step.ok_or_else(|| "empty prompt".to_owned())
 }
 
+/// The span length an echo is measured at: a reply that shares this many consecutive tokens with
+/// its prompt is repeating the user's own sentence (codex-36).
+const ECHO_SPAN: usize = 4;
+
+/// Whether the reply shares `span` consecutive tokens with the prompt, in order.
+fn shares_span(prompt: &[u32], reply: &[u32], span: usize) -> bool {
+    if reply.len() < span {
+        return false;
+    }
+    let prompt: std::collections::HashSet<&[u32]> = prompt.windows(span).collect();
+    reply.windows(span).any(|w| prompt.contains(w))
+}
+
+/// Whether any accepted answer appears in the reply, trimmed and case-insensitive. This is the
+/// item's value-present measure beside the exact `complete`: a framing sentence carrying the right
+/// value is present, not complete.
+fn row_value_present(answers: &FrozenAnswers, text: &str) -> bool {
+    let text = text.to_lowercase();
+    answers
+        .accepted
+        .iter()
+        .any(|answer| text.contains(&answer.trim().to_lowercase()))
+}
+
 /// The reply text (lossy when not UTF-8) and whether the row is complete.
 fn score(
     stop: Stop,
@@ -1299,7 +1398,7 @@ fn pair_metric(rows: &[(String, String, bool, String)]) -> Result<Vec<(String, u
 }
 
 fn parse_args(args: impl Iterator<Item = String>) -> Result<BTreeMap<String, String>> {
-    const FLAGS: [&str; 14] = [
+    const FLAGS: [&str; 16] = [
         "windows-out",
         "engine",
         "content-readout",
@@ -1314,6 +1413,8 @@ fn parse_args(args: impl Iterator<Item = String>) -> Result<BTreeMap<String, Str
         "rendering",
         "teacher-forced",
         "paired-first",
+        "no-turn-memory",
+        "corpus-ack",
     ];
     let mut values = BTreeMap::new();
     let mut args = args;

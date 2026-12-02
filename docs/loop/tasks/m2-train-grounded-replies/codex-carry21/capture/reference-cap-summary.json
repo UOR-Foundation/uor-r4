@@ -1,0 +1,20 @@
+[
+  {
+    "intent": "away",
+    "count": 64,
+    "min": 23,
+    "max": 27
+  },
+  {
+    "intent": "continue",
+    "count": 64,
+    "min": 16,
+    "max": 18
+  },
+  {
+    "intent": "near",
+    "count": 64,
+    "min": 23,
+    "max": 27
+  }
+]

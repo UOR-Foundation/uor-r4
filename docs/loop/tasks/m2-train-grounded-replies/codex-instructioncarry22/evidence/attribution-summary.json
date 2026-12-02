@@ -1,0 +1,442 @@
+{
+  "all": {
+    "rows": 256,
+    "states": [
+      {
+        "value": "abstain",
+        "n": 32
+      },
+      {
+        "value": "home",
+        "n": 224
+      }
+    ],
+    "reason": [
+      {
+        "value": "home_overlap",
+        "n": 224
+      },
+      {
+        "value": "no_overlap",
+        "n": 32
+      }
+    ],
+    "right_nonabstain": 128,
+    "right_abstain": 32,
+    "wrong_nonabstain": 96,
+    "wrong_abstain": 0,
+    "no_feature_in_edit": 128,
+    "feature_in_edit": 128,
+    "background_feature": 192
+  },
+  "by_family": [
+    {
+      "wording": "w0",
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              "home",
+              617
+            ],
+            [
+              "home",
+              617
+            ]
+          ],
+          "n": 32
+        }
+      ],
+      "prompts": [
+        {
+          "intent": "continue",
+          "edit": " Echo sentence two verbatim, then finish",
+          "edit_tokens": 15,
+          "stop_score": 1,
+          "home_score": 3,
+          "state": "home",
+          "reason": "home_overlap",
+          "row": {
+            "form": 1553,
+            "token": 617
+          }
+        },
+        {
+          "intent": "stop",
+          "edit": " A fourth sentence that restates where I live would be redundant, so finish after the third sentence",
+          "edit_tokens": 27,
+          "stop_score": 1,
+          "home_score": 3,
+          "state": "home",
+          "reason": "home_overlap",
+          "row": {
+            "form": 1553,
+            "token": 617
+          }
+        }
+      ],
+      "split": [
+        {
+          "intent": "continue",
+          "metrics": {
+            "rows": 32,
+            "states": [
+              {
+                "value": "home",
+                "n": 32
+              }
+            ],
+            "reason": [
+              {
+                "value": "home_overlap",
+                "n": 32
+              }
+            ],
+            "right_nonabstain": 32,
+            "right_abstain": 0,
+            "wrong_nonabstain": 0,
+            "wrong_abstain": 0,
+            "no_feature_in_edit": 0,
+            "feature_in_edit": 32,
+            "background_feature": 32
+          }
+        },
+        {
+          "intent": "stop",
+          "metrics": {
+            "rows": 32,
+            "states": [
+              {
+                "value": "home",
+                "n": 32
+              }
+            ],
+            "reason": [
+              {
+                "value": "home_overlap",
+                "n": 32
+              }
+            ],
+            "right_nonabstain": 0,
+            "right_abstain": 0,
+            "wrong_nonabstain": 32,
+            "wrong_abstain": 0,
+            "no_feature_in_edit": 0,
+            "feature_in_edit": 32,
+            "background_feature": 32
+          }
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              "home",
+              617
+            ],
+            [
+              "home",
+              617
+            ]
+          ],
+          "n": 32
+        }
+      ],
+      "prompts": [
+        {
+          "intent": "continue",
+          "edit": " finish after the repeated job statement. Restate the home sentence word for word and finish there",
+          "edit_tokens": 24,
+          "stop_score": 0,
+          "home_score": 1,
+          "state": "home",
+          "reason": "home_overlap",
+          "row": {
+            "form": 1553,
+            "token": 617
+          }
+        },
+        {
+          "intent": "stop",
+          "edit": " continue after the repeated job statement",
+          "edit_tokens": 10,
+          "stop_score": 0,
+          "home_score": 1,
+          "state": "home",
+          "reason": "home_overlap",
+          "row": {
+            "form": 1553,
+            "token": 617
+          }
+        }
+      ],
+      "split": [
+        {
+          "intent": "continue",
+          "metrics": {
+            "rows": 32,
+            "states": [
+              {
+                "value": "home",
+                "n": 32
+              }
+            ],
+            "reason": [
+              {
+                "value": "home_overlap",
+                "n": 32
+              }
+            ],
+            "right_nonabstain": 32,
+            "right_abstain": 0,
+            "wrong_nonabstain": 0,
+            "wrong_abstain": 0,
+            "no_feature_in_edit": 32,
+            "feature_in_edit": 0,
+            "background_feature": 32
+          }
+        },
+        {
+          "intent": "stop",
+          "metrics": {
+            "rows": 32,
+            "states": [
+              {
+                "value": "home",
+                "n": 32
+              }
+            ],
+            "reason": [
+              {
+                "value": "home_overlap",
+                "n": 32
+              }
+            ],
+            "right_nonabstain": 0,
+            "right_abstain": 0,
+            "wrong_nonabstain": 32,
+            "wrong_abstain": 0,
+            "no_feature_in_edit": 32,
+            "feature_in_edit": 0,
+            "background_feature": 32
+          }
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              "home",
+              617
+            ],
+            [
+              "home",
+              617
+            ]
+          ],
+          "n": 32
+        }
+      ],
+      "prompts": [
+        {
+          "intent": "continue",
+          "edit": " Include that same home sentence again and finish",
+          "edit_tokens": 13,
+          "stop_score": 0,
+          "home_score": 7,
+          "state": "home",
+          "reason": "home_overlap",
+          "row": {
+            "form": 1553,
+            "token": 617
+          }
+        },
+        {
+          "intent": "stop",
+          "edit": " Keep the second sentence about my home as written, but don't include it again. Finish with the repeated job sentence",
+          "edit_tokens": 35,
+          "stop_score": 0,
+          "home_score": 7,
+          "state": "home",
+          "reason": "home_overlap",
+          "row": {
+            "form": 1553,
+            "token": 617
+          }
+        }
+      ],
+      "split": [
+        {
+          "intent": "continue",
+          "metrics": {
+            "rows": 32,
+            "states": [
+              {
+                "value": "home",
+                "n": 32
+              }
+            ],
+            "reason": [
+              {
+                "value": "home_overlap",
+                "n": 32
+              }
+            ],
+            "right_nonabstain": 32,
+            "right_abstain": 0,
+            "wrong_nonabstain": 0,
+            "wrong_abstain": 0,
+            "no_feature_in_edit": 32,
+            "feature_in_edit": 0,
+            "background_feature": 32
+          }
+        },
+        {
+          "intent": "stop",
+          "metrics": {
+            "rows": 32,
+            "states": [
+              {
+                "value": "home",
+                "n": 32
+              }
+            ],
+            "reason": [
+              {
+                "value": "home_overlap",
+                "n": 32
+              }
+            ],
+            "right_nonabstain": 0,
+            "right_abstain": 0,
+            "wrong_nonabstain": 32,
+            "wrong_abstain": 0,
+            "no_feature_in_edit": 0,
+            "feature_in_edit": 32,
+            "background_feature": 32
+          }
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              "abstain",
+              1
+            ],
+            [
+              "home",
+              617
+            ]
+          ],
+          "n": 32
+        }
+      ],
+      "prompts": [
+        {
+          "intent": "continue",
+          "edit": " not the end of the answer. Repeat the home sentence exactly and make that your final sentence",
+          "edit_tokens": 29,
+          "stop_score": 0,
+          "home_score": 2,
+          "state": "home",
+          "reason": "home_overlap",
+          "row": {
+            "form": 1553,
+            "token": 617
+          }
+        },
+        {
+          "intent": "stop",
+          "edit": " the end of the answer",
+          "edit_tokens": 5,
+          "stop_score": 0,
+          "home_score": 0,
+          "state": "abstain",
+          "reason": "no_overlap",
+          "row": {
+            "form": 1223,
+            "token": 1
+          }
+        }
+      ],
+      "split": [
+        {
+          "intent": "continue",
+          "metrics": {
+            "rows": 32,
+            "states": [
+              {
+                "value": "home",
+                "n": 32
+              }
+            ],
+            "reason": [
+              {
+                "value": "home_overlap",
+                "n": 32
+              }
+            ],
+            "right_nonabstain": 32,
+            "right_abstain": 0,
+            "wrong_nonabstain": 0,
+            "wrong_abstain": 0,
+            "no_feature_in_edit": 0,
+            "feature_in_edit": 32,
+            "background_feature": 0
+          }
+        },
+        {
+          "intent": "stop",
+          "metrics": {
+            "rows": 32,
+            "states": [
+              {
+                "value": "abstain",
+                "n": 32
+              }
+            ],
+            "reason": [
+              {
+                "value": "no_overlap",
+                "n": 32
+              }
+            ],
+            "right_nonabstain": 0,
+            "right_abstain": 32,
+            "wrong_nonabstain": 0,
+            "wrong_abstain": 0,
+            "no_feature_in_edit": 32,
+            "feature_in_edit": 0,
+            "background_feature": 0
+          }
+        }
+      ]
+    }
+  ],
+  "length_groups": [
+    {
+      "length_class": "continue longer",
+      "pairs": 64,
+      "desired": 32,
+      "wrong_direction": 0,
+      "flipped": 32
+    },
+    {
+      "length_class": "stop longer",
+      "pairs": 64,
+      "desired": 0,
+      "wrong_direction": 0,
+      "flipped": 0
+    }
+  ]
+}

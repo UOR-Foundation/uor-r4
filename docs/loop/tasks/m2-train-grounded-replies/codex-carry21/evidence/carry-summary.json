@@ -1,0 +1,340 @@
+{
+  "by_arm": {
+    "job_neutral": [
+      {
+        "intent": "away",
+        "armed": 32,
+        "first_selections": [
+          {
+            "v": [
+              "global",
+              "exhausted",
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "end": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "terminals": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "correct_job": 0,
+        "through_job_opening": 0,
+        "complete_job_sourced": 0,
+        "first_error": [
+          {
+            "v": [
+              1,
+              " job",
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "first_bad_value_source": [
+          {
+            "v": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "intent": "continue",
+        "armed": 32,
+        "first_selections": [
+          {
+            "v": [
+              "global",
+              "exhausted",
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "end": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "terminals": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "correct_job": 0,
+        "through_job_opening": 0,
+        "complete_job_sourced": 0,
+        "first_error": [
+          {
+            "v": [
+              0,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 32
+          }
+        ],
+        "first_bad_value_source": [
+          {
+            "v": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "intent": "near",
+        "armed": 32,
+        "first_selections": [
+          {
+            "v": [
+              "global",
+              "exhausted",
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "end": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "terminals": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "correct_job": 0,
+        "through_job_opening": 0,
+        "complete_job_sourced": 0,
+        "first_error": [
+          {
+            "v": [
+              1,
+              " job",
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "first_bad_value_source": [
+          {
+            "v": null,
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "form": [
+      {
+        "intent": "away",
+        "armed": 32,
+        "first_selections": [
+          {
+            "v": [
+              "global",
+              "exhausted",
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "end": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "terminals": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "correct_job": 0,
+        "through_job_opening": 0,
+        "complete_job_sourced": 0,
+        "first_error": [
+          {
+            "v": [
+              1,
+              " job",
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "first_bad_value_source": [
+          {
+            "v": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "intent": "continue",
+        "armed": 32,
+        "first_selections": [
+          {
+            "v": [
+              "global",
+              "exhausted",
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "end": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "terminals": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "correct_job": 0,
+        "through_job_opening": 0,
+        "complete_job_sourced": 0,
+        "first_error": [
+          {
+            "v": [
+              0,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 32
+          }
+        ],
+        "first_bad_value_source": [
+          {
+            "v": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "intent": "near",
+        "armed": 32,
+        "first_selections": [
+          {
+            "v": [
+              "global",
+              "exhausted",
+              null,
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "end": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "terminals": [
+          {
+            "v": "exhausted",
+            "n": 32
+          }
+        ],
+        "correct_job": 0,
+        "through_job_opening": 0,
+        "complete_job_sourced": 0,
+        "first_error": [
+          {
+            "v": [
+              1,
+              " job",
+              null
+            ],
+            "n": 32
+          }
+        ],
+        "first_bad_value_source": [
+          {
+            "v": null,
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "history": [],
+    "both": []
+  },
+  "examples": [
+    {
+      "id": "0fa02bd836b58c5d1e056d8e85c75897f4a6f2fed7012b5bd996cadc0950e518",
+      "pair_id": "p4-a0-w0",
+      "intent": "away",
+      "wording": "w0",
+      "job": "stone pod",
+      "home": "moss dock",
+      "job_boundary": 7,
+      "home_boundary": 15,
+      "arms": {
+        "baseline": {
+          "first": 15,
+          "expected_piece": " Your",
+          "actual_piece": " What",
+          "text": " Your job is stone pod. You live in moss dock. What is my current job?\nAssistant: You live in moss dock. What is my current job?\n",
+          "exact": false,
+          "terminal": "cap"
+        },
+        "both": {
+          "first": 2,
+          "expected_piece": " is",
+          "actual_piece": " in",
+          "text": " Your job in stone pod. You live in hurt dangerous agreed learned th veil disgust attic.",
+          "exact": false,
+          "terminal": "eos"
+        },
+        "form": {
+          "first": 16,
+          "expected_piece": " job",
+          "actual_piece": null,
+          "text": " Your job is stone pod. You live in moss dock. Your",
+          "exact": false,
+          "terminal": "exhausted"
+        },
+        "history": {
+          "first": 2,
+          "expected_piece": " is",
+          "actual_piece": " in",
+          "text": " Your job in stone pod. You live in hurt dangerous agreed learned th veil disgust attic.",
+          "exact": false,
+          "terminal": "eos"
+        },
+        "job-neutral": {
+          "first": 16,
+          "expected_piece": " job",
+          "actual_piece": null,
+          "text": " Your job is stone pod. You live in moss dock. Your",
+          "exact": false,
+          "terminal": "exhausted"
+        }
+      }
+    }
+  ]
+}

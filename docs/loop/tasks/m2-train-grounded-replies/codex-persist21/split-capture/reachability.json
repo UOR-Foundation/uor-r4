@@ -1,0 +1,50 @@
+[
+  {
+    "cohort": "split-bridge",
+    "role": "home",
+    "wording": "familiar",
+    "attempts": 4,
+    "first_stop": {
+      "eos": 4
+    },
+    "second_stop": {
+      "max_tokens": 4
+    }
+  },
+  {
+    "cohort": "split-bridge",
+    "role": "home",
+    "wording": "paraphrased",
+    "attempts": 4,
+    "first_stop": {
+      "eos": 4
+    },
+    "second_stop": {
+      "max_tokens": 4
+    }
+  },
+  {
+    "cohort": "split-bridge",
+    "role": "job",
+    "wording": "familiar",
+    "attempts": 4,
+    "first_stop": {
+      "eos": 4
+    },
+    "second_stop": {
+      "max_tokens": 4
+    }
+  },
+  {
+    "cohort": "split-bridge",
+    "role": "job",
+    "wording": "paraphrased",
+    "attempts": 4,
+    "first_stop": {
+      "eos": 4
+    },
+    "second_stop": {
+      "max_tokens": 4
+    }
+  }
+]

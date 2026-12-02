@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-25T15:22:52Z",
+  "pod": "vast-62537171",
+  "gpu": "RTX 4090",
+  "session": "a4265",
+  "price_usd_per_hour": 1.348,
+  "provider_uptime_seconds": 1014,
+  "estimated_compute_usd": 0.3796866666666667,
+  "account_after": "Running: 0 pod(s) (0 counted toward the cap of 4; uor-test-* pods are not), $0/h of $8.00/h"
+}

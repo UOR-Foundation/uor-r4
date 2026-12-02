@@ -1,0 +1,1419 @@
+{
+  "overall": {
+    "rows": 128,
+    "first_exact": 96,
+    "returned_exact": 96,
+    "retries": 0,
+    "first_eos": 96,
+    "returned_eos": 96,
+    "first_steps": 3076,
+    "second_steps": 0,
+    "total_steps": 3076,
+    "exact_discard": 0,
+    "inexact_retained": 32,
+    "rescues": 0,
+    "later_event_rows": 48,
+    "later_unresolved_rows": 0,
+    "wrong_first": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " brown"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " red"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " white"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          19,
+          " You",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          19,
+          " Your",
+          " gold"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          19,
+          "<EOS>",
+          " gold"
+        ],
+        "n": 2
+      }
+    ],
+    "wrong_return": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " brown"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " red"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " white"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          19,
+          " You",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          19,
+          " Your",
+          " gold"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          19,
+          "<EOS>",
+          " gold"
+        ],
+        "n": 2
+      }
+    ]
+  },
+  "reached": {
+    "rows": 32,
+    "first_exact": 0,
+    "returned_exact": 0,
+    "retries": 0,
+    "first_eos": 0,
+    "returned_eos": 0,
+    "first_steps": 568,
+    "second_steps": 0,
+    "total_steps": 568,
+    "exact_discard": 0,
+    "inexact_retained": 32,
+    "rescues": 0,
+    "later_event_rows": 0,
+    "later_unresolved_rows": 0,
+    "wrong_first": [
+      {
+        "value": [
+          16,
+          " You",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " brown"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " red"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " white"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          19,
+          " You",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          19,
+          " Your",
+          " gold"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          19,
+          "<EOS>",
+          " gold"
+        ],
+        "n": 2
+      }
+    ],
+    "wrong_return": [
+      {
+        "value": [
+          16,
+          " You",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " brown"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " red"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " white"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          19,
+          " You",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          19,
+          " Your",
+          " gold"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          19,
+          "<EOS>",
+          " gold"
+        ],
+        "n": 2
+      }
+    ]
+  },
+  "unreached": {
+    "rows": 96,
+    "first_exact": 96,
+    "returned_exact": 96,
+    "retries": 0,
+    "first_eos": 96,
+    "returned_eos": 96,
+    "first_steps": 2508,
+    "second_steps": 0,
+    "total_steps": 2508,
+    "exact_discard": 0,
+    "inexact_retained": 0,
+    "rescues": 0,
+    "later_event_rows": 48,
+    "later_unresolved_rows": 0,
+    "wrong_first": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "wrong_return": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ]
+  },
+  "by_boundary": [
+    {
+      "expected": " You",
+      "counts": {
+        "rows": 8,
+        "first_exact": 0,
+        "returned_exact": 0,
+        "retries": 0,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_steps": 142,
+        "second_steps": 0,
+        "total_steps": 142,
+        "exact_discard": 0,
+        "inexact_retained": 8,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": [
+              16,
+              " You",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " You",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " You",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              " You",
+              " gold"
+            ],
+            "n": 2
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": [
+              16,
+              " You",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " You",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " You",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              " You",
+              " gold"
+            ],
+            "n": 2
+          }
+        ]
+      }
+    },
+    {
+      "expected": " Your",
+      "counts": {
+        "rows": 16,
+        "first_exact": 0,
+        "returned_exact": 0,
+        "retries": 0,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_steps": 284,
+        "second_steps": 0,
+        "total_steps": 284,
+        "exact_discard": 0,
+        "inexact_retained": 16,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": [
+              16,
+              " Your",
+              " brown"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " red"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " white"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              19,
+              " Your",
+              " gold"
+            ],
+            "n": 4
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": [
+              16,
+              " Your",
+              " brown"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " red"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " white"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              19,
+              " Your",
+              " gold"
+            ],
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "expected": "<EOS>",
+      "counts": {
+        "rows": 8,
+        "first_exact": 0,
+        "returned_exact": 0,
+        "retries": 0,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_steps": 142,
+        "second_steps": 0,
+        "total_steps": 142,
+        "exact_discard": 0,
+        "inexact_retained": 8,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              "<EOS>",
+              " gold"
+            ],
+            "n": 2
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              "<EOS>",
+              " gold"
+            ],
+            "n": 2
+          }
+        ]
+      }
+    }
+  ],
+  "by_instruction": [
+    {
+      "terminal": "home",
+      "owed": false,
+      "counts": {
+        "rows": 8,
+        "first_exact": 0,
+        "returned_exact": 0,
+        "retries": 0,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_steps": 142,
+        "second_steps": 0,
+        "total_steps": 142,
+        "exact_discard": 0,
+        "inexact_retained": 8,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": [
+              16,
+              " You",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " You",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " You",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              " You",
+              " gold"
+            ],
+            "n": 2
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": [
+              16,
+              " You",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " You",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " You",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              " You",
+              " gold"
+            ],
+            "n": 2
+          }
+        ]
+      }
+    },
+    {
+      "terminal": "home",
+      "owed": true,
+      "counts": {
+        "rows": 8,
+        "first_exact": 0,
+        "returned_exact": 0,
+        "retries": 0,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_steps": 142,
+        "second_steps": 0,
+        "total_steps": 142,
+        "exact_discard": 0,
+        "inexact_retained": 8,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": [
+              16,
+              " Your",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              " Your",
+              " gold"
+            ],
+            "n": 2
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": [
+              16,
+              " Your",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              " Your",
+              " gold"
+            ],
+            "n": 2
+          }
+        ]
+      }
+    },
+    {
+      "terminal": "stop",
+      "owed": false,
+      "counts": {
+        "rows": 8,
+        "first_exact": 0,
+        "returned_exact": 0,
+        "retries": 0,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_steps": 142,
+        "second_steps": 0,
+        "total_steps": 142,
+        "exact_discard": 0,
+        "inexact_retained": 8,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              "<EOS>",
+              " gold"
+            ],
+            "n": 2
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              "<EOS>",
+              " gold"
+            ],
+            "n": 2
+          }
+        ]
+      }
+    },
+    {
+      "terminal": "stop",
+      "owed": true,
+      "counts": {
+        "rows": 8,
+        "first_exact": 0,
+        "returned_exact": 0,
+        "retries": 0,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_steps": 142,
+        "second_steps": 0,
+        "total_steps": 142,
+        "exact_discard": 0,
+        "inexact_retained": 8,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": [
+              16,
+              " Your",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              " Your",
+              " gold"
+            ],
+            "n": 2
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": [
+              16,
+              " Your",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              19,
+              " Your",
+              " gold"
+            ],
+            "n": 2
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": {
+    "n": 64,
+    "first_exact": 48,
+    "returned_exact": 48
+  },
+  "target_events": {
+    "retry_reasons": [
+      {
+        "value": [
+          [],
+          [],
+          false
+        ],
+        "n": 32
+      }
+    ],
+    "emissions": [
+      {
+        "value": [
+          " You",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          " You",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          " You",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          " You",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          " Your",
+          " brown"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          " Your",
+          " gold"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          " Your",
+          " red"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          " Your",
+          " white"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          "<EOS>",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          "<EOS>",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          "<EOS>",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          "<EOS>",
+          " white"
+        ],
+        "n": 2
+      }
+    ],
+    "clean_sources": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "offered_sources": [
+      {
+        "value": 11,
+        "n": 32
+      }
+    ],
+    "next_cursor": [
+      {
+        "value": 11,
+        "n": 32
+      }
+    ],
+    "terminal": [
+      {
+        "value": "exhausted",
+        "n": 32
+      }
+    ],
+    "exhaust_dist": [
+      {
+        "value": 1,
+        "n": 32
+      }
+    ],
+    "later_events": [
+      {
+        "value": [],
+        "n": 32
+      }
+    ],
+    "gates": [
+      {
+        "value": [
+          "accepted",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "n": 32
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "1ca4fa284f3d8ee4b47bac901e5f789d5b460790c884de4912d800432d628f4b",
+      "target": true,
+      "applied": true,
+      "exact": false,
+      "ret": false,
+      "retry": false,
+      "steps": [
+        17,
+        0
+      ],
+      "eos": false,
+      "returned_eos": false,
+      "first_wrong": [
+        16,
+        " You",
+        " red"
+      ],
+      "returned_wrong": [
+        16,
+        " You",
+        " red"
+      ],
+      "terminal": "home",
+      "owed": false,
+      "pair": "0:1:question:1",
+      "fact": 0,
+      "question": 1,
+      "boundary": 16,
+      "expected": " You",
+      "emitted": " red",
+      "clean_source": null,
+      "source": 11,
+      "job": 11,
+      "period_source": 73,
+      "source_diff": 16,
+      "following_cursor": 11,
+      "end_offset": 17,
+      "exhaustion": {
+        "incoming_cursor": 11,
+        "index": 17,
+        "lookup_cursor": 11,
+        "release_consumed": false,
+        "release_pending": false
+      },
+      "source_control": true,
+      "prefix_ok": true,
+      "clean_scope": true,
+      "receipt_scope": true,
+      "fallback": null,
+      "later_events": [],
+      "unresolved": [],
+      "later": [],
+      "remaining_before": [],
+      "end": "exhausted",
+      "gate": "accepted",
+      "cleared": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "327dd6f999ea2963742d1937caf1bf98e44f658d668c6f8f824c3511335c3ab7",
+      "target": true,
+      "applied": true,
+      "exact": false,
+      "ret": false,
+      "retry": false,
+      "steps": [
+        20,
+        0
+      ],
+      "eos": false,
+      "returned_eos": false,
+      "first_wrong": [
+        19,
+        " Your",
+        " gold"
+      ],
+      "returned_wrong": [
+        19,
+        " Your",
+        " gold"
+      ],
+      "terminal": "stop",
+      "owed": true,
+      "pair": "1:1:negation:0",
+      "fact": 1,
+      "question": 1,
+      "boundary": 19,
+      "expected": " Your",
+      "emitted": " gold",
+      "clean_source": null,
+      "source": 11,
+      "job": 11,
+      "period_source": 76,
+      "source_diff": 19,
+      "following_cursor": 11,
+      "end_offset": 20,
+      "exhaustion": {
+        "incoming_cursor": 11,
+        "index": 20,
+        "lookup_cursor": 11,
+        "release_consumed": false,
+        "release_pending": false
+      },
+      "source_control": true,
+      "prefix_ok": true,
+      "clean_scope": true,
+      "receipt_scope": true,
+      "fallback": null,
+      "later_events": [],
+      "unresolved": [],
+      "later": [],
+      "remaining_before": [],
+      "end": "exhausted",
+      "gate": "accepted",
+      "cleared": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "0406cd0ac02230ec5bbb4f48f7b2b74944b3e86226c67279f8376766e1ac6ef6",
+      "target": true,
+      "applied": true,
+      "exact": false,
+      "ret": false,
+      "retry": false,
+      "steps": [
+        20,
+        0
+      ],
+      "eos": false,
+      "returned_eos": false,
+      "first_wrong": [
+        19,
+        "<EOS>",
+        " gold"
+      ],
+      "returned_wrong": [
+        19,
+        "<EOS>",
+        " gold"
+      ],
+      "terminal": "stop",
+      "owed": false,
+      "pair": "1:1:question:1",
+      "fact": 1,
+      "question": 1,
+      "boundary": 19,
+      "expected": "<EOS>",
+      "emitted": " gold",
+      "clean_source": null,
+      "source": 11,
+      "job": 11,
+      "period_source": 76,
+      "source_diff": 19,
+      "following_cursor": 11,
+      "end_offset": 20,
+      "exhaustion": {
+        "incoming_cursor": 11,
+        "index": 20,
+        "lookup_cursor": 11,
+        "release_consumed": false,
+        "release_pending": false
+      },
+      "source_control": true,
+      "prefix_ok": true,
+      "clean_scope": true,
+      "receipt_scope": true,
+      "fallback": null,
+      "later_events": [],
+      "unresolved": [],
+      "later": [],
+      "remaining_before": [],
+      "end": "exhausted",
+      "gate": "accepted",
+      "cleared": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

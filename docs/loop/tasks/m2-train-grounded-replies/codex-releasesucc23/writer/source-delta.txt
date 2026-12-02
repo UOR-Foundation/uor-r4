@@ -1,0 +1,30 @@
+--- /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-uniqueoperands/writer/source-tree.sha256	2026-11-23 11:08:49.378949711 -0500
++++ source-tree.sha256	2026-11-23 12:34:12.390565245 -0500
+@@ -11788 +11788 @@
+-a06f048390d600234f735402bad2ba62375b2aefeb441bd7ed9486f4e7e320cf  source/crates/uor-r4-discrete/src/conjunction.rs
++6dcfd8ab3cb5086898c309ec445e1409177ee32399ca94f5e1caf7ba81e4784c  source/crates/uor-r4-discrete/src/conjunction.rs
+@@ -11824 +11824 @@
+-0ee6d9388c91cd7792196c2c2844e2b7343cdbfa280424b711e77f798e739531  source/crates/uor-r4-discrete/src/instruction_carry.rs
++5be1591af7865c7a1fd1a2080be8351467c087deb1e3e4aaa0e325f45728b8ec  source/crates/uor-r4-discrete/src/instruction_carry.rs
+@@ -11828,2 +11828,2 @@
+-266cc23db125d54f6f24e7b7339faff57b4e71d9b18b02a7831c1c9c9f8ff578  source/crates/uor-r4-discrete/src/instruction_opening_tuple.rs
+-1d07b50865cb0d0bb9ce9ecaa988260093ed909b56be3cf7538345a08caab3f7  source/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++ac9e6d20a4ea8413499710dc0463b7d7ccefe7656e92afe8b82b13633430cf48  source/crates/uor-r4-discrete/src/instruction_opening_tuple.rs
++271f13d889d60224a1cbcbdf262cc629860b203f4218033c8ab949fe63b1f008  source/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -11833,2 +11833,2 @@
+-711e88abaf5d90759d5ccc66e701b5d22ecf924f5520dc929e5f60fddcc4cf1a  source/crates/uor-r4-discrete/src/instruction_scope_gate.rs
+-d6689bf1975b4a6ef0b8148d42822c64067132681facc10290fa7982026721ca  source/crates/uor-r4-discrete/src/instruction_source_finish.rs
++3b89d5671959ffe9df3903c51b18ccfe96875955bc527eacf7285cd0e6c104b5  source/crates/uor-r4-discrete/src/instruction_scope_gate.rs
++7927744e4607348839e382ebd80c33c578893e2d8fa5fd90018de634d58c0ae5  source/crates/uor-r4-discrete/src/instruction_source_finish.rs
+@@ -11882,2 +11882,3 @@
+-23a434883537a0379d63e365d5a74e684886d213d8353b687d0b56819ebd1ad6  source/crates/uor-r4-discrete/src/pending_action.rs
+-d7e93277c199bf2c4d779de2a4225f04184af780c73d68ed84d94f9bfba31e7d  source/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++33b642dc00193698af289d7b94d3af57b202b7a1aa4a734d04548775abe7fbc3  source/crates/uor-r4-discrete/src/pending_action.rs
++5fcd937f9e3f36367e17bd6741eb35a982c4c603141fe408ba44167eb124c757  source/crates/uor-r4-discrete/src/pending_release_successor.rs
++5d543254dc1ad21ae32c57a727de3c53a7de62118a556e0d97c398c00bf99496  source/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -11901 +11902 @@
+-a269102b89b194fee3c5819cf42e234fb8b09c07a56ac44f3d8ed098bc0d6d91  source/crates/uor-r4-discrete/src/role_handoff.rs
++ab2dea13ac498a82f2cd34cb68d7affbfa761477edc8d9b829768d0cbb7c9073  source/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -15400 +15401 @@
+-9b63c1275dff219e1618c87e9050cf4b60524f4cf5d0a36f22dd24d6a0835704  source/docs/labs/question-causal-state/direct-retry/main.rs
++b8a4860d136c3d6da3e78613d6c98b7b9f8cbcd1aeb9d3979ed0bd12291fb507  source/docs/labs/question-causal-state/direct-retry/main.rs

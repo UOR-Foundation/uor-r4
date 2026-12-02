@@ -1,0 +1,95 @@
+{
+  "checked_utc": "2026-11-22T05:16:37.687681+00:00",
+  "after_head": "c6ca355a828e5fe652935e60f1bf5461cd76bc3a",
+  "mainSize": 98296423873,
+  "usedStorage": 80748286075,
+  "private_storage": {
+    "caseyallard/uor-r4-store": 80748286075,
+    "caseyallard/spiralcore-experiment-artifacts": 8106099292
+  },
+  "private_total": 88854385367,
+  "lhs_count": 3731,
+  "rhs_count": 3728,
+  "inventory_delta": {
+    "removed": {
+      "46b571813e629aea7835758d0da76d95023206aa3284dd5f16a4f5117931f97d": 6431587840,
+      "ae6fdcd42fccee333af306762a728f8d9504f4677b4c860c750557c0abaa1bf0": 1859174400,
+      "21b10f21e0e830c12def9e2bfd3f0e9bcc7370f78c6b75e61951863e29a9a1b0": 2854848512
+    },
+    "added": {},
+    "changed": {}
+  },
+  "live_git_commits": 266,
+  "pin_data_plane": [
+    {
+      "revision": "7e60f9da0bf63317956418e53492433fe598f556",
+      "path": "local-archive/2026-10-20/harness-state.tar",
+      "status": 403,
+      "content_range": null,
+      "sample_sha256": null
+    },
+    {
+      "revision": "7e60f9da0bf63317956418e53492433fe598f556",
+      "path": "local-archive/2026-10-20/spiralcore-fbs-review.tar",
+      "status": 403,
+      "content_range": null,
+      "sample_sha256": null
+    },
+    {
+      "revision": "7e60f9da0bf63317956418e53492433fe598f556",
+      "path": "local-archive/2026-10-20/uor-r4-local.tar",
+      "status": 403,
+      "content_range": null,
+      "sample_sha256": null
+    },
+    {
+      "revision": "7e60f9da0bf63317956418e53492433fe598f556",
+      "path": "local-archive/2026-10-20/home-loose.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/51927040",
+      "sample_sha256": "a0eb5099a2be46727b37775d26c0b269e7e521b71e123b12a66013bc9f04f382"
+    },
+    {
+      "revision": "cb6d98f9f67e44ba8422e4f4227680352b11d479",
+      "path": "results/codex/20261118-paired-role-fence-count/count/count-primary-100.tar.zst",
+      "status": 206,
+      "content_range": "bytes 0-511/443070945",
+      "sample_sha256": "14d2a228a47f1f3a28c3817fff675a1614739483ea9b2a806476ee7495986fae"
+    },
+    {
+      "revision": "1255168e2db446709b79998d486c9f968587b0b9",
+      "path": "local-archive/2026-10-20/harness-state.tar",
+      "status": 403,
+      "content_range": null,
+      "sample_sha256": null
+    },
+    {
+      "revision": "1255168e2db446709b79998d486c9f968587b0b9",
+      "path": "local-archive/2026-10-20/spiralcore-fbs-review.tar",
+      "status": 403,
+      "content_range": null,
+      "sample_sha256": null
+    },
+    {
+      "revision": "1255168e2db446709b79998d486c9f968587b0b9",
+      "path": "local-archive/2026-10-20/uor-r4-local.tar",
+      "status": 403,
+      "content_range": null,
+      "sample_sha256": null
+    },
+    {
+      "revision": "1255168e2db446709b79998d486c9f968587b0b9",
+      "path": "local-archive/2026-10-20/home-loose.tar",
+      "status": 206,
+      "content_range": "bytes 0-511/51927040",
+      "sample_sha256": "a0eb5099a2be46727b37775d26c0b269e7e521b71e123b12a66013bc9f04f382"
+    },
+    {
+      "revision": "cb6d98f9f67e44ba8422e4f4227680352b11d479",
+      "path": "results/codex/20261118-paired-role-fence-count/count/count-primary-100.tar.zst",
+      "status": 206,
+      "content_range": "bytes 0-511/443070945",
+      "sample_sha256": "14d2a228a47f1f3a28c3817fff675a1614739483ea9b2a806476ee7495986fae"
+    }
+  ]
+}

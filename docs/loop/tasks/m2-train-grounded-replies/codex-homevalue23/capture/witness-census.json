@@ -1,0 +1,43 @@
+{
+  "rows": 576,
+  "tokens": [
+    {
+      "token": 924,
+      "piece": " blue",
+      "rows": 144
+    },
+    {
+      "token": 1074,
+      "piece": " green",
+      "rows": 144
+    },
+    {
+      "token": 1634,
+      "piece": " quiet",
+      "rows": 144
+    },
+    {
+      "token": 1881,
+      "piece": " stone",
+      "rows": 144
+    }
+  ],
+  "first_differing_offsets": [
+    {
+      "offset": 1,
+      "rows": 576
+    }
+  ],
+  "job_addresses": [
+    11
+  ],
+  "home_addresses": [
+    70,
+    78,
+    79
+  ],
+  "distinct_assistant_live_addresses": [
+    23,
+    24
+  ]
+}

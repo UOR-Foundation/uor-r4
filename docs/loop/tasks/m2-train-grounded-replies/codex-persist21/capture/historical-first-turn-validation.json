@@ -1,0 +1,82 @@
+[
+  {
+    "current": "supplement-h0-w0",
+    "earlier": "supp-p0-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h0-w1",
+    "earlier": "supp-p0-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h0-w2",
+    "earlier": "supp-p0-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h0-w3",
+    "earlier": "supp-p0-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h1-w0",
+    "earlier": "supp-p1-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h1-w1",
+    "earlier": "supp-p1-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h1-w2",
+    "earlier": "supp-p1-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h1-w3",
+    "earlier": "supp-p1-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h2-w0",
+    "earlier": "supp-p2-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h2-w1",
+    "earlier": "supp-p2-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h2-w2",
+    "earlier": "supp-p2-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h2-w3",
+    "earlier": "supp-p2-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h3-w0",
+    "earlier": "supp-p3-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h3-w1",
+    "earlier": "supp-p3-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h3-w2",
+    "earlier": "supp-p3-w0",
+    "eos": 1
+  },
+  {
+    "current": "supplement-h3-w3",
+    "earlier": "supp-p3-w0",
+    "eos": 1
+  }
+]

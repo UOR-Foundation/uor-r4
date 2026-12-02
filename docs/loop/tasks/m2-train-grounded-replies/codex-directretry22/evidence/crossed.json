@@ -1,0 +1,94 @@
+{
+  "nothing": {
+    "n": 128,
+    "exact": 0,
+    "wrong": [
+      {
+        "value": {
+          "index": 18,
+          "expected": 617,
+          "actual": 1
+        },
+        "n": 96
+      },
+      {
+        "value": {
+          "index": 20,
+          "expected": 617,
+          "actual": 1
+        },
+        "n": 8
+      },
+      {
+        "value": {
+          "index": 21,
+          "expected": 617,
+          "actual": 1
+        },
+        "n": 8
+      },
+      {
+        "value": {
+          "index": 22,
+          "expected": 617,
+          "actual": 1
+        },
+        "n": 8
+      },
+      {
+        "value": {
+          "index": 24,
+          "expected": 617,
+          "actual": 1
+        },
+        "n": 8
+      }
+    ]
+  },
+  "home": {
+    "n": 128,
+    "exact": 0,
+    "wrong": [
+      {
+        "value": {
+          "index": 18,
+          "expected": 1,
+          "actual": 617
+        },
+        "n": 96
+      },
+      {
+        "value": {
+          "index": 20,
+          "expected": 1,
+          "actual": 617
+        },
+        "n": 8
+      },
+      {
+        "value": {
+          "index": 21,
+          "expected": 1,
+          "actual": 617
+        },
+        "n": 8
+      },
+      {
+        "value": {
+          "index": 22,
+          "expected": 1,
+          "actual": 617
+        },
+        "n": 8
+      },
+      {
+        "value": {
+          "index": 24,
+          "expected": 1,
+          "actual": 617
+        },
+        "n": 8
+      }
+    ]
+  }
+}

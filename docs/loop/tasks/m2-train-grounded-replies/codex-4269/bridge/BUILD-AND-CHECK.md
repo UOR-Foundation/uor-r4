@@ -1,0 +1,18 @@
+# Wick CUDA replay build and finite check
+
+The first SASS scan found `I2F`, `MUFU.RCP` and `F2I` emitted by NVCC for unsigned variable integer division. This affected pair candidate placement in the active bridge and pair kernels. The previous instruction device also carried these instructions in `instruction::measure_width`, a historical fit kernel outside the teacher replay entry. The actually launched ending binary passed the SASS and embedded PTX scans.
+
+The shared CUDA pair operator now uses the index directly when starts are at most 32. In that range the original numerator and denominator share the same factor. Above the cap, the denominator is the constant 32. This preserves the original floor and candidate order for every valid index. The bridge omits historical fit kernels. The standalone previous instruction device can also be built with `-DUOR_INSTRUCTION_DEVICE_NO_FIT` to retain the exact projection and teacher replay entry while excluding the fit kernels.
+
+All paths below are relative to the Wick ZFS run root `/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-window-pair-ending`. The GPU was an RTX 4090, driver 595.99.02. NVCC 13.1.115 used `-std=c++17 -O3 -arch=sm_89`. The inputs are the named `device.cu` in each stage's copied source tree and its included headers. `CUDA-INT-SOURCES.sha256` and each `CUDA-SOURCES.sha256` bind those inputs.
+
+| Executable | SHA-256 | Device-code and finite evidence |
+| --- | --- | --- |
+| `bridge-replay-v1/window-device-int` | `ebfcc40ff6b1bc3d50538853e7ebde2024b3c33c7358c0915b933c95ce286c62` | Zero matches in generated PTX, embedded PTX and SASS. Nine entry/ending combinations passed under the Wick GPU lock in 0.12 s. |
+| `pair-int-build-v1/pair-device` | `1e6bec4091e01e65dcf27a1864e54eb1240547cc14bc852603acffd6a8094f9a` | Zero matches in generated PTX, embedded PTX and SASS. Lock-wrapped finite passed in 0.18 s. Finite input, model words, score words and JSON matched the first finite run byte for byte. |
+| `ending-build-v1/ending-device` | `f730c4ab4f7f41dcb2756f84734c3c8295c6110ba94f4d8830b16acb99dbb37c` | Actually launched build. Zero matches in embedded PTX and SASS. A separate build from byte-identical source under `ending-int-scan-v1` also passed generated PTX and SASS scans. |
+| `teacher-int-build-v1/instruction-replay-only` | `85d547a4e73fe0c1ad5677e9bf589008cb2144e432ec15735eeabaf4e80cebfa` | Zero matches in generated PTX, embedded PTX and SASS. Built with `-DUOR_INSTRUCTION_DEVICE_NO_FIT`. |
+
+The scans cover floating data operations, tensor and special-function instructions, and PTX variable 32-bit divide/remainder. The first bridge and pair device scans are retained separately. The original pair binary's active `read_distances`, `choose` and `predict` kernels carried the lowering. The archived earlier teacher binary carried it in the uninvoked `measure_width` kernel. The clean bridge built again after adding the teacher-only build switch has byte-identical SASS to the recorded bridge executable.
+
+The finite bridge fixture checks native entry with no opening override, directed entry with an opening override, permuted admission ties, genuine copy-period completion, a third-period release selected by the physical first copy, a full-range ending tie and opposite left/right selections. It also checks absolute slots, resulting writer keys and the original-source advance through EOS. Its lock receipt is `bridge-replay-v1/finite-int-launch`. The independent ordinary replay compares signed row and tape progression through the original ABI, plus the two selected entry slots and four absolute ending slots from the CUDA sidecar. That full-data run is accounted for separately from this finite check.

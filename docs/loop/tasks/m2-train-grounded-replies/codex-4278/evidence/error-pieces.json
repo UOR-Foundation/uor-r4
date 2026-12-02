@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "piece": "<|eos|>"
+  },
+  {
+    "id": 283,
+    "piece": "Ġm"
+  },
+  {
+    "id": 287,
+    "piece": "ĠThe"
+  },
+  {
+    "id": 340,
+    "piece": "ĠI"
+  },
+  {
+    "id": 617,
+    "piece": "ĠYou"
+  },
+  {
+    "id": 772,
+    "piece": "ĠC"
+  },
+  {
+    "id": 1912,
+    "piece": "Ġbasket"
+  },
+  {
+    "id": 2097,
+    "piece": "Ġlive"
+  },
+  {
+    "id": 2505,
+    "piece": "Ġanswer"
+  },
+  {
+    "id": 2997,
+    "piece": "ĠYour"
+  },
+  {
+    "id": 3661,
+    "piece": "Ġswitch"
+  },
+  {
+    "id": 3712,
+    "piece": "ĠFo"
+  },
+  {
+    "id": 3909,
+    "piece": "Ġbri"
+  }
+]

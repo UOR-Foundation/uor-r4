@@ -1,0 +1,273 @@
+{
+  "endpoint_total": {
+    "legacy": {
+      "rows": 256,
+      "strict": 0,
+      "tie": 0,
+      "loss": 256,
+      "with_gold_point_alias": 128,
+      "exchange_alias": 128
+    },
+    "alternate": {
+      "rows": 256,
+      "strict": 0,
+      "tie": 64,
+      "loss": 192,
+      "with_gold_point_alias": 128,
+      "exchange_alias": 128
+    }
+  },
+  "endpoint_by_family": [
+    {
+      "family": "reserve-a",
+      "results": {
+        "legacy": {
+          "rows": 64,
+          "strict": 0,
+          "tie": 0,
+          "loss": 64,
+          "with_gold_point_alias": 0,
+          "exchange_alias": 0
+        },
+        "alternate": {
+          "rows": 64,
+          "strict": 0,
+          "tie": 0,
+          "loss": 64,
+          "with_gold_point_alias": 0,
+          "exchange_alias": 0
+        }
+      }
+    },
+    {
+      "family": "reserve-b",
+      "results": {
+        "legacy": {
+          "rows": 64,
+          "strict": 0,
+          "tie": 0,
+          "loss": 64,
+          "with_gold_point_alias": 0,
+          "exchange_alias": 0
+        },
+        "alternate": {
+          "rows": 64,
+          "strict": 0,
+          "tie": 0,
+          "loss": 64,
+          "with_gold_point_alias": 0,
+          "exchange_alias": 0
+        }
+      }
+    },
+    {
+      "family": "reserve-c",
+      "results": {
+        "legacy": {
+          "rows": 64,
+          "strict": 0,
+          "tie": 0,
+          "loss": 64,
+          "with_gold_point_alias": 64,
+          "exchange_alias": 64
+        },
+        "alternate": {
+          "rows": 64,
+          "strict": 0,
+          "tie": 0,
+          "loss": 64,
+          "with_gold_point_alias": 64,
+          "exchange_alias": 64
+        }
+      }
+    },
+    {
+      "family": "reserve-d",
+      "results": {
+        "legacy": {
+          "rows": 64,
+          "strict": 0,
+          "tie": 0,
+          "loss": 64,
+          "with_gold_point_alias": 64,
+          "exchange_alias": 64
+        },
+        "alternate": {
+          "rows": 64,
+          "strict": 0,
+          "tie": 64,
+          "loss": 0,
+          "with_gold_point_alias": 64,
+          "exchange_alias": 64
+        }
+      }
+    }
+  ],
+  "endpoint_by_polarity": [
+    {
+      "admission": "defer",
+      "results": {
+        "legacy": {
+          "rows": 128,
+          "strict": 0,
+          "tie": 0,
+          "loss": 128,
+          "with_gold_point_alias": 64,
+          "exchange_alias": 64
+        },
+        "alternate": {
+          "rows": 128,
+          "strict": 0,
+          "tie": 32,
+          "loss": 96,
+          "with_gold_point_alias": 64,
+          "exchange_alias": 64
+        }
+      }
+    },
+    {
+      "admission": "take",
+      "results": {
+        "legacy": {
+          "rows": 128,
+          "strict": 0,
+          "tie": 0,
+          "loss": 128,
+          "with_gold_point_alias": 64,
+          "exchange_alias": 64
+        },
+        "alternate": {
+          "rows": 128,
+          "strict": 0,
+          "tie": 32,
+          "loss": 96,
+          "with_gold_point_alias": 64,
+          "exchange_alias": 64
+        }
+      }
+    }
+  ],
+  "endpoint_by_distance": [
+    {
+      "stratum": "distant",
+      "results": {
+        "legacy": {
+          "rows": 128,
+          "strict": 0,
+          "tie": 0,
+          "loss": 128,
+          "with_gold_point_alias": 128,
+          "exchange_alias": 128
+        },
+        "alternate": {
+          "rows": 128,
+          "strict": 0,
+          "tie": 64,
+          "loss": 64,
+          "with_gold_point_alias": 128,
+          "exchange_alias": 128
+        }
+      }
+    },
+    {
+      "stratum": "near",
+      "results": {
+        "legacy": {
+          "rows": 128,
+          "strict": 0,
+          "tie": 0,
+          "loss": 128,
+          "with_gold_point_alias": 0,
+          "exchange_alias": 0
+        },
+        "alternate": {
+          "rows": 128,
+          "strict": 0,
+          "tie": 0,
+          "loss": 128,
+          "with_gold_point_alias": 0,
+          "exchange_alias": 0
+        }
+      }
+    }
+  ],
+  "pair_total": {
+    "pairs": 128,
+    "legacy": 0,
+    "alternate": 0,
+    "gains": 0,
+    "losses": 0,
+    "net": 0
+  },
+  "pair_by_family": [
+    {
+      "family": "reserve-a",
+      "results": {
+        "pairs": 32,
+        "legacy": 0,
+        "alternate": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      }
+    },
+    {
+      "family": "reserve-b",
+      "results": {
+        "pairs": 32,
+        "legacy": 0,
+        "alternate": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      }
+    },
+    {
+      "family": "reserve-c",
+      "results": {
+        "pairs": 32,
+        "legacy": 0,
+        "alternate": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      }
+    },
+    {
+      "family": "reserve-d",
+      "results": {
+        "pairs": 32,
+        "legacy": 0,
+        "alternate": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      }
+    }
+  ],
+  "pair_by_distance": [
+    {
+      "stratum": "distant",
+      "results": {
+        "pairs": 64,
+        "legacy": 0,
+        "alternate": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      }
+    },
+    {
+      "stratum": "near",
+      "results": {
+        "pairs": 64,
+        "legacy": 0,
+        "alternate": 0,
+        "gains": 0,
+        "losses": 0,
+        "net": 0
+      }
+    }
+  ],
+  "source_reserve_bar": false
+}

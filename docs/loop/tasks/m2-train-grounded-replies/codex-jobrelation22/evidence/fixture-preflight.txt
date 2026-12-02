@@ -1,0 +1,7 @@
+Observed on Wick before the final source seal, in writer/runtime-tests.log.
+The first added finite fixture run failed in the test's own indexing:
+job_relation_uses_saved_opening_physical_span_and_native_ranked_veto
+persistent_cursor_diagnostic.rs:1722:37: index out of bounds: the len is 7 but the index is 7
+test result: FAILED. 109 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
+
+This is a retained excerpt, not the full original log. The final sealed runtime-tests.log records the corrected fixture and the complete 110/110 passed run. No fresh candidate dispatch took place on the failing fixture.

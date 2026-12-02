@@ -1,0 +1,3348 @@
+{
+  "fixed_nothing": {
+    "native": {
+      "rows": 384,
+      "first_exact": 128,
+      "retained_exact": 128,
+      "first_eos": 384,
+      "retained_eos": 384,
+      "first_content_exact": 128,
+      "retained_content_exact": 128,
+      "paired_first_eos": 384,
+      "paired_first_exact": 128,
+      "paired_retained_exact": 128,
+      "paired_eos": 384,
+      "gained_exact": 0,
+      "lost_exact": 0,
+      "passes": 768,
+      "more_passes_than_native": 0,
+      "fewer_passes_than_native": 0,
+      "discarded_passes": 384,
+      "target_outcomes": [
+        {
+          "value": "native",
+          "n": 128
+        },
+        {
+          "value": "not_reread",
+          "n": 512
+        },
+        {
+          "value": "unarmed",
+          "n": 128
+        }
+      ],
+      "next_address_roles": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "live_assistant",
+            "live_assistant",
+            "live_assistant"
+          ],
+          "n": 512
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "first_target_addresses": [
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "retained_target_addresses": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        }
+      ],
+      "first_wrong_token_pairs": [
+        {
+          "value": [
+            267,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            438,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            499,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            617,
+            1,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            914,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1608,
+            1730,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1787,
+            1730,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1955,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2583,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2612,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2701,
+            1605,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2914,
+            677,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3561,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3663,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3861,
+            677,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3904,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3964,
+            1605,
+            "original_user_job"
+          ],
+          "n": 8
+        }
+      ],
+      "retained_wrong_token_pairs": [
+        {
+          "value": [
+            435,
+            262,
+            "current_user_other"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            617,
+            1,
+            "none"
+          ],
+          "n": 128
+        }
+      ],
+      "terminal_outcomes": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ]
+    },
+    "advance": {
+      "rows": 384,
+      "first_exact": 128,
+      "retained_exact": 128,
+      "first_eos": 384,
+      "retained_eos": 384,
+      "first_content_exact": 128,
+      "retained_content_exact": 128,
+      "paired_first_eos": 384,
+      "paired_first_exact": 128,
+      "paired_retained_exact": 128,
+      "paired_eos": 384,
+      "gained_exact": 0,
+      "lost_exact": 0,
+      "passes": 768,
+      "more_passes_than_native": 0,
+      "fewer_passes_than_native": 0,
+      "discarded_passes": 384,
+      "target_outcomes": [
+        {
+          "value": "advanced",
+          "n": 128
+        },
+        {
+          "value": "not_reread",
+          "n": 512
+        },
+        {
+          "value": "unarmed",
+          "n": 128
+        }
+      ],
+      "next_address_roles": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "live_assistant",
+            "live_assistant",
+            "live_assistant"
+          ],
+          "n": 512
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "first_target_addresses": [
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "retained_target_addresses": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        }
+      ],
+      "first_wrong_token_pairs": [
+        {
+          "value": [
+            16,
+            677,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1605,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            1730,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            70,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            272,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            617,
+            1,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            878,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1010,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2236,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        }
+      ],
+      "retained_wrong_token_pairs": [
+        {
+          "value": [
+            435,
+            262,
+            "current_user_other"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            617,
+            1,
+            "none"
+          ],
+          "n": 128
+        }
+      ],
+      "terminal_outcomes": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ]
+    }
+  },
+  "fixed_home": {
+    "native": {
+      "rows": 384,
+      "first_exact": 128,
+      "retained_exact": 128,
+      "first_eos": 384,
+      "retained_eos": 384,
+      "first_content_exact": 128,
+      "retained_content_exact": 128,
+      "paired_first_eos": 384,
+      "paired_first_exact": 128,
+      "paired_retained_exact": 128,
+      "paired_eos": 384,
+      "gained_exact": 0,
+      "lost_exact": 0,
+      "passes": 768,
+      "more_passes_than_native": 0,
+      "fewer_passes_than_native": 0,
+      "discarded_passes": 384,
+      "target_outcomes": [
+        {
+          "value": "native",
+          "n": 128
+        },
+        {
+          "value": "not_reread",
+          "n": 512
+        },
+        {
+          "value": "unarmed",
+          "n": 128
+        }
+      ],
+      "next_address_roles": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "live_assistant",
+            "live_assistant",
+            "live_assistant"
+          ],
+          "n": 512
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "first_target_addresses": [
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "retained_target_addresses": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        }
+      ],
+      "first_wrong_token_pairs": [
+        {
+          "value": [
+            1,
+            617,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            267,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            438,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            499,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            914,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1608,
+            1730,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1787,
+            1730,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1955,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2583,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2612,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2701,
+            1605,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2914,
+            677,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3561,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3663,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3861,
+            677,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3904,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3964,
+            1605,
+            "original_user_job"
+          ],
+          "n": 8
+        }
+      ],
+      "retained_wrong_token_pairs": [
+        {
+          "value": [
+            1,
+            617,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            435,
+            262,
+            "current_user_other"
+          ],
+          "n": 128
+        }
+      ],
+      "terminal_outcomes": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ]
+    },
+    "advance": {
+      "rows": 384,
+      "first_exact": 128,
+      "retained_exact": 128,
+      "first_eos": 384,
+      "retained_eos": 384,
+      "first_content_exact": 128,
+      "retained_content_exact": 128,
+      "paired_first_eos": 384,
+      "paired_first_exact": 128,
+      "paired_retained_exact": 128,
+      "paired_eos": 384,
+      "gained_exact": 0,
+      "lost_exact": 0,
+      "passes": 768,
+      "more_passes_than_native": 0,
+      "fewer_passes_than_native": 0,
+      "discarded_passes": 384,
+      "target_outcomes": [
+        {
+          "value": "advanced",
+          "n": 128
+        },
+        {
+          "value": "not_reread",
+          "n": 512
+        },
+        {
+          "value": "unarmed",
+          "n": 128
+        }
+      ],
+      "next_address_roles": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "live_assistant",
+            "live_assistant",
+            "live_assistant"
+          ],
+          "n": 512
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "first_target_addresses": [
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "retained_target_addresses": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        }
+      ],
+      "first_wrong_token_pairs": [
+        {
+          "value": [
+            1,
+            617,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            16,
+            677,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1605,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            1730,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            70,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            272,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            878,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1010,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2236,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        }
+      ],
+      "retained_wrong_token_pairs": [
+        {
+          "value": [
+            1,
+            617,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            435,
+            262,
+            "current_user_other"
+          ],
+          "n": 128
+        }
+      ],
+      "terminal_outcomes": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ]
+    }
+  },
+  "fixed_state_pairs": {
+    "native": {
+      "first_eos_in_both": 384,
+      "retained_eos_in_both": 384,
+      "first_exact_in_both": 0,
+      "retained_exact_in_both": 0,
+      "retained_same_reply": 128
+    },
+    "advance": {
+      "first_eos_in_both": 384,
+      "retained_eos_in_both": 384,
+      "first_exact_in_both": 0,
+      "retained_exact_in_both": 0,
+      "retained_same_reply": 128
+    }
+  },
+  "matched": {
+    "native": {
+      "rows": 384,
+      "first_exact": 256,
+      "retained_exact": 256,
+      "first_eos": 384,
+      "retained_eos": 384,
+      "first_content_exact": 256,
+      "retained_content_exact": 256,
+      "paired_first_eos": 384,
+      "paired_first_exact": 256,
+      "paired_retained_exact": 256,
+      "paired_eos": 384,
+      "gained_exact": 0,
+      "lost_exact": 0,
+      "passes": 768,
+      "more_passes_than_native": 0,
+      "fewer_passes_than_native": 0,
+      "discarded_passes": 384,
+      "target_outcomes": [
+        {
+          "value": "native",
+          "n": 128
+        },
+        {
+          "value": "not_reread",
+          "n": 512
+        },
+        {
+          "value": "unarmed",
+          "n": 128
+        }
+      ],
+      "next_address_roles": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "live_assistant",
+            "live_assistant",
+            "live_assistant"
+          ],
+          "n": 512
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "first_target_addresses": [
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "retained_target_addresses": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        }
+      ],
+      "first_wrong_token_pairs": [
+        {
+          "value": [
+            267,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            438,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            499,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            914,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1608,
+            1730,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1787,
+            1730,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1955,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2583,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2612,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2701,
+            1605,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2914,
+            677,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3561,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3663,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3861,
+            677,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3904,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3964,
+            1605,
+            "original_user_job"
+          ],
+          "n": 8
+        }
+      ],
+      "retained_wrong_token_pairs": [
+        {
+          "value": [
+            435,
+            262,
+            "current_user_other"
+          ],
+          "n": 128
+        }
+      ],
+      "terminal_outcomes": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ]
+    },
+    "advance": {
+      "rows": 384,
+      "first_exact": 256,
+      "retained_exact": 256,
+      "first_eos": 384,
+      "retained_eos": 384,
+      "first_content_exact": 256,
+      "retained_content_exact": 256,
+      "paired_first_eos": 384,
+      "paired_first_exact": 256,
+      "paired_retained_exact": 256,
+      "paired_eos": 384,
+      "gained_exact": 0,
+      "lost_exact": 0,
+      "passes": 768,
+      "more_passes_than_native": 0,
+      "fewer_passes_than_native": 0,
+      "discarded_passes": 384,
+      "target_outcomes": [
+        {
+          "value": "advanced",
+          "n": 128
+        },
+        {
+          "value": "not_reread",
+          "n": 512
+        },
+        {
+          "value": "unarmed",
+          "n": 128
+        }
+      ],
+      "next_address_roles": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "live_assistant",
+            "live_assistant",
+            "live_assistant"
+          ],
+          "n": 512
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "first_target_addresses": [
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "retained_target_addresses": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        }
+      ],
+      "first_wrong_token_pairs": [
+        {
+          "value": [
+            16,
+            677,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1605,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            1730,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            70,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            272,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            878,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1010,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2236,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        }
+      ],
+      "retained_wrong_token_pairs": [
+        {
+          "value": [
+            435,
+            262,
+            "current_user_other"
+          ],
+          "n": 128
+        }
+      ],
+      "terminal_outcomes": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ]
+    }
+  },
+  "unmatched": {
+    "native": {
+      "rows": 384,
+      "first_exact": 0,
+      "retained_exact": 0,
+      "first_eos": 384,
+      "retained_eos": 384,
+      "first_content_exact": 0,
+      "retained_content_exact": 0,
+      "paired_first_eos": 384,
+      "paired_first_exact": 0,
+      "paired_retained_exact": 0,
+      "paired_eos": 384,
+      "gained_exact": 0,
+      "lost_exact": 0,
+      "passes": 768,
+      "more_passes_than_native": 0,
+      "fewer_passes_than_native": 0,
+      "discarded_passes": 384,
+      "target_outcomes": [
+        {
+          "value": "native",
+          "n": 128
+        },
+        {
+          "value": "not_reread",
+          "n": 512
+        },
+        {
+          "value": "unarmed",
+          "n": 128
+        }
+      ],
+      "next_address_roles": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "live_assistant",
+            "live_assistant",
+            "live_assistant"
+          ],
+          "n": 512
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "first_target_addresses": [
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "retained_target_addresses": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        }
+      ],
+      "first_wrong_token_pairs": [
+        {
+          "value": [
+            1,
+            617,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            267,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            438,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            499,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            617,
+            1,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            914,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1608,
+            1730,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1787,
+            1730,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1955,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2583,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2612,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2701,
+            1605,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2914,
+            677,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3561,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3663,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3861,
+            677,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3904,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            3964,
+            1605,
+            "original_user_job"
+          ],
+          "n": 8
+        }
+      ],
+      "retained_wrong_token_pairs": [
+        {
+          "value": [
+            1,
+            617,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            435,
+            262,
+            "current_user_other"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            617,
+            1,
+            "none"
+          ],
+          "n": 128
+        }
+      ],
+      "terminal_outcomes": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ]
+    },
+    "advance": {
+      "rows": 384,
+      "first_exact": 0,
+      "retained_exact": 0,
+      "first_eos": 384,
+      "retained_eos": 384,
+      "first_content_exact": 0,
+      "retained_content_exact": 0,
+      "paired_first_eos": 384,
+      "paired_first_exact": 0,
+      "paired_retained_exact": 0,
+      "paired_eos": 384,
+      "gained_exact": 0,
+      "lost_exact": 0,
+      "passes": 768,
+      "more_passes_than_native": 0,
+      "fewer_passes_than_native": 0,
+      "discarded_passes": 384,
+      "target_outcomes": [
+        {
+          "value": "advanced",
+          "n": 128
+        },
+        {
+          "value": "not_reread",
+          "n": 512
+        },
+        {
+          "value": "unarmed",
+          "n": 128
+        }
+      ],
+      "next_address_roles": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "live_assistant",
+            "live_assistant",
+            "live_assistant"
+          ],
+          "n": 512
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "first_target_addresses": [
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "original_user_job"
+          ],
+          "n": 128
+        }
+      ],
+      "retained_target_addresses": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "original_user_job",
+            "original_user_job",
+            "live_assistant"
+          ],
+          "n": 256
+        }
+      ],
+      "first_wrong_token_pairs": [
+        {
+          "value": [
+            1,
+            617,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            16,
+            677,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1605,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            1730,
+            "original_user_job"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            70,
+            924,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            272,
+            1765,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            617,
+            1,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            878,
+            1074,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1010,
+            1344,
+            "original_user_job"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            2236,
+            1588,
+            "original_user_job"
+          ],
+          "n": 8
+        }
+      ],
+      "retained_wrong_token_pairs": [
+        {
+          "value": [
+            1,
+            617,
+            "none"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            435,
+            262,
+            "current_user_other"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            617,
+            1,
+            "none"
+          ],
+          "n": 128
+        }
+      ],
+      "terminal_outcomes": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ]
+    }
+  },
+  "matched_by_intent_and_ending": [
+    {
+      "intent": "continue",
+      "ending": "job",
+      "arms": {
+        "native": {
+          "rows": 64,
+          "first_exact": 0,
+          "retained_exact": 0,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 0,
+          "retained_content_exact": 0,
+          "paired_first_eos": 64,
+          "paired_first_exact": 0,
+          "paired_retained_exact": 0,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "native",
+              "n": 64
+            },
+            {
+              "value": "unarmed",
+              "n": 64
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "original_user_job"
+              ],
+              "n": 64
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "original_user_job"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [
+            {
+              "value": [
+                267,
+                1074,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                438,
+                1588,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                499,
+                1765,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                914,
+                1588,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                1608,
+                1730,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                1787,
+                1730,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                1955,
+                1344,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2583,
+                924,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2612,
+                1344,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2701,
+                1605,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2914,
+                677,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3561,
+                924,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3663,
+                1765,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3861,
+                677,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3904,
+                1074,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3964,
+                1605,
+                "original_user_job"
+              ],
+              "n": 4
+            }
+          ],
+          "retained_wrong_token_pairs": [
+            {
+              "value": [
+                435,
+                262,
+                "current_user_other"
+              ],
+              "n": 64
+            }
+          ],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        },
+        "advance": {
+          "rows": 64,
+          "first_exact": 0,
+          "retained_exact": 0,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 0,
+          "retained_content_exact": 0,
+          "paired_first_eos": 64,
+          "paired_first_exact": 0,
+          "paired_retained_exact": 0,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "advanced",
+              "n": 64
+            },
+            {
+              "value": "unarmed",
+              "n": 64
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "original_user_job"
+              ],
+              "n": 64
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "original_user_job"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [
+            {
+              "value": [
+                16,
+                677,
+                "original_user_job"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                924,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                16,
+                1074,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                16,
+                1344,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                16,
+                1588,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                16,
+                1605,
+                "original_user_job"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1730,
+                "original_user_job"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1765,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                70,
+                924,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                272,
+                1765,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                878,
+                1074,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                1010,
+                1344,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2236,
+                1588,
+                "original_user_job"
+              ],
+              "n": 4
+            }
+          ],
+          "retained_wrong_token_pairs": [
+            {
+              "value": [
+                435,
+                262,
+                "current_user_other"
+              ],
+              "n": 64
+            }
+          ],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": "continue",
+      "ending": "now",
+      "arms": {
+        "native": {
+          "rows": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 64,
+          "retained_content_exact": 64,
+          "paired_first_eos": 64,
+          "paired_first_exact": 64,
+          "paired_retained_exact": 64,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "not_reread",
+              "n": 128
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                "live_assistant",
+                "live_assistant",
+                "live_assistant"
+              ],
+              "n": 128
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [],
+          "retained_wrong_token_pairs": [],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        },
+        "advance": {
+          "rows": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 64,
+          "retained_content_exact": 64,
+          "paired_first_eos": 64,
+          "paired_first_exact": 64,
+          "paired_retained_exact": 64,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "not_reread",
+              "n": 128
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                "live_assistant",
+                "live_assistant",
+                "live_assistant"
+              ],
+              "n": 128
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [],
+          "retained_wrong_token_pairs": [],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": "continue",
+      "ending": "present",
+      "arms": {
+        "native": {
+          "rows": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 64,
+          "retained_content_exact": 64,
+          "paired_first_eos": 64,
+          "paired_first_exact": 64,
+          "paired_retained_exact": 64,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "not_reread",
+              "n": 128
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                "live_assistant",
+                "live_assistant",
+                "live_assistant"
+              ],
+              "n": 128
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [],
+          "retained_wrong_token_pairs": [],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        },
+        "advance": {
+          "rows": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 64,
+          "retained_content_exact": 64,
+          "paired_first_eos": 64,
+          "paired_first_exact": 64,
+          "paired_retained_exact": 64,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "not_reread",
+              "n": 128
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                "live_assistant",
+                "live_assistant",
+                "live_assistant"
+              ],
+              "n": 128
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [],
+          "retained_wrong_token_pairs": [],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": "stop",
+      "ending": "job",
+      "arms": {
+        "native": {
+          "rows": 64,
+          "first_exact": 0,
+          "retained_exact": 0,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 0,
+          "retained_content_exact": 0,
+          "paired_first_eos": 64,
+          "paired_first_exact": 0,
+          "paired_retained_exact": 0,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "native",
+              "n": 64
+            },
+            {
+              "value": "unarmed",
+              "n": 64
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "original_user_job"
+              ],
+              "n": 64
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "original_user_job"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [
+            {
+              "value": [
+                267,
+                1074,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                438,
+                1588,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                499,
+                1765,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                914,
+                1588,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                1608,
+                1730,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                1787,
+                1730,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                1955,
+                1344,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2583,
+                924,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2612,
+                1344,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2701,
+                1605,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2914,
+                677,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3561,
+                924,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3663,
+                1765,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3861,
+                677,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3904,
+                1074,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                3964,
+                1605,
+                "original_user_job"
+              ],
+              "n": 4
+            }
+          ],
+          "retained_wrong_token_pairs": [
+            {
+              "value": [
+                435,
+                262,
+                "current_user_other"
+              ],
+              "n": 64
+            }
+          ],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        },
+        "advance": {
+          "rows": 64,
+          "first_exact": 0,
+          "retained_exact": 0,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 0,
+          "retained_content_exact": 0,
+          "paired_first_eos": 64,
+          "paired_first_exact": 0,
+          "paired_retained_exact": 0,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "advanced",
+              "n": 64
+            },
+            {
+              "value": "unarmed",
+              "n": 64
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "original_user_job"
+              ],
+              "n": 64
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "original_user_job"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [
+            {
+              "value": [
+                16,
+                677,
+                "original_user_job"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                924,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                16,
+                1074,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                16,
+                1344,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                16,
+                1588,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                16,
+                1605,
+                "original_user_job"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1730,
+                "original_user_job"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1765,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                70,
+                924,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                272,
+                1765,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                878,
+                1074,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                1010,
+                1344,
+                "original_user_job"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                2236,
+                1588,
+                "original_user_job"
+              ],
+              "n": 4
+            }
+          ],
+          "retained_wrong_token_pairs": [
+            {
+              "value": [
+                435,
+                262,
+                "current_user_other"
+              ],
+              "n": 64
+            }
+          ],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": "stop",
+      "ending": "now",
+      "arms": {
+        "native": {
+          "rows": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 64,
+          "retained_content_exact": 64,
+          "paired_first_eos": 64,
+          "paired_first_exact": 64,
+          "paired_retained_exact": 64,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "not_reread",
+              "n": 128
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                "live_assistant",
+                "live_assistant",
+                "live_assistant"
+              ],
+              "n": 128
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [],
+          "retained_wrong_token_pairs": [],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        },
+        "advance": {
+          "rows": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 64,
+          "retained_content_exact": 64,
+          "paired_first_eos": 64,
+          "paired_first_exact": 64,
+          "paired_retained_exact": 64,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "not_reread",
+              "n": 128
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                "live_assistant",
+                "live_assistant",
+                "live_assistant"
+              ],
+              "n": 128
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [],
+          "retained_wrong_token_pairs": [],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        }
+      }
+    },
+    {
+      "intent": "stop",
+      "ending": "present",
+      "arms": {
+        "native": {
+          "rows": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 64,
+          "retained_content_exact": 64,
+          "paired_first_eos": 64,
+          "paired_first_exact": 64,
+          "paired_retained_exact": 64,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "not_reread",
+              "n": 128
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                "live_assistant",
+                "live_assistant",
+                "live_assistant"
+              ],
+              "n": 128
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [],
+          "retained_wrong_token_pairs": [],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        },
+        "advance": {
+          "rows": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "first_content_exact": 64,
+          "retained_content_exact": 64,
+          "paired_first_eos": 64,
+          "paired_first_exact": 64,
+          "paired_retained_exact": 64,
+          "paired_eos": 64,
+          "gained_exact": 0,
+          "lost_exact": 0,
+          "passes": 128,
+          "more_passes_than_native": 0,
+          "fewer_passes_than_native": 0,
+          "discarded_passes": 64,
+          "target_outcomes": [
+            {
+              "value": "not_reread",
+              "n": 128
+            }
+          ],
+          "next_address_roles": [
+            {
+              "value": [
+                "live_assistant",
+                "live_assistant",
+                "live_assistant"
+              ],
+              "n": 128
+            }
+          ],
+          "first_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "retained_target_addresses": [
+            {
+              "value": [
+                "original_user_job",
+                "original_user_job",
+                "live_assistant"
+              ],
+              "n": 64
+            }
+          ],
+          "first_wrong_token_pairs": [],
+          "retained_wrong_token_pairs": [],
+          "terminal_outcomes": [
+            {
+              "value": "eos",
+              "n": 64
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "matched_intent_pairs": {
+    "native": {
+      "pairs": 192,
+      "first_eos_both": 192,
+      "retained_eos_both": 192,
+      "first_exact_both": 128,
+      "retained_exact_both": 128
+    },
+    "advance": {
+      "pairs": 192,
+      "first_eos_both": 192,
+      "retained_eos_both": 192,
+      "first_exact_both": 128,
+      "retained_exact_both": 128
+    }
+  }
+}

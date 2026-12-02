@@ -1,0 +1,248 @@
+{
+  "trace_mode": "question-reader-trace",
+  "native_capture": {
+    "arm": "native",
+    "client_sha256": "a4f89685e5bb252dba8892a1649c679c8b9d0c05898ea4d29b495cc546be81bc",
+    "codec_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "panel_manifest_sha256": "3aeb205388d3c62d7599f792d62c2532ef4b79d1751319519b86983337a23b3b",
+    "host": "Architecture:                            x86_64\nCPU(s):                                  32\nModel name:                              AMD Ryzen 9 9950X 16-Core Processor\nLinux 7.0.0-43-generic\n",
+    "concurrent_workers": 4
+  },
+  "learned_capture": {
+    "arm": "learned",
+    "client_sha256": "a4f89685e5bb252dba8892a1649c679c8b9d0c05898ea4d29b495cc546be81bc",
+    "codec_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "panel_manifest_sha256": "3aeb205388d3c62d7599f792d62c2532ef4b79d1751319519b86983337a23b3b",
+    "host": "Architecture:                            x86_64\nCPU(s):                                  32\nModel name:                              AMD Ryzen 9 9950X 16-Core Processor\nLinux 7.0.0-43-generic\n",
+    "concurrent_workers": 4
+  },
+  "same_client": true,
+  "pure_decode_tokens_per_second": null,
+  "cohorts": [
+    {
+      "cohort": "dev",
+      "native": {
+        "processes": 32,
+        "issued_turns": 64,
+        "tokens_including_eos": 1385,
+        "requested_turns": 64,
+        "completed_turns": 62,
+        "startup_inclusive_process_elapsed_sum_s": 31.51999999999999,
+        "process_user_sum_s": 21.990000000000006,
+        "process_system_sum_s": 9.390000000000002,
+        "peak_process_rss_kib": 917556,
+        "process_cpu_s_per_issued_turn": 0.49031250000000015,
+        "startup_inclusive_elapsed_s_per_issued_turn": 0.4924999999999998,
+        "startup_inclusive_turns_per_wall_s": 2.030456852791879,
+        "startup_inclusive_tokens_per_wall_s": 43.940355329949256
+      },
+      "learned": {
+        "processes": 32,
+        "issued_turns": 64,
+        "tokens_including_eos": 1477,
+        "requested_turns": 64,
+        "completed_turns": 52,
+        "startup_inclusive_process_elapsed_sum_s": 30.6,
+        "process_user_sum_s": 21.97,
+        "process_system_sum_s": 8.440000000000001,
+        "peak_process_rss_kib": 917608,
+        "process_cpu_s_per_issued_turn": 0.47515625,
+        "startup_inclusive_elapsed_s_per_issued_turn": 0.478125,
+        "startup_inclusive_turns_per_wall_s": 2.0915032679738563,
+        "startup_inclusive_tokens_per_wall_s": 48.267973856209146
+      }
+    }
+  ],
+  "artifact_bytes": [
+    {
+      "cohort": "dev",
+      "fold": 0,
+      "native": {
+        "arm": "native",
+        "cohort": "dev",
+        "fold": 0,
+        "sha256": "911bf27b9851f04068585203b6478948f87ddf921145bfac9f19d3abcd6177e6",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "dev",
+        "fold": 0,
+        "sha256": "7861c3b1ce9716c77b2e31af2bf34604efd83e81ec484a5702c308e081e654e0",
+        "bytes": 120809045
+      },
+      "learned_minus_native": 16363
+    },
+    {
+      "cohort": "dev",
+      "fold": 1,
+      "native": {
+        "arm": "native",
+        "cohort": "dev",
+        "fold": 1,
+        "sha256": "01c7a6285dfc549094ee6a2a40d74eb5eaf1f71a18658f91e62ad69a10477240",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "dev",
+        "fold": 1,
+        "sha256": "dd5dbcdb00cfe24ce98ca65417632145673bffe9a79f7eacbb81cd9dca034157",
+        "bytes": 120808469
+      },
+      "learned_minus_native": 15787
+    },
+    {
+      "cohort": "dev",
+      "fold": 2,
+      "native": {
+        "arm": "native",
+        "cohort": "dev",
+        "fold": 2,
+        "sha256": "2fb893d517c192c67d474635ba5291648852563cff8df91343c84f0081c49473",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "dev",
+        "fold": 2,
+        "sha256": "8efd29c2dec30a796cfa723ef67d87b3acd5b2835809a6e55e386fe6b42eccce",
+        "bytes": 120808661
+      },
+      "learned_minus_native": 15979
+    },
+    {
+      "cohort": "dev",
+      "fold": 3,
+      "native": {
+        "arm": "native",
+        "cohort": "dev",
+        "fold": 3,
+        "sha256": "cb24d5d9e76a5151c3d66b0fcad642c32c34e92c1fabaa9086f225182787416d",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "dev",
+        "fold": 3,
+        "sha256": "d125c6c840771b3d2cc8e4810ad2ec7966470e1581a088fc3b5491ac59fc461f",
+        "bytes": 120809045
+      },
+      "learned_minus_native": 16363
+    },
+    {
+      "cohort": "dev",
+      "fold": 4,
+      "native": {
+        "arm": "native",
+        "cohort": "dev",
+        "fold": 4,
+        "sha256": "e31c40c24bf9e6c9c26b49dfc488ec078e1ba42236ef43b2e0c965b149a4dbc4",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "dev",
+        "fold": 4,
+        "sha256": "c0d1db5998a4216c8e34717038baa8449945ece67ce84024390c11984b0ee716",
+        "bytes": 120808661
+      },
+      "learned_minus_native": 15979
+    },
+    {
+      "cohort": "dev",
+      "fold": 5,
+      "native": {
+        "arm": "native",
+        "cohort": "dev",
+        "fold": 5,
+        "sha256": "982adf1c440a85251123cd97d0e7f1d88931c27fc742c472d0580c2019261d27",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "dev",
+        "fold": 5,
+        "sha256": "421aa83ee37ee9d6e66719137a29449befb40e50120fdae1bdc0d05c3a7f4196",
+        "bytes": 120809045
+      },
+      "learned_minus_native": 16363
+    },
+    {
+      "cohort": "dev",
+      "fold": 6,
+      "native": {
+        "arm": "native",
+        "cohort": "dev",
+        "fold": 6,
+        "sha256": "e9afd780665ae87f081dcb4aa659e039f73ca5959ee75dfcb3e613fc76d28499",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "dev",
+        "fold": 6,
+        "sha256": "d7066e041003beda0e01806e62da6097303dc294d3c30b21699afa32858b195a",
+        "bytes": 120808661
+      },
+      "learned_minus_native": 15979
+    },
+    {
+      "cohort": "dev",
+      "fold": 7,
+      "native": {
+        "arm": "native",
+        "cohort": "dev",
+        "fold": 7,
+        "sha256": "4fda645b256ddea0331d60043409537a06f3c94e7e76aac8780d8218a5b067ec",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "dev",
+        "fold": 7,
+        "sha256": "4f5fdadacd58c413f2fb163edb0de1d11e92352b5ab1b1cfae4a0611f936832e",
+        "bytes": 120808661
+      },
+      "learned_minus_native": 15979
+    },
+    {
+      "cohort": "natural",
+      "fold": 8,
+      "native": {
+        "arm": "native",
+        "cohort": "natural",
+        "fold": 8,
+        "sha256": "35ad2a3a871d40f23f6fca3bd9c0327c51a1bbe2df741aa277182932c8b2af3d",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "natural",
+        "fold": 8,
+        "sha256": "06a7d1f197870a193699b75dd58ce6269455da3047da87f032de1d45600ccfa2",
+        "bytes": 120810965
+      },
+      "learned_minus_native": 18283
+    },
+    {
+      "cohort": "regress",
+      "fold": 8,
+      "native": {
+        "arm": "native",
+        "cohort": "regress",
+        "fold": 8,
+        "sha256": "35ad2a3a871d40f23f6fca3bd9c0327c51a1bbe2df741aa277182932c8b2af3d",
+        "bytes": 120792682
+      },
+      "learned": {
+        "arm": "learned",
+        "cohort": "regress",
+        "fold": 8,
+        "sha256": "06a7d1f197870a193699b75dd58ce6269455da3047da87f032de1d45600ccfa2",
+        "bytes": 120810965
+      },
+      "learned_minus_native": 18283
+    }
+  ]
+}

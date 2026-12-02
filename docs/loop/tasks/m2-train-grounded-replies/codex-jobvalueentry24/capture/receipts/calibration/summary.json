@@ -1,0 +1,19 @@
+{
+  "cases": 64,
+  "original_copies": 64,
+  "physical_span_pairs": 64,
+  "exact_stop_eos": 32,
+  "authenticated_repeat_prefix": 32,
+  "source_less_native_connector": 32,
+  "source_less_shared_head": 32,
+  "observed_repeat_heads": [
+    924,
+    1074,
+    1344,
+    1481,
+    1588,
+    1605,
+    1730,
+    1765
+  ]
+}

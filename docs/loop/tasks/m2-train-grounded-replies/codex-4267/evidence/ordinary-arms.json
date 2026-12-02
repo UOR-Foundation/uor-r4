@@ -1,0 +1,759 @@
+[
+  {
+    "arm": "stock",
+    "positive": {
+      "issued": 256,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "returned_authenticated": 0,
+      "retries": 256,
+      "returned_steps": 7465,
+      "executed_answer_steps": 14930,
+      "earlier_turn_steps": 3328
+    },
+    "negative_issued": 256,
+    "horizon_pairs": {
+      "issued": 128,
+      "exact": 0,
+      "authenticated": 0
+    },
+    "role_pairs": {
+      "issued": 128,
+      "exact": 0,
+      "authenticated": 0
+    },
+    "fourth_eos_all_cursors": 0,
+    "authenticated_third": 0,
+    "taken_positive": 0,
+    "negative_takeovers": 0,
+    "returned_to_parent_before_output": 0,
+    "explicit_negative_deferrals": 0,
+    "fresh_retries_all": 512,
+    "retention": {
+      "issued": 16,
+      "reached": 16,
+      "first_exact": 16,
+      "returned_exact": 16,
+      "retries": 12
+    },
+    "old_stops": {
+      "issued": 16,
+      "reached": 16,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "retries": 16
+    },
+    "first_wrong_changes_from_legacy": [
+      {
+        "key": "later",
+        "rows": 72
+      },
+      {
+        "key": "lost_exact",
+        "rows": 72
+      },
+      {
+        "key": "same_offset_and_error",
+        "rows": 68
+      },
+      {
+        "key": "earlier",
+        "rows": 44
+      }
+    ],
+    "common_movements": [
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 68
+      },
+      {
+        "key": [
+          null,
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 24
+      },
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 2997,
+            "actual": 617,
+            "reason": "token"
+          },
+          {
+            "offset": 9,
+            "expected": 617,
+            "actual": 340,
+            "reason": "token"
+          }
+        ],
+        "rows": 21
+      },
+      {
+        "key": [
+          null,
+          {
+            "offset": 4,
+            "expected": 2495,
+            "actual": 16,
+            "reason": "token"
+          }
+        ],
+        "rows": 8
+      },
+      {
+        "key": [
+          null,
+          {
+            "offset": 9,
+            "expected": 617,
+            "actual": 340,
+            "reason": "token"
+          }
+        ],
+        "rows": 8
+      },
+      {
+        "key": [
+          null,
+          {
+            "offset": 4,
+            "expected": 615,
+            "actual": 1667,
+            "reason": "token"
+          }
+        ],
+        "rows": 8
+      },
+      {
+        "key": [
+          null,
+          {
+            "offset": 4,
+            "expected": 3131,
+            "actual": 2415,
+            "reason": "token"
+          }
+        ],
+        "rows": 8
+      },
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 2997,
+            "actual": 617,
+            "reason": "token"
+          },
+          {
+            "offset": 9,
+            "expected": 617,
+            "actual": 598,
+            "reason": "token"
+          }
+        ],
+        "rows": 8
+      }
+    ],
+    "cost": {
+      "processes": 512,
+      "elapsed_sum_s": 434.4700000000005,
+      "cpu_user_sum_s": 319.04000000000065,
+      "cpu_system_sum_s": 112.72999999999968,
+      "maxrss_kib": 916892
+    },
+    "held_capture_wall_s": 220.888593217
+  },
+  {
+    "arm": "original",
+    "positive": {
+      "issued": 256,
+      "first_exact": 72,
+      "returned_exact": 72,
+      "returned_authenticated": 72,
+      "retries": 0,
+      "returned_steps": 9405,
+      "executed_answer_steps": 9405,
+      "earlier_turn_steps": 3328
+    },
+    "negative_issued": 256,
+    "horizon_pairs": {
+      "issued": 128,
+      "exact": 4,
+      "authenticated": 4
+    },
+    "role_pairs": {
+      "issued": 128,
+      "exact": 4,
+      "authenticated": 4
+    },
+    "fourth_eos_all_cursors": 36,
+    "authenticated_third": 116,
+    "taken_positive": 256,
+    "negative_takeovers": 256,
+    "returned_to_parent_before_output": 0,
+    "explicit_negative_deferrals": 0,
+    "fresh_retries_all": 0,
+    "retention": {
+      "issued": 16,
+      "reached": 12,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "retries": 0
+    },
+    "old_stops": {
+      "issued": 16,
+      "reached": 16,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "retries": 0
+    },
+    "first_wrong_changes_from_legacy": [
+      {
+        "key": "same_offset_and_error",
+        "rows": 184
+      },
+      {
+        "key": "remained_exact",
+        "rows": 72
+      }
+    ],
+    "common_movements": [
+      {
+        "key": [
+          null,
+          null
+        ],
+        "rows": 72
+      },
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 2997,
+            "actual": 617,
+            "reason": "token"
+          },
+          {
+            "offset": 0,
+            "expected": 2997,
+            "actual": 617,
+            "reason": "token"
+          }
+        ],
+        "rows": 72
+      },
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 68
+      },
+      {
+        "key": [
+          {
+            "offset": 33,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 33,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 6
+      },
+      {
+        "key": [
+          {
+            "offset": 33,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 33,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 6
+      },
+      {
+        "key": [
+          {
+            "offset": 31,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 31,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 4
+      },
+      {
+        "key": [
+          {
+            "offset": 26,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 26,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 3
+      },
+      {
+        "key": [
+          {
+            "offset": 30,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 30,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 3
+      }
+    ],
+    "cost": {
+      "processes": 512,
+      "elapsed_sum_s": 473.8900000000012,
+      "cpu_user_sum_s": 359.2799999999992,
+      "cpu_system_sum_s": 111.8299999999997,
+      "maxrss_kib": 917196
+    },
+    "held_capture_wall_s": 240.536328518
+  },
+  {
+    "arm": "legacy",
+    "positive": {
+      "issued": 256,
+      "first_exact": 72,
+      "returned_exact": 72,
+      "returned_authenticated": 72,
+      "retries": 0,
+      "returned_steps": 9405,
+      "executed_answer_steps": 9405,
+      "earlier_turn_steps": 3328
+    },
+    "negative_issued": 256,
+    "horizon_pairs": {
+      "issued": 128,
+      "exact": 4,
+      "authenticated": 4
+    },
+    "role_pairs": {
+      "issued": 128,
+      "exact": 4,
+      "authenticated": 4
+    },
+    "fourth_eos_all_cursors": 36,
+    "authenticated_third": 116,
+    "taken_positive": 256,
+    "negative_takeovers": 256,
+    "returned_to_parent_before_output": 0,
+    "explicit_negative_deferrals": 0,
+    "fresh_retries_all": 0,
+    "retention": {
+      "issued": 16,
+      "reached": 12,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "retries": 0
+    },
+    "old_stops": {
+      "issued": 16,
+      "reached": 16,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "retries": 0
+    },
+    "first_wrong_changes_from_legacy": [
+      {
+        "key": "same_offset_and_error",
+        "rows": 184
+      },
+      {
+        "key": "remained_exact",
+        "rows": 72
+      }
+    ],
+    "common_movements": [
+      {
+        "key": [
+          null,
+          null
+        ],
+        "rows": 72
+      },
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 2997,
+            "actual": 617,
+            "reason": "token"
+          },
+          {
+            "offset": 0,
+            "expected": 2997,
+            "actual": 617,
+            "reason": "token"
+          }
+        ],
+        "rows": 72
+      },
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 68
+      },
+      {
+        "key": [
+          {
+            "offset": 33,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 33,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 6
+      },
+      {
+        "key": [
+          {
+            "offset": 33,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 33,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 6
+      },
+      {
+        "key": [
+          {
+            "offset": 31,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 31,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 4
+      },
+      {
+        "key": [
+          {
+            "offset": 26,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 26,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 3
+      },
+      {
+        "key": [
+          {
+            "offset": 30,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 30,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 3
+      }
+    ],
+    "cost": {
+      "processes": 512,
+      "elapsed_sum_s": 475.67000000000144,
+      "cpu_user_sum_s": 360.20999999999856,
+      "cpu_system_sum_s": 112.86999999999976,
+      "maxrss_kib": 917188
+    },
+    "held_capture_wall_s": 241.821163889
+  },
+  {
+    "arm": "legacy-admit",
+    "positive": {
+      "issued": 256,
+      "first_exact": 72,
+      "returned_exact": 72,
+      "returned_authenticated": 72,
+      "retries": 0,
+      "returned_steps": 9405,
+      "executed_answer_steps": 9405,
+      "earlier_turn_steps": 3328
+    },
+    "negative_issued": 256,
+    "horizon_pairs": {
+      "issued": 128,
+      "exact": 4,
+      "authenticated": 4
+    },
+    "role_pairs": {
+      "issued": 128,
+      "exact": 4,
+      "authenticated": 4
+    },
+    "fourth_eos_all_cursors": 36,
+    "authenticated_third": 116,
+    "taken_positive": 256,
+    "negative_takeovers": 184,
+    "returned_to_parent_before_output": 72,
+    "explicit_negative_deferrals": 56,
+    "fresh_retries_all": 72,
+    "retention": {
+      "issued": 16,
+      "reached": 16,
+      "first_exact": 16,
+      "returned_exact": 16,
+      "retries": 12
+    },
+    "old_stops": {
+      "issued": 16,
+      "reached": 16,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "retries": 0
+    },
+    "first_wrong_changes_from_legacy": [
+      {
+        "key": "same_offset_and_error",
+        "rows": 184
+      },
+      {
+        "key": "remained_exact",
+        "rows": 72
+      }
+    ],
+    "common_movements": [
+      {
+        "key": [
+          null,
+          null
+        ],
+        "rows": 72
+      },
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 2997,
+            "actual": 617,
+            "reason": "token"
+          },
+          {
+            "offset": 0,
+            "expected": 2997,
+            "actual": 617,
+            "reason": "token"
+          }
+        ],
+        "rows": 72
+      },
+      {
+        "key": [
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 0,
+            "expected": 617,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 68
+      },
+      {
+        "key": [
+          {
+            "offset": 33,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 33,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 6
+      },
+      {
+        "key": [
+          {
+            "offset": 33,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 33,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 6
+      },
+      {
+        "key": [
+          {
+            "offset": 31,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          },
+          {
+            "offset": 31,
+            "expected": 1,
+            "actual": 2997,
+            "reason": "token"
+          }
+        ],
+        "rows": 4
+      },
+      {
+        "key": [
+          {
+            "offset": 26,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 26,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 3
+      },
+      {
+        "key": [
+          {
+            "offset": 30,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          },
+          {
+            "offset": 30,
+            "expected": 2997,
+            "actual": 1,
+            "reason": "early_eos"
+          }
+        ],
+        "rows": 3
+      }
+    ],
+    "cost": {
+      "processes": 512,
+      "elapsed_sum_s": 484.4099999999996,
+      "cpu_user_sum_s": 362.24999999999955,
+      "cpu_system_sum_s": 119.4099999999998,
+      "maxrss_kib": 917228
+    },
+    "held_capture_wall_s": 245.760105589
+  }
+]

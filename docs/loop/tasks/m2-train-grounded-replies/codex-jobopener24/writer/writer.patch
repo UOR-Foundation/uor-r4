@@ -1,0 +1,480 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -55,7 +55,7 @@
+ use statement_release::SelectedRow;
+ #[path = "post_home_release.rs"]
+ mod post_home_release;
+-pub use post_home_release::{PostHomeMode, PostHomePending, PostHomeReceipt};
++pub use post_home_release::{JobOpenerArm, PostHomeMode, PostHomePending, PostHomeReceipt};
+ pub use persistent_cursor_diagnostic::{
+     CursorArm, CursorPass, CursorStep, EntryCursorMode, OpeningProbe, PostJobKeyMode,
+ };
+@@ -2281,6 +2281,7 @@
+                 .map(|diagnostic| diagnostic.begin_decision(index, cursor));
+             let lookup_cursor = decision.map_or(cursor, |decision| decision.lookup_cursor);
+             let at = self.place(&self.stand, &tokens, start, lookup_cursor);
++            let mut job_opener = None;
+             let statement = diagnostic
+                 .as_deref_mut()
+                 .zip(decision)
+@@ -2297,9 +2298,16 @@
+                     let decision = decision?;
+                     let (mode, job, home, first_index) =
+                         trace.post_home_boundary(prompt, decision)?;
+-                    let (receipt, selected) = self.post_home_destination(
++                    let (mut receipt, selected) = self.post_home_destination(
+                         mode, job, home, first_index, ladder, decision, forms, query_history, &at, empty,
+                     );
++                    if let Some((arm, decoy)) = mode.job_opener() {
++                        let (evidence, read) = self.job_opener_read(
++                            arm, decoy, job, home, first_index, &trace.steps, decision, &at,
++                        );
++                        receipt.job_opener = Some(evidence);
++                        job_opener = read;
++                    }
+                     trace.record_post_home(receipt);
+                     selected
+                 });
+@@ -3072,7 +3080,7 @@
+                     named
+                 }
+                 None => {
+-                    let Some(named) = fallback.or(suffix.map(|offer| offer.word)) else {
++                    let Some(named) = fallback.or(suffix.map(|offer| offer.word)).or(job_opener) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             if let Some(pending) = diagnostic
+                                 .role_handoff
+@@ -3208,6 +3216,7 @@
+                     role_copy,
+                     home_value_entry,
+                     suffix,
++                    job_opener,
+                 );
+                 if relation_boundary {
+                     if let Some(handoff) = diagnostic.role_handoff.as_mut() {
+--- a/crates/uor-r4-discrete/src/fact_source.rs
++++ b/crates/uor-r4-discrete/src/fact_source.rs
+@@ -36,8 +36,22 @@
+ 
+ impl Asked {
+     pub fn bind_fact(&self, prompt: &[u32], role: FactRole, span: [usize; 2]) -> Option<BoundFact> {
++        let user_end = self.original_user_end(prompt, span)?;
++        let source = Span::authenticated(prompt, span[0], span[0], user_end, self.bos, self.eos)?;
++        (source.period == span[1]).then_some(BoundFact {
++            role,
++            span,
++            completion: None,
++        })
++    }
++
++    /// The exclusive end of the authenticated user turn containing this interval.
++    pub(super) fn original_user_end(&self, prompt: &[u32], span: [usize; 2]) -> Option<usize> {
+         let mut start = 1;
+         let mut bound = None;
++        if span[0] > span[1] {
++            return None;
++        }
+         let tape = prompt.strip_prefix(&[self.bos])?;
+         let mut turns = tape.split(|&word| word == self.eos).peekable();
+         while let Some(frame) = turns.next() {
+@@ -65,11 +79,7 @@
+             let lo = frame_start + USER_MARKER.len();
+             let hi = lo + end;
+             if span[0] >= lo && span[1] < hi {
+-                let source = Span::authenticated(prompt, span[0], span[0], hi, self.bos, self.eos)?;
+-                if source.period != span[1] {
+-                    return None;
+-                }
+-                bound = Some(BoundFact { role, span, completion: None });
++                bound = Some(hi);
+             }
+         }
+         bound
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1875,7 +1875,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false, None, None, None, None, None, None, None,
++            false, None, None, None, None, None, None, None, None,
+         );
+     }
+ 
+@@ -2097,6 +2097,7 @@
+         role_copy: Option<Named>,
+         home_value_entry: Option<Named>,
+         suffix: Option<PostHomeRead>,
++        job_opener: Option<Named>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -2287,12 +2288,24 @@
+             *named = read;
+             ("post_home_wrong_source", read.source)
+         } else { (action, attempt_source) };
++        let (action, attempt_source) = if let Some(read) = job_opener {
++            *named = read;
++            ("job_opener_next", read.source)
++        } else {
++            (action, attempt_source)
++        };
+         let mut proposal_raw = [NO_WORD; STEP_WORDS];
+         if words.len() == STEP_WORDS {
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if changed_suffix.is_some() {
++        if job_opener.is_some() {
++            words.clear();
++            step_words(&mut words, forms, None, empty, history, at, *named);
++            raw.copy_from_slice(&words);
++            raw[0] = post_home_release::OPENER_WORD_KIND;
++            raw[2] = super::POST_HOME_JOB_FORM;
++        } else if changed_suffix.is_some() {
+             words.clear();
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+--- a/crates/uor-r4-discrete/src/post_home_release.rs
++++ b/crates/uor-r4-discrete/src/post_home_release.rs
+@@ -1,7 +1,7 @@
+ use super::fact_source::{BoundFact, FactRole};
+-use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep};
++use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep, JOB_OPENER, NEWLINE};
+ use super::statement_release::{copied_first_period, Pending, ReleaseReceipt, SelectedRow};
+-use super::{window_at, Asked, Entry, History, Ladder, Named, Place, MAX_ORDER, NO_WORD};
++use super::{job_relation, saved, window_at, Asked, Entry, History, Ladder, Named, Place, MAX_ORDER, NO_WORD};
+ use serde::{Deserialize, Serialize};
+ 
+ // The actual winning D11 Ladder EOS from the #4239 STOP-donor assay.
+@@ -10,6 +10,7 @@
+     1235, 16,
+ ];
+ const EOS_PAIR_KEY: u32 = 393486451;
++pub(super) const OPENER_WORD_KIND: u32 = 11;
+ 
+ #[derive(Clone, Copy, Deserialize, Serialize)]
+ #[serde(rename_all = "lowercase")]
+@@ -22,9 +23,73 @@
+ pub enum PostHomeMode {
+     Native,
+     Controlled(PostHomePending),
++    JobOpener {
++        pending: PostHomePending,
++        arm: JobOpenerArm,
++        decoy: usize,
++    },
+ }
+ 
++impl PostHomeMode {
++    pub fn measures_job_opener(self) -> bool {
++        matches!(self, Self::JobOpener { .. })
++    }
++
++    pub(super) fn job_opener(self) -> Option<(JobOpenerArm, usize)> {
++        match self {
++            Self::JobOpener { pending: PostHomePending::Job, arm, decoy } => Some((arm, decoy)),
++            _ => None,
++        }
++    }
++}
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "kebab-case")]
++pub enum JobOpenerArm {
++    Native,
++    Authenticated,
++    WrongAddress,
++}
++
+ #[derive(Serialize)]
++pub struct JobOpenerReceipt {
++    arm: JobOpenerArm,
++    status: &'static str,
++    index: usize,
++    form: u32,
++    original_assistant_opener_form: Option<u32>,
++    authenticated_source: Option<usize>,
++    wrong_source: Option<usize>,
++    source: Option<usize>,
++    lookup_cursor: Option<usize>,
++    token: Option<u32>,
++    entry: Option<[u32; 5]>,
++    source_successor_index: Option<usize>,
++    source_successor_token: Option<u32>,
++    read_ceiling: Option<usize>,
++    operator: Option<&'static str>,
++    address_provenance: Option<&'static str>,
++}
++
++impl JobOpenerReceipt {
++    pub fn matches_emission(&self, steps: &[CursorStep]) -> bool {
++        self.status != "selected"
++            || (steps.get(self.index).is_some_and(|step| {
++                step.action == "job_opener_next"
++                    && step.decision.release_pending
++                    && step.raw[0] == OPENER_WORD_KIND
++                    && step.raw[2] == self.form
++                    && self.entry.is_some_and(|entry| step.raw[16..21] == entry)
++                    && self.source.and_then(|source| u32::try_from(source).ok()) == Some(step.raw[21])
++                    && self.token == Some(step.raw[22])
++            }) && steps.get(self.index + 1).is_none_or(|next| {
++                next.decision.incoming_cursor == self.source
++                    && next.decision.lookup_cursor == self.source
++            }))
++    }
++}
++
++#[derive(Serialize)]
+ pub struct PostHomeReceipt {
+     index: usize,
+     period_index: usize,
+@@ -48,6 +113,8 @@
+     selected_count: Option<u32>,
+     ladder_origin: Option<&'static str>,
+     ladder_read: Option<serde_json::Value>,
++    #[serde(skip)]
++    pub job_opener: Option<JobOpenerReceipt>,
+ }
+ 
+ impl PostHomeReceipt {
+@@ -112,6 +179,103 @@
+ 
+ impl Asked {
+     #[allow(clippy::too_many_arguments)]
++    pub(super) fn job_opener_read(
++        &self,
++        arm: JobOpenerArm,
++        decoy: usize,
++        job: BoundFact,
++        home: BoundFact,
++        first_release_index: usize,
++        steps: &[CursorStep],
++        decision: CursorDecision,
++        at: &Place,
++    ) -> (JobOpenerReceipt, Option<Named>) {
++        let form = job.role.form();
++        let first = steps.first().filter(|step| {
++            step.raw[0] <= 1
++                && step.raw[2] == form
++                && step.raw == step.proposal_raw
++                && step.action == "before_slot"
++                && !step.native_exhausted
++        });
++        let mut receipt = JobOpenerReceipt {
++            arm,
++            status: "ineligible",
++            index: decision.index,
++            form,
++            original_assistant_opener_form: first.map(|step| step.raw[2]),
++            authenticated_source: None,
++            wrong_source: None,
++            source: None,
++            lookup_cursor: None,
++            token: None,
++            entry: None,
++            source_successor_index: None,
++            source_successor_token: None,
++            read_ceiling: None,
++            operator: None,
++            address_provenance: None,
++        };
++        // The caller has checked both original-source copies and the intervening
++        // HOME release. Bind the current assistant address to the already emitted first JOB.
++        let Some(ceiling) = at.start.checked_add(first_release_index) else {
++            return (receipt, None);
++        };
++        if first.is_none()
++            || at.tokens.get(at.start..ceiling).and_then(|job| job.get(..JOB_OPENER.len()))
++                != Some(&JOB_OPENER)
++        {
++            return (receipt, None);
++        }
++        receipt.authenticated_source = Some(at.start);
++        receipt.read_ceiling = Some(ceiling);
++        let prompt = &at.tokens[..at.start];
++        let Some(after_decoy) = decoy.checked_add(1) else { return (receipt, None) };
++        let disjoint = [job.span, home.span].into_iter().all(|[lo, hi]| {
++            decoy > hi || after_decoy < lo
++        });
++        if !disjoint
++            || self.original_user_end(prompt, [decoy, after_decoy]).is_none()
++            || prompt.get(decoy) != Some(&JOB_OPENER[0])
++            || prompt.get(after_decoy).is_none_or(|next| {
++                [JOB_OPENER[1], self.bos, self.eos, NEWLINE].contains(next)
++            })
++        {
++            return (receipt, None);
++        }
++        receipt.wrong_source = Some(decoy);
++        let (source, provenance) = match arm {
++            JobOpenerArm::Native => {
++                receipt.status = "native";
++                return (receipt, None);
++            }
++            JobOpenerArm::Authenticated => (at.start, "verified_current_assistant_trace"),
++            JobOpenerArm::WrongAddress => (decoy, "supplied_original_user_address"),
++        };
++        // Both arms call the same native integer Next from a supplied cursor.
++        // The transient ceiling exposes the verified first JOB for just this read.
++        // Default native form routing and Place.start resume on the next step.
++        let Some((read, cursor)) = job_relation::read_from(&Place { start: ceiling, ..*at }, source)
++        else {
++            return (receipt, None);
++        };
++        if read.by != Entry::Next || read.token != JOB_OPENER[0] {
++            return (receipt, None);
++        }
++        receipt.status = "selected";
++        receipt.source = read.source;
++        receipt.lookup_cursor = Some(cursor);
++        receipt.token = Some(read.token);
++        receipt.entry = Some(saved::entry_fields(read.by));
++        receipt.source_successor_index = source.checked_add(1);
++        receipt.source_successor_token = receipt.source_successor_index
++            .and_then(|index| at.tokens.get(index)).copied();
++        receipt.operator = Some("Entry::Next");
++        receipt.address_provenance = Some(provenance);
++        (receipt, Some(read))
++    }
++
++    #[allow(clippy::too_many_arguments)]
+     pub(super) fn post_home_destination(
+         &self,
+         mode: PostHomeMode,
+@@ -127,7 +291,7 @@
+     ) -> (PostHomeReceipt, Option<SelectedRow>) {
+         let pending = match mode {
+             PostHomeMode::Native => None,
+-            PostHomeMode::Controlled(pending) => Some(pending),
++            PostHomeMode::Controlled(pending) | PostHomeMode::JobOpener { pending, .. } => Some(pending),
+         };
+         let live = window_at(at.tokens, at.tokens.len(), self.context, self.bos);
+         let mut receipt = PostHomeReceipt {
+@@ -153,6 +317,7 @@
+             selected_count: None,
+             ladder_origin: None,
+             ladder_read: None,
++            job_opener: None,
+         };
+         if !matches!(pending, Some(PostHomePending::Stop)) {
+             return (receipt, None);
+--- a/crates/uor-r4-integer/src/bin/factbind/serving.rs
++++ b/crates/uor-r4-integer/src/bin/factbind/serving.rs
+@@ -206,6 +206,10 @@
+         {
+             return Err("selected post-home receipt differs from emitted EOS Ladder row".into());
+         }
++        let opener = p.post_home_receipt.as_ref().and_then(|receipt| receipt.job_opener.as_ref());
++        if opener.is_some_and(|receipt| !receipt.matches_emission(&p.steps)) {
++            return Err("selected job opener differs from emitted Next read or outgoing cursor".into());
++        }
+         let mut steps = Vec::with_capacity(p.steps.len());
+         if p.reply.len() != p.steps.len() {
+             return Err("step/reply count mismatch".into());
+@@ -247,6 +251,9 @@
+         if post_home.is_some() {
+             pass["post_home_receipt"] = serde_json::to_value(&p.post_home_receipt)?;
+         }
++        if post_home.is_some_and(PostHomeMode::measures_job_opener) {
++            pass["job_opener_receipt"] = serde_json::to_value(opener)?;
++        }
+         result.passes.push(pass);
+     }
+     Ok(result)
+--- a/crates/uor-r4-integer/src/bin/statement_release/batch.rs
++++ b/crates/uor-r4-integer/src/bin/statement_release/batch.rs
+@@ -7,7 +7,7 @@
+ use std::{collections::BTreeMap, env, fs};
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+-    Pending, PostHomeMode, PostHomePending, ReleaseRoute, StoredReleaseKey,
++    JobOpenerArm, Pending, PostHomeMode, PostHomePending, ReleaseRoute, StoredReleaseKey,
+ };
+ 
+ #[derive(Deserialize)]
+@@ -47,6 +47,13 @@
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
++struct RivalRow {
++    id: String,
++    decoy_opener_index: usize,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
+ struct Donors {
+     stop: Option<StoredReleaseKey>,
+     job: Option<StoredReleaseKey>,
+@@ -74,19 +81,29 @@
+     };
+     let model = IntegerDiscreteModel::from_bytes(&fs::read(d11)?)?;
+     serving::validate(&model)?;
+-    let (blind_path, spans_path, pending_path, donors, second_path, limit) =
++    let opener_arm = match mode.as_str() {
++        "job-native" => Some(JobOpenerArm::Native),
++        "job-authenticated" | "finite-job-authenticated" => Some(JobOpenerArm::Authenticated),
++        "job-wrong-address" => Some(JobOpenerArm::WrongAddress),
++        _ => None,
++    };
++    let (blind_path, spans_path, pending_path, donors, second_path, rival_path, limit) =
+         match (mode.as_str(), rest) {
+-            ("native", [b, s]) => (b, s, None, None, None, 48),
+-            ("native", [b, s, p]) | ("selected", [b, s, p]) => (b, s, Some(p), None, None, 48),
+-            ("controlled", [b, s, p, q]) => (b, s, Some(p), None, Some(q), 48),
+-            ("finite-cap", [b, s, p, q, raw_limit]) => {
++            ("native", [b, s]) => (b, s, None, None, None, None, 48),
++            ("native", [b, s, p]) | ("selected", [b, s, p]) => (b, s, Some(p), None, None, None, 48),
++            ("controlled", [b, s, p, q]) => (b, s, Some(p), None, Some(q), None, 48),
++            ("job-native" | "job-authenticated" | "job-wrong-address", [b, s, p, q, r]) =>
++                (b, s, Some(p), None, Some(q), Some(r), 48),
++            ("finite-cap", [b, s, p, q, raw_limit])
++            | ("finite-job-authenticated", [b, s, p, q, _, raw_limit]) => {
+                 let cap = raw_limit.parse::<usize>()?;
+                 if !(1..48).contains(&cap) {
+                     return Err("finite cap must be between 1 and 47".into());
+                 }
+-                (b, s, Some(p), None, Some(q), cap)
++                (b, s, Some(p), None, Some(q), rest.get(4).filter(|_| opener_arm.is_some()), cap)
+             }
+-            ("donor", [b, s, p, d]) => (b, s, Some(p), Some(read::<Donors>(d)?), None, 48),
++            ("donor", [b, s, p, d]) =>
++                (b, s, Some(p), Some(read::<Donors>(d)?), None, None, 48),
+             ("inventory", []) => {
+                 let held = model.question_reader().ok_or("missing D11 reader")?;
+                 println!(
+@@ -148,6 +165,16 @@
+     {
+         return Err("post-home sidecar case ids differ from blind packet".into());
+     }
++    let rivals = rival_path
++        .map(|path| {
++            index(read::<Packet<RivalRow>>(path)?.rows
++                .into_iter()
++                .map(|row| (row.id, row.decoy_opener_index)))
++        })
++        .transpose()?;
++    if rivals.as_ref().is_some_and(|rows| !rows.keys().eq(ids.keys())) {
++        return Err("opener rival sidecar case ids differ from blind packet".into());
++    }
+     let post_home = second.is_some() || (mode == "native" && pending.is_some());
+     if post_home
+         && !pending
+@@ -161,7 +188,15 @@
+         let span = &spans[&row.id];
+         let binding = if post_home {
+             let route = second.as_ref().map_or(PostHomeMode::Native, |rows| {
+-                PostHomeMode::Controlled(rows[&row.id])
++                let pending = rows[&row.id];
++                match opener_arm.zip(rivals.as_ref()) {
++                    Some((arm, rivals)) => PostHomeMode::JobOpener {
++                        pending,
++                        arm,
++                        decoy: rivals[&row.id],
++                    },
++                    None => PostHomeMode::Controlled(pending),
++                }
+             });
+             serving::serve_post_home(&model, &row.prompt, limit, span, route)?
+         } else {

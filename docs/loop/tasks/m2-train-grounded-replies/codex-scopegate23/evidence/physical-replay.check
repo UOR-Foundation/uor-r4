@@ -1,0 +1,8 @@
+chronology.check: OK
+postrun-fit.check: OK
+postrun-raw.check: OK
+baseline-parity.check: OK
+joined.json: OK
+summary.json: OK
+trajectories.json: OK
+Joined physical scores and summary matched.

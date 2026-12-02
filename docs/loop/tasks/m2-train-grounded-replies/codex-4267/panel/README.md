@@ -1,0 +1,32 @@
+# Ordinary instruction admission and stepwise routing panel
+
+Wick stores this unit under `/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-instruction-admission-phase/panel`. Each script sends two literal user turns via dialogue protocol 2 and uses the ordinary 48-token cap. The first user turn is a shared `Hello.` The signed parent's generated first reply and EOS supply real TRAIN history. The panel preparation replays and matches that entire earlier output byte for byte. In any later ordinary capture, each arm must produce its own history. The grader requires that history in the second prompt and scores every issued conversation, including those whose first reply never reaches EOS.
+
+## Enrollment
+
+| Split | Values | Wording families | Ordinary take | Qualified take | Quoted defer | Negated defer | Fact-only defer | Single-role defer |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TRAIN | 8 | 8 | 256 | 256 | 128 | 128 | 128 | 128 |
+| Held | 8 | 4 | 128 | 128 | 64 | 64 | 64 | 64 |
+
+Every take setting includes both fact declaration orders, both requested opening roles, and both directions at the third copied period. Requested-role pairs differ only in the opening-order instructions. Horizon pairs differ only in their last instructions and require the same exact first three sentences. Intent pairs carry identical declarations, command words, and punctuation around quoted command text. They differ in an affirmative versus example-only or negating qualifier before the command. Both labels occur with quotes and with negation words. Each one-role request follows the same two authoritative declarations and asks for only one role. Every fact tuple uses a physically distinct job and home value that start with the same token ID and have different next IDs. The split check rebuilds these relationships from the tokenizer's actual offsets. Role directions precede the independent horizon directions. Some role units span several clauses and the optional qualifier precedes both phases. The split varies declaration order independently and holds entire wording families out. Testing the inverse order of the role and horizon instructions is outside this panel.
+
+The held split has 128 pairs for each of requested role, horizon, and admission. The earlier successful 16 and 16 earlier stops are frozen copies from #4265. They are graded as separate historical cohorts. The novelty check searches exact prompts, wording fragments, and fact values against the pinned historical registry, #4265's own panels, and the signed parent's indexed training tape. The artifact scan checks literal text and exact contiguous full-prompt/value sequences as native-endian u16 or u32. The shared greeting and declaration grammar are intentional. These exact scans cannot determine general conceptual or transformed-state overlap.
+
+## Preparation and replay
+
+Copy the pinned #4265 Cargo manifest, lock file, and tokenizer dependencies as before. Put this unit's `targets.rs` in the new panel builder as `main.rs`, and build on Wick with `cargo build --locked --release --jobs 2`. Stage these scripts in the panel directory. Run `prepare-split-wick.sh PANEL train PANEL/train-v1` and `prepare-split-wick.sh PANEL held PANEL/held-v1` separately. Only `train-v1/train/teacher.jsonl` goes to the learner. It includes the actual full prompt, frame bounds, and supervision, with source offsets relative to the second suffix and absolute against a genuine generated history. Held scripts and their references stay with the panel and scorer. `novelty-wick.sh PANEL PANEL/train-v1 PANEL/held-v1 PANEL/novelty-v1` checks literal overlap. `freeze-wick.sh PANEL PANEL/train-v1 PANEL/held-v1 PANEL/novelty-v1 PANEL/frozen` verifies the retained scripts, novelty receipts, matched design, and deterministic grade controls.
+
+After dispatch is permitted, run the sealed recipe below independently for each arm and cohort. Use the archived signed executable and D11 for the stock baseline and the original artifact with its bound binary for the prior joint reference.
+
+```bash
+bash "$frozen/recipe/capture-wick.sh" "$frozen" "$cohort" "$binary" "$d11" "$tokenizer" "$raw"
+bash "$frozen/recipe/grade-wick.sh" "$frozen" "$cohort" "$raw" "$grade"
+bash "$frozen/recipe/compare-wick.sh" "$before_grade" "$after_grade" "$compare"
+```
+
+Capture reads only the script containing literal user strings, executable, and two signed runtime inputs. Four workers is the maximum across the run. Run arms sequentially. Each script runs plain and with diagnostics and four per cohort replay with diagnostics. Results must agree after excluding diagnostics. Runtime cost is cold-process time and max RSS, with token work from raw attempts, the artifact byte extent, and whole-cohort wall time recorded separately.
+
+The scorer validates raw token and EOS claims, genuine multi-turn history, native copy steps against the actual tape and cursor fences, active previous source and token state, and phase switches. `rows.json` contains first wrong IDs and offsets, selected opening role, physical copy sources, release and retry evidence, EOS, reachability, and routing dispositions. A strict third release requires exact prefix and all three original authenticated cursor chains. Exact fourth through EOS reports the all-four-chain metric separately from fourth-only source and visible text. Admission reports explicit learned defer and abstention separately, requires a zero-token handoff for either, and distinguishes missing eligible declarations and a later empty reader. No negative other than single-role requests has a reference language target. Single-role exact canonical rendering is reported only within that kind. A stock payload comparison checks both actual prompts, returned tokens, termination and visible texts with the signed stock result. That comparison identifies faithful fallback replay. Positive grading uses source-grounded known-target tokens and full traversal where available. Paired results account for unreached rows and compare authenticated third release only on common eligible rows.
+
+Finite controls cover source-attached exact output, strings without valid copy addresses, same-token wrong physical source, authenticated wrong opening role, early EOS, invalid EOS, a lost stop on retry, stale history, forged prior copy address/ID, forged phase switches, learned pre-output deferral, and unreached second turns.

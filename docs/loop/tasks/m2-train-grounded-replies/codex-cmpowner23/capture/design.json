@@ -1,0 +1,95 @@
+{
+  "rows": 752,
+  "blocks": 8,
+  "conditions": [
+    {
+      "key": "absent",
+      "rows": 16
+    },
+    {
+      "key": "bound",
+      "rows": 576
+    },
+    {
+      "key": "conflict",
+      "rows": 16
+    },
+    {
+      "key": "malformed",
+      "rows": 16
+    },
+    {
+      "key": "other_referent",
+      "rows": 16
+    },
+    {
+      "key": "prohibition",
+      "rows": 32
+    },
+    {
+      "key": "unbound",
+      "rows": 32
+    },
+    {
+      "key": "unsafe_double_negative",
+      "rows": 32
+    },
+    {
+      "key": "unsupported",
+      "rows": 16
+    }
+  ],
+  "bound_predicates": [
+    {
+      "key": [
+        "at_least",
+        1,
+        "applies"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "at_least",
+        2,
+        "applies"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "at_least",
+        3,
+        "false"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "exactly",
+        1,
+        "false"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "exactly",
+        2,
+        "applies"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "exactly",
+        3,
+        "false"
+      ],
+      "rows": 96
+    }
+  ],
+  "placement_pairs": 376,
+  "relation_pairs": 288,
+  "target_one_relation_pairs": 96
+}

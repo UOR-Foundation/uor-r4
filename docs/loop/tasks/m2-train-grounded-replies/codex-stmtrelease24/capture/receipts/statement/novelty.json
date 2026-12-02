@@ -1,0 +1,13 @@
+{
+  "prior_rows": 80017,
+  "prior_turns": 160034,
+  "shared_ids": [],
+  "greeting": {
+    "archive": "Hello.",
+    "bare": 0,
+    "leading_space": 0
+  },
+  "full_second_turns": 224,
+  "full_second_turn_archive_hits": 0,
+  "full_second_turn_train_hits": 0
+}

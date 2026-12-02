@@ -35,13 +35,6 @@ pub const READS: Reads = Reads {
     tail_row: false,
     across: true,
     agree: false,
-    stay: false,
-    named: false,
-    carry: false,
-    carry_held: false,
-    next_first: false,
-    next_keeps_end: false,
-    next_keeps_token: false,
 };
 
 /// Replies: runs of adjacent TRAIN targets, as `[start, end)`.
@@ -56,58 +49,24 @@ pub fn runs(eligible: &[usize]) -> Vec<[usize; 2]> {
     runs
 }
 
-/// The replies TRAIN counts and writes held rows for, as `[start, end)` in
-/// stream order: every run of adjacent TRAIN targets, and every told turn's
-/// EOS as a reply of that one token. A told turn is a turn answered with
-/// nothing: its EOS is no TRAIN target, and the token before it is a token
-/// of the turn (no TRAIN target, not an EOS and not the BOS). The suffix
-/// rows are written from the TRAIN targets alone.
-pub fn replies(tokens: &[u32], eligible: &[usize], bos: u32, eos: u32) -> Vec<[usize; 2]> {
-    let given = runs(eligible);
-    let mut replies: Vec<[usize; 2]> = Vec::with_capacity(given.len());
-    let mut place = 1;
-    let told = |from: usize, to: usize, replies: &mut Vec<[usize; 2]>| {
-        for at in from.max(1)..to {
-            if tokens[at] == eos && tokens[at - 1] != eos && tokens[at - 1] != bos {
-                replies.push([at, at + 1]);
-            }
-        }
-    };
-    for run in given {
-        // The token after a reply is not a turn's: a reply cut short of its
-        // EOS is not a told turn.
-        told(place, run[0], &mut replies);
-        replies.push(run);
-        place = run[1] + 1;
-    }
-    told(place, tokens.len(), &mut replies);
-    replies
-}
-
 /// Every pair's TRAIN targets in stream order. `keys` rises; pair `p` owns
 /// `positions[offsets[p]..offsets[p + 1]]`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Pairs {
-    /// `4096 * a + b` for the pair `a`, `b` (`b` the nearer token), each as
-    /// the pair holds it (its code, else its id).
+    /// `4096 * a + b` for the pair `a`, `b` (`b` the nearer token).
     pub keys: Vec<u32>,
     pub offsets: Vec<u32>,
     pub positions: Vec<u32>,
 }
 
 /// Groups the targets a pair row is written from: those with at least two
-/// tokens in their window (`Ladder::write`). `codes` is the pair code table
-/// (`Ladder::pair_codes`), empty where the pair holds token ids.
-pub fn pairs(tokens: &[u32], eligible: &[usize], window: usize, bos: u32, codes: &[u32]) -> Pairs {
-    let code = |token: u32| match codes.is_empty() {
-        true => token,
-        false => codes[token as usize],
-    };
+/// tokens in their window (`Ladder::write`).
+pub fn pairs(tokens: &[u32], eligible: &[usize], window: usize, bos: u32) -> Pairs {
     let mut keyed: Vec<(u32, u32)> = eligible
         .iter()
         .filter_map(
             |&position| match *window_at(tokens, position, window, bos) {
-                [.., a, b] => Some((code(a) * 4096 + code(b), position as u32)),
+                [.., a, b] => Some((a * 4096 + b, position as u32)),
                 _ => None,
             },
         )
@@ -208,28 +167,8 @@ fn wide(words: &[u32]) -> u128 {
         .fold(0u128, |wide, &word| (wide << 32) | u128::from(word))
 }
 
-/// The trunk tables a TRAIN with these choices reads its keys by, before any
-/// reader stands: what [`Tables::reader_rest`] of the same `trunk`, `rest` and
-/// `keys` would lay out.
-pub fn trunk_tables(
-    vocabulary: u32,
-    window: usize,
-    bos: u32,
-    eos: u32,
-    trunk: Option<super::trunk_key::TrunkKey>,
-    rest: Option<super::trunk_key::Keyed>,
-    keys: u8,
-) -> Result<super::flat::TrunkTables> {
-    let asked = Asked::new(window, bos, eos)
-        .with_stand(StandBy::Pair, BindTable::default())?
-        .with_trunk(trunk)?
-        .with_rest_keys(rest, keys)?;
-    Ok(super::flat::TrunkTables::of(&asked, vocabulary))
-}
-
 impl Tables {
-    /// The reader these tables are, as `Reader::train` would hold it, read
-    /// with [`READS`] and, where the tables were trained so, `stay`.
+    /// The reader these tables are, as `Reader::train` would hold it.
     pub fn reader(
         &self,
         vocabulary: u32,
@@ -238,73 +177,9 @@ impl Tables {
         eos: u32,
         slots: usize,
         open: bool,
-        trunk: Option<super::trunk_key::TrunkKey>,
-        stay: bool,
     ) -> Result<Reader> {
-        self.reader_rest(
-            vocabulary,
-            window,
-            bos,
-            eos,
-            slots,
-            open,
-            trunk,
-            stay,
-            None,
-            super::KEYS_ALL,
-        )
-    }
-
-    /// As [`Tables::reader`], for tables trained with the keys `keys` marks
-    /// read from the trunk as `rest` says ([`Asked::with_rest_keys`]).
-    #[allow(clippy::too_many_arguments)]
-    pub fn reader_rest(
-        &self,
-        vocabulary: u32,
-        window: usize,
-        bos: u32,
-        eos: u32,
-        slots: usize,
-        open: bool,
-        trunk: Option<super::trunk_key::TrunkKey>,
-        stay: bool,
-        rest: Option<super::trunk_key::Keyed>,
-        keys: u8,
-    ) -> Result<Reader> {
-        self.reader_named(
-            vocabulary, window, bos, eos, slots, open, trunk, stay, false, false, false, false,
-            false, false, rest, keys,
-        )
-    }
-
-    /// As [`Tables::reader_rest`], for tables trained with the named choice
-    /// where `named` ([`Reads::named`]), the carry choices where `carry`
-    /// ([`Reads::carry`]) and `carry_held` ([`Reads::carry_held`]), and the
-    /// next-first choices where `next_first` ([`Reads::next_first`]) and
-    /// `next_keeps_end` ([`Reads::next_keeps_end`]) and `next_keeps_token`
-    /// ([`Reads::next_keeps_token`]).
-    #[allow(clippy::too_many_arguments)]
-    pub fn reader_named(
-        &self,
-        vocabulary: u32,
-        window: usize,
-        bos: u32,
-        eos: u32,
-        slots: usize,
-        open: bool,
-        trunk: Option<super::trunk_key::TrunkKey>,
-        stay: bool,
-        named: bool,
-        carry: bool,
-        carry_held: bool,
-        next_first: bool,
-        next_keeps_end: bool,
-        next_keeps_token: bool,
-        rest: Option<super::trunk_key::Keyed>,
-        keys: u8,
-    ) -> Result<Reader> {
-        if !self.forms.len().is_multiple_of(FORM_WORDS)
-            || !self.row_keys.len().is_multiple_of(KEY_WORDS)
+        if self.forms.len() % FORM_WORDS != 0
+            || self.row_keys.len() % KEY_WORDS != 0
             || self.row_slots.len() != self.row_keys.len() / KEY_WORDS * ROW_WORDS
             || self.pair_rows.len() != self.pair_keys.len() * PAIR_WORDS
         {
@@ -318,7 +193,7 @@ impl Tables {
         {
             let address = ladder
                 .pair
-                .address_of(key >> 12, key & 4095)
+                .address(key >> 12, key & 4095)
                 .ok_or_else(|| invalid("a pair key past the vocabulary"))?;
             let mut row = Row::default();
             row.pointer.copy_from_slice(&words[..MAX_SLOTS]);
@@ -331,21 +206,7 @@ impl Tables {
         let mut asked = Asked::new(window, bos, eos)
             .with_stand(StandBy::Pair, BindTable::default())?
             .with_open_forms(open)
-            .with_reads(Reads {
-                stay,
-                named,
-                carry,
-                carry_held,
-                next_first,
-                next_keeps_end,
-                next_keeps_token,
-                ..READS
-            })
-            .with_trunk(trunk)?
-            .with_rest_keys(rest, keys)?;
-        // The rows above stand at their coded addresses; the table is what a
-        // read codes a pair by.
-        ladder.set_pair_codes(asked.pair_codes(vocabulary))?;
+            .with_reads(READS);
         for (id, words) in self.forms.chunks_exact(FORM_WORDS).enumerate() {
             let form = Form {
                 words: [wide(&words[..4]), wide(&words[4..8]), wide(&words[8..12])],
@@ -526,7 +387,7 @@ mod tests {
                 let held = reader
                     .ladder
                     .pair
-                    .address_of(a, b)
+                    .address(a, b)
                     .and_then(|address| reader.ladder.pair.rows.get(&address));
                 if let Some(row) = held {
                     found.pair_keys.push(a * 4096 + b);
@@ -540,69 +401,12 @@ mod tests {
     }
 
     /// Tables of every row and slot make the reader they were taken from,
-
-    #[test]
-    fn a_told_turn_is_a_reply_of_its_eos() {
-        // BOS 5 6 EOS | BOS EOS | BOS 7 [8 9] EOS | BOS 7 [8 EOS] EOS 5 EOS
-        let tokens = [0, 5, 6, 1, 0, 1, 0, 7, 8, 9, 1, 0, 7, 8, 1, 1, 5, 1];
-        let eligible = [8, 9, 13, 14];
-        let found = replies(&tokens, &eligible, 0, 1);
-        // The turn told, the reply cut short of its EOS, the whole reply and
-        // the turn told last. A lone BOS is no turn; an EOS after an EOS and
-        // the EOS a cut reply stops before are no told turns.
-        assert_eq!(found, [[3, 4], [8, 10], [13, 15], [17, 18]]);
-        assert_eq!(runs(&eligible), [[8, 10], [13, 15]]);
-    }
-    /// The tables of a host reader trained with the named choice and a
-    /// pointer anchored on the reply make that reader, byte for byte, when
-    /// told of the choice, and another reader when not.
-    #[test]
-    fn tables_of_a_named_reader_make_it_when_told_of_the_choice() -> Result<()> {
-        let (tokens, eligible) = stream();
-        let named = Reads {
-            named: true,
-            ..READS
-        };
-        let (host, _) = Reader::train_reach(
-            &tokens,
-            &eligible,
-            VOCABULARY,
-            192,
-            0,
-            1,
-            8,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            named,
-            crate::conjunction::free::Update::InOrder,
-            None,
-            None,
-            crate::conjunction::KEYS_ALL,
-            [0, 0, 0, 1, 1],
-        )?;
-        let held = tables(&host);
-        let keys = crate::conjunction::KEYS_ALL;
-        let ours = held.reader_named(
-            VOCABULARY, 192, 0, 1, 8, true, None, false, true, false, false, false, false, false,
-            None, keys,
-        )?;
-        assert_eq!(differences(&ours, &host), Differences::default());
-        assert_eq!(ours.to_bytes(1), host.to_bytes(1));
-        let untold = held.reader_rest(VOCABULARY, 192, 0, 1, 8, true, None, false, None, keys)?;
-        assert_ne!(untold.to_bytes(1), host.to_bytes(1));
-        Ok(())
-    }
-
     /// map for map and byte for byte; one changed count is told apart.
     #[test]
     fn tables_make_the_reader_they_were_taken_from() -> Result<()> {
         let host = train()?;
         let mut held = tables(&host);
-        let ours = held.reader(VOCABULARY, 192, 0, 1, 8, true, None, false)?;
+        let ours = held.reader(VOCABULARY, 192, 0, 1, 8, true)?;
         assert_eq!(differences(&ours, &host), Differences::default());
         let (ours_bytes, _) = ours.to_bytes(1);
         let (host_bytes, _) = host.to_bytes(1);
@@ -615,7 +419,7 @@ mod tests {
             .position(|slot| slot[5] >= 2)
             .ok_or_else(|| invalid("no read slot"))?;
         held.row_slots[slot * SLOT_WORDS + 5] += 1;
-        let other = held.reader(VOCABULARY, 192, 0, 1, 8, true, None, false)?;
+        let other = held.reader(VOCABULARY, 192, 0, 1, 8, true)?;
         let found = differences(&other, &host);
         assert_eq!(found.held_rows_of_other_slots, 1);
         assert_ne!(other.to_bytes(1), host.to_bytes(1));
@@ -628,7 +432,7 @@ mod tests {
     fn pair_groups_are_the_rows_the_ladder_wrote() -> Result<()> {
         let (tokens, eligible) = stream();
         let host = train()?;
-        let found = pairs(&tokens, &eligible, 192, 0, &[]);
+        let found = pairs(&tokens, &eligible, 192, 0);
         assert_eq!(found.keys.len(), host.ladder.pair.rows.len());
         assert!(found.keys.windows(2).all(|pair| pair[0] < pair[1]));
         for (index, &key) in found.keys.iter().enumerate() {

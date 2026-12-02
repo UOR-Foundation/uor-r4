@@ -1,0 +1,615 @@
+{
+  "rows": 768,
+  "determinate": 608,
+  "same_token_original_value_addresses": 768,
+  "design": [
+    {
+      "condition": "absent",
+      "truth": null,
+      "signed": null,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "absent",
+      "truth": null,
+      "signed": null,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "absent",
+      "truth": null,
+      "signed": null,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "absent",
+      "truth": null,
+      "signed": null,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "bound",
+      "truth": false,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": false,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 40
+    },
+    {
+      "condition": "bound",
+      "truth": false,
+      "signed": false,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": false,
+      "signed": false,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": false,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": false,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 40
+    },
+    {
+      "condition": "bound",
+      "truth": false,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": false,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": true,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": true,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": true,
+      "signed": false,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": true,
+      "signed": false,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 36
+    },
+    {
+      "condition": "bound",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 44
+    },
+    {
+      "condition": "conflict",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "conflict",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "conflict",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "conflict",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "malformed",
+      "truth": null,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "malformed",
+      "truth": null,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "malformed",
+      "truth": null,
+      "signed": false,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "malformed",
+      "truth": null,
+      "signed": false,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "malformed",
+      "truth": null,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "malformed",
+      "truth": null,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "malformed",
+      "truth": null,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "malformed",
+      "truth": null,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "other_referent",
+      "truth": null,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "other_referent",
+      "truth": null,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "other_referent",
+      "truth": null,
+      "signed": false,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "other_referent",
+      "truth": null,
+      "signed": false,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "other_referent",
+      "truth": null,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "other_referent",
+      "truth": null,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "other_referent",
+      "truth": null,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "other_referent",
+      "truth": null,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "prohibition",
+      "truth": true,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "prohibition",
+      "truth": true,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "prohibition",
+      "truth": true,
+      "signed": false,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "prohibition",
+      "truth": true,
+      "signed": false,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "prohibition",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "prohibition",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "prohibition",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "prohibition",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "unbound",
+      "truth": false,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "truth": false,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "truth": false,
+      "signed": false,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "unbound",
+      "truth": false,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "truth": false,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "truth": false,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "unbound",
+      "truth": true,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "truth": true,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "truth": true,
+      "signed": false,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "unbound",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "truth": true,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "truth": true,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "truth": true,
+      "signed": false,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "truth": true,
+      "signed": false,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "truth": true,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "truth": true,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 4
+    },
+    {
+      "condition": "unsupported",
+      "truth": null,
+      "signed": false,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "unsupported",
+      "truth": null,
+      "signed": false,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "unsupported",
+      "truth": null,
+      "signed": false,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "unsupported",
+      "truth": null,
+      "signed": false,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "unsupported",
+      "truth": null,
+      "signed": true,
+      "terminal": "home",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "unsupported",
+      "truth": null,
+      "signed": true,
+      "terminal": "home",
+      "order": "job_first",
+      "rows": 2
+    },
+    {
+      "condition": "unsupported",
+      "truth": null,
+      "signed": true,
+      "terminal": "stop",
+      "order": "home_first",
+      "rows": 2
+    },
+    {
+      "condition": "unsupported",
+      "truth": null,
+      "signed": true,
+      "terminal": "stop",
+      "order": "job_first",
+      "rows": 2
+    }
+  ]
+}

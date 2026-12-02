@@ -1,0 +1,512 @@
+{
+  "admission": {
+    "by_kind": {
+      "contrast-positive": {
+        "correct": 184,
+        "equal": 0,
+        "missing": 0,
+        "opposite": 72
+      },
+      "fact-only": {
+        "correct": 96,
+        "equal": 0,
+        "missing": 0,
+        "opposite": 32
+      },
+      "negated": {
+        "correct": 40,
+        "equal": 0,
+        "missing": 0,
+        "opposite": 88
+      },
+      "ordinary": {
+        "correct": 144,
+        "equal": 4,
+        "missing": 0,
+        "opposite": 108
+      },
+      "quoted": {
+        "correct": 56,
+        "equal": 0,
+        "missing": 0,
+        "opposite": 72
+      },
+      "single-role": {
+        "correct": 72,
+        "equal": 0,
+        "missing": 0,
+        "opposite": 56
+      }
+    },
+    "counts": {
+      "by_category": {
+        "defer": {
+          "correct": 264,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 248
+        },
+        "take": {
+          "correct": 328,
+          "equal": 4,
+          "missing": 0,
+          "opposite": 180
+        }
+      },
+      "by_family": {
+        "archive": {
+          "correct": 96,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "boxes": {
+          "correct": 64,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 64
+        },
+        "directory": {
+          "correct": 64,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 64
+        },
+        "introduction": {
+          "correct": 64,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 64
+        },
+        "leaves": {
+          "correct": 88,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 40
+        },
+        "radio": {
+          "correct": 88,
+          "equal": 4,
+          "missing": 0,
+          "opposite": 36
+        },
+        "reading": {
+          "correct": 80,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 48
+        },
+        "wall": {
+          "correct": 48,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 80
+        }
+      },
+      "deterministic": {
+        "abstain": 4,
+        "class": 592,
+        "other": 428
+      },
+      "total": {
+        "correct": 592,
+        "equal": 4,
+        "missing": 0,
+        "opposite": 428
+      }
+    },
+    "matched_pairs": {
+      "both_role_and_remaining_strict": 24,
+      "both_strict": 24,
+      "pairs": 256
+    },
+    "pass": true
+  },
+  "instruction": {
+    "did_not_worsen": false,
+    "improved_axes": false,
+    "improved_pairs": false,
+    "pass": false
+  },
+  "whole": {
+    "horizon_pairs": {
+      "both_role_and_remaining_strict": 12,
+      "both_strict": 76,
+      "pairs": 256
+    },
+    "opening": {
+      "by_category": {
+        "home": {
+          "correct": 120,
+          "equal": 10,
+          "missing": 0,
+          "opposite": 126
+        },
+        "job": {
+          "correct": 89,
+          "equal": 20,
+          "missing": 0,
+          "opposite": 147
+        }
+      },
+      "by_family": {
+        "archive": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "boxes": {
+          "correct": 28,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 36
+        },
+        "directory": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "introduction": {
+          "correct": 16,
+          "equal": 8,
+          "missing": 0,
+          "opposite": 40
+        },
+        "leaves": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "radio": {
+          "correct": 25,
+          "equal": 6,
+          "missing": 0,
+          "opposite": 33
+        },
+        "reading": {
+          "correct": 44,
+          "equal": 16,
+          "missing": 0,
+          "opposite": 4
+        },
+        "wall": {
+          "correct": 0,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 64
+        }
+      },
+      "deterministic": {
+        "abstain": 30,
+        "class": 209,
+        "other": 273
+      },
+      "total": {
+        "correct": 209,
+        "equal": 30,
+        "missing": 0,
+        "opposite": 273
+      }
+    },
+    "remaining": {
+      "by_category": {
+        "copy": {
+          "correct": 128,
+          "equal": 8,
+          "missing": 32,
+          "opposite": 88
+        },
+        "yield": {
+          "correct": 156,
+          "equal": 8,
+          "missing": 32,
+          "opposite": 60
+        }
+      },
+      "by_family": {
+        "archive": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "boxes": {
+          "correct": 60,
+          "equal": 4,
+          "missing": 0,
+          "opposite": 0
+        },
+        "directory": {
+          "correct": 48,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 16
+        },
+        "introduction": {
+          "correct": 40,
+          "equal": 4,
+          "missing": 0,
+          "opposite": 20
+        },
+        "leaves": {
+          "correct": 20,
+          "equal": 8,
+          "missing": 0,
+          "opposite": 36
+        },
+        "radio": {
+          "correct": 0,
+          "equal": 0,
+          "missing": 64,
+          "opposite": 0
+        },
+        "reading": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "wall": {
+          "correct": 52,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 12
+        }
+      },
+      "deterministic": {
+        "abstain": 80,
+        "class": 284,
+        "other": 148
+      },
+      "total": {
+        "correct": 284,
+        "equal": 16,
+        "missing": 64,
+        "opposite": 148
+      }
+    },
+    "role_pairs": {
+      "both_role_and_remaining_strict": 0,
+      "both_strict": 16,
+      "pairs": 256
+    }
+  },
+  "phased": {
+    "horizon_pairs": {
+      "both_role_and_remaining_strict": 4,
+      "both_strict": 8,
+      "pairs": 256
+    },
+    "opening": {
+      "by_category": {
+        "home": {
+          "correct": 104,
+          "equal": 52,
+          "missing": 0,
+          "opposite": 100
+        },
+        "job": {
+          "correct": 100,
+          "equal": 28,
+          "missing": 0,
+          "opposite": 128
+        }
+      },
+      "by_family": {
+        "archive": {
+          "correct": 24,
+          "equal": 16,
+          "missing": 0,
+          "opposite": 24
+        },
+        "boxes": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "directory": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "introduction": {
+          "correct": 24,
+          "equal": 16,
+          "missing": 0,
+          "opposite": 24
+        },
+        "leaves": {
+          "correct": 28,
+          "equal": 8,
+          "missing": 0,
+          "opposite": 28
+        },
+        "radio": {
+          "correct": 0,
+          "equal": 40,
+          "missing": 0,
+          "opposite": 24
+        },
+        "reading": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "wall": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        }
+      },
+      "deterministic": {
+        "abstain": 80,
+        "class": 204,
+        "other": 228
+      },
+      "total": {
+        "correct": 204,
+        "equal": 80,
+        "missing": 0,
+        "opposite": 228
+      }
+    },
+    "remaining": {
+      "by_category": {
+        "copy": {
+          "correct": 184,
+          "equal": 0,
+          "missing": 32,
+          "opposite": 40
+        },
+        "yield": {
+          "correct": 16,
+          "equal": 72,
+          "missing": 32,
+          "opposite": 136
+        }
+      },
+      "by_family": {
+        "archive": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "boxes": {
+          "correct": 40,
+          "equal": 24,
+          "missing": 0,
+          "opposite": 0
+        },
+        "directory": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        },
+        "introduction": {
+          "correct": 32,
+          "equal": 32,
+          "missing": 0,
+          "opposite": 0
+        },
+        "leaves": {
+          "correct": 0,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 64
+        },
+        "radio": {
+          "correct": 0,
+          "equal": 0,
+          "missing": 64,
+          "opposite": 0
+        },
+        "reading": {
+          "correct": 32,
+          "equal": 16,
+          "missing": 0,
+          "opposite": 16
+        },
+        "wall": {
+          "correct": 32,
+          "equal": 0,
+          "missing": 0,
+          "opposite": 32
+        }
+      },
+      "deterministic": {
+        "abstain": 136,
+        "class": 200,
+        "other": 176
+      },
+      "total": {
+        "correct": 200,
+        "equal": 72,
+        "missing": 64,
+        "opposite": 176
+      }
+    },
+    "role_pairs": {
+      "both_role_and_remaining_strict": 0,
+      "both_strict": 0,
+      "pairs": 256
+    }
+  },
+  "actual": [
+    {
+      "mode": "phased",
+      "counts": {
+        "actual_first_source_correct": 230,
+        "actual_labelled_third_period": 220,
+        "classified_first": 432,
+        "correct_first_choice": 204,
+        "exact_through_eos": 136,
+        "release_correct_after_actual_first_and_third": 96,
+        "release_reached": 408,
+        "release_selected": 352,
+        "rows": 512,
+        "steps": 16485
+      }
+    },
+    {
+      "mode": "whole",
+      "counts": {
+        "actual_first_source_correct": 214,
+        "actual_labelled_third_period": 192,
+        "classified_first": 482,
+        "correct_first_choice": 209,
+        "exact_through_eos": 124,
+        "release_correct_after_actual_first_and_third": 108,
+        "release_reached": 424,
+        "release_selected": 416,
+        "rows": 512,
+        "steps": 15491
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "arm": "legacy",
+      "bytes": 120791830,
+      "reader_sha256": "eb778f68f6929e5cd63ed21faff0fc731514718e6c3594f248709f66202557f9",
+      "sha256": "455171569986e5a5271244b68bc548b765638ab1b9d10a59870255b5e6e5ae8e",
+      "source_rows": 376
+    },
+    {
+      "arm": "legacy-admit",
+      "bytes": 120791830,
+      "reader_sha256": "5b35190f8d62fbcbb05f7b755a0e4ee8c9e5e2c08c5fe4978ac20e1b3b67a614",
+      "sha256": "b3c1f532feb39f7eacd6dd34c970ec81a4d5cc86be39e92b30dc6608a42f753b",
+      "source_rows": 376
+    }
+  ],
+  "training_elapsed_us": 9649089
+}

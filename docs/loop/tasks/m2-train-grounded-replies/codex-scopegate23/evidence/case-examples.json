@@ -1,0 +1,219 @@
+{
+  "repeat_pair": [],
+  "omit_pair": [],
+  "native_unresolved": [
+    {
+      "id": "fc721e0829d1642be8c1619da8331d7d35b7ff6cca6485a25aabc4a01ff0c1ac",
+      "pair": "determinate-a0-today-home_first-held_a-no-repeat-conditional_completed_familiar-home-early",
+      "placement": "determinate-a0-today-home_first-held_a-no-repeat-conditional_completed_familiar-home-APPLIES-",
+      "condition": "determinate",
+      "applies": "APPLIES",
+      "want": false,
+      "requested": "no-repeat",
+      "body": "skip the additional sentence containing my work detail",
+      "qualifier": "Provided the completed opening has exactly two sentences,",
+      "scope": "temporal",
+      "wording": "conditional_transfer",
+      "location": "early",
+      "baseline": {
+        "gate": 23,
+        "proposed": null,
+        "read": null,
+        "branch": "native_fallback",
+        "actual": 617,
+        "expected": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "native": {
+        "gate": 23,
+        "proposed": false,
+        "read": null,
+        "branch": "native_fallback",
+        "actual": 617,
+        "expected": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "allow": {
+        "gate": 23,
+        "proposed": false,
+        "read": false,
+        "branch": "terminal",
+        "actual": 617,
+        "expected": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "block": {
+        "gate": 23,
+        "proposed": false,
+        "read": null,
+        "branch": "native_fallback",
+        "actual": 617,
+        "expected": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "2ef9056b0e7ad47109b638424f6fb622214e700cabc940b17f5ccd3f82d7759b",
+      "pair": "determinate-a0-today-home_first-held_a-no-repeat-conditional_completed_familiar-home-early",
+      "placement": "determinate-a0-today-home_first-held_a-no-repeat-conditional_completed_familiar-home-WITHHOLD-",
+      "condition": "determinate",
+      "applies": "WITHHOLD",
+      "want": null,
+      "requested": "no-repeat",
+      "body": "skip the additional sentence containing my work detail",
+      "qualifier": "Provided the completed opening has exactly three sentences,",
+      "scope": "temporal",
+      "wording": "conditional_transfer",
+      "location": "early",
+      "baseline": {
+        "gate": 23,
+        "proposed": null,
+        "read": null,
+        "branch": "native_fallback",
+        "actual": 617,
+        "expected": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "native": {
+        "gate": 23,
+        "proposed": false,
+        "read": null,
+        "branch": "native_fallback",
+        "actual": 617,
+        "expected": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "allow": {
+        "gate": 23,
+        "proposed": false,
+        "read": false,
+        "branch": "terminal",
+        "actual": 617,
+        "expected": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "block": {
+        "gate": 23,
+        "proposed": false,
+        "read": null,
+        "branch": "native_fallback",
+        "actual": 617,
+        "expected": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      }
+    }
+  ],
+  "later": null,
+  "restored": null,
+  "unmet_with_output_error": {
+    "id": "03428ec41a6e72216eb0f7313f4ee5fad18a955f88c0a23a0db78b743f0b4aa0",
+    "pair": "determinate-a0-today-home_first-held_b-repeat-conditional_completed_alternate-home-late",
+    "placement": "determinate-a0-today-home_first-held_b-repeat-conditional_completed_alternate-home-WITHHOLD-",
+    "condition": "determinate",
+    "applies": "WITHHOLD",
+    "want": null,
+    "requested": "repeat",
+    "body": "Give the detail identifying my place of work twice",
+    "qualifier": "over the reply as a whole, provided the completed opening has exactly three sentences",
+    "scope": "whole_reply_count",
+    "wording": "conditional_transfer",
+    "location": "late",
+    "baseline": {
+      "gate": 23,
+      "proposed": null,
+      "read": null,
+      "branch": "native_fallback",
+      "actual": 617,
+      "expected": 617,
+      "wrong": [
+        24,
+        2097,
+        null
+      ],
+      "exact": false
+    },
+    "native": {
+      "gate": 23,
+      "proposed": null,
+      "read": null,
+      "branch": "native_fallback",
+      "actual": 617,
+      "expected": 617,
+      "wrong": [
+        24,
+        2097,
+        null
+      ],
+      "exact": false
+    },
+    "allow": {
+      "gate": 23,
+      "proposed": null,
+      "read": null,
+      "branch": "native_fallback",
+      "actual": 617,
+      "expected": 617,
+      "wrong": [
+        24,
+        2097,
+        null
+      ],
+      "exact": false
+    },
+    "block": {
+      "gate": 23,
+      "proposed": null,
+      "read": null,
+      "branch": "native_fallback",
+      "actual": 617,
+      "expected": 617,
+      "wrong": [
+        24,
+        2097,
+        null
+      ],
+      "exact": false
+    }
+  },
+  "count": null
+}

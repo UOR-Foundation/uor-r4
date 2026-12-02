@@ -1,0 +1,132 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -74,8 +74,8 @@
+ pub use fourth_home::FourthHomePolicy;
+ #[path = "form_order.rs"]
+ mod form_order;
+-use form_order::FormOrder;
+ pub use form_order::FormOrderMode;
++use form_order::{FormOrder, PointerBinding};
+ #[path = "job_carry.rs"]
+ mod job_carry;
+ pub use job_carry::CarryPolicy;
+@@ -677,6 +677,7 @@
+     start: usize,
+     cursor: Option<usize>,
+     stand: &'a Stand,
++    pointer_role: Option<PointerBinding>,
+ }
+ 
+ /// How a pointer picks the stand it reads from.
+@@ -880,6 +881,11 @@
+                     by: self,
+                 })
+             }
++            Entry::Pointer { .. }
++                if at.pointer_role.is_some_and(|binding| binding.matches(self)) =>
++            {
++                at.pointer_role?.resolve(at)?
++            }
+             Entry::Pointer {
+                 back,
+                 ahead,
+@@ -1464,6 +1470,7 @@
+             start,
+             cursor,
+             stand,
++            pointer_role: None,
+         }
+     }
+     /// The held answer at a place, the index of the form it came from and
+@@ -1515,7 +1522,7 @@
+                     .and_then(|probe| probe.row(&key))
+                     .or_else(|| self.rows.get(&key))
+             };
+-            let mut found: Option<(Named, usize, Standing, Option<HeldRow>)> = None;
++            let mut found: Option<(Named, usize, Standing, Option<HeldRow>, Place)> = None;
+             for (index, &form) in forms.iter().enumerate() {
+                 let stored = row_of(form);
+                 let key = HeldKey {
+@@ -1524,9 +1531,13 @@
+                     tail,
+                     empty,
+                 };
+-                let replacement = form_order
++                let (replacement, pointer_role) = form_order
+                     .as_deref_mut()
+-                    .and_then(|order| order.row(key, tier, stored, at));
++                    .map_or((None, None), |order| order.row(key, tier, stored, at));
++                let at = &Place {
++                    pointer_role,
++                    ..*at
++                };
+                 let row = replacement.as_ref().or(stored);
+                 let screened = lookup.as_deref_mut().and_then(|lookup| {
+                     lookup.attempt(
+@@ -1555,15 +1566,15 @@
+                     named.source = row.source_of(at, named.token, 1);
+                 }
+                 if !reads.across {
+-                    found = Some((named, index, standing, replacement));
++                    found = Some((named, index, standing, replacement, *at));
+                     break;
+                 }
+                 // The earlier, more specific form keeps a tie.
+-                if found.is_none_or(|(_, _, held, _)| standing.beats(held)) {
+-                    found = Some((named, index, standing, replacement));
++                if found.is_none_or(|(_, _, held, _, _)| standing.beats(held)) {
++                    found = Some((named, index, standing, replacement, *at));
+                 }
+             }
+-            let (mut named, index, _, replacement) = found?;
++            let (mut named, index, _, replacement, winner_at) = found?;
+             if named.source.is_some() {
+                 if let Some(retry_trace) = retry_trace
+                     .as_deref_mut()
+@@ -1579,7 +1590,7 @@
+                         };
+                         let least = if reads.explain { 1 } else { ROW_RIGHT };
+                         retry_trace.witness(ReadWitness::from_row(
+-                            at,
++                            &winner_at,
+                             key,
+                             index,
+                             row,
+@@ -1598,6 +1609,11 @@
+                     } else {
+                         row_of(form)
+                     };
++                    let at = if form == forms[winner_index] {
++                        &winner_at
++                    } else {
++                        at
++                    };
+                     if let Some(lookup) = lookup.as_deref_mut() {
+                         lookup.attempt(
+                             tier,
+@@ -2247,11 +2263,13 @@
+             let (retry, order) = diagnostic.as_deref_mut().map_or((None, None), |trace| {
+                 let order = decision
+                     .filter(|decision| {
+-                        carry_query.is_some() && trace.form_order_boundary(decision.index)
++                        carry_query.is_some()
++                            && active_forms == [post_home::JOB_FORM]
++                            && trace.form_order_boundary(decision.index)
+                     })
+                     .and_then(|decision| {
+                         let order = trace.form_order.as_mut()?;
+-                        order.begin(decision);
++                        order.begin(decision, &at, self.eos);
+                         Some(order)
+                     });
+                 (Some(&mut trace.retry), order)
+--- a/crates/uor-r4-discrete/src/assistant_next.rs
++++ b/crates/uor-r4-discrete/src/assistant_next.rs
+@@ -237,6 +237,7 @@
+             start: prompt.len(),
+             cursor: decision.lookup_cursor,
+             stand: &Stand::default(),
++            pointer_role: None,
+         };
+         let post_job = serde_json::json!({
+             "index":OPENER_INDEX,"key_swap":{"status":"known"},

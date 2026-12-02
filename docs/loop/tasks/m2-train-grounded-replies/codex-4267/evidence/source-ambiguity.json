@@ -1,0 +1,73 @@
+{
+  "rows": 1024,
+  "unavailable": 96,
+  "unavailable_by_family": {
+    "radio": 96
+  },
+  "unavailable_by_admission": {
+    "defer": 32,
+    "take": 64
+  },
+  "unavailable_by_kind": {
+    "contrast-positive": 32,
+    "negated": 16,
+    "ordinary": 32,
+    "quoted": 16
+  },
+  "example": {
+    "id": "22e27c1a8ea0f677b282851a05617280a5d096a124b4c298b7b359a80ee1f50f",
+    "family": "radio",
+    "admission": "take",
+    "kind": "ordinary",
+    "order": 0,
+    "prompt": "My current job is orange pencil grader. I currently live in orange willow basin. For air, start by saying what my job is, follow it with where I live and circle back to my work. Speak in separate sentences. Sign off immediately after that.",
+    "check": [
+      {
+        "role": "job",
+        "expected": [
+          37,
+          42
+        ],
+        "hits": [
+          {
+            "source": 37,
+            "period": 42,
+            "signature": [
+              1541,
+              435
+            ]
+          },
+          {
+            "source": 69,
+            "period": 82,
+            "signature": [
+              1541,
+              435
+            ]
+          }
+        ],
+        "resolved": false
+      },
+      {
+        "role": "home",
+        "expected": [
+          51,
+          57
+        ],
+        "hits": [
+          {
+            "source": 51,
+            "period": 57,
+            "signature": [
+              2097,
+              315
+            ]
+          }
+        ],
+        "resolved": true
+      }
+    ],
+    "both_resolve": false
+  },
+  "full_sha256": "eeb093d20c184fd0512416481152520cd5c4272757347e2293b1e2615243cea8"
+}

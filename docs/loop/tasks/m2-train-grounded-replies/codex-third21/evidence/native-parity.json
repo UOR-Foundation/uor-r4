@@ -1,0 +1,48 @@
+{
+  "count": 128,
+  "unreached_invariant": 64,
+  "reached": {
+    "n": 64,
+    "verified_prefix_steps": 1488,
+    "changes": [
+      {
+        "v": [
+          [
+            1,
+            null
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "n": 12
+      },
+      {
+        "v": [
+          [
+            617,
+            null
+          ],
+          [
+            617,
+            null
+          ]
+        ],
+        "n": 52
+      }
+    ],
+    "if_same_emission": [
+      {
+        "v": true,
+        "n": 64
+      }
+    ],
+    "retained": [
+      {
+        "v": true,
+        "n": 64
+      }
+    ]
+  }
+}

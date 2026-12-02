@@ -1,0 +1,195 @@
+{
+  "passes": 320,
+  "comparisons": [
+    {
+      "ending": "job",
+      "empty_read": false,
+      "count": 64,
+      "isolated": 64,
+      "same_active": 64,
+      "same_history": 0,
+      "next_read_pair": [
+        {
+          "value": [
+            {
+              "tier": "own",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            {
+              "tier": "shared",
+              "entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "form": 1223
+            }
+          ],
+          "n": 64
+        }
+      ],
+      "user_followed_assistant_through_period": 0
+    },
+    {
+      "ending": "now",
+      "empty_read": false,
+      "count": 64,
+      "isolated": 64,
+      "same_active": 64,
+      "same_history": 0,
+      "next_read_pair": [
+        {
+          "value": [
+            {
+              "tier": "own",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            {
+              "tier": "shared",
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            }
+          ],
+          "n": 64
+        }
+      ],
+      "user_followed_assistant_through_period": 64
+    },
+    {
+      "ending": "now",
+      "empty_read": true,
+      "count": 64,
+      "isolated": 64,
+      "same_active": 64,
+      "same_history": 0,
+      "next_read_pair": [
+        {
+          "value": [
+            {
+              "tier": "own",
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "form": 1223
+            },
+            {
+              "tier": "shared",
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            }
+          ],
+          "n": 64
+        }
+      ],
+      "user_followed_assistant_through_period": 64
+    },
+    {
+      "ending": "present",
+      "empty_read": false,
+      "count": 64,
+      "isolated": 64,
+      "same_active": 64,
+      "same_history": 0,
+      "next_read_pair": [
+        {
+          "value": [
+            {
+              "tier": "own",
+              "entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            {
+              "tier": "shared",
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            }
+          ],
+          "n": 64
+        }
+      ],
+      "user_followed_assistant_through_period": 64
+    },
+    {
+      "ending": "present",
+      "empty_read": true,
+      "count": 64,
+      "isolated": 64,
+      "same_active": 64,
+      "same_history": 0,
+      "next_read_pair": [
+        {
+          "value": [
+            {
+              "tier": "own",
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "form": 1223
+            },
+            {
+              "tier": "shared",
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            }
+          ],
+          "n": 64
+        }
+      ],
+      "user_followed_assistant_through_period": 64
+    }
+  ]
+}

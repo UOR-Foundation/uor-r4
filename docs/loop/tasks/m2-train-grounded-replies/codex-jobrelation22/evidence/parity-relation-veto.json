@@ -1,0 +1,79 @@
+[
+  {
+    "order": "home_first",
+    "baseline_eligible": false,
+    "rows": 48,
+    "step_tape_and_retry": [
+      {
+        "value": true,
+        "n": 48
+      }
+    ],
+    "returned_text": [
+      {
+        "value": true,
+        "n": 48
+      }
+    ],
+    "first_changed_step": [
+      {
+        "value": null,
+        "n": 48
+      }
+    ]
+  },
+  {
+    "order": "home_first",
+    "baseline_eligible": true,
+    "rows": 112,
+    "step_tape_and_retry": [
+      {
+        "value": false,
+        "n": 112
+      }
+    ],
+    "returned_text": [
+      {
+        "value": false,
+        "n": 112
+      }
+    ],
+    "first_changed_step": [
+      {
+        "value": 9,
+        "n": 76
+      },
+      {
+        "value": 10,
+        "n": 20
+      },
+      {
+        "value": 11,
+        "n": 16
+      }
+    ]
+  },
+  {
+    "order": "job_first",
+    "baseline_eligible": false,
+    "rows": 160,
+    "step_tape_and_retry": [
+      {
+        "value": true,
+        "n": 160
+      }
+    ],
+    "returned_text": [
+      {
+        "value": true,
+        "n": 160
+      }
+    ],
+    "first_changed_step": [
+      {
+        "value": null,
+        "n": 160
+      }
+    ]
+  }
+]

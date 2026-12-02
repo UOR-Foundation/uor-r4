@@ -1,0 +1,833 @@
+{
+  "overall": {
+    "rows": 128,
+    "first_exact": 128,
+    "returned_exact": 128,
+    "retries": 32,
+    "first_eos": 128,
+    "returned_eos": 128,
+    "first_steps": 3344,
+    "second_steps": 836,
+    "total_steps": 4180,
+    "exact_discard": 32,
+    "inexact_retained": 0,
+    "rescues": 0,
+    "later_event_rows": 64,
+    "later_unresolved_rows": 0,
+    "wrong_first": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ],
+    "wrong_return": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ]
+  },
+  "reached": {
+    "rows": 32,
+    "first_exact": 32,
+    "returned_exact": 32,
+    "retries": 32,
+    "first_eos": 32,
+    "returned_eos": 32,
+    "first_steps": 836,
+    "second_steps": 836,
+    "total_steps": 1672,
+    "exact_discard": 32,
+    "inexact_retained": 0,
+    "rescues": 0,
+    "later_event_rows": 16,
+    "later_unresolved_rows": 0,
+    "wrong_first": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "wrong_return": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ]
+  },
+  "unreached": {
+    "rows": 96,
+    "first_exact": 96,
+    "returned_exact": 96,
+    "retries": 0,
+    "first_eos": 96,
+    "returned_eos": 96,
+    "first_steps": 2508,
+    "second_steps": 0,
+    "total_steps": 2508,
+    "exact_discard": 0,
+    "inexact_retained": 0,
+    "rescues": 0,
+    "later_event_rows": 48,
+    "later_unresolved_rows": 0,
+    "wrong_first": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "wrong_return": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ]
+  },
+  "by_boundary": [
+    {
+      "expected": " You",
+      "counts": {
+        "rows": 8,
+        "first_exact": 8,
+        "returned_exact": 8,
+        "retries": 8,
+        "first_eos": 8,
+        "returned_eos": 8,
+        "first_steps": 208,
+        "second_steps": 208,
+        "total_steps": 416,
+        "exact_discard": 8,
+        "inexact_retained": 0,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ]
+      }
+    },
+    {
+      "expected": " Your",
+      "counts": {
+        "rows": 16,
+        "first_exact": 16,
+        "returned_exact": 16,
+        "retries": 16,
+        "first_eos": 16,
+        "returned_eos": 16,
+        "first_steps": 486,
+        "second_steps": 486,
+        "total_steps": 972,
+        "exact_discard": 16,
+        "inexact_retained": 0,
+        "rescues": 0,
+        "later_event_rows": 16,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "expected": "<EOS>",
+      "counts": {
+        "rows": 8,
+        "first_exact": 8,
+        "returned_exact": 8,
+        "retries": 8,
+        "first_eos": 8,
+        "returned_eos": 8,
+        "first_steps": 142,
+        "second_steps": 142,
+        "total_steps": 284,
+        "exact_discard": 8,
+        "inexact_retained": 0,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ]
+      }
+    }
+  ],
+  "by_instruction": [
+    {
+      "terminal": "home",
+      "owed": false,
+      "counts": {
+        "rows": 8,
+        "first_exact": 8,
+        "returned_exact": 8,
+        "retries": 8,
+        "first_eos": 8,
+        "returned_eos": 8,
+        "first_steps": 208,
+        "second_steps": 208,
+        "total_steps": 416,
+        "exact_discard": 8,
+        "inexact_retained": 0,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ]
+      }
+    },
+    {
+      "terminal": "home",
+      "owed": true,
+      "counts": {
+        "rows": 8,
+        "first_exact": 8,
+        "returned_exact": 8,
+        "retries": 8,
+        "first_eos": 8,
+        "returned_eos": 8,
+        "first_steps": 276,
+        "second_steps": 276,
+        "total_steps": 552,
+        "exact_discard": 8,
+        "inexact_retained": 0,
+        "rescues": 0,
+        "later_event_rows": 8,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ]
+      }
+    },
+    {
+      "terminal": "stop",
+      "owed": false,
+      "counts": {
+        "rows": 8,
+        "first_exact": 8,
+        "returned_exact": 8,
+        "retries": 8,
+        "first_eos": 8,
+        "returned_eos": 8,
+        "first_steps": 142,
+        "second_steps": 142,
+        "total_steps": 284,
+        "exact_discard": 8,
+        "inexact_retained": 0,
+        "rescues": 0,
+        "later_event_rows": 0,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ]
+      }
+    },
+    {
+      "terminal": "stop",
+      "owed": true,
+      "counts": {
+        "rows": 8,
+        "first_exact": 8,
+        "returned_exact": 8,
+        "retries": 8,
+        "first_eos": 8,
+        "returned_eos": 8,
+        "first_steps": 210,
+        "second_steps": 210,
+        "total_steps": 420,
+        "exact_discard": 8,
+        "inexact_retained": 0,
+        "rescues": 0,
+        "later_event_rows": 8,
+        "later_unresolved_rows": 0,
+        "wrong_first": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "wrong_return": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": {
+    "n": 64,
+    "first_exact": 64,
+    "returned_exact": 64
+  },
+  "target_events": {
+    "retry_reasons": [
+      {
+        "value": [
+          [
+            [
+              1,
+              2,
+              1223
+            ],
+            [
+              2,
+              2,
+              33
+            ],
+            [
+              3,
+              2,
+              9
+            ]
+          ],
+          [],
+          true
+        ],
+        "n": 32
+      }
+    ],
+    "emissions": [
+      {
+        "value": [
+          " You",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          " Your",
+          " Your"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "<EOS>",
+          "<EOS>"
+        ],
+        "n": 8
+      }
+    ],
+    "clean_sources": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "offered_sources": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "next_cursor": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "terminal": [
+      {
+        "value": "eos",
+        "n": 32
+      }
+    ],
+    "exhaust_dist": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "later_events": [
+      {
+        "value": [],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            18,
+            1223,
+            "is_alternative"
+          ],
+          [
+            19,
+            1223,
+            "entry_alternative"
+          ],
+          [
+            20,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            21,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            22,
+            1223,
+            "advance_alternative"
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            18,
+            1223,
+            "is_alternative"
+          ],
+          [
+            19,
+            1223,
+            "entry_alternative"
+          ],
+          [
+            20,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            21,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            22,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            23,
+            1223,
+            "advance_alternative"
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            18,
+            1223,
+            "is_alternative"
+          ],
+          [
+            19,
+            1223,
+            "entry_alternative"
+          ],
+          [
+            20,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            21,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            22,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            23,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            24,
+            1223,
+            "advance_alternative"
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            21,
+            1223,
+            "is_alternative"
+          ],
+          [
+            22,
+            1223,
+            "entry_alternative"
+          ],
+          [
+            23,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            24,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            25,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            26,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            27,
+            1223,
+            "advance_alternative"
+          ],
+          [
+            28,
+            1223,
+            "advance_alternative"
+          ]
+        ],
+        "n": 4
+      }
+    ],
+    "gates": [
+      {
+        "value": [
+          null,
+          []
+        ],
+        "n": 32
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "1ca4fa284f3d8ee4b47bac901e5f789d5b460790c884de4912d800432d628f4b",
+      "target": true,
+      "applied": false,
+      "exact": true,
+      "ret": true,
+      "retry": true,
+      "steps": [
+        25,
+        25
+      ],
+      "eos": true,
+      "returned_eos": true,
+      "first_wrong": null,
+      "returned_wrong": null,
+      "terminal": "home",
+      "owed": false,
+      "pair": "0:1:question:1",
+      "fact": 0,
+      "question": 1,
+      "boundary": 16,
+      "expected": " You",
+      "emitted": " You",
+      "clean_source": null,
+      "source": null,
+      "job": 11,
+      "period_source": 73,
+      "source_diff": null,
+      "following_cursor": null,
+      "end_offset": 25,
+      "exhaustion": null,
+      "source_control": true,
+      "prefix_ok": true,
+      "clean_scope": true,
+      "receipt_scope": true,
+      "fallback": true,
+      "later_events": [],
+      "unresolved": [
+        [
+          1,
+          2,
+          1223
+        ],
+        [
+          2,
+          2,
+          33
+        ],
+        [
+          3,
+          2,
+          9
+        ]
+      ],
+      "later": [],
+      "remaining_before": [
+        [
+          1,
+          2,
+          1223
+        ],
+        [
+          2,
+          2,
+          33
+        ],
+        [
+          3,
+          2,
+          9
+        ]
+      ],
+      "end": "eos",
+      "gate": null,
+      "cleared": []
+    },
+    {
+      "id": "327dd6f999ea2963742d1937caf1bf98e44f658d668c6f8f824c3511335c3ab7",
+      "target": true,
+      "applied": false,
+      "exact": true,
+      "ret": true,
+      "retry": true,
+      "steps": [
+        30,
+        30
+      ],
+      "eos": true,
+      "returned_eos": true,
+      "first_wrong": null,
+      "returned_wrong": null,
+      "terminal": "stop",
+      "owed": true,
+      "pair": "1:1:negation:0",
+      "fact": 1,
+      "question": 1,
+      "boundary": 19,
+      "expected": " Your",
+      "emitted": " Your",
+      "clean_source": null,
+      "source": null,
+      "job": 11,
+      "period_source": 76,
+      "source_diff": null,
+      "following_cursor": null,
+      "end_offset": 30,
+      "exhaustion": null,
+      "source_control": true,
+      "prefix_ok": true,
+      "clean_scope": true,
+      "receipt_scope": true,
+      "fallback": true,
+      "later_events": [
+        [
+          21,
+          1223,
+          "is_alternative"
+        ],
+        [
+          22,
+          1223,
+          "entry_alternative"
+        ],
+        [
+          23,
+          1223,
+          "advance_alternative"
+        ],
+        [
+          24,
+          1223,
+          "advance_alternative"
+        ],
+        [
+          25,
+          1223,
+          "advance_alternative"
+        ],
+        [
+          26,
+          1223,
+          "advance_alternative"
+        ],
+        [
+          27,
+          1223,
+          "advance_alternative"
+        ],
+        [
+          28,
+          1223,
+          "advance_alternative"
+        ]
+      ],
+      "unresolved": [
+        [
+          1,
+          2,
+          1223
+        ],
+        [
+          2,
+          2,
+          33
+        ],
+        [
+          3,
+          2,
+          9
+        ]
+      ],
+      "later": [],
+      "remaining_before": [
+        [
+          1,
+          2,
+          1223
+        ],
+        [
+          2,
+          2,
+          33
+        ],
+        [
+          3,
+          2,
+          9
+        ]
+      ],
+      "end": "eos",
+      "gate": null,
+      "cleared": []
+    },
+    {
+      "id": "0406cd0ac02230ec5bbb4f48f7b2b74944b3e86226c67279f8376766e1ac6ef6",
+      "target": true,
+      "applied": false,
+      "exact": true,
+      "ret": true,
+      "retry": true,
+      "steps": [
+        20,
+        20
+      ],
+      "eos": true,
+      "returned_eos": true,
+      "first_wrong": null,
+      "returned_wrong": null,
+      "terminal": "stop",
+      "owed": false,
+      "pair": "1:1:question:1",
+      "fact": 1,
+      "question": 1,
+      "boundary": 19,
+      "expected": "<EOS>",
+      "emitted": "<EOS>",
+      "clean_source": null,
+      "source": null,
+      "job": 11,
+      "period_source": 76,
+      "source_diff": null,
+      "following_cursor": null,
+      "end_offset": 20,
+      "exhaustion": null,
+      "source_control": true,
+      "prefix_ok": true,
+      "clean_scope": true,
+      "receipt_scope": true,
+      "fallback": true,
+      "later_events": [],
+      "unresolved": [
+        [
+          1,
+          2,
+          1223
+        ],
+        [
+          2,
+          2,
+          33
+        ],
+        [
+          3,
+          2,
+          9
+        ]
+      ],
+      "later": [],
+      "remaining_before": [
+        [
+          1,
+          2,
+          1223
+        ],
+        [
+          2,
+          2,
+          33
+        ],
+        [
+          3,
+          2,
+          9
+        ]
+      ],
+      "end": "eos",
+      "gate": null,
+      "cleared": []
+    }
+  ]
+}

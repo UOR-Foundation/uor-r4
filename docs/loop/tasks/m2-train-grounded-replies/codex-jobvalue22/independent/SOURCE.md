@@ -1,0 +1,7 @@
+# Independent value-address and reply audit
+
+The audit reads all eight sealed result files and checks the captured references, source spans and writer packet. It compares the unchanged #4160 successor against native by full JSON equality after removing only the added per-pass value observation. It compares all available paired raw steps before the intervention, including the supplied assistant `is` step and every corresponding pass before a missing target.
+
+The original user job address comes from independently tokenizing the first user turn. The captured prompt must reproduce that prefix through the original job period. The live assistant alternative uses the address three tokens into the newly generated reply. The audit checks emitted source addresses against each live tape prefix and records address roles separately for incoming cursor, lookup cursor, stock proposal and emitted read. Historical assistant and second-turn home addresses are reported separately from the original user job.
+
+Each pass records the first wrong or omitted token, the raw value step, the next lookup, the first unresolved miss, and terminal outcome. Counts use the independently sealed reference through EOS. They include both fixed states, intent-matched and crossed states, first and retained passes, and matched stop/continue pairs. Causal rows group the first-pass behavior and retain a concrete address and offset example per group.

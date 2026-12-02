@@ -1,0 +1,193 @@
+{
+  "rows": 18,
+  "authentic": 13,
+  "wrong_refused": 13,
+  "exhausted": 2,
+  "native_live": 11,
+  "boundaries": [
+    {
+      "boundary": "pair_release",
+      "count": 9
+    },
+    {
+      "boundary": "repeated_job_release",
+      "count": 4
+    }
+  ],
+  "extra_you": {
+    "id": "001a772c0bededa5f3bfe095753cd01c765adeef2038619af85bd2a6f1a8494b",
+    "index": 27,
+    "retained": true
+  },
+  "events": [
+    {
+      "id": "054deaa0c2a1450a41c660b44747b08f213538e82478ec3bfbfbef9ec7518001",
+      "phase": 0,
+      "boundary": "pair_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "eos",
+      "auth_terminal": "eos",
+      "assistant_start": 26,
+      "source": 27,
+      "wrong_source": 155
+    },
+    {
+      "id": "3a22254359fe89fd9b39e138d9d3ba8e8930eb2bc0e1f2cfa34c58327f69c54f",
+      "phase": 0,
+      "boundary": "pair_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "cap",
+      "auth_terminal": "cap",
+      "assistant_start": 26,
+      "source": 27,
+      "wrong_source": 152
+    },
+    {
+      "id": "4320358276aa96c401fc64df93d07847dff90accfd36a485568d303d673f68ea",
+      "phase": 1,
+      "boundary": "pair_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "eos",
+      "auth_terminal": "eos",
+      "assistant_start": 23,
+      "source": 24,
+      "wrong_source": 139
+    },
+    {
+      "id": "4d6c5fc9329002e59ab6e69fbf6eb8a484f2d878912236162a6bc687c6dbb5c8",
+      "phase": 0,
+      "boundary": "pair_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "cap",
+      "auth_terminal": "cap",
+      "assistant_start": 26,
+      "source": 27,
+      "wrong_source": 153
+    },
+    {
+      "id": "5d2b1c7eb8bd0e0da32081557743bf23bff58cf3011ea57c889f89191bf3caae",
+      "phase": 1,
+      "boundary": "pair_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "cap",
+      "auth_terminal": "cap",
+      "assistant_start": 23,
+      "source": 24,
+      "wrong_source": 141
+    },
+    {
+      "id": "74e20fe27b664daf02f18878e77cc1e339fe12bef520556f1e707168443fea92",
+      "phase": 1,
+      "boundary": "repeated_job_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "eos",
+      "auth_terminal": "eos",
+      "assistant_start": 23,
+      "source": 24,
+      "wrong_source": 136
+    },
+    {
+      "id": "87c03c6b7aca7b29c6a5a47d8b86d2792970d9a800eee149d2985f8e45215ffc",
+      "phase": 0,
+      "boundary": "repeated_job_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "eos",
+      "auth_terminal": "eos",
+      "assistant_start": 26,
+      "source": 27,
+      "wrong_source": 153
+    },
+    {
+      "id": "bb3cd56de4b6ff34dc98af18899ab4427dd22ed04f4c9649037f23f47e3fa16d",
+      "phase": 1,
+      "boundary": "pair_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "cap",
+      "auth_terminal": "cap",
+      "assistant_start": 23,
+      "source": 24,
+      "wrong_source": 139
+    },
+    {
+      "id": "bound-held-false",
+      "phase": 0,
+      "boundary": "pair_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "cap",
+      "auth_terminal": "cap",
+      "assistant_start": 25,
+      "source": 26,
+      "wrong_source": 131
+    },
+    {
+      "id": "001a772c0bededa5f3bfe095753cd01c765adeef2038619af85bd2a6f1a8494b",
+      "phase": 1,
+      "boundary": "pair_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "cap",
+      "auth_terminal": "cap",
+      "assistant_start": 23,
+      "source": 24,
+      "wrong_source": 150
+    },
+    {
+      "id": "0089b047975a5d9a69cd740853fedf4b1369d37a44756d384e02f01f3ad4ab0d",
+      "phase": 0,
+      "boundary": "pair_release",
+      "exhausted": true,
+      "native_token": null,
+      "next_token": 315,
+      "prior_terminal": "exhausted",
+      "auth_terminal": "eos",
+      "assistant_start": 23,
+      "source": 24,
+      "wrong_source": 149
+    },
+    {
+      "id": "0162d04ddce237663ff2f1d147c24bfbd7780e22f3f59f4b119f254725f96035",
+      "phase": 0,
+      "boundary": "repeated_job_release",
+      "exhausted": true,
+      "native_token": null,
+      "next_token": 315,
+      "prior_terminal": "exhausted",
+      "auth_terminal": "eos",
+      "assistant_start": 24,
+      "source": 25,
+      "wrong_source": 154
+    },
+    {
+      "id": "018153e156347f3b0196cc6e08ea55997bcb8bae91c7901428d5216986cd2696",
+      "phase": 0,
+      "boundary": "repeated_job_release",
+      "exhausted": false,
+      "native_token": 2097,
+      "next_token": 315,
+      "prior_terminal": "eos",
+      "auth_terminal": "eos",
+      "assistant_start": 23,
+      "source": 24,
+      "wrong_source": 161
+    }
+  ]
+}

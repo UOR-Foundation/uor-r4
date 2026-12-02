@@ -1,0 +1,9 @@
+{
+  "rows": 128,
+  "exact_through_eos": 0,
+  "eos": 88,
+  "cap": 40,
+  "authentic_history_blocks": 4,
+  "distinct_first_assistant": 1,
+  "longest_prompt": 160
+}

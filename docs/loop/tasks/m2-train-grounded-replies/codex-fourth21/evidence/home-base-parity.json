@@ -1,0 +1,9 @@
+{
+  "rows": 128,
+  "prefix_steps": 4010,
+  "fully_locked": 128,
+  "opened": 64,
+  "changed_first_ids": 0,
+  "changed_returned": 0,
+  "changed_retry": 0
+}

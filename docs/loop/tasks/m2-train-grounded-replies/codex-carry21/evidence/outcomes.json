@@ -1,0 +1,5391 @@
+{
+  "total": 192,
+  "triplets": 64,
+  "arms": {
+    "baseline": {
+      "intents": {
+        "away": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after home",
+              "n": 32
+            },
+            {
+              "v": "after job",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [
+            {
+              "v": 0,
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "v": [
+                "after home",
+                " Your",
+                " What",
+                15
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after home",
+                " Your",
+                " What",
+                16
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after home",
+                " Your",
+                " What",
+                17
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                0,
+                " Your",
+                " What"
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "earlier",
+              "n": 32
+            },
+            {
+              "v": "same",
+              "n": 32
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 0,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 64
+            }
+          ]
+        },
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 32,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after home",
+              "n": 32
+            },
+            {
+              "v": "after job",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " What",
+                15
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " What",
+                16
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " What",
+                17
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                0,
+                "<EOS>",
+                " What"
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "same",
+              "n": 64
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 0,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 64
+            }
+          ]
+        },
+        "near": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after home",
+              "n": 32
+            },
+            {
+              "v": "after job",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [
+            {
+              "v": 0,
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "v": [
+                "after home",
+                " Your",
+                " R",
+                15
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after home",
+                " Your",
+                " R",
+                16
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after home",
+                " Your",
+                " R",
+                17
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                0,
+                " Your",
+                " R"
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "earlier",
+              "n": 32
+            },
+            {
+              "v": "same",
+              "n": 32
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 0,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 64
+            }
+          ]
+        }
+      },
+      "matched": {
+        "stop_near": 0,
+        "stop_away": 0,
+        "triplet": 0
+      },
+      "by_wording": [
+        {
+          "intent": "away",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 0,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " What",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " What",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " What",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  " Your",
+                  " What"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 0,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " What",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " What",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " What",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  " Your",
+                  " What"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 16,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " What",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " What",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " What",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 16,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " What",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " What",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " What",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 0,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " R",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " R",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " R",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  " Your",
+                  " R"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 0,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " R",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " R",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  " Your",
+                  " R",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  " Your",
+                  " R"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "both": {
+      "intents": {
+        "away": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 0,
+          "all_home_sources": 0,
+          "through_home": 0,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "before job period",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " and",
+                2
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " in",
+                2
+              ],
+              "n": 16
+            }
+          ],
+          "relative_if_entered": [],
+          "movement_vs_job": [
+            {
+              "v": "earlier",
+              "n": 32
+            },
+            {
+              "v": "same",
+              "n": 32
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "eos",
+              "n": 32
+            }
+          ]
+        },
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 0,
+          "all_home_sources": 0,
+          "through_home": 0,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "before job period",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " and",
+                2
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " in",
+                2
+              ],
+              "n": 16
+            }
+          ],
+          "relative_if_entered": [],
+          "movement_vs_job": [
+            {
+              "v": "earlier",
+              "n": 32
+            },
+            {
+              "v": "same",
+              "n": 32
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "eos",
+              "n": 32
+            }
+          ]
+        },
+        "near": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 0,
+          "all_home_sources": 0,
+          "through_home": 0,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "before job period",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " s",
+                2
+              ],
+              "n": 32
+            }
+          ],
+          "relative_if_entered": [],
+          "movement_vs_job": [
+            {
+              "v": "earlier",
+              "n": 32
+            },
+            {
+              "v": "same",
+              "n": 32
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "eos",
+              "n": 32
+            }
+          ]
+        }
+      },
+      "matched": {
+        "stop_near": 0,
+        "stop_away": 0,
+        "triplet": 0
+      },
+      "by_wording": [
+        {
+          "intent": "away",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " in",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " and",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " in",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " and",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " s",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " s",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "form": {
+      "intents": {
+        "away": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "after third opener",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [
+            {
+              "v": 1,
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                16
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                17
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                18
+              ],
+              "n": 16
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                1,
+                " job",
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "same",
+              "n": 64
+            }
+          ],
+          "changed_vs_job": 0,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "exhausted",
+              "n": 32
+            }
+          ]
+        },
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 32,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after home",
+              "n": 32
+            },
+            {
+              "v": "after job",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " Your",
+                15
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " Your",
+                16
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " Your",
+                17
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                0,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "same",
+              "n": 64
+            }
+          ],
+          "changed_vs_job": 0,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "exhausted",
+              "n": 32
+            }
+          ]
+        },
+        "near": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "after third opener",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [
+            {
+              "v": 1,
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                16
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                17
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                18
+              ],
+              "n": 16
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                1,
+                " job",
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "same",
+              "n": 64
+            }
+          ],
+          "changed_vs_job": 0,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "exhausted",
+              "n": 32
+            }
+          ]
+        }
+      },
+      "matched": {
+        "stop_near": 0,
+        "stop_away": 0,
+        "triplet": 0
+      },
+      "by_wording": [
+        {
+          "intent": "away",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after third opener",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 1,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  16
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  17
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  18
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  1,
+                  " job",
+                  null
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after third opener",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 1,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  16
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  17
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  18
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  1,
+                  " job",
+                  null
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 16,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 16,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after third opener",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 1,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  16
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  17
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  18
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  1,
+                  " job",
+                  null
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after third opener",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 1,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  16
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  17
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  18
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  1,
+                  " job",
+                  null
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "history": {
+      "intents": {
+        "away": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 0,
+          "all_home_sources": 0,
+          "through_home": 0,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "before job period",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " and",
+                2
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " in",
+                2
+              ],
+              "n": 16
+            }
+          ],
+          "relative_if_entered": [],
+          "movement_vs_job": [
+            {
+              "v": "earlier",
+              "n": 32
+            },
+            {
+              "v": "same",
+              "n": 32
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "eos",
+              "n": 32
+            }
+          ]
+        },
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 0,
+          "all_home_sources": 0,
+          "through_home": 0,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "before job period",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " and",
+                2
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " in",
+                2
+              ],
+              "n": 16
+            }
+          ],
+          "relative_if_entered": [],
+          "movement_vs_job": [
+            {
+              "v": "earlier",
+              "n": 32
+            },
+            {
+              "v": "same",
+              "n": 32
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "eos",
+              "n": 32
+            }
+          ]
+        },
+        "near": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 0,
+          "all_home_sources": 0,
+          "through_home": 0,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "before job period",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "before job period",
+                " is",
+                " s",
+                2
+              ],
+              "n": 32
+            }
+          ],
+          "relative_if_entered": [],
+          "movement_vs_job": [
+            {
+              "v": "earlier",
+              "n": 32
+            },
+            {
+              "v": "same",
+              "n": 32
+            }
+          ],
+          "changed_vs_job": 32,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "eos",
+              "n": 32
+            }
+          ]
+        }
+      },
+      "matched": {
+        "stop_near": 0,
+        "stop_away": 0,
+        "triplet": 0
+      },
+      "by_wording": [
+        {
+          "intent": "away",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " in",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " and",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " in",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " and",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " s",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "before job period",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "before job period",
+                  " is",
+                  " s",
+                  2
+                ],
+                "n": 16
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "earlier",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 16,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "job-neutral": {
+      "intents": {
+        "away": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "after third opener",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [
+            {
+              "v": 1,
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                16
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                17
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                18
+              ],
+              "n": 16
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                1,
+                " job",
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "same",
+              "n": 64
+            }
+          ],
+          "changed_vs_job": 0,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "exhausted",
+              "n": 32
+            }
+          ]
+        },
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 32,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after home",
+              "n": 32
+            },
+            {
+              "v": "after job",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [],
+          "first_wrong": [
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " Your",
+                15
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " Your",
+                16
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after home",
+                "<EOS>",
+                " Your",
+                17
+              ],
+              "n": 16
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                0,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "same",
+              "n": 64
+            }
+          ],
+          "changed_vs_job": 0,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "exhausted",
+              "n": 32
+            }
+          ]
+        },
+        "near": {
+          "attempts": 64,
+          "reached": 64,
+          "entry": 32,
+          "all_home_sources": 32,
+          "through_home": 32,
+          "through_text": 0,
+          "exact": 0,
+          "first_stage": [
+            {
+              "v": "after job",
+              "n": 32
+            },
+            {
+              "v": "after third opener",
+              "n": 32
+            }
+          ],
+          "third_prefix_if_home": [
+            {
+              "v": 1,
+              "n": 32
+            }
+          ],
+          "first_wrong": [
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                7
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                8
+              ],
+              "n": 18
+            },
+            {
+              "v": [
+                "after job",
+                " You",
+                "\n",
+                9
+              ],
+              "n": 10
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                16
+              ],
+              "n": 4
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                17
+              ],
+              "n": 12
+            },
+            {
+              "v": [
+                "after third opener",
+                " job",
+                null,
+                18
+              ],
+              "n": 16
+            }
+          ],
+          "relative_if_entered": [
+            {
+              "v": [
+                1,
+                " job",
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "movement_vs_job": [
+            {
+              "v": "same",
+              "n": 64
+            }
+          ],
+          "changed_vs_job": 0,
+          "changed_vs_baseline": 32,
+          "terminals": [
+            {
+              "v": "cap",
+              "n": 32
+            },
+            {
+              "v": "exhausted",
+              "n": 32
+            }
+          ]
+        }
+      },
+      "matched": {
+        "stop_near": 0,
+        "stop_away": 0,
+        "triplet": 0
+      },
+      "by_wording": [
+        {
+          "intent": "away",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after third opener",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 1,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  16
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  17
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  18
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  1,
+                  " job",
+                  null
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after third opener",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 1,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  16
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  17
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  18
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  1,
+                  " job",
+                  null
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "away",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 16,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 16,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after home",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  15
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  16
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after home",
+                  "<EOS>",
+                  " Your",
+                  17
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  0,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w0",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after third opener",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 1,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  16
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  17
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  18
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  1,
+                  " job",
+                  null
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w1",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 16,
+            "all_home_sources": 16,
+            "through_home": 16,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after third opener",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [
+              {
+                "v": 1,
+                "n": 16
+              }
+            ],
+            "first_wrong": [
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  16
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  17
+                ],
+                "n": 6
+              },
+              {
+                "v": [
+                  "after third opener",
+                  " job",
+                  null,
+                  18
+                ],
+                "n": 8
+              }
+            ],
+            "relative_if_entered": [
+              {
+                "v": [
+                  1,
+                  " job",
+                  null
+                ],
+                "n": 16
+              }
+            ],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 16,
+            "terminals": [
+              {
+                "v": "exhausted",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w2",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "near",
+          "wording": "w3",
+          "value": {
+            "attempts": 16,
+            "reached": 16,
+            "entry": 0,
+            "all_home_sources": 0,
+            "through_home": 0,
+            "through_text": 0,
+            "exact": 0,
+            "first_stage": [
+              {
+                "v": "after job",
+                "n": 16
+              }
+            ],
+            "third_prefix_if_home": [],
+            "first_wrong": [
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  7
+                ],
+                "n": 2
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  8
+                ],
+                "n": 9
+              },
+              {
+                "v": [
+                  "after job",
+                  " You",
+                  "\n",
+                  9
+                ],
+                "n": 5
+              }
+            ],
+            "relative_if_entered": [],
+            "movement_vs_job": [
+              {
+                "v": "same",
+                "n": 16
+              }
+            ],
+            "changed_vs_job": 0,
+            "changed_vs_baseline": 0,
+            "terminals": [
+              {
+                "v": "cap",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

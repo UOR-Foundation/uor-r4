@@ -1,0 +1,1029 @@
+diff --git a/crates/uor-r4-discrete/src/conjunction.rs b/crates/uor-r4-discrete/src/conjunction.rs
+index 371c90178..aa293650a 100644
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -55,7 +55,10 @@ pub use remaining_form::FormLookup;
+ use remaining_form::{FormState, RowTier, HOME_FORM};
+ #[path = "retry.rs"]
+ mod retry;
+-pub use retry::{CopyEvidencePolicy, IsWitnessPolicy, RetryPolicy, SourceWitnessPolicy};
++pub use retry::{
++    CopyEvidencePolicy, DirectRetryEvidencePolicy, IsWitnessPolicy, RetryPolicy,
++    SourceWitnessPolicy,
++};
+ use retry::{ReadWitness, RetryTrace};
+ #[path = "home_entry.rs"]
+ mod home_entry;
+diff --git a/crates/uor-r4-discrete/src/retry.rs b/crates/uor-r4-discrete/src/retry.rs
+index e692662a6..7195259ea 100644
+--- a/crates/uor-r4-discrete/src/retry.rs
++++ b/crates/uor-r4-discrete/src/retry.rs
+@@ -1,6 +1,8 @@
+ #[path = "copy_evidence.rs"]
+ mod copy_evidence;
+-pub use copy_evidence::{CopyEvidencePolicy, CopyEvidenceResult};
++pub use copy_evidence::{
++    CopyEvidencePolicy, CopyEvidenceResult, DirectRetryEvidencePolicy, DirectRetryEvidenceResult,
++};
+ #[path = "is_witness.rs"]
+ mod is_witness;
+ pub use is_witness::{IsWitnessPolicy, IsWitnessResult};
+diff --git a/crates/uor-r4-discrete/src/copy_evidence.rs b/crates/uor-r4-discrete/src/copy_evidence.rs
+index bfcb4a157..a82a714eb 100644
+--- a/crates/uor-r4-discrete/src/copy_evidence.rs
++++ b/crates/uor-r4-discrete/src/copy_evidence.rs
+@@ -1,3 +1,7 @@
++#[path = "direct_retry_evidence.rs"]
++mod direct_retry_evidence;
++pub use direct_retry_evidence::{DirectRetryEvidencePolicy, DirectRetryEvidenceResult};
++
+ use super::super::{
+     form_order::FormOrder,
+     job_value::original_user_read,
+diff --git a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+index a57550ec4..22cbbdba1 100644
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -10,8 +10,9 @@ use super::job_value::JobValueMode;
+ use super::post_home::{PostHomePolicy, PostHomeProbe};
+ use super::remaining_form::{FormLookup, FormState};
+ use super::retry::{
+-    CopyEvidencePolicy, CopyEvidenceResult, IsWitnessPolicy, IsWitnessResult, MissEvent,
+-    RetryPolicy, RetryTrace, SourceWitnessPolicy, SourceWitnessScope,
++    CopyEvidencePolicy, CopyEvidenceResult, DirectRetryEvidencePolicy, DirectRetryEvidenceResult,
++    IsWitnessPolicy, IsWitnessResult, MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy,
++    SourceWitnessScope,
+ };
+ use super::third_period::{ThirdPeriodPolicy, ThirdPeriodTrace};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+@@ -110,6 +111,7 @@ pub struct CursorDecision {
+ enum PassEvidence {
+     Is(IsWitnessPolicy),
+     Copy(CopyEvidencePolicy, EntryCursorMode),
++    DirectRetry(DirectRetryEvidencePolicy),
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -133,6 +135,7 @@ pub struct CursorPass {
+     pub miss_events: Vec<MissEvent>,
+     pub is_witness: Option<IsWitnessResult>,
+     pub copy_evidence: Option<CopyEvidenceResult>,
++    pub direct_retry_evidence: Option<DirectRetryEvidenceResult>,
+     pub home_entry: Option<HomeEntryEvent>,
+     pub home_gate: Option<HomeGate>,
+     pub home_span: Option<HomeSpan>,
+@@ -598,6 +601,30 @@ impl Asked {
+         )
+     }
+ 
++    #[allow(clippy::too_many_arguments)]
++    pub fn direct_retry_evidence_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        policy: DirectRetryEvidencePolicy,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_persistent_retry_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            third,
++            PassEvidence::DirectRetry(policy),
++            source,
++        )
++    }
++
+     #[allow(clippy::too_many_arguments)]
+     pub fn is_witness_diagnostic(
+         &self,
+@@ -728,9 +755,11 @@ impl Asked {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+             let mut trace = CursorTrace::new(arm);
+-            if let Some(PassEvidence::Copy(_, mode)) = evidence {
+-                trace.entry_cursor = mode;
+-            }
++            trace.entry_cursor = match evidence {
++                Some(PassEvidence::Copy(_, mode)) => mode,
++                Some(PassEvidence::DirectRetry(_)) => EntryCursorMode::Direct,
++                _ => trace.entry_cursor,
++            };
+             trace.post_home_policy = post_home;
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
+@@ -763,7 +792,9 @@ impl Asked {
+             );
+             let is_witness_policy = evidence.map(|evidence| match evidence {
+                 PassEvidence::Is(policy) => policy,
+-                PassEvidence::Copy(..) => IsWitnessPolicy::Authenticated,
++                PassEvidence::Copy(..) | PassEvidence::DirectRetry(_) => {
++                    IsWitnessPolicy::Authenticated
++                }
+             });
+             let is_witness = is_witness_policy.map(|policy| {
+                 trace.retry.finish_is_witness(
+@@ -776,18 +807,39 @@ impl Asked {
+                     self.eos,
+                 )
+             });
+-            let copy_evidence = match evidence {
+-                Some(PassEvidence::Copy(copy, _)) => {
+-                    let at = self.place(&self.stand, prompt, prompt.len(), None);
+-                    Some(trace.retry.finish_copy_evidence(
+-                        copy,
++            let at = self.place(&self.stand, prompt, prompt.len(), None);
++            let copy_policy = match evidence {
++                Some(PassEvidence::Copy(policy, _)) => Some(policy),
++                Some(PassEvidence::DirectRetry(_)) => Some(CopyEvidencePolicy::Both),
++                _ => None,
++            };
++            let copy_evidence = copy_policy.map(|copy| {
++                trace.retry.finish_copy_evidence(
++                    copy,
++                    arm,
++                    trace.form_order.as_ref(),
++                    &at,
++                    &reply,
++                    &trace.steps,
++                    self.bos,
++                    self.eos,
++                )
++            });
++            let direct_retry_evidence = match evidence {
++                Some(PassEvidence::DirectRetry(evidence_policy)) => {
++                    Some(trace.retry.finish_direct_retry_evidence(
++                        evidence_policy,
+                         arm,
+                         trace.form_order.as_ref(),
+                         &at,
+                         &reply,
+                         &trace.steps,
++                        trace.exhaustion,
++                        forms,
++                        empty_read,
+                         self.bos,
+                         self.eos,
++                        self.context,
+                     ))
+                 }
+                 _ => None,
+@@ -834,6 +886,7 @@ impl Asked {
+                 miss_events: trace.retry.events,
+                 is_witness,
+                 copy_evidence,
++                direct_retry_evidence,
+                 home_entry,
+                 home_gate,
+                 home_span: trace.home_span,
+diff --git a/crates/uor-r4-discrete/src/job_copy.rs b/crates/uor-r4-discrete/src/job_copy.rs
+index c2be129ea..98dbee545 100644
+--- a/crates/uor-r4-discrete/src/job_copy.rs
++++ b/crates/uor-r4-discrete/src/job_copy.rs
+@@ -117,6 +117,11 @@ impl JobCopy {
+             .then_some(read)
+     }
+ 
++    pub(super) fn is_direct_entry(&self, index: usize, source: usize, period: usize) -> bool {
++        matches!(self.mode, CopyMode::Direct)
++            && (self.arm_index, self.first_source, self.period_source) == (index, source, period)
++    }
++
+     pub(super) fn released_at(&self, index: usize, source: usize) -> bool {
+         self.release.as_ref().is_some_and(|release| {
+             self.period_source == source
+diff --git a/crates/uor-r4-discrete/src/direct_retry_evidence.rs b/crates/uor-r4-discrete/src/direct_retry_evidence.rs
+new file mode 100644
+index 000000000..934e11ba3
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/direct_retry_evidence.rs
+@@ -0,0 +1,823 @@
++use super::{
++    original_user_read, unique_step, CursorArm, CursorStep, Dependency, FormOrder, MissEvent,
++    PhysicalCopy, Place, RetryTrace, RowTier, ASSISTANT_MARKER, JOB_OPENER, NEXT, NO_WORD,
++    ROW_RIGHT,
++};
++use crate::conjunction::{
++    job_copy::JobCopy, persistent_cursor_diagnostic::CursorDecision, pointer_read, saved,
++    window_at, Entry, Named,
++};
++use serde::Serialize;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "lowercase")]
++pub enum DirectRetryEvidencePolicy {
++    Form,
++    Advance,
++    Both,
++}
++
++#[derive(Serialize)]
++pub struct DirectRetryEvidenceResult {
++    policy: DirectRetryEvidencePolicy,
++    form: Option<FormEvidence>,
++    advance: Vec<AdvanceEvidence>,
++    retry_event_ordinals: Vec<usize>,
++}
++
++#[derive(Serialize)]
++struct FormEvidence {
++    index: usize,
++    candidate_event: usize,
++    source: Option<usize>,
++    token: Option<u32>,
++    winner_source: Option<usize>,
++    winner_token: u32,
++    read_entry: Option<[u32; 5]>,
++    declaration_value_source: usize,
++    outcome: &'static str,
++}
++
++#[derive(Serialize)]
++struct AdvanceEvidence {
++    index: usize,
++    candidate_event: usize,
++    source: usize,
++    token: u32,
++    incoming_cursor: usize,
++    outcome: &'static str,
++}
++
++struct Pass<'a> {
++    at: &'a Place<'a>,
++    reply: &'a [u32],
++    steps: &'a [CursorStep],
++    forms: &'a [u32],
++    empty: bool,
++    bos: u32,
++    eos: u32,
++    context: usize,
++}
++
++const FIRST_JOB_FORM: u32 = 123;
++const JOB_FORM: u32 = 1223;
++const LITERAL_FORM: u32 = 9;
++const FIRST_POINTER: Entry = Entry::Pointer {
++    back: 0,
++    ahead: 2,
++    wide: false,
++    before: 1085,
++};
++
++impl RetryTrace {
++    #[allow(clippy::too_many_arguments)]
++    pub(in crate::conjunction) fn finish_direct_retry_evidence(
++        &mut self,
++        policy: DirectRetryEvidencePolicy,
++        arm: CursorArm,
++        order: Option<&FormOrder>,
++        at: &Place,
++        reply: &[u32],
++        steps: &[CursorStep],
++        exhaustion: Option<CursorDecision>,
++        forms: &[u32],
++        empty: bool,
++        bos: u32,
++        eos: u32,
++        context: usize,
++    ) -> DirectRetryEvidenceResult {
++        let pass = Pass {
++            at,
++            reply,
++            steps,
++            forms,
++            empty,
++            bos,
++            eos,
++            context,
++        };
++        let mut form = None;
++        let mut advance = Vec::new();
++        if let CursorArm::Combined(user_entry) = arm {
++            if matches!(
++                policy,
++                DirectRetryEvidencePolicy::Form | DirectRetryEvidencePolicy::Both
++            ) {
++                form = self.account_first_job(&pass, user_entry);
++            }
++            if matches!(
++                policy,
++                DirectRetryEvidencePolicy::Advance | DirectRetryEvidencePolicy::Both
++            ) {
++                if let Some((copy, period_index)) = order.and_then(|order| {
++                    let copy = PhysicalCopy::verify(order, at, reply, steps, user_entry, bos, eos)?;
++                    let entry = copy.steps.get(copy.entry_index)?;
++                    if order
++                        .job_value()?
++                        .emitted_user_source(copy.entry_index.checked_add(1)?, entry)
++                        != Some(user_entry)
++                    {
++                        return None;
++                    }
++                    let period_index = direct_through_period(&copy, order.job_copy()?, exhaustion)?;
++                    Some((copy, period_index))
++                }) {
++                    advance = (copy.entry_index + 1..=period_index)
++                        .filter_map(|index| self.account_successor(&pass, &copy, index))
++                        .collect();
++                }
++            }
++        }
++        DirectRetryEvidenceResult {
++            policy,
++            form,
++            advance,
++            retry_event_ordinals: self.unresolved_event_ordinals(),
++        }
++    }
++
++    fn account_first_job(&mut self, pass: &Pass, user_entry: usize) -> Option<FormEvidence> {
++        let index = 1;
++        let form_index = pass.forms.iter().position(|form| *form == FIRST_JOB_FORM)?;
++        let step = pass.steps.get(index)?;
++        let (ordinal, miss) = unique_miss(
++            &mut self.events,
++            index,
++            FIRST_JOB_FORM,
++            form_index,
++            RowTier::Own,
++            FIRST_POINTER,
++        )?;
++        let read = original_job_word(pass, user_entry);
++        let accepted = first_job_winner(pass, miss, step)
++            && read.is_some_and(|read| first_job_read(pass, miss, user_entry, read, step));
++        if accepted {
++            miss.resolution = "form_alternative";
++        }
++        Some(FormEvidence {
++            index,
++            candidate_event: ordinal,
++            source: read.and_then(|read| read.source),
++            token: read.map(|read| read.token),
++            winner_source: step.stock_source,
++            winner_token: step.raw[22],
++            read_entry: read.map(|read| saved::entry_fields(read.by)),
++            declaration_value_source: user_entry,
++            outcome: if accepted {
++                "accepted"
++            } else {
++                "unverified_alternative"
++            },
++        })
++    }
++
++    fn account_successor(
++        &mut self,
++        pass: &Pass,
++        copy: &PhysicalCopy,
++        index: usize,
++    ) -> Option<AdvanceEvidence> {
++        let offset = index.checked_sub(copy.entry_index)?;
++        let source = copy.user_entry.checked_add(offset)?;
++        let token = *copy.prompt.get(source)?;
++        let incoming_cursor = source.checked_sub(1)?;
++        let (pointer, rank) = advance_cohort(pass.empty);
++        let (ordinal, miss) = unique_miss(
++            &mut self.events,
++            index,
++            JOB_FORM,
++            0,
++            RowTier::Shared,
++            pointer,
++        )?;
++        let accepted = successor_winner(pass, miss, copy, index, rank);
++        if accepted {
++            miss.resolution = "direct_advance_alternative";
++        }
++        Some(AdvanceEvidence {
++            index,
++            candidate_event: ordinal,
++            source,
++            token,
++            incoming_cursor,
++            outcome: if accepted {
++                "accepted"
++            } else {
++                "unverified_miss_cohort"
++            },
++        })
++    }
++}
++
++fn advance_cohort(empty: bool) -> (Entry, usize) {
++    let (ahead, before, rank) = if empty { (2, 435, 3) } else { (4, 268, 5) };
++    (
++        Entry::Pointer {
++            back: 7,
++            ahead,
++            wide: false,
++            before,
++        },
++        rank,
++    )
++}
++
++fn unique_miss(
++    events: &mut [MissEvent],
++    index: usize,
++    form: u32,
++    form_index: usize,
++    tier: RowTier,
++    pointer: Entry,
++) -> Option<(usize, &mut MissEvent)> {
++    let mut matches = events.iter_mut().enumerate().filter(|(_, miss)| {
++        miss.index == index
++            && miss.form == form
++            && miss.form_index == form_index
++            && std::mem::discriminant(&miss.tier) == std::mem::discriminant(&tier)
++            && miss.rank == 0
++            && miss.slot == 0
++            && miss.operator == pointer
++            && miss.entry == saved::entry_fields(pointer)
++            && miss.resolution == "unresolved"
++    });
++    let candidate = matches.next()?;
++    matches.next().is_none().then_some(candidate)
++}
++
++fn authentic_miss(pass: &Pass, miss: &MissEvent, step: &CursorStep, tail: u32) -> bool {
++    let Entry::Pointer {
++        back,
++        ahead,
++        wide,
++        before,
++    } = miss.operator
++    else {
++        return false;
++    };
++    let prompt = pass.at.tokens;
++    let anchor = prompt.len().checked_sub(1 + usize::from(back));
++    let Some(decision) = &miss.decision else {
++        return false;
++    };
++    let raw = step.proposal_raw;
++    let Some(emitted_prefix) = pass.reply.get(..miss.index) else {
++        return false;
++    };
++    let mut tape = prompt.to_vec();
++    tape.extend_from_slice(emitted_prefix);
++    let floor = tape.len() - window_at(&tape, tape.len(), pass.context, pass.bos).len();
++    let at = Place {
++        tokens: &tape,
++        floor,
++        cursor: step.decision.lookup_cursor,
++        ..*pass.at
++    };
++    let prompt_floor = floor.min(prompt.len());
++    let current_turn_floor = prompt[prompt_floor..]
++        .iter()
++        .rposition(|&token| token == pass.eos)
++        .map_or(prompt_floor, |index| prompt_floor + index + 1);
++    miss.right >= ROW_RIGHT
++        && miss.wrong == 0
++        && !step.native_exhausted
++        && miss.empty == pass.empty
++        && raw[3] == u32::from(pass.empty)
++        && step.raw[3] == raw[3]
++        && raw[4] == u32::from(miss.empty)
++        && miss.tail == tail
++        && raw[5] == miss.tail
++        && raw[6..14] == miss.history
++        && step.raw[6..14] == miss.history
++        && raw[14] == step.raw[14]
++        && step.decision.index == miss.index
++        && decision.raw == step.raw
++        && decision.proposal_raw == raw
++        && decision.action == step.action
++        && decision.incoming_cursor == step.decision.incoming_cursor
++        && decision.lookup_cursor == step.decision.lookup_cursor
++        && decision.active_before == step.active_before
++        && decision.attempt_source == step.attempt_source
++        && decision.current_turn_floor == current_turn_floor
++        && decision.expected_copy.is_none()
++        && matches!(miss.dependency, Dependency::PointerStand {
++            floor, start, anchor: recorded_anchor, anchor_token, preceding_token,
++            reach, before: Some(recorded_before), wide: recorded_wide,
++            stand_by: "pair", failure: "no_bound_stand",
++        } if start == prompt.len() && floor == at.floor
++            && anchor.is_some_and(|address| floor <= address)
++            && recorded_anchor == anchor
++            && anchor_token == anchor.and_then(|i| prompt.get(i)).copied()
++            && preceding_token == anchor.and_then(|i| i.checked_sub(1))
++                .and_then(|i| prompt.get(i)).copied()
++            && reach == ahead && recorded_before == before && recorded_wide == wide)
++        && pointer_read(&at, back, ahead, wide, Some(before)) == Err("no_bound_stand")
++}
++
++fn original_job_word(pass: &Pass, user_entry: usize) -> Option<Named> {
++    pass.at.tokens.strip_suffix(&ASSISTANT_MARKER)?;
++    original_user_read(pass.at, user_entry, pass.bos, pass.eos)?;
++    let cursor = user_entry.checked_sub(3)?;
++    if cursor < pass.at.floor {
++        return None;
++    }
++    Entry::Next.name(&Place {
++        cursor: Some(cursor),
++        start: user_entry,
++        ..*pass.at
++    })
++}
++
++fn first_job_winner(pass: &Pass, miss: &MissEvent, step: &CursorStep) -> bool {
++    let Some(prior) = pass.steps.first() else {
++        return false;
++    };
++    let Some(literal_form_idx) = pass.forms.iter().position(|form| *form == LITERAL_FORM) else {
++        return false;
++    };
++    let raw = step.raw;
++    authentic_miss(pass, miss, step, NO_WORD)
++        && miss.form_index < literal_form_idx
++        && step.action == "before_slot"
++        && step.decision.incoming_cursor.is_none()
++        && step.decision.lookup_cursor.is_none()
++        && step.attempt_source.is_none()
++        && step.active_before.is_none()
++        && !step.decision.release_pending
++        && !step.decision.release_consumed
++        && !step.release_armed
++        && raw == step.proposal_raw
++        && raw[0..3] == [0, literal_form_idx as u32, LITERAL_FORM]
++        && raw[14] == NO_WORD
++        && raw[16..21] == saved::entry_fields(Entry::Token(step.stock_token))
++        && raw[21] == NO_WORD
++        && raw[22] == step.stock_token
++        && step.stock_source.is_none()
++        && miss
++            .decision
++            .as_ref()
++            .is_some_and(|decision| decision.witness.is_none())
++        && prior.action == "before_slot"
++        && prior.decision.index == 0
++        && prior.raw[21..] == [NO_WORD, JOB_OPENER[0]]
++        && pass.reply.first() == Some(&JOB_OPENER[0])
++        && pass.reply.get(1) == Some(&raw[22])
++}
++
++fn first_job_read(
++    pass: &Pass,
++    miss: &MissEvent,
++    user_entry: usize,
++    read: Named,
++    step: &CursorStep,
++) -> bool {
++    let Some(expected) = original_job_word(pass, user_entry) else {
++        return false;
++    };
++    read.by == Entry::Next
++        && read.source == user_entry.checked_sub(2)
++        && read.source == expected.source
++        && matches!(miss.dependency, Dependency::PointerStand { floor, .. }
++            if user_entry.checked_sub(3).is_some_and(|cursor| cursor >= floor))
++        && read.token == expected.token
++        && read.token == step.raw[22]
++        && read.by != miss.operator
++}
++
++fn direct_through_period(
++    copy: &PhysicalCopy,
++    trace: &JobCopy,
++    exhaustion: Option<CursorDecision>,
++) -> Option<usize> {
++    let end = copy
++        .entry_index
++        .checked_add(copy.period_source.checked_sub(copy.user_entry)?)?;
++    if !trace.is_direct_entry(copy.entry_index, copy.user_entry, copy.period_source)
++        || end <= copy.entry_index
++        || !trace.released_at(end, copy.period_source)
++        || unique_step(copy.steps, "job_value_user") != Some(copy.entry_index)
++        || !(copy.entry_index + 1..=end).enumerate().all(|(i, index)| {
++            let predecessor = copy.user_entry + i;
++            copy.next_read(index, "job_value_copy", 8, predecessor, predecessor + 1)
++        })
++    {
++        return None;
++    }
++    let after = end.checked_add(1)?;
++    let released = if let Some(step) = copy.steps.get(after) {
++        step.action != "job_value_copy" && copy.incoming(after, copy.period_source)
++    } else {
++        exhaustion.is_some_and(|decision| {
++            decision.index == after
++                && decision.incoming_cursor == Some(copy.period_source)
++                && decision.lookup_cursor == Some(copy.period_source)
++        })
++    };
++    released.then_some(end)
++}
++
++fn successor_winner(
++    pass: &Pass,
++    miss: &MissEvent,
++    copy: &PhysicalCopy,
++    index: usize,
++    rank: usize,
++) -> bool {
++    let step = &copy.steps[index];
++    let raw = step.proposal_raw;
++    authentic_miss(pass, miss, step, NO_WORD - 1)
++        && raw[0..3] == [1, 0, JOB_FORM]
++        && raw[16..21] == saved::entry_fields(Entry::Copy)
++        && step.raw[16..21] == NEXT
++        && miss
++            .decision
++            .as_ref()
++            .and_then(|decision| decision.witness)
++            .is_some_and(|winner| {
++                winner.origin == "selected_row"
++                    && winner.form == miss.form
++                    && winner.form_index == miss.form_index
++                    && winner.history == miss.history
++                    && winner.tail == miss.tail
++                    && winner.empty == miss.empty
++                    && winner.rank == rank
++                    && winner.slot == rank
++                    && winner.right >= ROW_RIGHT.max(winner.minimum_right)
++                    && winner.wrong == 0
++                    && winner.operator == Entry::Copy
++                    && winner.entry == raw[16..21]
++                    && step.stock_source == Some(winner.source)
++                    && step.stock_token == winner.token
++                    && u32::try_from(winner.source).ok() == Some(raw[21])
++                    && raw[22] == winner.token
++                    && copy.word_at(index, winner.source) == Some(winner.token)
++            })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::conjunction::{
++        persistent_cursor_diagnostic::{NEWLINE, PERIOD, USER_MARKER},
++        HeldKey, HeldRow, Stand, StandBy, STEP_WORDS,
++    };
++
++    const FORMS: &[u32] = &[JOB_FORM, FIRST_JOB_FORM, LITERAL_FORM];
++    const USER_ENTRY: usize = 11;
++    const HISTORY: [u32; 8] = [0, 0, 0, 11189, 0, 0, 0, 1];
++
++    fn prompt() -> Vec<u32> {
++        let mut prompt = vec![0];
++        prompt.extend(USER_MARKER);
++        prompt.extend([2496, 280, 456, 275, 349, JOB_OPENER[1], JOB_OPENER[2]]);
++        prompt.extend([73, 74, PERIOD, NEWLINE]);
++        prompt.extend(ASSISTANT_MARKER);
++        prompt.extend([JOB_OPENER[1], PERIOD, 1, NEWLINE]);
++        prompt.extend(USER_MARKER);
++        prompt.extend(ASSISTANT_MARKER);
++        prompt
++    }
++
++    fn place<'a>(prompt: &'a [u32], stand: &'a Stand) -> Place<'a> {
++        Place {
++            tokens: prompt,
++            floor: 0,
++            start: prompt.len(),
++            cursor: None,
++            stand,
++            pointer_role: None,
++        }
++    }
++
++    fn pass<'a>(
++        at: &'a Place<'a>,
++        reply: &'a [u32],
++        steps: &'a [CursorStep],
++        empty: bool,
++    ) -> Pass<'a> {
++        Pass {
++            at,
++            reply,
++            steps,
++            forms: FORMS,
++            empty,
++            bos: 0,
++            eos: 1,
++            context: 192,
++        }
++    }
++
++    fn step(index: usize, token: u32, action: &'static str) -> CursorStep {
++        let mut raw = [NO_WORD; STEP_WORDS];
++        raw[0..6].copy_from_slice(&[0, 2, LITERAL_FORM, 0, 0, NO_WORD]);
++        raw[6..14].copy_from_slice(&HISTORY);
++        raw[16..21].copy_from_slice(&saved::entry_fields(Entry::Token(token)));
++        raw[22] = token;
++        CursorStep {
++            raw,
++            proposal_raw: raw,
++            stock_source: None,
++            stock_token: token,
++            native_exhausted: false,
++            active_before: None,
++            active_after: None,
++            attempt_source: None,
++            action,
++            decision: CursorDecision {
++                index,
++                incoming_cursor: None,
++                lookup_cursor: None,
++                release_pending: false,
++                release_consumed: false,
++            },
++            release_armed: false,
++        }
++    }
++
++    fn record(
++        trace: &mut RetryTrace,
++        pass: &Pass,
++        step: &CursorStep,
++        form: u32,
++        form_index: usize,
++        tier: RowTier,
++        operator: Entry,
++    ) {
++        let mut tape = pass.at.tokens.to_vec();
++        tape.extend(&pass.reply[..step.decision.index]);
++        let at = Place {
++            tokens: &tape,
++            floor: tape.len() - window_at(&tape, tape.len(), pass.context, pass.bos).len(),
++            ..*pass.at
++        };
++        let key = HeldKey {
++            form,
++            history: [11189, 1],
++            tail: step.proposal_raw[5],
++            empty: pass.empty,
++        };
++        let mut row = HeldRow::default();
++        row.entry[0] = operator;
++        row.count[0] = ROW_RIGHT;
++        trace.record(&at, tier, key, form_index, &row, 0, 0);
++        trace.finish_step(Some(step), None, &at, pass.eos, None);
++    }
++
++    #[test]
++    fn literal_remains_sourceless_and_only_original_job_role_can_supply_alternative() {
++        let prompt = prompt();
++        let stand = Stand {
++            by: StandBy::Pair,
++            ..Stand::default()
++        };
++        let at = place(&prompt, &stand);
++        let reply = JOB_OPENER[..2].to_vec();
++        let steps = [
++            step(0, reply[0], "before_slot"),
++            step(1, reply[1], "before_slot"),
++        ];
++        let pass = pass(&at, &reply, &steps, false);
++        let mut retry = RetryTrace::default();
++        record(
++            &mut retry,
++            &pass,
++            &steps[1],
++            FIRST_JOB_FORM,
++            1,
++            RowTier::Own,
++            FIRST_POINTER,
++        );
++        record(
++            &mut retry,
++            &pass,
++            &steps[1],
++            2012,
++            0,
++            RowTier::Own,
++            FIRST_POINTER,
++        );
++
++        let role_read = original_job_word(&pass, USER_ENTRY).unwrap();
++        let same_token_assistant = USER_ENTRY + 4 + ASSISTANT_MARKER.len();
++        assert_eq!(prompt[same_token_assistant], role_read.token);
++        assert!(!first_job_read(
++            &pass,
++            &retry.events[0],
++            USER_ENTRY,
++            Named {
++                source: Some(same_token_assistant),
++                ..role_read
++            },
++            &steps[1]
++        ));
++        assert!(!first_job_read(
++            &pass,
++            &retry.events[0],
++            USER_ENTRY,
++            Named {
++                token: 73,
++                ..role_read
++            },
++            &steps[1]
++        ));
++        assert!(original_job_word(&pass, same_token_assistant + 2).is_none());
++
++        retry.events[0].history[0] ^= 1;
++        assert_eq!(
++            retry.account_first_job(&pass, USER_ENTRY).unwrap().outcome,
++            "unverified_alternative"
++        );
++        assert_eq!(retry.unresolved_event_ordinals(), [0, 1]);
++        retry.events[0].history[0] ^= 1;
++        let receipt = retry.account_first_job(&pass, USER_ENTRY).unwrap();
++        assert_eq!(receipt.outcome, "accepted");
++        assert_eq!(receipt.source, Some(USER_ENTRY - 2));
++        assert_eq!(receipt.winner_source, None);
++        assert_eq!(retry.unresolved_event_ordinals(), [1]);
++        assert!(retry.unresolved);
++        assert_eq!(retry.events[0].entry, saved::entry_fields(FIRST_POINTER));
++    }
++
++    fn next_step(index: usize, source: usize, token: u32) -> CursorStep {
++        let mut step = step(index, token, "job_value_copy");
++        step.raw[0] = 8;
++        step.raw[14] = (source - 1) as u32;
++        step.raw[16..].copy_from_slice(&[3, 0, 0, 0, 0, source as u32, token]);
++        step.attempt_source = Some(source);
++        step.decision.incoming_cursor = Some(source - 1);
++        step.decision.lookup_cursor = Some(source - 1);
++        step
++    }
++
++    #[test]
++    fn direct_successors_require_contiguous_address_and_genuine_release() {
++        let prompt = prompt();
++        let reply = [73, 74, PERIOD, 1];
++        let mut copy_trace = JobCopy::from_entry(
++            0,
++            Named {
++                by: Entry::Next,
++                source: Some(USER_ENTRY),
++                token: 73,
++            },
++            USER_ENTRY + 2,
++        )
++        .unwrap();
++        for (index, &token) in reply[1..3].iter().enumerate() {
++            copy_trace.emitted(
++                index + 1,
++                Named {
++                    by: Entry::Next,
++                    source: Some(USER_ENTRY + index + 1),
++                    token,
++                },
++            );
++        }
++        let mut steps = [
++            next_step(0, USER_ENTRY, 73),
++            next_step(1, USER_ENTRY + 1, 74),
++            next_step(2, USER_ENTRY + 2, PERIOD),
++            next_step(3, USER_ENTRY + 3, 1),
++        ];
++        steps[0].action = "job_value_user";
++        steps[3].action = "native_eos";
++        let evaluate = |steps: &[CursorStep], period_source| {
++            direct_through_period(
++                &PhysicalCopy {
++                    prompt: &prompt,
++                    reply: &reply,
++                    steps,
++                    entry_index: 0,
++                    user_entry: USER_ENTRY,
++                    period_source,
++                },
++                &copy_trace,
++                None,
++            )
++        };
++        assert_eq!(evaluate(&steps, USER_ENTRY + 2), Some(2));
++        assert_eq!(evaluate(&steps, USER_ENTRY + 1), None);
++        steps[2].decision.incoming_cursor = Some(USER_ENTRY);
++        assert_eq!(evaluate(&steps, USER_ENTRY + 2), None);
++        steps[2].decision.incoming_cursor = Some(USER_ENTRY + 1);
++        steps[2].raw[22] = reply[1];
++        assert_eq!(evaluate(&steps, USER_ENTRY + 2), None);
++        steps[2].raw[22] = PERIOD;
++        steps[2].raw[21] = USER_ENTRY as u32 + 1;
++        assert_eq!(evaluate(&steps, USER_ENTRY + 2), None);
++        steps[2].raw[21] = USER_ENTRY as u32 + 2;
++        steps[3].decision.lookup_cursor = Some(USER_ENTRY + 1);
++        assert_eq!(evaluate(&steps, USER_ENTRY + 2), None);
++        assert_eq!(evaluate(&steps[..2], USER_ENTRY + 2), None);
++    }
++
++    #[test]
++    fn direct_cohorts_bind_distinct_misses_and_native_winners() {
++        let prompt = prompt();
++        let stand = Stand {
++            by: StandBy::Pair,
++            ..Stand::default()
++        };
++        let at = place(&prompt, &stand);
++        let reply = [73, 74, PERIOD];
++        for empty in [false, true] {
++            let mut tested = next_step(1, USER_ENTRY + 1, 74);
++            tested.raw[3] = u32::from(empty);
++            tested.proposal_raw[0..6].copy_from_slice(&[
++                1,
++                0,
++                JOB_FORM,
++                u32::from(empty),
++                u32::from(empty),
++                NO_WORD - 1,
++            ]);
++            tested.proposal_raw[14] = USER_ENTRY as u32;
++            tested.proposal_raw[16..].copy_from_slice(&[4, 0, 0, 0, 0, USER_ENTRY as u32, 73]);
++            tested.stock_source = Some(USER_ENTRY);
++            tested.stock_token = 73;
++            let steps = [step(0, 73, "entry_latch"), tested];
++            let pass = Pass {
++                context: prompt.len(),
++                ..pass(&at, &reply, &steps, empty)
++            };
++            let copy = PhysicalCopy {
++                prompt: &prompt,
++                reply: &reply,
++                steps: &steps,
++                entry_index: 0,
++                user_entry: USER_ENTRY,
++                period_source: USER_ENTRY + 2,
++            };
++            let (operator, rank) = advance_cohort(empty);
++            let mut retry = RetryTrace::default();
++            record(
++                &mut retry,
++                &pass,
++                &steps[1],
++                JOB_FORM,
++                0,
++                RowTier::Shared,
++                operator,
++            );
++            let Dependency::PointerStand { floor, .. } = retry.events[0].dependency else {
++                panic!("fixture should record the native pointer failure");
++            };
++            assert_eq!(floor, 1);
++            let decision = retry.events[0].decision.as_mut().unwrap();
++            decision.witness = Some(crate::conjunction::retry::ReadWitness {
++                origin: "selected_row",
++                minimum_right: ROW_RIGHT,
++                form: JOB_FORM,
++                form_index: 0,
++                history: HISTORY,
++                tail: NO_WORD - 1,
++                empty,
++                rank,
++                slot: rank,
++                right: ROW_RIGHT,
++                wrong: 0,
++                entry: [4, 0, 0, 0, 0],
++                token: 73,
++                source: USER_ENTRY,
++                operator: Entry::Copy,
++            });
++            retry.events[0]
++                .decision
++                .as_mut()
++                .unwrap()
++                .witness
++                .as_mut()
++                .unwrap()
++                .rank = 7;
++            assert_eq!(
++                retry.account_successor(&pass, &copy, 1).unwrap().outcome,
++                "unverified_miss_cohort"
++            );
++            assert_eq!(retry.unresolved_event_ordinals(), [0]);
++            retry.events[0]
++                .decision
++                .as_mut()
++                .unwrap()
++                .witness
++                .as_mut()
++                .unwrap()
++                .rank = rank;
++            if let Dependency::PointerStand { floor, .. } = &mut retry.events[0].dependency {
++                *floor = 0;
++            }
++            assert_eq!(
++                retry.account_successor(&pass, &copy, 1).unwrap().outcome,
++                "unverified_miss_cohort"
++            );
++            if let Dependency::PointerStand { floor, .. } = &mut retry.events[0].dependency {
++                *floor = 1;
++            }
++            assert_eq!(
++                retry.account_successor(&pass, &copy, 1).unwrap().outcome,
++                "accepted"
++            );
++            assert!(retry.unresolved_event_ordinals().is_empty());
++            assert_eq!(retry.events[0].entry, saved::entry_fields(operator));
++        }
++    }
++}

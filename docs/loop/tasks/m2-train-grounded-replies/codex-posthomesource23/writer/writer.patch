@@ -1,0 +1,241 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -2988,6 +2988,16 @@
+                             },
+                         )
+                     });
++            let fallback = ladder_read
++                .or(assistant_next)
++                .or(job_is)
++                .or(job_value.map(|(named, _)| named))
++                .or(job_copy)
++                .or(role_copy)
++                .or(home_value_entry);
++            let suffix = diagnostic.as_deref().zip(decision).and_then(|(trace, decision)| {
++                self.post_home_read(trace, decision, &at, held.is_some() || fallback.is_some())
++            });
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+@@ -2999,14 +3009,7 @@
+                     named
+                 }
+                 None => {
+-                    let Some(named) = ladder_read
+-                        .or(assistant_next)
+-                        .or(job_is)
+-                        .or(job_value.map(|(named, _)| named))
+-                        .or(job_copy)
+-                        .or(role_copy)
+-                        .or(home_value_entry)
+-                    else {
++                    let Some(named) = fallback.or(suffix.map(|offer| offer.word)) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             if let Some(pending) = diagnostic
+                                 .role_handoff
+@@ -3140,6 +3143,7 @@
+                     job_copy,
+                     role_copy,
+                     home_value_entry,
++                    suffix,
+                 );
+                 if relation_boundary {
+                     if let Some(handoff) = diagnostic.role_handoff.as_mut() {
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -131,6 +131,9 @@
+     PeriodIncomplete,
+     PeriodStale,
+     PeriodUnrelated,
++    SuffixNative,
++    SuffixGated,
++    SuffixUnverified,
+     EvidenceRival,
+     EvidenceStale,
+ }
+@@ -138,13 +141,13 @@
+ impl OpeningProbe {
+     fn gated(self) -> bool {
+         matches!(self, Self::PeriodGated | Self::PeriodGatedRival | Self::PeriodHomeRival
+-            | Self::PeriodValueRival | Self::PeriodIncomplete | Self::PeriodStale | Self::PeriodUnrelated)
++            | Self::SuffixGated | Self::PeriodValueRival | Self::PeriodIncomplete | Self::PeriodStale | Self::PeriodUnrelated)
+     }
+ 
+     fn opener(self) -> Self {
+         match self {
+-            Self::PeriodJobRival | Self::PeriodGatedRival => Self::AssistantSpanRival,
+-            Self::PeriodJob => Self::AssistantSpan,
++            Self::SuffixUnverified | Self::PeriodJobRival | Self::PeriodGatedRival => Self::AssistantSpanRival,
++            Self::PeriodJob | Self::SuffixNative => Self::AssistantSpan,
+             policy if policy.gated() => Self::AssistantSpan,
+             other => other,
+         }
+@@ -221,6 +224,7 @@
+     pub assistant_successor: Option<serde_json::Value>,
+     pub assistant_span: Option<serde_json::Value>,
+     pub period_evidence: Option<serde_json::Value>,
++    pub suffix_read: Option<serde_json::Value>,
+     pub job_evidence: Option<serde_json::Value>,
+     pub opening_reads: Vec<serde_json::Value>,
+ }
+@@ -279,6 +283,8 @@
+     assistant_next_mode: Option<AssistantNextMode>,
+     assistant_next: Vec<AssistantNextDecision>,
+     opening_probe: OpeningProbe,
++    suffix_enabled: bool,
++    suffix_read: Option<serde_json::Value>,
+     verified_open: Option<(usize, Named)>,
+     assistant_successor: Option<serde_json::Value>,
+     span_cursor: Option<OpenerCursor>,
+@@ -287,9 +293,42 @@
+     job_open: Option<serde_json::Value>,
+     pub(super) opening_reads: Vec<serde_json::Value>,
+     source_witness_policy: Option<SourceWitnessPolicy>,
++}
++
++#[derive(Clone, Copy)]
++pub(super) struct PostHomeRead {
++    pub(super) word: Named,
++    home: usize,
++    period: usize,
++    period_index: usize,
++    had_choice: bool,
+ }
+ 
+ impl Asked {
++    pub(super) fn post_home_read(&self, trace: &CursorTrace, decision: CursorDecision, at: &Place,
++        had_choice: bool) -> Option<PostHomeRead> {
++        if !trace.suffix_enabled || trace.suffix_read.is_some() || trace.verified_open.is_none()
++            || !trace.home_span.as_ref()?.released_at(decision.index)
++        {
++            return None;
++        }
++        let CursorArm::Combined(job) = trace.arm else { return None };
++        let (prompt, reply) = at.tokens.split_at(at.start);
++        let original = self.place(&self.stand, prompt, prompt.len(), None);
++        let guard = self.check_home_period(trace, &original, reply, OpeningProbe::PeriodGated);
++        let (home, period, period_index) = (guard.home_source?, guard.period_source?, guard.period_index?);
++        if guard.status != "accepted" || guard.verified_through_index != Some(period_index)
++            || period_index.checked_add(1) != Some(decision.index) || reply.len() != decision.index
++            || decision.incoming_cursor != Some(period) || decision.lookup_cursor != Some(period)
++            || at.cursor != Some(period) || !self.valid_original_job_entry(prompt, job)
++        {
++            return None;
++        }
++        let (word, _) = super::job_relation::read_from(at, job)?;
++        (word.source == Some(job) && prompt.get(job) == Some(&word.token))
++            .then_some(PostHomeRead { word, home, period, period_index, had_choice })
++    }
++
+     // Pre-retry accounting consumes the frozen, emitted prefix through the first
+     // home period. The remaining suffix, question category and gold never enter this check.
+     fn check_home_period(&self, trace: &CursorTrace, at: &Place, reply: &[u32], mode: OpeningProbe) -> PeriodEvidence {
+@@ -1074,6 +1113,7 @@
+                 if !empty_read {
+                     trace.job_open_rival = mode;
+                     trace.opening_probe = probe.opener();
++                    trace.suffix_enabled = matches!(probe, OpeningProbe::SuffixNative | OpeningProbe::SuffixGated | OpeningProbe::SuffixUnverified);
+                 }
+             }
+             if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival, ..))) =
+@@ -1248,6 +1288,7 @@
+                 assistant_successor: trace.assistant_successor,
+                 assistant_span: trace.assistant_span,
+                 period_evidence,
++                suffix_read: trace.suffix_read,
+                 opening_reads: trace.opening_reads,
+                 assistant_next: trace.assistant_next,
+             });
+@@ -1311,6 +1352,8 @@
+             assistant_next_mode: None,
+             assistant_next: Vec::new(),
+             opening_probe: OpeningProbe::Off,
++            suffix_enabled: false,
++            suffix_read: None,
+             verified_open: None,
+             assistant_successor: None,
+             span_cursor: None,
+@@ -1603,7 +1646,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false, None, None, None, None, None, None,
++            false, None, None, None, None, None, None, None,
+         );
+     }
+ 
+@@ -1824,6 +1867,7 @@
+         job_copy: Option<Named>,
+         role_copy: Option<Named>,
+         home_value_entry: Option<Named>,
++        suffix: Option<PostHomeRead>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -1996,12 +2040,35 @@
+         } else {
+             (action, attempt_source)
+         };
++        let changed_suffix = suffix.and_then(|offer| {
++            let selected = offer.had_choice.then_some(*named);
++            let applied = !selected.is_some_and(|word| word.source == offer.word.source);
++            self.suffix_read = Some(serde_json::json!({
++                "status": if applied { "applied" } else { "same_source" },
++                "index":decision.index,"home_source":offer.home,"period_index":offer.period_index,
++                "period_source":offer.period,"incoming_cursor":decision.incoming_cursor,"lookup_cursor":decision.lookup_cursor,
++                "native_source":(!native_exhausted).then_some(proposal.source).flatten(),
++                "native_token":(!native_exhausted).then_some(proposal.token),
++                "selected_source":selected.and_then(|word| word.source),"selected_token":selected.map(|word| word.token),
++                "offered_source":offer.word.source,"offered_token":offer.word.token,
++            }));
++            applied.then_some(offer.word)
++        });
++        let (action, attempt_source) = if let Some(read) = changed_suffix {
++            *named = read;
++            ("post_home_wrong_source", read.source)
++        } else { (action, attempt_source) };
+         let mut proposal_raw = [NO_WORD; STEP_WORDS];
+         if words.len() == STEP_WORDS {
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if entered_home {
++        if changed_suffix.is_some() {
++            words.clear();
++            step_words(&mut words, forms, None, empty, history, at, *named);
++            raw.copy_from_slice(&words);
++            raw[0] = 4;
++        } else if entered_home {
+             words.clear();
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -314,6 +314,7 @@
+                         && matches!(
+                             event.action,
+                             "assistant_next"
++                                | "post_home_wrong_source"
+                                 | "job_is_successor"
+                                 | "job_value_assistant"
+                                 | "job_value_user"
+@@ -377,6 +378,9 @@
+         }
+         if let Some(event) = pass.assistant_span {
+             value["assistant_span"] = event;
++        }
++        if let Some(event) = pass.suffix_read {
++            value["suffix_read"] = event;
+         }
+         if let Some(event) = pass.period_evidence {
+             value["period_evidence"] = event;
+@@ -530,6 +534,9 @@
+         );
+     }
+     let (probe, base_mode) = match args[2].as_str() {
++        "suffix-wrong-native" => (OpeningProbe::SuffixNative, "pending-job-open-seed"),
++        "suffix-wrong-gated" => (OpeningProbe::SuffixGated, "pending-job-open-seed"),
++        "suffix-unverified" => (OpeningProbe::SuffixUnverified, "pending-job-open-seed"),
+         "period-job" => (OpeningProbe::PeriodJob, "pending-job-open-seed"),
+         "period-job-rival" => (OpeningProbe::PeriodJobRival, "pending-job-open-seed"),
+         "period-gated" => (OpeningProbe::PeriodGated, "pending-job-open-seed"),

@@ -1,0 +1,71 @@
+--- a/reader.rs
++++ b/reader.rs
+@@ -286,6 +286,7 @@
+     }
+ 
+-    fn nearest(&self, tokens: &[u32]) -> Vec<Match> {
+-        let mut by_interval: BTreeMap<_, Match> = BTreeMap::new();
++    fn nearest(&self, tokens: &[u32]) -> (Vec<Match>, Vec<Match>) {
++        let mut by_interval: BTreeMap<_, Match> = BTreeMap::new();
++        let mut exact = Vec::new();
+         let last = tokens.len() - 1;
+         for start in last.saturating_sub(MAX_VALUE).max(1)..last {
+@@ -326,7 +327,11 @@
+                     start,
+                     witness: index,
+-                    distance,
+-                };
+-                by_interval
++                    distance,
++                };
++                if apart == 0 || head_distance == 0 {
++                    exact.push(hit);
++                    continue;
++                }
++                by_interval
+                     .entry((hit.role, hit.start))
+                     .and_modify(|saved| {
+@@ -339,6 +344,6 @@
+         }
+         let mut hits: Vec<_> = by_interval.into_values().collect();
+-        hits.sort_by_key(|hit| hit.distance);
+-        hits
++        hits.sort_by_key(|hit| hit.distance);
++        (hits, exact)
+     }
+ 
+@@ -372,5 +377,5 @@
+             return (None, trace);
+         }
+-        let hits = self.nearest(original);
++        let (hits, exact) = self.nearest(original);
+         let distinct = |hit: &Match| {
+             json!({
+@@ -384,5 +389,6 @@
+         trace["nearest"] = json!(hits.first().map(distinct));
+         trace["competing"] = json!(hits.get(1).map(distinct));
+-        if hits.first().is_none_or(|hit| hit.distance.words > 0) {
++        trace["masked_exact"] = json!(exact.iter().map(distinct).collect::<Vec<_>>());
++        if !exact.iter().any(|hit| hit.distance.words == 0) {
+             if let Some((marker, _)) = self.marker(original, &self.interrogative, true) {
+                 trace["polarity"] = json!("question");
+@@ -392,6 +398,10 @@
+             }
+         }
+-        let Some(best) = hits.first() else {
+-            trace["status"] = json!("unread");
++        let Some(best) = hits.first() else {
++            trace["status"] = if exact.is_empty() {
++                json!("unread")
++            } else {
++                json!("exact_witness_masked")
++            };
+             return (None, trace);
+         };
+@@ -475,5 +485,5 @@
+         }
+         baseline["evidence"]["declarations"] = json!(declarations);
+-        baseline["evidence"]["declaration_reader"] = json!("masked_divisor_witness");
++        baseline["evidence"]["declaration_reader"] = json!("masked_divisor_witness_no_exact");
+         baseline["evidence"]["prior_declaration_reader"] = old;
+         Ok(baseline)

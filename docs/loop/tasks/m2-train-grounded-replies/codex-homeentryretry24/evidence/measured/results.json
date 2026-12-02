@@ -1,0 +1,5926 @@
+{
+  "fresh": [
+    {
+      "arm": "baseline",
+      "issued": 192,
+      "required_first_home": 160,
+      "retried": 192,
+      "retried_steps": 9216,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 4714,
+        "eos": 192,
+        "intact_home_openings": 80,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 24
+          },
+          {
+            "at": 12,
+            "n": 40
+          },
+          {
+            "at": 14,
+            "n": 20
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 9216,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 24
+          },
+          {
+            "at": 9,
+            "n": 48
+          },
+          {
+            "at": 11,
+            "n": 24
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      },
+      "retained_changes": [
+        {
+          "value": "same_offset",
+          "n": 192
+        }
+      ],
+      "preserved_baseline_exact_stops": 0
+    },
+    {
+      "arm": "both",
+      "issued": 192,
+      "required_first_home": 160,
+      "retried": 192,
+      "retried_steps": 9216,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 7,
+        "steps": 7301,
+        "eos": 102,
+        "intact_home_openings": 80,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 76,
+        "active_through_home_period": 76,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 7
+          },
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 12,
+            "n": 2
+          },
+          {
+            "at": 14,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 12
+          }
+        ],
+        "intent_followed": 20,
+        "intact_before_decision": 64
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 9216,
+        "eos": 0,
+        "intact_home_openings": 76,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 76,
+        "active_through_home_period": 76,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 19
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 64
+      },
+      "retained_changes": [
+        {
+          "value": "later",
+          "n": 76
+        },
+        {
+          "value": "same_offset",
+          "n": 116
+        }
+      ],
+      "preserved_baseline_exact_stops": 0
+    },
+    {
+      "arm": "entry",
+      "issued": 192,
+      "required_first_home": 160,
+      "retried": 192,
+      "retried_steps": 9216,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 7,
+        "steps": 7301,
+        "eos": 102,
+        "intact_home_openings": 80,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 76,
+        "active_through_home_period": 76,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 7
+          },
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 12,
+            "n": 2
+          },
+          {
+            "at": 14,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 12
+          }
+        ],
+        "intent_followed": 20,
+        "intact_before_decision": 64
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 9216,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 24
+          },
+          {
+            "at": 9,
+            "n": 48
+          },
+          {
+            "at": 11,
+            "n": 24
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      },
+      "retained_changes": [
+        {
+          "value": "same_offset",
+          "n": 192
+        }
+      ],
+      "preserved_baseline_exact_stops": 0
+    },
+    {
+      "arm": "opener",
+      "issued": 192,
+      "required_first_home": 160,
+      "retried": 192,
+      "retried_steps": 9216,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 4714,
+        "eos": 192,
+        "intact_home_openings": 80,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 24
+          },
+          {
+            "at": 12,
+            "n": 40
+          },
+          {
+            "at": 14,
+            "n": 20
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 9216,
+        "eos": 0,
+        "intact_home_openings": 76,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 19
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 64
+      },
+      "retained_changes": [
+        {
+          "value": "later",
+          "n": 76
+        },
+        {
+          "value": "same_offset",
+          "n": 116
+        }
+      ],
+      "preserved_baseline_exact_stops": 0
+    },
+    {
+      "arm": "wrong_entry",
+      "issued": 192,
+      "required_first_home": 160,
+      "retried": 192,
+      "retried_steps": 9216,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 4714,
+        "eos": 192,
+        "intact_home_openings": 80,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 76,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 24
+          },
+          {
+            "at": 12,
+            "n": 40
+          },
+          {
+            "at": 14,
+            "n": 20
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 9216,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 24
+          },
+          {
+            "at": 9,
+            "n": 48
+          },
+          {
+            "at": 11,
+            "n": 24
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      },
+      "retained_changes": [
+        {
+          "value": "same_offset",
+          "n": 192
+        }
+      ],
+      "preserved_baseline_exact_stops": 0
+    },
+    {
+      "arm": "wrong_opener",
+      "issued": 192,
+      "required_first_home": 160,
+      "retried": 192,
+      "retried_steps": 9216,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 4714,
+        "eos": 192,
+        "intact_home_openings": 80,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 76,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 24
+          },
+          {
+            "at": 12,
+            "n": 40
+          },
+          {
+            "at": 14,
+            "n": 20
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 9216,
+        "eos": 0,
+        "intact_home_openings": 76,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 76,
+        "correct_fallback_after_refusal": 76,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          },
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 19
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 64
+      },
+      "retained_changes": [
+        {
+          "value": "later",
+          "n": 76
+        },
+        {
+          "value": "same_offset",
+          "n": 116
+        }
+      ],
+      "preserved_baseline_exact_stops": 0
+    }
+  ],
+  "by_horizon": [
+    {
+      "horizon": 1,
+      "arm": "baseline",
+      "issued": 64,
+      "required_first_home": 32,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1632,
+        "eos": 64,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 1,
+      "arm": "both",
+      "issued": 64,
+      "required_first_home": 32,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 3,
+        "steps": 2486,
+        "eos": 31,
+        "intact_home_openings": 16,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 12,
+        "active_through_home_period": 12,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 3
+          },
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 12,
+            "n": 2
+          },
+          {
+            "at": 14,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 12,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 12,
+        "active_through_home_period": 12,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          },
+          {
+            "at": 19,
+            "n": 3
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 1,
+      "arm": "entry",
+      "issued": 64,
+      "required_first_home": 32,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 3,
+        "steps": 2486,
+        "eos": 31,
+        "intact_home_openings": 16,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 12,
+        "active_through_home_period": 12,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 3
+          },
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 12,
+            "n": 2
+          },
+          {
+            "at": 14,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 1,
+      "arm": "opener",
+      "issued": 64,
+      "required_first_home": 32,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1632,
+        "eos": 64,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 12,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          },
+          {
+            "at": 19,
+            "n": 3
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 1,
+      "arm": "wrong_entry",
+      "issued": 64,
+      "required_first_home": 32,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1632,
+        "eos": 64,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 12,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 1,
+      "arm": "wrong_opener",
+      "issued": 64,
+      "required_first_home": 32,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1632,
+        "eos": 64,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 12,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 12,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 12,
+        "correct_fallback_after_refusal": 12,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          },
+          {
+            "at": 19,
+            "n": 3
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 2,
+      "arm": "baseline",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1591,
+        "eos": 64,
+        "intact_home_openings": 32,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 16
+          },
+          {
+            "at": 14,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "arm": "both",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 4,
+        "steps": 2519,
+        "eos": 33,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 32,
+        "active_through_home_period": 32,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 4
+          },
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 4,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 32,
+        "active_through_home_period": 32,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 2,
+      "arm": "entry",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 4,
+        "steps": 2519,
+        "eos": 33,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 32,
+        "active_through_home_period": 32,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 4
+          },
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 4,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "arm": "opener",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1591,
+        "eos": 64,
+        "intact_home_openings": 32,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 16
+          },
+          {
+            "at": 14,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 2,
+      "arm": "wrong_entry",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1591,
+        "eos": 64,
+        "intact_home_openings": 32,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 32,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 16
+          },
+          {
+            "at": 14,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "arm": "wrong_opener",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1591,
+        "eos": 64,
+        "intact_home_openings": 32,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 32,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 16
+          },
+          {
+            "at": 14,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 32,
+        "correct_fallback_after_refusal": 32,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "horizon": 3,
+      "arm": "baseline",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1491,
+        "eos": 64,
+        "intact_home_openings": 32,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 16
+          },
+          {
+            "at": 14,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "arm": "both",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2296,
+        "eos": 38,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 32,
+        "active_through_home_period": 32,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 32,
+        "active_through_home_period": 32,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "arm": "entry",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2296,
+        "eos": 38,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 32,
+        "active_through_home_period": 32,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "arm": "opener",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1491,
+        "eos": 64,
+        "intact_home_openings": 32,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 16
+          },
+          {
+            "at": 14,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "arm": "wrong_entry",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1491,
+        "eos": 64,
+        "intact_home_openings": 32,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 32,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 16
+          },
+          {
+            "at": 14,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 8,
+            "n": 8
+          },
+          {
+            "at": 9,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "arm": "wrong_opener",
+      "issued": 64,
+      "required_first_home": 64,
+      "retried": 64,
+      "retried_steps": 3072,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1491,
+        "eos": 64,
+        "intact_home_openings": 32,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 32,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 11,
+            "n": 8
+          },
+          {
+            "at": 12,
+            "n": 16
+          },
+          {
+            "at": 14,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 3072,
+        "eos": 0,
+        "intact_home_openings": 32,
+        "named_home_entry": 32,
+        "physical_home_entry": 32,
+        "physical_to_home_period": 32,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 32,
+        "correct_fallback_after_refusal": 32,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 32
+          },
+          {
+            "at": 16,
+            "n": 8
+          },
+          {
+            "at": 18,
+            "n": 16
+          },
+          {
+            "at": 19,
+            "n": 8
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    }
+  ],
+  "by_fact_order": [
+    {
+      "order": 0,
+      "arm": "baseline",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2136,
+        "eos": 96,
+        "intact_home_openings": 80,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 24
+          },
+          {
+            "at": 12,
+            "n": 40
+          },
+          {
+            "at": 14,
+            "n": 20
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 24
+          },
+          {
+            "at": 9,
+            "n": 48
+          },
+          {
+            "at": 11,
+            "n": 24
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "order": 0,
+      "arm": "both",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 7,
+        "steps": 3574,
+        "eos": 64,
+        "intact_home_openings": 80,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 76,
+        "active_through_home_period": 76,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 7
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 12,
+            "n": 2
+          },
+          {
+            "at": 14,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 12
+          }
+        ],
+        "intent_followed": 20,
+        "intact_before_decision": 64
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 76,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 76,
+        "active_through_home_period": 76,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 19
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 64
+      }
+    },
+    {
+      "order": 0,
+      "arm": "entry",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 7,
+        "steps": 3574,
+        "eos": 64,
+        "intact_home_openings": 80,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 76,
+        "active_through_home_period": 76,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 7
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 12,
+            "n": 2
+          },
+          {
+            "at": 14,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 12
+          }
+        ],
+        "intent_followed": 20,
+        "intact_before_decision": 64
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 24
+          },
+          {
+            "at": 9,
+            "n": 48
+          },
+          {
+            "at": 11,
+            "n": 24
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "order": 0,
+      "arm": "opener",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2136,
+        "eos": 96,
+        "intact_home_openings": 80,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 24
+          },
+          {
+            "at": 12,
+            "n": 40
+          },
+          {
+            "at": 14,
+            "n": 20
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 76,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 19
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 64
+      }
+    },
+    {
+      "order": 0,
+      "arm": "wrong_entry",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2136,
+        "eos": 96,
+        "intact_home_openings": 80,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 76,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 24
+          },
+          {
+            "at": 12,
+            "n": 40
+          },
+          {
+            "at": 14,
+            "n": 20
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 24
+          },
+          {
+            "at": 9,
+            "n": 48
+          },
+          {
+            "at": 11,
+            "n": 24
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 32
+      }
+    },
+    {
+      "order": 0,
+      "arm": "wrong_opener",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2136,
+        "eos": 96,
+        "intact_home_openings": 80,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 76,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 24
+          },
+          {
+            "at": 12,
+            "n": 40
+          },
+          {
+            "at": 14,
+            "n": 20
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 32
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 76,
+        "named_home_entry": 76,
+        "physical_home_entry": 76,
+        "physical_to_home_period": 76,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 76,
+        "correct_fallback_after_refusal": 76,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 8,
+            "n": 5
+          },
+          {
+            "at": 9,
+            "n": 10
+          },
+          {
+            "at": 11,
+            "n": 5
+          },
+          {
+            "at": 16,
+            "n": 19
+          },
+          {
+            "at": 18,
+            "n": 38
+          },
+          {
+            "at": 19,
+            "n": 19
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 64
+      }
+    },
+    {
+      "order": 1,
+      "arm": "baseline",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2578,
+        "eos": 96,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "order": 1,
+      "arm": "both",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 3727,
+        "eos": 38,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "order": 1,
+      "arm": "entry",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 3727,
+        "eos": 38,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "order": 1,
+      "arm": "opener",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2578,
+        "eos": 96,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "order": 1,
+      "arm": "wrong_entry",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2578,
+        "eos": 96,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "order": 1,
+      "arm": "wrong_opener",
+      "issued": 96,
+      "required_first_home": 80,
+      "retried": 96,
+      "retried_steps": 4608,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 2578,
+        "eos": 96,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 4608,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 96
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    }
+  ],
+  "by_completion": [
+    {
+      "horizon": 1,
+      "completion": "continue",
+      "arm": "baseline",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 846,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "continue",
+      "arm": "both",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 3,
+        "steps": 1177,
+        "eos": 18,
+        "intact_home_openings": 16,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 12,
+        "active_through_home_period": 12,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 3
+          },
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 1
+          },
+          {
+            "at": 12,
+            "n": 2
+          },
+          {
+            "at": 14,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 12,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 12,
+        "active_through_home_period": 12,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 1
+          },
+          {
+            "at": 9,
+            "n": 2
+          },
+          {
+            "at": 11,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          },
+          {
+            "at": 19,
+            "n": 3
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "continue",
+      "arm": "entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 3,
+        "steps": 1177,
+        "eos": 18,
+        "intact_home_openings": 16,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 12,
+        "active_through_home_period": 12,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 3
+          },
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 1
+          },
+          {
+            "at": 12,
+            "n": 2
+          },
+          {
+            "at": 14,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "continue",
+      "arm": "opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 846,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 12,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 1
+          },
+          {
+            "at": 9,
+            "n": 2
+          },
+          {
+            "at": 11,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          },
+          {
+            "at": 19,
+            "n": 3
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "continue",
+      "arm": "wrong_entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 846,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 12,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "continue",
+      "arm": "wrong_opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 846,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 12,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 16,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 12,
+        "named_home_entry": 12,
+        "physical_home_entry": 12,
+        "physical_to_home_period": 12,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 12,
+        "correct_fallback_after_refusal": 12,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 1
+          },
+          {
+            "at": 9,
+            "n": 2
+          },
+          {
+            "at": 11,
+            "n": 1
+          },
+          {
+            "at": 16,
+            "n": 3
+          },
+          {
+            "at": 18,
+            "n": 6
+          },
+          {
+            "at": 19,
+            "n": 3
+          }
+        ],
+        "intent_followed": 12,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "stop",
+      "arm": "baseline",
+      "issued": 32,
+      "required_first_home": 0,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 786,
+        "eos": 32,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "stop",
+      "arm": "both",
+      "issued": 32,
+      "required_first_home": 0,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1309,
+        "eos": 13,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "stop",
+      "arm": "entry",
+      "issued": 32,
+      "required_first_home": 0,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1309,
+        "eos": 13,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "stop",
+      "arm": "opener",
+      "issued": 32,
+      "required_first_home": 0,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 786,
+        "eos": 32,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "stop",
+      "arm": "wrong_entry",
+      "issued": 32,
+      "required_first_home": 0,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 786,
+        "eos": 32,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 1,
+      "completion": "stop",
+      "arm": "wrong_opener",
+      "issued": 32,
+      "required_first_home": 0,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 786,
+        "eos": 32,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "continue",
+      "arm": "baseline",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 733,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "continue",
+      "arm": "both",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1238,
+        "eos": 17,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "continue",
+      "arm": "entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1238,
+        "eos": 17,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "continue",
+      "arm": "opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 733,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "continue",
+      "arm": "wrong_entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 733,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "continue",
+      "arm": "wrong_opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 733,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 16,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "stop",
+      "arm": "baseline",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 858,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "stop",
+      "arm": "both",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 4,
+        "steps": 1281,
+        "eos": 16,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 4
+          },
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          }
+        ],
+        "intent_followed": 4,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "stop",
+      "arm": "entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 4,
+        "steps": 1281,
+        "eos": 16,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": null,
+            "n": 4
+          },
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          }
+        ],
+        "intent_followed": 4,
+        "intact_before_decision": 16
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "stop",
+      "arm": "opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 858,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "stop",
+      "arm": "wrong_entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 858,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 2,
+      "completion": "stop",
+      "arm": "wrong_opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 858,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 16,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 16
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "continue",
+      "arm": "baseline",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 769,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "continue",
+      "arm": "both",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1090,
+        "eos": 21,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "continue",
+      "arm": "entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1090,
+        "eos": 21,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "continue",
+      "arm": "opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 769,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "continue",
+      "arm": "wrong_entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 769,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "continue",
+      "arm": "wrong_opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 769,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 16,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "stop",
+      "arm": "baseline",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 722,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "stop",
+      "arm": "both",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1206,
+        "eos": 17,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "stop",
+      "arm": "entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 1206,
+        "eos": 17,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 16,
+        "active_through_home_period": 16,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "stop",
+      "arm": "opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 722,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "stop",
+      "arm": "wrong_entry",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 722,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 0,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 0,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 8,
+            "n": 4
+          },
+          {
+            "at": 9,
+            "n": 8
+          },
+          {
+            "at": 11,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    },
+    {
+      "horizon": 3,
+      "completion": "stop",
+      "arm": "wrong_opener",
+      "issued": 32,
+      "required_first_home": 32,
+      "retried": 32,
+      "retried_steps": 1536,
+      "paired_first": 0,
+      "paired_returned": 0,
+      "first": {
+        "exact": 0,
+        "steps": 722,
+        "eos": 32,
+        "intact_home_openings": 16,
+        "named_home_entry": 0,
+        "physical_home_entry": 0,
+        "physical_to_home_period": 0,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 0,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 11,
+            "n": 4
+          },
+          {
+            "at": 12,
+            "n": 8
+          },
+          {
+            "at": 14,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      },
+      "returned": {
+        "exact": 0,
+        "steps": 1536,
+        "eos": 0,
+        "intact_home_openings": 16,
+        "named_home_entry": 16,
+        "physical_home_entry": 16,
+        "physical_to_home_period": 16,
+        "verified_entry": 0,
+        "active_through_home_period": 0,
+        "swapped_same_id_refused": 16,
+        "correct_fallback_after_refusal": 16,
+        "wrong_same_token_actually_emitted_from_rival": 0,
+        "offsets": [
+          {
+            "at": 2,
+            "n": 16
+          },
+          {
+            "at": 16,
+            "n": 4
+          },
+          {
+            "at": 18,
+            "n": 8
+          },
+          {
+            "at": 19,
+            "n": 4
+          }
+        ],
+        "intent_followed": 0,
+        "intact_before_decision": 0
+      }
+    }
+  ]
+}

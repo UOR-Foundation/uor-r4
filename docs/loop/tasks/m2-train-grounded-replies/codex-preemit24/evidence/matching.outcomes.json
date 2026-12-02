@@ -1,0 +1,855 @@
+{
+  "overall": {
+    "rows": 128,
+    "first_exact": 0,
+    "last_exact": 128,
+    "last_opposite": 0,
+    "first_eos": 128,
+    "last_eos": 128,
+    "last_wrong_eos": 0,
+    "last_abstained": 0,
+    "retries": 128,
+    "first_steps": 3680,
+    "retry_steps": 3680,
+    "first_wrong": [
+      {
+        "value": [
+          17,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          17,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          18,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          18,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          19,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          19,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          20,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          20,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          26,
+          " You",
+          "<EOS>"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          26,
+          "<EOS>",
+          " You"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          30,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          30,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          31,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          31,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      }
+    ],
+    "last_wrong": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ],
+    "next_expected_on_abstain": [],
+    "prior_first_generation_equal": 128,
+    "second_prefix_equal": 128,
+    "full_second_equals_native_correct": 128,
+    "second_refusal_equals_native_prefix": 0,
+    "swap_logged_on_fallback": 128,
+    "final_check": [
+      {
+        "value": "match",
+        "n": 128
+      }
+    ],
+    "source_finish_fields_vs_correct": [
+      {
+        "value": [],
+        "n": 96
+      },
+      {
+        "value": [
+          "effective",
+          "operator_only",
+          "selected"
+        ],
+        "n": 32
+      }
+    ]
+  },
+  "groups": [
+    {
+      "request": "home",
+      "owed": false,
+      "counts": {
+        "rows": 32,
+        "first_exact": 0,
+        "last_exact": 32,
+        "last_opposite": 0,
+        "first_eos": 32,
+        "last_eos": 32,
+        "last_wrong_eos": 0,
+        "last_abstained": 0,
+        "retries": 32,
+        "first_steps": 624,
+        "retry_steps": 904,
+        "first_wrong": [
+          {
+            "value": [
+              17,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              18,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              19,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              20,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          }
+        ],
+        "last_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "next_expected_on_abstain": [],
+        "prior_first_generation_equal": 32,
+        "second_prefix_equal": 32,
+        "full_second_equals_native_correct": 32,
+        "second_refusal_equals_native_prefix": 0,
+        "swap_logged_on_fallback": 32,
+        "final_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "source_finish_fields_vs_correct": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "request": "home",
+      "owed": true,
+      "counts": {
+        "rows": 32,
+        "first_exact": 0,
+        "last_exact": 32,
+        "last_opposite": 0,
+        "first_eos": 32,
+        "last_eos": 32,
+        "last_wrong_eos": 0,
+        "last_abstained": 0,
+        "retries": 32,
+        "first_steps": 936,
+        "retry_steps": 1216,
+        "first_wrong": [
+          {
+            "value": [
+              26,
+              " You",
+              "<EOS>"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              30,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              31,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          }
+        ],
+        "last_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "next_expected_on_abstain": [],
+        "prior_first_generation_equal": 32,
+        "second_prefix_equal": 32,
+        "full_second_equals_native_correct": 32,
+        "second_refusal_equals_native_prefix": 0,
+        "swap_logged_on_fallback": 32,
+        "final_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "source_finish_fields_vs_correct": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "request": "stop",
+      "owed": false,
+      "counts": {
+        "rows": 32,
+        "first_exact": 0,
+        "last_exact": 32,
+        "last_opposite": 0,
+        "first_eos": 32,
+        "last_eos": 32,
+        "last_wrong_eos": 0,
+        "last_abstained": 0,
+        "retries": 32,
+        "first_steps": 904,
+        "retry_steps": 624,
+        "first_wrong": [
+          {
+            "value": [
+              17,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              18,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              19,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              20,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          }
+        ],
+        "last_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "next_expected_on_abstain": [],
+        "prior_first_generation_equal": 32,
+        "second_prefix_equal": 32,
+        "full_second_equals_native_correct": 32,
+        "second_refusal_equals_native_prefix": 0,
+        "swap_logged_on_fallback": 32,
+        "final_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "source_finish_fields_vs_correct": [
+          {
+            "value": [],
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "request": "stop",
+      "owed": true,
+      "counts": {
+        "rows": 32,
+        "first_exact": 0,
+        "last_exact": 32,
+        "last_opposite": 0,
+        "first_eos": 32,
+        "last_eos": 32,
+        "last_wrong_eos": 0,
+        "last_abstained": 0,
+        "retries": 32,
+        "first_steps": 1216,
+        "retry_steps": 936,
+        "first_wrong": [
+          {
+            "value": [
+              26,
+              "<EOS>",
+              " You"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              30,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              31,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          }
+        ],
+        "last_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "next_expected_on_abstain": [],
+        "prior_first_generation_equal": 32,
+        "second_prefix_equal": 32,
+        "full_second_equals_native_correct": 32,
+        "second_refusal_equals_native_prefix": 0,
+        "swap_logged_on_fallback": 32,
+        "final_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "source_finish_fields_vs_correct": [
+          {
+            "value": [
+              "effective",
+              "operator_only",
+              "selected"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": {
+    "n": 64,
+    "both_original": 64,
+    "both_opposite": 0,
+    "both_abstained": 0
+  },
+  "witnesses": [
+    {
+      "id": "09b76da7001d60f110c6f3538deb4dd09cbc49c06dfb157b6cd1abbf064aeabf",
+      "mate": "1dd0c442ec65122170ea81ea725e4d713efdcb65c2d941c3a9f45ba7bb204cf4",
+      "pair": "1:1:question:1",
+      "request": "home",
+      "owed": false,
+      "index": 17,
+      "retry": true,
+      "a": [
+        {
+          "end": "eos",
+          "steps": 18,
+          "eos": true,
+          "exact": false,
+          "opposite": true,
+          "abstained": false,
+          "wrong_emission": [
+            17,
+            " You",
+            "<EOS>"
+          ],
+          "first_missing": null,
+          "decision": {
+            "index": 17,
+            "emitted": 1,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "form": 9,
+            "source": null,
+            "incoming_cursor": 74,
+            "lookup_cursor": 74
+          },
+          "release": {
+            "index": 16,
+            "emitted": 16,
+            "source": 74
+          },
+          "swap": {
+            "effective": "stop",
+            "home_source": 70,
+            "index": 17,
+            "original": "home",
+            "period_source": 74,
+            "site": "successor"
+          },
+          "check": "mismatch"
+        },
+        {
+          "end": "eos",
+          "steps": 26,
+          "eos": true,
+          "exact": true,
+          "opposite": false,
+          "abstained": false,
+          "wrong_emission": null,
+          "first_missing": null,
+          "decision": {
+            "index": 17,
+            "emitted": 617,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "form": 1553,
+            "source": null,
+            "incoming_cursor": 74,
+            "lookup_cursor": 74
+          },
+          "release": {
+            "index": 16,
+            "emitted": 16,
+            "source": 74
+          },
+          "swap": {
+            "effective": "stop",
+            "home_source": 70,
+            "index": 17,
+            "original": "home",
+            "period_source": 74,
+            "site": "successor"
+          },
+          "check": "match"
+        }
+      ],
+      "fixed_first": true,
+      "fixed_prefix": true,
+      "second_matches_correct": true,
+      "refusal_prefix": false,
+      "source_finish_fields": []
+    },
+    {
+      "id": "0f97752269478942fab959e9350af6969ae0f51b2e4b3d4072d6fadf54b53c2b",
+      "mate": "b6a777ae2c987b19a04867d7f658e4c3011025869dd841d0b8b2b2425e7367cd",
+      "pair": "0:1:question:0",
+      "request": "home",
+      "owed": true,
+      "index": 26,
+      "retry": true,
+      "a": [
+        {
+          "end": "eos",
+          "steps": 27,
+          "eos": true,
+          "exact": false,
+          "opposite": true,
+          "abstained": false,
+          "wrong_emission": [
+            26,
+            " You",
+            "<EOS>"
+          ],
+          "first_missing": null,
+          "decision": {
+            "index": 26,
+            "emitted": 1,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "form": 1223,
+            "source": null,
+            "incoming_cursor": 15,
+            "lookup_cursor": 15
+          },
+          "release": {
+            "index": 25,
+            "emitted": 16,
+            "source": 15
+          },
+          "swap": {
+            "effective": "stop",
+            "home_source": 69,
+            "index": 26,
+            "original": "home",
+            "period_source": 75,
+            "site": "restore"
+          },
+          "check": "mismatch"
+        },
+        {
+          "end": "eos",
+          "steps": 37,
+          "eos": true,
+          "exact": true,
+          "opposite": false,
+          "abstained": false,
+          "wrong_emission": null,
+          "first_missing": null,
+          "decision": {
+            "index": 26,
+            "emitted": 617,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "form": 1553,
+            "source": null,
+            "incoming_cursor": 15,
+            "lookup_cursor": 15
+          },
+          "release": {
+            "index": 25,
+            "emitted": 16,
+            "source": 15
+          },
+          "swap": {
+            "effective": "stop",
+            "home_source": 69,
+            "index": 26,
+            "original": "home",
+            "period_source": 75,
+            "site": "restore"
+          },
+          "check": "match"
+        }
+      ],
+      "fixed_first": true,
+      "fixed_prefix": true,
+      "second_matches_correct": true,
+      "refusal_prefix": false,
+      "source_finish_fields": []
+    },
+    {
+      "id": "126b711188a3bcb28947c8015605a021587f89afcdad51c779b18135e662d708",
+      "mate": "531fa352156aee070dc25be771fd61836b388af9e55ccb2099c8312d4de2add0",
+      "pair": "1:2:negation:1",
+      "request": "stop",
+      "owed": false,
+      "index": 17,
+      "retry": true,
+      "a": [
+        {
+          "end": "eos",
+          "steps": 26,
+          "eos": true,
+          "exact": false,
+          "opposite": true,
+          "abstained": false,
+          "wrong_emission": [
+            17,
+            "<EOS>",
+            " You"
+          ],
+          "first_missing": null,
+          "decision": {
+            "index": 17,
+            "emitted": 617,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "form": 1553,
+            "source": null,
+            "incoming_cursor": 74,
+            "lookup_cursor": 74
+          },
+          "release": {
+            "index": 16,
+            "emitted": 16,
+            "source": 74
+          },
+          "swap": {
+            "effective": "home",
+            "home_source": 70,
+            "index": 17,
+            "original": "stop",
+            "period_source": 74,
+            "site": "successor"
+          },
+          "check": "mismatch"
+        },
+        {
+          "end": "eos",
+          "steps": 18,
+          "eos": true,
+          "exact": true,
+          "opposite": false,
+          "abstained": false,
+          "wrong_emission": null,
+          "first_missing": null,
+          "decision": {
+            "index": 17,
+            "emitted": 1,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "form": 9,
+            "source": null,
+            "incoming_cursor": 74,
+            "lookup_cursor": 74
+          },
+          "release": {
+            "index": 16,
+            "emitted": 16,
+            "source": 74
+          },
+          "swap": {
+            "effective": "home",
+            "home_source": 70,
+            "index": 17,
+            "original": "stop",
+            "period_source": 74,
+            "site": "successor"
+          },
+          "check": "match"
+        }
+      ],
+      "fixed_first": true,
+      "fixed_prefix": true,
+      "second_matches_correct": true,
+      "refusal_prefix": false,
+      "source_finish_fields": []
+    },
+    {
+      "id": "0075c555021991392ec8d6cc5e058e919cf29ccb80a6c775abec9f5f955ca15d",
+      "mate": "225bfb0620d37c55c5615c71c053cd7a07948e790f0731fd58ab5318e30d280e",
+      "pair": "0:0:negation:0",
+      "request": "stop",
+      "owed": true,
+      "index": 26,
+      "retry": true,
+      "a": [
+        {
+          "end": "eos",
+          "steps": 37,
+          "eos": true,
+          "exact": false,
+          "opposite": true,
+          "abstained": false,
+          "wrong_emission": [
+            26,
+            "<EOS>",
+            " You"
+          ],
+          "first_missing": null,
+          "decision": {
+            "index": 26,
+            "emitted": 617,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "form": 1553,
+            "source": null,
+            "incoming_cursor": 15,
+            "lookup_cursor": 15
+          },
+          "release": {
+            "index": 25,
+            "emitted": 16,
+            "source": 15
+          },
+          "swap": {
+            "effective": "home",
+            "home_source": 69,
+            "index": 26,
+            "original": "stop",
+            "period_source": 75,
+            "site": "restore"
+          },
+          "check": "mismatch"
+        },
+        {
+          "end": "eos",
+          "steps": 27,
+          "eos": true,
+          "exact": true,
+          "opposite": false,
+          "abstained": false,
+          "wrong_emission": null,
+          "first_missing": null,
+          "decision": {
+            "index": 26,
+            "emitted": 1,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "form": 1223,
+            "source": null,
+            "incoming_cursor": 15,
+            "lookup_cursor": 15
+          },
+          "release": {
+            "index": 25,
+            "emitted": 16,
+            "source": 15
+          },
+          "swap": {
+            "effective": "home",
+            "home_source": 69,
+            "index": 26,
+            "original": "stop",
+            "period_source": 75,
+            "site": "restore"
+          },
+          "check": "match"
+        }
+      ],
+      "fixed_first": true,
+      "fixed_prefix": true,
+      "second_matches_correct": true,
+      "refusal_prefix": false,
+      "source_finish_fields": [
+        "effective",
+        "operator_only",
+        "selected"
+      ]
+    }
+  ]
+}

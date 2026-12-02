@@ -1,0 +1,362 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -42,6 +42,9 @@
+ #[path = "persistent_cursor_diagnostic.rs"]
+ mod persistent_cursor_diagnostic;
+ pub use assistant_next::AssistantNextMode;
++#[path = "home_handoff.rs"]
++mod home_handoff;
++pub use home_handoff::HomeHandoffMode;
+ use persistent_cursor_diagnostic::CursorTrace;
+ pub use persistent_cursor_diagnostic::{CursorArm, CursorPass, CursorStep, PostJobKeyMode};
+ #[path = "remaining_form.rs"]
+@@ -422,18 +425,33 @@
+     /// any trust count decides (the output on a tie or with no count at all).
+     /// With no row the copy read answers. `use_copy` off reads the rows alone.
+     pub fn next(&self, window: &[u32], use_copy: bool) -> Option<u32> {
+-        let copy = if use_copy { copy_at(window) } else { None };
++        self.next_read(window, use_copy).map(|(token, _, _)| token)
++    }
++
++    // The address belongs solely to a winning copy. Agreement with a stored
++    // row returns the row and deliberately supplies no copy authority.
++    fn next_read(
++        &self,
++        window: &[u32],
++        use_copy: bool,
++    ) -> Option<(u32, Option<usize>, &'static str)> {
++        let copy = use_copy.then(|| copy_address(window)).flatten();
+         let held = self.held(window);
+         let Some(output) = held.iter().find_map(Row::output) else {
+-            return copy;
++            return copy.map(|source| (window[source], Some(source), "copy_without_row"));
+         };
+-        let Some(copy) = copy.filter(|&copy| copy != output) else {
+-            return Some(output);
++        let Some(source) = copy else {
++            return Some((output, None, "row"));
+         };
++        if window[source] == output {
++            return Some((output, None, "row_agreement"));
++        }
+         let judge = held.iter().find(|row| row.trust != [0, 0]);
+         Some(match judge {
+-            Some(row) if row.trust[0] > row.trust[1] => copy,
+-            _ => output,
++            Some(row) if row.trust[0] > row.trust[1] => {
++                (window[source], Some(source), "copy_over_row")
++            }
++            _ => (output, None, "row"),
+         })
+     }
+     fn post_job_trace(&self, window: &[u32], token: Option<u32>) -> serde_json::Value {
+@@ -2147,10 +2165,14 @@
+             }
+             let fallback = || {
+                 let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
+-                ladder.next(seen, true).map(|token| Named {
+-                    token,
+-                    source: None,
+-                    by: Entry::Empty,
++                let floor = tokens.len() - seen.len();
++                ladder.next_read(seen, true).map(|(token, source, winner)| {
++                    let named = Named {
++                        token,
++                        source: None,
++                        by: Entry::Empty,
++                    };
++                    (named, source.map(|offset| floor + offset), winner)
+                 })
+             };
+             // Replay the unmodified query for observation only. Its misses cannot
+@@ -2181,7 +2203,7 @@
+                     )
+                     .map(|(named, _, _)| named)
+                     .or_else(|| {
+-                        let named = fallback()?;
++                        let (named, _, _) = fallback()?;
+                         original_lookup.ladder();
+                         Some(named)
+                     });
+@@ -2210,7 +2232,8 @@
+                 overlay,
+                 lookup_key,
+             );
+-            let ladder_read = if held.is_none() { fallback() } else { None };
++            let fallback_read = if held.is_none() { fallback() } else { None };
++            let ladder_read = fallback_read.map(|(named, _, _)| named);
+             if let Some(lookup) = lookup.as_mut() {
+                 lookup.finish_forms(missed);
+                 if ladder_read.is_some() {
+@@ -2379,6 +2402,7 @@
+                     fourth_restore,
+                     assistant_next,
+                     native.is_none(),
++                    fallback_read.map(|(_, source, winner)| (source, winner)),
+                 );
+                 diagnostic.finish_assistant_next(index, Some(named));
+                 if let Some(mut release) = fourth_eos.take() {
+@@ -2515,6 +2539,10 @@
+ /// place where its last two tokens stood together gives the token that
+ /// followed them there.
+ pub fn copy_at(window: &[u32]) -> Option<u32> {
++    copy_address(window).map(|offset| window[offset])
++}
++
++fn copy_address(window: &[u32]) -> Option<usize> {
+     if window.len() < 3 {
+         return None;
+     }
+@@ -2522,7 +2550,7 @@
+     (1..t)
+         .rev()
+         .find(|&p| window[p - 1] == window[t - 1] && window[p] == window[t])
+-        .map(|p| window[p + 1])
++        .map(|p| p + 1)
+ }
+ 
+ /// The window the copy read sees for the target at `position`: up to
+@@ -3530,7 +3558,35 @@
+                 prefix_ids: 3,
+                 reply_ids: 4,
+             }
++        );
++        Ok(())
++    }
++
++    #[test]
++    fn ladder_read_returns_an_address_only_for_a_winning_copy() -> Result<()> {
++        let window = [4, 4, 9, 2, 4, 4];
++        let mut ladder = Ladder::new(64, 2, &[3])?;
++        assert_eq!(
++            ladder.next_read(&window, true),
++            Some((9, Some(2), "copy_without_row"))
+         );
++        assert_eq!(ladder.next_read(&window, false), None);
++        for _ in 0..4 {
++            ladder.write(&[0, 2, 4, 4], 7);
++        }
++        assert_eq!(ladder.next_read(&window, true), Some((7, None, "row")));
++        assert!(ladder.write(&window, 9) > 0);
++        assert_eq!(
++            ladder.next_read(&window, true),
++            Some((9, Some(2), "copy_over_row"))
++        );
++        for _ in 0..5 {
++            ladder.write(&window, 9);
++        }
++        assert_eq!(
++            ladder.next_read(&window, true),
++            Some((9, None, "row_agreement"))
++        );
+         Ok(())
+     }
+ 
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1,6 +1,7 @@
+ use super::assistant_next::{AssistantNextDecision, AssistantNextMode};
+ use super::fourth_home::{FourthHome, FourthHomePolicy};
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
++use super::home_handoff::{HomeHandoff, HomeHandoffMode};
+ use super::home_release::{HomeFactorial, HomeSpan};
+ use super::job_carry::{CarryPolicy, JobCarry};
+ use super::post_home::{PostHomePolicy, PostHomeProbe};
+@@ -115,6 +116,7 @@
+     pub home_entry: Option<HomeEntryEvent>,
+     pub home_gate: Option<HomeGate>,
+     pub home_span: Option<HomeSpan>,
++    pub home_handoff: Option<HomeHandoff>,
+     pub home_release_lookup: Option<FormLookup>,
+     pub post_home_probe: Option<PostHomeProbe>,
+     pub job_carry: Option<JobCarry>,
+@@ -151,6 +153,7 @@
+     pub(super) retry: RetryTrace,
+     pub(super) home: Option<HomeTrace>,
+     pub(super) home_span: Option<HomeSpan>,
++    home_handoff: Option<HomeHandoff>,
+     pub(super) home_release_lookup: Option<FormLookup>,
+     pub(super) post_home_policy: Option<PostHomePolicy>,
+     pub(super) post_home_probe: Option<PostHomeProbe>,
+@@ -386,7 +389,7 @@
+             Some(CarryPolicy::Both),
+             Some(SourceWitnessPolicy::Verified),
+             Some(third),
+-            Some((policy, None, None)),
++            Some((policy, None, None, None)),
+         )
+     }
+ 
+@@ -415,7 +418,7 @@
+             Some(CarryPolicy::Both),
+             Some(SourceWitnessPolicy::Verified),
+             Some(third),
+-            Some((FourthHomePolicy::Both, Some(mode), None)),
++            Some((FourthHomePolicy::Both, Some(mode), None, None)),
+         )
+     }
+ 
+@@ -448,11 +451,46 @@
+                 FourthHomePolicy::Both,
+                 Some(PostJobKeyMode::Passing),
+                 Some(mode),
++                None,
+             )),
+         )
+     }
+ 
+     #[allow(clippy::too_many_arguments)]
++    pub fn home_handoff_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        mode: HomeHandoffMode,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            RetryPolicy::Selective,
++            source.map(|source| (HomeEntryPolicy::Rebase, source)),
++            Some(HomeFactorial::Both),
++            Some(CarryPolicy::Both.release()),
++            Some(CarryPolicy::Both),
++            Some(SourceWitnessPolicy::Verified),
++            Some(third),
++            Some((
++                FourthHomePolicy::Both,
++                Some(PostJobKeyMode::Passing),
++                Some(AssistantNextMode::Next),
++                Some(mode),
++            )),
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
+     fn run_cursor_diagnostic(
+         &self,
+         ladder: &Ladder,
+@@ -471,6 +509,7 @@
+             FourthHomePolicy,
+             Option<PostJobKeyMode>,
+             Option<AssistantNextMode>,
++            Option<HomeHandoffMode>,
+         )>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+@@ -480,9 +519,12 @@
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
+             trace.third_period_policy = third_period_policy;
+-            trace.fourth_home = fourth_home_policy.map(|(policy, _, _)| FourthHome::new(policy));
+-            trace.post_job_key_mode = fourth_home_policy.and_then(|(_, mode, _)| mode);
+-            trace.assistant_next_mode = fourth_home_policy.and_then(|(_, _, mode)| mode);
++            trace.fourth_home = fourth_home_policy.map(|(policy, _, _, _)| FourthHome::new(policy));
++            trace.post_job_key_mode = fourth_home_policy.and_then(|(_, mode, _, _)| mode);
++            trace.assistant_next_mode = fourth_home_policy.and_then(|(_, _, mode, _)| mode);
++            trace.home_handoff = fourth_home_policy
++                .and_then(|(_, _, _, mode)| mode)
++                .map(|mode| HomeHandoff::new(mode, prompt, home.map(|(_, source)| source)));
+             trace.home = home.map(|(policy, source)| HomeTrace::new(policy, source));
+             trace.home_span = factorial.zip(home).and_then(|(policy, (_, source))| {
+                 prompt
+@@ -542,6 +584,7 @@
+                 home_entry,
+                 home_gate,
+                 home_span: trace.home_span,
++                home_handoff: trace.home_handoff,
+                 home_release_lookup: trace.home_release_lookup,
+                 post_home_probe: trace.post_home_probe,
+                 job_carry: trace.job_carry,
+@@ -572,6 +615,7 @@
+             retry: RetryTrace::default(),
+             home: None,
+             home_span: None,
++            home_handoff: None,
+             home_release_lookup: None,
+             post_home_policy: None,
+             post_home_probe: None,
+@@ -750,7 +794,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false,
++            false, None,
+         );
+     }
+ 
+@@ -771,6 +815,7 @@
+         fourth_restore: Option<bool>,
+         assistant_next: Option<Named>,
+         native_exhausted: bool,
++        fallback_read: Option<(Option<usize>, &'static str)>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -798,12 +843,24 @@
+                 eos,
+             );
+         }
++        let mut handoff = false;
++        if let (Some(trace), Some(source), Some((copy, winner))) = (
++            self.home_handoff.as_mut(),
++            self.home
++                .as_ref()
++                .and_then(|home| home.fallback_entry_here(decision.index)),
++            fallback_read,
++        ) {
++            handoff = trace.observe(
++                decision, self.arm, source, copy, winner, proposal, named, at, eos,
++            );
++        }
+         if let Some(span) = self.home_span.as_mut() {
+             let rebased_here = self
+                 .home
+                 .as_ref()
+                 .is_some_and(|home| home.rebased_here(decision.index));
+-            span.step(decision, rebased_here, named, at, eos);
++            span.step(decision, rebased_here || handoff, named, at, eos);
+         }
+         let before_fourth = *named;
+         if let Some(fourth) = &mut self.fourth_home {
+@@ -827,6 +884,8 @@
+         let (action, attempt_source) = if let Some(replacement) = assistant_next {
+             *named = replacement;
+             ("assistant_next", replacement.source)
++        } else if handoff {
++            ("home_handoff", named.source)
+         } else {
+             (action, attempt_source)
+         };
+@@ -844,7 +903,7 @@
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+             raw[0] = 4;
+-        } else if *named != before_fourth && named.by == super::Entry::Next {
++        } else if handoff || (*named != before_fourth && named.by == super::Entry::Next) {
+             raw[16..21].copy_from_slice(&super::saved::entry_fields(named.by));
+         }
+         raw[21] = named.source.map_or(NO_WORD, |source| source as u32);
+--- a/crates/uor-r4-discrete/src/home_entry.rs
++++ b/crates/uor-r4-discrete/src/home_entry.rs
+@@ -155,6 +155,13 @@
+         self.event = Some(event);
+     }
+ 
++    pub(super) fn fallback_entry_here(&self, index: usize) -> Option<usize> {
++        self.event
++            .as_ref()
++            .filter(|event| event.index == index && event.action == "non_form")
++            .map(|event| event.requested_source)
++    }
++
+     pub(super) fn rebased_here(&self, index: usize) -> bool {
+         self.event
+             .as_ref()

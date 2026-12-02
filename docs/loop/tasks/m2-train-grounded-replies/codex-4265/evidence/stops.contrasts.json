@@ -1,0 +1,445 @@
+{
+  "stock_to_token": {
+    "issued": 16,
+    "counts": {
+      "earlier": 4,
+      "later": 12
+    },
+    "transitions": [
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 17,
+          "expected": 2390,
+          "emitted": 267
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 16,
+          "expected": 317,
+          "emitted": 280
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 280,
+          "emitted": 317
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 16,
+          "expected": 1607,
+          "emitted": 492
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 0,
+          "expected": 2997,
+          "emitted": 617
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 492,
+          "emitted": 1607
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 267,
+          "emitted": 2390
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 14,
+          "expected": 3160,
+          "emitted": 2537
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 2537,
+          "emitted": 3160
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 268
+        },
+        "after": {
+          "offset": 4,
+          "expected": 1323,
+          "emitted": 262
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 268
+        },
+        "after": {
+          "offset": 13,
+          "expected": 2939,
+          "emitted": 535
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 268
+        },
+        "after": {
+          "offset": 4,
+          "expected": 3815,
+          "emitted": 2330
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 268
+        },
+        "after": {
+          "offset": 17,
+          "expected": 1467,
+          "emitted": 3869
+        },
+        "count": 1
+      }
+    ]
+  },
+  "stock_to_joint": {
+    "issued": 16,
+    "counts": {
+      "earlier": 4,
+      "later": 12
+    },
+    "transitions": [
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 0,
+          "expected": 2997,
+          "emitted": 617
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 20,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 6
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 268
+        },
+        "after": {
+          "offset": 20,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 268
+        },
+        "after": {
+          "offset": 22,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 268
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      }
+    ]
+  },
+  "token_to_joint": {
+    "issued": 16,
+    "counts": {
+      "later": 12,
+      "same_offset": 4
+    },
+    "transitions": [
+      {
+        "before": {
+          "offset": 4,
+          "expected": 1323,
+          "emitted": 262
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 17,
+          "expected": 2390,
+          "emitted": 267
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 16,
+          "expected": 317,
+          "emitted": 280
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 280,
+          "emitted": 317
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 16,
+          "expected": 1607,
+          "emitted": 492
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 2939,
+          "emitted": 535
+        },
+        "after": {
+          "offset": 20,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 2997,
+          "emitted": 617
+        },
+        "after": {
+          "offset": 0,
+          "expected": 2997,
+          "emitted": 617
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 492,
+          "emitted": 1607
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 3815,
+          "emitted": 2330
+        },
+        "after": {
+          "offset": 20,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 267,
+          "emitted": 2390
+        },
+        "after": {
+          "offset": 23,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 3160,
+          "emitted": 2537
+        },
+        "after": {
+          "offset": 20,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 2537,
+          "emitted": 3160
+        },
+        "after": {
+          "offset": 20,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 17,
+          "expected": 1467,
+          "emitted": 3869
+        },
+        "after": {
+          "offset": 22,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 1
+      }
+    ]
+  }
+}

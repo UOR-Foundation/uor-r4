@@ -1,0 +1,2344 @@
+[
+  {
+    "discarded": true,
+    "fixture": "post_home_retry_key",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": true,
+      "missed_before": true,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                2997
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 2997,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        }
+      ],
+      "state": "neutral",
+      "winner": {
+        "empty": false,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "form": 1223,
+        "form_index": 0,
+        "history": [
+          0,
+          2,
+          3142779526,
+          3456110592,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 913,
+        "tier": "own",
+        "token": 2997
+      }
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "form": 1223,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "job-neutral",
+      "reordered": false
+    }
+  },
+  {
+    "discarded": false,
+    "fixture": "post_home_retry_key",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": true,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": true,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                2997
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 2997,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": true,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        }
+      ],
+      "state": "neutral",
+      "winner": {
+        "empty": true,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "form": 1223,
+        "form_index": 0,
+        "history": [
+          0,
+          2,
+          3142779526,
+          3456110592,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 913,
+        "tier": "own",
+        "token": 2997
+      }
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": true,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "form": 1223,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "job-neutral",
+      "reordered": false
+    }
+  },
+  {
+    "absent": {
+      "effective_forms": [
+        1223
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "form": 9,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "form_absent",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "eos-neutral",
+      "reordered": false
+    },
+    "capped": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": 10,
+          "actual_token": 16,
+          "copy_action": "native_next",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": true,
+          "source_matches": true
+        }
+      ],
+      "period_index": 9,
+      "period_source": 10,
+      "policy": "both",
+      "release_enabled": true,
+      "release_index": null,
+      "release_pending_at_end": true,
+      "start": 9,
+      "stop": "complete",
+      "turn_end": 12
+    },
+    "collision": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "form": 1223,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "collision",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "job-neutral",
+      "reordered": false
+    },
+    "early": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": null,
+          "actual_token": 1,
+          "copy_action": "native_eos",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": false,
+          "source_matches": false
+        }
+      ],
+      "period_index": null,
+      "period_source": null,
+      "policy": "both",
+      "release_enabled": true,
+      "release_index": null,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "native_eos",
+      "turn_end": 12
+    },
+    "fixture": "post_home_collisions_absent_and_guard"
+  },
+  {
+    "fixture": "post_home_policies",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "ladder",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 4294967294,
+          "tier": "shared"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 4294967294,
+          "tier": "shared"
+        }
+      ],
+      "state": "nothing",
+      "winner": null
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "nothing",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [],
+      "policy": "baseline",
+      "reordered": false
+    },
+    "raw": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      913
+    ],
+    "successor": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      22378,
+      1615911360,
+      33555345,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      35
+    ]
+  },
+  {
+    "fixture": "post_home_policies",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "ladder",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 4294967294,
+          "tier": "shared"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 4294967294,
+          "tier": "shared"
+        }
+      ],
+      "state": "neutral",
+      "winner": null
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [],
+      "policy": "empty-neutral",
+      "reordered": false
+    },
+    "raw": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      913
+    ],
+    "successor": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      22378,
+      1615911360,
+      33555345,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      35
+    ]
+  },
+  {
+    "fixture": "post_home_policies",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 1,
+              "wrong": 0
+            }
+          ],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        }
+      ],
+      "state": "nothing",
+      "winner": {
+        "empty": false,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "form": 9,
+        "form_index": 1,
+        "history": [
+          0,
+          2,
+          3142779526,
+          3456110592,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 913,
+        "tier": "own",
+        "token": 1
+      }
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "nothing",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "form": 9,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "eos-nothing",
+      "reordered": false
+    },
+    "raw": [
+      0,
+      1,
+      9,
+      0,
+      0,
+      913,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      1,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      1
+    ],
+    "successor": null
+  },
+  {
+    "fixture": "post_home_policies",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "ladder",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                2997
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "rejected_non_eos",
+              "token": 2997,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 4294967294,
+          "tier": "shared"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 4294967294,
+          "tier": "shared"
+        }
+      ],
+      "state": "nothing",
+      "winner": null
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "nothing",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "form": 1223,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "job-nothing",
+      "reordered": false
+    },
+    "raw": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      913
+    ],
+    "successor": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      22378,
+      1615911360,
+      33555345,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      35
+    ]
+  },
+  {
+    "fixture": "post_home_policies",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 1,
+              "wrong": 0
+            }
+          ],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        }
+      ],
+      "state": "neutral",
+      "winner": {
+        "empty": false,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "form": 9,
+        "form_index": 1,
+        "history": [
+          0,
+          2,
+          3142779526,
+          3456110592,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 913,
+        "tier": "own",
+        "token": 1
+      }
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "form": 9,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "eos-neutral",
+      "reordered": false
+    },
+    "raw": [
+      0,
+      1,
+      9,
+      0,
+      0,
+      913,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      1,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      1
+    ],
+    "successor": null
+  },
+  {
+    "fixture": "post_home_policies",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                2997
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 2997,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        }
+      ],
+      "state": "neutral",
+      "winner": {
+        "empty": false,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "form": 1223,
+        "form_index": 0,
+        "history": [
+          0,
+          2,
+          3142779526,
+          3456110592,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 913,
+        "tier": "own",
+        "token": 2997
+      }
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "form": 1223,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "job-neutral",
+      "reordered": false
+    },
+    "raw": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      913,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      1,
+      0,
+      0,
+      0,
+      2997,
+      4294967295,
+      2997
+    ],
+    "successor": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      4294967295,
+      0,
+      22378,
+      1615911360,
+      33557429,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      4294967295,
+      1,
+      0,
+      0,
+      0,
+      1541,
+      4294967295,
+      1541
+    ]
+  },
+  {
+    "fixture": "post_home_policies",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223,
+        9
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                2997
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 2997,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 1,
+              "wrong": 0
+            }
+          ],
+          "form": 9,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        }
+      ],
+      "state": "neutral",
+      "winner": {
+        "empty": false,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "form": 1223,
+        "form_index": 0,
+        "history": [
+          0,
+          2,
+          3142779526,
+          3456110592,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 913,
+        "tier": "own",
+        "token": 2997
+      }
+    },
+    "probe": {
+      "effective_forms": [
+        1223,
+        9
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "form": 1223,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        },
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "form": 9,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "both-neutral",
+      "reordered": false
+    },
+    "raw": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      913,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      1,
+      0,
+      0,
+      0,
+      2997,
+      4294967295,
+      2997
+    ],
+    "successor": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      4294967295,
+      0,
+      22378,
+      1615911360,
+      33557429,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      4294967295,
+      1,
+      0,
+      0,
+      0,
+      1541,
+      4294967295,
+      1541
+    ]
+  },
+  {
+    "fixture": "post_home_policies",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        9,
+        1223
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223,
+        9
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": true,
+        "agree": false,
+        "explain": false,
+        "precise": true,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 1,
+              "wrong": 0
+            }
+          ],
+          "form": 9,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                2997
+              ],
+              "right": 2,
+              "slot": 0,
+              "source": null,
+              "status": "qualified",
+              "token": 2997,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 1,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        }
+      ],
+      "state": "neutral",
+      "winner": {
+        "empty": false,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "form": 9,
+        "form_index": 0,
+        "history": [
+          0,
+          2,
+          3142779526,
+          3456110592,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 913,
+        "tier": "own",
+        "token": 1
+      }
+    },
+    "probe": {
+      "effective_forms": [
+        9,
+        1223
+      ],
+      "index": 10,
+      "job_anchor": {
+        "observed_entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "observed_form": 1223,
+        "observed_source": null,
+        "observed_token": 2997,
+        "same_native_opener": true
+      },
+      "mask": "neutral",
+      "original_forms": [
+        1223,
+        9
+      ],
+      "placements": [
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "form": 1223,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        },
+        {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "form": 9,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "origin": "synthesized_native_token",
+          "right": 2,
+          "status": "installed",
+          "tail": 913,
+          "wrong": 0
+        }
+      ],
+      "policy": "both-neutral-reversed",
+      "reordered": true
+    },
+    "raw": [
+      0,
+      0,
+      9,
+      0,
+      0,
+      913,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      1,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      1
+    ],
+    "successor": null
+  }
+]

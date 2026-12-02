@@ -1,0 +1,73 @@
+{
+  "boundaries": 32,
+  "original_successor_on_tape": 1541,
+  "wrong_successor_on_tape": 1589,
+  "native_openers": [
+    [
+      1,
+      8
+    ],
+    [
+      439,
+      24
+    ]
+  ],
+  "authenticated_native_successors": [
+    [
+      {
+        "emitted": null,
+        "source": null,
+        "form": null,
+        "action": null
+      },
+      32
+    ]
+  ],
+  "wrong_native_successors": [
+    [
+      {
+        "emitted": null,
+        "source": null,
+        "form": null,
+        "action": null
+      },
+      32
+    ]
+  ],
+  "terminals": {
+    "selected_auth": [
+      [
+        "exhausted",
+        32
+      ]
+    ],
+    "selected_wrong": [
+      [
+        "exhausted",
+        32
+      ]
+    ],
+    "returned_native": [
+      [
+        "cap",
+        24
+      ],
+      [
+        "eos",
+        8
+      ]
+    ],
+    "returned_auth": [
+      [
+        "cap",
+        32
+      ]
+    ],
+    "returned_wrong": [
+      [
+        "cap",
+        32
+      ]
+    ]
+  }
+}

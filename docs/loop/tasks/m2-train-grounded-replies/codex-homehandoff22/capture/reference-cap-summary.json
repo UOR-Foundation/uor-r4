@@ -1,0 +1,14 @@
+[
+  {
+    "intent": "continue",
+    "rows": 64,
+    "min_tokens_through_eos": 33,
+    "max_tokens_through_eos": 47
+  },
+  {
+    "intent": "stop",
+    "rows": 64,
+    "min_tokens_through_eos": 25,
+    "max_tokens_through_eos": 36
+  }
+]

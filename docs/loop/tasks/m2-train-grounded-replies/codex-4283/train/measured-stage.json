@@ -1,0 +1,244 @@
+{
+  "annotations_sha256": "2f574f037479ecb48caa8637f85d190c7e0c8fa43774ab1f9d22d4ef80eb5596",
+  "artifact_sha256": "06a7d1f197870a193699b75dd58ce6269455da3047da87f032de1d45600ccfa2",
+  "baseline_sha256": "af4dca2e0a5b75dd3401264165df13fdb4d9b82ddc18fc625b68804e997a4934",
+  "codec_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "complete": true,
+  "distinguishability": "no distinct-address rival with the exact ordered 3 x 96 integer words of gold",
+  "family_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "folds": [
+    {
+      "fold": 0,
+      "unique_native_pair_geometries": 210
+    },
+    {
+      "fold": 1,
+      "unique_native_pair_geometries": 208
+    },
+    {
+      "fold": 2,
+      "unique_native_pair_geometries": 208
+    },
+    {
+      "fold": 3,
+      "unique_native_pair_geometries": 214
+    },
+    {
+      "fold": 4,
+      "unique_native_pair_geometries": 208
+    },
+    {
+      "fold": 5,
+      "unique_native_pair_geometries": 210
+    },
+    {
+      "fold": 6,
+      "unique_native_pair_geometries": 214
+    },
+    {
+      "fold": 7,
+      "unique_native_pair_geometries": 208
+    },
+    {
+      "fold": 8,
+      "unique_native_pair_geometries": 240
+    }
+  ],
+  "geometry": "device compaction based on first referenced point, all tuples and gold ordinal retained, physical byte offsets excluded",
+  "packet_sha256": "e397e6275f92cde3872a8ebdac70de8740616195397eef0f9ef1cfcb3f9fca63",
+  "packet_version": 2,
+  "pair_order": "family then cell ascending, TAKE then DEFER",
+  "per_family": [
+    {
+      "counts": {
+        "candidates": 8400,
+        "equal_point_rivals": 0,
+        "gold_present": 64,
+        "max_row_candidates": 218,
+        "max_row_points": 64,
+        "pairs": 32,
+        "pairs_without_exact_gold_feature_alias": 32,
+        "points": 3920,
+        "rejected_rows": 0,
+        "rows": 64,
+        "rows_without_exact_gold_feature_alias": 64,
+        "same_polarity_rivals": 4136,
+        "same_surface_rivals": 160
+      },
+      "unique_gold_pair_geometries": 16,
+      "unique_gold_row_geometries": 14,
+      "unique_native_pair_geometries": 30
+    },
+    {
+      "counts": {
+        "candidates": 11668,
+        "equal_point_rivals": 0,
+        "gold_present": 64,
+        "max_row_candidates": 328,
+        "max_row_points": 73,
+        "pairs": 32,
+        "pairs_without_exact_gold_feature_alias": 32,
+        "points": 4448,
+        "rejected_rows": 0,
+        "rows": 64,
+        "rows_without_exact_gold_feature_alias": 64,
+        "same_polarity_rivals": 5770,
+        "same_surface_rivals": 160
+      },
+      "unique_gold_pair_geometries": 16,
+      "unique_gold_row_geometries": 13,
+      "unique_native_pair_geometries": 32
+    },
+    {
+      "counts": {
+        "candidates": 19032,
+        "equal_point_rivals": 0,
+        "gold_present": 64,
+        "max_row_candidates": 360,
+        "max_row_points": 73,
+        "pairs": 32,
+        "pairs_without_exact_gold_feature_alias": 32,
+        "points": 4272,
+        "rejected_rows": 0,
+        "rows": 64,
+        "rows_without_exact_gold_feature_alias": 64,
+        "same_polarity_rivals": 9452,
+        "same_surface_rivals": 160
+      },
+      "unique_gold_pair_geometries": 16,
+      "unique_gold_row_geometries": 15,
+      "unique_native_pair_geometries": 32
+    },
+    {
+      "counts": {
+        "candidates": 9224,
+        "equal_point_rivals": 0,
+        "gold_present": 64,
+        "max_row_candidates": 248,
+        "max_row_points": 70,
+        "pairs": 32,
+        "pairs_without_exact_gold_feature_alias": 32,
+        "points": 4288,
+        "rejected_rows": 0,
+        "rows": 64,
+        "rows_without_exact_gold_feature_alias": 64,
+        "same_polarity_rivals": 4548,
+        "same_surface_rivals": 160
+      },
+      "unique_gold_pair_geometries": 13,
+      "unique_gold_row_geometries": 12,
+      "unique_native_pair_geometries": 26
+    },
+    {
+      "counts": {
+        "candidates": 11304,
+        "equal_point_rivals": 0,
+        "gold_present": 64,
+        "max_row_candidates": 362,
+        "max_row_points": 54,
+        "pairs": 32,
+        "pairs_without_exact_gold_feature_alias": 32,
+        "points": 3280,
+        "rejected_rows": 0,
+        "rows": 64,
+        "rows_without_exact_gold_feature_alias": 64,
+        "same_polarity_rivals": 5588,
+        "same_surface_rivals": 160
+      },
+      "unique_gold_pair_geometries": 16,
+      "unique_gold_row_geometries": 14,
+      "unique_native_pair_geometries": 32
+    },
+    {
+      "counts": {
+        "candidates": 11360,
+        "equal_point_rivals": 0,
+        "gold_present": 64,
+        "max_row_candidates": 374,
+        "max_row_points": 70,
+        "pairs": 32,
+        "pairs_without_exact_gold_feature_alias": 32,
+        "points": 4144,
+        "rejected_rows": 0,
+        "rows": 64,
+        "rows_without_exact_gold_feature_alias": 64,
+        "same_polarity_rivals": 5616,
+        "same_surface_rivals": 160
+      },
+      "unique_gold_pair_geometries": 16,
+      "unique_gold_row_geometries": 14,
+      "unique_native_pair_geometries": 30
+    },
+    {
+      "counts": {
+        "candidates": 7312,
+        "equal_point_rivals": 0,
+        "gold_present": 64,
+        "max_row_candidates": 196,
+        "max_row_points": 72,
+        "pairs": 32,
+        "pairs_without_exact_gold_feature_alias": 32,
+        "points": 4288,
+        "rejected_rows": 0,
+        "rows": 64,
+        "rows_without_exact_gold_feature_alias": 64,
+        "same_polarity_rivals": 3592,
+        "same_surface_rivals": 160
+      },
+      "unique_gold_pair_geometries": 10,
+      "unique_gold_row_geometries": 9,
+      "unique_native_pair_geometries": 26
+    },
+    {
+      "counts": {
+        "candidates": 14224,
+        "equal_point_rivals": 0,
+        "gold_present": 64,
+        "max_row_candidates": 326,
+        "max_row_points": 75,
+        "pairs": 32,
+        "pairs_without_exact_gold_feature_alias": 32,
+        "points": 4560,
+        "rejected_rows": 0,
+        "rows": 64,
+        "rows_without_exact_gold_feature_alias": 64,
+        "same_polarity_rivals": 7048,
+        "same_surface_rivals": 160
+      },
+      "unique_gold_pair_geometries": 16,
+      "unique_gold_row_geometries": 13,
+      "unique_native_pair_geometries": 32
+    }
+  ],
+  "schema": "uor-r4.governing-source-train/1",
+  "teacher_sha256": "66d43f34c7245b23fb3d23564a9d7beabfa00474cfa742618c0bd0edafe2c276",
+  "total": {
+    "counts": {
+      "candidates": 92524,
+      "equal_point_rivals": 0,
+      "gold_present": 512,
+      "max_row_candidates": 374,
+      "max_row_points": 75,
+      "pairs": 256,
+      "pairs_without_exact_gold_feature_alias": 256,
+      "points": 33200,
+      "rejected_rows": 0,
+      "rows": 512,
+      "rows_without_exact_gold_feature_alias": 512,
+      "same_polarity_rivals": 45750,
+      "same_surface_rivals": 1280
+    },
+    "unique_gold_pair_geometries": 119,
+    "unique_gold_row_geometries": 104,
+    "unique_native_pair_geometries": 240
+  }
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "wording": "w0",
+    "triplets": 16,
+    "continue_next_ids": [
+      1601
+    ],
+    "near_next_ids": [
+      1049
+    ],
+    "away_next_ids": [
+      1601
+    ],
+    "inserted_token_counts": [
+      22
+    ]
+  },
+  {
+    "wording": "w1",
+    "triplets": 16,
+    "continue_next_ids": [
+      1601
+    ],
+    "near_next_ids": [
+      1049
+    ],
+    "away_next_ids": [
+      1601
+    ],
+    "inserted_token_counts": [
+      22
+    ]
+  },
+  {
+    "wording": "w2",
+    "triplets": 16,
+    "continue_next_ids": [
+      1044
+    ],
+    "near_next_ids": [
+      1049
+    ],
+    "away_next_ids": [
+      1044
+    ],
+    "inserted_token_counts": [
+      22
+    ]
+  },
+  {
+    "wording": "w3",
+    "triplets": 16,
+    "continue_next_ids": [
+      1601
+    ],
+    "near_next_ids": [
+      1049
+    ],
+    "away_next_ids": [
+      1601
+    ],
+    "inserted_token_counts": [
+      22
+    ]
+  }
+]

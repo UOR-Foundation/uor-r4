@@ -1,0 +1,80 @@
+[
+  {
+    "baseline": "native",
+    "arm": "job",
+    "rows": 128,
+    "first_recovered": 0,
+    "first_regressed": 0,
+    "returned_recovered": 0,
+    "returned_regressed": 0,
+    "retries_removed": 32,
+    "needed_retries_removed": 0,
+    "redundant_retries_removed": 32,
+    "retries_added": 0
+  },
+  {
+    "baseline": "native",
+    "arm": "gated",
+    "rows": 128,
+    "first_recovered": 0,
+    "first_regressed": 0,
+    "returned_recovered": 0,
+    "returned_regressed": 0,
+    "retries_removed": 32,
+    "needed_retries_removed": 0,
+    "redundant_retries_removed": 32,
+    "retries_added": 0
+  },
+  {
+    "baseline": "native-wrong",
+    "arm": "job-wrong",
+    "rows": 128,
+    "first_recovered": 0,
+    "first_regressed": 0,
+    "returned_recovered": 0,
+    "returned_regressed": 32,
+    "retries_removed": 32,
+    "needed_retries_removed": 32,
+    "redundant_retries_removed": 0,
+    "retries_added": 0
+  },
+  {
+    "baseline": "native-wrong",
+    "arm": "gated-wrong",
+    "rows": 128,
+    "first_recovered": 0,
+    "first_regressed": 0,
+    "returned_recovered": 0,
+    "returned_regressed": 0,
+    "retries_removed": 0,
+    "needed_retries_removed": 0,
+    "redundant_retries_removed": 0,
+    "retries_added": 0
+  },
+  {
+    "baseline": "native",
+    "arm": "gated-home-rival",
+    "rows": 128,
+    "first_recovered": 0,
+    "first_regressed": 0,
+    "returned_recovered": 0,
+    "returned_regressed": 0,
+    "retries_removed": 0,
+    "needed_retries_removed": 0,
+    "redundant_retries_removed": 0,
+    "retries_added": 0
+  },
+  {
+    "baseline": "job-wrong",
+    "arm": "gated-wrong",
+    "rows": 128,
+    "first_recovered": 0,
+    "first_regressed": 0,
+    "returned_recovered": 32,
+    "returned_regressed": 0,
+    "retries_removed": 0,
+    "needed_retries_removed": 0,
+    "redundant_retries_removed": 0,
+    "retries_added": 32
+  }
+]

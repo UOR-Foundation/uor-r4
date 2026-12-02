@@ -1,0 +1,4 @@
+3037235 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-stmtrelease-archive/evidence.tar.zst
+2779 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-stmtrelease-archive/files.txt
+1d46fa0b2e08586e453b905b0b7e2725088a32530aafb340b70f9f59045f9331  evidence.tar.zst
+Every archive member is byte-identical to the Wick original. Offline grades for both primary lanes and the exact-witness sensitivity reproduced.

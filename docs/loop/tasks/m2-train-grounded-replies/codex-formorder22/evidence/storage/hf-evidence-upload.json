@@ -1,0 +1,38 @@
+{
+  "parent": "c6ca355a828e5fe652935e60f1bf5461cd76bc3a",
+  "sha": "56301f7a82c5ebf2f3a9b6fc78b81a8aca44052c",
+  "url": "https://huggingface.co/datasets/caseyallard/uor-r4-store/commit/56301f7a82c5ebf2f3a9b6fc78b81a8aca44052c",
+  "files": [
+    {
+      "path": "results/codex/assistant-next-20261121/evidence.tar.zst",
+      "source": "/mnt/plexpool/uor-r4-corpus/archives/codex-assistant-next-20261121/evidence.tar.zst",
+      "size": 43277528,
+      "sha256": "c9f1279d3a55ea60cc5665bb279968675fb8a80d54fb5da8d61b59ee8d465192"
+    },
+    {
+      "path": "results/codex/home-handoff-20261122/evidence.tar.zst",
+      "source": "/mnt/plexpool/uor-r4-corpus/archives/codex-home-handoff-20261122/evidence.tar.zst",
+      "size": 369982596,
+      "sha256": "73ae6b66cc72f969191a8861c3416c1b8abd9ca3cbce30f16e8d7e5df7c9853a"
+    },
+    {
+      "path": "results/codex/form-order-20261122/evidence.tar.zst",
+      "source": "/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/evidence.tar.zst",
+      "size": 43364648,
+      "sha256": "1a7addc56fa6c680f2bb8ee51ea2f5d7508631ec5adef29202d0dcdb78b8a47e"
+    },
+    {
+      "path": "results/codex/form-order-20261122/writer-source.tar.zst",
+      "source": "/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst",
+      "size": 339792067,
+      "sha256": "a06aebaa803852c446a0a223c6b9ddc3e0ce19041e9cf45af064e140859c856c"
+    },
+    {
+      "path": "results/codex/form-order-20261122/SHA256SUMS",
+      "source": "/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/SHA256SUMS",
+      "size": 171,
+      "sha256": "25010f050ce194ae7f4cfefc62f72ec7731408594b8b989457ee27f9cd8034d9"
+    }
+  ],
+  "uploaded_utc": "2026-11-22T05:17:26.465347+00:00"
+}

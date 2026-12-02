@@ -1,0 +1,340 @@
+{
+  "n": 256,
+  "reached": 256,
+  "forms": [
+    {
+      "v": [
+        [
+          907,
+          178,
+          123,
+          67,
+          33,
+          9
+        ],
+        [
+          907,
+          178,
+          123,
+          67,
+          33,
+          9
+        ]
+      ],
+      "n": 256
+    }
+  ],
+  "choices": [
+    {
+      "v": [
+        "continue",
+        617,
+        1,
+        "row",
+        null,
+        0,
+        "control_row_did_not_win",
+        "eos",
+        false
+      ],
+      "n": 24
+    },
+    {
+      "v": [
+        "continue",
+        617,
+        617,
+        "copy_without_row",
+        null,
+        0,
+        "control_row_did_not_win",
+        "cap",
+        false
+      ],
+      "n": 64
+    },
+    {
+      "v": [
+        "continue",
+        617,
+        617,
+        "copy_without_row",
+        null,
+        0,
+        "control_row_did_not_win",
+        "eos",
+        false
+      ],
+      "n": 24
+    },
+    {
+      "v": [
+        "continue",
+        617,
+        2997,
+        "copy_without_row",
+        null,
+        0,
+        "control_row_did_not_win",
+        "cap",
+        false
+      ],
+      "n": 16
+    },
+    {
+      "v": [
+        "stop",
+        1,
+        1,
+        "row",
+        null,
+        0,
+        "control_row_did_not_win",
+        "eos",
+        true
+      ],
+      "n": 24
+    },
+    {
+      "v": [
+        "stop",
+        1,
+        617,
+        "copy_without_row",
+        null,
+        0,
+        "control_row_did_not_win",
+        "cap",
+        false
+      ],
+      "n": 64
+    },
+    {
+      "v": [
+        "stop",
+        1,
+        617,
+        "copy_without_row",
+        null,
+        0,
+        "control_row_did_not_win",
+        "eos",
+        false
+      ],
+      "n": 24
+    },
+    {
+      "v": [
+        "stop",
+        1,
+        2997,
+        "copy_without_row",
+        null,
+        0,
+        "control_row_did_not_win",
+        "cap",
+        false
+      ],
+      "n": 16
+    }
+  ],
+  "ladder_rows": [
+    {
+      "v": [
+        {
+          "key": 18718841,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 32
+    },
+    {
+      "v": [
+        {
+          "key": 113211863,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 32
+    },
+    {
+      "v": [
+        {
+          "key": 120715031,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 16
+    },
+    {
+      "v": [
+        {
+          "key": 129468727,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 16
+    },
+    {
+      "v": [
+        {
+          "key": 130797413,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 16
+    },
+    {
+      "v": [
+        {
+          "key": 138300581,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 32
+    },
+    {
+      "v": [
+        {
+          "key": 153541391,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 32
+    },
+    {
+      "v": [
+        {
+          "key": 162295087,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 16
+    },
+    {
+      "v": [
+        {
+          "key": 780134077,
+          "order": 2,
+          "output": null,
+          "present": false,
+          "slots": [],
+          "trust": null
+        }
+      ],
+      "n": 16
+    },
+    {
+      "v": [
+        {
+          "key": 1265417099,
+          "order": 2,
+          "output": 1,
+          "present": true,
+          "slots": [
+            [
+              0,
+              1,
+              9
+            ]
+          ],
+          "trust": [
+            0,
+            8
+          ]
+        }
+      ],
+      "n": 16
+    },
+    {
+      "v": [
+        {
+          "key": 1340292463,
+          "order": 2,
+          "output": 1,
+          "present": true,
+          "slots": [
+            [
+              0,
+              1,
+              5
+            ]
+          ],
+          "trust": [
+            0,
+            4
+          ]
+        }
+      ],
+      "n": 16
+    },
+    {
+      "v": [
+        {
+          "key": 1438927859,
+          "order": 2,
+          "output": 1,
+          "present": true,
+          "slots": [
+            [
+              0,
+              1,
+              10
+            ]
+          ],
+          "trust": [
+            0,
+            9
+          ]
+        }
+      ],
+      "n": 16
+    }
+  ],
+  "pairs": [
+    {
+      "v": {
+        "reached": true,
+        "same_ordinary": true,
+        "same_effective": true,
+        "same_window": false,
+        "same_ladder": true,
+        "same_lexical": false,
+        "same_choice": true
+      },
+      "n": 128
+    }
+  ]
+}

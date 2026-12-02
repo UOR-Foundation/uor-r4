@@ -652,6 +652,7 @@ fn main() -> Result<()> {
     let (mut opening_read, mut opening_anchor) = (None, None);
     let (mut prompt_register, mut register_picks, mut register_select) = (None, None, None);
     let mut config = LongConfig {
+        dense_mlp: 0,
         objective: PointObjective::Sheet,
         steps: 32_768,
         batch: 16,
@@ -659,6 +660,7 @@ fn main() -> Result<()> {
         seed: 1,
         lr: 0.002,
         lr_end: f64::NAN,
+        lr_cosine: false,
         decay_mult: 20.0,
         retain_rates: false,
         fold_scores: false,
@@ -675,7 +677,19 @@ fn main() -> Result<()> {
         register_picks: None,
         register_select: None,
         width: uor_r4_float_train::hamilton_sheet::SHEET_WIDTH,
+        vocab_size: uor_r4_float_train::hamilton_sheet::SHEET_VOCAB,
+        layers: 6,
+        kept_cells: uor_r4_float_train::hamilton_sheet::SHEET_KEPT_CELLS,
         type_spin: false,
+        harmonic_mix: false,
+        harmonic_band: 0,
+        harmonic_taps: 0,
+        train_window: 0,
+        harmonic_sh: 0,
+        harmonic_walsh: 0,
+        harmonic_transport: 0,
+        writer_cells: 0,
+        writer_degree: 0,
         hamming_copy_key: 1,
         hamming_copy_keys: None,
         hamming_copy_latest: false,
@@ -693,6 +707,8 @@ fn main() -> Result<()> {
         micro_batch: 0,
         carry_windows: 0,
         fast_rivals: false,
+        token_margin: None,
+        writer_address: None,
         profile: 0,
         turn_memory: 0,
         turn_memory_empty: false,
@@ -883,6 +899,48 @@ fn main() -> Result<()> {
             "--micro-batch" => config.micro_batch = number(&value)?,
             "--carry-windows" => config.carry_windows = number(&value)?,
             "--fast-rivals" => config.fast_rivals = switch(&value)?,
+            "--rivals" => uor_r4_float_train::in_space_long::set_rivals(number(&value)? as usize),
+            "--readout-int8" => {
+                uor_r4_float_train::ternary_dense::set_readout_int8(switch(&value)?)
+            }
+            "--readout-popcount" => {
+                uor_r4_float_train::ternary_dense::set_readout_popcount(switch(&value)?)
+            }
+            "--core-int8" => {
+                uor_r4_float_train::ternary_dense::set_core_int8(switch(&value)?)
+            }
+            "--dense-mlp" => {
+                let hidden = number(&value)? as usize;
+                config.dense_mlp = hidden;
+                uor_r4_float_train::ternary_dense::set_dense_mlp(hidden)
+            }
+            "--rival-gather" => {
+                uor_r4_float_train::in_space_long::set_rival_gather(switch(&value)?)
+            }
+            "--rival-probe" => {
+                uor_r4_float_train::in_space_long::set_rival_probe(number(&value)? as u8)
+            }
+            "--distances-fused" => {
+                uor_r4_float_train::in_space_long::set_distances_fused(switch(&value)?)
+            }
+            "--rivals-chunked" => {
+                uor_r4_float_train::in_space_long::set_rival_chunked(switch(&value)?)
+            }
+            "--rivals-dense" => {
+                uor_r4_float_train::in_space_long::set_rival_dense(switch(&value)?)
+            }
+            "--head-margin" => {
+                let m: f64 = value
+                    .parse()
+                    .map_err(|_| FloatTrainError::Invalid("--head-margin wants a number".to_owned()))?;
+                uor_r4_float_train::in_space_long::set_head_margin(m);
+            }
+            "--tail-weight" => {
+                let w: f64 = value
+                    .parse()
+                    .map_err(|_| FloatTrainError::Invalid("--tail-weight wants a number".to_owned()))?;
+                uor_r4_float_train::in_space_long::set_tail_weight(w);
+            }
             "--profile" => config.profile = number(&value)?,
             "--time-without-quantizers" => time_quantizers = switch(&value)?,
             "--fused-quantize" => fused_quantize = Some(switch(&value)?),
@@ -909,6 +967,30 @@ fn main() -> Result<()> {
                 })?
             }
             "--train-as-served" => config.train_as_served = switch(&value)?,
+            "--harmonic-mix" => config.harmonic_mix = switch(&value)?,
+            "--harmonic-band" => config.harmonic_band = number(&value)? as usize,
+            "--harmonic-taps" => config.harmonic_taps = number(&value)? as usize,
+            "--train-window" => config.train_window = number(&value)? as usize,
+            "--harmonic-sh" => config.harmonic_sh = number(&value)? as usize,
+            "--harmonic-walsh" => config.harmonic_walsh = number(&value)? as usize,
+            "--harmonic-transport" => config.harmonic_transport = number(&value)? as usize,
+            "--writer-cells" => {
+                config.writer_cells = match value.as_str() {
+                    "identity" => 0,
+                    "geometric" => 1,
+                    "orthant" => 3,
+                    "all" => 2,
+                    other => {
+                        return Err(FloatTrainError::Invalid(format!(
+                            "--writer-cells takes identity, geometric, orthant or all, not {other}"
+                        )))
+                    }
+                }
+            }
+            "--writer-degree" => config.writer_degree = number(&value)? as usize,
+            "--writer-probes" => {
+                uor_r4_float_train::native_vector_writer::set_writer_probes(number(&value)? as usize)
+            }
             "--writer-anchor" => config.writer_anchor = switch(&value)?,
             "--init-from" => config.init_from = Some(PathBuf::from(value)),
             "--address-memory" => {
@@ -1035,6 +1117,78 @@ fn main() -> Result<()> {
                 })
             }
             "--width" => config.width = number(&value)?,
+            "--token-margin" => {
+                let margin: f64 = value
+                    .parse()
+                    .map_err(|e: std::num::ParseFloatError| FloatTrainError::Invalid(e.to_string()))?;
+                if !(margin.is_finite() && margin > 0.0) {
+                    return Err(FloatTrainError::Invalid(
+                        "--token-margin must be a positive finite number".to_owned(),
+                    ));
+                }
+                uor_r4_float_train::in_space_long::set_token_margin(margin);
+                // Recorded as well as applied: the objective is part of the run's identity.
+                config.token_margin = Some(margin);
+            }
+            "--dev" => {
+                uor_r4_float_train::in_space_long::set_dev_override(Some(PathBuf::from(&value)));
+            }
+            "--dev-tokens" => {
+                let cap = usize::try_from(number(&value)?)
+                    .map_err(|_| FloatTrainError::Invalid("--dev-tokens too big".to_owned()))?;
+                uor_r4_float_train::in_space_long::set_dev_tokens_cap(Some(cap));
+            }
+            "--vocab-size" => {
+                let vocab = usize::try_from(number(&value)?).map_err(|_| FloatTrainError::Invalid("--vocab-size too big".to_owned()))?;
+                if vocab < 8 || vocab > 65_536 {
+                    return Err(FloatTrainError::Invalid(
+                        "--vocab-size must be 8..65536 (UORT stores u16 ids)".to_owned(),
+                    ));
+                }
+                config.vocab_size = vocab;
+            }
+            "--writer-address" => {
+                match value.as_str() {
+                    "ports" => uor_r4_float_train::native_vector_writer::set_writer_centroids(false),
+                    "centroids" => {
+                        uor_r4_float_train::native_vector_writer::set_writer_centroids(true)
+                    }
+                    // The cell address by the mixer's own zonal kernel, evaluated on the 8D ports.
+                    "kernel" => {
+                        uor_r4_float_train::native_vector_writer::set_writer_centroids(true)
+                    }
+                    other => {
+                        return Err(FloatTrainError::Invalid(format!(
+                            "--writer-address wants ports, centroids or kernel, not {other}"
+                        )))
+                    }
+                }
+                config.writer_address = Some(value.clone());
+            }
+            "--writer-keep" => {
+                let keep = usize::try_from(number(&value)?)
+                    .map_err(|_| FloatTrainError::Invalid("--writer-keep too big".to_owned()))?;
+                uor_r4_float_train::native_vector_writer::set_writer_keep(keep);
+            }
+            "--kept-cells" => {
+                let kept = usize::try_from(number(&value)?)
+                    .map_err(|_| FloatTrainError::Invalid("--kept-cells too big".to_owned()))?;
+                if !(1..=256).contains(&kept) {
+                    return Err(FloatTrainError::Invalid(
+                        "--kept-cells must be 1..=256 (the native writer's cells)".to_owned(),
+                    ));
+                }
+                config.kept_cells = kept;
+            }
+            "--layers" => {
+                let layers = usize::try_from(number(&value)?).map_err(|_| FloatTrainError::Invalid("--layers too big".to_owned()))?;
+                if layers == 0 || layers > 64 {
+                    return Err(FloatTrainError::Invalid(
+                        "--layers must be 1..64".to_owned(),
+                    ));
+                }
+                config.layers = layers;
+            }
             "--context" => {
                 config.context = uor_r4_float_train::in_space_long::training_context(number(&value)?)?;
                 context_given = true;
@@ -1087,6 +1241,7 @@ fn main() -> Result<()> {
             "--train-split" => split_dir = Some(PathBuf::from(&value)),
             "--train-sha256" => split_tokens = Some(value.clone()),
             "--train-mask-sha256" => split_mask = Some(value.clone()),
+            "--lr-cosine" => config.lr_cosine = switch(&value)?,
             "--lr" | "--lr-end" | "--decay-mult" => {
                 let v: f64 = value
                     .parse()
@@ -1137,6 +1292,30 @@ fn main() -> Result<()> {
             ))
         }
     }
+    // The stack's forward reads this thread switch; the flag lives on LongConfig.
+    uor_r4_float_train::in_space_long::set_dev_context(config.context);
+    uor_r4_float_train::harmonic_mix::set_harmonic_mix(config.harmonic_mix);
+    uor_r4_float_train::harmonic_mix::set_harmonic_band(config.harmonic_band);
+    uor_r4_float_train::harmonic_mix::set_harmonic_taps(config.harmonic_taps);
+    uor_r4_float_train::harmonic_mix::set_harmonic_sh(config.harmonic_sh);
+    uor_r4_float_train::harmonic_mix::set_harmonic_walsh(config.harmonic_walsh);
+    uor_r4_float_train::harmonic_mix::set_harmonic_transport(config.harmonic_transport);
+    uor_r4_float_train::native_vector_writer::set_readout_keep(config.kept_cells);
+    uor_r4_float_train::native_vector_writer::set_writer_cells(match config.writer_cells {
+        1 => uor_r4_float_train::native_vector_writer::Cells::Geometric,
+        3 => uor_r4_float_train::native_vector_writer::Cells::Orthant,
+        2 => uor_r4_float_train::native_vector_writer::Cells::All,
+        _ => uor_r4_float_train::native_vector_writer::Cells::Identity,
+    });
+    let address = config.writer_address.as_deref();
+    let kernel_address = address == Some("kernel");
+    uor_r4_float_train::native_vector_writer::set_writer_centroids(
+        kernel_address || address == Some("centroids"),
+    );
+    uor_r4_float_train::native_vector_writer::set_writer_score(
+        kernel_address,
+        if config.writer_degree == 0 { 4 } else { config.writer_degree },
+    );
     if config.lr_end.is_nan() {
         config.lr_end = config.lr;
     }

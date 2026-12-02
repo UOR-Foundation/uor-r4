@@ -1,0 +1,607 @@
+{
+  "overall": {
+    "rows": 128,
+    "first_exact": 0,
+    "returned_exact": 128,
+    "first_alternate": 128,
+    "returned_alternate": 0,
+    "first_eos": 128,
+    "returned_eos": 128,
+    "retries": 128,
+    "first_steps": 3824,
+    "fallback_steps": 3824,
+    "first_wrong": [
+      {
+        "value": [
+          18,
+          " You",
+          "<EOS>"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          18,
+          "<EOS>",
+          " You"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          19,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          19,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          22,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          22,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          27,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          27,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          28,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          28,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          29,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          29,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          34,
+          " You",
+          "<EOS>"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          34,
+          "<EOS>",
+          " You"
+        ],
+        "n": 8
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ],
+    "returned_check": [
+      {
+        "value": "match",
+        "n": 128
+      }
+    ],
+    "reasons": [
+      {
+        "value": [
+          "mismatch"
+        ],
+        "n": 128
+      }
+    ],
+    "fallback_check": [
+      {
+        "value": "match",
+        "n": 128
+      }
+    ],
+    "old_fallback_compared": 32
+  },
+  "by_request": [
+    {
+      "request": "home",
+      "owed": false,
+      "counts": {
+        "rows": 32,
+        "first_exact": 0,
+        "returned_exact": 32,
+        "first_alternate": 32,
+        "returned_alternate": 0,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "retries": 32,
+        "first_steps": 648,
+        "fallback_steps": 936,
+        "first_wrong": [
+          {
+            "value": [
+              18,
+              " You",
+              "<EOS>"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              19,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              22,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "reasons": [
+          {
+            "value": [
+              "mismatch"
+            ],
+            "n": 32
+          }
+        ],
+        "fallback_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "old_fallback_compared": 8
+      }
+    },
+    {
+      "request": "home",
+      "owed": true,
+      "counts": {
+        "rows": 32,
+        "first_exact": 0,
+        "returned_exact": 32,
+        "first_alternate": 32,
+        "returned_alternate": 0,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "retries": 32,
+        "first_steps": 976,
+        "fallback_steps": 1264,
+        "first_wrong": [
+          {
+            "value": [
+              27,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              28,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              29,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              34,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "reasons": [
+          {
+            "value": [
+              "mismatch"
+            ],
+            "n": 32
+          }
+        ],
+        "fallback_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "old_fallback_compared": 8
+      }
+    },
+    {
+      "request": "stop",
+      "owed": false,
+      "counts": {
+        "rows": 32,
+        "first_exact": 0,
+        "returned_exact": 32,
+        "first_alternate": 32,
+        "returned_alternate": 0,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "retries": 32,
+        "first_steps": 936,
+        "fallback_steps": 648,
+        "first_wrong": [
+          {
+            "value": [
+              18,
+              "<EOS>",
+              " You"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              19,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              22,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "reasons": [
+          {
+            "value": [
+              "mismatch"
+            ],
+            "n": 32
+          }
+        ],
+        "fallback_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "old_fallback_compared": 8
+      }
+    },
+    {
+      "request": "stop",
+      "owed": true,
+      "counts": {
+        "rows": 32,
+        "first_exact": 0,
+        "returned_exact": 32,
+        "first_alternate": 32,
+        "returned_alternate": 0,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "retries": 32,
+        "first_steps": 1264,
+        "fallback_steps": 976,
+        "first_wrong": [
+          {
+            "value": [
+              27,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              28,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              29,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              34,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "reasons": [
+          {
+            "value": [
+              "mismatch"
+            ],
+            "n": 32
+          }
+        ],
+        "fallback_check": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "old_fallback_compared": 8
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "03c6dbdb5743f398bcda362b3c221caa6a659ae24c25d9826911a02337c946cb",
+      "pair": "1:0:negation:1",
+      "request": "home",
+      "owed": false,
+      "retry": true,
+      "oracle_compare": false,
+      "index": 18,
+      "attempts": [
+        {
+          "original": false,
+          "alternate": true,
+          "wrong": [
+            18,
+            " You",
+            "<EOS>"
+          ],
+          "steps": 19,
+          "end": "eos",
+          "status": "mismatch",
+          "causes": [
+            "mismatch"
+          ],
+          "requested": "home",
+          "executed": "stop"
+        },
+        {
+          "original": true,
+          "alternate": false,
+          "wrong": null,
+          "steps": 27,
+          "end": "eos",
+          "status": "match",
+          "causes": [],
+          "requested": "home",
+          "executed": "home"
+        }
+      ]
+    },
+    {
+      "id": "0a6d433e622401268806331c32c2bbabf0c592aca0a6b74f47cb80b29491118d",
+      "pair": "1:3:negation:0",
+      "request": "home",
+      "owed": true,
+      "retry": true,
+      "oracle_compare": false,
+      "index": 28,
+      "attempts": [
+        {
+          "original": false,
+          "alternate": true,
+          "wrong": [
+            28,
+            " You",
+            "<EOS>"
+          ],
+          "steps": 29,
+          "end": "eos",
+          "status": "mismatch",
+          "causes": [
+            "mismatch"
+          ],
+          "requested": "home",
+          "executed": "stop"
+        },
+        {
+          "original": true,
+          "alternate": false,
+          "wrong": null,
+          "steps": 37,
+          "end": "eos",
+          "status": "match",
+          "causes": [],
+          "requested": "home",
+          "executed": "home"
+        }
+      ]
+    },
+    {
+      "id": "08441eb0014df15f99a9f3a4e2556648a6d27ddb041941aa6bf8ad20296a8271",
+      "pair": "0:2:negation:1",
+      "request": "stop",
+      "owed": false,
+      "retry": true,
+      "oracle_compare": false,
+      "index": 18,
+      "attempts": [
+        {
+          "original": false,
+          "alternate": true,
+          "wrong": [
+            18,
+            "<EOS>",
+            " You"
+          ],
+          "steps": 28,
+          "end": "eos",
+          "status": "mismatch",
+          "causes": [
+            "mismatch"
+          ],
+          "requested": "stop",
+          "executed": "home"
+        },
+        {
+          "original": true,
+          "alternate": false,
+          "wrong": null,
+          "steps": 19,
+          "end": "eos",
+          "status": "match",
+          "causes": [],
+          "requested": "stop",
+          "executed": "stop"
+        }
+      ]
+    },
+    {
+      "id": "0962bcb8369a4dfae554c3ababc6934c3bcd42bb447d20220b607607d61de9aa",
+      "pair": "1:3:question:0",
+      "request": "stop",
+      "owed": true,
+      "retry": true,
+      "oracle_compare": false,
+      "index": 28,
+      "attempts": [
+        {
+          "original": false,
+          "alternate": true,
+          "wrong": [
+            28,
+            "<EOS>",
+            " You"
+          ],
+          "steps": 37,
+          "end": "eos",
+          "status": "mismatch",
+          "causes": [
+            "mismatch"
+          ],
+          "requested": "stop",
+          "executed": "home"
+        },
+        {
+          "original": true,
+          "alternate": false,
+          "wrong": null,
+          "steps": 29,
+          "end": "eos",
+          "status": "match",
+          "causes": [],
+          "requested": "stop",
+          "executed": "stop"
+        }
+      ]
+    }
+  ]
+}

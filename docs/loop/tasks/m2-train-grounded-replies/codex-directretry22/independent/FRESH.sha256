@@ -1,0 +1,14 @@
+782d7cc4948618a03700e7e21f8dd8f7debeeb5c51aa286b64aefc492a9e072a  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-direct-retry/results/inputs.sha256
+de950e1da96912240bdc42faa4441d709f6cff643975c039b7a7fb900fd595a0  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-direct-retry/results/raw.sha256
+d689fc55cebd8a464cfe93f80c25ab9ecab760dd46932c4a7cc050f4bf38d590  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-direct-retry/audit-v2/FIT.sha256
+20c65cdc9c9d43015e2b30796815ec347701fdf79c6ea3a6d60965625cc16ee2  ./fit.check
+a3773f0ae2f5beb991d8d21cff9132ff2f3a0e25a3e46e077c5758329112f664  ./results.check
+5e74f01c9b8c2ee09853e738efb6c2d7a2718147bf243efe33432185bf727edc  ./advance-home.jsonl
+e48f0f1ffd532a7d5e10e22ada8ba6731e06081ba0fb20f1f0399d84dd3fd87e  ./advance-nothing.jsonl
+8adb920dfc8d3b78d021068461432721f6b79193693e7ebf3724757933b55267  ./baseline-home.jsonl
+62df51f8336742f593faf13998cf19cc47071aa1968b80969a11e8f659b8f32f  ./baseline-nothing.jsonl
+9a773084c817c1347e26180a9e62c63e3f0822e7e93414141ceb10c81cbc4821  ./both-home.jsonl
+61bf5be57886d0680c644520664f008cd885003554289ae7fc9759cb8580d251  ./both-nothing.jsonl
+b6eab3590caf8b959dc938da4a6cf82d35512f0f7feb3e379f10a5a06b3e1968  ./form-home.jsonl
+69983bac9b54c8ad8ca8cfafb7c273b00a58094b70d788f41c59cd1d81ffadc1  ./form-nothing.jsonl
+9c10ba124e6e69da3d07952c463a1a68a15631647cf9e9e56c22b10cd0cbd7e1  counts.json

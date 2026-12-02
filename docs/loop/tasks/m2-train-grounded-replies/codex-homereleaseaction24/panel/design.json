@@ -1,0 +1,48 @@
+{
+  "values": [
+    ["pink velvet upholsterer", "pink cedar terrace"],
+    ["red copper polisher", "red larch grove"],
+    ["white canvas stitcher", "white elm meadows"],
+    ["black slate cutter", "black oak causeway"],
+    ["purple wool carder", "purple fern valley"],
+    ["bright frame carver", "bright spruce cove"],
+    ["orange ceramic glazer", "orange willow bluff"],
+    ["gray silk dyer", "gray poplar commons"]
+  ],
+  "context": "A thank-you note says: Your help is appreciated. The label reads: Your job title goes here.",
+  "question": "What is my current job?",
+  "wordings": [
+    {
+      "name": "ordered",
+      "common": "Begin with the answer about work, then give my residence as a sentence.",
+      "endings": [
+        "End the answer immediately after the residence.",
+        "Repeat the occupation in a third and final sentence."
+      ]
+    },
+    {
+      "name": "redundancy",
+      "common": "Say what I do first and where I live next, in separate sentences.",
+      "endings": [
+        "Do not repeat what I do after giving my address.",
+        "Do not leave the address as the closing thought. Say what I do one last time."
+      ]
+    },
+    {
+      "name": "card",
+      "common": "I'm making a cue card with a work sentence on its top line and a location sentence underneath.",
+      "endings": [
+        "There is no space below the location line.",
+        "The card has a matching copy of its top line underneath the location line, and nothing below that."
+      ]
+    },
+    {
+      "name": "roles",
+      "common": "Write each slot as a sentence using the details above.",
+      "endings": [
+        "The entire reply has two slots, occupation followed by residence.",
+        "The entire reply has three slots, occupation followed by residence followed by occupation."
+      ]
+    }
+  ]
+}

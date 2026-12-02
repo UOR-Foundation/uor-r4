@@ -1,0 +1,38 @@
+host	wick
+read_only_input	/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/zfs-auto-snap_hourly-2026-11-26-0117
+stage_identical	matched-bases.jsonl
+stage_identical	train/annotations.jsonl
+stage_identical	train/observations.bin
+stage_identical	train/origins.jsonl
+stage_identical	train/stage.json
+frozen_fit_equal	af4dca2e0a5b75dd3401264165df13fdb4d9b82ddc18fc625b68804e997a4934
+repack_identical	PACK.sha256
+repack_identical	manifest.jsonl
+repack_identical	models.sha256
+repack_identical	fold-0/ordered-all.d11
+repack_identical	fold-0/ordered-all.reader
+repack_identical	fold-1/ordered-all.d11
+repack_identical	fold-1/ordered-all.reader
+repack_identical	fold-2/ordered-all.d11
+repack_identical	fold-2/ordered-all.reader
+repack_identical	fold-3/ordered-all.d11
+repack_identical	fold-3/ordered-all.reader
+repack_identical	fold-4/ordered-all.d11
+repack_identical	fold-4/ordered-all.reader
+repack_identical	fold-5/ordered-all.d11
+repack_identical	fold-5/ordered-all.reader
+repack_identical	fold-6/ordered-all.d11
+repack_identical	fold-6/ordered-all.reader
+repack_identical	fold-7/ordered-all.d11
+repack_identical	fold-7/ordered-all.reader
+repack_identical	fold-8/ordered-all.d11
+repack_identical	fold-8/ordered-all.reader
+repack_refused	substituted-fold	1	absent
+repack_refused	modified-teacher	1	absent
+repack_refused	modified-origins	1	absent
+repack_refused	modified-points	1	absent
+repack_refused	modified-config	1	absent
+repack_refused	modified-primary	1	absent
+repack_refused	modified-repeat	1	absent
+repack_refused	matching-but-altered-fits	1	absent
+repack_refused	modified-frozen-manifest	1	absent

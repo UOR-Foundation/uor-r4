@@ -1,0 +1,360 @@
+--- a/crates/uor-r4-discrete/src/home_entry.rs
++++ b/crates/uor-r4-discrete/src/home_entry.rs
+@@ -1,8 +1,84 @@
+-use super::persistent_cursor_diagnostic::{CursorDecision, ASSISTANT_MARKER, NEWLINE, USER_MARKER};
+-use super::{Entry, Named, Place};
++use super::instruction_carry::current_content;
++use super::persistent_cursor_diagnostic::{
++    CursorDecision, ASSISTANT_MARKER, NEWLINE, PERIOD, USER_MARKER,
++};
++use super::role_handoff::Span;
++use super::{Asked, Entry, Named, Place};
+ 
+ pub const HOME_OPENER: [u32; 3] = [617, 2097, 315];
++
++// Protocol 2 D11 words for " I currently live in", including the leading space.
++const HOME_DECLARATION: [u32; 8] = [340, 280, 456, 275, 349, 463, 2097, 315];
++const EXCLAMATION: u32 = 3;
++const QUESTION: u32 = 33;
++
++#[derive(serde::Serialize)]
++pub struct LocatedHomeValue {
++    pub declaration_start: usize,
++    pub value_start: usize,
++    /// Exclusive end of the value, at the original period.
++    pub value_end: usize,
++}
++
++#[derive(Default, serde::Serialize)]
++pub struct HomeValueLocation {
++    pub current_user: Option<[usize; 2]>,
++    pub candidate_count: usize,
++    pub candidate: Option<LocatedHomeValue>,
++}
++
++impl Asked {
++    /// Finds a unique bounded home declaration from the original prompt tape.
++    pub fn locate_home_value(&self, prompt: &[u32]) -> HomeValueLocation {
++        let Some((start, content)) = current_content(prompt, self.bos, self.eos) else {
++            return HomeValueLocation::default();
++        };
++        if content
++            .iter()
++            .any(|&token| [self.bos, self.eos].contains(&token))
++            || [USER_MARKER.as_slice(), ASSISTANT_MARKER.as_slice()]
++                .iter()
++                .any(|marker| content.windows(marker.len()).any(|words| words == *marker))
++        {
++            return HomeValueLocation::default();
++        }
+ 
++        let mut location = HomeValueLocation {
++            current_user: Some([start, start + content.len()]),
++            ..HomeValueLocation::default()
++        };
++        let mut end = start;
++        for sentence in content
++            .split_inclusive(|&token| [PERIOD, QUESTION, EXCLAMATION, NEWLINE].contains(&token))
++        {
++            let declaration_start = end;
++            end += sentence.len();
++            if sentence.last() != Some(&PERIOD) || !sentence.starts_with(&HOME_DECLARATION) {
++                continue;
++            }
++            let value_start = declaration_start + HOME_DECLARATION.len();
++            if let Some(span) =
++                Span::authenticated(prompt, value_start, value_start, end, self.bos, self.eos)
++            {
++                location.candidate_count += 1;
++                location.candidate = (location.candidate_count == 1).then_some(LocatedHomeValue {
++                    declaration_start,
++                    value_start: span.start,
++                    value_end: span.period,
++                });
++            }
++        }
++        location
++    }
++
++    /// Uses the same role-and-period check as the inherited late job foil.
++    pub fn valid_original_job_entry(&self, prompt: &[u32], job: usize) -> bool {
++        Span::job_turn_end(prompt, self.eos, job).is_some_and(|end| {
++            Span::authenticated(prompt, job, job, end, self.bos, self.eos).is_some()
++        })
++    }
++}
++
+ #[derive(Clone, Copy, PartialEq, Eq, serde::Serialize)]
+ #[serde(rename_all = "snake_case")]
+ pub enum HomeEntryPolicy {
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -295,7 +295,31 @@
+ }
+ 
+ impl Span {
+-    fn authenticated(
++    pub(super) fn job_turn_end(prompt: &[u32], eos: u32, start: usize) -> Option<usize> {
++        let body = prompt.strip_suffix(&ASSISTANT_MARKER)?;
++        let fenced = body.iter().rposition(|&token| token == eos)?;
++        let before = body.get(..start)?;
++        let user = before
++            .windows(USER_MARKER.len())
++            .rposition(|words| words == USER_MARKER)?;
++        let assistant = before
++            .windows(ASSISTANT_MARKER.len())
++            .rposition(|words| words == ASSISTANT_MARKER);
++        let relation = start.checked_sub(2)?;
++        if start >= fenced
++            || assistant.is_some_and(|at| at > user)
++            || relation < user + USER_MARKER.len()
++            || body.get(relation..start) != Some(&JOB_OPENER[1..])
++        {
++            return None;
++        }
++        body.get(start..fenced)?
++            .windows(ASSISTANT_MARKER.len())
++            .position(|words| words == ASSISTANT_MARKER)
++            .map(|offset| start + offset)
++    }
++
++    pub(super) fn authenticated(
+         prompt: &[u32],
+         trusted: usize,
+         proposed: usize,
+@@ -775,34 +799,13 @@
+         bos: u32,
+         eos: u32,
+     ) -> Option<Span> {
+-        let body = prompt.strip_suffix(&ASSISTANT_MARKER)?;
+-        let fenced = body.iter().rposition(|&token| token == eos)?;
+         let turn_end = if job {
+-            let before = body.get(..trusted)?;
+-            let user = before
+-                .windows(USER_MARKER.len())
+-                .rposition(|w| w == USER_MARKER)?;
+-            let assistant = before
+-                .windows(ASSISTANT_MARKER.len())
+-                .rposition(|w| w == ASSISTANT_MARKER);
+-            let relation = trusted.checked_sub(2)?;
+-            if trusted >= fenced
+-                || assistant.is_some_and(|at| at > user)
+-                || relation < user + USER_MARKER.len()
+-                || body.get(relation..trusted) != Some(&JOB_OPENER[1..])
+-            {
+-                return None;
+-            }
+-            trusted
+-                + body
+-                    .get(trusted..fenced)?
+-                    .windows(ASSISTANT_MARKER.len())
+-                    .position(|w| w == ASSISTANT_MARKER)?
++            Span::job_turn_end(prompt, eos, trusted)?
+         } else {
+             if !valid_home_entry(prompt, eos, self.job?, trusted) {
+                 return None;
+             }
+-            body.len()
++            prompt.len() - ASSISTANT_MARKER.len()
+         };
+         Span::authenticated(prompt, trusted, proposed, turn_end, bos, eos)
+     }
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -13,10 +13,10 @@
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+-struct Dispatch {
++struct Dispatch<R> {
+     job_form: u32,
+     home_form: u32,
+-    rows: Vec<Row>,
++    rows: Vec<R>,
+ }
+ 
+ #[derive(Deserialize)]
+@@ -32,6 +32,30 @@
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
++struct BlindRow {
++    id: String,
++    role: Role,
++    prompt: Vec<u32>,
++    ordinary_reply: Vec<u32>,
++    #[serde(deserialize_with = "Deserialize::deserialize")]
++    job_entry_start: Option<usize>,
++}
++
++impl From<BlindRow> for Row {
++    fn from(row: BlindRow) -> Self {
++        Self {
++            id: row.id,
++            role: row.role,
++            prompt: row.prompt,
++            ordinary_reply: row.ordinary_reply,
++            job_entry_start: row.job_entry_start,
++            home_entry_start: None,
++        }
++    }
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
+ struct PendingAddress {
+     id: String,
+     start: usize,
+@@ -117,6 +141,56 @@
+ enum Role {
+     Job,
+     Home,
++}
++
++#[derive(Clone, Copy)]
++enum HomeLocatorMode {
++    Auth,
++    Wrong,
++}
++
++fn home_admission(
++    reader: &Reader,
++    prompt: &[u32],
++    job: Option<usize>,
++    mode: HomeLocatorMode,
++) -> (Option<usize>, Value) {
++    let location = reader.asked.locate_home_value(prompt);
++    let candidate_start = location.candidate.as_ref().map(|span| span.value_start);
++    let candidate_token = candidate_start.and_then(|start| prompt.get(start).copied());
++    let proposed_start = candidate_start.and_then(|start| match mode {
++        HomeLocatorMode::Auth => Some(start),
++        HomeLocatorMode::Wrong => job.filter(|&address| {
++            address != start
++                && prompt.get(address).copied() == candidate_token
++                && reader.asked.valid_original_job_entry(prompt, address)
++        }),
++    });
++    let proposed_token = proposed_start.and_then(|start| prompt.get(start).copied());
++    let same_token = candidate_token.is_some() && proposed_token == candidate_token;
++    let verified = job
++        .zip(proposed_start)
++        .is_some_and(|(job, proposed)| valid_home_entry(prompt, reader.asked.eos(), job, proposed));
++    let (admitted, status) = match (location.candidate_count, candidate_start, proposed_start) {
++        (0, _, _) => (None, "missing"),
++        (1, _, None) => (None, "rival_unavailable"),
++        (1, Some(expected), Some(proposed)) if verified && same_token && proposed == expected => {
++            (Some(proposed), "accepted")
++        }
++        (1, Some(expected), Some(proposed)) if !verified && same_token && proposed != expected => {
++            (None, "wrong_address")
++        }
++        (1, _, _) => (None, "source_unverified"),
++        _ => (None, "ambiguous"),
++    };
++    let receipt = json!({
++        "status":status,"current_user":location.current_user,
++        "candidate_count":location.candidate_count,"candidate":location.candidate,
++        "candidate_token":candidate_token,"proposed_start":proposed_start,
++        "proposed_token":proposed_token,"same_token":same_token,"source_verified":verified,
++        "admitted_start":admitted,
++    });
++    (admitted, receipt)
+ }
+ 
+ fn step(prefix: &[u32], i: usize, raw: &[u32], token: u32) -> Result<Value> {
+@@ -491,7 +565,7 @@
+         "pending-home-live-wrong" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeLiveWrong)
+         }
+-        "pending-home-value-auth" => {
++        "pending-home-value-auth" | "pending-home-locate-auth" | "pending-home-locate-wrong" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeValueAuth)
+         }
+         "pending-home-value-wrong" => {
+@@ -532,6 +606,11 @@
+         "nothing" => ThirdPeriodPolicy::PopulatedNothing,
+         "home" => ThirdPeriodPolicy::PopulatedHome,
+         _ => return Err("unknown third-period policy".into()),
++    };
++    let locator = match args[2].as_str() {
++        "pending-home-locate-auth" => Some(HomeLocatorMode::Auth),
++        "pending-home-locate-wrong" => Some(HomeLocatorMode::Wrong),
++        _ => None,
+     };
+     let mode = match args[3].as_str() {
+         "baseline" => None,
+@@ -559,7 +638,17 @@
+     }
+     let model = IntegerDiscreteModel::from_bytes(&fs::read(&args[1])?)?;
+     let reader = model.question_reader().ok_or("missing reader")?;
+-    let input: Dispatch = serde_json::from_slice(&fs::read(&args[4])?)?;
++    let input_bytes = fs::read(&args[4])?;
++    let input: Dispatch<Row> = if locator.is_some() {
++        let blind: Dispatch<BlindRow> = serde_json::from_slice(&input_bytes)?;
++        Dispatch {
++            job_form: blind.job_form,
++            home_form: blind.home_form,
++            rows: blind.rows.into_iter().map(Row::from).collect(),
++        }
++    } else {
++        serde_json::from_slice(&input_bytes)?
++    };
+     if (input.job_form, input.home_form) != (1223, 1553)
+         || model.artifact_sha256()
+             != "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302"
+@@ -613,14 +702,27 @@
+             (Role::Home, None) => (input.home_form, None),
+             _ => return Err(format!("invalid job_entry_start on {}", row.id).into()),
+         };
+-        match (entry_start, row.home_entry_start) {
+-            (Some(job), Some(home))
+-                if valid_home_entry(&row.prompt, reader.asked.eos(), job, home) => {}
+-            (None, None) => {}
+-            _ => return Err(format!("invalid home_entry_start on {}", row.id).into()),
+-        }
++        let (home_entry_start, home_locator) = if let Some(locator) = locator {
++            let (admitted, receipt) = home_admission(&reader, &row.prompt, entry_start, locator);
++            (admitted, Some(receipt))
++        } else {
++            match (entry_start, row.home_entry_start) {
++                (Some(job), Some(home))
++                    if valid_home_entry(&row.prompt, reader.asked.eos(), job, home) => {}
++                (None, None) => {}
++                _ => return Err(format!("invalid home_entry_start on {}", row.id).into()),
++            }
++            (row.home_entry_start, None)
++        };
+         verify_ordinary(&reader, &row.prompt, &row.ordinary_reply)
+             .map_err(|e| format!("row {}: {e}", row.id))?;
++        if let Some(receipt) = home_locator.as_ref().filter(|_| home_entry_start.is_none()) {
++            out.push(json!({
++                "id":row.id,"prompt":row.prompt,"home_locator":receipt,
++                "baseline":{"reply":[],"steps":[],"passes":[],"empty_read_retry":null},
++            }));
++            continue;
++        }
+         let unpromoted = reader.asked.form_ids(&row.prompt);
+         let mut forms = vec![form];
+         forms.extend(unpromoted.iter().copied().filter(|&f| f != form));
+@@ -632,7 +734,7 @@
+             arm,
+             policy,
+             mode,
+-            row.home_entry_start,
++            home_entry_start,
+         )?;
+         let candidate_words: Vec<_> = forms
+             .iter()
+@@ -644,7 +746,11 @@
+             "candidate_words":candidate_words,
+             "carrier_forms":carrier_forms,
+         });
+-        out.push(json!({"id":row.id, "prompt":row.prompt, "baseline":baseline}));
++        let mut output = json!({"id":row.id, "prompt":row.prompt, "baseline":baseline});
++        if let Some(receipt) = home_locator {
++            output["home_locator"] = receipt;
++        }
++        out.push(output);
+     }
+     println!("{}", serde_json::to_string_pretty(&out)?);
+     Ok(())

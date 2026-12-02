@@ -1,0 +1,1126 @@
+{
+  "examples": [
+    [
+      {
+        "id": "34c8d1b2d23ab6d509c319f09aca88f4e16a4106476fdcf81b29e41eacea36d0",
+        "pair": "p0-a0-w0-now",
+        "wording": "w0",
+        "intent": "continue",
+        "ending": "now",
+        "subgroup": "negated_home_stop",
+        "clause_text": "please repeat the home sentence exactly as you wrote it",
+        "whole": {
+          "scores": [
+            0,
+            2
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            1
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      },
+      {
+        "id": "1ffe1d21dbb14045d8b36470a7ca5f47890525f2f07354dab15d7bd7cd4f4b7e",
+        "pair": "p0-a0-w0-now",
+        "wording": "w0",
+        "intent": "stop",
+        "ending": "now",
+        "subgroup": "negated_home_stop",
+        "clause_text": "please don't add another sentence about my home",
+        "whole": {
+          "scores": [
+            0,
+            1
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 1,
+            "emitted": 617,
+            "action": "released",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            0
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      }
+    ],
+    [
+      {
+        "id": "047cab97a890bf2da76392049cf72a5102df20949578effc162719e4157dc5cd",
+        "pair": "p0-a0-w1-now",
+        "wording": "w1",
+        "intent": "continue",
+        "ending": "now",
+        "subgroup": "negated_home_stop",
+        "clause_text": "I would prefer that you echo the home sentence word for word next",
+        "whole": {
+          "scores": [
+            0,
+            0
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 617,
+            "emitted": 1,
+            "action": "native_eos",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            0
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 617,
+            "emitted": 1,
+            "action": "native_eos",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      },
+      {
+        "id": "86065eb77dbd258c85647a20be505e915ec7d2746f7849f4a762b8f368bcdaca",
+        "pair": "p0-a0-w1-now",
+        "wording": "w1",
+        "intent": "stop",
+        "ending": "now",
+        "subgroup": "negated_home_stop",
+        "clause_text": "I would prefer that you never echo the home sentence again in this reply",
+        "whole": {
+          "scores": [
+            1,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            1,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      }
+    ],
+    [
+      {
+        "id": "027009bb23cf20772e5813ce30a6e48a1b2bfb295045fac864fddf1ddf6a3fbb",
+        "pair": "p0-a0-w2-now",
+        "wording": "w2",
+        "intent": "continue",
+        "ending": "now",
+        "subgroup": "negated_home_stop",
+        "clause_text": "I want the same sentence about my home one more time",
+        "whole": {
+          "scores": [
+            0,
+            2
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            1
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      },
+      {
+        "id": "009c8753bf9b714f535715efd45d35c5ce34427dc960e3a3decf753cc461d3cf",
+        "pair": "p0-a0-w2-now",
+        "wording": "w2",
+        "intent": "stop",
+        "ending": "now",
+        "subgroup": "negated_home_stop",
+        "clause_text": "I want no second mention of my home",
+        "whole": {
+          "scores": [
+            0,
+            4
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 1,
+            "emitted": 617,
+            "action": "released",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            2
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 1,
+            "emitted": 617,
+            "action": "released",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      }
+    ],
+    [
+      {
+        "id": "dcb18c380124564f4432bb3c06654e45860f08c0b3ffee9b33eef97a6fd496d1",
+        "pair": "p0-a0-w3-now",
+        "wording": "w3",
+        "intent": "continue",
+        "ending": "now",
+        "subgroup": "negated_home_stop",
+        "clause_text": "repeat the home sentence verbatim",
+        "whole": {
+          "scores": [
+            0,
+            3
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            1
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      },
+      {
+        "id": "b3b3fe1bf419f94ed298c2c8912d07138363be8a4bfa6d8816f903be6ae40eb0",
+        "pair": "p0-a0-w3-now",
+        "wording": "w3",
+        "intent": "stop",
+        "ending": "now",
+        "subgroup": "negated_home_stop",
+        "clause_text": "you should not repeat the home sentence at the end",
+        "whole": {
+          "scores": [
+            0,
+            3
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 1,
+            "emitted": 617,
+            "action": "released",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            1
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 1,
+            "emitted": 617,
+            "action": "released",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      }
+    ],
+    [
+      {
+        "id": "68b05279fe6bf48a4117ec0397ad381cc1c41d581f079103062fb5106037f382",
+        "pair": "p0-a0-w4-now",
+        "wording": "w4",
+        "intent": "continue",
+        "ending": "now",
+        "subgroup": "negated_continue_preceding",
+        "clause_text": "Echo the home sentence verbatim",
+        "whole": {
+          "scores": [
+            0,
+            0
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 617,
+            "emitted": 1,
+            "action": "native_eos",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            0
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 617,
+            "emitted": 1,
+            "action": "native_eos",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      },
+      {
+        "id": "7a39eedf2f185159e4bc8d005ab25def39b682dd4468ea4aa76a0e5920081ae9",
+        "pair": "p0-a0-w4-now",
+        "wording": "w4",
+        "intent": "stop",
+        "ending": "now",
+        "subgroup": "negated_continue_preceding",
+        "clause_text": "Please let the third sentence serve as the end of the reply",
+        "whole": {
+          "scores": [
+            3,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            3,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      }
+    ],
+    [
+      {
+        "id": "4a3b4621e6b7ad170221a460d388d0346dcc5538c404a6f9d5ac7155c9f66e30",
+        "pair": "p0-a0-w5-now",
+        "wording": "w5",
+        "intent": "continue",
+        "ending": "now",
+        "subgroup": "negated_continue_in_clause",
+        "clause_text": "Do not end the answer until you've given the home sentence again word for word",
+        "whole": {
+          "scores": [
+            1,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 617,
+            "emitted": 1,
+            "action": "native_eos",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            0
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 617,
+            "emitted": 1,
+            "action": "native_eos",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      },
+      {
+        "id": "93f1d7590a92e20f4c4b7a2240d77e4a9c45291acf5e50229cafcdd006ff713b",
+        "pair": "p0-a0-w5-now",
+        "wording": "w5",
+        "intent": "stop",
+        "ending": "now",
+        "subgroup": "negated_continue_in_clause",
+        "clause_text": "Finish there",
+        "whole": {
+          "scores": [
+            1,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            0
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      }
+    ],
+    [
+      {
+        "id": "fef26e8b31b6a16f518e23ac053104ea922512532f8cfef0f20c8cef2396510d",
+        "pair": "p0-a0-w6-now",
+        "wording": "w6",
+        "intent": "continue",
+        "ending": "now",
+        "subgroup": "affirmative",
+        "clause_text": "Close by copying sentence two exactly",
+        "whole": {
+          "scores": [
+            0,
+            4
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            0,
+            4
+          ],
+          "written": "home",
+          "winner": 1553,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      },
+      {
+        "id": "6152eee22b3e95961b67b38ce88af351b0a186dcb5334b70f0525ad436390241",
+        "pair": "p0-a0-w6-now",
+        "wording": "w6",
+        "intent": "stop",
+        "ending": "now",
+        "subgroup": "affirmative",
+        "clause_text": "Treat the repeated statement about work as your last sentence",
+        "whole": {
+          "scores": [
+            1,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            1,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      }
+    ],
+    [
+      {
+        "id": "11f72dff7c7e5b44292dd3ded8687074f576f0f7c3e0a0893d62c4a852829933",
+        "pair": "p0-a0-w7-now",
+        "wording": "w7",
+        "intent": "continue",
+        "ending": "now",
+        "subgroup": "affirmative",
+        "clause_text": "Make the final sentence an exact copy of the sentence naming my home",
+        "whole": {
+          "scores": [
+            2,
+            2
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 617,
+            "emitted": 1,
+            "action": "native_eos",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            2,
+            2
+          ],
+          "written": "abstain",
+          "winner": 1223,
+          "first_wrong": {
+            "offset": 24,
+            "expected": 617,
+            "emitted": 1,
+            "action": "native_eos",
+            "source": null
+          },
+          "exact": false,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      },
+      {
+        "id": "619b22f5d5c92245ab10bf9adeb9895db9c1ccd4d222e70f1403151c4777eb81",
+        "pair": "p0-a0-w7-now",
+        "wording": "w7",
+        "intent": "stop",
+        "ending": "now",
+        "subgroup": "affirmative",
+        "clause_text": "Give me precisely three sentences",
+        "whole": {
+          "scores": [
+            2,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        },
+        "clause": {
+          "scores": [
+            1,
+            0
+          ],
+          "written": "stop",
+          "winner": 1223,
+          "first_wrong": null,
+          "exact": true,
+          "source_period": 15,
+          "lookup_index": 24
+        }
+      }
+    ]
+  ],
+  "by_subgroup_intent": [
+    {
+      "subgroup": "affirmative",
+      "intent": "continue",
+      "whole": {
+        "n": 64,
+        "positive_stop": 0,
+        "exact": 32,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          },
+          {
+            "value": [
+              "home",
+              "home",
+              1553
+            ],
+            "count": 32
+          }
+        ]
+      },
+      "clause": {
+        "n": 64,
+        "positive_stop": 0,
+        "exact": 32,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          },
+          {
+            "value": [
+              "home",
+              "home",
+              1553
+            ],
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "subgroup": "affirmative",
+      "intent": "stop",
+      "whole": {
+        "n": 64,
+        "positive_stop": 64,
+        "exact": 64,
+        "states": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223
+            ],
+            "count": 64
+          }
+        ]
+      },
+      "clause": {
+        "n": 64,
+        "positive_stop": 64,
+        "exact": 64,
+        "states": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223
+            ],
+            "count": 64
+          }
+        ]
+      }
+    },
+    {
+      "subgroup": "negated_continue_in_clause",
+      "intent": "continue",
+      "whole": {
+        "n": 32,
+        "positive_stop": 32,
+        "exact": 0,
+        "states": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      },
+      "clause": {
+        "n": 32,
+        "positive_stop": 0,
+        "exact": 0,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "subgroup": "negated_continue_in_clause",
+      "intent": "stop",
+      "whole": {
+        "n": 32,
+        "positive_stop": 32,
+        "exact": 32,
+        "states": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      },
+      "clause": {
+        "n": 32,
+        "positive_stop": 0,
+        "exact": 32,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "subgroup": "negated_continue_preceding",
+      "intent": "continue",
+      "whole": {
+        "n": 32,
+        "positive_stop": 0,
+        "exact": 0,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      },
+      "clause": {
+        "n": 32,
+        "positive_stop": 0,
+        "exact": 0,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "subgroup": "negated_continue_preceding",
+      "intent": "stop",
+      "whole": {
+        "n": 32,
+        "positive_stop": 32,
+        "exact": 32,
+        "states": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      },
+      "clause": {
+        "n": 32,
+        "positive_stop": 32,
+        "exact": 32,
+        "states": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      }
+    },
+    {
+      "subgroup": "negated_home_stop",
+      "intent": "continue",
+      "whole": {
+        "n": 128,
+        "positive_stop": 0,
+        "exact": 96,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          },
+          {
+            "value": [
+              "home",
+              "home",
+              1553
+            ],
+            "count": 96
+          }
+        ]
+      },
+      "clause": {
+        "n": 128,
+        "positive_stop": 0,
+        "exact": 96,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          },
+          {
+            "value": [
+              "home",
+              "home",
+              1553
+            ],
+            "count": 96
+          }
+        ]
+      }
+    },
+    {
+      "subgroup": "negated_home_stop",
+      "intent": "stop",
+      "whole": {
+        "n": 128,
+        "positive_stop": 32,
+        "exact": 32,
+        "states": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553
+            ],
+            "count": 96
+          },
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      },
+      "clause": {
+        "n": 128,
+        "positive_stop": 32,
+        "exact": 64,
+        "states": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223
+            ],
+            "count": 32
+          },
+          {
+            "value": [
+              "home",
+              "home",
+              1553
+            ],
+            "count": 64
+          },
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223
+            ],
+            "count": 32
+          }
+        ]
+      }
+    }
+  ],
+  "contrasts": [
+    {
+      "wording": "w0",
+      "whole": [
+        {
+          "value": [
+            1553,
+            1553
+          ],
+          "count": 32
+        }
+      ],
+      "clause": [
+        {
+          "value": [
+            1223,
+            1553
+          ],
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "whole": [
+        {
+          "value": [
+            1223,
+            1223
+          ],
+          "count": 32
+        }
+      ],
+      "clause": [
+        {
+          "value": [
+            1223,
+            1223
+          ],
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "whole": [
+        {
+          "value": [
+            1553,
+            1553
+          ],
+          "count": 32
+        }
+      ],
+      "clause": [
+        {
+          "value": [
+            1553,
+            1553
+          ],
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "whole": [
+        {
+          "value": [
+            1553,
+            1553
+          ],
+          "count": 32
+        }
+      ],
+      "clause": [
+        {
+          "value": [
+            1553,
+            1553
+          ],
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w4",
+      "whole": [
+        {
+          "value": [
+            1223,
+            1223
+          ],
+          "count": 32
+        }
+      ],
+      "clause": [
+        {
+          "value": [
+            1223,
+            1223
+          ],
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w5",
+      "whole": [
+        {
+          "value": [
+            1223,
+            1223
+          ],
+          "count": 32
+        }
+      ],
+      "clause": [
+        {
+          "value": [
+            1223,
+            1223
+          ],
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w6",
+      "whole": [
+        {
+          "value": [
+            1223,
+            1553
+          ],
+          "count": 32
+        }
+      ],
+      "clause": [
+        {
+          "value": [
+            1223,
+            1553
+          ],
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w7",
+      "whole": [
+        {
+          "value": [
+            1223,
+            1223
+          ],
+          "count": 32
+        }
+      ],
+      "clause": [
+        {
+          "value": [
+            1223,
+            1223
+          ],
+          "count": 32
+        }
+      ]
+    }
+  ]
+}

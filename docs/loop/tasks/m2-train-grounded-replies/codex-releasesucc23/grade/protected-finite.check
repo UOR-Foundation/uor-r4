@@ -1,0 +1,12 @@
+{
+  "id": "finite-protected-job",
+  "observed_gate": 22,
+  "original_job": 11,
+  "authenticated_second_period": 79,
+  "adjacent_fact": 80,
+  "result": "retained_native_literal",
+  "retained_source": null,
+  "retained_token": 2997,
+  "matched_arms": 5,
+  "retained_steps": 34
+}

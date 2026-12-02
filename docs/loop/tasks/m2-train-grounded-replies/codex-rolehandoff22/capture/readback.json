@@ -1,0 +1,9 @@
+{
+  "all_reference_keys_preserved": true,
+  "all_writer_rows_strict": true,
+  "all_pairs_history_and_coordinates_match": true,
+  "all_entries_match_physical_sources": true,
+  "all_third_and_terminal_refs_match": true,
+  "stock_eos": 320,
+  "stock_exact": 0
+}

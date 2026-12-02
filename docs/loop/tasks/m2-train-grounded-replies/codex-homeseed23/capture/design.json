@@ -1,0 +1,225 @@
+{
+  "all_rows": 96,
+  "positives": 96,
+  "negatives": 0,
+  "terminal_pairs": 48,
+  "fact_blocks": 4,
+  "strata": [
+    {
+      "key": [
+        "bare",
+        "negation",
+        false,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "bare",
+        "negation",
+        false,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "bare",
+        "negation",
+        true,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "bare",
+        "negation",
+        true,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "bare",
+        "question",
+        false,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "bare",
+        "question",
+        false,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "bare",
+        "question",
+        true,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "bare",
+        "question",
+        true,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "canonical",
+        "negation",
+        false,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "canonical",
+        "negation",
+        false,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "canonical",
+        "negation",
+        true,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "canonical",
+        "negation",
+        true,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "canonical",
+        "question",
+        false,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "canonical",
+        "question",
+        false,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "canonical",
+        "question",
+        true,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "canonical",
+        "question",
+        true,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "now",
+        "negation",
+        false,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "now",
+        "negation",
+        false,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "now",
+        "negation",
+        true,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "now",
+        "negation",
+        true,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "now",
+        "question",
+        false,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "now",
+        "question",
+        false,
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "now",
+        "question",
+        true,
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        "now",
+        "question",
+        true,
+        "stop"
+      ],
+      "rows": 4
+    }
+  ]
+}

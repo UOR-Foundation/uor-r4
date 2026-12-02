@@ -1,0 +1,29 @@
+{
+  "sha": "56301f7a82c5ebf2f3a9b6fc78b81a8aca44052c",
+  "mainSize": 99092840883,
+  "usedStorage": 81544702914,
+  "private_storage": {
+    "caseyallard/uor-r4-store": 81544702914,
+    "caseyallard/spiralcore-experiment-artifacts": 8106099292
+  },
+  "private_total": 89650802206,
+  "gross_reclaimed": 11145610752,
+  "charged_by_upload": 796416839,
+  "net_reclaimed": 10349193913,
+  "available_with_100GB_cap": 10349197794,
+  "unique_lfs": 3732,
+  "unchanged_files": 26085,
+  "removed_paths": [
+    "local-archive/2026-10-20/harness-state.tar",
+    "local-archive/2026-10-20/spiralcore-fbs-review.tar",
+    "local-archive/2026-10-20/uor-r4-local.tar"
+  ],
+  "added_paths": [
+    "local-archive/2026-10-20/WICK-RESTORE.md",
+    "results/codex/assistant-next-20261121/evidence.tar.zst",
+    "results/codex/form-order-20261122/SHA256SUMS",
+    "results/codex/form-order-20261122/evidence.tar.zst",
+    "results/codex/form-order-20261122/writer-source.tar.zst",
+    "results/codex/home-handoff-20261122/evidence.tar.zst"
+  ]
+}

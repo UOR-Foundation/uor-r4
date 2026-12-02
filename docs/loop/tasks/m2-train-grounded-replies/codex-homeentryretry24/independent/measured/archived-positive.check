@@ -1,0 +1,11 @@
+{
+  "different_sources_same_id": true,
+  "old_first": true,
+  "old_retry": true,
+  "original_opening": true,
+  "verified_first_entries": true,
+  "retained_retry_openings": true,
+  "injected_before_verification": true,
+  "refused_wrong_first": true,
+  "combined_retry_entry": true
+}

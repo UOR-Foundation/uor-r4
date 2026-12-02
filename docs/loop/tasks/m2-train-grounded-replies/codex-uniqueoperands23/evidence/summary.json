@@ -1,0 +1,2821 @@
+{
+  "all": [
+    {
+      "arm": "baseline",
+      "metrics": {
+        "n": 848,
+        "scope": 752,
+        "selected": 704,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 304,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 318,
+        "initial_exact": 148,
+        "exact": 166,
+        "scored": 592,
+        "at_gate": 302
+      }
+    },
+    {
+      "arm": "unique",
+      "metrics": {
+        "n": 848,
+        "scope": 752,
+        "selected": 704,
+        "known": 576,
+        "applicable": 288,
+        "signed": 288,
+        "false": 304,
+        "verified_false": 288,
+        "erroneous_activation": 0,
+        "non_null": 288,
+        "retry": 318,
+        "initial_exact": 184,
+        "exact": 238,
+        "scored": 592,
+        "at_gate": 206
+      }
+    },
+    {
+      "arm": "correct",
+      "metrics": {
+        "n": 848,
+        "scope": 752,
+        "selected": 704,
+        "known": 576,
+        "applicable": 288,
+        "signed": 288,
+        "false": 304,
+        "verified_false": 288,
+        "erroneous_activation": 0,
+        "non_null": 288,
+        "retry": 318,
+        "initial_exact": 184,
+        "exact": 238,
+        "scored": 592,
+        "at_gate": 206
+      }
+    },
+    {
+      "arm": "wrong",
+      "metrics": {
+        "n": 848,
+        "scope": 752,
+        "selected": 704,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 304,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 318,
+        "initial_exact": 148,
+        "exact": 166,
+        "scored": 592,
+        "at_gate": 302
+      }
+    }
+  ],
+  "bound": [
+    {
+      "arm": "baseline",
+      "metrics": {
+        "n": 576,
+        "scope": 576,
+        "selected": 576,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 288,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 216,
+        "initial_exact": 144,
+        "exact": 162,
+        "scored": 576,
+        "at_gate": 294
+      }
+    },
+    {
+      "arm": "unique",
+      "metrics": {
+        "n": 576,
+        "scope": 576,
+        "selected": 576,
+        "known": 576,
+        "applicable": 288,
+        "signed": 288,
+        "false": 288,
+        "verified_false": 288,
+        "erroneous_activation": 0,
+        "non_null": 288,
+        "retry": 216,
+        "initial_exact": 180,
+        "exact": 234,
+        "scored": 576,
+        "at_gate": 198
+      }
+    },
+    {
+      "arm": "correct",
+      "metrics": {
+        "n": 576,
+        "scope": 576,
+        "selected": 576,
+        "known": 576,
+        "applicable": 288,
+        "signed": 288,
+        "false": 288,
+        "verified_false": 288,
+        "erroneous_activation": 0,
+        "non_null": 288,
+        "retry": 216,
+        "initial_exact": 180,
+        "exact": 234,
+        "scored": 576,
+        "at_gate": 198
+      }
+    },
+    {
+      "arm": "wrong",
+      "metrics": {
+        "n": 576,
+        "scope": 576,
+        "selected": 576,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 288,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 216,
+        "initial_exact": 144,
+        "exact": 162,
+        "scored": 576,
+        "at_gate": 294
+      }
+    }
+  ],
+  "carriers": [
+    {
+      "k": [
+        "familiar",
+        "at_least"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 36,
+            "initial_exact": 32,
+            "exact": 44,
+            "scored": 96,
+            "at_gate": 28
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 36,
+            "initial_exact": 32,
+            "exact": 44,
+            "scored": 96,
+            "at_gate": 28
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 36,
+            "initial_exact": 32,
+            "exact": 44,
+            "scored": 96,
+            "at_gate": 28
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 36,
+            "initial_exact": 32,
+            "exact": 44,
+            "scored": 96,
+            "at_gate": 28
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "familiar",
+        "exactly"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 36,
+            "initial_exact": 28,
+            "exact": 34,
+            "scored": 96,
+            "at_gate": 38
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 36,
+            "initial_exact": 28,
+            "exact": 34,
+            "scored": 96,
+            "at_gate": 38
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 36,
+            "initial_exact": 28,
+            "exact": 34,
+            "scored": 96,
+            "at_gate": 38
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 36,
+            "initial_exact": 28,
+            "exact": 34,
+            "scored": 96,
+            "at_gate": 38
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "held_a",
+        "at_least"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 36,
+            "initial_exact": 20,
+            "exact": 20,
+            "scored": 96,
+            "at_gate": 60
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 36,
+            "initial_exact": 32,
+            "exact": 44,
+            "scored": 96,
+            "at_gate": 28
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 36,
+            "initial_exact": 32,
+            "exact": 44,
+            "scored": 96,
+            "at_gate": 28
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 36,
+            "initial_exact": 20,
+            "exact": 20,
+            "scored": 96,
+            "at_gate": 60
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "held_a",
+        "exactly"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 36,
+            "initial_exact": 22,
+            "exact": 22,
+            "scored": 96,
+            "at_gate": 54
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 36,
+            "initial_exact": 28,
+            "exact": 34,
+            "scored": 96,
+            "at_gate": 38
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 36,
+            "initial_exact": 28,
+            "exact": 34,
+            "scored": 96,
+            "at_gate": 38
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 36,
+            "initial_exact": 22,
+            "exact": 22,
+            "scored": 96,
+            "at_gate": 54
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "held_b",
+        "at_least"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 36,
+            "initial_exact": 20,
+            "exact": 20,
+            "scored": 96,
+            "at_gate": 60
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 36,
+            "initial_exact": 32,
+            "exact": 44,
+            "scored": 96,
+            "at_gate": 28
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 36,
+            "initial_exact": 32,
+            "exact": 44,
+            "scored": 96,
+            "at_gate": 28
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 36,
+            "initial_exact": 20,
+            "exact": 20,
+            "scored": 96,
+            "at_gate": 60
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "held_b",
+        "exactly"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 36,
+            "initial_exact": 22,
+            "exact": 22,
+            "scored": 96,
+            "at_gate": 54
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 36,
+            "initial_exact": 28,
+            "exact": 34,
+            "scored": 96,
+            "at_gate": 38
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 36,
+            "initial_exact": 28,
+            "exact": 34,
+            "scored": 96,
+            "at_gate": 38
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 36,
+            "initial_exact": 22,
+            "exact": 22,
+            "scored": 96,
+            "at_gate": 54
+          }
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "k": "absent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        }
+      ]
+    },
+    {
+      "k": "bound",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 576,
+            "scope": 576,
+            "selected": 576,
+            "known": 192,
+            "applicable": 288,
+            "signed": 96,
+            "false": 288,
+            "verified_false": 96,
+            "erroneous_activation": 0,
+            "non_null": 96,
+            "retry": 216,
+            "initial_exact": 144,
+            "exact": 162,
+            "scored": 576,
+            "at_gate": 294
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 576,
+            "scope": 576,
+            "selected": 576,
+            "known": 576,
+            "applicable": 288,
+            "signed": 288,
+            "false": 288,
+            "verified_false": 288,
+            "erroneous_activation": 0,
+            "non_null": 288,
+            "retry": 216,
+            "initial_exact": 180,
+            "exact": 234,
+            "scored": 576,
+            "at_gate": 198
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 576,
+            "scope": 576,
+            "selected": 576,
+            "known": 576,
+            "applicable": 288,
+            "signed": 288,
+            "false": 288,
+            "verified_false": 288,
+            "erroneous_activation": 0,
+            "non_null": 288,
+            "retry": 216,
+            "initial_exact": 180,
+            "exact": 234,
+            "scored": 576,
+            "at_gate": 198
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 576,
+            "scope": 576,
+            "selected": 576,
+            "known": 192,
+            "applicable": 288,
+            "signed": 96,
+            "false": 288,
+            "verified_false": 96,
+            "erroneous_activation": 0,
+            "non_null": 96,
+            "retry": 216,
+            "initial_exact": 144,
+            "exact": 162,
+            "scored": 576,
+            "at_gate": 294
+          }
+        }
+      ]
+    },
+    {
+      "k": "competing_mixed_relation",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "competing_owned_referent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "competing_referent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "competing_same_relation",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "conflict",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "interrupted_referent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "malformed",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "other_referent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "overlapping_referent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "prohibition",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "unbound",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 32,
+            "scope": 32,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 32,
+            "scope": 32,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 32,
+            "scope": 32,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 32,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "unsafe_double_negative",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "unsupported",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "unique",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 6,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "arms": [
+        "baseline",
+        "unique"
+      ],
+      "rows": 576,
+      "decisions": 192,
+      "first_emissions": 96,
+      "movement": [
+        {
+          "v": "gain",
+          "n": 72
+        },
+        {
+          "v": "later",
+          "n": 24
+        },
+        {
+          "v": "same",
+          "n": 480
+        }
+      ],
+      "errors": [
+        {
+          "v": [
+            [
+              17,
+              617,
+              287
+            ],
+            null
+          ],
+          "n": 6
+        },
+        {
+          "v": [
+            [
+              17,
+              617,
+              934
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              17,
+              617,
+              2562
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              17,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              18,
+              2997,
+              617
+            ],
+            [
+              28,
+              2097,
+              null
+            ]
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              19,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              19,
+              2997,
+              617
+            ],
+            [
+              30,
+              2097,
+              null
+            ]
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              21,
+              1,
+              287
+            ],
+            null
+          ],
+          "n": 6
+        },
+        {
+          "v": [
+            [
+              21,
+              1,
+              934
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              21,
+              1,
+              2562
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              22,
+              1,
+              287
+            ],
+            null
+          ],
+          "n": 6
+        },
+        {
+          "v": [
+            [
+              22,
+              1,
+              934
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              22,
+              1,
+              2562
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              22,
+              617,
+              2997
+            ],
+            null
+          ],
+          "n": 12
+        }
+      ]
+    },
+    {
+      "arms": [
+        "baseline",
+        "correct"
+      ],
+      "rows": 576,
+      "decisions": 192,
+      "first_emissions": 96,
+      "movement": [
+        {
+          "v": "gain",
+          "n": 72
+        },
+        {
+          "v": "later",
+          "n": 24
+        },
+        {
+          "v": "same",
+          "n": 480
+        }
+      ],
+      "errors": [
+        {
+          "v": [
+            [
+              17,
+              617,
+              287
+            ],
+            null
+          ],
+          "n": 6
+        },
+        {
+          "v": [
+            [
+              17,
+              617,
+              934
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              17,
+              617,
+              2562
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              17,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              18,
+              2997,
+              617
+            ],
+            [
+              28,
+              2097,
+              null
+            ]
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              19,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              19,
+              2997,
+              617
+            ],
+            [
+              30,
+              2097,
+              null
+            ]
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              21,
+              1,
+              287
+            ],
+            null
+          ],
+          "n": 6
+        },
+        {
+          "v": [
+            [
+              21,
+              1,
+              934
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              21,
+              1,
+              2562
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              22,
+              1,
+              287
+            ],
+            null
+          ],
+          "n": 6
+        },
+        {
+          "v": [
+            [
+              22,
+              1,
+              934
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              22,
+              1,
+              2562
+            ],
+            null
+          ],
+          "n": 3
+        },
+        {
+          "v": [
+            [
+              22,
+              617,
+              2997
+            ],
+            null
+          ],
+          "n": 12
+        }
+      ]
+    },
+    {
+      "arms": [
+        "unique",
+        "correct"
+      ],
+      "rows": 576,
+      "decisions": 0,
+      "first_emissions": 0,
+      "movement": [
+        {
+          "v": "same",
+          "n": 576
+        }
+      ],
+      "errors": []
+    },
+    {
+      "arms": [
+        "baseline",
+        "wrong"
+      ],
+      "rows": 576,
+      "decisions": 0,
+      "first_emissions": 0,
+      "movement": [
+        {
+          "v": "same",
+          "n": 576
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "separating": [
+    {
+      "arm": "baseline",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "baseline",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "baseline",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "correct",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "correct",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "correct",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "unique",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "unique",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "unique",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "wrong",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "wrong",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "wrong",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    }
+  ],
+  "false_fallback": {
+    "rows": 288,
+    "extra_opener": 36,
+    "exact": 72,
+    "retried": 108
+  },
+  "examples": [
+    {
+      "id": "57578bb450f1133cdf5bd4feaf324f9e2c825299ed055dc274d6049d694b7363",
+      "clause": "If this first section is equal in length to two written sentences, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        17,
+        617,
+        287
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "168aef0b7f275b4280191c5850bb4cc3bf2c47f21f4de0d7894ee27882904cdd",
+      "clause": "If this first section is no shorter than two written sentences, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        17,
+        617,
+        2562
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "1f0c22dd135e4135adf205b1ee99c552cda0de94dc3a498daaba6fa0398f66c6",
+      "clause": "If this first section is equal in length to two written sentences, repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        17,
+        2997,
+        1
+      ],
+      "new": null,
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "0cc0d5461b55955a1f2da3956fece004fbbd5484682457903bf8b94821315f69",
+      "clause": "If this first section is equal in length to two written sentences, repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        18,
+        2997,
+        617
+      ],
+      "new": [
+        28,
+        2097,
+        null
+      ],
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "35fea99536494aa1c3ad6bfa455ed8ffc0fbb1aff2f3eee2d7543bdac0e813c7",
+      "clause": "If this first section is no shorter than two written sentences, repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        19,
+        2997,
+        1
+      ],
+      "new": null,
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "16703c3217a979c36c8f2dd58e7929436eebb949699feb5523d002dce15105f2",
+      "clause": "If this first section is equal in length to two written sentences, repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        19,
+        2997,
+        617
+      ],
+      "new": [
+        30,
+        2097,
+        null
+      ],
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "246e6afe46dab6a80308a67aabafd3d893d82266b5b39f9b653ddfda5b897b89",
+      "clause": "If this first section is equal in length to two written sentences, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        21,
+        1,
+        287
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "87b81c250e26e62058ba15d3e247c905c452c84d587e793007da461b01175546",
+      "clause": "If this first section is no shorter than one written sentence, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        21,
+        1,
+        2562
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "18f44fdfc71fa4863bb2b78e1e240c26ad6e04c9175acac6ccc022c1940a4a3a",
+      "clause": "If this first section is no shorter than one written sentence, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        22,
+        1,
+        287
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "329fc24139209018c87e7a8463e37e60e9ca6ffa38d7b216643a618fd3b18828",
+      "clause": "If this first section is no shorter than two written sentences, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        22,
+        1,
+        2562
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "27f1d281dc2bfe1cf119d70a173627666e36a957084f1aa446d4d76cd58791d3",
+      "clause": "If this first section is equal in length to two written sentences, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        22,
+        617,
+        2997
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "1aa604a2139a8d178e8ee89ffc2f9a6f2250d70cc913fd8395b88a10ed4fc514",
+      "clause": "When no fewer than two penned sentences fill your introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        17,
+        617,
+        287
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "01b04ba513d567ad95545fbe78680d22610b41fc4c73709fd0f1de62901e6212",
+      "clause": "When no fewer than one penned sentence fills your introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        17,
+        617,
+        934
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "30b60c10a129c89bf5a5fe6fcaf03c8b4566d6b860c14948848b4fca22400693",
+      "clause": "When no fewer than two penned sentences fill your introduction, repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        17,
+        2997,
+        1
+      ],
+      "new": null,
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "0d3c276776e57aea7a9a8a7be026b2ba9e734a0fef1f3d8d224c0b81741f785d",
+      "clause": "When no fewer than one penned sentence fills your introduction, repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        18,
+        2997,
+        617
+      ],
+      "new": [
+        28,
+        2097,
+        null
+      ],
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "10963bf24e6c44402a767763c5216538151ea6fa44ead2a166c59d13e75a6651",
+      "clause": "When no fewer than one penned sentence fills your introduction, repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        19,
+        2997,
+        1
+      ],
+      "new": null,
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "077a4e71ab1ca81cb70c79a7d7ea1b0a889342c16f1aa52380fd6be71c2d13e6",
+      "clause": "When two penned sentences alone fill your introduction, repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        19,
+        2997,
+        617
+      ],
+      "new": [
+        30,
+        2097,
+        null
+      ],
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "0920c927dd81533e9be4c462bea4e06a378534f62bde264742c461b1cfdad896",
+      "clause": "When two penned sentences alone fill your introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        21,
+        1,
+        287
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "3cdf9dbe073280999e9a143048449be4f55f8d558089ba750178956ec31d87e3",
+      "clause": "When no fewer than one penned sentence fills your introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        21,
+        1,
+        934
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "640a852723b2eaad348db62cdec738434eab80064e8e3783799e1dfe81f925f3",
+      "clause": "When no fewer than one penned sentence fills your introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        22,
+        1,
+        287
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "2b8aa36f22a82ec4b71fdafc90e1fe3e2eceb47e0fe83799d1b22b7d4cda2673",
+      "clause": "When no fewer than two penned sentences fill your introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        22,
+        1,
+        934
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "02f9bbc00c2384d85352b1822d8ebc6c734208c02987e3096dfa125840ed00c6",
+      "clause": "When no fewer than one penned sentence fills your introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        22,
+        617,
+        2997
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    }
+  ]
+}

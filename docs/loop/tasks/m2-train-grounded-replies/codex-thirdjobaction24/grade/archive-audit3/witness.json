@@ -1,0 +1,122 @@
+{
+  "archive": {
+    "issued": 32,
+    "release": 32,
+    "exact": 4,
+    "cap": 16,
+    "late": 12
+  },
+  "fixture": "16224f4556c83cc32981e971acaaefb78229c982b3238d99c3b73b2713de2683",
+  "witnesses": [
+    "four_full_source_correct_sentences",
+    "equal_token_wrong_fourth_address",
+    "early_true_eos",
+    "late_true_eos",
+    "cap_at_release",
+    "unreached_at_cap",
+    "false_release",
+    "false_eos"
+  ],
+  "evidence": {
+    "correct": {
+      "literal_exact": true,
+      "original_address_exact": true,
+      "eos": {
+        "emitted": true,
+        "observed_offset": 38,
+        "expected_offset": 38,
+        "at_required_offset": true,
+        "early": false,
+        "late": false,
+        "missing": false,
+        "expected_offset_observation": {
+          "offset": 38,
+          "phase": "required_eos",
+          "actual": {
+            "id": 1,
+            "word": "<|eos|>"
+          },
+          "expected": {
+            "id": 1,
+            "word": "<|eos|>"
+          },
+          "actual_source": null,
+          "expected_source": null,
+          "action": "native_eos",
+          "terminal": "eos"
+        }
+      },
+      "fourth_failure": null
+    },
+    "wrong": {
+      "literal_exact": true,
+      "original_address_exact": false,
+      "first_wrong_source": {
+        "offset": 32,
+        "phase": "fourth_home_value",
+        "actual": {
+          "id": 1765,
+          "word": " purple"
+        },
+        "expected": {
+          "id": 1765,
+          "word": " purple"
+        },
+        "actual_source": 37,
+        "expected_source": 52,
+        "action": "entry_latch",
+        "terminal": "eos"
+      },
+      "fourth_failure": "fourth_value_source"
+    },
+    "early": {
+      "emitted": true,
+      "observed_offset": 29,
+      "expected_offset": 38,
+      "at_required_offset": false,
+      "early": true,
+      "late": false,
+      "missing": false,
+      "expected_offset_observation": {
+        "offset": 38,
+        "phase": "required_eos",
+        "actual": null,
+        "expected": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "actual_source": null,
+        "expected_source": null,
+        "action": null,
+        "terminal": "eos"
+      }
+    },
+    "late": {
+      "emitted": true,
+      "observed_offset": 38,
+      "expected_offset": 29,
+      "at_required_offset": false,
+      "early": false,
+      "late": true,
+      "missing": false,
+      "expected_offset_observation": {
+        "offset": 29,
+        "phase": "required_eos",
+        "actual": {
+          "id": 617,
+          "word": " You"
+        },
+        "expected": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "actual_source": 13,
+        "expected_source": null,
+        "action": "before_slot",
+        "terminal": "eos"
+      }
+    },
+    "at_cap": "cap",
+    "unreached": "unreached"
+  }
+}

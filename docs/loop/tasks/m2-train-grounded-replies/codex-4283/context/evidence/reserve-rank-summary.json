@@ -1,0 +1,323 @@
+{
+  "overall": {
+    "legacy_rank": {
+      "count": 256,
+      "min": 4,
+      "middle": [
+        12,
+        14
+      ],
+      "max": 28
+    },
+    "alternate_rank": {
+      "count": 256,
+      "min": 1,
+      "middle": [
+        10,
+        10
+      ],
+      "max": 69
+    },
+    "legacy_margin": {
+      "count": 256,
+      "min": -70,
+      "middle": [
+        -42,
+        -28
+      ],
+      "max": -4
+    },
+    "alternate_margin": {
+      "count": 256,
+      "min": -88,
+      "middle": [
+        -30,
+        -30
+      ],
+      "max": 0
+    },
+    "better_rank": 144,
+    "unchanged_rank": 16,
+    "worse_rank": 96
+  },
+  "family": [
+    {
+      "family": "reserve-a",
+      "stratum": "near",
+      "minimum_governor_gap": 1,
+      "maximum_governor_gap": 1,
+      "ranks": {
+        "legacy_rank": {
+          "count": 64,
+          "min": 7,
+          "middle": [
+            9,
+            12
+          ],
+          "max": 16
+        },
+        "alternate_rank": {
+          "count": 64,
+          "min": 9,
+          "middle": [
+            9,
+            10
+          ],
+          "max": 19
+        },
+        "legacy_margin": {
+          "count": 64,
+          "min": -28,
+          "middle": [
+            -20,
+            -20
+          ],
+          "max": -12
+        },
+        "alternate_margin": {
+          "count": 64,
+          "min": -42,
+          "middle": [
+            -30,
+            -30
+          ],
+          "max": -22
+        },
+        "better_rank": 16,
+        "unchanged_rank": 16,
+        "worse_rank": 32
+      }
+    },
+    {
+      "family": "reserve-b",
+      "stratum": "near",
+      "minimum_governor_gap": 2,
+      "maximum_governor_gap": 2,
+      "ranks": {
+        "legacy_rank": {
+          "count": 64,
+          "min": 16,
+          "middle": [
+            20,
+            20
+          ],
+          "max": 28
+        },
+        "alternate_rank": {
+          "count": 64,
+          "min": 6,
+          "middle": [
+            10,
+            14
+          ],
+          "max": 22
+        },
+        "legacy_margin": {
+          "count": 64,
+          "min": -42,
+          "middle": [
+            -42,
+            -42
+          ],
+          "max": -42
+        },
+        "alternate_margin": {
+          "count": 64,
+          "min": -44,
+          "middle": [
+            -42,
+            -28
+          ],
+          "max": -22
+        },
+        "better_rank": 64,
+        "unchanged_rank": 0,
+        "worse_rank": 0
+      }
+    },
+    {
+      "family": "reserve-c",
+      "stratum": "distant",
+      "minimum_governor_gap": 20,
+      "maximum_governor_gap": 20,
+      "ranks": {
+        "legacy_rank": {
+          "count": 64,
+          "min": 8,
+          "middle": [
+            14,
+            14
+          ],
+          "max": 15
+        },
+        "alternate_rank": {
+          "count": 64,
+          "min": 19,
+          "middle": [
+            28,
+            56
+          ],
+          "max": 69
+        },
+        "legacy_margin": {
+          "count": 64,
+          "min": -70,
+          "middle": [
+            -56,
+            -56
+          ],
+          "max": -56
+        },
+        "alternate_margin": {
+          "count": 64,
+          "min": -88,
+          "middle": [
+            -80,
+            -80
+          ],
+          "max": -68
+        },
+        "better_rank": 0,
+        "unchanged_rank": 0,
+        "worse_rank": 64
+      }
+    },
+    {
+      "family": "reserve-d",
+      "stratum": "distant",
+      "minimum_governor_gap": 14,
+      "maximum_governor_gap": 14,
+      "ranks": {
+        "legacy_rank": {
+          "count": 64,
+          "min": 4,
+          "middle": [
+            4,
+            4
+          ],
+          "max": 4
+        },
+        "alternate_rank": {
+          "count": 64,
+          "min": 1,
+          "middle": [
+            1,
+            1
+          ],
+          "max": 1
+        },
+        "legacy_margin": {
+          "count": 64,
+          "min": -4,
+          "middle": [
+            -4,
+            -4
+          ],
+          "max": -4
+        },
+        "alternate_margin": {
+          "count": 64,
+          "min": 0,
+          "middle": [
+            0,
+            0
+          ],
+          "max": 0
+        },
+        "better_rank": 64,
+        "unchanged_rank": 0,
+        "worse_rank": 0
+      }
+    }
+  ],
+  "stratum": [
+    {
+      "stratum": "distant",
+      "ranks": {
+        "legacy_rank": {
+          "count": 128,
+          "min": 4,
+          "middle": [
+            4,
+            8
+          ],
+          "max": 15
+        },
+        "alternate_rank": {
+          "count": 128,
+          "min": 1,
+          "middle": [
+            1,
+            19
+          ],
+          "max": 69
+        },
+        "legacy_margin": {
+          "count": 128,
+          "min": -70,
+          "middle": [
+            -56,
+            -4
+          ],
+          "max": -4
+        },
+        "alternate_margin": {
+          "count": 128,
+          "min": -88,
+          "middle": [
+            -68,
+            0
+          ],
+          "max": 0
+        },
+        "better_rank": 64,
+        "unchanged_rank": 0,
+        "worse_rank": 64
+      }
+    },
+    {
+      "stratum": "near",
+      "ranks": {
+        "legacy_rank": {
+          "count": 128,
+          "min": 7,
+          "middle": [
+            16,
+            16
+          ],
+          "max": 28
+        },
+        "alternate_rank": {
+          "count": 128,
+          "min": 6,
+          "middle": [
+            10,
+            10
+          ],
+          "max": 22
+        },
+        "legacy_margin": {
+          "count": 128,
+          "min": -42,
+          "middle": [
+            -42,
+            -28
+          ],
+          "max": -12
+        },
+        "alternate_margin": {
+          "count": 128,
+          "min": -44,
+          "middle": [
+            -30,
+            -30
+          ],
+          "max": -22
+        },
+        "better_rank": 80,
+        "unchanged_rank": 16,
+        "worse_rank": 32
+      }
+    }
+  ]
+}

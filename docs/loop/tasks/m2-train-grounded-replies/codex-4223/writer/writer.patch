@@ -1,0 +1,213 @@
+--- a/crates/uor-r4-discrete/src/home_entry.rs
++++ b/crates/uor-r4-discrete/src/home_entry.rs
+@@ -12,6 +12,40 @@
+ const EXCLAMATION: u32 = 3;
+ const QUESTION: u32 = 33;
+ 
++// Protocol 2 D11 spellings for the bounded assertion grammar.
++const FIRST_PERSON: [u32; 1] = [340]; // " I"
++const CURRENTLY: [u32; 5] = [280, 456, 275, 349, 463];
++const NOW: [u32; 1] = [960];
++const LIVE_IN: [u32; 2] = [2097, 315];
++const MY_HOME_IS: [u32; 3] = [2496, 582, 435];
++const NEGATION_WORDS: [u32; 4] = [367, 542, 856, 488]; // " not", " no", " never", "'t"
++const NEGATION_SEQUENCES: [&[u32]; 4] = [
++    &[960, 797], // " nowhere"
++    &[2237, 302], // " Not"
++    &[2237, 49, 54], // " NOT"
++    &[80, 1311, 86], // "n’t"
++];
++const SPACE: u32 = 223;
++
++enum HomeRelation {
++    Residence,
++    Possessive,
++}
++
++impl HomeRelation {
++    fn value(sentence: &[u32]) -> Option<(Self, &[u32])> {
++        if let Some(value) = sentence.strip_prefix(&MY_HOME_IS) {
++            return Some((Self::Possessive, value));
++        }
++        let predicate = sentence.strip_prefix(&FIRST_PERSON)?;
++        let relation = predicate
++            .strip_prefix(&CURRENTLY)
++            .or_else(|| predicate.strip_prefix(&NOW))
++            .unwrap_or(predicate);
++        Some((Self::Residence, relation.strip_prefix(&LIVE_IN)?))
++    }
++}
++
+ #[derive(serde::Serialize)]
+ pub struct LocatedHomeValue {
+     pub declaration_start: usize,
+@@ -57,6 +91,50 @@
+                 continue;
+             }
+             let value_start = declaration_start + HOME_DECLARATION.len();
++            if let Some(span) =
++                Span::authenticated(prompt, value_start, value_start, end, self.bos, self.eos)
++            {
++                location.candidate_count += 1;
++                location.candidate = (location.candidate_count == 1).then_some(LocatedHomeValue {
++                    declaration_start,
++                    value_start: span.start,
++                    value_end: span.period,
++                });
++            }
++        }
++        location
++    }
++
++    /// Finds one asserted present home value in a bounded current-user sentence.
++    pub fn locate_home_relation(&self, prompt: &[u32]) -> HomeValueLocation {
++        let Some((start, content)) = self.home_source_content(prompt) else {
++            return HomeValueLocation::default();
++        };
++        let mut location = HomeValueLocation {
++            current_user: Some([start, start + content.len()]),
++            ..HomeValueLocation::default()
++        };
++        let mut end = start;
++        for sentence in content
++            .split_inclusive(|&token| [PERIOD, QUESTION, EXCLAMATION, NEWLINE].contains(&token))
++        {
++            let declaration_start = end;
++            end += sentence.len();
++            let Some(statement) = sentence.strip_suffix(&[PERIOD]) else {
++                continue;
++            };
++            let Some((_, value)) = HomeRelation::value(statement) else {
++                continue;
++            };
++            if value.iter().all(|&token| token == SPACE)
++                || value.iter().any(|token| NEGATION_WORDS.contains(token))
++                || NEGATION_SEQUENCES
++                    .iter()
++                    .any(|words| value.windows(words.len()).any(|window| window == *words))
++            {
++                continue;
++            }
++            let value_start = declaration_start + statement.len() - value.len();
+             if let Some(span) =
+                 Span::authenticated(prompt, value_start, value_start, end, self.bos, self.eos)
+             {
+@@ -69,8 +147,36 @@
+             }
+         }
+         location
++    }
++
++    /// Checks the supplied oracle's source span without inspecting its relation wording.
++    pub fn valid_supplied_home_span(&self, prompt: &[u32], job: usize, home: usize) -> bool {
++        self.home_source_content(prompt).is_some_and(|(start, content)| {
++            job < start
++                && home >= start
++                && Span::authenticated(
++                    prompt,
++                    home,
++                    home,
++                    start + content.len(),
++                    self.bos,
++                    self.eos,
++                )
++                .is_some()
++        })
+     }
+ 
++    fn home_source_content<'a>(&self, prompt: &'a [u32]) -> Option<(usize, &'a [u32])> {
++        let (start, content) = current_content(prompt, self.bos, self.eos)?;
++        let contains_role = [USER_MARKER.as_slice(), ASSISTANT_MARKER.as_slice()]
++            .iter()
++            .any(|marker| content.windows(marker.len()).any(|words| words == *marker));
++        if contains_role || content.iter().any(|&token| [self.bos, self.eos].contains(&token)) {
++            return None;
++        }
++        Some((start, content))
++    }
++
+     /// Uses the same role-and-period check as the inherited late job foil.
+     pub fn valid_original_job_entry(&self, prompt: &[u32], job: usize) -> bool {
+         Span::job_turn_end(prompt, self.eos, job).is_some_and(|end| {
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -147,6 +147,7 @@
+ enum HomeLocatorMode {
+     Auth,
+     Wrong,
++    Relation,
+ }
+ 
+ fn home_admission(
+@@ -155,11 +156,14 @@
+     job: Option<usize>,
+     mode: HomeLocatorMode,
+ ) -> (Option<usize>, Value) {
+-    let location = reader.asked.locate_home_value(prompt);
++    let location = match mode {
++        HomeLocatorMode::Relation => reader.asked.locate_home_relation(prompt),
++        HomeLocatorMode::Auth | HomeLocatorMode::Wrong => reader.asked.locate_home_value(prompt),
++    };
+     let candidate_start = location.candidate.as_ref().map(|span| span.value_start);
+     let candidate_token = candidate_start.and_then(|start| prompt.get(start).copied());
+     let proposed_start = candidate_start.and_then(|start| match mode {
+-        HomeLocatorMode::Auth => Some(start),
++        HomeLocatorMode::Auth | HomeLocatorMode::Relation => Some(start),
+         HomeLocatorMode::Wrong => job.filter(|&address| {
+             address != start
+                 && prompt.get(address).copied() == candidate_token
+@@ -168,9 +172,14 @@
+     });
+     let proposed_token = proposed_start.and_then(|start| prompt.get(start).copied());
+     let same_token = candidate_token.is_some() && proposed_token == candidate_token;
+-    let verified = job
+-        .zip(proposed_start)
+-        .is_some_and(|(job, proposed)| valid_home_entry(prompt, reader.asked.eos(), job, proposed));
++    let verified = job.zip(proposed_start).is_some_and(|(job, proposed)| {
++        match mode {
++            HomeLocatorMode::Relation => reader.asked.valid_supplied_home_span(prompt, job, proposed),
++            HomeLocatorMode::Auth | HomeLocatorMode::Wrong => {
++                valid_home_entry(prompt, reader.asked.eos(), job, proposed)
++            }
++        }
++    });
+     let (admitted, status) = match (location.candidate_count, candidate_start, proposed_start) {
+         (0, _, _) => (None, "missing"),
+         (1, _, None) => (None, "rival_unavailable"),
+@@ -565,7 +574,11 @@
+         "pending-home-live-wrong" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeLiveWrong)
+         }
+-        "pending-home-value-auth" | "pending-home-locate-auth" | "pending-home-locate-wrong" => {
++        "pending-home-value-auth"
++        | "pending-home-locate-auth"
++        | "pending-home-locate-wrong"
++        | "pending-home-relation-auth"
++        | "pending-home-supplied-oracle" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeValueAuth)
+         }
+         "pending-home-value-wrong" => {
+@@ -610,8 +623,10 @@
+     let locator = match args[2].as_str() {
+         "pending-home-locate-auth" => Some(HomeLocatorMode::Auth),
+         "pending-home-locate-wrong" => Some(HomeLocatorMode::Wrong),
++        "pending-home-relation-auth" => Some(HomeLocatorMode::Relation),
+         _ => None,
+     };
++    let supplied_oracle = args[2] == "pending-home-supplied-oracle";
+     let mode = match args[3].as_str() {
+         "baseline" => None,
+         "form" => Some(DirectRetryEvidencePolicy::Form),
+@@ -708,7 +723,11 @@
+         } else {
+             match (entry_start, row.home_entry_start) {
+                 (Some(job), Some(home))
+-                    if valid_home_entry(&row.prompt, reader.asked.eos(), job, home) => {}
++                    if if supplied_oracle {
++                        reader.asked.valid_supplied_home_span(&row.prompt, job, home)
++                    } else {
++                        valid_home_entry(&row.prompt, reader.asked.eos(), job, home)
++                    } => {}
+                 (None, None) => {}
+                 _ => return Err(format!("invalid home_entry_start on {}", row.id).into()),
+             }

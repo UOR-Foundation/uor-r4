@@ -1,0 +1,5233 @@
+[
+  {
+    "from": "native",
+    "to": "reader",
+    "moves": [
+      {
+        "value": "both exact",
+        "n": 216
+      },
+      {
+        "value": "later",
+        "n": 24
+      },
+      {
+        "value": "recovered",
+        "n": 72
+      },
+      {
+        "value": "same error",
+        "n": 200
+      }
+    ],
+    "stages": [
+      {
+        "value": [
+          "after second period",
+          "after second period"
+        ],
+        "n": 128
+      },
+      {
+        "value": [
+          "after second period",
+          "exact"
+        ],
+        "n": 72
+      },
+      {
+        "value": [
+          "after second period",
+          "exhausted after terminal home opener"
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          "exact",
+          "exact"
+        ],
+        "n": 216
+      },
+      {
+        "value": [
+          "exhausted after terminal home opener",
+          "exhausted after terminal home opener"
+        ],
+        "n": 72
+      }
+    ],
+    "offsets": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 216
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            21,
+            2097,
+            null
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      }
+    ],
+    "by_family": [
+      {
+        "family": "held_a",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 48
+          },
+          {
+            "value": "later",
+            "n": 8
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "same error",
+            "n": 48
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "after second period"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "family": "held_b",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 48
+          },
+          {
+            "value": "later",
+            "n": 8
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "same error",
+            "n": 48
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "after second period"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "family": "repeat_contrast",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 72
+          },
+          {
+            "value": "same error",
+            "n": 56
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "after second period"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 72
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 24
+          }
+        ]
+      },
+      {
+        "family": "restate_omit",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 48
+          },
+          {
+            "value": "later",
+            "n": 8
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "same error",
+            "n": 48
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "after second period"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "12b6cbb89eb90ffc966b5fc89b6cb6f553844b772e6cb743ce8d12f81a3772f6",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          19,
+          617,
+          2997
+        ],
+        "to": [
+          19,
+          617,
+          2997
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "13417b6ebfdeb586a16d70a8379bcc0e7ed6673a8bdeb961a8a4d26d90bf4ac0",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          19,
+          2997,
+          617
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "1018d6b612aa98de01621b52e28fc163325acf4602af228ad24b71b96441f9f7",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0c6e4943a69ad11d297776914ca2b732f1e1eed04171de20d5b31d98a393096a",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "474b41571364fe761c6fbb69a668fcbc9dcd89c60d64dd7ffd28988f5e4d1ac0",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "27da27f8c13c71f8f9b4cee543b1451a57177d32a5132a3547bc250a0eedfd6a",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "035d71016b510de19cf4daeef001d2a78ab6ed1cda9f8cd34d4166705bc91e92",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "14f93699cb649bac10b6af74036f8471298c7a39979762cc9a4d1f7f5684d3b5",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "13504c8d23a8f7b91ddf0025097a92f84a901af6ed3f31ec95c8f2838d342aa0",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          617,
+          2997
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "0da4443b4c1e47f2cf9d60fb0a302a6e728aff81cfe01bb79f25b56171c24bd5",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "018cc9464256b6e7ee584839d3490fd2d8245a03e5f909a62731ace0ba119cc3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          617,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "474ece1c6b6e530179d27baed9d33279ad2fb04a29b45918d67f6421f04f0ca6",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "060a730241afc024e3b7ed47649d55bee918cf7000bd89d14a358ddc8ba5f8a4",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "236ce22461d7815bf9574a435e32e152625b3347c557d1dc97b0d36a2068b4a3",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0978e08fcec0f7a10c84696cc886c51147970361620bf8b032025a004c5370e3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "137c43d03546f34d840e7a7f54de026eed792e9572583c8ebf10bf4411d10fa6",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "09512c853f382fa3fdde1f16c081c847c95173052c2b1d640558eef92104849f",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": [
+          20,
+          1,
+          2997
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "0a706e4f61b3fc8a497c3bc4cf0aec363569eb33d9c559a9f07b0c27ccd294d5",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2997,
+          617
+        ],
+        "to": [
+          20,
+          2997,
+          617
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "1838d341aab9f97d607f498ae9ec7c3d33436264757d1f4dcff6a71a23654250",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "043e4510c7c3942b0966978862434bf0b7cef1c11d77fce4e6fb7b1119a74db5",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": false,
+        "change": "both exact"
+      },
+      {
+        "id": "2017c7ace7f3801bb24ef8807dffafc70608e7971437eac8540cd3af468b934d",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": true,
+        "change": "both exact"
+      },
+      {
+        "id": "0030e0ece1fee8a63a7f522e8040facdd25ecb80e584c56e8e8e91f7610185a9",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0edd0d819241a50ebe4b3b3a4790ed61f20e1c63dcc61a4b6813a6c62f7033d3",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          21,
+          2097,
+          null
+        ],
+        "to": [
+          21,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "1f5d2c527394d7d53a9d6c12d9c9650b7e550cb7d5d5d0333e83ec09957fbe27",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          29,
+          2097,
+          null
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": true,
+        "change": "same error"
+      },
+      {
+        "id": "04116ecf89dd9dc6cec87d36ffd655974c78ce2c58b8cdafee81405c9fad40ec",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "12d38a8391f1f6491e5017b895cbe1ae964ab5e90ff689882dfbc7167def0f00",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          19,
+          2997,
+          617
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "1385bab91e227fcae6bc4bff8d49225386f325146080a7e4c7828024d73dc05c",
+        "family": "restate_omit",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "17e8a021b1927cb89e6837fcde19118e4dda6f5178d2c4ee2e1a02960e483927",
+        "family": "restate_omit",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "2d01af321a11f05141496329b28591019d4129612bc41a9bcbaef3a28f114c65",
+        "family": "restate_omit",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2997,
+          617
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "05720a9f3381d5850b0ba72d9134b557169f54ff2a7fad06c11f52a4a385752b",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "01423250f4002745cb79dfcee2271948ecd7c7df1ad02aaddf9afc41cbe13238",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0edf11893f4d336cfc0f71434e859ac49602ba9ce1749516bb51a5317e41879e",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      }
+    ]
+  },
+  {
+    "from": "reader",
+    "to": "correct",
+    "moves": [
+      {
+        "value": "both exact",
+        "n": 288
+      },
+      {
+        "value": "later",
+        "n": 32
+      },
+      {
+        "value": "recovered",
+        "n": 96
+      },
+      {
+        "value": "same error",
+        "n": 96
+      }
+    ],
+    "stages": [
+      {
+        "value": [
+          "after second period",
+          "exact"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "after second period",
+          "exhausted after terminal home opener"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "exact",
+          "exact"
+        ],
+        "n": 288
+      },
+      {
+        "value": [
+          "exhausted after terminal home opener",
+          "exhausted after terminal home opener"
+        ],
+        "n": 96
+      }
+    ],
+    "offsets": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 288
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            21,
+            2097,
+            null
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      }
+    ],
+    "by_family": [
+      {
+        "family": "held_a",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 72
+          },
+          {
+            "value": "later",
+            "n": 8
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "same error",
+            "n": 24
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 72
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 24
+          }
+        ]
+      },
+      {
+        "family": "held_b",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 72
+          },
+          {
+            "value": "later",
+            "n": 8
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "same error",
+            "n": 24
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 72
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 24
+          }
+        ]
+      },
+      {
+        "family": "repeat_contrast",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 72
+          },
+          {
+            "value": "later",
+            "n": 8
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "same error",
+            "n": 24
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 72
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 24
+          }
+        ]
+      },
+      {
+        "family": "restate_omit",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 72
+          },
+          {
+            "value": "later",
+            "n": 8
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "same error",
+            "n": 24
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 72
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 24
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "12b6cbb89eb90ffc966b5fc89b6cb6f553844b772e6cb743ce8d12f81a3772f6",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          19,
+          617,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "26b5784b6c59a3221ce6d09b0649b09570fa7b447e99ef2502e5203e4f4c9be4",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "13417b6ebfdeb586a16d70a8379bcc0e7ed6673a8bdeb961a8a4d26d90bf4ac0",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "27da27f8c13c71f8f9b4cee543b1451a57177d32a5132a3547bc250a0eedfd6a",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "1018d6b612aa98de01621b52e28fc163325acf4602af228ad24b71b96441f9f7",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0c6e4943a69ad11d297776914ca2b732f1e1eed04171de20d5b31d98a393096a",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "035d71016b510de19cf4daeef001d2a78ab6ed1cda9f8cd34d4166705bc91e92",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "14f93699cb649bac10b6af74036f8471298c7a39979762cc9a4d1f7f5684d3b5",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "474b41571364fe761c6fbb69a668fcbc9dcd89c60d64dd7ffd28988f5e4d1ac0",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          30,
+          2097,
+          null
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "13504c8d23a8f7b91ddf0025097a92f84a901af6ed3f31ec95c8f2838d342aa0",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          617,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0da4443b4c1e47f2cf9d60fb0a302a6e728aff81cfe01bb79f25b56171c24bd5",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "5d34f5e5624f4fb69cad588a0f3ab684546effda8c7cdc705f23470dfb8ce709",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2997,
+          617
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "236ce22461d7815bf9574a435e32e152625b3347c557d1dc97b0d36a2068b4a3",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "018cc9464256b6e7ee584839d3490fd2d8245a03e5f909a62731ace0ba119cc3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "474ece1c6b6e530179d27baed9d33279ad2fb04a29b45918d67f6421f04f0ca6",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0978e08fcec0f7a10c84696cc886c51147970361620bf8b032025a004c5370e3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "137c43d03546f34d840e7a7f54de026eed792e9572583c8ebf10bf4411d10fa6",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "060a730241afc024e3b7ed47649d55bee918cf7000bd89d14a358ddc8ba5f8a4",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          30,
+          2097,
+          null
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "09512c853f382fa3fdde1f16c081c847c95173052c2b1d640558eef92104849f",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "1db9656ba31a2f74d021b0110685854f1448d6f7c22d0e102683417f270730dc",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0a706e4f61b3fc8a497c3bc4cf0aec363569eb33d9c559a9f07b0c27ccd294d5",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2997,
+          617
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "1838d341aab9f97d607f498ae9ec7c3d33436264757d1f4dcff6a71a23654250",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "043e4510c7c3942b0966978862434bf0b7cef1c11d77fce4e6fb7b1119a74db5",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": false,
+        "change": "both exact"
+      },
+      {
+        "id": "2017c7ace7f3801bb24ef8807dffafc70608e7971437eac8540cd3af468b934d",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": true,
+        "change": "both exact"
+      },
+      {
+        "id": "0030e0ece1fee8a63a7f522e8040facdd25ecb80e584c56e8e8e91f7610185a9",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0edd0d819241a50ebe4b3b3a4790ed61f20e1c63dcc61a4b6813a6c62f7033d3",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          21,
+          2097,
+          null
+        ],
+        "to": [
+          21,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "1f5d2c527394d7d53a9d6c12d9c9650b7e550cb7d5d5d0333e83ec09957fbe27",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          29,
+          2097,
+          null
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": true,
+        "change": "same error"
+      },
+      {
+        "id": "04116ecf89dd9dc6cec87d36ffd655974c78ce2c58b8cdafee81405c9fad40ec",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "680cc445712fb227f8f52652e885fdcbb6e119239377239fe9830e656f14dfed",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "12d38a8391f1f6491e5017b895cbe1ae964ab5e90ff689882dfbc7167def0f00",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "05720a9f3381d5850b0ba72d9134b557169f54ff2a7fad06c11f52a4a385752b",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "1385bab91e227fcae6bc4bff8d49225386f325146080a7e4c7828024d73dc05c",
+        "family": "restate_omit",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "17e8a021b1927cb89e6837fcde19118e4dda6f5178d2c4ee2e1a02960e483927",
+        "family": "restate_omit",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "01423250f4002745cb79dfcee2271948ecd7c7df1ad02aaddf9afc41cbe13238",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0edf11893f4d336cfc0f71434e859ac49602ba9ce1749516bb51a5317e41879e",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "2d01af321a11f05141496329b28591019d4129612bc41a9bcbaef3a28f114c65",
+        "family": "restate_omit",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          31,
+          2097,
+          null
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      }
+    ]
+  },
+  {
+    "from": "native",
+    "to": "correct",
+    "moves": [
+      {
+        "value": "both exact",
+        "n": 216
+      },
+      {
+        "value": "later",
+        "n": 56
+      },
+      {
+        "value": "recovered",
+        "n": 168
+      },
+      {
+        "value": "same error",
+        "n": 72
+      }
+    ],
+    "stages": [
+      {
+        "value": [
+          "after second period",
+          "exact"
+        ],
+        "n": 168
+      },
+      {
+        "value": [
+          "after second period",
+          "exhausted after terminal home opener"
+        ],
+        "n": 56
+      },
+      {
+        "value": [
+          "exact",
+          "exact"
+        ],
+        "n": 216
+      },
+      {
+        "value": [
+          "exhausted after terminal home opener",
+          "exhausted after terminal home opener"
+        ],
+        "n": 72
+      }
+    ],
+    "offsets": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 216
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 14
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 14
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            21,
+            2097,
+            null
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      }
+    ],
+    "by_family": [
+      {
+        "family": "held_a",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 48
+          },
+          {
+            "value": "later",
+            "n": 16
+          },
+          {
+            "value": "recovered",
+            "n": 48
+          },
+          {
+            "value": "same error",
+            "n": 16
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "family": "held_b",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 48
+          },
+          {
+            "value": "later",
+            "n": 16
+          },
+          {
+            "value": "recovered",
+            "n": 48
+          },
+          {
+            "value": "same error",
+            "n": 16
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "family": "repeat_contrast",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 72
+          },
+          {
+            "value": "later",
+            "n": 8
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "same error",
+            "n": 24
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 72
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 24
+          }
+        ]
+      },
+      {
+        "family": "restate_omit",
+        "moves": [
+          {
+            "value": "both exact",
+            "n": 48
+          },
+          {
+            "value": "later",
+            "n": 16
+          },
+          {
+            "value": "recovered",
+            "n": 48
+          },
+          {
+            "value": "same error",
+            "n": 16
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "exact",
+              "exact"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "exhausted after terminal home opener"
+            ],
+            "n": 16
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "1018d6b612aa98de01621b52e28fc163325acf4602af228ad24b71b96441f9f7",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0c6e4943a69ad11d297776914ca2b732f1e1eed04171de20d5b31d98a393096a",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "13417b6ebfdeb586a16d70a8379bcc0e7ed6673a8bdeb961a8a4d26d90bf4ac0",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "27da27f8c13c71f8f9b4cee543b1451a57177d32a5132a3547bc250a0eedfd6a",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "035d71016b510de19cf4daeef001d2a78ab6ed1cda9f8cd34d4166705bc91e92",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "14f93699cb649bac10b6af74036f8471298c7a39979762cc9a4d1f7f5684d3b5",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "018cc9464256b6e7ee584839d3490fd2d8245a03e5f909a62731ace0ba119cc3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          617,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0da4443b4c1e47f2cf9d60fb0a302a6e728aff81cfe01bb79f25b56171c24bd5",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "060a730241afc024e3b7ed47649d55bee918cf7000bd89d14a358ddc8ba5f8a4",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "236ce22461d7815bf9574a435e32e152625b3347c557d1dc97b0d36a2068b4a3",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0978e08fcec0f7a10c84696cc886c51147970361620bf8b032025a004c5370e3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "137c43d03546f34d840e7a7f54de026eed792e9572583c8ebf10bf4411d10fa6",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "09512c853f382fa3fdde1f16c081c847c95173052c2b1d640558eef92104849f",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "1db9656ba31a2f74d021b0110685854f1448d6f7c22d0e102683417f270730dc",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0a706e4f61b3fc8a497c3bc4cf0aec363569eb33d9c559a9f07b0c27ccd294d5",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2997,
+          617
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "1838d341aab9f97d607f498ae9ec7c3d33436264757d1f4dcff6a71a23654250",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "043e4510c7c3942b0966978862434bf0b7cef1c11d77fce4e6fb7b1119a74db5",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": false,
+        "change": "both exact"
+      },
+      {
+        "id": "2017c7ace7f3801bb24ef8807dffafc70608e7971437eac8540cd3af468b934d",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": true,
+        "change": "both exact"
+      },
+      {
+        "id": "0030e0ece1fee8a63a7f522e8040facdd25ecb80e584c56e8e8e91f7610185a9",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0edd0d819241a50ebe4b3b3a4790ed61f20e1c63dcc61a4b6813a6c62f7033d3",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          21,
+          2097,
+          null
+        ],
+        "to": [
+          21,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "1f5d2c527394d7d53a9d6c12d9c9650b7e550cb7d5d5d0333e83ec09957fbe27",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          29,
+          2097,
+          null
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": true,
+        "change": "same error"
+      },
+      {
+        "id": "04116ecf89dd9dc6cec87d36ffd655974c78ce2c58b8cdafee81405c9fad40ec",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "17e8a021b1927cb89e6837fcde19118e4dda6f5178d2c4ee2e1a02960e483927",
+        "family": "restate_omit",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "12d38a8391f1f6491e5017b895cbe1ae964ab5e90ff689882dfbc7167def0f00",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "05720a9f3381d5850b0ba72d9134b557169f54ff2a7fad06c11f52a4a385752b",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "01423250f4002745cb79dfcee2271948ecd7c7df1ad02aaddf9afc41cbe13238",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "stage_from": "exact",
+        "stage_to": "exact",
+        "was_exact": true,
+        "now_exact": true,
+        "bit": null,
+        "change": "both exact"
+      },
+      {
+        "id": "0edf11893f4d336cfc0f71434e859ac49602ba9ce1749516bb51a5317e41879e",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      }
+    ]
+  },
+  {
+    "from": "native",
+    "to": "swapped",
+    "moves": [
+      {
+        "value": "earlier",
+        "n": 72
+      },
+      {
+        "value": "lost",
+        "n": 216
+      },
+      {
+        "value": "same error",
+        "n": 224
+      }
+    ],
+    "stages": [
+      {
+        "value": [
+          "after second period",
+          "after second period"
+        ],
+        "n": 224
+      },
+      {
+        "value": [
+          "exact",
+          "after second period"
+        ],
+        "n": 216
+      },
+      {
+        "value": [
+          "exhausted after terminal home opener",
+          "after second period"
+        ],
+        "n": 72
+      }
+    ],
+    "offsets": [
+      {
+        "value": [
+          null,
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          null,
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          null,
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          null,
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          null,
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          null,
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          null,
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          null,
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 28
+      },
+      {
+        "value": [
+          [
+            21,
+            2097,
+            null
+          ],
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      }
+    ],
+    "by_family": [
+      {
+        "family": "held_a",
+        "moves": [
+          {
+            "value": "earlier",
+            "n": 16
+          },
+          {
+            "value": "lost",
+            "n": 48
+          },
+          {
+            "value": "same error",
+            "n": 64
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "after second period"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "exact",
+              "after second period"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "after second period"
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "family": "held_b",
+        "moves": [
+          {
+            "value": "earlier",
+            "n": 16
+          },
+          {
+            "value": "lost",
+            "n": 48
+          },
+          {
+            "value": "same error",
+            "n": 64
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "after second period"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "exact",
+              "after second period"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "after second period"
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "family": "repeat_contrast",
+        "moves": [
+          {
+            "value": "earlier",
+            "n": 24
+          },
+          {
+            "value": "lost",
+            "n": 72
+          },
+          {
+            "value": "same error",
+            "n": 32
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "after second period"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "exact",
+              "after second period"
+            ],
+            "n": 72
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "after second period"
+            ],
+            "n": 24
+          }
+        ]
+      },
+      {
+        "family": "restate_omit",
+        "moves": [
+          {
+            "value": "earlier",
+            "n": 16
+          },
+          {
+            "value": "lost",
+            "n": 48
+          },
+          {
+            "value": "same error",
+            "n": 64
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "after second period"
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "exact",
+              "after second period"
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              "exhausted after terminal home opener",
+              "after second period"
+            ],
+            "n": 16
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "1018d6b612aa98de01621b52e28fc163325acf4602af228ad24b71b96441f9f7",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "0c6e4943a69ad11d297776914ca2b732f1e1eed04171de20d5b31d98a393096a",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          2997,
+          1
+        ],
+        "to": [
+          20,
+          2997,
+          1
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "27da27f8c13c71f8f9b4cee543b1451a57177d32a5132a3547bc250a0eedfd6a",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": [
+          20,
+          1,
+          2997
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": null,
+        "change": "lost"
+      },
+      {
+        "id": "035d71016b510de19cf4daeef001d2a78ab6ed1cda9f8cd34d4166705bc91e92",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": null,
+        "change": "lost"
+      },
+      {
+        "id": "14f93699cb649bac10b6af74036f8471298c7a39979762cc9a4d1f7f5684d3b5",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          19,
+          617,
+          2997
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "earlier"
+      },
+      {
+        "id": "018cc9464256b6e7ee584839d3490fd2d8245a03e5f909a62731ace0ba119cc3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          617,
+          2997
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "060a730241afc024e3b7ed47649d55bee918cf7000bd89d14a358ddc8ba5f8a4",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          19,
+          2997,
+          617
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "236ce22461d7815bf9574a435e32e152625b3347c557d1dc97b0d36a2068b4a3",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": [
+          20,
+          1,
+          2997
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": null,
+        "change": "lost"
+      },
+      {
+        "id": "0978e08fcec0f7a10c84696cc886c51147970361620bf8b032025a004c5370e3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": [
+          19,
+          2997,
+          617
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": null,
+        "change": "lost"
+      },
+      {
+        "id": "137c43d03546f34d840e7a7f54de026eed792e9572583c8ebf10bf4411d10fa6",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          19,
+          617,
+          2997
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "earlier"
+      },
+      {
+        "id": "09512c853f382fa3fdde1f16c081c847c95173052c2b1d640558eef92104849f",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": [
+          20,
+          1,
+          2997
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "0a706e4f61b3fc8a497c3bc4cf0aec363569eb33d9c559a9f07b0c27ccd294d5",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2997,
+          617
+        ],
+        "to": [
+          20,
+          2997,
+          617
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "1838d341aab9f97d607f498ae9ec7c3d33436264757d1f4dcff6a71a23654250",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": null,
+        "change": "lost"
+      },
+      {
+        "id": "043e4510c7c3942b0966978862434bf0b7cef1c11d77fce4e6fb7b1119a74db5",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": [
+          19,
+          617,
+          2997
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": false,
+        "change": "lost"
+      },
+      {
+        "id": "2017c7ace7f3801bb24ef8807dffafc70608e7971437eac8540cd3af468b934d",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": [
+          20,
+          2997,
+          1
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": true,
+        "change": "lost"
+      },
+      {
+        "id": "0030e0ece1fee8a63a7f522e8040facdd25ecb80e584c56e8e8e91f7610185a9",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": [
+          20,
+          2997,
+          617
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": null,
+        "change": "lost"
+      },
+      {
+        "id": "0edd0d819241a50ebe4b3b3a4790ed61f20e1c63dcc61a4b6813a6c62f7033d3",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          21,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          617,
+          2997
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "earlier"
+      },
+      {
+        "id": "1f5d2c527394d7d53a9d6c12d9c9650b7e550cb7d5d5d0333e83ec09957fbe27",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          29,
+          2097,
+          null
+        ],
+        "to": [
+          19,
+          2997,
+          617
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": true,
+        "change": "earlier"
+      },
+      {
+        "id": "04116ecf89dd9dc6cec87d36ffd655974c78ce2c58b8cdafee81405c9fad40ec",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "12d38a8391f1f6491e5017b895cbe1ae964ab5e90ff689882dfbc7167def0f00",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          19,
+          2997,
+          617
+        ],
+        "stage_from": "after second period",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "same error"
+      },
+      {
+        "id": "05720a9f3381d5850b0ba72d9134b557169f54ff2a7fad06c11f52a4a385752b",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": null,
+        "change": "lost"
+      },
+      {
+        "id": "01423250f4002745cb79dfcee2271948ecd7c7df1ad02aaddf9afc41cbe13238",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "stage_from": "exact",
+        "stage_to": "after second period",
+        "was_exact": true,
+        "now_exact": false,
+        "bit": null,
+        "change": "lost"
+      },
+      {
+        "id": "0edf11893f4d336cfc0f71434e859ac49602ba9ce1749516bb51a5317e41879e",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          19,
+          617,
+          2997
+        ],
+        "stage_from": "exhausted after terminal home opener",
+        "stage_to": "after second period",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "earlier"
+      }
+    ]
+  },
+  {
+    "from": "swapped",
+    "to": "correct",
+    "moves": [
+      {
+        "value": "later",
+        "n": 128
+      },
+      {
+        "value": "recovered",
+        "n": 384
+      }
+    ],
+    "stages": [
+      {
+        "value": [
+          "after second period",
+          "exact"
+        ],
+        "n": 384
+      },
+      {
+        "value": [
+          "after second period",
+          "exhausted after terminal home opener"
+        ],
+        "n": 128
+      }
+    ],
+    "offsets": [
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      }
+    ],
+    "by_family": [
+      {
+        "family": "held_a",
+        "moves": [
+          {
+            "value": "later",
+            "n": 32
+          },
+          {
+            "value": "recovered",
+            "n": 96
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 96
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "family": "held_b",
+        "moves": [
+          {
+            "value": "later",
+            "n": 32
+          },
+          {
+            "value": "recovered",
+            "n": 96
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 96
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "family": "repeat_contrast",
+        "moves": [
+          {
+            "value": "later",
+            "n": 32
+          },
+          {
+            "value": "recovered",
+            "n": 96
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 96
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "family": "restate_omit",
+        "moves": [
+          {
+            "value": "later",
+            "n": 32
+          },
+          {
+            "value": "recovered",
+            "n": 96
+          }
+        ],
+        "stages": [
+          {
+            "value": [
+              "after second period",
+              "exact"
+            ],
+            "n": 96
+          },
+          {
+            "value": [
+              "after second period",
+              "exhausted after terminal home opener"
+            ],
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "27da27f8c13c71f8f9b4cee543b1451a57177d32a5132a3547bc250a0eedfd6a",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "1018d6b612aa98de01621b52e28fc163325acf4602af228ad24b71b96441f9f7",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0c6e4943a69ad11d297776914ca2b732f1e1eed04171de20d5b31d98a393096a",
+        "family": "held_a",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "035d71016b510de19cf4daeef001d2a78ab6ed1cda9f8cd34d4166705bc91e92",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "14f93699cb649bac10b6af74036f8471298c7a39979762cc9a4d1f7f5684d3b5",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          19,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "13417b6ebfdeb586a16d70a8379bcc0e7ed6673a8bdeb961a8a4d26d90bf4ac0",
+        "family": "held_a",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "236ce22461d7815bf9574a435e32e152625b3347c557d1dc97b0d36a2068b4a3",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "018cc9464256b6e7ee584839d3490fd2d8245a03e5f909a62731ace0ba119cc3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          617,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0da4443b4c1e47f2cf9d60fb0a302a6e728aff81cfe01bb79f25b56171c24bd5",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0978e08fcec0f7a10c84696cc886c51147970361620bf8b032025a004c5370e3",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "137c43d03546f34d840e7a7f54de026eed792e9572583c8ebf10bf4411d10fa6",
+        "family": "held_b",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          19,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "060a730241afc024e3b7ed47649d55bee918cf7000bd89d14a358ddc8ba5f8a4",
+        "family": "held_b",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          30,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "1838d341aab9f97d607f498ae9ec7c3d33436264757d1f4dcff6a71a23654250",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "043e4510c7c3942b0966978862434bf0b7cef1c11d77fce4e6fb7b1119a74db5",
+        "family": "repeat_contrast",
+        "variant": "historical",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          19,
+          617,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": false,
+        "change": "recovered"
+      },
+      {
+        "id": "1db9656ba31a2f74d021b0110685854f1448d6f7c22d0e102683417f270730dc",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0030e0ece1fee8a63a7f522e8040facdd25ecb80e584c56e8e8e91f7610185a9",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2997,
+          617
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0edd0d819241a50ebe4b3b3a4790ed61f20e1c63dcc61a4b6813a6c62f7033d3",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          617,
+          2997
+        ],
+        "to": [
+          21,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "0a706e4f61b3fc8a497c3bc4cf0aec363569eb33d9c559a9f07b0c27ccd294d5",
+        "family": "repeat_contrast",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2997,
+          617
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "05720a9f3381d5850b0ba72d9134b557169f54ff2a7fad06c11f52a4a385752b",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "04116ecf89dd9dc6cec87d36ffd655974c78ce2c58b8cdafee81405c9fad40ec",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "17e8a021b1927cb89e6837fcde19118e4dda6f5178d2c4ee2e1a02960e483927",
+        "family": "restate_omit",
+        "variant": "historical",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "01423250f4002745cb79dfcee2271948ecd7c7df1ad02aaddf9afc41cbe13238",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": null,
+        "stage_from": "after second period",
+        "stage_to": "exact",
+        "was_exact": false,
+        "now_exact": true,
+        "bit": null,
+        "change": "recovered"
+      },
+      {
+        "id": "0edf11893f4d336cfc0f71434e859ac49602ba9ce1749516bb51a5317e41879e",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          19,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      },
+      {
+        "id": "12d38a8391f1f6491e5017b895cbe1ae964ab5e90ff689882dfbc7167def0f00",
+        "family": "restate_omit",
+        "variant": "novel",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2997,
+          617
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "stage_from": "after second period",
+        "stage_to": "exhausted after terminal home opener",
+        "was_exact": false,
+        "now_exact": false,
+        "bit": null,
+        "change": "later"
+      }
+    ]
+  }
+]

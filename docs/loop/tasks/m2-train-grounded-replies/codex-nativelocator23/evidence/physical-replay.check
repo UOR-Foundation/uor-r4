@@ -1,0 +1,17 @@
+patching file join-readback.jq (read from join.jq)
+Hunk #1 succeeded at 15 (offset -1 lines).
+INSTRUMENT-REPAIR.md: OK
+grade-repair-wick.sh: OK
+join-readback.patch: OK
+join-readback.jq: OK
+membership-repair.check: OK
+join-initial.stderr: OK
+join-initial-example.json: OK
+chronology.check: OK
+postrun-fit.check: OK
+postrun-raw.check: OK
+joined.json: OK
+summary.json: OK
+aligned-control.check: OK
+unique-trajectory.json: OK
+Replayed independent joined source grades and summary byte for byte.

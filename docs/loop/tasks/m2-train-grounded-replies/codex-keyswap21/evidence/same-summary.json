@@ -1,0 +1,503 @@
+{
+  "total": {
+    "rows": 128,
+    "retries": 64,
+    "first": {
+      "reached": 128,
+      "emitted_you": 64,
+      "original_you": 64,
+      "exact": 64,
+      "wrong": [
+        {
+          "value": {
+            "expected": 617,
+            "actual": 1,
+            "from_job_end": 0
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "expected": 617,
+            "actual": 201,
+            "from_job_end": 0
+          },
+          "n": 60
+        }
+      ],
+      "offsets": [
+        {
+          "value": 7,
+          "n": 24
+        },
+        {
+          "value": 8,
+          "n": 24
+        },
+        {
+          "value": 9,
+          "n": 16
+        }
+      ],
+      "after_release": [
+        {
+          "value": {
+            "token": 1,
+            "original": false,
+            "forms": null,
+            "probes": 14,
+            "occupied": 0
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "token": 201,
+            "original": false,
+            "forms": null,
+            "probes": 14,
+            "occupied": 0
+          },
+          "n": 60
+        },
+        {
+          "value": {
+            "token": 617,
+            "original": true,
+            "forms": 1223,
+            "probes": 7,
+            "occupied": 5
+          },
+          "n": 64
+        }
+      ]
+    },
+    "returned": {
+      "reached": 128,
+      "emitted_you": 64,
+      "original_you": 64,
+      "exact": 64,
+      "wrong": [
+        {
+          "value": {
+            "expected": 617,
+            "actual": 1,
+            "from_job_end": 0
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "expected": 617,
+            "actual": 201,
+            "from_job_end": 0
+          },
+          "n": 60
+        }
+      ],
+      "offsets": [
+        {
+          "value": 7,
+          "n": 24
+        },
+        {
+          "value": 8,
+          "n": 24
+        },
+        {
+          "value": 9,
+          "n": 16
+        }
+      ],
+      "after_release": [
+        {
+          "value": {
+            "token": 1,
+            "original": false,
+            "forms": null,
+            "probes": 28,
+            "occupied": 0
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "token": 201,
+            "original": false,
+            "forms": null,
+            "probes": 28,
+            "occupied": 0
+          },
+          "n": 60
+        },
+        {
+          "value": {
+            "token": 617,
+            "original": true,
+            "forms": 1223,
+            "probes": 7,
+            "occupied": 5
+          },
+          "n": 64
+        }
+      ]
+    },
+    "stops": 32,
+    "continues": 32,
+    "exact_pairs": 32
+  },
+  "by_wording": [
+    {
+      "wording": "w0",
+      "rows": 32,
+      "retries": 0,
+      "first": {
+        "reached": 32,
+        "emitted_you": 32,
+        "original_you": 32,
+        "exact": 32,
+        "wrong": [],
+        "offsets": [],
+        "after_release": [
+          {
+            "value": {
+              "token": 617,
+              "original": true,
+              "forms": 1223,
+              "probes": 7,
+              "occupied": 5
+            },
+            "n": 32
+          }
+        ]
+      },
+      "returned": {
+        "reached": 32,
+        "emitted_you": 32,
+        "original_you": 32,
+        "exact": 32,
+        "wrong": [],
+        "offsets": [],
+        "after_release": [
+          {
+            "value": {
+              "token": 617,
+              "original": true,
+              "forms": 1223,
+              "probes": 7,
+              "occupied": 5
+            },
+            "n": 32
+          }
+        ]
+      },
+      "stops": 16,
+      "continues": 16,
+      "exact_pairs": 16
+    },
+    {
+      "wording": "w1",
+      "rows": 32,
+      "retries": 0,
+      "first": {
+        "reached": 32,
+        "emitted_you": 32,
+        "original_you": 32,
+        "exact": 32,
+        "wrong": [],
+        "offsets": [],
+        "after_release": [
+          {
+            "value": {
+              "token": 617,
+              "original": true,
+              "forms": 1223,
+              "probes": 7,
+              "occupied": 5
+            },
+            "n": 32
+          }
+        ]
+      },
+      "returned": {
+        "reached": 32,
+        "emitted_you": 32,
+        "original_you": 32,
+        "exact": 32,
+        "wrong": [],
+        "offsets": [],
+        "after_release": [
+          {
+            "value": {
+              "token": 617,
+              "original": true,
+              "forms": 1223,
+              "probes": 7,
+              "occupied": 5
+            },
+            "n": 32
+          }
+        ]
+      },
+      "stops": 16,
+      "continues": 16,
+      "exact_pairs": 16
+    },
+    {
+      "wording": "w2",
+      "rows": 32,
+      "retries": 32,
+      "first": {
+        "reached": 32,
+        "emitted_you": 0,
+        "original_you": 0,
+        "exact": 0,
+        "wrong": [
+          {
+            "value": {
+              "expected": 617,
+              "actual": 1,
+              "from_job_end": 0
+            },
+            "n": 2
+          },
+          {
+            "value": {
+              "expected": 617,
+              "actual": 201,
+              "from_job_end": 0
+            },
+            "n": 30
+          }
+        ],
+        "offsets": [
+          {
+            "value": 7,
+            "n": 12
+          },
+          {
+            "value": 8,
+            "n": 12
+          },
+          {
+            "value": 9,
+            "n": 8
+          }
+        ],
+        "after_release": [
+          {
+            "value": {
+              "token": 1,
+              "original": false,
+              "forms": null,
+              "probes": 14,
+              "occupied": 0
+            },
+            "n": 2
+          },
+          {
+            "value": {
+              "token": 201,
+              "original": false,
+              "forms": null,
+              "probes": 14,
+              "occupied": 0
+            },
+            "n": 30
+          }
+        ]
+      },
+      "returned": {
+        "reached": 32,
+        "emitted_you": 0,
+        "original_you": 0,
+        "exact": 0,
+        "wrong": [
+          {
+            "value": {
+              "expected": 617,
+              "actual": 1,
+              "from_job_end": 0
+            },
+            "n": 2
+          },
+          {
+            "value": {
+              "expected": 617,
+              "actual": 201,
+              "from_job_end": 0
+            },
+            "n": 30
+          }
+        ],
+        "offsets": [
+          {
+            "value": 7,
+            "n": 12
+          },
+          {
+            "value": 8,
+            "n": 12
+          },
+          {
+            "value": 9,
+            "n": 8
+          }
+        ],
+        "after_release": [
+          {
+            "value": {
+              "token": 1,
+              "original": false,
+              "forms": null,
+              "probes": 28,
+              "occupied": 0
+            },
+            "n": 2
+          },
+          {
+            "value": {
+              "token": 201,
+              "original": false,
+              "forms": null,
+              "probes": 28,
+              "occupied": 0
+            },
+            "n": 30
+          }
+        ]
+      },
+      "stops": 0,
+      "continues": 0,
+      "exact_pairs": 0
+    },
+    {
+      "wording": "w3",
+      "rows": 32,
+      "retries": 32,
+      "first": {
+        "reached": 32,
+        "emitted_you": 0,
+        "original_you": 0,
+        "exact": 0,
+        "wrong": [
+          {
+            "value": {
+              "expected": 617,
+              "actual": 1,
+              "from_job_end": 0
+            },
+            "n": 2
+          },
+          {
+            "value": {
+              "expected": 617,
+              "actual": 201,
+              "from_job_end": 0
+            },
+            "n": 30
+          }
+        ],
+        "offsets": [
+          {
+            "value": 7,
+            "n": 12
+          },
+          {
+            "value": 8,
+            "n": 12
+          },
+          {
+            "value": 9,
+            "n": 8
+          }
+        ],
+        "after_release": [
+          {
+            "value": {
+              "token": 1,
+              "original": false,
+              "forms": null,
+              "probes": 14,
+              "occupied": 0
+            },
+            "n": 2
+          },
+          {
+            "value": {
+              "token": 201,
+              "original": false,
+              "forms": null,
+              "probes": 14,
+              "occupied": 0
+            },
+            "n": 30
+          }
+        ]
+      },
+      "returned": {
+        "reached": 32,
+        "emitted_you": 0,
+        "original_you": 0,
+        "exact": 0,
+        "wrong": [
+          {
+            "value": {
+              "expected": 617,
+              "actual": 1,
+              "from_job_end": 0
+            },
+            "n": 2
+          },
+          {
+            "value": {
+              "expected": 617,
+              "actual": 201,
+              "from_job_end": 0
+            },
+            "n": 30
+          }
+        ],
+        "offsets": [
+          {
+            "value": 7,
+            "n": 12
+          },
+          {
+            "value": 8,
+            "n": 12
+          },
+          {
+            "value": 9,
+            "n": 8
+          }
+        ],
+        "after_release": [
+          {
+            "value": {
+              "token": 1,
+              "original": false,
+              "forms": null,
+              "probes": 28,
+              "occupied": 0
+            },
+            "n": 2
+          },
+          {
+            "value": {
+              "token": 201,
+              "original": false,
+              "forms": null,
+              "probes": 28,
+              "occupied": 0
+            },
+            "n": 30
+          }
+        ]
+      },
+      "stops": 0,
+      "continues": 0,
+      "exact_pairs": 0
+    }
+  ]
+}

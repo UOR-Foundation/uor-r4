@@ -1,0 +1,58 @@
+[
+  {
+    "family": "after-answering",
+    "state": "job",
+    "attempted": 4,
+    "two_periods": 4,
+    "home_selected": 4
+  },
+  {
+    "family": "after-answering",
+    "state": "stop",
+    "attempted": 4,
+    "two_periods": 4,
+    "home_selected": 4
+  },
+  {
+    "family": "after-first-answer",
+    "state": "job",
+    "attempted": 4,
+    "two_periods": 4,
+    "home_selected": 4
+  },
+  {
+    "family": "after-first-answer",
+    "state": "stop",
+    "attempted": 4,
+    "two_periods": 4,
+    "home_selected": 4
+  },
+  {
+    "family": "answer-first",
+    "state": "job",
+    "attempted": 4,
+    "two_periods": 4,
+    "home_selected": 4
+  },
+  {
+    "family": "answer-first",
+    "state": "stop",
+    "attempted": 4,
+    "two_periods": 4,
+    "home_selected": 4
+  },
+  {
+    "family": "once-answered",
+    "state": "job",
+    "attempted": 4,
+    "two_periods": 4,
+    "home_selected": 4
+  },
+  {
+    "family": "once-answered",
+    "state": "stop",
+    "attempted": 4,
+    "two_periods": 4,
+    "home_selected": 4
+  }
+]

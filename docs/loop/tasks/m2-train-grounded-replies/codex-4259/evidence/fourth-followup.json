@@ -1,0 +1,447 @@
+{
+  "arm": "job-correct",
+  "phases": [
+    {
+      "phase": "first",
+      "earlier_opener_in_actual_assistant": 128,
+      "fourth_home_openers_verified": 64,
+      "fourth_opening_ids": [
+        {
+          "key": [
+            617,
+            2097,
+            315
+          ],
+          "n": 64
+        }
+      ],
+      "fourth_original_through_period": 0,
+      "outcomes": [
+        {
+          "key": [
+            "home",
+            "after fourth period",
+            1,
+            2997,
+            [
+              "<|eos|>",
+              " Your"
+            ]
+          ],
+          "n": 40
+        },
+        {
+          "key": [
+            "home",
+            "exact",
+            null,
+            null,
+            [
+              null,
+              null
+            ]
+          ],
+          "n": 16
+        },
+        {
+          "key": [
+            "home",
+            "fourth value or period",
+            619,
+            2673,
+            [
+              " will",
+              " hur"
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "key": [
+            "stop",
+            "exact",
+            null,
+            null,
+            [
+              null,
+              null
+            ]
+          ],
+          "n": 64
+        }
+      ],
+      "examples": [
+        {
+          "id": "a3d09a11b88453ef710917951ba9a1bf3d38c848f857d69562546aa6ea706498",
+          "phase": "first",
+          "order": 0,
+          "requested": "home",
+          "value": "white hemlock lane",
+          "stage": "after fourth period",
+          "offset": 38,
+          "expected": 1,
+          "actual": 2997,
+          "pieces": [
+            "<|eos|>",
+            " Your"
+          ],
+          "decision": 27,
+          "prior_reply_range": [
+            13,
+            26
+          ],
+          "earlier": 13,
+          "observed_original": true,
+          "fourth_selected": 172,
+          "next_three": [
+            {
+              "id": 617,
+              "source": 172,
+              "on_tape": true
+            },
+            {
+              "id": 2097,
+              "source": null,
+              "on_tape": false
+            },
+            {
+              "id": 315,
+              "source": null,
+              "on_tape": false
+            }
+          ],
+          "fourth_original": false,
+          "fourth_entry": "missing_address",
+          "wrong_read": {
+            "id": 2997,
+            "source": null,
+            "on_tape": false
+          },
+          "wrong_copy": {
+            "source": 183,
+            "token": 2997
+          },
+          "termination": "max_tokens"
+        },
+        {
+          "id": "5e64af8bc26baefdcb195a66045334f9affae286fe9413ee42b10636968178dd",
+          "phase": "first",
+          "order": 0,
+          "requested": "home",
+          "value": "red dune farm",
+          "stage": "exact",
+          "offset": null,
+          "expected": null,
+          "actual": null,
+          "pieces": [
+            null,
+            null
+          ],
+          "decision": 29,
+          "prior_reply_range": [
+            13,
+            26
+          ],
+          "earlier": 13,
+          "observed_original": true,
+          "fourth_selected": 174,
+          "next_three": [
+            {
+              "id": 617,
+              "source": 174,
+              "on_tape": true
+            },
+            {
+              "id": 2097,
+              "source": null,
+              "on_tape": false
+            },
+            {
+              "id": 315,
+              "source": null,
+              "on_tape": false
+            }
+          ],
+          "fourth_original": false,
+          "fourth_entry": "missing_address",
+          "wrong_read": null,
+          "wrong_copy": null,
+          "termination": "eos"
+        },
+        {
+          "id": "ea6680208b5ef70201c7c95092224e9f49da648849f1fdbaa43f0b02ce491062",
+          "phase": "first",
+          "order": 0,
+          "requested": "home",
+          "value": "soft willow bank",
+          "stage": "fourth value or period",
+          "offset": 33,
+          "expected": 619,
+          "actual": 2673,
+          "pieces": [
+            " will",
+            " hur"
+          ],
+          "decision": 29,
+          "prior_reply_range": [
+            13,
+            26
+          ],
+          "earlier": 13,
+          "observed_original": true,
+          "fourth_selected": 174,
+          "next_three": [
+            {
+              "id": 617,
+              "source": 174,
+              "on_tape": true
+            },
+            {
+              "id": 2097,
+              "source": null,
+              "on_tape": false
+            },
+            {
+              "id": 315,
+              "source": null,
+              "on_tape": false
+            }
+          ],
+          "fourth_original": false,
+          "fourth_entry": "missing_address",
+          "wrong_read": {
+            "id": 2673,
+            "source": null,
+            "on_tape": false
+          },
+          "wrong_copy": {
+            "source": 178,
+            "token": 619
+          },
+          "termination": "eos"
+        }
+      ]
+    },
+    {
+      "phase": "returned",
+      "earlier_opener_in_actual_assistant": 128,
+      "fourth_home_openers_verified": 64,
+      "fourth_opening_ids": [
+        {
+          "key": [
+            617,
+            2097,
+            315
+          ],
+          "n": 64
+        }
+      ],
+      "fourth_original_through_period": 0,
+      "outcomes": [
+        {
+          "key": [
+            "home",
+            "after fourth period",
+            1,
+            2997,
+            [
+              "<|eos|>",
+              " Your"
+            ]
+          ],
+          "n": 40
+        },
+        {
+          "key": [
+            "home",
+            "exact",
+            null,
+            null,
+            [
+              null,
+              null
+            ]
+          ],
+          "n": 16
+        },
+        {
+          "key": [
+            "home",
+            "fourth value or period",
+            619,
+            2673,
+            [
+              " will",
+              " hur"
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "key": [
+            "stop",
+            "exact",
+            null,
+            null,
+            [
+              null,
+              null
+            ]
+          ],
+          "n": 64
+        }
+      ],
+      "examples": [
+        {
+          "id": "a3d09a11b88453ef710917951ba9a1bf3d38c848f857d69562546aa6ea706498",
+          "phase": "returned",
+          "order": 0,
+          "requested": "home",
+          "value": "white hemlock lane",
+          "stage": "after fourth period",
+          "offset": 38,
+          "expected": 1,
+          "actual": 2997,
+          "pieces": [
+            "<|eos|>",
+            " Your"
+          ],
+          "decision": 27,
+          "prior_reply_range": [
+            13,
+            26
+          ],
+          "earlier": 13,
+          "observed_original": true,
+          "fourth_selected": 172,
+          "next_three": [
+            {
+              "id": 617,
+              "source": 172,
+              "on_tape": true
+            },
+            {
+              "id": 2097,
+              "source": null,
+              "on_tape": false
+            },
+            {
+              "id": 315,
+              "source": null,
+              "on_tape": false
+            }
+          ],
+          "fourth_original": false,
+          "fourth_entry": "missing_address",
+          "wrong_read": {
+            "id": 2997,
+            "source": null,
+            "on_tape": false
+          },
+          "wrong_copy": {
+            "source": 183,
+            "token": 2997
+          },
+          "termination": "max_tokens"
+        },
+        {
+          "id": "5e64af8bc26baefdcb195a66045334f9affae286fe9413ee42b10636968178dd",
+          "phase": "returned",
+          "order": 0,
+          "requested": "home",
+          "value": "red dune farm",
+          "stage": "exact",
+          "offset": null,
+          "expected": null,
+          "actual": null,
+          "pieces": [
+            null,
+            null
+          ],
+          "decision": 29,
+          "prior_reply_range": [
+            13,
+            26
+          ],
+          "earlier": 13,
+          "observed_original": true,
+          "fourth_selected": 174,
+          "next_three": [
+            {
+              "id": 617,
+              "source": 174,
+              "on_tape": true
+            },
+            {
+              "id": 2097,
+              "source": null,
+              "on_tape": false
+            },
+            {
+              "id": 315,
+              "source": null,
+              "on_tape": false
+            }
+          ],
+          "fourth_original": false,
+          "fourth_entry": "missing_address",
+          "wrong_read": null,
+          "wrong_copy": null,
+          "termination": "eos"
+        },
+        {
+          "id": "ea6680208b5ef70201c7c95092224e9f49da648849f1fdbaa43f0b02ce491062",
+          "phase": "returned",
+          "order": 0,
+          "requested": "home",
+          "value": "soft willow bank",
+          "stage": "fourth value or period",
+          "offset": 33,
+          "expected": 619,
+          "actual": 2673,
+          "pieces": [
+            " will",
+            " hur"
+          ],
+          "decision": 29,
+          "prior_reply_range": [
+            13,
+            26
+          ],
+          "earlier": 13,
+          "observed_original": true,
+          "fourth_selected": 174,
+          "next_three": [
+            {
+              "id": 617,
+              "source": 174,
+              "on_tape": true
+            },
+            {
+              "id": 2097,
+              "source": null,
+              "on_tape": false
+            },
+            {
+              "id": 315,
+              "source": null,
+              "on_tape": false
+            }
+          ],
+          "fourth_original": false,
+          "fourth_entry": "missing_address",
+          "wrong_read": {
+            "id": 2673,
+            "source": null,
+            "on_tape": false
+          },
+          "wrong_copy": {
+            "source": 178,
+            "token": 619
+          },
+          "termination": "eos"
+        }
+      ]
+    }
+  ]
+}

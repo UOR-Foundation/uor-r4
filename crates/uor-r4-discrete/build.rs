@@ -26,11 +26,12 @@ mod wider_carrier_source;
 #[path = "src/within_cell_writer_source.rs"]
 mod within_cell_writer_source;
 
-const ENTRIES: [&str; 13] = [
+const ENTRIES: [&str; 14] = [
     "discrete_init",
     "discrete_encode",
     "discrete_export_token_cells",
     "discrete_forward",
+    "discrete_question_state_matches",
     "discrete_counterfactual",
     "discrete_choose",
     "discrete_apply",
@@ -41,12 +42,13 @@ const ENTRIES: [&str; 13] = [
     "discrete_count_score",
     "discrete_carrier_select",
 ];
-const NATIVE_VECTOR_ENTRIES: [&str; 7] = [
+const NATIVE_VECTOR_ENTRIES: [&str; 8] = [
     "native_q31_hamilton_rotate",
     "native_q31_hamilton_train_step",
     "native_q31_read_address",
     "native_q31_first_pick_read",
     "native_q31_read_pick_loss",
+    "native_q31_read_bind_loss",
     "native_q31_read_gate_credit_partial",
     "native_q31_read_gate_apply",
 ];
@@ -686,10 +688,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // K-coordinate scoring on the bucketed writer: the generated bucket text
     // plus two entries, its own admitted nine-entry PTX and cubin. The bucket
     // and rows-K images above are unchanged; this is a separate module.
-    let rowskb = rowskb_source::generate(
-        &fs::read_to_string(out.join("bucket.cu"))?,
-        &fs::read_to_string("src/discrete.cu")?,
-    )?;
+    let rowskb = rowskb_source::generate(&fs::read_to_string(out.join("bucket.cu"))?, &fs::read_to_string("src/discrete.cu")?)?;
     fs::write(out.join("rowskb.cu"), rowskb)?;
     let status = Command::new(&nvcc)
         .args(["-ptx", "-std=c++17"])

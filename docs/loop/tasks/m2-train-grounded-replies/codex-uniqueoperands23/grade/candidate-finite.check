@@ -1,0 +1,4 @@
+Independently graded 16 candidate finite cases with 32 attempts.
+Corrupted selection with unchanged token IDs, truth, and generation rejected.
+Same-token address substitution at equal multiplicity and collapse by referent value rejected.
+Predecessor owner and both predecessor addressed controls replay byte-identically.

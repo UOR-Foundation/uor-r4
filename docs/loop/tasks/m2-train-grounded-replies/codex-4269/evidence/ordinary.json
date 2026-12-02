@@ -1,0 +1,546 @@
+{
+  "unit": "codex-4269",
+  "counts": "Matched pairs require both directions on the same arm.",
+  "arms": [
+    {
+      "arm": "stock",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 0,
+          "authenticated_exact": 0,
+          "ever_same_id_wrong_origin": 0,
+          "first_error_at_zero": 128,
+          "retries": 256,
+          "returned_steps": 8620,
+          "before_retry_exact": 0
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 256,
+          "explicit_defer": 0,
+          "tie_defer": 0
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 0,
+          "both_replies_exact": 0
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 0,
+          "authenticated_originals_on_both": 0,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 16,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 472.0500000000005,
+        "cpu_user_sum_s": 339.2399999999993,
+        "cpu_system_sum_s": 129.67999999999975,
+        "maxrss_kib": 916944,
+        "capture_wall_ns": 239615887865
+      }
+    },
+    {
+      "arm": "previous",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 64,
+          "authenticated_exact": 64,
+          "ever_same_id_wrong_origin": 108,
+          "first_error_at_zero": 100,
+          "retries": 0,
+          "returned_steps": 8300,
+          "before_retry_exact": 64
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 32,
+          "explicit_defer": 16,
+          "tie_defer": 16
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 28,
+          "both_replies_exact": 0
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 0,
+          "authenticated_originals_on_both": 0,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 16,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 587.5800000000003,
+        "cpu_user_sum_s": 413.3100000000001,
+        "cpu_system_sum_s": 170.92000000000007,
+        "maxrss_kib": 918820,
+        "capture_wall_ns": 299538863685
+      }
+    },
+    {
+      "arm": "native-all",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 64,
+          "authenticated_exact": 64,
+          "ever_same_id_wrong_origin": 108,
+          "first_error_at_zero": 100,
+          "retries": 0,
+          "returned_steps": 8300,
+          "before_retry_exact": 64
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 32,
+          "explicit_defer": 16,
+          "tie_defer": 16
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 28,
+          "both_replies_exact": 0
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 128,
+          "authenticated_originals_on_both": 60,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 16,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 593.0999999999995,
+        "cpu_user_sum_s": 412.2299999999997,
+        "cpu_system_sum_s": 177.49000000000004,
+        "maxrss_kib": 918888,
+        "capture_wall_ns": 302837489295
+      }
+    },
+    {
+      "arm": "native-left",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 64,
+          "authenticated_exact": 64,
+          "ever_same_id_wrong_origin": 108,
+          "first_error_at_zero": 100,
+          "retries": 0,
+          "returned_steps": 8300,
+          "before_retry_exact": 64
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 32,
+          "explicit_defer": 16,
+          "tie_defer": 16
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 28,
+          "both_replies_exact": 0
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 128,
+          "authenticated_originals_on_both": 60,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 16,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 558.3100000000002,
+        "cpu_user_sum_s": 393.27000000000066,
+        "cpu_system_sum_s": 161.76000000000016,
+        "maxrss_kib": 918752,
+        "capture_wall_ns": 284208344305
+      }
+    },
+    {
+      "arm": "native-right",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 64,
+          "authenticated_exact": 64,
+          "ever_same_id_wrong_origin": 108,
+          "first_error_at_zero": 100,
+          "retries": 0,
+          "returned_steps": 8300,
+          "before_retry_exact": 64
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 32,
+          "explicit_defer": 16,
+          "tie_defer": 16
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 28,
+          "both_replies_exact": 0
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 128,
+          "authenticated_originals_on_both": 60,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 16,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 586.7400000000001,
+        "cpu_user_sum_s": 410.46000000000015,
+        "cpu_system_sum_s": 173.29000000000025,
+        "maxrss_kib": 918820,
+        "capture_wall_ns": 299213037501
+      }
+    },
+    {
+      "arm": "ordered-all",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 48,
+          "authenticated_exact": 48,
+          "ever_same_id_wrong_origin": 112,
+          "first_error_at_zero": 132,
+          "retries": 40,
+          "returned_steps": 7328,
+          "before_retry_exact": 48
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 104,
+          "explicit_defer": 48,
+          "tie_defer": 56
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 8,
+          "both_replies_exact": 4
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 96,
+          "authenticated_originals_on_both": 48,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 3,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 578.0400000000001,
+        "cpu_user_sum_s": 413.35000000000014,
+        "cpu_system_sum_s": 161.57000000000016,
+        "maxrss_kib": 918824,
+        "capture_wall_ns": 293036941351
+      }
+    },
+    {
+      "arm": "ordered-left",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 48,
+          "authenticated_exact": 48,
+          "ever_same_id_wrong_origin": 112,
+          "first_error_at_zero": 132,
+          "retries": 40,
+          "returned_steps": 7328,
+          "before_retry_exact": 48
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 104,
+          "explicit_defer": 48,
+          "tie_defer": 56
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 8,
+          "both_replies_exact": 4
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 96,
+          "authenticated_originals_on_both": 48,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 3,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 583.3199999999994,
+        "cpu_user_sum_s": 404.4800000000003,
+        "cpu_system_sum_s": 175.48000000000016,
+        "maxrss_kib": 918728,
+        "capture_wall_ns": 297069220281
+      }
+    },
+    {
+      "arm": "ordered-right",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 48,
+          "authenticated_exact": 48,
+          "ever_same_id_wrong_origin": 112,
+          "first_error_at_zero": 132,
+          "retries": 40,
+          "returned_steps": 7328,
+          "before_retry_exact": 48
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 104,
+          "explicit_defer": 48,
+          "tie_defer": 56
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 8,
+          "both_replies_exact": 4
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 96,
+          "authenticated_originals_on_both": 48,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 3,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 592.7500000000001,
+        "cpu_user_sum_s": 414.0399999999997,
+        "cpu_system_sum_s": 175.29000000000008,
+        "maxrss_kib": 918708,
+        "capture_wall_ns": 301282296795
+      }
+    },
+    {
+      "arm": "permuted-all",
+      "held": {
+        "grounded": {
+          "issued": 256,
+          "exact": 68,
+          "authenticated_exact": 68,
+          "ever_same_id_wrong_origin": 92,
+          "first_error_at_zero": 108,
+          "retries": 24,
+          "returned_steps": 7168,
+          "before_retry_exact": 68
+        },
+        "negative": {
+          "issued": 256,
+          "preserved_signed_reply": 80,
+          "explicit_defer": 32,
+          "tie_defer": 48
+        },
+        "admission": [
+          {
+            "kind": "negated",
+            "issued": 64,
+            "strict": 0
+          },
+          {
+            "kind": "quoted",
+            "issued": 64,
+            "strict": 0
+          }
+        ],
+        "first_role": {
+          "pairs": 128,
+          "strict": 20,
+          "both_replies_exact": 4
+        },
+        "ending": {
+          "pairs": 128,
+          "dispatched_on_both": 104,
+          "authenticated_originals_on_both": 52,
+          "reader_matched_on_both": 0,
+          "strict": 0,
+          "both_replies_exact": 0
+        }
+      },
+      "history": {
+        "retained_exact": 3,
+        "retained_count": 16,
+        "additional_stops_exact": 0,
+        "additional_stops_count": 16
+      },
+      "ordinary_held_cost": {
+        "processes": 512,
+        "elapsed_sum_s": 598.7599999999991,
+        "cpu_user_sum_s": 419.2199999999999,
+        "cpu_system_sum_s": 176.49000000000007,
+        "maxrss_kib": 918848,
+        "capture_wall_ns": 304344553912
+      }
+    }
+  ]
+}

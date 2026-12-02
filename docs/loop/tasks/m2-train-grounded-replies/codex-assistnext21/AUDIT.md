@@ -1,0 +1,21 @@
+# Independent audit of the original assistant successor
+
+The single Next read recovered addressed `live` after native exhaustion in every w2/w3 reply. The ordinary writer then emitted `in` without a source address and failed the original current-user home entry on every recovered reply. This yielded zero additional exact stop replies, continue replies, or matched pairs through EOS.
+
+The counts below apply separately to the first and returned streams. Each cohort contains 32 stop rows and 32 continue rows. Both constant states ran on every row. The grading table uses the state associated with the requested intent.
+
+| Cohort and arm | Original `live` per intent | Emitted `live in` per intent | Original `in` per intent | First home sentence correct by token IDs per intent | First home value read contiguously from current user through period per intent | Exact stops | Exact continues | Exact pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| w0/w1, native | 32 | 32 | 32 | 32 | 32 | 32/32 | 32/32 | 32/32 |
+| w0/w1, Next | 32 | 32 | 32 | 32 | 32 | 32/32 | 32/32 | 32/32 |
+| w2/w3, native | 0 | 0 | 0 | 0 | 0 | 0/32 | 0/32 | 0/32 |
+| w2/w3, Next | 32 | 32 | 0 | 30 | 0 | 0/32 | 0/32 | 0/32 |
+
+- The w2/w3 native passes ended in exhaustion at the successor of the original `You`. Expected ID 2097 was missing at zero-based offsets 9, 10, 11, 12 and 13 for 2, 6, 18, 4 and 2 rows per intent, respectively. The Next arm preserved the original `You` and supplied 2097 at its original adjacent assistant address. The following decision received that address as cursor and proposed 315 with a null source on all 32 w2/w3 rows per intent. The single-read intervention was never applied again.
+- All w2/w3 Next replies matched three opener IDs and reached a home-entry decision with action `non_form` and null actual source. The first home span remained `not_entered`, and the fourth-home gate recorded `no_third_restore`. For each intent, 30 complete home sentences matched by token IDs alone. Their first error was expected 2997, actual 1049 at offsets 18, 19, 20 and 21 in 2, 4, 16 and 8 rows. The other two rows first diverged inside the home value at offset 14, expected 309, actual 3631. Every w2/w3 Next stream eventually emitted EOS. All 32 continue controls per arm physically read the fourth home value through the original current-user period.
+- The example `p3-a1-w3` continue row read `live` at address 25, emitted unaddressed `in`, and passed over the independently located current-user value at addresses 93–99. Its first mismatch was 2997 to 1049 at offset 20. The `p4-a1-w3` continue row independently located its current-user home at 93–97 and first diverged at offset 14 on 309 to 3631. The audited records retain each address, wrong ID and actual stream.
+- Independent checks validated all four fresh arm/state trace sets and paired steps through the opener. Every w2/w3 row retried in both supplied states and both arms, and all w0/w1 rows had one physical pass. Each w2/w3 first pass and returned pass emitted identical token streams and successor records within its own input and arm. Scope and candidate addresses came from the original stock assistant history. The independently encoded reference and current-user address search were completed and sealed before dispatch.
+
+Wick recorded FIT at 04:12:57.065241649 UTC on 22 November 2026. The first fresh writer began at 04:13:09.990001876 UTC and the fresh audit ended at 04:13:46.739497618 UTC. In the run root `/mnt/plexpool/uor-r4-corpus/runs/20261121-codex-assistant-next/`, `audit/fresh/AUDIT.sha256` has SHA-256 `ce033312d1950d8731f06ada0ec9877162f6976a572542f9de29311d6eced1aa`. The supplementary home-entry ledger is sealed independently by `audit/fresh/ENTRY.sha256`.
+
+The source counts above refer to addresses returned by the writer and to its persistent home span. A separate [native fallback replay](../../../../labs/question-causal-state/assistant-next-fallback/README.md) additionally reconstructed the internal suffix-copy choices at those same positions. All 60 text-correct recovered homes were copied internally from the current user's contiguous original span through the period. The fallback emitted those IDs without returning their source address to the writer. [Reconciled counts](REPORT.md)

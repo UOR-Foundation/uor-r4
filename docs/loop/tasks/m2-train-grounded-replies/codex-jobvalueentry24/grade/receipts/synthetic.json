@@ -1,0 +1,314 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "case": "complete",
+      "literal_exact": true,
+      "original_address_exact": true,
+      "first_wrong_token": null,
+      "first_wrong_source": null,
+      "second": {
+        "offset": 25,
+        "actual": {
+          "id": 756,
+          "word": " sl"
+        },
+        "source": 38,
+        "action": "continue",
+        "expected_job": {
+          "id": 756,
+          "word": " sl"
+        },
+        "expected_home": {
+          "id": 278,
+          "word": " l"
+        },
+        "expected_job_source": 38,
+        "expected_home_source": 54,
+        "literal_job": true,
+        "literal_home": false,
+        "original_job": true,
+        "original_home": false,
+        "source_less_collision": false
+      },
+      "period": {
+        "offset": 31,
+        "expected_source": 44,
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "source": 44,
+        "physical": true,
+        "release_armed": true,
+        "released": true
+      },
+      "post_period": {
+        "actual": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "terminal": "eos",
+        "native": true
+      }
+    },
+    {
+      "case": "same_ID_wrong_entry",
+      "literal_exact": true,
+      "original_address_exact": false,
+      "first_wrong_token": null,
+      "first_wrong_source": {
+        "offset": 24,
+        "phase": "third_copy",
+        "actual": {
+          "id": 1344,
+          "word": " yellow"
+        },
+        "expected": {
+          "id": 1344,
+          "word": " yellow"
+        },
+        "actual_source": 53,
+        "expected_source": 37,
+        "action": "job_value_entry",
+        "terminal": "eos"
+      },
+      "second": {
+        "offset": 25,
+        "actual": {
+          "id": 756,
+          "word": " sl"
+        },
+        "source": 38,
+        "action": "continue",
+        "expected_job": {
+          "id": 756,
+          "word": " sl"
+        },
+        "expected_home": {
+          "id": 278,
+          "word": " l"
+        },
+        "expected_job_source": 38,
+        "expected_home_source": 54,
+        "literal_job": true,
+        "literal_home": false,
+        "original_job": true,
+        "original_home": false,
+        "source_less_collision": false
+      },
+      "period": {
+        "offset": 31,
+        "expected_source": 44,
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "source": 44,
+        "physical": true,
+        "release_armed": true,
+        "released": false
+      },
+      "post_period": {
+        "actual": null,
+        "terminal": null,
+        "native": null
+      }
+    },
+    {
+      "case": "same_ID_wrong_second",
+      "literal_exact": true,
+      "original_address_exact": false,
+      "first_wrong_token": null,
+      "first_wrong_source": {
+        "offset": 25,
+        "phase": "third_copy",
+        "actual": {
+          "id": 756,
+          "word": " sl"
+        },
+        "expected": {
+          "id": 756,
+          "word": " sl"
+        },
+        "actual_source": 146,
+        "expected_source": 38,
+        "action": "continue",
+        "terminal": "eos"
+      },
+      "second": {
+        "offset": 25,
+        "actual": {
+          "id": 756,
+          "word": " sl"
+        },
+        "source": 146,
+        "action": "continue",
+        "expected_job": {
+          "id": 756,
+          "word": " sl"
+        },
+        "expected_home": {
+          "id": 278,
+          "word": " l"
+        },
+        "expected_job_source": 38,
+        "expected_home_source": 54,
+        "literal_job": true,
+        "literal_home": false,
+        "original_job": false,
+        "original_home": false,
+        "source_less_collision": false
+      },
+      "period": {
+        "offset": 31,
+        "expected_source": 44,
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "source": 44,
+        "physical": true,
+        "release_armed": true,
+        "released": false
+      },
+      "post_period": {
+        "actual": null,
+        "terminal": null,
+        "native": null
+      }
+    },
+    {
+      "case": "same_ID_wrong_period",
+      "literal_exact": true,
+      "original_address_exact": false,
+      "first_wrong_token": null,
+      "first_wrong_source": {
+        "offset": 31,
+        "phase": "third_period",
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "expected": {
+          "id": 16,
+          "word": "."
+        },
+        "actual_source": 59,
+        "expected_source": 44,
+        "action": "continue",
+        "terminal": "eos"
+      },
+      "second": {
+        "offset": 25,
+        "actual": {
+          "id": 756,
+          "word": " sl"
+        },
+        "source": 38,
+        "action": "continue",
+        "expected_job": {
+          "id": 756,
+          "word": " sl"
+        },
+        "expected_home": {
+          "id": 278,
+          "word": " l"
+        },
+        "expected_job_source": 38,
+        "expected_home_source": 54,
+        "literal_job": true,
+        "literal_home": false,
+        "original_job": true,
+        "original_home": false,
+        "source_less_collision": false
+      },
+      "period": {
+        "offset": 31,
+        "expected_source": 44,
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "source": 59,
+        "physical": false,
+        "release_armed": true,
+        "released": false
+      },
+      "post_period": {
+        "actual": null,
+        "terminal": null,
+        "native": null
+      }
+    },
+    {
+      "case": "cap_at_period",
+      "literal_exact": false,
+      "original_address_exact": false,
+      "first_wrong_token": {
+        "offset": 32,
+        "phase": "eos_after_third",
+        "actual": null,
+        "expected": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "actual_source": null,
+        "expected_source": null,
+        "action": null,
+        "terminal": "cap"
+      },
+      "first_wrong_source": null,
+      "second": {
+        "offset": 25,
+        "actual": {
+          "id": 756,
+          "word": " sl"
+        },
+        "source": 38,
+        "action": "continue",
+        "expected_job": {
+          "id": 756,
+          "word": " sl"
+        },
+        "expected_home": {
+          "id": 278,
+          "word": " l"
+        },
+        "expected_job_source": 38,
+        "expected_home_source": 54,
+        "literal_job": true,
+        "literal_home": false,
+        "original_job": true,
+        "original_home": false,
+        "source_less_collision": false
+      },
+      "period": {
+        "offset": 31,
+        "expected_source": 44,
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "source": 44,
+        "physical": true,
+        "release_armed": true,
+        "released": true
+      },
+      "post_period": {
+        "actual": null,
+        "terminal": "cap",
+        "native": false
+      }
+    }
+  ],
+  "rejected": [
+    "same-ID wrong entry",
+    "same-ID wrong second",
+    "same-ID wrong period",
+    "early armed release",
+    "forged post-period decision",
+    "substituted native operator",
+    "EOS label without emission"
+  ]
+}

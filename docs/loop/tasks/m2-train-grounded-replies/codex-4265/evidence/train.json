@@ -1,0 +1,76 @@
+{
+  "artifacts": [
+    {
+      "arm": "token",
+      "reader_sha256": "70e375a48353432b80c1da88ce24c620746cd407701e2a3fe228c3081e819807",
+      "sha256": "729aa373230e33488a3848668b762e3bae328569a99e62dc43832290a54aa376"
+    },
+    {
+      "arm": "joint",
+      "reader_sha256": "42c90037ff653de5857cae6747933a1ab98e3417bfcae39d89a8559a2f75a632",
+      "sha256": "0cb1cfa3560f20b5b02a4421dbc125bb15701897ed1cacaa9c1e1549e4743cd1"
+    }
+  ],
+  "binding": {
+    "fit_config_sha256": "0d6e202d7ff45118b244c99b1b51506cbd236260cc7bf79226e6fc00d9aa1e4d",
+    "seed": 0,
+    "train_sha256": "ad73fa612ae13aeb547438519cf87f009be4a26ba77216d65198be480d369bbd"
+  },
+  "d11_bytes_per_arm": 120790490,
+  "device_fit_invocation_elapsed_us": 242207,
+  "distinct_credit_rows": 56,
+  "elapsed_us": 8002193,
+  "finite": {
+    "cases": 5,
+    "cold_invocation_elapsed_us": 239716,
+    "credits": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "fit_invocation_elapsed_us": 291922,
+    "fit_projected_words_sha256": "0f3a2c6e1b04cbeee83c16e23c442c92b43cdf057c1d3f3b22c9c809b6ffce6d",
+    "fit_request_sha256": "a0fd1e3b6caa407469459928f60d7771ed0cbb43776cef125e2b2834771af690",
+    "fit_words_sha256": "f57a05d5bfb20c8804d0e7f6e7665642aae470831905ab9f8afa17eef578f339",
+    "forged_same_id_source_refused": true,
+    "next_id": [
+      7,
+      8
+    ],
+    "replay_invocation_elapsed_us": 238993,
+    "replay_projected_words_sha256": "414d3c6ea433a788e8ec846c8cdc47d715217b2f8d55b973d63227e7ba18b430",
+    "replay_request_sha256": "6b7e4305a9479b098b8b5022b8a23d144e53e1a24a11f4c1fef36dcbe76f5385",
+    "replay_words_sha256": "b639f98c47c2fe3f5d5481de64898f92e708bcb730e0f2586f0b5dd6131dc549",
+    "same_id_token": 6,
+    "same_id_varying_source": [
+      2,
+      7
+    ],
+    "schema": "uor-r4.role-action-finite/1"
+  },
+  "fit_cases": 3840,
+  "fit_projected_words_sha256": "e72fd05a775f5f2dbd74468cf83d9ba4685771152480e4d86888a3f042419e45",
+  "fit_request_sha256": "d5e775d6b205a7ebc73c0c3f8e12c4491b9dcb0df73623f6d83bd0f345d24c72",
+  "fit_words_sha256": "1c192ea9bf6f2861746e564ea9ff8a73b7f0e29edb1dbfd68b20e98305064c3c",
+  "parent_sha256": "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302",
+  "positive_rows": [
+    296,
+    240
+  ],
+  "reader_bytes_per_arm": 34628,
+  "row_count": 376,
+  "schema": "uor-r4.role-action-training/1",
+  "updates": [
+    4736,
+    3840
+  ]
+}

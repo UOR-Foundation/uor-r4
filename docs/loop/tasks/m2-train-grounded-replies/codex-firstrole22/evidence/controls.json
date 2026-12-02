@@ -1,0 +1,76 @@
+{
+  "matched": {
+    "n": 288,
+    "correct_opener": 288,
+    "complete_first": 144,
+    "complete_two": 144,
+    "exact": 144,
+    "wrong": [
+      {
+        "value": [
+          7,
+          2997,
+          1
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          8,
+          2997,
+          1
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          8,
+          2997,
+          955
+        ],
+        "n": 40
+      },
+      {
+        "value": [
+          9,
+          2997,
+          955
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          10,
+          2997,
+          955
+        ],
+        "n": 4
+      }
+    ]
+  },
+  "crossed": {
+    "n": 288,
+    "correct_opener": 0,
+    "complete_first": 0,
+    "complete_two": 0,
+    "exact": 0,
+    "wrong": [
+      {
+        "value": [
+          0,
+          617,
+          2997
+        ],
+        "n": 144
+      },
+      {
+        "value": [
+          0,
+          2997,
+          617
+        ],
+        "n": 144
+      }
+    ]
+  }
+}

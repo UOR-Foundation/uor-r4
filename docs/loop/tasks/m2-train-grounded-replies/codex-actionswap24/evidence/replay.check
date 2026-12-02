@@ -1,0 +1,6 @@
+prior-clean.json: OK
+clean.json: OK
+swap.json: OK
+check.json: OK
+swap-check.json: OK
+Five raw arrays, per-attempt grades and paired comparison replayed byte for byte.

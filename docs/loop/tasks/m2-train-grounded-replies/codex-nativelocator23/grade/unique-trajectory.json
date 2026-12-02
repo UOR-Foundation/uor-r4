@@ -1,0 +1,16 @@
+[
+  {
+    "condition": "determinate",
+    "position": "early",
+    "rows": 160,
+    "same": 160,
+    "diverged": []
+  },
+  {
+    "condition": "determinate",
+    "position": "late",
+    "rows": 160,
+    "same": 160,
+    "diverged": []
+  }
+]

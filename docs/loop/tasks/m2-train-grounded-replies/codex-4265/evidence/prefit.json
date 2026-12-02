@@ -1,0 +1,72 @@
+{
+  "schema": "uor-r4.role-action-prefit/1",
+  "parent_sha256": "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302",
+  "teacher_sha256": "ad73fa612ae13aeb547438519cf87f009be4a26ba77216d65198be480d369bbd",
+  "fit_request_sha256": "d5e775d6b205a7ebc73c0c3f8e12c4491b9dcb0df73623f6d83bd0f345d24c72",
+  "vocabulary": 4096,
+  "signatures": [
+    [
+      1541,
+      435
+    ],
+    [
+      2097,
+      315
+    ]
+  ],
+  "cases": 3840,
+  "rows": 376,
+  "turns": 256,
+  "instruction_separation": {
+    "distinct_instruction_keys": 16,
+    "distinct_state_keys": 240,
+    "matched_first_role": {
+      "collisions": 0,
+      "distance_counts": {
+        "116": 16,
+        "132": 16,
+        "160": 16,
+        "232": 16,
+        "24": 16,
+        "240": 16,
+        "244": 16,
+        "32": 16
+      },
+      "pairs": 128
+    },
+    "matched_third_period": {
+      "collisions": 0,
+      "distance_counts": {
+        "216": 16,
+        "244": 32,
+        "260": 32,
+        "292": 32,
+        "352": 16
+      },
+      "pairs": 128
+    },
+    "train_nearest_first_role": {
+      "leave_out_same_wording_family": true,
+      "missing_alternative": 0,
+      "nearer_other": 96,
+      "nearer_same": 128,
+      "observations": 256,
+      "tie": 32
+    },
+    "train_nearest_third_period": {
+      "leave_out_same_wording_family": true,
+      "missing_alternative": 0,
+      "nearer_other": 112,
+      "nearer_same": 112,
+      "observations": 256,
+      "tie": 32
+    }
+  },
+  "source_ties": {
+    "real_eos_targets": 256,
+    "same_id_rivals_at_earlier_address": 448,
+    "same_id_rivals_at_later_address": 448,
+    "source_entry_targets": 896,
+    "tie_rule": "distance ascending, votes descending, source address ascending, canonical action ascending"
+  }
+}

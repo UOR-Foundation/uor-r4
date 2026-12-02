@@ -1,0 +1,91 @@
+{
+  "initial_passes": 256,
+  "empty_read_passes": 256,
+  "checked_source_less_form_9_literals": 256,
+  "empty_read_offset_one_misses": 0,
+  "form_123_miss": {
+    "entry": [
+      2,
+      0,
+      2,
+      0,
+      1085
+    ],
+    "form_index": 3,
+    "slot": 0,
+    "failure": "no_bound_stand"
+  },
+  "literal": {
+    "form": 9,
+    "form_index": 6,
+    "source": null,
+    "token": 1541
+  },
+  "real_first_user_role_token_address": 9,
+  "direct_passes": 512,
+  "direct_released": 512,
+  "advance_miss_fingerprints": [
+    {
+      "pass": 0,
+      "groups": [
+        {
+          "count": 752,
+          "fingerprint": {
+            "form": 1223,
+            "form_index": 0,
+            "slot": 0,
+            "tier": "shared",
+            "entry": [
+              2,
+              7,
+              4,
+              0,
+              268
+            ],
+            "native_entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_slot": 5,
+            "native_origin": "selected_row",
+            "native_and_attempt_same_address": false
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "groups": [
+        {
+          "count": 752,
+          "fingerprint": {
+            "form": 1223,
+            "form_index": 0,
+            "slot": 0,
+            "tier": "shared",
+            "entry": [
+              2,
+              7,
+              2,
+              0,
+              435
+            ],
+            "native_entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "native_slot": 3,
+            "native_origin": "selected_row",
+            "native_and_attempt_same_address": false
+          }
+        }
+      ]
+    }
+  ]
+}

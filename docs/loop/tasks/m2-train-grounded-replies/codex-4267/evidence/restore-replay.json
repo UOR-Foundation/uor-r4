@@ -1,0 +1,5 @@
+{
+  "ordinary_processes": 24,
+  "all_stdout_stderr_exit_equal": true,
+  "zfs_manifest": "bdfaa47a182fbdc12d9a1ffb6dbcb5c5b546de9220bf932464c17cc878502a10"
+}

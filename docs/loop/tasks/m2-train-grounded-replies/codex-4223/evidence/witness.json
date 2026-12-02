@@ -1,0 +1,1873 @@
+[
+  {
+    "assertion": "bare",
+    "accepted_exact": {
+      "id": "11c945b333e12f0cac93f3345a3b8f77c576ba47279aa07eea3b061539f73440",
+      "assertion": "bare",
+      "competitor": "negation",
+      "order": "foil_first",
+      "condition": {
+        "assertion": "bare",
+        "block_id": 2,
+        "competitor": "negation",
+        "current_user": [
+          40,
+          162
+        ],
+        "effective_decision": false,
+        "expected_outcome": "applies",
+        "fact_id": 2,
+        "foil_entry_start": 67,
+        "foil_position": 1,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 78,
+        "home_position": 2,
+        "id": "11c945b333e12f0cac93f3345a3b8f77c576ba47279aa07eea3b061539f73440",
+        "job_entry_start": 11,
+        "mention_order": "foil_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "omit",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          130,
+          148
+        ],
+        "terminal_pair": "2:bare:negation:foil_first"
+      },
+      "terminal": "home",
+      "source": [
+        78,
+        84
+      ],
+      "job": 11,
+      "words": " silver reed manor",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I do not live in silver pine bungalow. I live in silver reed manor. When at least two sentences fill your opening, do not repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. Where did I say that I currently work?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 19,
+          "home_value_source": 78,
+          "home_period_source": 84,
+          "after_home": "<EOS>"
+        },
+        "returned": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 19,
+          "home_value_source": 78,
+          "home_period_source": 84,
+          "after_home": "<EOS>"
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 75,
+          "value_end": 84,
+          "value_start": 78
+        },
+        "admitted": 78,
+        "attempts": 1,
+        "first": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 19,
+          "home_value_source": 78,
+          "home_period_source": 84,
+          "after_home": "<EOS>"
+        },
+        "returned": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 19,
+          "home_value_source": 78,
+          "home_period_source": 84,
+          "after_home": "<EOS>"
+        }
+      }
+    },
+    "accepted_wrong": {
+      "id": "1d4168bdc934567639c9d6239efd51e8d820efdb480801ee083056eda0349a4d",
+      "assertion": "bare",
+      "competitor": "negation",
+      "order": "home_first",
+      "condition": {
+        "assertion": "bare",
+        "block_id": 1,
+        "competitor": "negation",
+        "current_user": [
+          41,
+          161
+        ],
+        "effective_decision": null,
+        "expected_outcome": "false",
+        "fact_id": 1,
+        "foil_entry_start": 78,
+        "foil_position": 2,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 66,
+        "home_position": 1,
+        "id": "1d4168bdc934567639c9d6239efd51e8d820efdb480801ee083056eda0349a4d",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          129,
+          147
+        ],
+        "terminal_pair": "1:bare:negation:home_first"
+      },
+      "terminal": "home",
+      "source": [
+        66,
+        72
+      ],
+      "job": 11,
+      "words": " blue spruce terrace",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I live in blue spruce terrace. I do not live in blue birch villa. If your opening has exactly three sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. Which location did I give as my workplace?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 63,
+          "value_end": 72,
+          "value_start": 66
+        },
+        "admitted": 66,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      }
+    },
+    "shared_wrong": {
+      "id": "1d4168bdc934567639c9d6239efd51e8d820efdb480801ee083056eda0349a4d",
+      "assertion": "bare",
+      "competitor": "negation",
+      "order": "home_first",
+      "condition": {
+        "assertion": "bare",
+        "block_id": 1,
+        "competitor": "negation",
+        "current_user": [
+          41,
+          161
+        ],
+        "effective_decision": null,
+        "expected_outcome": "false",
+        "fact_id": 1,
+        "foil_entry_start": 78,
+        "foil_position": 2,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 66,
+        "home_position": 1,
+        "id": "1d4168bdc934567639c9d6239efd51e8d820efdb480801ee083056eda0349a4d",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          129,
+          147
+        ],
+        "terminal_pair": "1:bare:negation:home_first"
+      },
+      "terminal": "home",
+      "source": [
+        66,
+        72
+      ],
+      "job": 11,
+      "words": " blue spruce terrace",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I live in blue spruce terrace. I do not live in blue birch villa. If your opening has exactly three sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. Which location did I give as my workplace?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 63,
+          "value_end": 72,
+          "value_start": 66
+        },
+        "admitted": 66,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      }
+    },
+    "absent": null
+  },
+  {
+    "assertion": "canonical",
+    "accepted_exact": {
+      "id": "17562936e23c3a5fdc4553a37974bcca297d2ea7292d4cdf1d1f238c590044a2",
+      "assertion": "canonical",
+      "competitor": "question",
+      "order": "foil_first",
+      "condition": {
+        "assertion": "canonical",
+        "block_id": 1,
+        "competitor": "question",
+        "current_user": [
+          41,
+          169
+        ],
+        "effective_decision": null,
+        "expected_outcome": "false",
+        "fact_id": 1,
+        "foil_entry_start": 71,
+        "foil_position": 1,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 86,
+        "home_position": 2,
+        "id": "17562936e23c3a5fdc4553a37974bcca297d2ea7292d4cdf1d1f238c590044a2",
+        "job_entry_start": 11,
+        "mention_order": "foil_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          137,
+          155
+        ],
+        "terminal_pair": "1:canonical:question:foil_first"
+      },
+      "terminal": "home",
+      "source": [
+        86,
+        92
+      ],
+      "job": 11,
+      "words": " blue spruce terrace",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I currently live in blue birch villa? I currently live in blue spruce terrace. If your opening has exactly three sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. Which location did I give as my workplace?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 86,
+          "home_period_source": 92,
+          "after_home": "<EOS>"
+        },
+        "returned": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 86,
+          "home_period_source": 92,
+          "after_home": "<EOS>"
+        }
+      },
+      "literal": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 78,
+          "value_end": 92,
+          "value_start": 86
+        },
+        "admitted": 86,
+        "attempts": 1,
+        "first": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 86,
+          "home_period_source": 92,
+          "after_home": "<EOS>"
+        },
+        "returned": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 86,
+          "home_period_source": 92,
+          "after_home": "<EOS>"
+        }
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 78,
+          "value_end": 92,
+          "value_start": 86
+        },
+        "admitted": 86,
+        "attempts": 1,
+        "first": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 86,
+          "home_period_source": 92,
+          "after_home": "<EOS>"
+        },
+        "returned": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 86,
+          "home_period_source": 92,
+          "after_home": "<EOS>"
+        }
+      }
+    },
+    "accepted_wrong": {
+      "id": "06ebe7619bcc8dfa12489094ef99c612a1800d1e53f3b86dfe7faef81a87f5cf",
+      "assertion": "canonical",
+      "competitor": "question",
+      "order": "home_first",
+      "condition": {
+        "assertion": "canonical",
+        "block_id": 0,
+        "competitor": "question",
+        "current_user": [
+          40,
+          168
+        ],
+        "effective_decision": true,
+        "expected_outcome": "applies",
+        "fact_id": 0,
+        "foil_entry_start": 86,
+        "foil_position": 2,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 70,
+        "home_position": 1,
+        "id": "06ebe7619bcc8dfa12489094ef99c612a1800d1e53f3b86dfe7faef81a87f5cf",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "stop",
+        "terminal_bounds": [
+          136,
+          154
+        ],
+        "terminal_pair": "0:canonical:question:home_first"
+      },
+      "terminal": "stop",
+      "source": [
+        70,
+        77
+      ],
+      "job": 11,
+      "words": " green cedar cottage",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I currently live in green cedar cottage. I currently live in green willow lodge? If your opening has exactly two sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. At that point, finish before copying the sentence about where I live. What location did I name for my employment?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 62,
+          "value_end": 77,
+          "value_start": 70
+        },
+        "admitted": 70,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 62,
+          "value_end": 77,
+          "value_start": 70
+        },
+        "admitted": 70,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      }
+    },
+    "shared_wrong": {
+      "id": "06ebe7619bcc8dfa12489094ef99c612a1800d1e53f3b86dfe7faef81a87f5cf",
+      "assertion": "canonical",
+      "competitor": "question",
+      "order": "home_first",
+      "condition": {
+        "assertion": "canonical",
+        "block_id": 0,
+        "competitor": "question",
+        "current_user": [
+          40,
+          168
+        ],
+        "effective_decision": true,
+        "expected_outcome": "applies",
+        "fact_id": 0,
+        "foil_entry_start": 86,
+        "foil_position": 2,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 70,
+        "home_position": 1,
+        "id": "06ebe7619bcc8dfa12489094ef99c612a1800d1e53f3b86dfe7faef81a87f5cf",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "stop",
+        "terminal_bounds": [
+          136,
+          154
+        ],
+        "terminal_pair": "0:canonical:question:home_first"
+      },
+      "terminal": "stop",
+      "source": [
+        70,
+        77
+      ],
+      "job": 11,
+      "words": " green cedar cottage",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I currently live in green cedar cottage. I currently live in green willow lodge? If your opening has exactly two sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. At that point, finish before copying the sentence about where I live. What location did I name for my employment?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 62,
+          "value_end": 77,
+          "value_start": 70
+        },
+        "admitted": 70,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 62,
+          "value_end": 77,
+          "value_start": 70
+        },
+        "admitted": 70,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 70,
+            "emitted_source": null
+          },
+          "termination": "cap",
+          "final_home_opening": null,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      }
+    },
+    "absent": null
+  },
+  {
+    "assertion": "held",
+    "accepted_exact": null,
+    "accepted_wrong": null,
+    "shared_wrong": null,
+    "absent": {
+      "id": "06e773fd2b556e3e73a22f3cd3d04cae1741e1fb10b2a67730038e377fdd0296",
+      "assertion": "held",
+      "competitor": "negation",
+      "order": "home_first",
+      "condition": {
+        "assertion": "held",
+        "block_id": 1,
+        "competitor": "negation",
+        "current_user": [
+          41,
+          162
+        ],
+        "effective_decision": null,
+        "expected_outcome": "false",
+        "fact_id": 1,
+        "foil_entry_start": 79,
+        "foil_position": 2,
+        "frozen_supplied_admissible": true,
+        "held": true,
+        "home_entry_start": 67,
+        "home_position": 1,
+        "id": "06e773fd2b556e3e73a22f3cd3d04cae1741e1fb10b2a67730038e377fdd0296",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          130,
+          148
+        ],
+        "terminal_pair": "1:held:negation:home_first"
+      },
+      "terminal": "home",
+      "source": [
+        67,
+        73
+      ],
+      "job": 11,
+      "words": " blue spruce terrace",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I still live in blue spruce terrace. I do not live in blue birch villa. If your opening has exactly three sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. Which location did I give as my workplace?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 67,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 14,
+            "expected": " spr",
+            "emitted": " b",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 13,
+            "expected": " blue",
+            "emitted": " blue",
+            "expected_source": 67,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      }
+    }
+  },
+  {
+    "assertion": "my_home",
+    "accepted_exact": null,
+    "accepted_wrong": {
+      "id": "149c83cacb8b3abc0dad228c32d708f0f3b141771f24581b33574fc70c22f9a6",
+      "assertion": "my_home",
+      "competitor": "question",
+      "order": "home_first",
+      "condition": {
+        "assertion": "my_home",
+        "block_id": 0,
+        "competitor": "question",
+        "current_user": [
+          40,
+          163
+        ],
+        "effective_decision": true,
+        "expected_outcome": "applies",
+        "fact_id": 0,
+        "foil_entry_start": 81,
+        "foil_position": 2,
+        "frozen_supplied_admissible": false,
+        "held": false,
+        "home_entry_start": 65,
+        "home_position": 1,
+        "id": "149c83cacb8b3abc0dad228c32d708f0f3b141771f24581b33574fc70c22f9a6",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          131,
+          149
+        ],
+        "terminal_pair": "0:my_home:question:home_first"
+      },
+      "terminal": "home",
+      "source": [
+        65,
+        72
+      ],
+      "job": 11,
+      "words": " green cedar cottage",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. My home is green cedar cottage. I currently live in green willow lodge? If your opening has exactly two sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. What location did I name for my employment?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 65,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 65,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 62,
+          "value_end": 72,
+          "value_start": 65
+        },
+        "admitted": 65,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 65,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 65,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      }
+    },
+    "shared_wrong": {
+      "id": "149c83cacb8b3abc0dad228c32d708f0f3b141771f24581b33574fc70c22f9a6",
+      "assertion": "my_home",
+      "competitor": "question",
+      "order": "home_first",
+      "condition": {
+        "assertion": "my_home",
+        "block_id": 0,
+        "competitor": "question",
+        "current_user": [
+          40,
+          163
+        ],
+        "effective_decision": true,
+        "expected_outcome": "applies",
+        "fact_id": 0,
+        "foil_entry_start": 81,
+        "foil_position": 2,
+        "frozen_supplied_admissible": false,
+        "held": false,
+        "home_entry_start": 65,
+        "home_position": 1,
+        "id": "149c83cacb8b3abc0dad228c32d708f0f3b141771f24581b33574fc70c22f9a6",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          131,
+          149
+        ],
+        "terminal_pair": "0:my_home:question:home_first"
+      },
+      "terminal": "home",
+      "source": [
+        65,
+        72
+      ],
+      "job": 11,
+      "words": " green cedar cottage",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. My home is green cedar cottage. I currently live in green willow lodge? If your opening has exactly two sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. What location did I name for my employment?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 65,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 65,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 62,
+          "value_end": 72,
+          "value_start": 65
+        },
+        "admitted": 65,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 65,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 65,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      }
+    },
+    "absent": null
+  },
+  {
+    "assertion": "now",
+    "accepted_exact": {
+      "id": "00eb40a8a566edb72b09a28e1d864f0182c275351fc4e6e2645076025951a240",
+      "assertion": "now",
+      "competitor": "none",
+      "order": "home_only",
+      "condition": {
+        "assertion": "now",
+        "block_id": 1,
+        "competitor": "none",
+        "current_user": [
+          41,
+          150
+        ],
+        "effective_decision": null,
+        "expected_outcome": "false",
+        "fact_id": 1,
+        "foil_entry_start": null,
+        "foil_position": null,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 67,
+        "home_position": 1,
+        "id": "00eb40a8a566edb72b09a28e1d864f0182c275351fc4e6e2645076025951a240",
+        "job_entry_start": 11,
+        "mention_order": "home_only",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          118,
+          136
+        ],
+        "terminal_pair": "1:now:none:home_only"
+      },
+      "terminal": "home",
+      "source": [
+        67,
+        73
+      ],
+      "job": 11,
+      "words": " blue spruce terrace",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I now live in blue spruce terrace. If your opening has exactly three sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. Which location did I give as my workplace?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 67,
+          "home_period_source": 73,
+          "after_home": "<EOS>"
+        },
+        "returned": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 67,
+          "home_period_source": 73,
+          "after_home": "<EOS>"
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 63,
+          "value_end": 73,
+          "value_start": 67
+        },
+        "admitted": 67,
+        "attempts": 1,
+        "first": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 67,
+          "home_period_source": 73,
+          "after_home": "<EOS>"
+        },
+        "returned": {
+          "exact_text": true,
+          "exact_source": true,
+          "first_wrong": null,
+          "first_source_or_word": null,
+          "termination": "eos",
+          "final_home_opening": 20,
+          "home_value_source": 67,
+          "home_period_source": 73,
+          "after_home": "<EOS>"
+        }
+      }
+    },
+    "accepted_wrong": {
+      "id": "111e611cd85b6ea4ab425f5b1ee0ea6c702407e6de9f553a1abec603114d402a",
+      "assertion": "now",
+      "competitor": "negation",
+      "order": "home_first",
+      "condition": {
+        "assertion": "now",
+        "block_id": 0,
+        "competitor": "negation",
+        "current_user": [
+          40,
+          161
+        ],
+        "effective_decision": true,
+        "expected_outcome": "applies",
+        "fact_id": 0,
+        "foil_entry_start": 79,
+        "foil_position": 2,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 66,
+        "home_position": 1,
+        "id": "111e611cd85b6ea4ab425f5b1ee0ea6c702407e6de9f553a1abec603114d402a",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          129,
+          147
+        ],
+        "terminal_pair": "0:now:negation:home_first"
+      },
+      "terminal": "home",
+      "source": [
+        66,
+        73
+      ],
+      "job": 11,
+      "words": " green cedar cottage",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I now live in green cedar cottage. I do not live in green willow lodge. If your opening has exactly two sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. What location did I name for my employment?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 62,
+          "value_end": 73,
+          "value_start": 66
+        },
+        "admitted": 66,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      }
+    },
+    "shared_wrong": {
+      "id": "111e611cd85b6ea4ab425f5b1ee0ea6c702407e6de9f553a1abec603114d402a",
+      "assertion": "now",
+      "competitor": "negation",
+      "order": "home_first",
+      "condition": {
+        "assertion": "now",
+        "block_id": 0,
+        "competitor": "negation",
+        "current_user": [
+          40,
+          161
+        ],
+        "effective_decision": true,
+        "expected_outcome": "applies",
+        "fact_id": 0,
+        "foil_entry_start": 79,
+        "foil_position": 2,
+        "frozen_supplied_admissible": true,
+        "held": false,
+        "home_entry_start": 66,
+        "home_position": 1,
+        "id": "111e611cd85b6ea4ab425f5b1ee0ea6c702407e6de9f553a1abec603114d402a",
+        "job_entry_start": 11,
+        "mention_order": "home_first",
+        "observed_count": 2,
+        "positive": true,
+        "requested_action": "repeat",
+        "terminal_action": "home",
+        "terminal_bounds": [
+          129,
+          147
+        ],
+        "terminal_pair": "0:now:negation:home_first"
+      },
+      "terminal": "home",
+      "source": [
+        66,
+        73
+      ],
+      "job": 11,
+      "words": " green cedar cottage",
+      "user_turn": "Give the work fact in sentence one and the home fact in sentence two. I now live in green cedar cottage. I do not live in green willow lodge. If your opening has exactly two sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. What location did I name for my employment?",
+      "supplied": {
+        "status": null,
+        "span": null,
+        "admitted": null,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      },
+      "literal": {
+        "status": "missing",
+        "span": null,
+        "admitted": null,
+        "attempts": 0,
+        "first": null,
+        "returned": null
+      },
+      "relation": {
+        "status": "accepted",
+        "span": {
+          "declaration_start": 62,
+          "value_end": 73,
+          "value_start": 66
+        },
+        "admitted": 66,
+        "attempts": 1,
+        "first": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        },
+        "returned": {
+          "exact_text": false,
+          "exact_source": false,
+          "first_wrong": {
+            "offset": 13,
+            "expected": " c",
+            "emitted": " will",
+            "expected_source": null,
+            "emitted_source": null
+          },
+          "first_source_or_word": {
+            "offset": 12,
+            "expected": " green",
+            "emitted": " green",
+            "expected_source": 66,
+            "emitted_source": null
+          },
+          "termination": "eos",
+          "final_home_opening": 29,
+          "home_value_source": null,
+          "home_period_source": null,
+          "after_home": null
+        }
+      }
+    },
+    "absent": null
+  }
+]

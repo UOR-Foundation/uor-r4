@@ -1,0 +1,4037 @@
+{
+  "all": [
+    {
+      "arm": "native",
+      "pass": "first",
+      "rows": 384,
+      "retry": 256,
+      "released": 384,
+      "pointer": 384,
+      "literal": 0,
+      "winners": [
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 960
+          },
+          "rows": 128
+        },
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 1541
+          },
+          "rows": 128
+        },
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 2911
+          },
+          "rows": 128
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "rows": 128
+        },
+        {
+          "value": "exhausted",
+          "rows": 256
+        }
+      ],
+      "errors": [
+        {
+          "value": {
+            "index": 17,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 19,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 20,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 17,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 19,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 20,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 48
+        }
+      ],
+      "exact": 128,
+      "exact_stops": 64,
+      "exact_continues": 64,
+      "exact_pairs": 64
+    },
+    {
+      "arm": "native",
+      "pass": "returned",
+      "rows": 384,
+      "retry": 256,
+      "released": 384,
+      "pointer": 384,
+      "literal": 0,
+      "winners": [
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 960
+          },
+          "rows": 128
+        },
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 1541
+          },
+          "rows": 128
+        },
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 2911
+          },
+          "rows": 128
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "rows": 128
+        },
+        {
+          "value": "exhausted",
+          "rows": 256
+        }
+      ],
+      "errors": [
+        {
+          "value": {
+            "index": 17,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 19,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 20,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 17,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 19,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 20,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 48
+        }
+      ],
+      "exact": 128,
+      "exact_stops": 64,
+      "exact_continues": 64,
+      "exact_pairs": 64
+    },
+    {
+      "arm": "reversed",
+      "pass": "first",
+      "rows": 384,
+      "retry": 256,
+      "released": 384,
+      "pointer": 384,
+      "literal": 0,
+      "winners": [
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 960
+          },
+          "rows": 128
+        },
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 1541
+          },
+          "rows": 128
+        },
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 2911
+          },
+          "rows": 128
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "rows": 128
+        },
+        {
+          "value": "exhausted",
+          "rows": 256
+        }
+      ],
+      "errors": [
+        {
+          "value": {
+            "index": 17,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 19,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 20,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 17,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 19,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 20,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 48
+        }
+      ],
+      "exact": 128,
+      "exact_stops": 64,
+      "exact_continues": 64,
+      "exact_pairs": 64
+    },
+    {
+      "arm": "reversed",
+      "pass": "returned",
+      "rows": 384,
+      "retry": 256,
+      "released": 384,
+      "pointer": 384,
+      "literal": 0,
+      "winners": [
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 960
+          },
+          "rows": 128
+        },
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 1541
+          },
+          "rows": 128
+        },
+        {
+          "value": {
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "emitted": 2911
+          },
+          "rows": 128
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "rows": 128
+        },
+        {
+          "value": "exhausted",
+          "rows": 256
+        }
+      ],
+      "errors": [
+        {
+          "value": {
+            "index": 17,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 19,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 20,
+            "gold": 1541,
+            "emitted": 960
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 17,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 48
+        },
+        {
+          "value": {
+            "index": 19,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 16
+        },
+        {
+          "value": {
+            "index": 20,
+            "gold": 1541,
+            "emitted": 2911
+          },
+          "rows": 48
+        }
+      ],
+      "exact": 128,
+      "exact_stops": 64,
+      "exact_continues": 64,
+      "exact_pairs": 64
+    }
+  ],
+  "by_ending": [
+    {
+      "ending": "job",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "retry": 0,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 128
+            }
+          ],
+          "errors": [],
+          "exact": 128,
+          "exact_stops": 64,
+          "exact_continues": 64,
+          "exact_pairs": 64
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "retry": 0,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 128
+            }
+          ],
+          "errors": [],
+          "exact": 128,
+          "exact_stops": 64,
+          "exact_continues": 64,
+          "exact_pairs": 64
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 128,
+          "retry": 0,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 128
+            }
+          ],
+          "errors": [],
+          "exact": 128,
+          "exact_stops": 64,
+          "exact_continues": 64,
+          "exact_pairs": 64
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 128,
+          "retry": 0,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 128
+            }
+          ],
+          "errors": [],
+          "exact": 128,
+          "exact_stops": 64,
+          "exact_continues": 64,
+          "exact_pairs": 64
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "retry": 128,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 48
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "retry": 128,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 48
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 128,
+          "retry": 128,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 48
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 128,
+          "retry": 128,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 48
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "retry": 128,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 48
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "retry": 128,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 48
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 128,
+          "retry": 128,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 48
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 128,
+          "retry": 128,
+          "released": 128,
+          "pointer": 128,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 128
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 128
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 48
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    }
+  ],
+  "by_frame_ending": [
+    {
+      "wording": "w0",
+      "ending": "job",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        }
+      ]
+    },
+    {
+      "wording": "w0",
+      "ending": "now",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    },
+    {
+      "wording": "w0",
+      "ending": "present",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "ending": "job",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "ending": "now",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "ending": "present",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "ending": "job",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "ending": "now",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "ending": "present",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "ending": "job",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 0,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 1541
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "eos",
+              "rows": 32
+            }
+          ],
+          "errors": [],
+          "exact": 32,
+          "exact_stops": 16,
+          "exact_continues": 16,
+          "exact_pairs": 16
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "ending": "now",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 960
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 960
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "ending": "present",
+      "panels": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "first",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        },
+        {
+          "arm": "reversed",
+          "pass": "returned",
+          "rows": 32,
+          "retry": 32,
+          "released": 32,
+          "pointer": 32,
+          "literal": 0,
+          "winners": [
+            {
+              "value": {
+                "entry": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "emitted": 2911
+              },
+              "rows": 32
+            }
+          ],
+          "terminal": [
+            {
+              "value": "exhausted",
+              "rows": 32
+            }
+          ],
+          "errors": [
+            {
+              "value": {
+                "index": 17,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 18,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            },
+            {
+              "value": {
+                "index": 19,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 4
+            },
+            {
+              "value": {
+                "index": 20,
+                "gold": 1541,
+                "emitted": 2911
+              },
+              "rows": 12
+            }
+          ],
+          "exact": 0,
+          "exact_stops": 0,
+          "exact_continues": 0,
+          "exact_pairs": 0
+        }
+      ]
+    }
+  ],
+  "reply_changes": 0,
+  "wrong_changes": 0
+}

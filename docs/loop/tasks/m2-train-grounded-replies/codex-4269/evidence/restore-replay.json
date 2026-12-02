@@ -1,0 +1,10 @@
+{
+  "ordinary_processes": 8,
+  "all_stdout_stderr_exit_equal": true,
+  "zfs_manifest": "36cce155f169c46a787611731c72ab09019eb68f711862f68dcba6abadb1321e",
+  "witness_sha256": "3cc00e62cb8eaa5abedc1409573c64adb3db99e37a8f26f7e8531ed0efd3dedd",
+  "pair_members": [
+    "bbd2bd59e5f8f5bb8ba8a07ee55855d2f8d1d576cc8f7c3ae177796b6abe593b",
+    "22ee32e4f3ad615afdffa6c63d5bd41d6d971bf5ea885bce54da0ee4544502dc"
+  ]
+}

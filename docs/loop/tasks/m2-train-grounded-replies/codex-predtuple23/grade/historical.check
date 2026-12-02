@@ -1,0 +1,6 @@
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/grade/historical.YQLsKL/bad-source.json:235179): reported gate disagrees with the actual addressed second period or branch on 00d30c6804405ddc2d5d62a3847c0008bd1dfea3b33b7a8aea2b89406d9a073d: 00d30c6804405ddc2d5d62a3847c0008bd1dfea3b33b7a8aea2b89406d9a073d
+true
+The predecessor physical replay matched with both original periods, EOS, and first-error offsets.
+true
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/grade/historical.YQLsKL/bad-label.json:296121): typed label has no agreeing lexical source on 045848c2be3ce580979a5115117bbb55b3e243cb0141dfed03c19e0f985019f6: 045848c2be3ce580979a5115117bbb55b3e243cb0141dfed03c19e0f985019f6
+Six exact source-backed finite tuples checked with both signs, wrong tuple labels and original-source corruption rejected.

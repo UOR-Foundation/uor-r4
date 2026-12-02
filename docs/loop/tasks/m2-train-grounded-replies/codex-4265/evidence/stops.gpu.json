@@ -1,0 +1,47 @@
+{
+  "artifact_sha256": [
+    "729aa373230e33488a3848668b762e3bae328569a99e62dc43832290a54aa376",
+    "0cb1cfa3560f20b5b02a4421dbc125bb15701897ed1cacaa9c1e1549e4743cd1"
+  ],
+  "cases": 64,
+  "comparable_sha256": "c9628e4f86ffd1931f866bedb03fd68caf828e24281ba78272e70a2de3333ae7",
+  "device_invocation_elapsed_us": 277230,
+  "device_words_sha256": "b771b0fc4aa181f52eb7ea18361ee1e3261740d0c7e21df52a6ee3a7d3f2dad4",
+  "elapsed_us": 3805193,
+  "learned_capped": [
+    5,
+    0
+  ],
+  "learned_eos": [
+    11,
+    16
+  ],
+  "learned_exhausted": [
+    0,
+    0
+  ],
+  "learned_steps": [
+    695,
+    712
+  ],
+  "ordinary_capture_sha256": [
+    "816801a23ec6aff244b7bb29c8f6d6f0018c28f5a4f39062bbfd43105f7c41ab",
+    "0957c200ddc2d73f261066d88138678cc7e66bd0a5e571c190c2bdecbf46be3f"
+  ],
+  "parent_fallbacks": [
+    16,
+    16
+  ],
+  "parent_retries": [
+    0,
+    0
+  ],
+  "physical_steps": [
+    492,
+    504
+  ],
+  "projected_words_sha256": "2d24d4aa8352ca65c754ac34949238435c5ea03322f694ff3da2f6c43944a549",
+  "request_sha256": "43db3d6eb11385acc56d35d0d6ac3fe56356b89c4bee2959744131683205574b",
+  "row_count": 376,
+  "schema": "uor-r4.role-action-ordinary-replay/1"
+}

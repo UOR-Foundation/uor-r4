@@ -1,0 +1,285 @@
+--- a/crates/uor-r4-discrete/src/direct_retry_evidence.rs
++++ b/crates/uor-r4-discrete/src/direct_retry_evidence.rs
+@@ -133,7 +133,14 @@
+             }
+         }
+         if let (CursorArm::Combined(job), Some(open)) = (arm, verified_open) {
+-            if !empty && matches!(probe, OpeningProbe::Evidence | OpeningProbe::Both | OpeningProbe::EvidenceRival | OpeningProbe::EvidenceStale) {
++            // Finite retention control: withhold one existing offset-1 direct-anchor
++            // resolution before invoking the unchanged offset-2 accounting path.
++            if !empty && probe == OpeningProbe::PeriodUnrelated {
++                if let Some(event) = self.events.iter_mut().find(|event| event.index == 1 && event.resolution == "direct_anchor") {
++                    event.resolution = "unresolved";
++                }
++            }
++            if !empty && matches!(probe, OpeningProbe::PeriodUnrelated | OpeningProbe::Evidence | OpeningProbe::Both | OpeningProbe::EvidenceRival | OpeningProbe::EvidenceStale) {
+                 *job_evidence = self.account_opening(&pass, job, open, probe);
+             }
+         }
+--- a/crates/uor-r4-discrete/src/home_release.rs
++++ b/crates/uor-r4-discrete/src/home_release.rs
+@@ -59,6 +59,14 @@
+ }
+ 
+ impl HomeSpan {
++    pub(super) fn confirms_copy(&self, offset: usize, index: usize, source: usize, token: u32) -> bool {
++        self.events.get(offset).is_some_and(|event| {
++            event.index == index && event.expected_source == source && event.actual_source == Some(source)
++                && event.expected_token == token && event.actual_token == token
++                && event.copy_action == if offset == 0 { "entry" } else { "native_next" }
++        })
++    }
++
+     pub(super) fn new(policy: HomeFactorial, start: usize, turn_end: usize) -> Self {
+         Self {
+             policy,
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -122,8 +122,54 @@
+     AssistantSpan,
+     AssistantSpanRival,
+     AssistantSpanStale,
++    PeriodJob,
++    PeriodJobRival,
++    PeriodGated,
++    PeriodGatedRival,
++    PeriodHomeRival,
++    PeriodValueRival,
++    PeriodIncomplete,
++    PeriodStale,
++    PeriodUnrelated,
+     EvidenceRival,
+     EvidenceStale,
++}
++
++impl OpeningProbe {
++    fn gated(self) -> bool {
++        matches!(self, Self::PeriodGated | Self::PeriodGatedRival | Self::PeriodHomeRival
++            | Self::PeriodValueRival | Self::PeriodIncomplete | Self::PeriodStale | Self::PeriodUnrelated)
++    }
++
++    fn opener(self) -> Self {
++        match self {
++            Self::PeriodJobRival | Self::PeriodGatedRival => Self::AssistantSpanRival,
++            Self::PeriodJob => Self::AssistantSpan,
++            policy if policy.gated() => Self::AssistantSpan,
++            other => other,
++        }
++    }
++}
++
++#[derive(Default, serde::Serialize)]
++struct PeriodEvidence {
++    evaluation_phase: &'static str,
++    status: &'static str,
++    opener_index: Option<usize>,
++    endpoint_source: Option<usize>,
++    home_source: Option<usize>,
++    period_source: Option<usize>,
++    period_index: Option<usize>,
++    expected_home_token: Option<u32>,
++    expected_token: Option<u32>,
++    offered_home_source: Option<usize>,
++    offered_home_token: Option<u32>,
++    offered_source: Option<usize>,
++    offered_token: Option<u32>,
++    period_incoming_cursor: Option<usize>,
++    offered_period_cursor: Option<usize>,
++    verified_through_index: Option<usize>,
++    verified_steps: usize,
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -174,6 +220,7 @@
+     pub job_open: Option<serde_json::Value>,
+     pub assistant_successor: Option<serde_json::Value>,
+     pub assistant_span: Option<serde_json::Value>,
++    pub period_evidence: Option<serde_json::Value>,
+     pub job_evidence: Option<serde_json::Value>,
+     pub opening_reads: Vec<serde_json::Value>,
+ }
+@@ -243,6 +290,100 @@
+ }
+ 
+ impl Asked {
++    // Pre-retry accounting consumes the frozen, emitted prefix through the first
++    // home period. The remaining suffix, question category and gold never enter this check.
++    fn check_home_period(&self, trace: &CursorTrace, at: &Place, reply: &[u32], mode: OpeningProbe) -> PeriodEvidence {
++        let mut receipt = PeriodEvidence { evaluation_phase: "before_retry", ..Default::default() };
++        receipt.status = self.period_status(trace, at, reply, mode, &mut receipt).unwrap_or("source_unverified");
++        receipt
++    }
++
++    fn period_status(&self, trace: &CursorTrace, at: &Place, reply: &[u32], mode: OpeningProbe,
++        receipt: &mut PeriodEvidence) -> Option<&'static str> {
++        let CursorArm::Combined(job) = trace.arm else { return None };
++        let prompt = at.tokens;
++        let job_end = super::role_handoff::Span::job_turn_end(prompt, self.eos, job)?;
++        let job_span = super::role_handoff::Span::authenticated(prompt, job, job, job_end, self.bos, self.eos)?;
++        let (job_open_index, _) = trace.verified_open?;
++        let job_period_index = job_open_index.checked_add(1 + job_span.period.checked_sub(job)?)?;
++        let opener_index = job_period_index.checked_add(1)?;
++        let first_home = opener_index.checked_add(HOME_OPENER.len())?;
++        let (assistant_start, assistant_end) = super::assistant_next::previous_assistant(prompt, self.bos, self.eos, job)?;
++        let endpoint = assistant_start.checked_add(2)?;
++        receipt.opener_index = Some(opener_index);
++        receipt.endpoint_source = Some(endpoint);
++        let job_period = trace.steps.get(job_period_index)?;
++        if !job_period.release_armed || job_period.raw[21..] != [job_span.period as u32, PERIOD]
++            || endpoint >= assistant_end || prompt.get(assistant_start..=endpoint) != Some(&HOME_OPENER)
++        {
++            return Some("opener_unverified");
++        }
++        for (offset, (&token, action)) in HOME_OPENER.iter().zip(["released", "assistant_next", "assistant_span_endpoint"]).enumerate() {
++            let source = assistant_start + offset;
++            let index = opener_index + offset;
++            let incoming = if offset == 0 { job_span.period } else { source - 1 };
++            let matches = trace.steps.get(index).is_some_and(|step| {
++                step.action == action && step.decision.index == index && step.decision.incoming_cursor == Some(incoming)
++                    && step.decision.lookup_cursor == Some(incoming) && step.raw[21..] == [source as u32, token]
++                    && reply.get(index) == Some(&token)
++            });
++            if !matches { return Some("opener_unverified"); }
++        }
++        let location = self.locate_home_relation(prompt);
++        let home = location.candidate.filter(|_| location.candidate_count == 1)?;
++        let [user_start, user_end] = location.current_user?;
++        if !(user_start..user_end).contains(&home.value_start) || home.value_end >= user_end { return None; }
++        let width = home.value_end.checked_sub(home.value_start)?;
++        let period_index = first_home.checked_add(width)?;
++        receipt.period_index = Some(period_index);
++        receipt.home_source = Some(home.value_start);
++        receipt.period_source = Some(home.value_end);
++        receipt.expected_home_token = prompt.get(home.value_start).copied();
++        receipt.expected_token = prompt.get(home.value_end).copied();
++        let offered_home = if mode == OpeningProbe::PeriodValueRival { job } else { home.value_start };
++        let offered_period = if mode == OpeningProbe::PeriodHomeRival { job_span.period } else { home.value_end };
++        let home_read = super::job_relation::read_from(at, offered_home)?.0;
++        let period_read = super::job_relation::read_from(at, offered_period)?.0;
++        receipt.offered_home_source = home_read.source;
++        receipt.offered_home_token = Some(home_read.token);
++        receipt.offered_source = period_read.source;
++        receipt.offered_token = Some(period_read.token);
++        if receipt.expected_token != Some(PERIOD) { return None; }
++
++        let end = if mode == OpeningProbe::PeriodIncomplete { period_index } else { period_index + 1 };
++        let prefix = &trace.steps[..end.min(trace.steps.len())];
++        let Some(span) = trace.home_span.as_ref() else { return Some("incomplete_copy") };
++        for offset in 0..=width {
++            let index = first_home + offset;
++            let source = home.value_start + offset;
++            let Some(step) = prefix.get(index) else { return Some("incomplete_copy") };
++            let token = *prompt.get(source)?;
++            let incoming = if offset == 0 { endpoint } else { source - 1 };
++            let mut offered_cursor = step.decision.incoming_cursor;
++            if index == period_index {
++                receipt.period_incoming_cursor = offered_cursor;
++                if mode == OpeningProbe::PeriodStale { offered_cursor = incoming.checked_sub(1); }
++                receipt.offered_period_cursor = offered_cursor;
++            }
++            if offered_cursor != Some(incoming) || step.decision.lookup_cursor != Some(incoming) {
++                return Some("cursor_mismatch");
++            }
++            if step.decision.index != index || reply.get(index) != Some(&token)
++                || step.raw[21..] != [source as u32, token] || !span.confirms_copy(offset, index, source, token)
++            {
++                return Some("incomplete_copy");
++            }
++            receipt.verified_steps += 1;
++            receipt.verified_through_index = Some(index);
++        }
++        if Some(home_read.token) != receipt.expected_home_token || period_read.token != PERIOD {
++            return None;
++        }
++        Some(if home_read.source != receipt.home_source { "wrong_value_address" }
++            else if period_read.source != receipt.period_source { "wrong_period_address" }
++            else { "accepted" })
++    }
++
+     pub fn persistent_cursor_diagnostic(
+         &self,
+         ladder: &Ladder,
+@@ -932,7 +1073,7 @@
+             if let Some(PassEvidence::DirectRetry(_, _, _, mode, probe)) = evidence {
+                 if !empty_read {
+                     trace.job_open_rival = mode;
+-                    trace.opening_probe = probe;
++                    trace.opening_probe = probe.opener();
+                 }
+             }
+             if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival, ..))) =
+@@ -1002,6 +1143,18 @@
+                 )
+             });
+             let mut job_evidence = None;
++            let first_probe = match evidence {
++                Some(PassEvidence::DirectRetry(_, _, _, _, probe)) if !empty_read => probe,
++                _ => OpeningProbe::Off,
++            };
++            let period_guard = if first_probe.gated() && trace.verified_open.is_some() {
++                Some(self.check_home_period(&trace, &at, &reply, first_probe))
++            } else { None };
++            let account_probe = if matches!(first_probe, OpeningProbe::PeriodJob | OpeningProbe::PeriodJobRival)
++                || period_guard.as_ref().is_some_and(|guard| guard.status == "accepted")
++            {
++                if first_probe == OpeningProbe::PeriodUnrelated { first_probe } else { OpeningProbe::Evidence }
++            } else { trace.opening_probe };
+             let direct_retry_evidence = match evidence {
+                 Some(PassEvidence::DirectRetry(evidence_policy, ..)) => {
+                     Some(trace.retry.finish_direct_retry_evidence(
+@@ -1017,11 +1170,18 @@
+                         self.bos,
+                         self.eos,
+                         self.context,
+-                        trace.opening_probe, trace.verified_open, &mut job_evidence,
++                        account_probe, trace.verified_open, &mut job_evidence,
+                     ))
+                 }
+                 _ => None,
+             };
++            let period_evidence = period_guard.map(|guard| {
++                let mut receipt = serde_json::json!(guard);
++                receipt["resolved_ordinals"] = job_evidence.as_ref()
++                    .map_or_else(|| serde_json::json!([]), |job| job["resolved_ordinals"].clone());
++                receipt["outstanding_ordinals"] = serde_json::json!(trace.retry.unresolved_event_ordinals());
++                receipt
++            });
+             let retry = match policy {
+                 RetryPolicy::Blanket => missed,
+                 RetryPolicy::Selective => trace.retry.unresolved,
+@@ -1087,6 +1247,7 @@
+                 job_evidence,
+                 assistant_successor: trace.assistant_successor,
+                 assistant_span: trace.assistant_span,
++                period_evidence,
+                 opening_reads: trace.opening_reads,
+                 assistant_next: trace.assistant_next,
+             });
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -377,6 +377,9 @@
+         }
+         if let Some(event) = pass.assistant_span {
+             value["assistant_span"] = event;
++        }
++        if let Some(event) = pass.period_evidence {
++            value["period_evidence"] = event;
+         }
+         if let Some(event) = pass.job_evidence {
+             value["job_evidence"] = event;
+@@ -527,6 +530,15 @@
+         );
+     }
+     let (probe, base_mode) = match args[2].as_str() {
++        "period-job" => (OpeningProbe::PeriodJob, "pending-job-open-seed"),
++        "period-job-rival" => (OpeningProbe::PeriodJobRival, "pending-job-open-seed"),
++        "period-gated" => (OpeningProbe::PeriodGated, "pending-job-open-seed"),
++        "period-gated-rival" => (OpeningProbe::PeriodGatedRival, "pending-job-open-seed"),
++        "period-gated-home-rival" => (OpeningProbe::PeriodHomeRival, "pending-job-open-seed"),
++        "period-gated-value-rival" => (OpeningProbe::PeriodValueRival, "pending-job-open-seed"),
++        "period-gated-incomplete" => (OpeningProbe::PeriodIncomplete, "pending-job-open-seed"),
++        "period-gated-stale" => (OpeningProbe::PeriodStale, "pending-job-open-seed"),
++        "period-gated-unrelated" => (OpeningProbe::PeriodUnrelated, "pending-job-open-seed"),
+         "pending-assistant-next" => (OpeningProbe::Assistant, "pending-job-open-seed"),
+         "pending-assistant-span" => (OpeningProbe::AssistantSpan, "pending-job-open-seed"),
+         "pending-assistant-span-rival" => (OpeningProbe::AssistantSpanRival, "pending-job-open-seed"),
