@@ -1,0 +1,7 @@
+# [codex] Frozen-endpoint actor and value crossover
+
+Registered after observing the S24 TRAIN and two exposed DEV results, before running the crossed combinations. The correct and opposite artifacts both learned all eight TRAIN contrasts with their assigned sign; neither acquired a reciprocal DEV pair. These results leave name specificity confounded with value specificity.
+
+Freeze all endpoints. Cross each of the three exposed actor pairs with each of the three exposed value pairs. Include both factual assignments, both orders and both questions in every cell. Record all 72 ordinary prompts per artifact for frozen, correct and exchanged, with each generated reply through EOS or the fixed cap of 32. No optimizer, adaptation, gradient or choice using crossover results. The earlier diagonal's integer scores/masses/ranks must match the primary experiment. Look for retained all-eight binding with familiar actors and changed values, versus familiar values and changed actors. The six off-diagonal combinations are exploratory recombinations of exposed material. Record whether the expected or opposite value token appears, all underlying text and stops; a value mentioned is not a scored correct full answer.
+
+The supplementary instrument passes only the ordinary user message to the model. Absolute occurrence indices are supplied to a passive scorer after each native step. A failure of the diagonal comparators stops interpretation. This experiment diagnoses whether the learning followed the actors, the values, both, or neither. No new training or TEST access.

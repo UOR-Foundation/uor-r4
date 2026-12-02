@@ -1,0 +1,84 @@
+{
+  "verified_diagonal": 72,
+  "replies": 216,
+  "arms": [
+    {
+      "arm": "correct",
+      "trained_actors": {
+        "n": 24,
+        "positive": 24,
+        "negative": 0,
+        "reciprocal_positive": 12,
+        "reciprocal_negative": 0,
+        "complete_positive_cells": 3,
+        "complete_negative_cells": 0
+      },
+      "other_actors": {
+        "n": 48,
+        "positive": 25,
+        "negative": 23,
+        "reciprocal_positive": 1,
+        "reciprocal_negative": 0,
+        "complete_positive_cells": 0,
+        "complete_negative_cells": 0
+      },
+      "positive_opening_mass": 0,
+      "full_rank_one": 0,
+      "contains_requested_id": 4,
+      "contains_partner_id": 3,
+      "natural_eos": 72
+    },
+    {
+      "arm": "exchanged",
+      "trained_actors": {
+        "n": 24,
+        "positive": 0,
+        "negative": 24,
+        "reciprocal_positive": 0,
+        "reciprocal_negative": 12,
+        "complete_positive_cells": 0,
+        "complete_negative_cells": 3
+      },
+      "other_actors": {
+        "n": 48,
+        "positive": 24,
+        "negative": 24,
+        "reciprocal_positive": 0,
+        "reciprocal_negative": 0,
+        "complete_positive_cells": 0,
+        "complete_negative_cells": 0
+      },
+      "positive_opening_mass": 0,
+      "full_rank_one": 0,
+      "contains_requested_id": 3,
+      "contains_partner_id": 0,
+      "natural_eos": 72
+    },
+    {
+      "arm": "frozen",
+      "trained_actors": {
+        "n": 24,
+        "positive": 13,
+        "negative": 11,
+        "reciprocal_positive": 1,
+        "reciprocal_negative": 0,
+        "complete_positive_cells": 0,
+        "complete_negative_cells": 0
+      },
+      "other_actors": {
+        "n": 48,
+        "positive": 24,
+        "negative": 24,
+        "reciprocal_positive": 0,
+        "reciprocal_negative": 0,
+        "complete_positive_cells": 0,
+        "complete_negative_cells": 0
+      },
+      "positive_opening_mass": 0,
+      "full_rank_one": 0,
+      "contains_requested_id": 3,
+      "contains_partner_id": 2,
+      "natural_eos": 72
+    }
+  ]
+}
