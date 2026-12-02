@@ -76,7 +76,7 @@ fn s21b_real_frozen_s20_gradient_matches_full_optimizer() -> Result<(), Box<dyn 
         20,
         16,
         step_seed,
-    );
+    )?;
     let full_read = full.kv.as_ref().ok_or("missing reference reader")?;
     let scoped_read = scoped.kv.as_mut().ok_or("missing scoped reader")?;
     assert_ne!(scoped_read.wq, source.wq);

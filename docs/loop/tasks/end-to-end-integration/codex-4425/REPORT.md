@@ -14,7 +14,7 @@
 
 ## Checks run at the head
 
-[codex] The D84 Apple M1 test loads the pinned original tokenizer and checkpoint, compares the entire S20 receipt, calls the actual canonical and scoped optimizers directly, and checks all intervened weights and moments. Reproduce with `S21B_FROZEN_INPUTS=/path/to/pinned-inputs cargo test --release --locked --offline --manifest-path docs/loop/tasks/end-to-end-integration/ncq-001s/s20/Cargo.toml s21b_real_frozen_s20_gradient_matches_full_optimizer -- --ignored --nocapture`. The native-space contract passed. The original S21/S21b grading receipts and original inputs were preserved.
+[codex] The D84 Apple M1 test loads the pinned original tokenizer and checkpoint, compares the entire S20 receipt, calls the actual canonical and scoped optimizers directly, and checks all intervened weights and moments. Reproduce with `S21B_FROZEN_INPUTS=/path/to/pinned-inputs cargo test --release --locked --offline --manifest-path docs/loop/tasks/end-to-end-integration/ncq-001s/s20/Cargo.toml s21b_real_frozen_s20_gradient_matches_full_optimizer -- --ignored --nocapture`. The native-space contract passed. The original S21/S21b grading receipts and original inputs were preserved. The exact-head review found that missing KV or mismatched native gradient/moment buffers could panic after a partial update. The corrected API validates WQ and WK before mutation, returns a recoverable error, and the finite invalid-input regression confirms byte-identical model state and untouched query moments on failure. The real frozen-gradient receipt remained identical after the fix.
 
 ## Skills used
 
