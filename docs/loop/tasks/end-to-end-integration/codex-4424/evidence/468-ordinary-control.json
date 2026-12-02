@@ -1,0 +1,168 @@
+{
+  "schema": "ncq-s23.468-original-dev-reproduction.v1",
+  "checkpoint_sha": "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d",
+  "tokenizer_sha": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "replay_digest": "82387a4cb63fc3f2d19b8114d629ae6df0ccbc71336cedcc2b0a24b231b48966",
+  "client_replies_sha256": "a241932831e352d1b9f2c5f4dbf7f04cba85a508a0b397f2597090c3a6254246",
+  "host": "Apple M1",
+  "input_sha": "1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a",
+  "label_sha": "3b5c54771b8dc62e3c30aef2b30de28c09dfe79625f333854af046e6e354e2be",
+  "scope": "original exposed 468 development panel",
+  "started_utc": "2026-12-02T06:41:59Z",
+  "finished_utc": "2026-12-02T06:43:18Z",
+  "bins": {
+    "chat": "b7c0f0274e075f9c40340beba3356039d80b1852cf65b4f80c053d4d9c317136",
+    "evaluator": "be5d009a0a2d244973c5ef214f58f88335ef48734092301697e2adcefad07d58"
+  },
+  "replay_seconds": 34.17,
+  "ordinary_client_seconds": 44.58,
+  "replay_decode_tok_s_x1000": 1522907,
+  "replies_and_stops_equal_to_replay_and_468_archive": true,
+  "arms": {
+    "active": {
+      "complete": 233,
+      "eos": 256,
+      "pairs_both_complete_distinct": 105,
+      "rows": 256,
+      "value_in_reply": 233
+    },
+    "no_memory": {
+      "complete": 0,
+      "eos": 64,
+      "pairs_both_complete_distinct": 0,
+      "rows": 256,
+      "value_in_reply": 0
+    },
+    "role_swapped": {
+      "complete": 22,
+      "eos": 256,
+      "pairs_both_complete_distinct": 0,
+      "rows": 256,
+      "value_in_reply": 22
+    }
+  },
+  "pair_group": [
+    {
+      "class": "both right",
+      "pairs": 105
+    },
+    {
+      "class": "different, one right",
+      "pairs": 1
+    },
+    {
+      "class": "same reply, one right",
+      "pairs": 22
+    }
+  ],
+  "wording": [
+    {
+      "q": "Remind me where I currently live.",
+      "form": "imperative",
+      "n": 24,
+      "asked": 22,
+      "other": 2,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "What is my current job?",
+      "form": "question",
+      "n": 24,
+      "asked": 24,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "Where do I currently live?",
+      "form": "question",
+      "n": 24,
+      "asked": 24,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "Which job do I have now?",
+      "form": "question",
+      "n": 24,
+      "asked": 24,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "Remind me of my current job.",
+      "form": "imperative",
+      "n": 20,
+      "asked": 20,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "Tell me my current job.",
+      "form": "imperative",
+      "n": 20,
+      "asked": 20,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "Tell me where I live now.",
+      "form": "imperative",
+      "n": 20,
+      "asked": 20,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "What is my current residence?",
+      "form": "question",
+      "n": 20,
+      "asked": 0,
+      "other": 20,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "What is my job now?",
+      "form": "question",
+      "n": 20,
+      "asked": 20,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "What job do I currently have?",
+      "form": "question",
+      "n": 20,
+      "asked": 19,
+      "other": 0,
+      "ack": 0,
+      "neither": 1
+    },
+    {
+      "q": "Where do I live now?",
+      "form": "question",
+      "n": 20,
+      "asked": 20,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    },
+    {
+      "q": "Where is my current home?",
+      "form": "question",
+      "n": 20,
+      "asked": 20,
+      "other": 0,
+      "ack": 0,
+      "neither": 0
+    }
+  ]
+}
