@@ -1,0 +1,96 @@
+{
+  "dev": {
+    "counts": {
+      "capture_vetoes": 92,
+      "correct_all_three": 22,
+      "correct_both_writers": 40,
+      "correct_query": 69,
+      "correct_writer1": 56,
+      "correct_writer2": 52,
+      "formatted": 48,
+      "query_captures": 69,
+      "source_captures": 201,
+      "source_commits": 160
+    },
+    "questions": 128,
+    "sha256": "cec1d8dd9f57e8f9ed13232be3904f76001f63ed4cfd718eb52a2874d3c39627",
+    "wording": {
+      "0": {
+        "commits": 44,
+        "formatted": 15,
+        "query_captures": 18,
+        "questions": 32,
+        "source_captures": 50
+      },
+      "1": {
+        "commits": 44,
+        "formatted": 14,
+        "query_captures": 20,
+        "questions": 32,
+        "source_captures": 55
+      },
+      "2": {
+        "commits": 36,
+        "formatted": 11,
+        "query_captures": 16,
+        "questions": 32,
+        "source_captures": 46
+      },
+      "3": {
+        "commits": 36,
+        "formatted": 8,
+        "query_captures": 15,
+        "questions": 32,
+        "source_captures": 50
+      }
+    }
+  },
+  "fresh": {
+    "counts": {
+      "capture_vetoes": 36,
+      "correct_all_three": 0,
+      "correct_both_writers": 0,
+      "correct_query": 0,
+      "correct_writer1": 0,
+      "correct_writer2": 0,
+      "formatted": 2,
+      "query_captures": 52,
+      "source_captures": 8,
+      "source_commits": 4
+    },
+    "questions": 256,
+    "sha256": "16822377fa68341efe1a7fda2adfdabe53007329c1ea2cdc69b6697ca8422770",
+    "wording": {
+      "0": {
+        "commits": 0,
+        "formatted": 0,
+        "query_captures": 4,
+        "questions": 64,
+        "source_captures": 0
+      },
+      "1": {
+        "commits": 4,
+        "formatted": 2,
+        "query_captures": 40,
+        "questions": 64,
+        "source_captures": 8
+      },
+      "2": {
+        "commits": 0,
+        "formatted": 0,
+        "query_captures": 0,
+        "questions": 64,
+        "source_captures": 0
+      },
+      "3": {
+        "commits": 0,
+        "formatted": 0,
+        "query_captures": 8,
+        "questions": 64,
+        "source_captures": 0
+      }
+    }
+  },
+  "original_S21_TEST_unopened": true,
+  "posthoc_no_retraining": true
+}
