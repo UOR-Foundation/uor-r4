@@ -50,6 +50,7 @@ flowchart LR
 
 ## B
 
+**Backend line.** The current product path: a dense ternary core trained on the reasoning corpus, read out with an int8 dot product, then exported and served. It is not the M1 discrete model. See the [research journal](../research/JOURNAL.md).
 **Bar.** A pass line that is fixed before a run, so the result cannot be bent to fit afterwards. Bars are never narrower than the measured noise. See [the rules](../rules/README.md).
 
 **BPB (bits per byte).** A score of how well a model predicts text: the average number of bits it needs for each byte. Lower is better. The older milestone bars use it (M4 asks for 0.90 or less). The current discrete model has no probabilities, so it cannot produce BPB, and on 19 October the owner replaced M1's BPB bar with a top-1 comparison. See [rank-margin](../mechanisms/rank-margin.md) and [charter](../../CHARTER.md), section 4.8.
@@ -79,6 +80,7 @@ flowchart LR
 <a id="d11"></a>**D11.** The serving contract: the finished model runs with whole numbers only. It has five rules covering arithmetic, access, architecture and evidence. No floating point, transcendental arithmetic, dense matrix multiplication or transformer backbone is allowed; D80 and D81 (28 Oct 2026) permit the hardware integer multiply and divide. See [serving and export](../model/serving-and-export.md).
 
 **D19 object store.** A store that keeps bytes exactly, in a tree of fingerprinted pieces, so repeats are stored once and any range can be checked. It is built and tested (20 integration tests pass in the delivery record, 60 after later work). Joining it to the selected model is in progress; M3 is not qualified. See [object store](../mechanisms/object-store.md).
+**Degradation.** The measured rise in bits after about 4,096 training steps under both the dense ternary and the sheet cores, while top-1 keeps improving: the head sharpens while the tail spreads. The cause is open in the record ([handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md)).
 
 <a id="d22"></a>**D22.** The owner's rule that a negative result closes one tested configuration, never a mechanism. Stopping a mechanism needs the owner. This is why no mechanism has a "retired" status. See [the rules](../rules/README.md) and [decision map](../rules/decision-map.md).
 
@@ -125,6 +127,7 @@ flowchart LR
 <a id="hamilton-gate"></a>**Hamilton gate.** A gate for a feed-forward layer that turns the gate signal into a rotation in four dimensions and rotates the value by it, so no sigmoid is needed. A rotation keeps a vector's length, so the gate steers a signal rather than switching it off. It is ACTIVE and trained in the discrete M1 composition and on the FBS trunk. See [Hamilton gate](../mechanisms/hamilton-gate.md).
 
 **Hamming distance.** The number of positions at which two bit strings differ. It costs one XOR and one bit count. The model uses it as a tie-break inside its reads. See [VSA and Hamming distance](../geometry/vsa-and-hamming.md).
+**Head and tail.** The two terms of the two-term objective: the head term ranks the admitted candidates (the rank-margin hinge), and the tail term ranks everything else ([record](../labs/one-model-end-to-end/BLOCKERS-2026-11-27.md)).
 
 **Hamming read.** A look-back that compares 64-bit sign codes with XOR and a bit count, used by the copy heads and type heads (claude-146). The recall probe scored 0.98 to 0.99 at three seeds. Its integer kernel matches an f64 reference (claude-189); it is not yet in the served session. See [Hamming distance](../geometry/vsa-and-hamming.md) and [pipeline map](../model/pipeline-map.md).
 
@@ -140,6 +143,7 @@ flowchart LR
 
 **Instrument.** A measuring tool, such as a test panel or a checker. If an instrument is faulty, that is a fix, not a negative result about the mechanism. See [what the project knows](../research/findings.md).
 
+**int8 dot readout.** The serving readout that scores a candidate with an int8 dot product and per-row scales (`dp4a`), rather than an L1 distance. Independent per-side scaling cannot survive a distance, which is why the readout is a dot ([handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md)).
 **Integer serving.** Running the finished model with whole numbers only: adds, shifts, comparisons and table look-ups, and since D80 and D81 the integer multiply and divide. This is [D11](#d11). Serving audits are green on 44 native symbol ranges and 7 of 7 WebAssembly functions, with the allowed integer multiplies and divides counted since claude-175 and used since claude-177 (**measurement**). The discrete M1 pair and the separate FBS trunk have been served this way. See [serving and export](../model/serving-and-export.md).
 
 ## K
@@ -227,6 +231,8 @@ There is no "retired" status, by [D22](#d22). Source: [mechanism board](../mecha
 **Read.** The step in which the model looks back at earlier text to decide what matters for the next token: the project's bounded replacement for attention. There are three: [Route](#route-read), [Flock](#flock-read) and [Relation](#relation-read).
 
 **Reach.** For one test position, whether the right next token is among the candidates the model opens at all; counted over the 14,287 positions of the DEV panel. A model cannot guess a token it never opens, so a low reach caps the top-1 score, but a high reach alone is not skill (variant R of K16 reached 12,000 positions by opening almost the whole vocabulary).
+**Reasoning corpus.** The 940,832,464-token corpus whose assistant turns keep the donor's reasoning before the answer: 433,402 rows, 95% of the donor's generated tokens kept. The answers-only variant keeps 31% ([handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md)).
+**Rivals.** The candidates the rank-margin loss compares against the right token. The count is a budget (8, 64 and 256 appear in the record); a small cap was once mistaken for a property of the mechanism ([record](../labs/one-model-end-to-end/BLOCKERS-2026-11-27.md)).
 
 **READY.** A mechanism status. See [mechanism status](#mechanism-status).
 
@@ -243,6 +249,7 @@ There is no "retired" status, by [D22](#d22). Source: [mechanism board](../mecha
 ## S
 
 **Seed.** The starting number of a random draw. A decisive run uses at least two seeds, so a result is not one lucky draw. See [the rules](../rules/README.md).
+**Sheet core.** The 86k-parameter sheet mixer that the backend line replaced: the dense ternary core measures 5.4984 bits against its 5.6238 at matched rivals and steps ([handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md)).
 
 **SiLU.** A smooth squashing curve used as an activation in the older decimal stack. It is built from a sigmoid, so it falls under the ban on squashing functions.
 
@@ -257,8 +264,10 @@ There is no "retired" status, by [D22](#d22). Source: [mechanism board](../mecha
 <a id="t2"></a>**T2.** A table built from the training text. It looks up the last word and returns the next word seen most often after it. It gets 6,300 of the 14,287 DEV first guesses right, and it is one of the two count tables a trained model must beat (**measurement**). See [host diagnostics](../../archive/labs/host-diagnostics-2026-10-17/README.md).
 
 **Ternary.** Used in two ways here. A ternary weight or gate takes one of three values: −1, 0 or +1. A ternary tree has three branches per node. The ternary-weight mechanism is READY, while its dense form remains barred because every weight is touched for every word; a lawful successor remains open. See [ternary and XOR](../mechanisms/ternary-xor.md).
+**Ternary core.** The backend line's dense feed-forward block: ternary weights (−1, 0, +1) trained as a dense MLP, 37.9 M of the model's 44.2 M parameters ([handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md)).
 
 **Token.** One numbered piece of text, a word or part of a word. The model never sees letters. See [tokenizer](../mechanisms/tokenizer.md).
+**Top-1.** The fraction of positions where the model's first choice is the right next token. The backend line reports dense top-1 separately from bits ([handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md)).
 
 **Tokenizer.** The component that cuts text into tokens and turns tokens back into text. The pinned one has 4,096 pieces (identity `d36d3e87`). See [tokenizer](../mechanisms/tokenizer.md).
 
