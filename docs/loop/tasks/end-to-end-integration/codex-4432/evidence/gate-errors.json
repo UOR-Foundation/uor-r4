@@ -1,0 +1,146 @@
+[
+  {
+    "role": 0,
+    "source_form": 0,
+    "opportunities": 128,
+    "causes": [
+      {
+        "cause": "available",
+        "count": 48
+      },
+      {
+        "cause": "capture_missed",
+        "count": 48
+      },
+      {
+        "cause": "protection_veto",
+        "count": 32
+      }
+    ],
+    "later_trigger_offsets": []
+  },
+  {
+    "role": 0,
+    "source_form": 1,
+    "opportunities": 128,
+    "causes": [
+      {
+        "cause": "capture_missed",
+        "count": 40
+      },
+      {
+        "cause": "later_overwrite",
+        "count": 88
+      }
+    ],
+    "later_trigger_offsets": [
+      {
+        "tokens_after_capture": 1,
+        "count": 88
+      }
+    ]
+  },
+  {
+    "role": 1,
+    "source_form": 0,
+    "opportunities": 128,
+    "causes": [
+      {
+        "cause": "available",
+        "count": 68
+      },
+      {
+        "cause": "capture_missed",
+        "count": 20
+      },
+      {
+        "cause": "protection_veto",
+        "count": 32
+      },
+      {
+        "cause": "write_not_emitted",
+        "count": 8
+      }
+    ],
+    "later_trigger_offsets": []
+  },
+  {
+    "role": 1,
+    "source_form": 1,
+    "opportunities": 128,
+    "causes": [
+      {
+        "cause": "capture_missed",
+        "count": 8
+      },
+      {
+        "cause": "later_overwrite",
+        "count": 120
+      }
+    ],
+    "later_trigger_offsets": [
+      {
+        "tokens_after_capture": 1,
+        "count": 120
+      }
+    ]
+  },
+  {
+    "role": 2,
+    "source_form": 0,
+    "opportunities": 128,
+    "causes": [
+      {
+        "cause": "available",
+        "count": 32
+      },
+      {
+        "cause": "capture_missed",
+        "count": 81
+      },
+      {
+        "cause": "later_overwrite",
+        "count": 9
+      },
+      {
+        "cause": "protection_veto",
+        "count": 6
+      }
+    ],
+    "later_trigger_offsets": [
+      {
+        "tokens_after_capture": 3,
+        "count": 9
+      }
+    ]
+  },
+  {
+    "role": 2,
+    "source_form": 1,
+    "opportunities": 128,
+    "causes": [
+      {
+        "cause": "available",
+        "count": 39
+      },
+      {
+        "cause": "capture_missed",
+        "count": 74
+      },
+      {
+        "cause": "later_overwrite",
+        "count": 9
+      },
+      {
+        "cause": "protection_veto",
+        "count": 6
+      }
+    ],
+    "later_trigger_offsets": [
+      {
+        "tokens_after_capture": 3,
+        "count": 9
+      }
+    ]
+  }
+]

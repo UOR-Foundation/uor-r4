@@ -1,0 +1,26 @@
+{
+  "candidates": [
+    {
+      "contexts": 64,
+      "gain": 4096,
+      "reciprocal_full": 6,
+      "reciprocal_pair": 11
+    },
+    {
+      "contexts": 64,
+      "gain": 16384,
+      "reciprocal_full": 11,
+      "reciprocal_pair": 14
+    },
+    {
+      "contexts": 64,
+      "gain": 65536,
+      "reciprocal_full": 12,
+      "reciprocal_pair": 14
+    }
+  ],
+  "dev_rows": 128,
+  "gain": 65536,
+  "sha256": "96c3892cbf03097c2d2b47736247d3f843c75f1b968074dbfca5501f6fcb6b7c",
+  "train_rows": 384
+}
