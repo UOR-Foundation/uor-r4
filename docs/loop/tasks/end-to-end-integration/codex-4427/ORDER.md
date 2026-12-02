@@ -1,5 +1,9 @@
 # [codex] Carry ordinary conversation into the native-model handoff
 
+Lab: codex. Item: [end-to-end-integration](../../../../roadmap/items/end-to-end-integration.md) (#4064).
+Base: `779cafc77`.
+
+
 December 2, 2026. References #4064. Casey authorized the next integrated-model step. Codex owns the reference comparison and its handoff. Claude owns the separate blind decision in #4404. Kimi retains the PM seat.
 
 ## Scope and first check
