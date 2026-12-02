@@ -338,4 +338,33 @@ mod tests {
         assert_eq!(c.gold_key_grad, [0; KV_KEY_DIM]);
         assert_eq!(c.rival_key_grad, [0; KV_KEY_DIM]);
     }
+
+    #[test]
+    fn reciprocal_hinges_use_the_other_fact_even_when_a_distractor_scores_higher() {
+        let (mut mem, mut question_a) = fixture();
+        mem.keys[0][0] = 1 << 14;
+        mem.keys[1][0] = -(1 << 14);
+        question_a.q_out.fill(0);
+        question_a.q_out[0] = 1 << 14;
+        let mut question_b = question_a.clone();
+        question_b.q_out[0] = 1 << 12;
+
+        // The actual integer margins are +2048 and -512. Their positive sum
+        // must not cancel the hinge on the question that selects the wrong fact.
+        let pair = [0, 1];
+        let correct_a = source_credit(&mem, &question_a, 0, &pair).unwrap();
+        let correct_b = source_credit(&mem, &question_b, 1, &pair).unwrap();
+        assert_eq!((correct_a.rival_entry, correct_b.rival_entry), (1, 0));
+        assert_eq!((correct_a.loss, correct_b.loss), (0, 1536));
+        assert_eq!(correct_a.query_grad, [0; KV_KEY_DIM]);
+        assert!(correct_b.query_grad[0] > 0);
+
+        let exchanged_a = source_credit(&mem, &question_a, 1, &pair).unwrap();
+        let exchanged_b = source_credit(&mem, &question_b, 0, &pair).unwrap();
+        assert_eq!((exchanged_a.loss, exchanged_b.loss), (3072, 512));
+        assert_eq!(exchanged_b.query_grad[0], -correct_b.query_grad[0]);
+        let all_sources = source_credit(&mem, &question_a, 0, &[0, 1, 2, 3]).unwrap();
+        assert_eq!(all_sources.rival_entry, 3);
+        assert!(all_sources.loss > correct_a.loss);
+    }
 }
