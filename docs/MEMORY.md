@@ -5,6 +5,8 @@ mission, the hard rules, what has already been measured and where it fell short,
 unit must therefore be. It summarizes and never overrides [CHARTER.md](../CHARTER.md); where they
 disagree, the charter wins. Update it when a decision or a measured result changes the picture.
 
+**Current integration handoff (December 2, 2026).** Start from the [native conversation reference, candidate and decision in PLAN](../PLAN.md#native-conversation-handoff). Sections 4–10 below preserve earlier architecture and research history. Use the [ordinary-client transcripts and checkpoint-specific results](loop/tasks/end-to-end-integration/codex-4427/REPORT.md) when comparing the D94 model.
+
 ---
 
 ## 1. What the project is
@@ -35,10 +37,7 @@ not the constraint: a full 16,384-step recipe is ~45 min here, and a 1B-token ep
 ## 3. Where the milestones stand
 
 M1 closed 30 Oct (a saved D11 model passes bars a–f) — **but 62.5 % of the reference replies are
-verbatim TRAIN replies, so M1 is not chat.** M2 (grounded reply from exact memory) is blocked on the
-owner for a bar number. M3 paused. M4–M8 not started. Pre-alpha: **no model holds a useful
-conversation.** `STATE.md`/`HANDOFF.md` are rendered and can lag the code; the roadmap items and
-notebooks are the live record.
+verbatim TRAIN replies, so M1 is not chat.** M2 is open. Its [registered bars](roadmap/items/m2-train-grounded-replies.md) require at least 256/512 complete saved replies and 52/128 complete, distinct fresh pairs on the same native student. The [468](loop/tasks/end-to-end-integration/claude-469/REPORT.md) and [471](https://github.com/UOR-Foundation/uor-r4/pull/4404) blind reads missed the paired bar on separate draws. The project remains pre-alpha, with one of eight milestones complete.
 
 ## 4. The architecture, as it actually runs today
 
