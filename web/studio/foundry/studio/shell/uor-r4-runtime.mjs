@@ -114,9 +114,78 @@ const NATIVE_BUTTERFLY_V4_MODEL = Object.freeze({
     'Native UOR-R4 integer model, no transformer (Butterfly V4, D=1024, 6 layers, trained 30 Nov in unit claude-454). Gives short stock replies that usually end by themselves; it answered 0 of 256 questions about facts told earlier in the chat. It reads the whole conversation, its own earlier replies included.',
 });
 
+// Catalog-listed Butterfly V4 models (unit `claude-472`). A `models.json` entry with
+// `format: 'UORBFY04'` is served by the same worker and engine as `c0` when it names the pins the
+// engine binds (`artifact_sha256`, `tokenizer_sha256`), the byte size, and the two file names
+// (`artifact_file`, `tokenizer_file`). Its files are read from the Butterfly mirror
+// (`butterflyV4Source`) or, where the entry gives both, from `artifact_url` and `tokenizer_url`
+// behind the off-origin consent. Its id starts with `butterfly-v4-`, so the chat route knows the
+// engine from the name alone. An entry that lacks any of these is refused with the field it lacks.
+const BUTTERFLY_V4_FORMAT = 'UORBFY04';
+const BUTTERFLY_V4_ID = /^butterfly-v4-[a-z0-9][a-z0-9._-]{0,47}$/;
+// The engine's own limits (`crates/uor-r4-integer/src/butterfly_v4_chat.rs`).
+const BUTTERFLY_V4_MAX_ARTIFACT_BYTES = 128 * 1024 * 1024;
+const BUTTERFLY_V4_MAX_REPLY = 1024;
+const SHA256_HEX = /^[0-9a-f]{64}$/;
+const PLAIN_FILE_NAME = /^[A-Za-z0-9][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+)*$/;
+
+function isHttpUrl(raw) {
+  if (typeof raw !== 'string' || !raw) return false;
+  try {
+    return ['http:', 'https:'].includes(new URL(raw, globalThis.location?.href || 'http://127.0.0.1/').protocol);
+  } catch {
+    return false;
+  }
+}
+
+// `{ entry }` for a servable catalog entry, `{ error }` naming what it lacks otherwise.
+function butterflyV4CatalogEntry(raw) {
+  const id = raw?.id;
+  const lacks = [];
+  if (typeof id !== 'string' || !BUTTERFLY_V4_ID.test(id) || id === NATIVE_BUTTERFLY_V4_MODEL.id) lacks.push('id');
+  for (const f of ['artifact_sha256', 'tokenizer_sha256']) {
+    if (typeof raw?.[f] !== 'string' || !SHA256_HEX.test(raw[f])) lacks.push(f);
+  }
+  if (!Number.isSafeInteger(raw?.size_bytes) || raw.size_bytes <= 0 || raw.size_bytes > BUTTERFLY_V4_MAX_ARTIFACT_BYTES) {
+    lacks.push('size_bytes');
+  }
+  for (const f of ['artifact_file', 'tokenizer_file']) {
+    if (typeof raw?.[f] !== 'string' || raw[f].length > 128 || !PLAIN_FILE_NAME.test(raw[f])) lacks.push(f);
+  }
+  const urlsGiven = raw?.artifact_url != null || raw?.tokenizer_url != null;
+  if (urlsGiven && !(isHttpUrl(raw.artifact_url) && isHttpUrl(raw.tokenizer_url))) lacks.push('artifact_url and tokenizer_url');
+  const limit = raw?.reply_limit ?? 48;
+  if (!Number.isInteger(limit) || limit < 1 || limit > BUTTERFLY_V4_MAX_REPLY) lacks.push('reply_limit');
+  if (lacks.length) {
+    return {
+      error: `UOR-R4 catalog entry ${JSON.stringify(id ?? null)} (${BUTTERFLY_V4_FORMAT}) cannot be served: missing or invalid ${lacks.join(', ')}`,
+    };
+  }
+  return {
+    entry: Object.freeze({
+      id,
+      kind: 'butterfly-v4',
+      primary: false,
+      label: typeof raw.label === 'string' && raw.label.trim() ? raw.label : `UOR-R4 ${id}`,
+      format: BUTTERFLY_V4_FORMAT,
+      artifact_schema: 'uor-r4.butterfly-v4-chat/1',
+      artifact_file: raw.artifact_file,
+      tokenizer_file: raw.tokenizer_file,
+      ...(urlsGiven ? { artifact_url: raw.artifact_url, tokenizer_url: raw.tokenizer_url } : {}),
+      artifact_sha256: raw.artifact_sha256,
+      tokenizer_sha256: raw.tokenizer_sha256,
+      size_bytes: raw.size_bytes,
+      reply_limit: limit,
+      note: typeof raw.note === 'string' ? raw.note : '',
+    }),
+  };
+}
+
 let v13Worker = null;
 let readerWorker = null;
 let butterflyV4Worker = null;
+// The Butterfly V4 entry the worker holds (built-in or catalog), while it holds one.
+let loadedButterflyV4Entry = null;
 let catalogCache = null;
 let loadedModelId = null;
 let loadedCapabilities = null;
@@ -799,8 +868,9 @@ async function generateWithReader({ prompt, messages, maxNewTokens }) {
 
 // Where the Butterfly V4 files are read from: a mirror folder on this origin or on loopback
 // (`globalThis.__UOR_BUTTERFLY_MIRROR__`, `?butterflyMirror=`, or localStorage
-// `uor.butterfly.mirror`) holding the two files under their `*_file` names. The files are on no
-// public host, so with no mirror there is no source and the entry is not listed.
+// `uor.butterfly.mirror`) holding the two files under their `*_file` names, else the entry's
+// `artifact_url` and `tokenizer_url` where it gives both (catalog entries only; `c0`'s files are on
+// no public host). `null` where neither exists; the entry is then not listed.
 function butterflyV4Source(entry = NATIVE_BUTTERFLY_V4_MODEL) {
   let mirror = '';
   try {
@@ -811,7 +881,12 @@ function butterflyV4Source(entry = NATIVE_BUTTERFLY_V4_MODEL) {
       '';
     mirror = sanitizeMirrorBase(raw);
   } catch {}
-  if (!mirror) return null;
+  if (!mirror) {
+    if (entry.artifact_url && entry.tokenizer_url) {
+      return { mirrorBaseUrl: '', artifactUrl: entry.artifact_url, tokenizerUrl: entry.tokenizer_url };
+    }
+    return null;
+  }
   const base = mirror.endsWith('/') ? mirror : `${mirror}/`;
   return {
     mirrorBaseUrl: base,
@@ -851,11 +926,12 @@ function stopButterflyV4Worker(w, reason) {
   w.terminate();
   if (butterflyV4Worker !== w) return;
   butterflyV4Worker = null;
-  if (loadedModelId === NATIVE_BUTTERFLY_V4_MODEL.id) {
+  if (loadedButterflyV4Entry && loadedModelId === loadedButterflyV4Entry.id) {
     loadedModelId = null;
     loadedCapabilities = null;
     loadedHydrationProvenance = null;
   }
+  loadedButterflyV4Entry = null;
 }
 
 function releaseButterflyV4Worker() {
@@ -881,15 +957,25 @@ async function fetchButterflyV4Bytes(url, { signal, size } = {}) {
   return bytes;
 }
 
-async function loadButterflyV4Entry(entry, { signal } = {}) {
+async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = false } = {}) {
   const fullModelId = toFullModelId(entry.id);
   const source = butterflyV4Source(entry);
   if (!source) {
-    throw new Error(`${fullModelId} has no source: its files are on no public host and no local mirror is set (?butterflyMirror=)`);
+    throw new Error(`${fullModelId} has no source: its entry names no public address and no local mirror is set (?butterflyMirror=)`);
   }
+  // A catalog entry's public addresses are read only with the user's consent, as the reader's are.
+  const { isLocalSource, offOriginUrls } = await assertOffOriginHydrationAllowed({
+    urls: [source.artifactUrl, source.tokenizerUrl],
+    modelId: fullModelId,
+    containerSha256: entry.artifact_sha256,
+    sizeBytes: entry.size_bytes,
+    mirrorBaseUrl: source.mirrorBaseUrl,
+    allowOffOriginHydration,
+  });
   loadedModelId = null;
   loadedCapabilities = null;
   loadedHydrationProvenance = null;
+  loadedButterflyV4Entry = null;
   const progress = { modelId: fullModelId, packsTotal: 1, piecesTotal: 1, bytesTotal: entry.size_bytes, cacheBackend: 'network', recoveredPieces: [], error: null };
   notifyProgress({ ...progress, phase: 'hydrating', percent: 0, packsDone: 0, piecesDone: 0, bytesLoaded: 0, cached: false });
   try {
@@ -922,14 +1008,22 @@ async function loadButterflyV4Entry(entry, { signal } = {}) {
       tokenizer_sha256: entry.tokenizer_sha256,
       reply_limit: entry.reply_limit,
     };
+    loadedButterflyV4Entry = entry;
+    if (!isLocalSource && allowOffOriginHydration) {
+      for (const u of offOriginUrls) {
+        if (!hasOffOriginConsent(u, fullModelId)) {
+          setOffOriginConsent(u, true, { modelId: fullModelId, containerSha256: entry.artifact_sha256, sizeBytes: entry.size_bytes });
+        }
+      }
+    }
     loadedHydrationProvenance = {
       modelId: fullModelId,
       manifestUrl: source.artifactUrl,
       stitchManifestUrl: null,
-      mirrorBaseUrl: source.mirrorBaseUrl,
+      mirrorBaseUrl: source.mirrorBaseUrl || null,
       sourceOrigin: new URL(source.artifactUrl, globalThis.location?.href || 'http://127.0.0.1/').origin,
-      sameOriginOrLoopback: true,
-      offOriginConsentGranted: null,
+      sameOriginOrLoopback: isLocalSource,
+      offOriginConsentGranted: isLocalSource ? null : offOriginUrls.every((u) => hasOffOriginConsent(u, fullModelId)),
       cacheBackend: 'network',
       reusedMount: false,
       containerSha256: entry.artifact_sha256,
@@ -953,19 +1047,21 @@ async function loadButterflyV4Entry(entry, { signal } = {}) {
     loadedModelId = null;
     loadedCapabilities = null;
     loadedHydrationProvenance = null;
+    loadedButterflyV4Entry = null;
     notifyProgress({ modelId: fullModelId, phase: 'error', error: String(err?.message || err) });
     throw err;
   }
 }
 
-// One reply. The whole conversation goes in, the model's own earlier replies included, as the
-// command line reads a messages file; the engine refuses turns that do not alternate.
+// One reply from the loaded Butterfly V4 entry. The whole conversation goes in, the model's own
+// earlier replies included, as the command line reads a messages file.
 async function generateWithButterflyV4({ prompt, messages, maxNewTokens }) {
   const turns = (Array.isArray(messages) ? messages : [])
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
     .map((m) => ({ role: m.role, content: String(m.content ?? '') }));
   turns.push({ role: 'user', content: String(prompt ?? '') });
-  const entry = NATIVE_BUTTERFLY_V4_MODEL;
+  const entry = loadedButterflyV4Entry;
+  if (!entry) throw new Error('no UOR-R4 Butterfly V4 model is loaded');
   const cap = Math.max(1, Math.min(Number.isInteger(maxNewTokens) ? maxNewTokens : entry.reply_limit, entry.reply_limit));
   const result = await callButterflyV4Worker('generate', { messages: turns, cap }, 'generate_complete');
   return {
@@ -983,7 +1079,7 @@ async function generateWithButterflyV4({ prompt, messages, maxNewTokens }) {
   };
 }
 
-export async function getCatalog({ refresh = false } = {}) {
+async function loadCatalog({ refresh = false } = {}) {
   if (!catalogCache || refresh) {
     try {
       const resp = await fetch(new URL('./models.json', BASE), { cache: 'no-store' });
@@ -996,6 +1092,25 @@ export async function getCatalog({ refresh = false } = {}) {
       catalogCache = BUNDLED_FALLBACK_CATALOG;
     }
   }
+  return catalogCache;
+}
+
+// The Butterfly V4 entry a short id names: `null` where no Butterfly entry has that id, else
+// `{ entry }` or `{ error }`. The built-in `c0` comes first; a catalog id that appears more than
+// once, in any format, is refused rather than guessed.
+async function resolveButterflyV4(shortId) {
+  if (shortId === NATIVE_BUTTERFLY_V4_MODEL.id) return { entry: NATIVE_BUTTERFLY_V4_MODEL };
+  const catalog = await loadCatalog();
+  const same = (Array.isArray(catalog?.models) ? catalog.models : []).filter((m) => m && m.id === shortId);
+  if (!same.some((m) => m.format === BUTTERFLY_V4_FORMAT)) return null;
+  if (same.length > 1) {
+    return { error: `UOR-R4 catalog lists the id ${JSON.stringify(shortId)} ${same.length} times` };
+  }
+  return butterflyV4CatalogEntry(same[0]);
+}
+
+export async function getCatalog({ refresh = false } = {}) {
+  await loadCatalog({ refresh });
   const models = [];
   for (const entry of catalogCache.models || []) {
     if (entry.id === 'synthetic-seed-5' || entry.id === 'm1-discrete-trunk-seed-1') continue;
@@ -1024,6 +1139,21 @@ export async function getCatalog({ refresh = false } = {}) {
       apiName: toFullModelId(NATIVE_BUTTERFLY_V4_MODEL.id),
       cached: false,
       loaded: loadedModelId === NATIVE_BUTTERFLY_V4_MODEL.id,
+    });
+  }
+  // Catalog Butterfly V4 entries are offered when they carry every pin and their files have a
+  // source; one that cannot be served is left out here and refused by name when asked for.
+  const seen = new Set(models.map((m) => m.id));
+  for (const raw of catalogCache.models || []) {
+    if (raw?.format !== BUTTERFLY_V4_FORMAT || seen.has(raw.id)) continue;
+    const resolved = await resolveButterflyV4(raw.id);
+    if (!resolved?.entry || !butterflyV4Source(resolved.entry)) continue;
+    seen.add(raw.id);
+    models.push({
+      ...resolved.entry,
+      apiName: toFullModelId(resolved.entry.id),
+      cached: false,
+      loaded: loadedModelId === resolved.entry.id,
     });
   }
   return {
@@ -1254,9 +1384,13 @@ async function ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydratio
     releaseButterflyV4Worker();
     return loadReaderEntry(NATIVE_READER_MODEL, { signal, allowOffOriginHydration });
   }
-  if (shortId === NATIVE_BUTTERFLY_V4_MODEL.id) {
+  // A Butterfly V4 id (built-in or catalog) loads through the Butterfly worker or is refused with
+  // the reason; it never falls through to the V13 path.
+  const butterfly = await resolveButterflyV4(shortId);
+  if (butterfly) {
+    if (butterfly.error) throw new Error(butterfly.error);
     releaseReaderWorker();
-    return loadButterflyV4Entry(NATIVE_BUTTERFLY_V4_MODEL, { signal });
+    return loadButterflyV4Entry(butterfly.entry, { signal, allowOffOriginHydration });
   }
   const cat = await getCatalog();
   const entry = cat.models.find((m) => m.id === shortId);
@@ -1295,7 +1429,7 @@ export async function generate({
       onToken?.({ fullText: reply.fullText, tokensEmitted: reply.tokenCount });
       return reply;
     }
-    if (shortId === NATIVE_BUTTERFLY_V4_MODEL.id) {
+    if (loadedButterflyV4Entry && shortId === loadedButterflyV4Entry.id) {
       const reply = await generateWithButterflyV4({ prompt, messages, maxNewTokens });
       onToken?.({ fullText: reply.fullText, tokensEmitted: reply.tokenCount });
       return reply;
@@ -1347,7 +1481,7 @@ export async function prewarmIfCached({
   if (shortId === NATIVE_READER_MODEL.id) {
     return { ok: false, skipped: 'not_applicable', cached: false };
   }
-  if (shortId === NATIVE_BUTTERFLY_V4_MODEL.id) {
+  if (await resolveButterflyV4(shortId)) {
     return { ok: false, skipped: 'not_applicable', cached: false };
   }
   if (loadedModelId && loadedModelId !== shortId && !allowModelSwitch) {

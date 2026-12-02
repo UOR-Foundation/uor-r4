@@ -11,7 +11,11 @@ export const UOR_R4_READER_MODEL = 'uor-r4:m2-question-reader';
 export const isUorR4ReaderModel = (raw) => normalizeUorR4ModelName(raw) === UOR_R4_READER_MODEL;
 // The trained Butterfly V4 model c0 (claude-460), served by the same engine through its own worker.
 export const UOR_R4_BUTTERFLY_V4_MODEL = 'uor-r4:butterfly-v4-c0';
-export const isUorR4ButterflyV4Model = (raw) => normalizeUorR4ModelName(raw) === UOR_R4_BUTTERFLY_V4_MODEL;
+// Catalog-listed Butterfly V4 models (claude-472) carry ids `butterfly-v4-<name>`; the runtime
+// decides whether one exists and refuses it by name when it does not.
+const BUTTERFLY_V4_SHORT_ID = /^butterfly-v4-[a-z0-9][a-z0-9._-]{0,47}$/;
+export const isUorR4ButterflyV4Model = (raw) =>
+  BUTTERFLY_V4_SHORT_ID.test(String(normalizeUorR4ModelName(raw) || '').slice('uor-r4:'.length));
 export const ALLOWED_UOR_R4_MODELS = new Set([
   'm2-question-reader',
   UOR_R4_READER_MODEL,
@@ -36,8 +40,8 @@ export function normalizeUorR4ModelName(raw) {
   if (short === 'm2-question-reader') {
     return UOR_R4_READER_MODEL;
   }
-  if (short === 'butterfly-v4-c0') {
-    return UOR_R4_BUTTERFLY_V4_MODEL;
+  if (BUTTERFLY_V4_SHORT_ID.test(short)) {
+    return `uor-r4:${short}`;
   }
   return null;
 }

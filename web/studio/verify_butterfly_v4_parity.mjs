@@ -27,6 +27,16 @@
 //   node web/studio/verify_butterfly_v4_parity.mjs --serve 4480 --dist web/studio/dist \
 //        --checkpoint C.uorbfy04 --tokenizer T.json        (local preview only; checks nothing)
 // CHROME names the browser binary when it is not in a usual place.
+//
+// Catalog mode (claude-472): `--catalog-id butterfly-v4-NAME` tests the model as a `models.json`
+// entry instead of the built-in `c0`. The page is served the built `models.json` with two added
+// entries: NAME, carrying the checkpoint's and tokenizer's pins, size and file names (its files
+// on the same-origin mirror), and `butterfly-v4-pinless-control`, which has only an id, a kind and
+// the format, as in codex-4411's admission check. The run fails unless NAME is listed and answers,
+// and the control is not listed and is refused with the runtime's "cannot be served" reason.
+// `--score-record DIR` adds a host read from a `score.sh` folder (claude-462 gate0e): each
+// conversation's `<name>.reply` (the client's standard output) and the `stop=` in `<name>.stop`.
+// Those files hold no ids, so that host is compared on reply bytes and stop only.
 
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -37,9 +47,41 @@ import { basename, dirname, extname, join, normalize, resolve, sep } from 'node:
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const MODEL = 'uor-r4:butterfly-v4-c0';
-const ENTRY_ARTIFACT_FILE = 'v4k_d1024_l6_h8sk16_lookback0.uorbfy04';
+const catalogIdAt = process.argv.indexOf('--catalog-id');
+const CATALOG_ID = catalogIdAt === -1 ? null : process.argv[catalogIdAt + 1];
+if (CATALOG_ID !== null && !/^butterfly-v4-[a-z0-9][a-z0-9._-]{0,47}$/.test(String(CATALOG_ID))) {
+    throw new Error('--catalog-id must be butterfly-v4-<name>');
+}
+const MODEL = CATALOG_ID ? `uor-r4:${CATALOG_ID}` : 'uor-r4:butterfly-v4-c0';
+const PINLESS_CONTROL = 'butterfly-v4-pinless-control';
+const checkpointArgAt = process.argv.indexOf('--checkpoint');
+const ENTRY_ARTIFACT_FILE = CATALOG_ID ? basename(String(process.argv[checkpointArgAt + 1])) : 'v4k_d1024_l6_h8sk16_lookback0.uorbfy04';
 const ENTRY_TOKENIZER_FILE = 'tokenizer.json';
+
+// The `models.json` the page is served in catalog mode: the built one plus the two entries.
+function catalogWithEntries(dist, checkpointPath, tokenizerPath) {
+    const built = JSON.parse(readFileSync(join(resolve(dist), 'models.json'), 'utf8'));
+    const checkpointBytes = readFileSync(checkpointPath);
+    return JSON.stringify({
+        ...built,
+        models: [
+            ...built.models,
+            {
+                id: CATALOG_ID,
+                kind: 'butterfly-v4',
+                format: 'UORBFY04',
+                label: `UOR-R4 ${CATALOG_ID} (parity test entry)`,
+                artifact_file: ENTRY_ARTIFACT_FILE,
+                tokenizer_file: ENTRY_TOKENIZER_FILE,
+                artifact_sha256: sha256(checkpointBytes),
+                tokenizer_sha256: sha256(readFileSync(tokenizerPath)),
+                size_bytes: checkpointBytes.byteLength,
+                reply_limit: 48,
+            },
+            { id: PINLESS_CONTROL, kind: 'native-checkpoint', format: 'UORBFY04' },
+        ],
+    });
+}
 const EOS = 1;
 const BOS = 0;
 const failures = [];
@@ -138,6 +180,21 @@ function recordLeg(args, conversations) {
     return out;
 }
 
+// A `score.sh` folder: `<name>.reply` is the client's standard output, `<name>.stop` its standard
+// error with `stop=<name>`. No ids are recorded there.
+function scoreRecordLeg(dir, conversations) {
+    const out = {};
+    for (const { name } of conversations) {
+        const replyPath = join(dir, `${name}.reply`);
+        const stopPath = join(dir, `${name}.stop`);
+        if (!check(existsSync(replyPath) && existsSync(stopPath), `score-record ${name}: no .reply or .stop`)) continue;
+        const stop = /stop=([a-z_]+)/.exec(readFileSync(stopPath, 'utf8'))?.[1] ?? null;
+        check(stop !== null, `score-record ${name}: no stop= in its .stop file`);
+        out[name] = { bytes: readFileSync(replyPath), stop };
+    }
+    return out;
+}
+
 async function loadEngine() {
     const wasm = readFileSync(resolve(here, 'pkg/uor_r4_integer_bg.wasm'));
     const mod = await import(pathToFileURL(resolve(here, 'pkg/uor_r4_integer.js')).href);
@@ -220,9 +277,15 @@ async function workerLeg(checkpoint, checkpointSha, tokenizer, tokenizerSha, con
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.wasm': 'application/wasm', '.css': 'text/css', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 
-function startServer(root, mirror, port = 0) {
+function startServer(root, mirror, port = 0, catalogJson = null) {
     const server = createServer((req, res) => {
         const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+        // In catalog mode the runtime reads `./models.json` next to itself; every copy is replaced.
+        if (catalogJson !== null && path.endsWith('/models.json')) {
+            res.writeHead(200, { 'content-type': 'application/json', 'cross-origin-resource-policy': 'same-origin' });
+            res.end(catalogJson);
+            return;
+        }
         let file = null;
         if (path.startsWith('/__bfy4_mirror__/')) {
             const name = path.slice('/__bfy4_mirror__/'.length);
@@ -285,7 +348,8 @@ async function cdpSession(wsUrl) {
 
 async function studioLeg(args, conversations, checkpointSha) {
     const root = resolve(args.dist);
-    const server = await startServer(root, { [ENTRY_ARTIFACT_FILE]: resolve(args.checkpoint), [ENTRY_TOKENIZER_FILE]: resolve(args.tokenizer) });
+    const catalogJson = CATALOG_ID ? catalogWithEntries(args.dist, resolve(args.checkpoint), resolve(args.tokenizer)) : null;
+    const server = await startServer(root, { [ENTRY_ARTIFACT_FILE]: resolve(args.checkpoint), [ENTRY_TOKENIZER_FILE]: resolve(args.tokenizer) }, 0, catalogJson);
     const origin = `http://127.0.0.1:${server.address().port}`;
     const profile = mkdtempSync(join(tmpdir(), 'bfy4-chrome-'));
     const chrome = spawn(chromeBinary(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', 'about:blank'], { stdio: 'ignore' });
@@ -331,6 +395,20 @@ async function studioLeg(args, conversations, checkpointSha) {
         const models = await invoke('get-language-models', { providerId: 'uor-r4' });
         const names = models.map((m) => m.apiName);
         check(names.includes(MODEL), `studio: ${MODEL} is not listed: ${JSON.stringify(names)}`);
+        // Catalog mode: the pinless entry is not offered, and asking for it names what it lacks.
+        let pinlessControl = null;
+        if (CATALOG_ID) {
+            const control = `uor-r4:${PINLESS_CONTROL}`;
+            let refusal = null;
+            try {
+                await invoke('uor-r4:select-model', { modelId: control });
+            } catch (error) {
+                refusal = String(error?.message ?? error);
+            }
+            pinlessControl = { listed: names.includes(control), refusal };
+            check(!pinlessControl.listed, `studio: the pinless control ${control} is listed`);
+            check(/cannot be served: missing or invalid artifact_sha256, tokenizer_sha256, size_bytes, artifact_file, tokenizer_file/.test(refusal ?? ''), `studio: the pinless control was not refused by its missing pins: ${refusal}`);
+        }
         const loadT0 = Date.now();
         const loaded = await invoke('uor-r4:select-model', { modelId: MODEL });
         const loadSeconds = (Date.now() - loadT0) / 1000;
@@ -373,7 +451,7 @@ async function studioLeg(args, conversations, checkpointSha) {
         const workerRequests = requests.filter((e) => workerSessions.has(e.sessionId)).map((e) => e.params.request.url);
         check(workerRequests.some((u) => u.endsWith('/pkg/uor_r4_integer.js')), `studio: no worker request to the engine was logged (${workerRequests.length} worker requests)`);
         cdp.close();
-        return { replies: out, models_listed: names, load_seconds: loadSeconds, steps, seconds, home_chat: homeChat, off_origin_requests: offOrigin, worker_requests: workerRequests.length, engine: status.engine ?? null };
+        return { replies: out, models_listed: names, load_seconds: loadSeconds, steps, seconds, home_chat: homeChat, off_origin_requests: offOrigin, worker_requests: workerRequests.length, engine: status.engine ?? null, pinless_control: pinlessControl };
     } finally {
         chrome.kill();
         server.close();
@@ -389,7 +467,8 @@ async function studioLeg(args, conversations, checkpointSha) {
 const serveAt = process.argv.indexOf('--serve');
 if (serveAt !== -1) {
     const a = Object.fromEntries(process.argv.slice(2).flatMap((v, i, all) => (v.startsWith('--') ? [[v.slice(2), all[i + 1]]] : [])));
-    const server = await startServer(resolve(a.dist), { [ENTRY_ARTIFACT_FILE]: resolve(a.checkpoint), [ENTRY_TOKENIZER_FILE]: resolve(a.tokenizer) }, Number(a.serve));
+    const catalogJson = CATALOG_ID ? catalogWithEntries(a.dist, resolve(a.checkpoint), resolve(a.tokenizer)) : null;
+    const server = await startServer(resolve(a.dist), { [ENTRY_ARTIFACT_FILE]: resolve(a.checkpoint), [ENTRY_TOKENIZER_FILE]: resolve(a.tokenizer) }, Number(a.serve), catalogJson);
     const origin = `http://127.0.0.1:${server.address().port}`;
     console.log(`${origin}/index.html?butterflyMirror=${origin}/__bfy4_mirror__/`);
     await new Promise(() => {});
@@ -411,6 +490,7 @@ check(conversations.length > 0, 'no conversations');
 
 const hosts = { cli: cliLeg(args, conversations, checkpointSha, tokenizerSha) };
 if (args['cli-record']) hosts.record = recordLeg(args, conversations);
+if (args['score-record']) hosts.score_record = scoreRecordLeg(args['score-record'], conversations);
 const { mod, wasmSha256 } = await loadEngine();
 const engine = engineLeg(mod, checkpoint, checkpointSha, tokenizer, tokenizerSha, conversations, args.cap);
 hosts.engine = engine.replies;
@@ -430,7 +510,9 @@ for (const { name, messages } of conversations) {
     let all = Boolean(ref);
     for (const [host, replies] of Object.entries(hosts)) {
         const got = replies[name];
-        const same = Boolean(ref && got && Buffer.compare(got.bytes, ref.bytes) === 0 && JSON.stringify(got.ids) === JSON.stringify(ref.ids) && got.stop === ref.stop && JSON.stringify(got.promptIds) === JSON.stringify(ref.promptIds));
+        // A host with no recorded ids (`score_record`) is compared on bytes and stop only.
+        const idsSame = host === 'score_record' || (JSON.stringify(got?.ids) === JSON.stringify(ref?.ids) && JSON.stringify(got?.promptIds) === JSON.stringify(ref?.promptIds));
+        const same = Boolean(ref && got && Buffer.compare(got.bytes, ref.bytes) === 0 && got.stop === ref.stop && idsSame);
         row.hosts[host] = same;
         if (!same) {
             all = false;
@@ -444,6 +526,7 @@ for (const { name, messages } of conversations) {
 const report = {
     schema: 'uor-r4.butterfly-v4-studio-parity/1',
     model: MODEL,
+    served_as: CATALOG_ID ? 'models.json entry' : 'built-in entry',
     checkpoint_sha256: checkpointSha,
     tokenizer_sha256: tokenizerSha,
     wasm_sha256: wasmSha256,
@@ -453,7 +536,7 @@ const report = {
     equal_on_every_host: equalRows,
     controls: { engine: engine.controls, worker: worker.controls },
     node_engine_steps_per_second: Number((engine.steps / engine.seconds).toFixed(1)),
-    studio: studio && { models_listed: studio.models_listed, load_seconds: studio.load_seconds, engine: studio.engine, steps_per_second: Number((studio.steps / studio.seconds).toFixed(1)), home_chat: studio.home_chat, off_origin_requests: studio.off_origin_requests.length, worker_requests: studio.worker_requests },
+    studio: studio && { models_listed: studio.models_listed, load_seconds: studio.load_seconds, engine: studio.engine, steps_per_second: Number((studio.steps / studio.seconds).toFixed(1)), home_chat: studio.home_chat, off_origin_requests: studio.off_origin_requests.length, worker_requests: studio.worker_requests, pinless_control: studio.pinless_control },
     rows,
     failures,
 };
