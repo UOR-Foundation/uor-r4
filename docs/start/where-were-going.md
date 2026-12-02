@@ -1,4 +1,4 @@
-<!-- freshness: sources=CHARTER.md,PLAN.md,docs/roadmap/items/point-key-integer.md checked=d5eb4a55656726b04ea79b06968f91905933c925 -->
+<!-- freshness: sources=CHARTER.md,PLAN.md,docs/roadmap/items/point-key-integer.md,docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md,docs/labs/one-model-end-to-end/BLOCKERS-2026-11-27.md checked=a62787ec7c59b4a6be61b6a2f2a5bb3121ed1b0f -->
 # Where UOR-R4 is going
 
 **In one paragraph.** The goal is a fast language model that runs on your own laptop or browser,
@@ -18,6 +18,14 @@ Terms are in the [glossary](./glossary.md). Labels are **proof**, **measurement*
 ## The current experiment
 
 The 16 November research decision starts with a count model on D87, a corpus for which training, tuning and test streams are separately sealed. The tuning sweep selected order 10. The frozen reference has now been scored on DEV-test. The remaining comparison measures what geometric routing and memory add at equal bytes. The proposed scale is one billion cells in at most 4 GB and at least 1,000 decoded tokens/s. The experiment also calls for grounded replies to beat both the no-memory and shuffled-speaker controls. These are targets. [Decision and thresholds](../loop/tasks/written-state-count-model/claude-409/DECISION.md) · [Split construction](../loop/tasks/written-state-count-model/claude-420/REPORT.md) · [Plan](../../PLAN.md)
+
+**The model line.** Beside the written-state experiment, the product path trains a dense ternary
+core on a 941 M-token reasoning corpus. At 12,288 steps and 256 rivals it measures **5.4984 bits**
+against the 86k sheet core's **5.6238** on the same panel, and its int8 readout is a dot product,
+not a distance. It is the better backend at matched rivals and steps, but bits rise after about
+4,096 steps and the model has not been trained to a usable state.
+[Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) ·
+[Where we are](where-we-are.md#the-backend-line-since-27-november)
 
 ## The eight milestones
 

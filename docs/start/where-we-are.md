@@ -1,4 +1,4 @@
-<!-- freshness: sources=PLAN.md,docs/roadmap/items/point-key-integer.md checked=d5eb4a55656726b04ea79b06968f91905933c925 -->
+<!-- freshness: sources=PLAN.md,docs/roadmap/items/point-key-integer.md,docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md,docs/labs/one-model-end-to-end/BLOCKERS-2026-11-27.md checked=a62787ec7c59b4a6be61b6a2f2a5bb3121ed1b0f -->
 # Where UOR-R4 is today
 
 **In one paragraph.** UOR-R4 is pre-alpha: **1 of 8 milestones is complete**, and no model holds a
@@ -102,6 +102,32 @@ The point-key and nearest-readout units of late October (claude-217 to claude-23
 in the [float-training notebook](../research/notebook/float-training.md) and the
 [open questions](../research/open-questions.md).
 
+## The backend line (since 27 November)
+
+The product path has moved from the 86k sheet core to a dense ternary core trained on the reasoning
+corpus. This is the current model line; it is not a product and not a useful conversation.
+
+![Five stages read left to right: a 941 M-token reasoning corpus; a 44.2 M-parameter ternary core; an int8 dot readout; export to an integer artifact; serving through uor-chat. Below, the dense ternary core scores 5.4984 bits against the 86k sheet core's 5.6238 on the same panel.](../figures/start/backend-line.svg)
+
+*The backend line, with the measured numbers. The figures below are from the handoff's measured
+configuration and the 27 November record.*
+
+| Measure | Value | Source |
+|---|---|---|
+| Reasoning corpus | 940,832,464 tokens · 833,446,491 response · 433,402 rows · vocabulary 8,192 · 8,192 tokens per row | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) |
+| Generated tokens kept | 95%, against 31% for the answers-only corpus | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) |
+| Dense ternary core | 44,219,520 params (37,928,064 ternary) · width 768 · dense feed-forward 4,096 · 256 rivals | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) |
+| Dense bits, 12,288 steps, 256 rivals | **5.4984** (dense top-1 349 / 2,033) against the sheet core's **5.6238** (330) on the same panel | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md), [record](../labs/one-model-end-to-end/BLOCKERS-2026-11-27.md) |
+| Integer readout | int8 dot product with per-row scales (`dp4a`), not a distance | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) |
+| Cross-lab M2 panel | 256 rows, 128 opposite-role pairs, no literal or word overlap with the existing panel; sealed off-repo | [Panel spec](../labs/one-model-end-to-end/crosslab-panel/SPEC.md) |
+
+**Two limits, measured.** Bits rise after about 4,096 steps under both cores and at both rival counts
+(sheet 5.4745 → 5.5002 → 5.6238; dense 5.5231 → 5.4015 → 5.4984) while top-1 keeps improving, so the
+head sharpens while the tail spreads; the record leaves the tail-weight question open. The mask covers
+reasoning as well as the answer, so the model emits reasoning first, and a scorer that grades only the
+answer needs the answer-only variant. The trainer writes float safetensors while the product path
+consumes a discrete D11 snapshot; the converter is the named seam between the two tracks.
+
 ## What does not work yet
 
 - **Useful conversation.** M1's next-token bars do not establish coherent, correct complete replies.
@@ -131,12 +157,15 @@ multiplication and are historical evidence, not the D11 product.
 |---|---|---|
 | Milestones complete | **1 of 8 (M1)** | [#2029](https://github.com/UOR-Foundation/uor-r4/issues/2029) |
 | Saved model top-1 on DEV | 7,002 / 7,001 of 14,287 | [M1 close](../labs/m1-close-saved-model/README.md) |
+| Backend corpus | 940,832,464 tokens; 433,402 rows; 95% of generated tokens kept | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) |
+| Dense ternary core | 44,219,520 params; **5.4984 bits** at 12,288 steps and 256 rivals, against the sheet core's 5.6238 | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) |
+| Integer readout | int8 dot product, per-row scales | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md) |
 | Fresh V2 / p-f | 7,215 / 7,228; 7,850 / 7,872 | [Fresh V2](../labs/m1-fresh-panel-transfer/README.md), [bar-f report](../loop/tasks/m1-heldout-phrasing-transfer/claude-211/REPORT.md) |
 | Useful conversation | Not established | [V0, claude-376](../loop/tasks/one-model-end-to-end/claude-376/REPORT.md) |
 | Recall of a told value | 314 / 320 / 325 of 578 questions, three seeds | [claude-358](../loop/tasks/one-model-end-to-end/claude-358/REPORT.md) |
 | Exact replies, with / without the turn memory | 377–441 / 171–211 of 2,218, three seeds | [V0, claude-376](../loop/tasks/one-model-end-to-end/claude-376/REPORT.md) |
 | Next capability milestone | M2: grounded complete replies | [PLAN](../../PLAN.md) |
-| Work in progress | The selected order-10 reference measured 1.418136 bits per byte overall and 1.743746 on novel targets on the sealed DEV-test. The geometric model comparison remains open | [Phase order](../../PLAN.md#approved-sequences), [P0 calibration](../loop/tasks/written-state-count-model/claude-421/REPORT.md), [sealed reference](../loop/tasks/written-state-count-model/claude-422/REPORT.md) |
+| Work in progress | Two lines. Backend: the dense ternary core at 5.4984 bits, with bits rising after about 4,096 steps under investigation. Written state: the order-10 reference measured 1.418136 bits per byte overall and 1.743746 on novel targets on the sealed DEV-test, and the geometric comparison remains open | [Handoff](../labs/one-model-end-to-end/HANDOFF-BACKEND.md), [Phase order](../../PLAN.md#approved-sequences), [P0 calibration](../loop/tasks/written-state-count-model/claude-421/REPORT.md), [sealed reference](../loop/tasks/written-state-count-model/claude-422/REPORT.md) |
 | Products shipped | None; M1 is not an alpha release | [products](../products/README.md) |
 
 ## Go deeper

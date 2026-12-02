@@ -7,7 +7,7 @@
 
 *Open **Models** and select the published seed-1 predictor. Follow the [web client walkthrough](products/web-client.md#run-the-seed-1-example) to inspect the downloaded model and its prediction.*
 
-**One of eight milestones is complete.** M1 measured next-token prediction on templated conversations. The next capability milestone asks for complete answers grounded in earlier turns. The current experiment tests whether storing counts at geometric addresses improves predictions over a strong count model. [Measured results](start/where-we-are.md) · [Research direction](start/where-were-going.md) · [Try the Studio](https://uor-foundation.github.io/uor-r4/studio/)
+**One of eight milestones is complete.** M1 measured next-token prediction on templated conversations. The current model line is a 44 M-parameter dense ternary core on a 941 M-token reasoning corpus, measured at 5.4984 bits at 12,288 steps and 256 rivals against the 86k sheet core's 5.6238; it is not yet a usable conversational model. The next capability milestone asks for complete answers grounded in earlier turns. The current experiment tests whether storing counts at geometric addresses improves predictions over a strong count model. [Measured results](start/where-we-are.md) · [Research direction](start/where-were-going.md) · [Try the Studio](https://uor-foundation.github.io/uor-r4/studio/)
 
 This book follows the experiments in UOR-R4. For the separate formal implementation working toward productization, visit [LexLean-R4](https://github.com/Casey-allard/lexlean-r4).
 
