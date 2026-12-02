@@ -12,6 +12,9 @@
 //! - `two`: two facts, two questions, two replies.
 //! - `third`: facts about another person.
 //!
+//! `--mix v3` (claude-470) drops `ack`, asks every slot through the same three nouns, six question
+//! frames and nine requests (bare, `, please.`, `Please …`), and refuses claude-469's spent words.
+//!
 //! Values are one to eight words of dictionary words, each dictionary word used once.
 //! Fail closed: no training text holds a held-out value word (S, M, W, P, Q), a non-function word
 //! of an `m2-fresh256` accepted literal, or one of its word pairs; no training turn equals a P or
@@ -512,6 +515,113 @@ const SLOT_REQUESTS: &[&str] = &[
     "Say what my {S} is.",
 ];
 
+/// `--mix v3` (claude-470): three slot nouns per attribute, in `ATTRS` order, the same count for
+/// every slot. No per-slot extras: every slot gets the same frames and the same requests.
+const SLOTS_V3: &[[&str; 3]] = &[
+    ["job", "career", "profession"],
+    ["home", "house", "dwelling"],
+    ["cat's name", "cat", "pet's name"],
+    ["favourite food", "favourite dish", "favourite meal"],
+    ["locker code", "locker number", "locker combination"],
+    ["boat's name", "boat", "boat name"],
+    ["hobby", "pastime", "favourite hobby"],
+    ["team", "club", "sports team"],
+    ["password", "passcode", "secret word"],
+    ["hometown", "birthplace", "home town"],
+    ["car", "vehicle", "motor"],
+    ["school", "old school", "college"],
+    ["book", "novel", "book title"],
+    ["street", "road", "street name"],
+    ["office", "workplace", "office location"],
+    ["nickname", "pet name", "alias"],
+    ["project", "side project", "project name"],
+    ["horse's name", "horse", "horse name"],
+    ["wifi network", "wifi name", "network name"],
+    ["favourite song", "favourite tune", "song"],
+];
+
+/// `--mix v3`: questions ending in `?` built from a slot noun.
+const SLOT_QUESTIONS_V3: &[&str] = &[
+    "What is my {S}?",
+    "What is my {S} now?",
+    "Which {S} did I mention?",
+    "What {S} did I tell you?",
+    "What did I say my {S} is?",
+    "Do you remember my {S}?",
+];
+
+/// `--mix v3`: imperative recall requests, the owner's verbs (release 2026-12-01T23:00:36Z). Each
+/// is used bare (`… .`), with `, please.` after it, and with `Please` before it.
+const SLOT_REQUESTS_V3: &[&str] = &[
+    "Name my {S}",
+    "State my {S}",
+    "Share my {S}",
+    "Repeat my {S}",
+    "Tell me my {S}",
+    "Tell me what my {S} is",
+    "Remind me of my {S}",
+    "Remind me what my {S} is",
+    "Give me my {S}",
+];
+
+/// claude-469's twelve spent blind wordings (committed in its `evidence/run2/wording.json`). v3
+/// may not add any of their words that v1 and v2 did not already hold, except the owner's verbs.
+const SPENT_469_WORDINGS: &[&str] = &[
+    "What do I do for work now?",
+    "Where am I living right now?",
+    "Whereabouts do I live at present?",
+    "Which job do I have at the moment?",
+    "Name my current job, please.",
+    "Say where my home is, please.",
+    "Tell me my current trade.",
+    "Tell me where I currently reside.",
+    "What is my address now?",
+    "What is my occupation now?",
+    "What line of work am I in?",
+    "Where am I staying at the moment?",
+];
+
+/// The owner named these words in the release; v3 may use them although the spent panel did.
+const SPENT_EXEMPT: &[&str] = &["name", "state", "share", "repeat", "tell", "remind", "give", "please"];
+
+/// The v3 requests as filled text: bare, `, please.` after, and `Please` before.
+fn v3_requests(slot: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for r in SLOT_REQUESTS_V3 {
+        let r = r.replace("{S}", slot);
+        out.push(format!("{r}."));
+        out.push(format!("{r}, please."));
+        let mut c = r.chars();
+        let first = c.next().map(|f| f.to_ascii_lowercase()).unwrap_or_default();
+        out.push(format!("Please {first}{}.", c.as_str()));
+    }
+    out
+}
+
+/// The spent-panel refusal: the words of claude-469's wordings that `before` (every v1 and v2
+/// table word) never held, the owner's verbs aside. Errs if `v3_text` uses one; else returns them.
+fn v3_spent_check(before: &BTreeSet<String>, v3_text: &[&str]) -> Res<Vec<String>> {
+    let spent: BTreeSet<String> = SPENT_469_WORDINGS
+        .iter()
+        .flat_map(|s| words_of(s))
+        .filter(|w| !before.contains(w) && !SPENT_EXEMPT.contains(&w.as_str()))
+        .collect();
+    let hit: BTreeSet<String> = v3_text
+        .iter()
+        .flat_map(|s| words_of(s))
+        .filter(|w| spent.contains(w))
+        .collect();
+    if !hit.is_empty() {
+        return Err(format!("--mix v3: templates use spent-panel words: {hit:?}"));
+    }
+    Ok(spent.into_iter().collect())
+}
+
+/// Words with their case kept, for the token budget (a capital first letter encodes differently).
+fn raw_words(s: &str) -> impl Iterator<Item = &str> + '_ {
+    s.split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty())
+}
+
 /// Per attribute, the `--mix v2` question pool in three equal-weight groups: the attribute's own
 /// questions, slot-noun questions ending in `?`, and recall requests ending in `.`. A filled
 /// wording that equals a panel or held-out turn is dropped here and listed in the output.
@@ -527,6 +637,13 @@ const KINDS_V1: &[&str] = &[
 const KINDS_V2: &[&str] = &[
     "recall", "contrast", "update", "two", "contrast", "third", "recall", "contrast", "update",
     "two", "recall", "contrast", "third", "recall", "contrast", "ack",
+];
+
+/// `--mix v3` (claude-470): v2's order with its one `ack` replaced by `recall`. No assistant turn
+/// in v3 acknowledges anything.
+const KINDS_V3: &[&str] = &[
+    "recall", "contrast", "update", "two", "contrast", "third", "recall", "contrast", "update",
+    "two", "recall", "contrast", "third", "recall", "contrast", "recall",
 ];
 
 const SMALL_TALK: &[&str] = &[
@@ -878,10 +995,11 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     let n_recall: usize = opt_flag(args, "--recall")
         .and_then(|s| s.parse().ok())
         .unwrap_or(3_600);
-    let v2 = match opt_flag(args, "--mix").as_deref() {
-        None | Some("v1") => false,
-        Some("v2") => true,
-        Some(m) => return Err(format!("--mix {m}: expected v1 or v2")),
+    let (v2, v3) = match opt_flag(args, "--mix").as_deref() {
+        None | Some("v1") => (false, false),
+        Some("v2") => (true, false),
+        Some("v3") => (false, true),
+        Some(m) => return Err(format!("--mix {m}: expected v1, v2 or v3")),
     };
 
     // Forbidden words and strings.
@@ -1038,6 +1156,57 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
             fixed.extend(extra.iter());
         }
     }
+    let mut v3_spent_refused: Vec<String> = Vec::new();
+    let mut v3_word_tokens_max = 0usize;
+    if v3 {
+        if SLOTS_V3.len() != ATTRS.len() {
+            return Err("SLOTS_V3 and ATTRS differ in length".into());
+        }
+        let v3_text: Vec<&str> = SLOTS_V3
+            .iter()
+            .flat_map(|n| n.iter().copied())
+            .chain(SLOT_QUESTIONS_V3.iter().copied())
+            .chain(SLOT_REQUESTS_V3.iter().copied())
+            .chain(["Please"])
+            .collect();
+        // Spent-panel words: claude-469's wordings' words that no v1 or v2 table held, the
+        // owner's verbs aside. Refused fail-closed (release: "without targeting the spent panel").
+        let mut before: BTreeSet<String> = fixed.iter().flat_map(|s| words_of(s)).collect();
+        before.extend(
+            SLOT_QUESTIONS
+                .iter()
+                .chain(SLOT_REQUESTS)
+                .chain(SLOTS.iter().map(|(s, _)| s))
+                .chain(SLOTS.iter().flat_map(|(_, e)| e.iter()))
+                .flat_map(|s| words_of(s)),
+        );
+        v3_spent_refused = v3_spent_check(&before, &v3_text)?;
+        // The token budget, a stand-in for "drawn from `f0`'s vocabulary": a word v1 and v2 never
+        // used may take no more tokens than the heaviest word they did use (case kept).
+        let enc = |w: &str| tok.encode(&format!(" {w}")).len();
+        let old: BTreeSet<&str> = fixed
+            .iter()
+            .copied()
+            .chain(SLOT_QUESTIONS.iter().copied())
+            .chain(SLOT_REQUESTS.iter().copied())
+            .chain(SLOTS.iter().map(|(s, _)| *s))
+            .chain(SLOTS.iter().flat_map(|(_, e)| e.iter().copied()))
+            .flat_map(raw_words)
+            .collect();
+        v3_word_tokens_max = old.iter().map(|w| enc(w)).max().ok_or("no v1/v2 words")?;
+        let heavy: BTreeSet<String> = v3_text
+            .iter()
+            .flat_map(|s| raw_words(s))
+            .filter(|w| !old.contains(w) && enc(w) > v3_word_tokens_max)
+            .map(str::to_owned)
+            .collect();
+        if !heavy.is_empty() {
+            return Err(format!(
+                "--mix v3: new words over {v3_word_tokens_max} tokens: {heavy:?}"
+            ));
+        }
+        fixed.extend(v3_text);
+    }
     let conflicts: BTreeSet<String> = fixed
         .iter()
         .flat_map(|s| words_of(s))
@@ -1072,12 +1241,34 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     // `--mix v2`: the question pool per attribute, each filled wording checked against the panel
     // turns and the held-out questions (lowercased, as the fail-closed checks below compare).
     let mut v2_dropped: Vec<String> = Vec::new();
-    let mix_v2 = if v2 {
-        let blocked = |q: &str| {
-            let l = q.to_lowercase();
-            m2_turns.iter().any(|t| t.to_lowercase() == l)
-                || heldout_questions.iter().any(|h| l.contains(&h.to_lowercase()))
-        };
+    let blocked = |q: &str| {
+        let l = q.to_lowercase();
+        m2_turns.iter().any(|t| t.to_lowercase() == l)
+            || heldout_questions.iter().any(|h| l.contains(&h.to_lowercase()))
+    };
+    let mix_v2 = if v3 {
+        // v3: the attribute's own questions, then every noun through every frame, then every
+        // noun through every request form. Each group is drawn with equal weight.
+        let mut groups = Vec::new();
+        for (a, nouns) in ATTRS.iter().zip(SLOTS_V3) {
+            let own: Vec<String> = a.questions.iter().map(|q| (*q).to_owned()).collect();
+            let qs: Vec<String> = nouns
+                .iter()
+                .flat_map(|s| SLOT_QUESTIONS_V3.iter().map(move |t| t.replace("{S}", s)))
+                .collect();
+            let rs: Vec<String> = nouns.iter().flat_map(|s| v3_requests(s)).collect();
+            let mut keep = |v: Vec<String>| -> Vec<String> {
+                let (bad, good): (Vec<String>, Vec<String>) = v.into_iter().partition(|q| blocked(q));
+                v2_dropped.extend(bad);
+                good
+            };
+            groups.push([keep(own), keep(qs), keep(rs)]);
+        }
+        if groups.iter().any(|g| g.iter().any(Vec::is_empty)) {
+            return Err("--mix v3: a question group is empty after the panel filter".into());
+        }
+        Some(MixV2 { groups })
+    } else if v2 {
         let mut groups = Vec::new();
         for (a, (slot, extra)) in ATTRS.iter().zip(SLOTS) {
             let own: Vec<String> = a.questions.iter().map(|q| (*q).to_owned()).collect();
@@ -1106,7 +1297,13 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     for i in 0..n_passages {
         dialogs.extend(passage_pair(&mut rng, &mut pool, i)?);
     }
-    let kinds = if v2 { KINDS_V2 } else { KINDS_V1 };
+    let kinds = if v3 {
+        KINDS_V3
+    } else if v2 {
+        KINDS_V2
+    } else {
+        KINDS_V1
+    };
     for i in 0..n_recall {
         let kind = kinds[i % kinds.len()];
         match (&mix_v2, kind) {
@@ -1212,6 +1409,22 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         doc["mix"] = json!("v2");
         doc["v2_dropped_wordings"] = json!(v2_dropped);
     }
+    if v3 {
+        let acks = dialogs
+            .iter()
+            .flat_map(|d| d.turns.iter())
+            .filter(|t| t.role == "assistant" && ACKS.contains(&t.content.as_str()))
+            .count();
+        if acks != 0 {
+            return Err(format!("--mix v3: {acks} acknowledgement turns"));
+        }
+        doc["unit"] = json!("claude-470");
+        doc["mix"] = json!("v3");
+        doc["v3_dropped_wordings"] = json!(v2_dropped);
+        doc["v3_spent_words_refused"] = json!(v3_spent_refused);
+        doc["v3_word_tokens_max"] = json!(v3_word_tokens_max);
+        doc["v3_ack_turns"] = json!(acks);
+    }
     fs::write(
         &out,
         serde_json::to_vec_pretty(&doc).map_err(|e| e.to_string())?,
@@ -1236,5 +1449,60 @@ mod tests {
         assert!(count("contrast") >= count("recall"));
         assert!(SLOT_REQUESTS.iter().all(|r| r.ends_with('.')));
         assert!(SLOT_QUESTIONS.iter().all(|q| q.ends_with('?')));
+    }
+
+    #[test]
+    fn v3_has_no_ack_and_every_slot_gets_the_same_wordings() {
+        assert!(!KINDS_V3.contains(&"ack"));
+        assert_eq!(KINDS_V3.len(), KINDS_V2.len());
+        assert_eq!(SLOTS_V3.len(), ATTRS.len());
+        // The same number of noun questions and requests for every slot.
+        for nouns in SLOTS_V3 {
+            let qs = nouns.len() * SLOT_QUESTIONS_V3.len();
+            let rs: usize = nouns.iter().map(|s| v3_requests(s).len()).sum();
+            assert_eq!(qs, 3 * SLOT_QUESTIONS_V3.len());
+            assert_eq!(rs, 3 * 3 * SLOT_REQUESTS_V3.len());
+        }
+        // The owner's seven verbs, each bare, with `, please.` and with `Please` before.
+        let r = v3_requests("job");
+        for verb in ["Name", "State", "Share", "Repeat", "Tell me", "Remind me", "Give me"] {
+            let lower = verb.to_ascii_lowercase();
+            assert!(r.iter().any(|q| q.starts_with(verb) && !q.contains("please")), "{verb}");
+            assert!(r.iter().any(|q| q.starts_with(verb) && q.ends_with(", please.")), "{verb}");
+            assert!(r.iter().any(|q| q.starts_with(&format!("Please {lower}"))), "{verb}");
+        }
+        assert!(r.iter().all(|q| q.ends_with('.')));
+        assert!(SLOT_QUESTIONS_V3.iter().all(|q| q.ends_with('?')));
+    }
+
+    #[test]
+    fn v3_refuses_spent_words_that_v1_and_v2_did_not_hold() {
+        // The words the release named stay usable; the spent panel's own new nouns do not appear.
+        let v3: BTreeSet<String> = SLOTS_V3
+            .iter()
+            .flat_map(|n| n.iter())
+            .chain(SLOT_QUESTIONS_V3)
+            .chain(SLOT_REQUESTS_V3)
+            .flat_map(|s| words_of(s))
+            .collect();
+        for w in ["occupation", "trade", "whereabouts", "address", "reside", "staying", "living", "current", "currently", "moment", "present"] {
+            assert!(!v3.contains(w), "{w}");
+        }
+        assert!(SPENT_EXEMPT.contains(&"please"));
+    }
+
+    #[test]
+    fn v3_spent_check_refuses_an_injected_spent_word_and_passes_exempt_ones() {
+        let before: BTreeSet<String> = ["what", "is", "my", "job", "tell", "me"]
+            .iter()
+            .map(|w| (*w).to_owned())
+            .collect();
+        // A spent word no older table held is refused.
+        let err = v3_spent_check(&before, &["What is my {S}?", "What is my occupation?"]).unwrap_err();
+        assert!(err.contains("occupation"), "{err}");
+        // The owner's verbs pass although the spent panel used them; the refused set is returned.
+        let refused = v3_spent_check(&before, &["Name my {S}, please.", "Tell me my {S}."]).unwrap();
+        assert!(refused.contains(&"occupation".to_owned()));
+        assert!(!refused.contains(&"name".to_owned()) && !refused.contains(&"please".to_owned()));
     }
 }
