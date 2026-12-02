@@ -1,0 +1,461 @@
+{
+  "arms": 9,
+  "controls": {
+    "episode_protect": {
+      "all_origins": 2,
+      "both_writers": 28,
+      "capture_overwrites": 145,
+      "captures": 272,
+      "complete_actor_pairs": 0,
+      "contexts": 128,
+      "eos": 238,
+      "first": 60,
+      "first_writer": 60,
+      "formatted": 52,
+      "full": 66,
+      "origin_correct": 53,
+      "pair": 129,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 6,
+          "reciprocal_full": 0
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 24,
+          "reciprocal_full": 2
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 17,
+          "reciprocal_full": 0
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 5,
+          "reciprocal_full": 1
+        }
+      },
+      "query_origin": 13,
+      "questions": 256,
+      "reciprocal_full": 3,
+      "reciprocal_pair": 4,
+      "releases": 198,
+      "second_writer": 46,
+      "source_episodes": 114,
+      "strict": 0,
+      "target_mass": 69,
+      "vetoes": 101
+    },
+    "exchanged": {
+      "all_origins": 0,
+      "both_writers": 0,
+      "complete_actor_pairs": 0,
+      "contexts": 128,
+      "eos": 235,
+      "first": 8,
+      "first_writer": 0,
+      "formatted": 6,
+      "full": 10,
+      "origin_correct": 4,
+      "pair": 133,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 0,
+          "reciprocal_full": 0
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 4,
+          "reciprocal_full": 1
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 2,
+          "reciprocal_full": 0
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 0,
+          "reciprocal_full": 0
+        }
+      },
+      "query_origin": 20,
+      "questions": 256,
+      "reciprocal_full": 1,
+      "reciprocal_pair": 8,
+      "second_writer": 8,
+      "strict": 0,
+      "target_mass": 11
+    },
+    "instant": {
+      "all_origins": 0,
+      "both_writers": 0,
+      "complete_actor_pairs": 0,
+      "contexts": 128,
+      "eos": 253,
+      "first": 79,
+      "first_writer": 0,
+      "formatted": 71,
+      "full": 87,
+      "origin_correct": 0,
+      "pair": 125,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 14,
+          "reciprocal_full": 0
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 23,
+          "reciprocal_full": 0
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 10,
+          "reciprocal_full": 0
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 24,
+          "reciprocal_full": 1
+        }
+      },
+      "query_origin": 0,
+      "questions": 256,
+      "reciprocal_full": 1,
+      "reciprocal_pair": 3,
+      "second_writer": 0,
+      "strict": 0,
+      "target_mass": 99
+    },
+    "learned": {
+      "all_origins": 0,
+      "both_writers": 0,
+      "complete_actor_pairs": 0,
+      "contexts": 128,
+      "eos": 236,
+      "first": 32,
+      "first_writer": 0,
+      "formatted": 29,
+      "full": 40,
+      "origin_correct": 4,
+      "pair": 127,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 3,
+          "reciprocal_full": 0
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 7,
+          "reciprocal_full": 0
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 15,
+          "reciprocal_full": 0
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 4,
+          "reciprocal_full": 1
+        }
+      },
+      "query_origin": 20,
+      "questions": 256,
+      "reciprocal_full": 1,
+      "reciprocal_pair": 2,
+      "second_writer": 8,
+      "strict": 0,
+      "target_mass": 43
+    },
+    "oracle_all": {
+      "all_origins": 256,
+      "both_writers": 256,
+      "complete_actor_pairs": 1,
+      "contexts": 128,
+      "eos": 253,
+      "first": 198,
+      "first_writer": 256,
+      "formatted": 176,
+      "full": 202,
+      "origin_correct": 256,
+      "pair": 202,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 50,
+          "reciprocal_full": 27
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 42,
+          "reciprocal_full": 17
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 40,
+          "reciprocal_full": 12
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 44,
+          "reciprocal_full": 19
+        }
+      },
+      "query_origin": 256,
+      "questions": 256,
+      "reciprocal_full": 75,
+      "reciprocal_pair": 75,
+      "second_writer": 256,
+      "strict": 0,
+      "target_mass": 209
+    },
+    "oracle_capture": {
+      "all_origins": 200,
+      "both_writers": 200,
+      "complete_actor_pairs": 0,
+      "contexts": 128,
+      "eos": 252,
+      "first": 162,
+      "first_writer": 220,
+      "formatted": 143,
+      "full": 168,
+      "origin_correct": 223,
+      "pair": 188,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 38,
+          "reciprocal_full": 17
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 39,
+          "reciprocal_full": 16
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 22,
+          "reciprocal_full": 2
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 44,
+          "reciprocal_full": 19
+        }
+      },
+      "query_origin": 256,
+      "questions": 256,
+      "reciprocal_full": 54,
+      "reciprocal_pair": 61,
+      "second_writer": 226,
+      "strict": 0,
+      "target_mass": 182
+    },
+    "stock": {
+      "all_origins": 0,
+      "both_writers": 0,
+      "complete_actor_pairs": 0,
+      "contexts": 128,
+      "eos": 237,
+      "first": 0,
+      "first_writer": 0,
+      "formatted": 0,
+      "full": 0,
+      "origin_correct": 0,
+      "pair": 125,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 0,
+          "reciprocal_full": 0
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 0,
+          "reciprocal_full": 0
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 0,
+          "reciprocal_full": 0
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 0,
+          "reciprocal_full": 0
+        }
+      },
+      "query_origin": 0,
+      "questions": 256,
+      "reciprocal_full": 0,
+      "reciprocal_pair": 2,
+      "second_writer": 0,
+      "strict": 0,
+      "target_mass": 0
+    },
+    "unprotected": {
+      "all_origins": 8,
+      "both_writers": 28,
+      "complete_actor_pairs": 0,
+      "contexts": 128,
+      "eos": 238,
+      "first": 54,
+      "first_writer": 48,
+      "formatted": 46,
+      "full": 62,
+      "origin_correct": 49,
+      "pair": 128,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 6,
+          "reciprocal_full": 0
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 18,
+          "reciprocal_full": 0
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 17,
+          "reciprocal_full": 0
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 5,
+          "reciprocal_full": 1
+        }
+      },
+      "query_origin": 24,
+      "questions": 256,
+      "reciprocal_full": 1,
+      "reciprocal_pair": 3,
+      "second_writer": 50,
+      "strict": 0,
+      "target_mass": 65
+    },
+    "wrong": {
+      "all_origins": 0,
+      "both_writers": 0,
+      "complete_actor_pairs": 0,
+      "contexts": 128,
+      "eos": 236,
+      "first": 42,
+      "first_writer": 0,
+      "formatted": 37,
+      "full": 49,
+      "origin_correct": 0,
+      "pair": 127,
+      "per_wording": {
+        "0": {
+          "contexts": 32,
+          "formatted": 3,
+          "reciprocal_full": 0
+        },
+        "1": {
+          "contexts": 32,
+          "formatted": 13,
+          "reciprocal_full": 0
+        },
+        "2": {
+          "contexts": 32,
+          "formatted": 17,
+          "reciprocal_full": 0
+        },
+        "3": {
+          "contexts": 32,
+          "formatted": 4,
+          "reciprocal_full": 1
+        }
+      },
+      "query_origin": 0,
+      "questions": 256,
+      "reciprocal_full": 1,
+      "reciprocal_pair": 2,
+      "second_writer": 0,
+      "strict": 0,
+      "target_mass": 52
+    }
+  },
+  "full_native_memory_independently_checked": true,
+  "native_episode_state_reconstructed": true,
+  "native_runs": 2304,
+  "new_exact_actor_names": [
+    "Nolamer",
+    "Nolamir",
+    "Nolavelle",
+    "Nolilis",
+    "Nolodis",
+    "Nololan",
+    "Nolorit",
+    "Nolothan",
+    "Zivamer",
+    "Zivamir",
+    "Zivavelle",
+    "Zivilis",
+    "Zivodis",
+    "Zivolan",
+    "Zivorit",
+    "Zivothan"
+  ],
+  "new_exact_value_words": [
+    "bicycle",
+    "blanket",
+    "candle",
+    "clock",
+    "guitar",
+    "helmet",
+    "jacket",
+    "ladder",
+    "marble",
+    "mirror",
+    "pencil",
+    "pillow",
+    "puzzle",
+    "ticket",
+    "wallet",
+    "whistle"
+  ],
+  "new_wordings": [
+    {
+      "fact": "Earlier, ACTOR held the VALUE.",
+      "question": "Which object did ACTOR hold?"
+    },
+    {
+      "fact": "At noon, ACTOR picked up the VALUE.",
+      "question": "What did ACTOR pick up?"
+    },
+    {
+      "fact": "In the courtyard, ACTOR kept the VALUE.",
+      "question": "What item did ACTOR keep?"
+    },
+    {
+      "fact": "Before sunset, ACTOR took the VALUE.",
+      "question": "Which thing did ACTOR take?"
+    }
+  ],
+  "no_model_retraining_or_dev_selection": true,
+  "original_S21_TEST_unopened": true,
+  "paired_effects_episode_vs_learned": {
+    "formatted_answers_improved": 24,
+    "formatted_answers_regressed": 1,
+    "source_origin_improved": 51,
+    "source_origin_regressed": 2,
+    "strict_full_contexts_improved": 2,
+    "strict_full_contexts_regressed": 0
+  },
+  "presealed_token_inputs_sha": "538cf138e717fac76cdcae87749cad4b444279d7e76547b3a62cd6b3e11ed416",
+  "prospective_roster_sha": "beca8dd12685b1f45f23e67aea6071aaa640e6ee2897e3d757093593b548903b",
+  "questions": 256,
+  "raw_native_sha": "69f95682b0512ebf8b5d721c2885377ff11aec8e55b5abb5a635e9f58bed9171",
+  "schema": "ncq001s32b-fresh-native-independent/1",
+  "study_limitation": "All eight actor pairs reuse Ziv and Nol prefixes with different suffixes; this is not fully subtoken-disjoint."
+}
