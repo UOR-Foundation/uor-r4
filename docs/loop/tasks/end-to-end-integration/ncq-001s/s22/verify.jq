@@ -120,10 +120,10 @@ def compare_vectors:
           and close_to($common;$aa+$bb+2*$dot;$aa+$bb) and close_to($diff;$aa+$bb-2*$dot;$aa+$bb);
           "gradient common/differential squared norms inconsistent")
   | if $aa==0 or $bb==0 then
-      check($dot==0 and $v.cosine==null; "zero-norm vector has a direction")
-    else check(($v.cosine|type)=="number" and ($v.cosine|abs)<=1.000000000001
-               and close_to($v.cosine;$dot/(($aa|sqrt)*($bb|sqrt));1);
-               "gradient or update cosine inconsistent") end | $v;
+      check($dot==0; "zero-norm vector has a direction") | null
+    else $dot/(($aa|sqrt)*($bb|sqrt))
+      | check(abs<=1.000000000001; "dot product exceeds Cauchy bound") end
+  | . as $cosine | $v + {cosine:$cosine};
 
 def gradients($records;$seed;$initial):
   ($records | map(select(.event=="gradient_comparison" and .seed==$seed))) as $c

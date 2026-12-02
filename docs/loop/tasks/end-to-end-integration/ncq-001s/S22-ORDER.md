@@ -1,6 +1,6 @@
 # [codex] NCQ-001S.22 · Does teaching the competing fact improve reciprocal source choice?
 
-Roadmap item [end-to-end integration](../../../roadmap/items/end-to-end-integration.md), #4064. Owner's December 2 handoff authorizes native Mac development research. This unit is stacked on S21b at `43d80420f49a83ff7fe113b008ac4bc5dd6b87f0`. At setup Foundation main was `e2e248857a47`, six commits behind that head with no divergent commits. The original S21 TEST stays sealed. The cancel probe found no existing S22 worktree, branch or PR before this unit.
+Roadmap item [end-to-end integration](../../../../roadmap/items/end-to-end-integration.md), #4064. Owner's December 2 handoff authorizes native Mac development research. This unit is stacked on S21b at `43d80420f49a83ff7fe113b008ac4bc5dd6b87f0`. At setup Foundation main was `e2e248857a47`, six commits behind that head with no divergent commits. The original S21 TEST stays sealed. The cancel probe found no existing S22 worktree, branch or PR before this unit.
 
 ## Hypothesis and measurement
 
