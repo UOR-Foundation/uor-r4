@@ -67,3 +67,15 @@ Original V4 model SHA-256 remains 672d5f377e30943fea68277b8f37ad6841151a1bcabf97
 ## Scientific next step
 
 Separate learnable role/event detection from learnable actor/value binding and use **multiple diverse relation templates** and genuinely actor/value/wording-disjoint prospective data. A new shared native integer event representation must recognize the capture transition under changed actor identity and paraphrase, maintain actor state from source mention to value-token registration, and recover it at the query without a manually supplied source locator or a hardcoded grammar cue. Only then evaluate the auxiliary association integrated with full original native KV memory and self-fed language generation/EOS. A 6/8 template-specific positive control is a useful engineering milestone, not a solved geometric language model.
+
+## Posthoc source-event error localization (no retuning)
+
+After S29's DEV lock and one-open posthoc transfer were sealed, a separate **read-only** integer confusion audit inspected the exact event predictions and source order. All counts are reconstructed by s29/audit_failures.py and preserved in s29/evidence/GATE-FAILURE-AUDIT.json. Neither the event weights nor the DEV-selected thresholds were changed.
+
+| Event gate | TRAIN TP / positives | DEV TP / positives | Posthoc TP / positives | Posthoc FP |
+|---|---:|---:|---:|---:|
+| source relation cue | **36/64** | 16/16 | **16/32** | 0 |
+| definite article cue | 58/64 | 16/16 | **28/32** | 0 |
+| query relation cue | **32/32** | 8/8 | **16/16** | 0 |
+
+Thus **the query-actor capture gate already transfers correctly on all recorded prompts under this single wording**, while the source actor cue is the main failure. In posthoc transfer, the source relation cue succeeds only **4/16 times in forward source order** but **12/16 in reversed source order**. The missing four definite-article detections also occur in reversed order. This is evidence for context-dependent source-transition geometry or classifier threshold instability, not proof of a specific root-cause representation or a transferable semantic gate. A future experiment should explicitly balance source order and decouple recognition of the source-role boundary from the actor's particular recurrent coordinates. Avoid retraining on this already-exposed transfer set.
