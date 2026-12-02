@@ -173,7 +173,14 @@ impl KvRead {
             + lin(&self.wk)
             + lin(&self.wv)
             + self.o_gain_q12.len()
-            + self.copy.as_ref().map_or(0, |g| g.w.len() + g.b_q14.len() + g.extra.iter().map(|x| x.w.len() + x.b_q14.len()).sum::<usize>())
+            + self.copy.as_ref().map_or(0, |g| {
+                g.w.len()
+                    + g.b_q14.len()
+                    + g.extra
+                        .iter()
+                        .map(|x| x.w.len() + x.b_q14.len())
+                        .sum::<usize>()
+            })
     }
 }
 
@@ -447,7 +454,11 @@ impl KvCopyGrad {
         }
         for h in 0..gs.len() {
             let g64 = i64::from(gs[h]);
-            let gr = if h == 0 { &mut *self } else { &mut self.extra[h - 1] };
+            let gr = if h == 0 {
+                &mut *self
+            } else {
+                &mut self.extra[h - 1]
+            };
             let mut d_copy = [0i64; KV_HEAD_CELLS];
             for j in 0..KV_HEAD_CELLS {
                 let d = i64::from(ds[j]);
@@ -597,7 +608,14 @@ impl KvStepCache {
     /// Head `h`'s `(picked, p, support, g, g_pre, cursor)`; head 0 is the cache's own.
     pub fn head(&self, h: usize) -> (&[usize], &[i32], usize, i32, i64, &[(usize, i32)]) {
         if h == 0 {
-            (&self.picked, &self.p, self.support, self.g, self.g_pre, &self.cursor)
+            (
+                &self.picked,
+                &self.p,
+                self.support,
+                self.g,
+                self.g_pre,
+                &self.cursor,
+            )
         } else {
             let x = &self.extra[h - 1];
             (&x.picked, &x.p, x.support, x.g, x.g_pre, &x.cursor)
@@ -632,14 +650,15 @@ pub fn kv_forward(
     let (u_out, u_zmid) = kv.wv.forward(&e_in)?;
 
     let heads = kv.copy.as_ref().map_or(1, |g| g.heads());
-    if heads > KV_MAX_HEADS || heads * KV_KEY_DIM > q_out.len() {
+    if heads > KV_MAX_HEADS || heads * KV_KEY_DIM > q_out.len().min(c_out.len()) {
         return Err(crate::Error::Invalid(format!(
             "KV read with {heads} heads needs dim >= {}",
             heads * KV_KEY_DIM
         )));
     }
     if mem.keys_x.len() != heads - 1 {
-        if !mem.keys.is_empty() {
+        // A pending key counts as memory: it becomes an entry on this step.
+        if !mem.keys.is_empty() || mem.prev_key.is_some() {
             return Err(crate::Error::Invalid(
                 "KV memory head count does not match the read".into(),
             ));
@@ -663,7 +682,11 @@ pub fn kv_forward(
     let select = |h: usize, mem: &KvMemory| {
         let mut q = [0i32; KV_KEY_DIM];
         q.copy_from_slice(&q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM]);
-        let keys = if h == 0 { &mem.keys } else { &mem.keys_x[h - 1] };
+        let keys = if h == 0 {
+            &mem.keys
+        } else {
+            &mem.keys_x[h - 1]
+        };
         let scores: Vec<i32> = keys[mem.start..].iter().map(|c| kv_score(&q, c)).collect();
         let top = kv_top_k(&scores);
         let picked: Vec<usize> = top.iter().map(|&(i, _)| mem.start + i).collect();
@@ -691,7 +714,11 @@ pub fn kv_forward(
         // `r = clamp(sum_h r_h)`: every head reads the shared values with its own weights.
         let mut r_h = vec![0i32; x.len()];
         for hc in &extra {
-            let vals: Vec<&[i32]> = hc.picked.iter().map(|&e| mem.values[e].as_slice()).collect();
+            let vals: Vec<&[i32]> = hc
+                .picked
+                .iter()
+                .map(|&e| mem.values[e].as_slice())
+                .collect();
             kv_combine(&hc.p, &vals, &mut r_h);
             for (rd, &v) in r.iter_mut().zip(&r_h) {
                 *rd = clamp_i64_act(i64::from(*rd) + i64::from(v));
@@ -799,8 +826,12 @@ impl KvReadGrad {
             o_gain: vec![0; kv.o_gain_q12.len()],
             copy_w: vec![0; kv.copy.as_ref().map_or(0, |g| g.w.len())],
             copy_b: vec![0; kv.copy.as_ref().map_or(0, |g| g.b_q14.len())],
-            copy_w_x: kv.copy.as_ref().map_or(Vec::new(), |g| g.extra.iter().map(|x| vec![0; x.w.len()]).collect()),
-            copy_b_x: kv.copy.as_ref().map_or(Vec::new(), |g| g.extra.iter().map(|x| vec![0; x.b_q14.len()]).collect()),
+            copy_w_x: kv.copy.as_ref().map_or(Vec::new(), |g| {
+                g.extra.iter().map(|x| vec![0; x.w.len()]).collect()
+            }),
+            copy_b_x: kv.copy.as_ref().map_or(Vec::new(), |g| {
+                g.extra.iter().map(|x| vec![0; x.b_q14.len()]).collect()
+            }),
             trunk: false,
         }
     }
@@ -947,7 +978,11 @@ pub fn kv_backward_step(
     let mut dq_full = vec![0i32; dim];
     let mut dc_full = vec![0i32; dim];
     for h in 0..heads {
-        let dc_t = if h == 0 { &st.dc[t] } else { &st.dc_x[h - 1][t] };
+        let dc_t = if h == 0 {
+            &st.dc[t]
+        } else {
+            &st.dc_x[h - 1][t]
+        };
         for d in 0..KV_KEY_DIM {
             dq_full[h * KV_KEY_DIM + d] = clamp_i64_act(dq[h][d]);
             dc_full[h * KV_KEY_DIM + d] = clamp_i64_act(dc_t[d]);
@@ -1192,6 +1227,26 @@ mod tests {
             }
             dxs
         }
+    }
+
+    /// claude-474 review: a memory that holds only a pending key (one step taken) must refuse a
+    /// head-count change, or the extra heads' keys fall one entry behind the shared values.
+    #[test]
+    fn kv_memory_refuses_a_head_count_change_after_one_step() {
+        let mut p = TrunkProbe::new(256, 2, 474);
+        p.kv.copy = Some(KvCopyGate::new(256));
+        let mut mem = KvMemory::default();
+        let mut x = p.xs[0].clone();
+        kv_forward(&p.kv, &mut mem, &mut x, &p.embs[0], 0).unwrap();
+        assert!(mem.keys.is_empty() && mem.prev_key.is_some());
+        p.kv.copy.as_mut().unwrap().extra = (1..KV_MAX_HEADS)
+            .map(|_| KvGateHead {
+                w: vec![0; 256],
+                b_q14: vec![KV_GATE_BIAS_INIT_MULTI_Q14],
+            })
+            .collect();
+        let mut x = p.xs[1].clone();
+        assert!(kv_forward(&p.kv, &mut mem, &mut x, &p.embs[1], 1).is_err());
     }
 
     /// claude-467: with `trunk` set, the read's share of the trunk-output gradient (`dx - w`)
