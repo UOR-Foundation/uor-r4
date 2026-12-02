@@ -1,0 +1,5137 @@
+{
+  "validated": {
+    "events": 4135,
+    "cases": 224,
+    "read_records": 1344,
+    "gallery": 512,
+    "transplants": 2048,
+    "train_names": [
+      "Alice",
+      "Caleb",
+      "Clara",
+      "Emma",
+      "Felix",
+      "Helen",
+      "Henry",
+      "Jacob",
+      "Leah",
+      "Louis",
+      "Lucy",
+      "Miles",
+      "Molly",
+      "Nora",
+      "Oliver",
+      "Oscar",
+      "Peter",
+      "Rachel",
+      "Ruby",
+      "Simon",
+      "Stella",
+      "Violet",
+      "Walter",
+      "Zoe"
+    ],
+    "dev_names": [
+      "Axel",
+      "Colin",
+      "Evan",
+      "Fiona",
+      "Gavin",
+      "Grace",
+      "Hugo",
+      "Iris",
+      "Julia",
+      "Laura",
+      "Nolan",
+      "Owen",
+      "Piper",
+      "Sophie",
+      "Tessa",
+      "Victor"
+    ],
+    "dimension": 1024,
+    "vocab": 4095
+  },
+  "endpoints": [
+    {
+      "name": "constant",
+      "sha": "347b8fa5f0c9a30de154a496f0d8895c088bb96a5e47e14ecfd88301b603a202",
+      "train_rows": 96
+    },
+    {
+      "name": "frozen",
+      "sha": "47edbff061eea4430cb4e603d4275c29e38bdc1fe2a9e27407fa2f23dcedf5db",
+      "train_rows": 96
+    },
+    {
+      "name": "direct",
+      "sha": "d0e3ba4683ae616a9f80c0de3b09fd3fa71b394dc324f617743ab8186c73543e",
+      "train_rows": 96
+    },
+    {
+      "name": "direct_exchanged",
+      "sha": "b1b2978d84493b372954754b0db5a22ecccc09d5bcb6855cfe4b1d29147682bc",
+      "train_rows": 96
+    },
+    {
+      "name": "tapped",
+      "sha": "7b693ea067aefe1e8fa6feae01950673f27539c2849c989346825c2aa50c4d5f",
+      "train_rows": 96
+    },
+    {
+      "name": "tapped_exchanged",
+      "sha": "dc93dd02decaa4e761127110edbdee78e169d6f623a8a8985ba77692dcf84579",
+      "train_rows": 96
+    }
+  ],
+  "results": [
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "constant",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 0,
+      "tie": 64,
+      "negative": 0,
+      "mean_pair_margin": -0,
+      "min_pair_margin": -0,
+      "max_pair_margin": -0,
+      "mean_key_distance": 0,
+      "exact_keys": 64,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 8,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "constant",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 0,
+      "tie": 64,
+      "negative": 0,
+      "mean_pair_margin": 0,
+      "min_pair_margin": 0,
+      "max_pair_margin": 0,
+      "mean_key_distance": 0,
+      "exact_keys": 64,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 8,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "direct",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 25,
+      "tie": 6,
+      "negative": 33,
+      "mean_pair_margin": -0.53125,
+      "min_pair_margin": -12,
+      "max_pair_margin": 14,
+      "mean_key_distance": 32.8125,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 5,
+      "contexts": 32,
+      "unique_all_entries": 1,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 1,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "direct",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 33,
+      "tie": 6,
+      "negative": 25,
+      "mean_pair_margin": 0.53125,
+      "min_pair_margin": -14,
+      "max_pair_margin": 12,
+      "mean_key_distance": 32.28125,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 8,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 7,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "direct_exchanged",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 31,
+      "tie": 2,
+      "negative": 31,
+      "mean_pair_margin": 0.09375,
+      "min_pair_margin": -21,
+      "max_pair_margin": 13,
+      "mean_key_distance": 31.953125,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 9,
+      "contexts": 32,
+      "unique_all_entries": 5,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 1,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 2,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 1,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 1,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 1,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "direct_exchanged",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 31,
+      "tie": 2,
+      "negative": 31,
+      "mean_pair_margin": -0.09375,
+      "min_pair_margin": -13,
+      "max_pair_margin": 21,
+      "mean_key_distance": 32.046875,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 9,
+      "contexts": 32,
+      "unique_all_entries": 3,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 2,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 7,
+          "exact": 0,
+          "unique_entry": 1,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "frozen",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 24,
+      "tie": 9,
+      "negative": 31,
+      "mean_pair_margin": -0.53125,
+      "min_pair_margin": -8,
+      "max_pair_margin": 10,
+      "mean_key_distance": 36.71875,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 1,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "frozen",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 31,
+      "tie": 9,
+      "negative": 24,
+      "mean_pair_margin": 0.53125,
+      "min_pair_margin": -10,
+      "max_pair_margin": 8,
+      "mean_key_distance": 36.1875,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 1,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "tapped",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 0,
+      "tie": 0,
+      "negative": 64,
+      "mean_pair_margin": -12.6875,
+      "min_pair_margin": -22,
+      "max_pair_margin": -3,
+      "mean_key_distance": 31.4375,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "tapped",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 64,
+      "tie": 0,
+      "negative": 0,
+      "mean_pair_margin": 12.6875,
+      "min_pair_margin": 3,
+      "max_pair_margin": 22,
+      "mean_key_distance": 18.75,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 32,
+      "contexts": 32,
+      "unique_all_entries": 8,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 8,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 3,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 3,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 2,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "tapped_exchanged",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 61,
+      "tie": 1,
+      "negative": 2,
+      "mean_pair_margin": 7.34375,
+      "min_pair_margin": -3,
+      "max_pair_margin": 17,
+      "mean_key_distance": 31.15625,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 29,
+      "contexts": 32,
+      "unique_all_entries": 5,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 6,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 2,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 1,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 7,
+          "exact": 0,
+          "unique_entry": 2,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 0,
+      "encoder": "tapped_exchanged",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 2,
+      "tie": 1,
+      "negative": 61,
+      "mean_pair_margin": -7.34375,
+      "min_pair_margin": -17,
+      "max_pair_margin": 3,
+      "mean_key_distance": 38.5,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "constant",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 0,
+      "tie": 64,
+      "negative": 0,
+      "mean_pair_margin": -0,
+      "min_pair_margin": -0,
+      "max_pair_margin": -0,
+      "mean_key_distance": 0,
+      "exact_keys": 64,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 8,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "constant",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 0,
+      "tie": 64,
+      "negative": 0,
+      "mean_pair_margin": 0,
+      "min_pair_margin": 0,
+      "max_pair_margin": 0,
+      "mean_key_distance": 0,
+      "exact_keys": 64,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 8,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "direct",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 32,
+      "tie": 7,
+      "negative": 25,
+      "mean_pair_margin": 0.28125,
+      "min_pair_margin": -7,
+      "max_pair_margin": 13,
+      "mean_key_distance": 33.9375,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 5,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "direct",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 25,
+      "tie": 7,
+      "negative": 32,
+      "mean_pair_margin": -0.28125,
+      "min_pair_margin": -13,
+      "max_pair_margin": 7,
+      "mean_key_distance": 34.21875,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 1,
+      "contexts": 32,
+      "unique_all_entries": 1,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 1,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "direct_exchanged",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 33,
+      "tie": 3,
+      "negative": 28,
+      "mean_pair_margin": -0.09375,
+      "min_pair_margin": -9,
+      "max_pair_margin": 7,
+      "mean_key_distance": 28.734375,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 7,
+      "contexts": 32,
+      "unique_all_entries": 1,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 1,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "direct_exchanged",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 28,
+      "tie": 3,
+      "negative": 33,
+      "mean_pair_margin": 0.09375,
+      "min_pair_margin": -7,
+      "max_pair_margin": 9,
+      "mean_key_distance": 28.640625,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 6,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "frozen",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 29,
+      "tie": 5,
+      "negative": 30,
+      "mean_pair_margin": -0.125,
+      "min_pair_margin": -9,
+      "max_pair_margin": 9,
+      "mean_key_distance": 36.609375,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 1,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "frozen",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 30,
+      "tie": 5,
+      "negative": 29,
+      "mean_pair_margin": 0.125,
+      "min_pair_margin": -9,
+      "max_pair_margin": 9,
+      "mean_key_distance": 36.484375,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 1,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "tapped",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 25,
+      "tie": 9,
+      "negative": 30,
+      "mean_pair_margin": 0.03125,
+      "min_pair_margin": -9,
+      "max_pair_margin": 13,
+      "mean_key_distance": 29.25,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 2,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "tapped",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 30,
+      "tie": 9,
+      "negative": 25,
+      "mean_pair_margin": -0.03125,
+      "min_pair_margin": -13,
+      "max_pair_margin": 9,
+      "mean_key_distance": 29.28125,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 4,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "tapped_exchanged",
+      "orientation": "exchanged",
+      "rows": 64,
+      "positive": 35,
+      "tie": 5,
+      "negative": 24,
+      "mean_pair_margin": 1.28125,
+      "min_pair_margin": -10,
+      "max_pair_margin": 13,
+      "mean_key_distance": 33.015625,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 7,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 7,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "dev",
+      "form": 1,
+      "encoder": "tapped_exchanged",
+      "orientation": "true",
+      "rows": 64,
+      "positive": 24,
+      "tie": 5,
+      "negative": 35,
+      "mean_pair_margin": -1.28125,
+      "min_pair_margin": -13,
+      "max_pair_margin": 10,
+      "mean_key_distance": 34.296875,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 1,
+      "contexts": 32,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 8,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "constant",
+      "orientation": "exchanged",
+      "rows": 96,
+      "positive": 0,
+      "tie": 96,
+      "negative": 0,
+      "mean_pair_margin": -0,
+      "min_pair_margin": -0,
+      "max_pair_margin": -0,
+      "mean_key_distance": 0,
+      "exact_keys": 96,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 48,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 0,
+      "all_eight_exact": 12,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "constant",
+      "orientation": "true",
+      "rows": 96,
+      "positive": 0,
+      "tie": 96,
+      "negative": 0,
+      "mean_pair_margin": 0,
+      "min_pair_margin": 0,
+      "max_pair_margin": 0,
+      "mean_key_distance": 0,
+      "exact_keys": 96,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 48,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 0,
+      "all_eight_exact": 12,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 0,
+          "exact": 8,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "direct",
+      "orientation": "exchanged",
+      "rows": 96,
+      "positive": 0,
+      "tie": 0,
+      "negative": 96,
+      "mean_pair_margin": -16.166666666666668,
+      "min_pair_margin": -33,
+      "max_pair_margin": -1,
+      "mean_key_distance": 37.32291666666667,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 48,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "direct",
+      "orientation": "true",
+      "rows": 96,
+      "positive": 96,
+      "tie": 0,
+      "negative": 0,
+      "mean_pair_margin": 16.166666666666668,
+      "min_pair_margin": 1,
+      "max_pair_margin": 33,
+      "mean_key_distance": 21.15625,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 48,
+      "contexts": 48,
+      "unique_all_entries": 68,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 12,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 1,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 2,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 3,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 6,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 6,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 6,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 5,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "direct_exchanged",
+      "orientation": "exchanged",
+      "rows": 96,
+      "positive": 96,
+      "tie": 0,
+      "negative": 0,
+      "mean_pair_margin": 16.083333333333332,
+      "min_pair_margin": 3,
+      "max_pair_margin": 31,
+      "mean_key_distance": 21.729166666666664,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 48,
+      "contexts": 48,
+      "unique_all_entries": 67,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 12,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 1,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 3,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 5,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 5,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 3,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "direct_exchanged",
+      "orientation": "true",
+      "rows": 96,
+      "positive": 0,
+      "tie": 0,
+      "negative": 96,
+      "mean_pair_margin": -16.083333333333332,
+      "min_pair_margin": -31,
+      "max_pair_margin": -3,
+      "mean_key_distance": 37.8125,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 48,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "frozen",
+      "orientation": "exchanged",
+      "rows": 96,
+      "positive": 39,
+      "tie": 13,
+      "negative": 44,
+      "mean_pair_margin": 0.22916666666666666,
+      "min_pair_margin": -6,
+      "max_pair_margin": 7,
+      "mean_key_distance": 36.125,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 5,
+      "contexts": 48,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "frozen",
+      "orientation": "true",
+      "rows": 96,
+      "positive": 44,
+      "tie": 13,
+      "negative": 39,
+      "mean_pair_margin": -0.22916666666666666,
+      "min_pair_margin": -7,
+      "max_pair_margin": 6,
+      "mean_key_distance": 36.35416666666667,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 7,
+      "contexts": 48,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 2,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 1,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 6,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 4,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "tapped",
+      "orientation": "exchanged",
+      "rows": 96,
+      "positive": 3,
+      "tie": 0,
+      "negative": 93,
+      "mean_pair_margin": -23.770833333333332,
+      "min_pair_margin": -42,
+      "max_pair_margin": 4,
+      "mean_key_distance": 37.125,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 48,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 3,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "tapped",
+      "orientation": "true",
+      "rows": 96,
+      "positive": 93,
+      "tie": 0,
+      "negative": 3,
+      "mean_pair_margin": 23.770833333333332,
+      "min_pair_margin": -4,
+      "max_pair_margin": 42,
+      "mean_key_distance": 13.354166666666664,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 45,
+      "contexts": 48,
+      "unique_all_entries": 51,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 11,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 2,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 5,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 3,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 6,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 5,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 5,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "tapped_exchanged",
+      "orientation": "exchanged",
+      "rows": 96,
+      "positive": 96,
+      "tie": 0,
+      "negative": 0,
+      "mean_pair_margin": 23.375,
+      "min_pair_margin": 2,
+      "max_pair_margin": 43,
+      "mean_key_distance": 19.354166666666664,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 48,
+      "contexts": 48,
+      "unique_all_entries": 83,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 12,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 6,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 6,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 4,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 8,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 8,
+          "exact": 0,
+          "unique_entry": 7,
+          "unique_decode": 0
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "form": 0,
+      "encoder": "tapped_exchanged",
+      "orientation": "true",
+      "rows": 96,
+      "positive": 0,
+      "tie": 0,
+      "negative": 96,
+      "mean_pair_margin": -23.375,
+      "min_pair_margin": -43,
+      "max_pair_margin": -2,
+      "mean_key_distance": 42.72916666666667,
+      "exact_keys": 0,
+      "selective_exact_keys": 0,
+      "reciprocal_contexts": 0,
+      "contexts": 48,
+      "unique_all_entries": 0,
+      "unique_vocab_decode": 0,
+      "blocks": 12,
+      "all_eight_positive": 0,
+      "all_eight_exact": 0,
+      "all_eight_unique_entry": 0,
+      "all_eight_unique_decode": 0,
+      "per_pair": [
+        {
+          "pair": 0,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 1,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 2,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 3,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 4,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 5,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 6,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 7,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 8,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 9,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 10,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        },
+        {
+          "pair": 11,
+          "positive": 0,
+          "exact": 0,
+          "unique_entry": 0,
+          "unique_decode": 0
+        }
+      ]
+    }
+  ],
+  "familiar_dev_decision": [
+    {
+      "encoder": "direct",
+      "required_complete_blocks": 4,
+      "pairwise": false,
+      "all_entry": false,
+      "vocab_decode": false
+    },
+    {
+      "encoder": "tapped",
+      "required_complete_blocks": 4,
+      "pairwise": true,
+      "all_entry": false,
+      "vocab_decode": false
+    }
+  ],
+  "gallery": [
+    {
+      "boundary": "question",
+      "candidates": 2,
+      "gallery_ordinal": 0,
+      "probes": 16,
+      "strict": 8,
+      "ties": 0,
+      "mean_rival_minus_target": 2584256.125
+    },
+    {
+      "boundary": "question",
+      "candidates": 2,
+      "gallery_ordinal": 1,
+      "probes": 16,
+      "strict": 8,
+      "ties": 0,
+      "mean_rival_minus_target": 2603932.625
+    },
+    {
+      "boundary": "question",
+      "candidates": 14,
+      "gallery_ordinal": 0,
+      "probes": 112,
+      "strict": 31,
+      "ties": 0,
+      "mean_rival_minus_target": -2014714.669642857
+    },
+    {
+      "boundary": "question",
+      "candidates": 14,
+      "gallery_ordinal": 1,
+      "probes": 112,
+      "strict": 38,
+      "ties": 0,
+      "mean_rival_minus_target": -1825816.044642857
+    },
+    {
+      "boundary": "write",
+      "candidates": 2,
+      "gallery_ordinal": 0,
+      "probes": 16,
+      "strict": 10,
+      "ties": 0,
+      "mean_rival_minus_target": 735307.75
+    },
+    {
+      "boundary": "write",
+      "candidates": 2,
+      "gallery_ordinal": 1,
+      "probes": 16,
+      "strict": 8,
+      "ties": 0,
+      "mean_rival_minus_target": 990672.5
+    },
+    {
+      "boundary": "write",
+      "candidates": 14,
+      "gallery_ordinal": 0,
+      "probes": 112,
+      "strict": 20,
+      "ties": 0,
+      "mean_rival_minus_target": -3054175.2946428573
+    },
+    {
+      "boundary": "write",
+      "candidates": 14,
+      "gallery_ordinal": 1,
+      "probes": 112,
+      "strict": 16,
+      "ties": 0,
+      "mean_rival_minus_target": -3477552.9464285714
+    }
+  ],
+  "transplants": [
+    {
+      "encoder": "direct",
+      "boundary": "question",
+      "donor": "other_actor_other_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 33
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 5
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 19
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 6
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 23
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 32
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 33
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 5
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 19
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 6
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 23
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 32
+        }
+      ],
+      "isolated_strict_flips": 42,
+      "whole_strict_flips": 42,
+      "changed_keys": 128,
+      "mean_bits": 26.46875,
+      "mean_raw_l1": 31791122.1875,
+      "patched_unique_entry": 1,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "direct",
+      "boundary": "question",
+      "donor": "other_actor_same_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 30
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 23
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 7
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 23
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 9
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 26
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 30
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 23
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 7
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 23
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 9
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 26
+        }
+      ],
+      "isolated_strict_flips": 46,
+      "whole_strict_flips": 46,
+      "changed_keys": 128,
+      "mean_bits": 26.390625,
+      "mean_raw_l1": 31770275.859375,
+      "patched_unique_entry": 2,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "direct",
+      "boundary": "question",
+      "donor": "same_actor_other_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 30
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 8
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 19
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 6
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 15
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 36
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 30
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 8
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 19
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 6
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 15
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 36
+        }
+      ],
+      "isolated_strict_flips": 34,
+      "whole_strict_flips": 34,
+      "changed_keys": 128,
+      "mean_bits": 19.96875,
+      "mean_raw_l1": 24757001.546875,
+      "patched_unique_entry": 2,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "direct",
+      "boundary": "question",
+      "donor": "same_actor_same_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 30
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 7
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 20
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 10
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 17
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 38
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 30
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 7
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 20
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 10
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 17
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 38
+        }
+      ],
+      "isolated_strict_flips": 37,
+      "whole_strict_flips": 37,
+      "changed_keys": 128,
+      "mean_bits": 19.640625,
+      "mean_raw_l1": 24803101.703125,
+      "patched_unique_entry": 0,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "direct",
+      "boundary": "write",
+      "donor": "other_actor_other_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 12
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 37
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 8
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 7
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 1
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 14
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 29
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 15
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 9
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 38
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 10
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 8
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 1
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 15
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 28
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 15
+        }
+      ],
+      "isolated_strict_flips": 22,
+      "whole_strict_flips": 25,
+      "changed_keys": 128,
+      "mean_bits": 24.078125,
+      "mean_raw_l1": 62577960.796875,
+      "patched_unique_entry": 0,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "direct",
+      "boundary": "write",
+      "donor": "other_actor_same_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 33
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 5
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 19
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 19
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 6
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 33
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 33
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 20
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 9
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 14
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 12
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 32
+        }
+      ],
+      "isolated_strict_flips": 38,
+      "whole_strict_flips": 34,
+      "changed_keys": 128,
+      "mean_bits": 21.59375,
+      "mean_raw_l1": 54027566.359375,
+      "patched_unique_entry": 2,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "direct",
+      "boundary": "write",
+      "donor": "same_actor_other_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 46
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 8
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 8
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 8
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 43
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 33
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 10
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 14
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 6
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 12
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 42
+        }
+      ],
+      "isolated_strict_flips": 15,
+      "whole_strict_flips": 26,
+      "changed_keys": 128,
+      "mean_bits": 13.5625,
+      "mean_raw_l1": 38995247.625,
+      "patched_unique_entry": 0,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "direct",
+      "boundary": "write",
+      "donor": "same_actor_same_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 51
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 9
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 53
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 54
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 6
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 48
+        }
+      ],
+      "isolated_strict_flips": 6,
+      "whole_strict_flips": 6,
+      "changed_keys": 64,
+      "mean_bits": 3.03125,
+      "mean_raw_l1": 7685018.15625,
+      "patched_unique_entry": 0,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "tapped",
+      "boundary": "question",
+      "donor": "other_actor_other_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 19
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 89
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 19
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 89
+        }
+      ],
+      "isolated_strict_flips": 8,
+      "whole_strict_flips": 8,
+      "changed_keys": 128,
+      "mean_bits": 6.7734375,
+      "mean_raw_l1": 31791122.1875,
+      "patched_unique_entry": 9,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "tapped",
+      "boundary": "question",
+      "donor": "other_actor_same_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 18
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 88
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 18
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 88
+        }
+      ],
+      "isolated_strict_flips": 8,
+      "whole_strict_flips": 8,
+      "changed_keys": 128,
+      "mean_bits": 6.8046875,
+      "mean_raw_l1": 31770275.859375,
+      "patched_unique_entry": 9,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "tapped",
+      "boundary": "question",
+      "donor": "same_actor_other_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 19
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 89
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 19
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 89
+        }
+      ],
+      "isolated_strict_flips": 8,
+      "whole_strict_flips": 8,
+      "changed_keys": 128,
+      "mean_bits": 3.8046875,
+      "mean_raw_l1": 24757001.546875,
+      "patched_unique_entry": 11,
+      "patched_unique_decode": 1
+    },
+    {
+      "encoder": "tapped",
+      "boundary": "question",
+      "donor": "same_actor_same_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 17
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 89
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 17
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 89
+        }
+      ],
+      "isolated_strict_flips": 10,
+      "whole_strict_flips": 10,
+      "changed_keys": 128,
+      "mean_bits": 3.7890625,
+      "mean_raw_l1": 24803101.703125,
+      "patched_unique_entry": 13,
+      "patched_unique_decode": 1
+    },
+    {
+      "encoder": "tapped",
+      "boundary": "write",
+      "donor": "other_actor_other_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 10
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 7
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 8
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 9
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 8
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 77
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 13
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 8
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 9
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 6
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 79
+        }
+      ],
+      "isolated_strict_flips": 17,
+      "whole_strict_flips": 13,
+      "changed_keys": 128,
+      "mean_bits": 9.234375,
+      "mean_raw_l1": 62577960.796875,
+      "patched_unique_entry": 20,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "tapped",
+      "boundary": "write",
+      "donor": "other_actor_same_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 15
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 6
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 10
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 82
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 13
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 5
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 7
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 5
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 11
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 82
+        }
+      ],
+      "isolated_strict_flips": 16,
+      "whole_strict_flips": 18,
+      "changed_keys": 128,
+      "mean_bits": 8.109375,
+      "mean_raw_l1": 54027566.359375,
+      "patched_unique_entry": 13,
+      "patched_unique_decode": 0
+    },
+    {
+      "encoder": "tapped",
+      "boundary": "write",
+      "donor": "same_actor_other_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 18
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 6
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 1
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 15
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 2
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 77
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 17
+        },
+        {
+          "before": -1,
+          "after": 0,
+          "count": 1
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 7
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 16
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 3
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 75
+        }
+      ],
+      "isolated_strict_flips": 21,
+      "whole_strict_flips": 23,
+      "changed_keys": 121,
+      "mean_bits": 5.078125,
+      "mean_raw_l1": 38995247.625,
+      "patched_unique_entry": 12,
+      "patched_unique_decode": 1
+    },
+    {
+      "encoder": "tapped",
+      "boundary": "write",
+      "donor": "same_actor_same_position",
+      "rows": 128,
+      "isolated_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 25
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 7
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 5
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 89
+        }
+      ],
+      "whole_signs": [
+        {
+          "before": -1,
+          "after": -1,
+          "count": 24
+        },
+        {
+          "before": -1,
+          "after": 1,
+          "count": 1
+        },
+        {
+          "before": 0,
+          "after": -1,
+          "count": 2
+        },
+        {
+          "before": 0,
+          "after": 0,
+          "count": 6
+        },
+        {
+          "before": 0,
+          "after": 1,
+          "count": 1
+        },
+        {
+          "before": 1,
+          "after": -1,
+          "count": 1
+        },
+        {
+          "before": 1,
+          "after": 0,
+          "count": 4
+        },
+        {
+          "before": 1,
+          "after": 1,
+          "count": 89
+        }
+      ],
+      "isolated_strict_flips": 0,
+      "whole_strict_flips": 2,
+      "changed_keys": 53,
+      "mean_bits": 1.03125,
+      "mean_raw_l1": 7685018.15625,
+      "patched_unique_entry": 8,
+      "patched_unique_decode": 1
+    }
+  ]
+}
