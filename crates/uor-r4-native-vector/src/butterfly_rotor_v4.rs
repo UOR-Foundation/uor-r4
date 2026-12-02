@@ -2629,6 +2629,65 @@ impl ButterflyV4Model {
         }
     }
 
+    /// S21b: research-only exactly-native AdamW update of WQ/WK, with no updates
+    /// or decay of any other model parameter. The moment math, rounding and
+    /// upper/lower limits are the original native AdamW implementation.
+    /// The caller must enforce source-address supervision and causal replay.
+    #[cfg(feature = "butterfly-research")]
+    pub fn apply_research_source_wq_wk_step(
+        &mut self,
+        grads: &KvReadGrad,
+        moments: &mut KvAdamStateV4,
+        lr_q8: i32,
+        wd_shift: u32,
+        eps: u64,
+        step_seed: u64,
+    ) {
+        let kv = self.kv.as_mut().expect("source-credit requires native KV reader");
+        let q15_lim = i32::from(Q15_MAX_I16);
+        let q12_lim = 4 * i32::from(Q12_ONE);
+        let lr_q12 = (lr_q8 >> 3).max(if lr_q8 > 0 { 1 } else { 0 });
+        // The full model optimizer advances its cursor by every earlier
+        // parameter, plus the KV RMS norm slice before WQ. Cursor parity is
+        // essential for deterministic stochastic rounding.
+        let mut cursor = self.embeddings.len() as u64
+            + self.readout_emb.len() as u64
+            + self.coarse_centroids.len() as u64
+            + self.final_norm_q12.len() as u64;
+        let lin_len = |l: &ButterflyLinear| l.b_in.shears.len() + l.diag_q12.len() + l.b_out.shears.len();
+        cursor += lin_len(&self.head_proj_coarse) as u64 + lin_len(&self.head_proj_fine) as u64;
+        // Remaining earlier model arrays contribute to the native global
+        // optimizer cursor, even when their gradients are disabled.
+        for layer in &self.layers {
+            cursor += layer.norm1_q12.len() as u64 + layer.shift_mix_q15.len() as u64
+                + layer.gate_bias_q15.len() as u64 + layer.attn_b_in.shears.len() as u64;
+            let dob_len = |x: &DiagOutButterfly| x.diag_q12.len() + x.b_out.shears.len();
+            cursor += (dob_len(&layer.rotor_out) + dob_len(&layer.key_out)
+                + dob_len(&layer.value_out) + dob_len(&layer.query_out)) as u64;
+            cursor += (layer.norm2_q12.len() + layer.ffn_b_in.shears.len()) as u64;
+            for b in 0..self.cfg.reglu_branches {
+                cursor += (dob_len(&layer.ffn_up[b]) + dob_len(&layer.ffn_gate[b]) + dob_len(&layer.ffn_out[b])) as u64;
+            }
+            cursor += (layer.pkm.key_a.len() + layer.pkm.key_b.len() + layer.pkm.values.len()) as u64;
+        }
+        cursor += self.lookback_emb.len() as u64 + kv.norm_q12.len() as u64;
+        let mut update = |lin: &mut ButterflyLinear,
+                          g: &ButterflyLinearGrad,
+                          m: &mut ButterflyLinearAdamStateV4| {
+            for (weights, gradients, mm, vv, lr, cap, is_q12) in [
+                (&mut lin.b_in.shears[..], &g.b_in[..], &mut m.m_b_in[..], &mut m.v_b_in[..], lr_q8, q15_lim, false),
+                (&mut lin.diag_q12[..], &g.diag_q12[..], &mut m.m_diag[..], &mut m.v_diag[..], lr_q12, q12_lim, true),
+                (&mut lin.b_out.shears[..], &g.b_out[..], &mut m.m_b_out[..], &mut m.v_b_out[..], lr_q8, q15_lim, false)
+            ] {
+                adamw_update_slice_v4(weights,gradients,mm,vv,lr,cap,is_q12,false,false,
+                    wd_shift,eps,step_seed,&mut cursor);
+            }
+        };
+        update(&mut kv.wq, &grads.wq, &mut moments.wq);
+        update(&mut kv.wk, &grads.wk, &mut moments.wk);
+        self.step += 1;
+    }
+
     pub fn param_count(&self) -> usize {
         let lin_len = |lin: &ButterflyLinear| {
             lin.b_in.shears.len() + lin.diag_q12.len() + lin.b_out.shears.len()
@@ -4094,6 +4153,38 @@ mod tests {
             pkm_sub_keys: 4,
             loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
             seed: 20261128,
+        }
+    }
+
+    #[test]
+    fn s21b_scoped_native_adamw_equals_full_wq_wk_parameter_updates() {
+        let mut cfg=tiny_cfg();
+        cfg.dim=64;
+        let mut full=ButterflyV4Model::new(cfg).unwrap();
+        full.kv=Some(KvRead::new_seeded(cfg.dim,0x534f_5552_4345).unwrap());
+        let mut scoped=full.clone();
+        let mut full_adam=ButterflyV4AdamState::zeros_for(&full);
+        let mut scoped_adam=ButterflyV4AdamState::zeros_for(&scoped);
+        for step in 0..5u64 {
+           let mut grad=ButterflyV4Grad::zeros_for(&full);
+           let gkv=grad.g_kv.as_mut().unwrap();
+           for (j,v) in gkv.wq.diag_q12.iter_mut().enumerate(){*v=((j as i64*47+step as i64*301)%9000)-4000;}
+           for (j,v) in gkv.wk.diag_q12.iter_mut().enumerate(){*v=((j as i64*59+step as i64*127)%7000)-3000;}
+           for (j,v) in gkv.wq.b_in.iter_mut().enumerate(){*v=((j as i64*29+step as i64*1001)%11000)-5500;}
+           for (j,v) in gkv.wk.b_out.iter_mut().enumerate(){*v=((j as i64*43+step as i64*919)%13000)-6500;}
+           let seed=0xED00_014A^step;
+           full.apply_adamw_step(&grad,&mut full_adam,8192,20,16,true,true,seed);
+           scoped.apply_research_source_wq_wk_step(grad.g_kv.as_ref().unwrap(),scoped_adam.kv.as_mut().unwrap(),8192,20,16,seed);
+           assert_eq!(full.kv.as_ref().unwrap().wq,scoped.kv.as_ref().unwrap().wq,"WQ native AdamW mismatch at step {step}");
+           assert_eq!(full.kv.as_ref().unwrap().wk,scoped.kv.as_ref().unwrap().wk,"WK native AdamW mismatch at step {step}");
+           let f=full_adam.kv.as_ref().unwrap();let a=scoped_adam.kv.as_ref().unwrap();
+           for (fm,am) in [(&f.wq,&a.wq),(&f.wk,&a.wk)] {
+              assert_eq!(fm.m_b_in,am.m_b_in);assert_eq!(fm.v_b_in,am.v_b_in);
+              assert_eq!(fm.m_diag,am.m_diag);assert_eq!(fm.v_diag,am.v_diag);
+              assert_eq!(fm.m_b_out,am.m_b_out);assert_eq!(fm.v_b_out,am.v_b_out);
+           }
+           assert_eq!(scoped.embeddings,ButterflyV4Model::new(cfg).unwrap().embeddings);
+           assert_eq!(scoped.step,full.step);
         }
     }
 
