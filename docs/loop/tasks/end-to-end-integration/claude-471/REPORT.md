@@ -16,7 +16,7 @@ Lab: claude. Date: 2026-12-02 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0k
   | "What is my job now?" | 20/20 | **0/20** (20 home fact) |
 
   [claude]'s reading: the read still decides job versus home from one cue word, not from the subject noun. Freezing changed which word carries the wrong weight. This bears on the blind read: a freshly drawn panel whose wordings put an unseen cue word with "job" may meet the same failure.
-- [claude] The four home wordings with "now" and "currently" stayed right (18–22 of 20–24 each), so the "now" failure is job-specific, the mirror image of claude-470's "current" failure.
+- [claude] The four home wordings with "now" and "currently" stayed right (18–22 of 20–24 each), so, in [claude]'s reading, the "now" failure is job-specific, the mirror image of claude-470's "current" failure.
 - [claude] `role_swapped` completes 52/256 on `s5000` (claude-470: 84). It is a reported measure, not part of CLEAN; it is lower than claude-470's, not 0.
 - [claude] P 4/64 and Q 6/64 exact on `s5000`, below claude-470's 9 and 8. SHEET R4 (freezing costs capacity) predicted this direction; the ranges (0–15) were met.
 - [claude] **Instrument slip, not a model result:** `run-dev.sh` exited 5 at its last summary line (`jq '.[] | {…}'` on an object). `verdict.json` was already written; the three freeze checks had passed in the run (log lines 109–111). The line is fixed in this PR (no `.[]`); the summary it would have printed is in the Measurements section, read from the saved freeze-check files.
@@ -41,7 +41,7 @@ Lab: claude. Date: 2026-12-02 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0k
 | `role_swapped` complete | 57 | 53 | 52 | 0 | 0 |
 
 - [claude] `CLEAN` true: pairs ≥ 52, `no_memory` 0, ablated and `nokv` 0 on P, Q and `m2-fresh256`, "current" job > 42/84. `DEV_SANITY_PASS` true.
-- [claude] The "now" job miss is present at every snapshot (s2000 1/24 and 0/20; s3500 3/24 and 0/20), so it was never right early and lost later (SHEET R3): it formed from the start.
+- [claude] The "now" job miss is present at every snapshot (s2000 1/24 and 0/20; s3500 3/24 and 0/20), so it was never right early and lost later (SHEET R3); [claude]'s reading is that it formed from the start.
 - [claude] Freeze checks against `f0`, all pass: 165 frozen slices, 0 moved; 91 unfrozen slices moved (head 9, layer 4 41, layer 5 41); vocab tables and carry band equal. Checkpoints `s2000` `4b712db7…36cd5`, `s3500` `cea6224e…d9b6`, `s5000` `e820d913…101f`.
 - [claude] Training wall time 7,622 s on Wick's 4090; $0, no pod.
 
