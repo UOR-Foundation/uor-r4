@@ -4,6 +4,7 @@ use crate::source_credit::{source_credit, SourceCredit};
 
 pub(super) struct SourceObservation<'a> {
     served: &'a ButterflyV4FastSession,
+    history: &'a [KvStepCache],
     candidate_steps: &'a [usize],
     gold_step: Option<usize>,
 }
@@ -12,11 +13,14 @@ impl SourceObservation<'_> {
     pub(super) fn credit(
         &self,
         mem: &KvMemory,
-        cache: Option<&KvStepCache>,
+        caches: &[TokenV4StepCache],
         carry: &[Vec<i32>],
         shift_hist: &[Vec<i32>],
     ) -> Result<Option<SourceCredit>> {
-        let c = cache.ok_or_else(|| invalid("no native source training cache"))?;
+        let c = caches
+            .last()
+            .and_then(|t| t.kv.as_ref())
+            .ok_or_else(|| invalid("no native source training cache"))?;
         let s = self
             .served
             .kv_last
@@ -25,14 +29,11 @@ impl SourceObservation<'_> {
         if mem != &self.served.kv_mem
             || carry != self.served.carry
             || shift_hist != self.served.shift_hist
-            || c.step != s.step
-            || c.q_out != s.q_out
-            || c.picked != s.picked
-            || c.z != s.z
-            || c.p != s.p
-            || c.support != s.support
-            || c.cursor != s.cursor
-            || c.g != s.g
+            || c != s
+            || !caches
+                .iter()
+                .map(|t| t.kv.as_ref())
+                .eq(self.history.iter().map(Some))
         {
             return Err(invalid("source train/serve state mismatch"));
         }
@@ -73,6 +74,7 @@ impl ButterflyV4Model {
         candidate_steps: &[usize],
         gold_step: Option<usize>,
         served: &ButterflyV4FastSession,
+        history: &[KvStepCache],
         grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64)> {
         if prompt.is_empty() || served.tokens_seen != prompt.len() as u64 {
@@ -100,6 +102,7 @@ impl ButterflyV4Model {
             grad,
             Some(&SourceObservation {
                 served,
+                history,
                 candidate_steps,
                 gold_step,
             }),

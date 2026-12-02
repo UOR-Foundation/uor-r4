@@ -1,11 +1,11 @@
 //! TRAIN-only source gradients and the experiment's explicit optimizer permissions.
-use super::{Example, Res};
+use super::{Example, Res, Served};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use uor_r4_native_vector::{
     butterfly_rotor::{ButterflyLinear, ButterflyLinearGrad},
     butterfly_rotor_v4::{
-        ButterflyV4AdamState, ButterflyV4FastSession, ButterflyV4Grad, ButterflyV4Model,
+        ButterflyV4AdamState, ButterflyV4Grad, ButterflyV4Model,
     },
 };
 
@@ -69,7 +69,7 @@ impl Gradient {
 pub fn gradient(
     model: &ButterflyV4Model,
     work: &mut ButterflyV4Grad,
-    served: &ButterflyV4FastSession,
+    served: &Served,
     e: &Example,
     gold: Option<usize>,
     trunk: bool,
@@ -79,8 +79,14 @@ pub fn gradient(
         .as_mut()
         .ok_or("model missing source reader")?
         .trunk = trunk;
-    let (loss, n) =
-        model.accumulate_research_source_grad(&e.row.tokens, &e.steps, gold, served, work)?;
+    let (loss, n) = model.accumulate_research_source_grad(
+        &e.row.tokens,
+        &e.steps,
+        gold,
+        &served.state,
+        &served.history,
+        work,
+    )?;
     if n != u64::from(gold.is_some()) {
         return Err("source target count mismatch".into());
     }

@@ -7,7 +7,18 @@ use std::{
     fs,
     path::Path,
 };
-use uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Model;
+#[allow(dead_code)]
+#[path = "../src/roster.rs"]
+mod roster;
+use uor_r4_native_vector::{
+    butterfly_kvread::{kv_score, KV_KEY_DIM},
+    butterfly_rotor::ButterflyLinear,
+    butterfly_rotor_v4::{ButterflyV4Model, ButterflyV4Prepared},
+};
+use uor_r4_tokenizer::{
+    dialogue::{DialogueProtocol, Message},
+    ByteBpeTokenizer,
+};
 type Res<T> = Result<T, Box<dyn Error>>;
 const ARMS: [&str; 7] = [
     "local",
@@ -21,6 +32,119 @@ const ARMS: [&str; 7] = [
 const BASE: &str = "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e";
 fn hash(b: &[u8]) -> String {
     format!("{:x}", Sha256::digest(b))
+}
+fn grouped(m: &ButterflyV4Model) -> Res<Value> {
+    fn digest<'a>(v: impl Iterator<Item = &'a i16>) -> String {
+        let mut h = Sha256::new();
+        for x in v {
+            h.update(x.to_le_bytes());
+        }
+        format!("{:x}", h.finalize())
+    }
+    let lin = |l: &ButterflyLinear| {
+        digest(
+            l.b_in
+                .shears
+                .iter()
+                .chain(&l.diag_q12)
+                .chain(&l.b_out.shears),
+        )
+    };
+    let kv = m.kv.as_ref().ok_or("missing native reader")?;
+    Ok(json!({"wq":lin(&kv.wq),"wk":lin(&kv.wk),
+        "shift_mix":digest(m.layers.iter().flat_map(|l|&l.shift_mix_q15)),
+        "gate_bias":digest(m.layers.iter().flat_map(|l|&l.gate_bias_q15))}))
+}
+struct Input {
+    row: roster::Row,
+    prefix_sha: String,
+    candidates: Vec<usize>,
+}
+fn surfaces(tok: &ByteBpeTokenizer) -> Res<BTreeMap<String, Input>> {
+    let protocol = DialogueProtocol::literal_roles_v2(tok)?;
+    let enc = protocol.bind(tok)?;
+    let mut out = BTreeMap::new();
+    for row in roster::rows_for_split(tok, "train")?
+        .into_iter()
+        .filter(|r| r.task == "actor" && r.form == "literal" && r.load == 2)
+    {
+        let msg: Vec<_> = row
+            .turns
+            .iter()
+            .map(|t| Message {
+                role: "user",
+                content: t,
+            })
+            .collect();
+        let mut candidates = Vec::new();
+        for i in 0..row.load {
+            let (p, range) = enc.encode_assistant_prefix_with_user_range(&msg[..=i]);
+            let range = range.ok_or("source missing")?;
+            check(
+                p.tokens[..range.end]
+                    .iter()
+                    .copied()
+                    .eq(row.tokens[..range.end].iter().map(|&x| u32::from(x))),
+                "partial token mismatch",
+            )?;
+            candidates.extend(range);
+        }
+        let prefix_sha = hash(
+            &row.tokens
+                .iter()
+                .flat_map(|t| t.to_le_bytes())
+                .collect::<Vec<_>>(),
+        );
+        out.insert(
+            row.id.clone(),
+            Input {
+                row,
+                prefix_sha,
+                candidates,
+            },
+        );
+    }
+    check(out.len() == 16, "TRAIN surface incomplete")?;
+    Ok(out)
+}
+fn regrade(prep: &ButterflyV4Prepared, input: &Input, r: &Value) -> Res<()> {
+    let row = &input.row;
+    check(
+        r["article"] == row.article
+            && r["reversed"] == row.reversed
+            && r["swapped"] == row.swapped
+            && r["side"] == row.side,
+        "TRAIN grade metadata mismatch",
+    )?;
+    let mut s = prep.new_session();
+    for &id in &row.tokens {
+        prep.step_greedy(id, &mut s)?;
+    }
+    let q = s.kv_last.as_ref().ok_or("no final cache")?.q_out[..KV_KEY_DIM].try_into()?;
+    let scores: BTreeMap<_, _> = s
+        .kv_mem
+        .entry_step
+        .iter()
+        .copied()
+        .zip(&s.kv_mem.keys)
+        .filter(|(step, _)| input.candidates.binary_search(step).is_ok())
+        .map(|(step, k)| (step, kv_score(q, k)))
+        .collect();
+    check(
+        scores.len() == input.candidates.len(),
+        "TRAIN source occurrence missing",
+    )?;
+    let target = row.value_steps[row.side];
+    let gold = scores[&target];
+    let other = scores[&row.value_steps[1 - row.side]];
+    let rank = 1 + scores
+        .iter()
+        .filter(|&(&t, &v)| v > gold || (v == gold && t < target))
+        .count();
+    check(
+        r["gold_score"] == gold && r["partner_score"] == other && r["rank"] == rank,
+        "checkpoint grade replay mismatch",
+    )
 }
 fn u(v: &Value) -> Res<u64> {
     v.as_u64().ok_or_else(|| "missing unsigned integer".into())
@@ -51,17 +175,28 @@ fn scrub(m: &mut ButterflyV4Model, base: &ButterflyV4Model, trunk: bool) -> Res<
 }
 fn main() -> Res<()> {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() != 3 {
-        return Err("usage: audit_train ORIGINAL_MODEL COMPLETED_RUN_DIR".into());
+    if args.len() != 4 {
+        return Err("usage: audit_train ORIGINAL_MODEL TOKENIZER COMPLETED_RUN_DIR".into());
     }
     let bytes = fs::read(&args[1])?;
     check(hash(&bytes) == BASE, "wrong base")?;
     let base = ButterflyV4Model::from_bytes(&bytes)?;
-    let dir = Path::new(&args[2]);
+    let tb = fs::read(&args[2])?;
+    let tokenizer_sha = hash(&tb);
+    check(
+        tokenizer_sha == "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+        "wrong tokenizer",
+    )?;
+    let inputs =
+        surfaces(&ByteBpeTokenizer::from_tokenizer_json_bytes(&tb).ok_or("bad tokenizer")?)?;
+    let initial = grouped(&base)?;
+    let dir = Path::new(&args[3]);
     let receipt: Value = serde_json::from_slice(&fs::read(dir.join("train-receipt.json"))?)?;
     let raw = fs::read(dir.join("train-steps.jsonl"))?;
     check(
-        receipt["base_sha"] == BASE && receipt["steps_sha"] == hash(&raw),
+        receipt["base_sha"] == BASE
+            && receipt["steps_sha"] == hash(&raw)
+            && receipt["tokenizer_sha"] == tokenizer_sha,
         "receipt hash mismatch",
     )?;
     let lines: Vec<Value> = std::str::from_utf8(&raw)?
@@ -97,6 +232,22 @@ fn main() -> Res<()> {
             )?;
             let mut words = [0; 4];
             for (n, e) in events.iter().enumerate() {
+                let input = inputs
+                    .get(string(&e["id"])?)
+                    .ok_or("unregistered update row")?;
+                let row = &input.row;
+                let side = if arm.ends_with("exchanged") {
+                    1 - row.side
+                } else {
+                    row.side
+                };
+                let target = (!inert).then_some(row.value_steps[side]);
+                check(
+                    e["gold_step"] == json!(target)
+                        && e["prefix_sha"] == input.prefix_sha
+                        && e["candidate_steps"] == json!(input.candidates),
+                    "training row identity or labels mismatch",
+                )?;
                 check(
                     e["step"] == (n + 1) && e["source_train_serve_equal"] == true,
                     "sequence or replay mismatch",
@@ -105,6 +256,11 @@ fn main() -> Res<()> {
                     check(
                         e["before"] == events[n - 1]["after"],
                         "weights do not form a chain",
+                    )?;
+                } else {
+                    check(
+                        e["before"] == initial,
+                        "initial weights differ from original model",
                     )?;
                 }
                 for (i, name) in ["wq", "wk", "shift_mix", "gate_bias"].iter().enumerate() {
@@ -137,6 +293,12 @@ fn main() -> Res<()> {
                 "checkpoint SHA mismatch",
             )?;
             let mut model = ButterflyV4Model::from_bytes(&bytes)?;
+            let final_groups = grouped(&model)?;
+            check(
+                final_groups == events[15]["after"] && final_groups == e["permitted_weights"],
+                "final checksum chain differs from candidate file",
+            )?;
+            let prep = ButterflyV4Prepared::from_model(&model)?;
             check(
                 model.step
                     == if arm == "frozen" {
@@ -159,7 +321,11 @@ fn main() -> Res<()> {
             }
             let mut primary: BTreeMap<u64, Vec<bool>> = BTreeMap::new();
             let mut rank1 = 0;
+            let mut grade_ids = BTreeSet::new();
             for r in grades {
+                let id = string(&r["id"])?;
+                check(grade_ids.insert(id), "duplicate grade ID")?;
+                regrade(&prep, inputs.get(id).ok_or("unknown grade row")?, r)?;
                 let m = r["gold_score"].as_i64().ok_or("gold")?
                     - r["partner_score"].as_i64().ok_or("partner")?;
                 check(r["margin"] == m, "margin wrong")?;

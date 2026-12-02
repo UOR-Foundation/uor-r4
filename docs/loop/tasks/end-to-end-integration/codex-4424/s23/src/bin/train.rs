@@ -136,13 +136,19 @@ fn schedule(examples: &[Example], seed: u64) -> Res<Vec<usize>> {
     }
     Ok(out)
 }
-fn replay(model: &ButterflyV4Model, row: &Row) -> Res<ButterflyV4FastSession> {
+struct Served {
+    state: ButterflyV4FastSession,
+    history: Vec<uor_r4_native_vector::butterfly_kvread::KvStepCache>,
+}
+fn replay(model: &ButterflyV4Model, row: &Row) -> Res<Served> {
     let prep = ButterflyV4Prepared::from_model(model)?;
     let mut state = prep.new_session();
+    let mut history = Vec::with_capacity(row.tokens.len());
     for &id in &row.tokens {
         prep.step_greedy(id, &mut state)?;
+        history.push(state.kv_last.as_ref().ok_or("missing served read")?.clone());
     }
-    Ok(state)
+    Ok(Served { state, history })
 }
 fn grade(model: &ButterflyV4Model, examples: &[Example]) -> Res<Vec<Value>> {
     use uor_r4_native_vector::butterfly_kvread::{kv_score, KV_KEY_DIM};
@@ -232,7 +238,7 @@ fn run_arm(
                 &mut adam,
                 &mut work,
                 &g,
-                trunk,
+                trunk || arm == "zero",
                 0x5332_3300 ^ (seed << 16) ^ n as u64,
             )?;
         }
@@ -354,6 +360,21 @@ mod tests {
         let (zero, loss) = gradient(&model, &mut work, &served, &e, None, true)?;
         assert_eq!(loss, 0);
         assert!(zero.zero());
+        for trunk_permission in [false, true] {
+            let mut unchanged = model.clone();
+            let mut adam = ButterflyV4AdamState::zeros_for(&unchanged);
+            update(
+                &mut unchanged,
+                &mut adam,
+                &mut work,
+                &zero,
+                trunk_permission,
+                9,
+            )?;
+            assert_eq!(unchanged.step, model.step + 1);
+            unchanged.step = model.step;
+            assert_eq!(unchanged, model);
+        }
         let mut active = None;
         for &address in &e.steps {
             let (local, loss) = gradient(&model, &mut work, &served, &e, Some(address), false)?;
@@ -369,9 +390,17 @@ mod tests {
             }
         }
         let g = active.ok_or("no active synthetic source")?;
-        served.kv_mem.keys[0][0] ^= 1;
+        // A mid-prompt projection word invisible to the final query must also be checked.
+        served.history[2].q_zmid[0] ^= 1;
         assert!(model
-            .accumulate_research_source_grad(&e.row.tokens, &e.steps, None, &served, &mut work)
+            .accumulate_research_source_grad(
+                &e.row.tokens,
+                &e.steps,
+                None,
+                &served.state,
+                &served.history,
+                &mut work
+            )
             .is_err());
         let mut adam = ButterflyV4AdamState::zeros_for(&model);
         let before = Weights::read(&model)?;

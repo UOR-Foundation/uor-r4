@@ -1813,7 +1813,7 @@ impl ButterflyV4Model {
         }
 
         let source_credit = match source {
-            Some(obs) => obs.credit(&kv_mem, caches.last().and_then(|c| c.kv.as_ref()), carry, shift_hist)?,
+            Some(obs) => obs.credit(&kv_mem, &caches, carry, shift_hist)?,
             None => None,
         };
         if let Some(credit) = &source_credit {
