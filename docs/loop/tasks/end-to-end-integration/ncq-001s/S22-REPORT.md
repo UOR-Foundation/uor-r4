@@ -66,6 +66,8 @@ diff "$data/verified.json" /tmp/ncq-s22-verified.json
 
 The original native command was `ncq001s22 fit TOKENIZER CHECKPOINT OUTPUT_DIR` using the release binary built with `cargo build --offline --locked --release --manifest-path "$study/Cargo.toml"`. For a TRAIN/DEV replication use the pinned runner, matching inputs, and a fresh private output directory. Both test-opening markers and the test evidence file were absent in the registered original directory after the negative gate. Raw observations contain hashes and measurements. The checkpoints remain on the workstation.
 
+A later [cross-project diagnosis](S22-DIAGNOSIS.md) applies two post-hoc bounds to these same sealed rows and compares the result with the Wick and auxiliary reader studies.
+
 ## Scope and ranked next research
 
 We chose four synthetic training articles, four development articles, two schedules from one checkpoint, eight paired-question updates, and a matched zero-credit optimizer control. This design tests the direction of the local hinge signal. It has one question template and one exposure to each training article/order per schedule. The reverse path supplies a local source-credit surrogate with a frozen trunk. The stored norms/dots support direction and consistency checks, while per-coordinate gradient vectors were not archived. The same data in the two schedules limit independent replication. The architecture's absolute capacity, GPU behavior and transfer to prose remain open. No self-fed generation, EOS, permission behavior, retention, or conversational milestone was scored.

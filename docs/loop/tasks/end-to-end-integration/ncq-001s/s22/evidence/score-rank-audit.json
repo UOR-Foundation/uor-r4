@@ -1,0 +1,25 @@
+{
+  "by_split": [
+    {
+      "split": "dev",
+      "count": 80,
+      "certified": 80
+    },
+    {
+      "split": "train",
+      "count": 80,
+      "certified": 80
+    }
+  ],
+  "closest_to_bound": {
+    "split": "train",
+    "arm": "exchanged",
+    "seed": 73,
+    "article": 2,
+    "reversed": false,
+    "determinant": -638436,
+    "twice_error_bound": 60670,
+    "nonsingular": true,
+    "bound_ratio": 21.046184275589255
+  }
+}
