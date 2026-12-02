@@ -9,8 +9,8 @@
 //! served here are one definition.
 use super::*;
 use std::sync::Arc;
-use uor_r4_reader_runtime::conjunction::saved::Reader;
-use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderReply, ReaderSelection, ReaderTurn};
+use uor_r4_reader_runtime::conjunction::saved::{Reader, MAGIC_TRUNK};
+use uor_r4_reader_runtime::conjunction::trunk_key::TrunkKey;
 
 pub(super) const SCHEMA: &str = "uor-r4.lut-discrete-question-reader/1";
 
@@ -70,18 +70,24 @@ pub(super) fn read(
     {
         return Err(invalid("question reader or parent binding mismatch"));
     }
-    let reader = Reader::from_bytes(reader_file)
+    let mut model = IntegerDiscreteModel::from_bytes(parent)?;
+    // A reader keyed by a trunk is read with this parent's own tables, and
+    // is refused unless they are the tables it was written beside.
+    let trunk = if reader_file.starts_with(MAGIC_TRUNK) {
+        Some(model.question_trunk_key()?)
+    } else {
+        None
+    };
+    let reader = Reader::from_bytes_beside(reader_file, trunk)
         .map_err(|error| invalid(format!("question reader file: {error}")))?;
-    let mut model =
-        IntegerDiscreteModel::read_container(parent, ContainerSlot::QuestionReaderParent)?;
+    if model.question_reader.is_some() {
+        return Err(invalid("nested question reader carrier"));
+    }
     if reader.vocabulary != model.shape.vocabulary {
         return Err(invalid(
             "question reader and parent are over different vocabularies",
         ));
     }
-    // Resolve the legacy M1 tokenizer pin against the parent while its own
-    // artifact digest is still available.
-    model.tokenizer_sha256 = model.tokenizer_sha256().map(str::to_owned);
     model.question_reader = Some(Carried {
         reader: Arc::new(reader),
         sha256: envelope.reader_sha256,
@@ -91,6 +97,29 @@ pub(super) fn read(
 }
 
 impl IntegerDiscreteModel {
+    /// The trunk tables a question reader keys its forms by: each token's
+    /// root in the four blocks, the step frame of each root and the
+    /// composition of two frames. They are this artifact's position
+    /// transport (`F_p = COMPOSE[step(b, root(p, b)), F_{p-1}]`).
+    pub fn question_trunk_key(&self) -> Result<TrunkKey> {
+        let trunk = self
+            .trunk
+            .as_ref()
+            .ok_or_else(|| invalid("this artifact has no trunk tables"))?;
+        if self.codebook_roots.len() != self.shape.vocabulary as usize {
+            return Err(invalid("this artifact has no root row for every token"));
+        }
+        TrunkKey {
+            roots: self.codebook_roots.clone(),
+            steps: trunk.step_candidates.to_vec(),
+            compose: COMPOSE.to_vec(),
+            by: Default::default(),
+            codes: Vec::new(),
+        }
+        .checked()
+        .map_err(|error| invalid(format!("trunk key: {error}")))
+    }
+
     /// The carried question reader, if this artifact has one.
     pub fn question_reader(&self) -> Option<&Reader> {
         self.question_reader.as_ref().map(|c| c.reader.as_ref())
@@ -104,93 +133,31 @@ impl IntegerDiscreteModel {
     /// Answers a prompt from the carried reader's rows: at most `limit`
     /// token ids, ending at the reader's end token when it is reached.
     pub fn question_reply(&self, prompt: &[u32], limit: usize) -> Result<Vec<u32>> {
-        Ok(self
-            .question_reply_selected(prompt, limit, ReaderSelection::Saved, false)?
-            .tokens)
-    }
-
-    /// Answers with an explicit frozen-state read policy and optional raw steps.
-    pub fn question_reply_selected(
-        &self,
-        prompt: &[u32],
-        limit: usize,
-        selection: ReaderSelection,
-        observe: bool,
-    ) -> Result<ReaderReply> {
-        self.question_reply_on_turn(prompt, limit, selection, observe, None)
-    }
-
-    /// Read the requested turn against its original serialized user range.
-    /// Release actions require [`Self::question_reply_with_home_source`] and
-    /// matching tokenizer metadata.
-    pub fn question_reply_on_turn(
-        &self,
-        prompt: &[u32],
-        limit: usize,
-        selection: ReaderSelection,
-        observe: bool,
-        turn: Option<&ReaderTurn>,
-    ) -> Result<ReaderReply> {
-        self.question_reply_with_home_source(prompt, limit, selection, observe, turn, None)
-    }
-
-    /// Supplies addressed tokenizer metadata to the opt-in development action.
-    /// Release actions require the `home-release-dev` Cargo feature.
-    pub fn question_reply_with_home_source(
-        &self,
-        prompt: &[u32],
-        limit: usize,
-        selection: ReaderSelection,
-        observe: bool,
-        turn: Option<&ReaderTurn>,
-        home_words: Option<&HomeWords>,
-    ) -> Result<ReaderReply> {
-        #[cfg(not(feature = "home-release-dev"))]
-        if selection.home_action().is_some() {
-            return Err(invalid(
-                "home release actions require the home-release-dev Cargo feature",
-            ));
-        }
         let reader = self
             .question_reader()
             .ok_or_else(|| invalid("this artifact carries no question reader"))?;
         if prompt.iter().any(|&id| id >= reader.vocabulary) {
             return Err(invalid("a prompt id is past the vocabulary"));
         }
-        if selection.needs_turn() {
-            let frame =
-                turn.ok_or_else(|| invalid("this read policy requires a framed user message"))?;
-            if prompt.get(frame.user_content.clone()).is_none()
-                || [
-                    frame.period,
-                    frame.other_sentence_ends[0],
-                    frame.other_sentence_ends[1],
-                ]
-                .iter()
-                .any(|&word| word >= reader.vocabulary)
-                || frame.other_sentence_ends.contains(&frame.period)
-                || frame.other_sentence_ends[0] == frame.other_sentence_ends[1]
-            {
-                return Err(invalid("invalid question reader turn boundaries"));
-            }
-        }
-        reader
-            .reply_with_home_source(prompt, limit, selection, observe, turn, home_words)
-            .map_err(|error| invalid(error.to_string()))
+        Ok(reader.reply(prompt, limit))
     }
 }
 
 #[cfg(test)]
-pub(super) mod tests {
+mod tests {
     use super::*;
-    use uor_r4_reader_runtime::conjunction::{bind::BindTable, HomeActionPolicy, Reads, StandBy};
+    use uor_r4_reader_runtime::conjunction::{bind::BindTable, free::Update, Reads, StandBy};
 
     /// Told: BOS x IS v DOT EOS WHAT x QM MARK | YOU GREW v DOT EOS
     fn told(x: u32, v: u32) -> Vec<u32> {
         vec![0, x, 2, v, 3, 1, 4, x, 5, 6, 8, 9, v, 3, 1]
     }
 
-    pub(in crate::discrete_d11) fn reader_file() -> Vec<u8> {
+    fn reader_file() -> Vec<u8> {
+        reader_file_beside(None)
+    }
+
+    fn reader_file_beside(trunk: Option<TrunkKey>) -> Vec<u8> {
         let mut tokens = Vec::new();
         let mut eligible = Vec::new();
         for index in 0..12u32 {
@@ -198,7 +165,7 @@ pub(super) mod tests {
             tokens.extend(told(20 + index, 40 + index));
             eligible.extend(at + 10..at + 15);
         }
-        let (reader, _) = Reader::train(
+        let (reader, _) = Reader::train_by(
             &tokens,
             &eligible,
             64,
@@ -213,6 +180,8 @@ pub(super) mod tests {
             BindTable::default(),
             false,
             Reads::default(),
+            Update::InOrder,
+            trunk,
         )
         .unwrap();
         let (bytes, _) = reader.to_bytes(1);
@@ -223,26 +192,29 @@ pub(super) mod tests {
         super::super::tests::plain_artifact(vocabulary)
     }
 
+    /// A reader keyed by a trunk is read with the parent's own tables, so a
+    /// parent that has none cannot carry it.
     #[test]
-    fn ordinary_question_reader_and_its_parent_load_in_their_declared_slots() {
-        let base = route_artifact(64);
-        let question = pack_question_reader(&base, &reader_file()).unwrap();
-        assert!(
-            IntegerDiscreteModel::read_container(&base, ContainerSlot::QuestionReaderParent)
-                .is_ok()
-        );
-        assert!(
-            IntegerDiscreteModel::read_container(&question, ContainerSlot::ActionReaderParent)
-                .is_ok()
-        );
-        assert!(
-            IntegerDiscreteModel::read_container(&base, ContainerSlot::ActionReaderParent).is_err()
-        );
-        assert!(IntegerDiscreteModel::read_container(
-            &question,
-            ContainerSlot::QuestionReaderParent
-        )
-        .is_err());
+    fn a_trunk_keyed_reader_is_refused_behind_a_parent_without_its_trunk() {
+        let key = TrunkKey {
+            roots: (0..64usize).map(|token| [(token % 16) as u8; 4]).collect(),
+            steps: (0..64u8).collect(),
+            compose: COMPOSE.to_vec(),
+            by: Default::default(),
+            codes: Vec::new(),
+        }
+        .checked()
+        .unwrap();
+        let file = reader_file_beside(Some(key.clone()));
+        assert!(file.starts_with(MAGIC_TRUNK));
+        let prompt = told(60, 61)[..10].to_vec();
+        let beside = Reader::from_bytes_beside(&file, Some(key)).unwrap();
+        assert_eq!(beside.reply(&prompt, 8), vec![8, 9, 61, 3, 1]);
+        assert!(Reader::from_bytes(&file).is_err());
+        let parent = route_artifact(64);
+        let plain = IntegerDiscreteModel::from_bytes(&parent).unwrap();
+        assert!(plain.question_trunk_key().is_err());
+        assert!(pack_question_reader(&parent, &file).is_err());
     }
 
     #[test]
@@ -290,72 +262,5 @@ pub(super) mod tests {
         assert!(pack_question_reader(&route_artifact(2), &file).is_err());
         assert!(pack_question_reader(&packed, &file).is_err());
         assert!(pack_question_reader(&parent, &file[..file.len() - 1]).is_err());
-    }
-
-    #[test]
-    fn carried_home_release_requires_the_feature_and_exact_metadata_on_every_mode() {
-        let packed = pack_question_reader(&route_artifact(64), &reader_file()).unwrap();
-        let model = IntegerDiscreteModel::from_bytes(&packed).unwrap();
-        let prompt = &told(60, 61)[..10];
-        let turn = ReaderTurn {
-            user_content: 1..9,
-            period: 3,
-            other_sentence_ends: [5, 6],
-        };
-        #[cfg(feature = "home-release-dev")]
-        let (exact, stale) = {
-            let exact_ids = &prompt[turn.user_content.clone()];
-            let mut stale_ids = exact_ids.to_vec();
-            stale_ids[0] -= 1;
-            let words =
-                |ids| HomeWords::from_tokens(1, ids, |id| vec![b'a' + id as u8 % 26]).unwrap();
-            (words(exact_ids), words(&stale_ids))
-        };
-        for action in [
-            HomeActionPolicy::Wording,
-            HomeActionPolicy::Stop,
-            HomeActionPolicy::Repeat,
-        ] {
-            let mode = ReaderSelection::HomeRelease(action);
-            let missing = model
-                .question_reply_on_turn(prompt, 8, mode, false, Some(&turn))
-                .unwrap_err();
-            #[cfg(not(feature = "home-release-dev"))]
-            {
-                assert!(missing.to_string().contains("home-release-dev"));
-                let explicit = model
-                    .question_reply_with_home_source(prompt, 8, mode, false, Some(&turn), None)
-                    .unwrap_err();
-                assert!(explicit.to_string().contains("home-release-dev"));
-            }
-            #[cfg(feature = "home-release-dev")]
-            {
-                assert!(missing.to_string().contains("tokenizer metadata"));
-                assert!(model
-                    .question_reply_with_home_source(
-                        prompt,
-                        8,
-                        mode,
-                        false,
-                        Some(&turn),
-                        Some(&stale)
-                    )
-                    .is_err());
-                assert!(model
-                    .question_reply_with_home_source(
-                        prompt,
-                        8,
-                        mode,
-                        false,
-                        Some(&turn),
-                        Some(&exact)
-                    )
-                    .is_ok());
-            }
-        }
-        assert_eq!(
-            model.question_reply(prompt, 8).unwrap(),
-            vec![8, 9, 61, 3, 1]
-        );
     }
 }

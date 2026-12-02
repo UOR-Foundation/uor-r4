@@ -244,20 +244,17 @@ pub fn wasm_leaked_models() -> u64 {
 // The M1 discrete artifact (`uor-r4.lut-discrete/1`) is a different runtime:
 // it has no incremental session, so it is served as stateless prefix
 // evaluation. It keeps its own handle space; one loaded model per worker.
-//
-// With no session borrowing it, a discrete model needs no `'static` lifetime:
-// its slot owns it, and [`wasm_unload_discrete`] drops it so the next load
-// reuses that memory (#4372). Leaking it kept ~69 MiB of linear memory per
-// reload of the public M1 trunk for the life of the worker.
 
-/// One loaded discrete model, owned by its slot.
+/// One loaded discrete model (leaked, `'static`).
 struct DiscreteSlot {
-    model: IntegerDiscreteModel,
+    model: &'static IntegerDiscreteModel,
 }
 
 thread_local! {
     static DISCRETE_SLOTS: RefCell<Vec<Option<Box<DiscreteSlot>>>> = const { RefCell::new(Vec::new()) };
 }
+
+static LEAKED_DISCRETE: AtomicU64 = AtomicU64::new(0);
 
 /// One opaque call into the discrete slot table.
 #[inline(never)]
@@ -286,31 +283,18 @@ pub fn wasm_load_discrete(artifact: &[u8]) -> Result<u32, String> {
         IntegerDiscreteModel::from_bytes(artifact).map_err(|e| format!("{e:?}"))?;
     DISCRETE_SLOTS.with(|t| {
         let mut table = t.borrow_mut();
-        let slot = Some(Box::new(DiscreteSlot { model }));
-        if let Some((i, free)) = table.iter_mut().enumerate().find(|(_, s)| s.is_none()) {
-            *free = slot;
+        let Some((i, slot)) = table.iter_mut().enumerate().find(|(_, s)| s.is_none()) else {
+            table.push(None);
+            let i = table.len() - 1;
+            let model_ref: &'static IntegerDiscreteModel = Box::leak(Box::new(model));
+            LEAKED_DISCRETE.fetch_add(1, Ordering::Relaxed);
+            table[i] = Some(Box::new(DiscreteSlot { model: model_ref }));
             return Ok(i as u32);
-        }
-        table.push(slot);
-        Ok((table.len() - 1) as u32)
-    })
-}
-
-/// Drop a loaded discrete model and free its handle for reuse. The handle is
-/// unknown to every discrete export afterwards; an unknown handle is an error.
-#[inline(never)]
-pub fn wasm_unload_discrete(handle: u32) -> Result<(), String> {
-    DISCRETE_SLOTS.with(|t| {
-        let handle = core::hint::black_box(handle);
-        let mut table = t.borrow_mut();
-        let i = handle as usize;
-        match table.get_mut(i).and_then(Option::take) {
-            Some(slot) => {
-                drop(slot);
-                Ok(())
-            }
-            None => Err(format!("unknown discrete handle {handle}")),
-        }
+        };
+        let model_ref: &'static IntegerDiscreteModel = Box::leak(Box::new(model));
+        LEAKED_DISCRETE.fetch_add(1, Ordering::Relaxed);
+        *slot = Some(Box::new(DiscreteSlot { model: model_ref }));
+        Ok(i as u32)
     })
 }
 

@@ -33,8 +33,6 @@ use uor_r4_integer::model::{IntegerModel, IntegerSession, IntegerStep};
 use uor_r4_integer::openai::OpenAiServing;
 use uor_r4_integer::pair_experts::{Check, PairExperts, Ratio, Setting, Verdict};
 use uor_r4_integer::paired_role::{DetachedWordSites, RequestedReplayArm, RoleSpan};
-#[cfg(feature = "reader-serving")]
-use uor_r4_integer::role_action;
 use uor_r4_integer::sampling::SamplePolicy;
 use uor_r4_integer::stack::{
     is_dialogue_query, recall_from_dialogue, ContentReadout, CopyRule, IntegerStackModel,
@@ -46,13 +44,6 @@ const STACK_DECODING: &str =
     "greedy serve_step with optional complete prompt/reply retrieval and artifact-bound content-readout sidecars";
 use uor_r4_integer::ordinary_p4::{encode_discrete_messages, load_discrete_tokenizer};
 use uor_r4_integer::{IntegerError, Result};
-#[cfg(feature = "home-release-dev")]
-use uor_r4_reader_runtime::conjunction::{
-    FirstJobAnchorPolicy, HomeActionPolicy, RepeatSuccessorPolicy, RepeatValuePolicy,
-    ThirdReleasePolicy,
-};
-#[cfg(feature = "reader-serving")]
-use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderReply, ReaderSelection, ReaderTurn};
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
@@ -102,12 +93,12 @@ struct CliArgs {
     p1_path: Option<PathBuf>,
     #[cfg(feature = "p1-count-serving")]
     p1_trace: bool,
-    #[cfg(feature = "reader-serving")]
-    question_reader_selection: ReaderSelection,
-    #[cfg(feature = "reader-serving")]
-    question_reader_trace: bool,
-    #[cfg(feature = "reader-serving")]
-    instruction_state_path: Option<PathBuf>,
+    #[cfg(feature = "p1-count-serving")]
+    p4_source_gate: Option<PathBuf>,
+    #[cfg(feature = "p1-count-serving")]
+    p4_source_mode: Option<S4SourceMode>,
+    #[cfg(feature = "p1-count-serving")]
+    p4_lexical: Option<PathBuf>,
     ordered_role_trace: bool,
     role_replay: Option<RoleReplay>,
     pair_replay: pair_rank::Replay,
@@ -377,12 +368,12 @@ impl Default for CliArgs {
             p1_path: None,
             #[cfg(feature = "p1-count-serving")]
             p1_trace: false,
-            #[cfg(feature = "reader-serving")]
-            question_reader_selection: ReaderSelection::Saved,
-            #[cfg(feature = "reader-serving")]
-            question_reader_trace: false,
-            #[cfg(feature = "reader-serving")]
-            instruction_state_path: None,
+            #[cfg(feature = "p1-count-serving")]
+            p4_source_gate: None,
+            #[cfg(feature = "p1-count-serving")]
+            p4_source_mode: None,
+            #[cfg(feature = "p1-count-serving")]
+            p4_lexical: None,
             ordered_role_trace: false,
             role_replay: None,
             pair_replay: pair_rank::Replay::default(),
@@ -430,7 +421,7 @@ impl Default for CliArgs {
 fn print_usage() {
     eprintln!("Usage: uor-chat --bundle <PATH> [OPTIONS]");
     eprintln!("       uor-chat --stack <ARTIFACT.lut> --tokenizer <TOKENIZER.json> [OPTIONS]");
-    eprintln!("       uor-chat --discrete <ARTIFACT.lut> (--prompt-ids <CSV> | --tokenizer <JSON> (--say <TEXT> | --script <PATH>)) [OPTIONS]");
+    eprintln!("       uor-chat --discrete <ARTIFACT.lut> (--prompt-ids <CSV> | --tokenizer <JSON> --say <TEXT> | --tokenizer <JSON> --messages <FILE>) [OPTIONS]");
     eprintln!();
     eprintln!("Options:");
     eprintln!(
@@ -458,38 +449,6 @@ fn print_usage() {
     #[cfg(feature = "p1-count-serving")]
     eprintln!("      --p4-source-mode <MODE> active (default), disabled, wrong-address, role-blind, shuffled-role");
     eprintln!("      --discrete <ARTIFACT>   UORLUT01 discrete artifact; one-shot");
-    #[cfg(feature = "reader-serving")]
-    eprintln!("      --question-reader-pair-agreement  experimental pointer agreement for a carried reader");
-    #[cfg(feature = "reader-serving")]
-    eprintln!(
-        "      --question-reader-role   acquire the opening form from the final user question"
-    );
-    #[cfg(feature = "reader-serving")]
-    eprintln!(
-        "      --question-reader-cursor advance an authenticated physical value through its period"
-    );
-    #[cfg(feature = "reader-serving")]
-    eprintln!("      --question-reader-home-entry  enter the verified current-turn value after an opening");
-    #[cfg(feature = "reader-serving")]
-    eprintln!("      --question-reader-keep-opening  retain a witnessed opening at the same release on retry");
-    #[cfg(feature = "reader-serving")]
-    eprintln!("      --question-reader-home-rival  test entry with a different same-token source");
-    #[cfg(feature = "home-release-dev")]
-    eprintln!("      --question-reader-home-action wording|stop|repeat  test one action at the verified home release");
-    #[cfg(feature = "home-release-dev")]
-    eprintln!("      --question-reader-job-anchor native|question|declaration  choose the source of the first job token");
-    #[cfg(feature = "home-release-dev")]
-    eprintln!("      --question-reader-repeat-next native|generated|wrong-user  test one successor of the repeated opener");
-    #[cfg(feature = "home-release-dev")]
-    eprintln!("      --question-reader-repeat-value native|original|rival  test entry after an authenticated repeated job opening");
-    #[cfg(feature = "home-release-dev")]
-    eprintln!("      --question-reader-third-release native|stop|home  test one action after the repeated value's physical period");
-    #[cfg(feature = "reader-serving")]
-    eprintln!(
-        "      --question-reader-trace  record initial and retry decode steps for a carried reader"
-    );
-    #[cfg(feature = "reader-serving")]
-    eprintln!("      --instruction-state-file <PATH>  supply bound instruction fields for a protocol-2 script diagnostic");
     #[cfg(feature = "p1-count-serving")]
     eprintln!("                              Counts may be embedded in the artifact");
     eprintln!("      --ordered-role-trace   include full-prefix ordered-role candidate details");
@@ -607,14 +566,6 @@ fn print_usage() {
 
 fn parse_cli_args() -> CliArgs {
     let mut args = CliArgs::default();
-    #[cfg(feature = "reader-serving")]
-    let (mut home_entry, mut keep_opening, mut home_rival) = (false, false, false);
-    #[cfg(feature = "home-release-dev")]
-    let mut home_action = None;
-    #[cfg(feature = "home-release-dev")]
-    let (mut first_job_anchor, mut repeat_successor) = (None, None);
-    #[cfg(feature = "home-release-dev")]
-    let (mut repeat_value, mut third_release) = (None, None);
     let raw: Vec<String> = std::env::args().skip(1).collect();
     let mut idx = 0;
 
@@ -814,145 +765,77 @@ fn parse_cli_args() -> CliArgs {
                 };
             }
             "--contextual-source-trace" => args.contextual_source_trace = true,
-            #[cfg(feature = "reader-serving")]
-            "--question-reader-pair-agreement" => {
-                if args.question_reader_selection == ReaderSelection::Saved {
-                    args.question_reader_selection = ReaderSelection::PairAgreement;
-                }
-            }
-            #[cfg(feature = "reader-serving")]
-            "--question-reader-role" => {
-                args.question_reader_selection = args.question_reader_selection.with_role()
-            }
-            #[cfg(feature = "reader-serving")]
-            "--question-reader-cursor" => {
-                args.question_reader_selection = args.question_reader_selection.with_cursor()
-            }
-            #[cfg(feature = "reader-serving")]
-            "--question-reader-home-entry" => home_entry = true,
-            #[cfg(feature = "reader-serving")]
-            "--question-reader-keep-opening" => keep_opening = true,
-            #[cfg(feature = "reader-serving")]
-            "--question-reader-home-rival" => home_rival = true,
-            #[cfg(all(feature = "reader-serving", not(feature = "home-release-dev")))]
-            "--question-reader-home-action" => {
-                eprintln!("--question-reader-home-action requires a build with the home-release-dev Cargo feature");
-                process::exit(2);
-            }
-            #[cfg(feature = "home-release-dev")]
-            "--question-reader-job-anchor" => {
+            "--authenticated-copy" => args.authenticated_copy = true,
+            "--native-period-release" => args.native_period_release = true,
+            "--verified-span-release" => {
                 idx += 1;
-                let policy = match raw.get(idx).map(String::as_str) {
-                    Some("native") => FirstJobAnchorPolicy::Native,
-                    Some("question") => FirstJobAnchorPolicy::Question,
-                    Some("declaration") => FirstJobAnchorPolicy::Declaration,
-                    _ => {
-                        eprintln!("--question-reader-job-anchor requires native, question or declaration");
-                        process::exit(2);
-                    }
+                let Some(path) = raw.get(idx) else {
+                    eprintln!("--verified-span-release requires a JSON control file");
+                    process::exit(1);
                 };
-                if first_job_anchor.replace(policy).is_some() {
-                    eprintln!("use --question-reader-job-anchor once");
-                    process::exit(2);
-                }
+                args.verified_span_release_path = Some(PathBuf::from(path));
             }
-            #[cfg(feature = "home-release-dev")]
-            "--question-reader-repeat-next" => {
+            "--native-occurrence-trace" => args.native_occurrence_trace = true,
+            "--no-native-occurrence" => args.no_native_occurrence = true,
+            flag @ ("--interval-features" | "--interval-relation-features") => {
+                let relations = flag == "--interval-relation-features";
                 idx += 1;
-                let policy = match raw.get(idx).map(String::as_str) {
-                    Some("native") => RepeatSuccessorPolicy::Native,
-                    Some("generated") => RepeatSuccessorPolicy::Generated,
-                    Some("wrong-user") => RepeatSuccessorPolicy::WrongUser,
-                    _ => {
-                        eprintln!("--question-reader-repeat-next requires native, generated or wrong-user");
-                        process::exit(2);
-                    }
-                };
-                if repeat_successor.replace(policy).is_some() {
-                    eprintln!("use --question-reader-repeat-next once");
-                    process::exit(2);
-                }
-            }
-            #[cfg(all(feature = "reader-serving", not(feature = "home-release-dev")))]
-            "--question-reader-job-anchor" | "--question-reader-repeat-next" => {
-                eprintln!("address comparison requires the home-release-dev Cargo feature");
-                process::exit(2);
-            }
-            #[cfg(feature = "home-release-dev")]
-            "--question-reader-repeat-value" => {
-                idx += 1;
-                let policy = match raw.get(idx).map(String::as_str) {
-                    Some("native") => RepeatValuePolicy::Native,
-                    Some("original") => RepeatValuePolicy::Original,
-                    Some("rival") => RepeatValuePolicy::Rival,
-                    _ => {
-                        eprintln!(
-                            "--question-reader-repeat-value requires native, original or rival"
-                        );
-                        process::exit(2);
-                    }
-                };
-                if repeat_value.replace(policy).is_some() {
-                    eprintln!("use --question-reader-repeat-value once");
-                    process::exit(2);
-                }
-            }
-            #[cfg(feature = "home-release-dev")]
-            "--question-reader-third-release" => {
-                idx += 1;
-                let policy = match raw.get(idx).map(String::as_str) {
-                    Some("native") => ThirdReleasePolicy::Native,
-                    Some("stop") => ThirdReleasePolicy::Stop,
-                    Some("home") => ThirdReleasePolicy::Home,
-                    _ => {
-                        eprintln!("--question-reader-third-release requires native, stop or home");
-                        process::exit(2);
-                    }
-                };
-                if third_release.replace(policy).is_some() {
-                    eprintln!("use --question-reader-third-release once");
-                    process::exit(2);
-                }
-            }
-            #[cfg(all(feature = "reader-serving", not(feature = "home-release-dev")))]
-            "--question-reader-repeat-value" | "--question-reader-third-release" => {
-                eprintln!("repeated value controls require the home-release-dev Cargo feature");
-                process::exit(2);
-            }
-            #[cfg(feature = "home-release-dev")]
-            "--question-reader-home-action" => {
-                idx += 1;
-                let policy = match raw.get(idx).map(String::as_str) {
-                    Some("wording") => HomeActionPolicy::Wording,
-                    Some("stop") => HomeActionPolicy::Stop,
-                    Some("repeat") => HomeActionPolicy::Repeat,
-                    _ => {
-                        eprintln!("--question-reader-home-action requires wording, stop or repeat");
-                        process::exit(2);
-                    }
-                };
-                if home_action.replace(policy).is_some() {
-                    eprintln!("use --question-reader-home-action once");
-                    process::exit(2);
-                }
-            }
-            #[cfg(feature = "reader-serving")]
-            "--question-reader-trace" => args.question_reader_trace = true,
-            #[cfg(feature = "reader-serving")]
-            "--instruction-state-file" => {
-                idx += 1;
-                let Some(path) = raw.get(idx).filter(|path| !path.starts_with("--")) else {
-                    eprintln!("--instruction-state-file requires a path");
-                    process::exit(2);
+                let Some(path) = raw.get(idx) else {
+                    eprintln!("{flag} requires a JSONL input file");
+                    process::exit(1);
                 };
                 if args
-                    .instruction_state_path
-                    .replace(PathBuf::from(path))
-                    .is_some()
+                    .interval_features
+                    .as_ref()
+                    .is_some_and(|capture| capture.relations != relations)
                 {
-                    eprintln!("use --instruction-state-file once");
-                    process::exit(2);
+                    eprintln!("--interval-features and --interval-relation-features are mutually exclusive");
+                    process::exit(1);
                 }
+                args.interval_features = Some(IntervalCapture {
+                    path: PathBuf::from(path),
+                    relations,
+                });
+            }
+            "--interval-supplied-stop" => args.interval_supplied_stop = true,
+            "--ordinary-termination" => {
+                idx += 1;
+                args.ordinary_termination = match raw.get(idx).map(String::as_str) {
+                    Some("off") => native_termination::Mode::Off,
+                    Some("generic") => native_termination::Mode::Generic,
+                    Some("verified-end") => native_termination::Mode::VerifiedEnd,
+                    _ => {
+                        eprintln!("--ordinary-termination requires off, generic, or verified-end");
+                        process::exit(1);
+                    }
+                };
+            }
+            "--ordinary-termination-trace" => args.ordinary_termination_trace = true,
+            "--ordinary-termination-capture" => {
+                idx += 1;
+                let Some(path) = raw.get(idx) else {
+                    eprintln!("--ordinary-termination-capture requires a JSONL input file");
+                    process::exit(1);
+                };
+                args.ordinary_termination_capture = Some(PathBuf::from(path));
+            }
+            "--interval-supplied-source" => {
+                idx += 1;
+                let Some(path) = raw.get(idx) else {
+                    eprintln!("--interval-supplied-source requires an original interval JSON file");
+                    process::exit(1);
+                };
+                args.interval_supplied_source = Some(PathBuf::from(path));
+            }
+            "--word-ending" => args.word_ending = true,
+            "--word-ending-source" => {
+                idx += 1;
+                let source = raw.get(idx).and_then(|value| value.parse::<u16>().ok());
+                if source.is_none() {
+                    eprintln!("--word-ending-source requires an unsigned 16-bit position");
+                    process::exit(1);
+                }
+                args.word_ending_source = source;
             }
             "--discrete" => {
                 idx += 1;
@@ -1278,61 +1161,6 @@ fn parse_cli_args() -> CliArgs {
         idx += 1;
     }
 
-    #[cfg(feature = "reader-serving")]
-    {
-        if home_entry && home_rival {
-            eprintln!("choose one of --question-reader-home-entry and --question-reader-home-rival");
-            process::exit(2);
-        }
-        args.question_reader_selection = args.question_reader_selection.with_home_handoff(
-            home_entry || home_rival,
-            keep_opening,
-            home_rival,
-        );
-        #[cfg(feature = "home-release-dev")]
-        if let Some(policy) = home_action {
-            if args.question_reader_selection != ReaderSelection::VerifiedEntryAndOpening {
-                eprintln!("--question-reader-home-action requires --question-reader-home-entry and --question-reader-keep-opening");
-                process::exit(2);
-            }
-            args.question_reader_selection = ReaderSelection::HomeRelease(policy);
-        }
-        #[cfg(feature = "home-release-dev")]
-        if first_job_anchor.is_some() || repeat_successor.is_some() {
-            let Some(action @ (HomeActionPolicy::Stop | HomeActionPolicy::Repeat)) = home_action else {
-                eprintln!("address comparison requires --question-reader-home-action stop or repeat");
-                process::exit(2);
-            };
-            args.question_reader_selection = ReaderSelection::AddressComparison {
-                action,
-                first_job: first_job_anchor.unwrap_or(FirstJobAnchorPolicy::Native),
-                successor: repeat_successor.unwrap_or(RepeatSuccessorPolicy::Native),
-            };
-        }
-        #[cfg(feature = "home-release-dev")]
-        if repeat_value.is_some() || third_release.is_some() {
-            let Some(action @ (HomeActionPolicy::Stop | HomeActionPolicy::Repeat)) = home_action
-            else {
-                eprintln!(
-                    "repeated value controls require --question-reader-home-action stop or repeat"
-                );
-                process::exit(2);
-            };
-            if first_job_anchor.is_some_and(|policy| policy != FirstJobAnchorPolicy::Question)
-                || repeat_successor.is_some_and(|policy| policy != RepeatSuccessorPolicy::Generated)
-            {
-                eprintln!(
-                    "repeated value controls use the question job anchor and generated successor"
-                );
-                process::exit(2);
-            }
-            args.question_reader_selection = ReaderSelection::RepeatedValue {
-                action,
-                entry: repeat_value.unwrap_or(RepeatValuePolicy::Native),
-                release: third_release.unwrap_or(ThirdReleasePolicy::Native),
-            };
-        }
-    }
     let artifact_count = usize::from(args.bundle_path.is_some())
         + usize::from(args.stack_path.is_some())
         + usize::from(args.discrete_path.is_some());
@@ -1350,9 +1178,12 @@ fn parse_cli_args() -> CliArgs {
     }
     if args.tokenizer_path.is_some()
         && args.stack_path.is_none()
-        && !(args.discrete_path.is_some() && (args.say.is_some() || args.script_path.is_some()))
+        && !(args.discrete_path.is_some()
+            && (args.say.is_some()
+                || args.messages_path.is_some()
+                || args.interval_features.is_some()))
     {
-        eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--tokenizer' requires '--stack' or a discrete text turn");
+        eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--tokenizer' requires '--stack' or discrete text input");
         process::exit(1);
     }
     if args.content_readout_path.is_some() && args.stack_path.is_none() {
@@ -1488,9 +1319,60 @@ fn parse_cli_args() -> CliArgs {
     }
     if args.discrete_path.is_some()
         && args.prompt_ids.is_none()
-        && ((args.say.is_none() && args.script_path.is_none()) || args.tokenizer_path.is_none())
+        && args.messages_path.is_none()
+        && args.interval_features.is_none()
+        && args.ordinary_termination_capture.is_none()
+        && (args.say.is_none() || args.tokenizer_path.is_none())
     {
-        eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--discrete' requires '--prompt-ids' or a text turn with its bound '--tokenizer'");
+        eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--discrete' requires '--prompt-ids', or '--say' or '--messages' with its bound '--tokenizer'");
+        process::exit(1);
+    }
+    if args.ordinary_termination_capture.is_some()
+        && (args.discrete_path.is_none()
+            || args.say.is_some()
+            || args.prompt_ids.is_some()
+            || args.interval_features.is_some()
+            || args.authenticated_copy
+            || args.no_native_occurrence
+            || args.interval_supplied_source.is_some()
+            || args.interval_supplied_stop
+            || args.word_ending
+            || args.protocol != 2
+            || args.ordinary_termination_trace
+            || args.ordinary_termination != native_termination::Mode::Off)
+    {
+        eprintln!("--ordinary-termination-capture requires standalone frozen --discrete capture");
+        process::exit(1);
+    }
+    if (args.ordinary_termination_trace
+        || args.ordinary_termination != native_termination::Mode::Off)
+        && (args.discrete_path.is_none() || args.word_ending || args.interval_features.is_some())
+    {
+        eprintln!("ordinary termination requires native discrete writer serving");
+        process::exit(1);
+    }
+    if let Some(capture) = &args.interval_features {
+        if args.discrete_path.is_none()
+            || args.tokenizer_path.is_none()
+            || args.protocol != 2
+            || args.say.is_some()
+            || args.prompt_ids.is_some()
+            || args.interval_supplied_source.is_some()
+            || args.interval_supplied_stop
+        {
+            let flag = if capture.relations {
+                "--interval-relation-features"
+            } else {
+                "--interval-features"
+            };
+            eprintln!("{flag} requires --discrete, --tokenizer and standalone protocol-2 capture");
+            process::exit(1);
+        }
+    }
+    if (args.interval_supplied_source.is_some() || args.interval_supplied_stop)
+        && (args.discrete_path.is_none() || args.say.is_none() || args.tokenizer_path.is_none())
+    {
+        eprintln!("supplied interval controls require a bound discrete --say turn");
         process::exit(1);
     }
     #[cfg(feature = "p1-count-serving")]
@@ -1521,20 +1403,6 @@ fn parse_cli_args() -> CliArgs {
     if args.ordered_role_trace && args.discrete_path.is_none() {
         eprintln!("--ordered-role-trace requires --discrete");
         process::exit(1);
-    }
-    #[cfg(feature = "reader-serving")]
-    if (args.question_reader_selection != ReaderSelection::Saved || args.question_reader_trace)
-        && (args.discrete_path.is_none() || args.read_mode != ReadMode::Enabled)
-    {
-        eprintln!("question reader options require --discrete with reads enabled");
-        process::exit(2);
-    }
-    #[cfg(feature = "reader-serving")]
-    if args.instruction_state_path.is_some()
-        && (args.discrete_path.is_none() || args.script_path.is_none() || args.protocol != 2)
-    {
-        eprintln!("--instruction-state-file requires a --discrete protocol-2 --script");
-        process::exit(2);
     }
     if args.role_replay.is_some()
         && (args.discrete_path.is_none() || args.read_mode != ReadMode::Enabled)
@@ -2672,283 +2540,291 @@ mod tests {
     }
 }
 
-#[cfg(feature = "reader-serving")]
-fn question_reader_turn(
-    selection: ReaderSelection,
+fn capture_interval_features(
+    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
     tokenizer: &ByteBpeTokenizer,
-    suffix: &[u32],
-    range: Option<std::ops::Range<usize>>,
-    suffix_start: usize,
-) -> Result<(Option<ReaderTurn>, Option<HomeWords>)> {
-    if !selection.needs_turn() {
-        return Ok((None, None));
-    }
-    let range = range
-        .ok_or_else(|| IntegerError::Invalid("the reader needs nonempty user content".into()))?;
-    let start = suffix_start + range.start;
-    #[cfg(not(feature = "home-release-dev"))]
-    let home_words = {
-        let _ = suffix;
-        None
-    };
-    #[cfg(feature = "home-release-dev")]
-    let home_words = if selection.home_action().is_some() {
-        let ids = suffix
-            .get(range.clone())
-            .ok_or_else(|| IntegerError::Invalid("invalid encoded user range".into()))?;
-        HomeWords::from_tokens(start, ids, |id| tokenizer.decode_bytes(&[id]))
-    } else {
-        None
-    };
-    let (period, other_sentence_ends) = reader_punctuation(tokenizer)?;
-    let turn = ReaderTurn {
-        user_content: start..(suffix_start + range.end),
-        period,
-        other_sentence_ends,
-    };
-    Ok((Some(turn), home_words))
-}
-
-#[cfg(feature = "reader-serving")]
-fn reader_punctuation(tokenizer: &ByteBpeTokenizer) -> Result<(u32, [u32; 2])> {
-    let punctuation = |text: &str| -> Result<u32> {
-        let ids = tokenizer.encode(text);
-        match ids.as_slice() {
-            [id] if tokenizer.decode_bytes(&ids) == text.as_bytes() => Ok(*id),
-            _ => Err(IntegerError::Invalid(format!(
-                "reader delimiter {text:?} is not atomic in the bound tokenizer"
-            ))),
-        }
-    };
-    Ok((punctuation(".")?, [punctuation("?")?, punctuation("!")?]))
-}
-
-#[cfg(feature = "reader-serving")]
-struct DiscreteTextFrame<'a> {
-    tokenizer: &'a uor_r4_integer::discrete_d11::BoundDiscreteTokenizer,
-    protocol: &'a DialogueProtocol,
-    user: std::ops::Range<usize>,
-    bound_input: role_action::BoundInput<'a>,
-}
-
-#[cfg(feature = "reader-serving")]
-fn discrete_reader_reply(
-    cli: &CliArgs,
-    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
-    prompt: &[u32],
-    limit: usize,
-    text: Option<DiscreteTextFrame<'_>>,
-    frame: Option<&ReaderTurn>,
-    home_words: Option<&HomeWords>,
-) -> Result<(ReaderReply, Option<role_action::Trace>)> {
-    let mut action_trace = None;
-    if let Some(text) = text.as_ref().filter(|_| model.role_action().is_some()) {
-        if cli.protocol != 2 || cli.question_reader_selection != ReaderSelection::Saved {
-            return Err(IntegerError::Invalid(
-                "role action artifacts use ordinary reader selection and literal dialogue protocol 2".into(),
-            ));
-        }
-        let (period, other_sentence_ends) = reader_punctuation(text.tokenizer.codec())?;
-        let turn = role_action::Turn {
-            prompt,
-            user_content: text.user.clone(),
-            period,
-            other_sentence_ends,
-            eos: text.protocol.eos_id,
-        };
-        let action = model.role_action_reply_with_instruction(
-            &turn,
-            limit,
-            cli.question_reader_trace,
-            text.tokenizer,
-            text.bound_input,
-        )?;
-        action_trace = action.trace;
-        if !action.tokens.is_empty() || limit == 0 {
-            let reply = ReaderReply {
-                tokens: action.tokens,
-                trace: None,
-            };
-            return Ok((reply, action_trace));
-        }
-        if let Some(trace) = &mut action_trace {
-            trace.fallback = true;
-        }
-    }
-    let reply = model.question_reply_with_home_source(
-        prompt,
-        limit,
-        cli.question_reader_selection,
-        cli.question_reader_trace,
-        frame,
-        home_words,
-    )?;
-    if let (Some(trace), Some(text)) = (&mut action_trace, text) {
-        trace.retries = u32::from(
-            reply.trace.as_ref().is_some_and(|data| !data["retry"].is_null()),
-        );
-        trace.stop = reader_stop(
-            reply.tokens.last() == Some(&text.protocol.eos_id),
-            reply.tokens.len(),
-            limit,
-        );
-    }
-    Ok((reply, action_trace))
-}
-
-#[cfg(feature = "reader-serving")]
-fn run_discrete_question_script(
-    cli: &CliArgs,
-    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
-    path: &Path,
+    capture: &IntervalCapture,
 ) -> Result<()> {
-    let reader_sha = model
-        .question_reader_sha256()
-        .ok_or_else(|| IntegerError::Invalid("discrete scripts require a question reader".into()))?;
-    if cli.read_mode != ReadMode::Enabled || cli.memory.is_some() || cli.memory_sieve {
-        return Err(IntegerError::Invalid(
-            "question-reader scripts require the carried reader and use literal dialogue history".into(),
-        ));
+    use native_interval::Arm;
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct OpeningRow {
+        case_id: String,
+        text: String,
     }
-    let tokenizer_path = cli
-        .tokenizer_path
-        .as_deref()
-        .ok_or_else(|| IntegerError::Invalid("missing discrete tokenizer".into()))?;
-    let bytes = std::fs::read(tokenizer_path)?;
-    let tokenizer = model.bind_text_tokenizer(&bytes)?;
-    let protocol = DialogueProtocol::literal_roles_version(tokenizer.codec(), cli.protocol)
+    #[derive(serde::Serialize)]
+    struct FeatureRow {
+        case_id: String,
+        #[serde(flatten)]
+        features: native_interval::Features,
+        #[serde(flatten)]
+        relation: Option<native_interval::RelationCapture>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        scores: Option<native_interval::Scores>,
+    }
+    let protocol = DialogueProtocol::literal_roles_v2(tokenizer)
         .map_err(|error| IntegerError::Invalid(error.to_string()))?;
     let encoder = protocol
-        .bind(tokenizer.codec())
+        .bind(tokenizer)
         .map_err(|error| IntegerError::Invalid(error.to_string()))?;
-    let script = parse_chat_script(&std::fs::read(path)?, path).map_err(IntegerError::Invalid)?;
-    let supplied: Option<role_action::instruction::bound::Supplied> = cli
-        .instruction_state_path
-        .as_ref()
-        .map(|path| {
-            use std::io::Read;
-            const LIMIT: u64 = 4096;
-            let mut bytes = Vec::new();
-            std::fs::File::open(path)?
-                .take(LIMIT + 1)
-                .read_to_end(&mut bytes)?;
-            if bytes.len() as u64 > LIMIT {
-                return Err(IntegerError::Invalid(
-                    "instruction state file exceeds its byte bound".into(),
-                ));
-            }
-            let supplied: role_action::instruction::bound::Supplied = serde_json::from_slice(&bytes)?;
-            supplied.validate_shape()?;
-            Ok(supplied)
-        })
-        .transpose()?;
-    if supplied.is_some() && (script.turns.len() < 2 || model.role_action().is_none()) {
-        return Err(IntegerError::Invalid(
-            "instruction state diagnostics require two script turns and a carried role action reader".into(),
-        ));
-    }
-    if script
-        .turns
-        .iter()
-        .any(|turn| turn.memory.is_some() || turn.memory_auto.is_some())
-    {
-        return Err(IntegerError::Invalid(
-            "question-reader scripts use literal dialogue history".into(),
-        ));
-    }
-    let mut history = vec![protocol.bos_id];
-    let mut transcript = Vec::with_capacity(script.turns.len());
-    let mut completed_turns = 0;
-    for turn in &script.turns {
-        let has_history = completed_turns > 0;
-        let (suffix, range) = encoder.encode_user_prefix_with_range(&turn.user, has_history);
-        let user = range.as_ref().map_or(0..0, |range| {
-            (history.len() + range.start)..(history.len() + range.end)
-        });
-        let (frame, home_words) = question_reader_turn(
-            cli.question_reader_selection,
-            tokenizer.codec(),
-            &suffix.tokens,
-            range,
-            history.len(),
-        )?;
-        history.extend(suffix.tokens);
-        if history.len() > model.shape().context as usize {
-            return Err(IntegerError::Invalid(
-                "discrete script exceeds model context".into(),
-            ));
-        }
-        let (response, action_trace) = discrete_reader_reply(
-            cli,
-            model,
-            &history,
-            cli.max_tokens,
-            Some(DiscreteTextFrame {
-                tokenizer: &tokenizer,
-                protocol: &protocol,
-                user,
-                bound_input: if let Some(input) = supplied.as_ref().filter(|_| completed_turns == 1) {
-                    role_action::BoundInput::Diagnostic {
-                        input,
-                        raw_user: &turn.user,
-                    }
-                } else {
-                    role_action::BoundInput::Artifact
+    let arms: &[_] = if capture.relations {
+        &[
+            Arm::Geometry,
+            Arm::Count,
+            Arm::DirectedGeometry,
+            Arm::DirectedCount,
+            Arm::SwappedGeometry,
+        ]
+    } else {
+        &[Arm::Geometry, Arm::Count]
+    };
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    for line in io::BufReader::new(std::fs::File::open(&capture.path)?).lines() {
+        let row: OpeningRow = serde_json::from_str(&line?)?;
+        let opening = encoder
+            .encode_single_user_opening(&row.text)
+            .ok_or_else(|| {
+                IntegerError::Invalid(format!("invalid protocol-2 opening for {}", row.case_id))
+            })?;
+        for &arm in arms {
+            let (features, relation) = if arm.is_directed() {
+                let (features, relation) =
+                    native_interval::relation_features(model, &opening, tokenizer, arm)?;
+                (features, Some(relation))
+            } else {
+                (
+                    native_interval::features(model, &opening, tokenizer, arm)?,
+                    None,
+                )
+            };
+            let scores = native_interval::scores(model, &features);
+            serde_json::to_writer(
+                &mut output,
+                &FeatureRow {
+                    case_id: row.case_id.clone(),
+                    features,
+                    relation,
+                    scores,
                 },
-            }),
-            frame.as_ref(),
-            home_words.as_ref(),
-        )?;
-        let reply = response.tokens;
-        let visible = reply.strip_suffix(&[protocol.eos_id]);
-        let stop = reader_stop(visible.is_some(), reply.len(), cli.max_tokens);
-        let mut record = serde_json::json!({
-            "user": turn.user,
-            "prompt_ids": history,
-            "reply_ids": reply,
-            "reply_text": tokenizer.codec().decode(visible.unwrap_or(&reply)),
-            "stop": stop,
-        });
-        if let Some(trace) = response.trace {
-            record["question_reader_trace"] = trace;
+            )?;
+            output.write_all(b"\n")?;
         }
-        if let Some(trace) = action_trace {
-            record["role_action_trace"] = serde_json::to_value(trace)?;
-        }
-        transcript.push(record);
-        if visible.is_none() {
-            break;
-        }
-        history.extend(reply);
-        completed_turns += 1;
     }
-    let mut record = serde_json::json!({
-        "schema": "uor-r4.uor-chat-discrete-script/1",
-        "artifact_sha256": model.artifact_sha256(),
-        "question_reader_sha256": reader_sha,
-        "tokenizer_sha256": tokenizer.sha256(),
-        "protocol": protocol.schema,
-        "requested_turns": script.turns.len(),
-        "completed_turns": completed_turns,
-        "turns": transcript,
-    });
-    if let Some(digest) = model.role_action_sha256() {
-        record["role_action_sha256"] = digest.into();
-        record["model_schema"] = model.artifact_schema().into();
-    }
-    println!("{}", serde_json::to_string_pretty(&record)?);
+    output.flush()?;
     Ok(())
 }
 
-#[cfg(feature = "reader-serving")]
-fn reader_stop(eos: bool, emitted: usize, limit: usize) -> &'static str {
-    if eos {
-        "eos"
-    } else if emitted == limit {
-        "max_tokens"
-    } else {
-        "reader_exhausted"
+fn read_supplied_interval(
+    path: &std::path::Path,
+    original: &[u32],
+) -> Result<native_interval::Span> {
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct SuppliedInterval {
+        prompt_ids: Vec<u32>,
+        start: u16,
+        end: u16,
+        ids: Vec<u32>,
     }
+    let supplied: SuppliedInterval =
+        serde_json::from_reader(io::BufReader::new(std::fs::File::open(path)?))?;
+    if supplied.prompt_ids != original
+        || original.get(usize::from(supplied.start)..usize::from(supplied.end))
+            != Some(supplied.ids.as_slice())
+    {
+        return Err(IntegerError::Invalid(
+            "supplied interval differs from original prompt IDs".into(),
+        ));
+    }
+    Ok(native_interval::Span {
+        start: supplied.start,
+        end: supplied.end,
+    })
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct OrdinaryTerminationPrefix {
+    prefix: Vec<u32>,
+}
+
+fn capture_ordinary_termination(
+    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
+    path: &Path,
+) -> Result<()> {
+    if model.artifact_sha256() != native_whole_turn::BASE_SHA256 {
+        return Err(IntegerError::Invalid(
+            "ordinary termination key capture requires the frozen balanced artifact".into(),
+        ));
+    }
+    let input = io::BufReader::new(std::fs::File::open(path)?);
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    for (ordinal, line) in input.lines().enumerate() {
+        let row: OrdinaryTerminationPrefix = serde_json::from_str(&line?)?;
+        let writer = native_copy::observe_generate(model, &row.prefix)?;
+        let features = native_termination::features(&row.prefix, &writer)?;
+        let mut digest = Sha256::new();
+        for id in &row.prefix {
+            digest.update(id.to_le_bytes());
+        }
+        serde_json::to_writer(
+            &mut output,
+            &serde_json::json!({
+                "ordinal": ordinal,
+                "prefix_len": row.prefix.len(),
+                "prefix_sha256": hex::encode(digest.finalize()),
+                "ordinary_id": writer.committed_id,
+                "geometry_keys": features.geometry_keys,
+                "ordered_keys": features.ordered_keys,
+                "read_vector": writer.read_vector,
+                "read_code": writer.read_code,
+                "recurrence_code": writer.recurrence_code,
+            }),
+        )?;
+        output.write_all(b"\n")?;
+    }
+    output.flush()?;
+    Ok(())
+}
+
+fn termination_site(
+    authorized: bool,
+    span: Option<&native_span_release::Step>,
+) -> native_termination::Site {
+    use native_span_release::{Action, Commit, Event};
+    use native_termination::Site;
+
+    if authorized
+        || span.is_some_and(|step| {
+            step.commit != Commit::Ordinary
+                || step.event == Event::NativeSpace
+                || matches!(step.action, Some(Action::Stop | Action::Continue))
+        })
+    {
+        Site::Authorized
+    } else if span.is_some_and(|step| step.event == Event::VerifiedEnd) {
+        Site::VerifiedEnd
+    } else {
+        Site::Ordinary
+    }
+}
+
+#[derive(serde::Serialize)]
+struct SpanReleaseTrace {
+    #[serde(flatten)]
+    step: native_span_release::Step,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    commit_phase: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    final_committed_id: Option<u32>,
+}
+
+impl SpanReleaseTrace {
+    fn new(step: native_span_release::Step, committed_id: u32) -> Self {
+        let superseded = step.committed_id != committed_id;
+        Self {
+            step,
+            commit_phase: superseded.then_some("before_ordinary_termination"),
+            final_committed_id: superseded.then_some(committed_id),
+        }
+    }
+}
+
+fn discrete_eos_ends_generation(
+    prediction: u32,
+    native_eos_enabled: bool,
+    text_eos_id: Option<u32>,
+) -> bool {
+    (native_eos_enabled && prediction == native_copy::EOS) || text_eos_id == Some(prediction)
+}
+
+#[cfg(test)]
+#[test]
+fn ordinary_termination_keeps_raw_parity_running_through_native_eos() {
+    let eos = native_copy::EOS;
+    assert!(!discrete_eos_ends_generation(eos, false, None));
+    assert!(discrete_eos_ends_generation(eos, true, None));
+    assert!(discrete_eos_ends_generation(eos, false, Some(eos)));
+    assert!(!discrete_eos_ends_generation(7, true, Some(eos)));
+}
+
+#[cfg(test)]
+#[test]
+fn ordinary_termination_keeps_explicit_control_and_copy_sites() {
+    use native_span_release::{Action, Commit, Event, Step};
+    use native_termination::Site;
+
+    let mut span = Step {
+        phase: None,
+        event: Event::VerifiedEnd,
+        second_event: None,
+        source_pos: None,
+        source_id: None,
+        ordinary_id: 7,
+        committed_id: 7,
+        commit: Commit::Ordinary,
+        action: Some(Action::Native),
+        start: None,
+        cursor: None,
+        end: None,
+        prompt_end: 15,
+    };
+    assert_eq!(termination_site(false, None), Site::Ordinary);
+    assert_eq!(termination_site(true, None), Site::Authorized);
+    assert_eq!(termination_site(false, Some(&span)), Site::VerifiedEnd);
+    span.action = Some(Action::Continue);
+    assert_eq!(termination_site(false, Some(&span)), Site::Authorized);
+    span.action = None;
+    span.event = Event::NativeSpace;
+    assert_eq!(termination_site(false, Some(&span)), Site::Authorized);
+    span.event = Event::Copy;
+    span.commit = Commit::Copy;
+    assert_eq!(termination_site(false, Some(&span)), Site::Authorized);
+    assert!(
+        serde_json::from_str::<OrdinaryTerminationPrefix>(r#"{"prefix":[0,1],"target":1}"#)
+            .is_err()
+    );
+}
+
+#[cfg(test)]
+#[test]
+fn ordinary_termination_trace_preserves_the_span_stage_and_reports_final_eos() -> Result<()> {
+    use native_span_release::{Action, Commit, Event, Phase, Step};
+
+    let span = Step {
+        phase: Some(Phase::First),
+        event: Event::VerifiedEnd,
+        second_event: None,
+        source_pos: None,
+        source_id: None,
+        ordinary_id: 7,
+        committed_id: 7,
+        commit: Commit::Ordinary,
+        action: Some(Action::Native),
+        start: Some(4),
+        cursor: Some(6),
+        end: Some(6),
+        prompt_end: 15,
+    };
+    let original = serde_json::to_value(&span)?;
+    let mut expected = original.clone();
+    expected["commit_phase"] = "before_ordinary_termination".into();
+    expected["final_committed_id"] = native_copy::EOS.into();
+    let unchanged = Step {
+        committed_id: native_copy::EOS,
+        ..span
+    };
+    let unchanged_json = serde_json::to_value(&unchanged)?;
+    assert_eq!(
+        serde_json::to_value(SpanReleaseTrace::new(span, native_copy::EOS))?,
+        expected
+    );
+    assert_eq!(
+        serde_json::to_value(SpanReleaseTrace::new(unchanged, native_copy::EOS))?,
+        unchanged_json
+    );
+    Ok(())
 }
 
 fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
@@ -3014,60 +2890,104 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         return capture_ordinary_termination(&model, path);
     }
     #[cfg(feature = "p1-count-serving")]
-    let profile_start = profile_start.filter(|_| p1.is_some());
-    #[cfg(all(feature = "p1-count-serving", feature = "reader-serving"))]
-    if p1.is_some() && model.question_reader().is_some() && cli.read_mode == ReadMode::Enabled {
+    if cli.authenticated_copy && (p1.is_some() || p4.is_some()) {
         return Err(IntegerError::Invalid(
-            "both the count state and the question reader are bound to the enabled decoder".into(),
+            "--authenticated-copy requires the native occurrence writer".into(),
         ));
     }
-    if let Some(path) = cli.script_path.as_deref() {
-        #[cfg(feature = "p1-count-serving")]
-        if p1.is_some() {
+    #[cfg(feature = "p1-count-serving")]
+    let lexical = if let Some(path) = &cli.p4_lexical {
+        let engine = p4.as_ref().ok_or_else(|| {
+            IntegerError::Invalid("--p4-lexical requires an embedded P4 deployment".into())
+        })?;
+        Some(uor_r4_integer::ordinary_p4::load_lexical(path, &engine.inner)?)
+    } else {
+        None
+    };
+    #[cfg(feature = "p1-count-serving")]
+    let p4_source = if let Some(path) = &cli.p4_source_gate {
+        let p4_state_sha256 = p4
+            .as_ref()
+            .and_then(|engine| engine.inner.state_sha256())
+            .ok_or_else(|| {
+                IntegerError::Invalid("--p4-source-gate requires an embedded P4 deployment".into())
+            })?;
+        let mut bytes = Vec::with_capacity(S4_SOURCE_GATE_BYTES + 1);
+        std::fs::File::open(path)?
+            .take((S4_SOURCE_GATE_BYTES + 1) as u64)
+            .read_to_end(&mut bytes)?;
+        let gate = S4SourceGate::from_bytes(&bytes, p4_state_sha256)
+            .map_err(|e| IntegerError::Invalid(e.to_string()))?;
+        let mode = cli.p4_source_mode.unwrap_or(S4SourceMode::Active);
+        Some((gate, mode, hex::encode(Sha256::digest(&bytes))))
+    } else {
+        None
+    };
+    #[cfg(feature = "p1-count-serving")]
+    if cli.p1_trace && p1.is_none() && p4.is_none() {
+        return Err(IntegerError::Invalid(
+            "--p1-trace requires count or P4 state".into(),
+        ));
+    }
+    #[cfg(feature = "p1-count-serving")]
+    let profile_start = profile_start.filter(|_| p1.is_some() || p4.is_some());
+    if let Some(rows) = &cli.interval_features {
+        let path = cli.tokenizer_path.as_deref().ok_or_else(|| {
+            IntegerError::Invalid("interval feature capture requires a tokenizer".into())
+        })?;
+        let (tokenizer, _) = load_discrete_tokenizer(&model, path)?;
+        return capture_interval_features(&model, &tokenizer, rows);
+    }
+    let interval = native_interval::identity(&model);
+    let termination_identity = native_termination::identity(&model);
+    let use_interval = interval.is_some() || cli.interval_supplied_source.is_some();
+    if use_interval {
+        if cli.protocol != 2
+            || cli.say.is_none()
+            || cli.tokenizer_path.is_none()
+            || cli.authenticated_copy
+            || cli.verified_span_release_path.is_some()
+            || cli.word_ending
+            || (cli.interval_supplied_source.is_some()
+                && (cli.read_mode != ReadMode::Enabled || cli.no_native_occurrence))
+        {
             return Err(IntegerError::Invalid(
-                "discrete question-reader scripts cannot serve a bound count state".into(),
+                "interval artifacts require their protocol-2 user opening and ordinary writer"
+                    .into(),
             ));
         }
-        #[cfg(feature = "reader-serving")]
-        return run_discrete_question_script(cli, &model, path);
-        #[cfg(not(feature = "reader-serving"))]
-        return Err(IntegerError::Invalid(format!("{} requires reader-serving", path.display())));
-    }
-    let mut text_mode = None;
-    #[cfg(feature = "reader-serving")]
-    let mut reader_turn = None;
-    #[cfg(feature = "reader-serving")]
-    let mut home_words = None;
-    #[cfg(feature = "reader-serving")]
-    let mut action_user = 0..0;
-    let encoded;
-    let prompt = if let (Some(text), Some(path)) = (&cli.say, &cli.tokenizer_path) {
-        let bytes = std::fs::read(path)?;
-        let tokenizer = model.bind_text_tokenizer(&bytes)?;
-        let protocol = DialogueProtocol::literal_roles_version(tokenizer.codec(), cli.protocol)
-            .map_err(|e| IntegerError::Invalid(e.to_string()))?;
-        let (suffix, _range) = protocol
-            .bind(tokenizer.codec())
-            .map_err(|e| IntegerError::Invalid(e.to_string()))?
-            .encode_user_prefix_with_range(text, false);
-        #[cfg(feature = "reader-serving")]
+        if interval.is_none()
+            && model.artifact_sha256() != native_whole_turn::BASE_SHA256
+            && !termination_identity
+                .as_ref()
+                .is_some_and(|bound| bound.base_sha256 == native_whole_turn::BASE_SHA256)
         {
-            action_user = _range.as_ref().map_or(0..0, |range| {
-                (1 + range.start)..(1 + range.end)
-            });
-            (reader_turn, home_words) = question_reader_turn(
-                cli.question_reader_selection,
-                tokenizer.codec(),
-                &suffix.tokens,
-                _range,
-                1,
-            )?;
+            return Err(IntegerError::Invalid(
+                "supplied interval control requires the pinned balanced base".into(),
+            ));
         }
-        let mut ids = Vec::with_capacity(1 + suffix.tokens.len());
-        ids.push(protocol.bos_id);
-        ids.extend(suffix.tokens);
-        encoded = ids;
-        text_mode = Some((tokenizer, protocol));
+    } else if cli.interval_supplied_stop {
+        return Err(IntegerError::Invalid(
+            "--interval-supplied-stop requires an interval artifact".into(),
+        ));
+    }
+    let whole_turn_copy = cli.authenticated_copy && native_whole_turn::identity(&model).is_some();
+    let mut user_opening = None;
+    let mut text_mode = None;
+    let encoded;
+    let prompt = if let (Some(messages), Some(path)) = (&cli.messages_path, &cli.tokenizer_path) {
+        let (tokenizer, digest) = load_discrete_tokenizer(&model, path)?;
+        let protocol = DialogueProtocol::literal_roles_v2(&tokenizer)
+            .map_err(|error| IntegerError::Invalid(error.to_string()))?;
+        let encoder = protocol
+            .bind(&tokenizer)
+            .map_err(|error| IntegerError::Invalid(error.to_string()))?;
+        let mut bytes = Vec::new();
+        std::fs::File::open(messages)?
+            .take((MAX_CHAT_SCRIPT_BYTES + 1) as u64)
+            .read_to_end(&mut bytes)?;
+        encoded = encode_discrete_messages(&bytes, &encoder, &protocol)?;
+        text_mode = Some((tokenizer, protocol, digest));
         encoded.as_slice()
     } else if let (Some(text), Some(path)) = (&cli.say, &cli.tokenizer_path) {
         let (tokenizer, digest) = load_discrete_tokenizer(&model, path)?;
@@ -3254,24 +3174,14 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let role_framing = model
         .ordered_role_framing()
         .or_else(|| model.requested_role_framing());
-    if let (Some(framing), Some((tokenizer, _))) = (role_framing, &text_mode) {
-        if *framing != uor_r4_integer::ordered_role::RoleFraming::from_tokenizer(tokenizer.codec())? {
+    if let (Some(framing), Some((tokenizer, _, _))) = (role_framing, &text_mode) {
+        if *framing != uor_r4_integer::ordered_role::RoleFraming::from_tokenizer(tokenizer)? {
             return Err(IntegerError::Invalid(
                 "role artifact does not bind the tokenizer protocol 2 framing".into(),
             ));
         }
     }
     let read_enabled = cli.read_mode == ReadMode::Enabled;
-    #[cfg(feature = "reader-serving")]
-    let carried_question_reply = read_enabled && model.question_reader().is_some();
-    #[cfg(feature = "reader-serving")]
-    if !carried_question_reply
-        && (cli.question_reader_selection != ReaderSelection::Saved || cli.question_reader_trace)
-    {
-        return Err(IntegerError::Invalid(
-            "this artifact carries no question reader".into(),
-        ));
-    }
     if read_enabled
         && model.pair_rank_bindings().is_some()
         && !matches!(cli.role_replay, Some(RoleReplay::Detached))
@@ -3286,10 +3196,10 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             (Some(decision), Some(trace))
         }
         Some(RoleReplay::Detached) => {
-            let (tokenizer, _) = text_mode.as_ref().ok_or_else(|| {
+            let (tokenizer, _, _) = text_mode.as_ref().ok_or_else(|| {
                 IntegerError::Invalid("detached role replay requires a bound tokenizer".into())
             })?;
-            let sites = DetachedWordSites::from_tokenizer(tokenizer.codec())?;
+            let sites = DetachedWordSites::from_tokenizer(tokenizer)?;
             let (decision, trace) =
                 model.requested_detached_pair_replay(prompt, &sites, cli.pair_replay)?;
             (Some(decision), Some(trace))
@@ -3304,31 +3214,8 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let mut copy_steps = Vec::new();
     let mut context = prompt.to_vec();
     let decode_tokens = cli.pair_replay.project.map_or(cli.max_tokens, |_| 0);
-    #[cfg(not(feature = "reader-serving"))]
     let mut generated_ids = Vec::with_capacity(decode_tokens);
-    #[cfg(feature = "reader-serving")]
-    let (decode_tokens, mut generated_ids, question_reader_trace, role_action_trace) =
-        if carried_question_reply {
-            let (response, action_trace) = discrete_reader_reply(
-                cli,
-                &model,
-                prompt,
-                decode_tokens,
-                text_mode
-                    .as_ref()
-                    .map(|(tokenizer, protocol)| DiscreteTextFrame {
-                        tokenizer,
-                        protocol,
-                        user: action_user,
-                        bound_input: role_action::BoundInput::Artifact,
-                    }),
-                reader_turn.as_ref(),
-                home_words.as_ref(),
-            )?;
-            (0, response.tokens, response.trace, action_trace)
-        } else {
-            (decode_tokens, Vec::with_capacity(decode_tokens), None, None)
-        };
+    let mut stopped_on_eos = false;
     let mut count_masses = Vec::new();
     #[cfg(feature = "p1-count-serving")]
     let mut p1_steps = Vec::new();
@@ -3526,11 +3413,10 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             stopped_on_eos = true;
             break;
         }
-        if text_mode
-            .as_ref()
-            .is_some_and(|(_, protocol)| prediction == protocol.eos_id)
-        {
-            break;
+        if prediction == native_copy::EOS && occurrence_writer.is_some() {
+            // A generate-only observer can trace the legacy raw-ID emitter,
+            // whose causal window includes EOS like any other ID.
+            occurrence_writer = Some(native_copy::Session::generate_only(&model)?);
         }
         if context.len() == context_limit {
             context.remove(0);
@@ -3766,30 +3652,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         }
         record["generated_mass_q32"] = serde_json::to_value(count_masses)?;
     }
-    #[cfg(feature = "reader-serving")]
-    if let Some(digest) = model.question_reader_sha256() {
-        record["question_reader_sha256"] = digest.into();
-        record["read_enabled"] = carried_question_reply.into();
-        if carried_question_reply {
-            record["decoding"] = "greedy carried question reader".into();
-        }
-    }
-    #[cfg(feature = "reader-serving")]
-    if let Some(trace) = question_reader_trace {
-        record["question_reader_trace"] = trace;
-    }
-    #[cfg(feature = "reader-serving")]
-    if let Some(digest) = model.role_action_sha256() {
-        record["role_action_sha256"] = digest.into();
-        if carried_question_reply && text_mode.is_some() {
-            record["decoding"] = "greedy carried role action reader with ordinary parent fallback".into();
-        }
-    }
-    #[cfg(feature = "reader-serving")]
-    if let Some(trace) = role_action_trace {
-        record["role_action_trace"] = serde_json::to_value(trace)?;
-    }
-    if let Some((tokenizer, protocol)) = text_mode {
+    if let Some((tokenizer, protocol, digest)) = text_mode {
         let visible = generated_ids.strip_suffix(&[protocol.eos_id]);
         record["schema"] = "uor-r4.uor-chat-discrete-text/1".into();
         record["stop"] = if visible.is_some() {
@@ -3798,12 +3661,8 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             "max_tokens"
         }
         .into();
-        #[cfg(feature = "reader-serving")]
-        if carried_question_reply {
-            record["stop"] = reader_stop(visible.is_some(), generated_ids.len(), cli.max_tokens).into();
-        }
-        record["text"] = tokenizer.codec().decode(visible.unwrap_or(&generated_ids)).into();
-        record["tokenizer_sha256"] = tokenizer.sha256().into();
+        record["text"] = tokenizer.decode(visible.unwrap_or(&generated_ids)).into();
+        record["tokenizer_sha256"] = digest.into();
         record["protocol"] = protocol.schema.into();
     }
     println!("{}", serde_json::to_string_pretty(&record)?);
