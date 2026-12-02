@@ -25,7 +25,7 @@
       "changed_tokenizer_refused": true
     }
   },
-  "node_engine_steps_per_second": 514.3,
+  "node_engine_steps_per_second": 663.9,
   "studio": {
     "models_listed": [
       "uor-r4:qwen3-0.6b",
@@ -34,9 +34,9 @@
       "uor-r4:butterfly-v4-c0",
       "uor-r4:butterfly-v4-c470-s5000"
     ],
-    "load_seconds": 0.33,
+    "load_seconds": 0.316,
     "engine": "uor-r4-integer/wasm",
-    "steps_per_second": 613.9,
+    "steps_per_second": 638.3,
     "home_chat": [
       {
         "name": "P-band-04-edit-1",

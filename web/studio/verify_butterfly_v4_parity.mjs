@@ -404,8 +404,9 @@ async function studioLeg(args, conversations, checkpointSha) {
             let ipcRefused = false;
             try {
                 await invoke('uor-r4:select-model', { modelId: control });
-            } catch {
-                ipcRefused = true;
+            } catch (e) {
+                // Only the IPC's own refusal counts; a timeout or a dead page does not.
+                ipcRefused = /The browser operation failed/.test(String(e?.message ?? e));
             }
             const refusal = await run(`try { await window.__uorR4.ensureModelLoaded(${JSON.stringify(control)}); return null; } catch (e) { return String(e?.message ?? e); }`);
             pinlessControl = { listed: names.includes(control), ipc_refused: ipcRefused, refusal };
@@ -479,6 +480,8 @@ if (serveAt !== -1) {
 }
 
 const args = parseArgs(process.argv.slice(2));
+// Catalog mode is a claim about the Studio, so it needs the Studio leg.
+if (CATALOG_ID && !args.dist) throw new Error("--catalog-id needs --dist: the catalog entry is only exercised in the Studio");
 const checkpoint = new Uint8Array(readFileSync(args.checkpoint));
 const tokenizer = new Uint8Array(readFileSync(args.tokenizer));
 const checkpointSha = sha256(checkpoint);

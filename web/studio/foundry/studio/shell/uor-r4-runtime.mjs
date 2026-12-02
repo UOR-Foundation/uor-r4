@@ -958,6 +958,8 @@ async function fetchButterflyV4Bytes(url, { signal, size } = {}) {
 }
 
 async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = false } = {}) {
+  // Whatever Butterfly model was loaded goes first, so a refusal below leaves no stale worker or entry.
+  releaseButterflyV4Worker();
   const fullModelId = toFullModelId(entry.id);
   const source = butterflyV4Source(entry);
   if (!source) {
@@ -1102,7 +1104,12 @@ async function resolveButterflyV4(shortId) {
   if (shortId === NATIVE_BUTTERFLY_V4_MODEL.id) return { entry: NATIVE_BUTTERFLY_V4_MODEL };
   const catalog = await loadCatalog();
   const same = (Array.isArray(catalog?.models) ? catalog.models : []).filter((m) => m && m.id === shortId);
-  if (!same.some((m) => m.format === BUTTERFLY_V4_FORMAT)) return null;
+  if (!same.some((m) => m.format === BUTTERFLY_V4_FORMAT)) {
+    if (!BUTTERFLY_V4_ID.test(shortId)) return null;
+    // A Butterfly-named id is served only as UORBFY04; it never reaches the V13 path.
+    if (same.length === 0) return { error: `Unknown UOR-R4 model id: ${shortId}` };
+    return { error: `UOR-R4 catalog entry ${JSON.stringify(shortId)} has a Butterfly V4 id but is not UORBFY04` };
+  }
   if (same.length > 1) {
     return { error: `UOR-R4 catalog lists the id ${JSON.stringify(shortId)} ${same.length} times` };
   }
@@ -1115,6 +1122,7 @@ export async function getCatalog({ refresh = false } = {}) {
   for (const entry of catalogCache.models || []) {
     if (entry.id === 'synthetic-seed-5' || entry.id === 'm1-discrete-trunk-seed-1') continue;
     if (entry.format !== 'UORR4V13' && entry.kind !== 'stitch-packs') continue;
+    if (BUTTERFLY_V4_ID.test(entry.id)) continue;
     const cached = await isV13Cached(entry.container_sha256, lastPackForEntry(entry));
     models.push({
       ...entry,

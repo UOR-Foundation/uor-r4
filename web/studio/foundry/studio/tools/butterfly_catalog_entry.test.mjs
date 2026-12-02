@@ -140,3 +140,13 @@ test('a public address is not read without consent', async () => {
     assert.ok(!fetched.some((u) => u.startsWith('https://example.invalid/')));
   });
 });
+
+test('a Butterfly-named id in another format is neither listed nor loaded on the V13 path', async () => {
+  const MISFILED = { id: 'butterfly-v4-v13', format: 'UORR4V13', container_sha256: CKPT_SHA, packs: [] };
+  await withCatalog([MISFILED], MIRROR, async () => {
+    assert.ok(!(await uorR4.getCatalog()).models.some((m) => m.id === MISFILED.id));
+    StandInWorker.posted.length = 0;
+    await assert.rejects(uorR4.ensureModelLoaded(`uor-r4:${MISFILED.id}`), /has a Butterfly V4 id but is not UORBFY04/);
+    assert.equal(StandInWorker.posted.length, 0, 'a worker was asked to load it');
+  });
+});
