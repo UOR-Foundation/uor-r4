@@ -1,0 +1,5 @@
+{"file":"smoke","gpu":{"gate_diffs":0,"gates_checked":true,"heads":4,"positions":42858,"read_diffs":0,"token_diffs":0},"rows":256,"mean_g":8258,"heads_by_wording_rows":[4,4,4,4,4,4,4,4,4,4,4,4]}
+{"file":"smoke-ablated","gpu":{"gate_diffs":0,"gates_checked":true,"heads":4,"positions":42402,"read_diffs":0,"token_diffs":0},"rows":256,"mean_g":0,"heads_by_wording_rows":[4,4,4,4,4,4,4,4,4,4,4,4]}
+{"file":"smoke-P","gpu":{"gate_diffs":0,"gates_checked":true,"heads":4,"positions":10878,"read_diffs":0,"token_diffs":0},"copy_gate":{"fact_step_mean_g":null,"fact_steps":0,"fact_steps_on_expected_path":0,"fact_turns_scored":64,"frame_step_mean_g":8243,"frame_steps":851}}
+256
+256

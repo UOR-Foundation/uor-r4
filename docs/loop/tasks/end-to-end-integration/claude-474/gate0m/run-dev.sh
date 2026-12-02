@@ -161,6 +161,10 @@ done | jq -s . > wording.json
 for A in kv4-s2000 kv4-s3500 kv4; do
   jq -c --arg a "$A" '{arm: $a, by_wording: .arms.active.read_heads_by_wording}' "$A-fresh-replay.json"
 done | jq -s . > heads.json
+jq -e 'length == 3 and all(.[]; (.by_wording | type == "array" and length == 12)
+       and all(.by_wording[]; (.heads | length) == 4
+         and all(.heads[]; ([.p_asked, .p_other, .p_rest, .g_first_sum] | all(type == "number")))))' heads.json > /dev/null \
+  || { echo "THE PER-HEAD TABLE IS MISSING OR NOT 4 HEADS ON 12 WORDINGS" >&2; exit 7; }
 # SHEET.md section 4: the owner's dev bar. "current" job = the 84 m2-fresh256 job rows whose question
 # holds "current"; "now" job = the 44 job rows whose question holds "now" and not "current"; the same
 # two splits of the home rows are reported. PASS is the owner's bar to unlock a new blind read.

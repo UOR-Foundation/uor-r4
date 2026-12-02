@@ -45,9 +45,9 @@ A pair counts only when both of its questions get their own complete answer, dis
   - There is no float, no division and no new shared memory.
 - **Checks already passed on this build** (evidence in [`../evidence/`](../evidence/)):
   - CPU: the 4-head finite-difference signs on every head's gate, `wq` and `wk`; a lossless save and load; the one-head bytes pinned.
-  - Gate 2 finite parity on Wick: 0 diffs on all 72 configurations, including two four-head cases (d256 and the `f0` shape at d1024), each with bands on and off and both tables, for loss, gradient, state, weights, both moments, eval and every head's reads.
+  - Gate 2 finite parity on Wick ([`finite.log`](../evidence/finite.log)): 0 diffs on all 64 configurations, including two four-head cases (d256 and the `f0` shape at d1024), each with bands on and off and both tables, for loss, gradient, state, weights, both moments, eval and every head's reads.
   - PTX audit: `float: 0`, `div_rem: 0`, `mma: 0`.
-  - A 30-step smoke run from `fa` on Wick, then discarded:
+  - A 30-step smoke run from `fa` on Wick, then discarded (files kept: [`evidence/smoke/`](../evidence/smoke/): `smoke-train.json`, `smoke-freeze.json`, `replay-summary.jsonl`, and `smoke.out` with the client-equals-replay lines):
     - the freeze check passed (165 frozen slices, 0 moved, 91 others moved);
     - the GPU replay matched all 4 heads with 0 diffs on 42,858 positions;
     - the client equalled the replay on 256/256 `m2-fresh256` rows, for both the trained and the ablated file;
@@ -104,6 +104,8 @@ The ranges are wide on purpose. No earlier claude run has four heads or trains f
    - the ablated file 0 on P, Q and `m2-fresh256`;
    - `nokv` 0 on all three.
 
+   `no_memory` is gated on s5000 only; the other arms' values are reported, not gated. The ablated and `nokv` m2 check uses `complete`, which bounds `pairs`. PASS is reported only once the M1 laptop step (the client equals Wick on `m2-fresh256`, with decode tok/s) is recorded; `run-dev.sh` does not run it.
+
    Then: stop and propose the blind read to the owner. Nothing is drawn in this unit.
 3. **Any part of PASS missed:** stop and report, as the owner asked:
    - the per-head weights by wording, to show whether the four heads specialized or collapsed onto the same cue;
@@ -114,8 +116,8 @@ The ranges are wide on purpose. No earlier claude run has four heads or trains f
 ## 5. Rival explanations and falsifiers
 
 - **R1: one head was the ceiling** (owner). With four heads, at least one head weights the asked turn on "now" questions where claude-471's single head went to the other fact. Supported if "now" job rises to 32/44 or more and the per-head table shows the heads' `p_asked` and `p_other` differing on the "now" wordings.
-- **R2: the cue never reaches the read.** On "What is my job now?", the query does not carry "job" strongly enough at the reply's first step, whatever the head count. Supported if "now" job stays near 3/44 and all four heads put more weight on the other turn than on the asked turn for those wordings (collapse onto one cue).
-- **R3: the heads collapse together.** The four heads learn nearly the same weights (`p_asked`, `p_other` and `p_rest` within a few percent of each other on every wording). That would mean four heads behaved as one, and the result says nothing about head count.
+- **R2: the cue never reaches the read.** On "What is my job now?", the query does not carry "job" strongly enough at the reply's first step, whatever the head count. Supported if "now" job is ≤ 8/44 and, on both "now" job wordings, every head's `p_other` exceeds its `p_asked` in `heads.json` (s5000).
+- **R3: the heads collapse together.** Supported if, in `heads.json` (s5000), on every wording, each head's share of its own weight on the asked turn, on the other turn and on the rest (`p_x / (p_asked + p_other + p_rest)`) is within 5 percentage points of the four-head mean. That would mean four heads behaved as one, and the result says nothing about head count.
 - **R4: `fa` costs more than it gives.** The banded carry with a frozen lower trunk fits v3 less well, so "current" job or the pairs fall below claude-471's 73/84 and 60. Reported, never hidden, with the s2000 and s3500 snapshots to show the course.
 - **R5: the quarter bar on `role_swapped`.** claude-471's ratio was 52/187 (above a quarter). If pairs pass but `role_swapped` does not, the read is still answering from which turn is "first" more than from the subject. Reported as a fail of PASS.
 - **Abandon condition (owner's hard stop):** after the dev report, stop whatever the count. No second arm, no variant, no extra steps, no data change, no blind panel.
@@ -132,4 +134,4 @@ The ranges are wide on purpose. No earlier claude run has four heads or trains f
 
 Committed: counts, shas, the per-wording table, the per-head table, the freeze checks and the scripts. Never committed: per-row replies or any data or checkpoint file.
 
-TEST FITNESS: PENDING
+TEST FITNESS: FIT (one non-author fresh-context reviewer, 2026-12-02, head 1edfbf94: no blockers. It confirmed the 13 pins, the fail-closed paths and that the verdict jq computes the §4 PASS rule, and it replayed the wording selection on claude-471's evidence: "current" job n=84 asked 73, "now" job n=44 asked 3. Its three should-fixes are done: the smoke-run files are committed under `evidence/smoke/` (and the Gate 2 count corrected to 64), `heads.json` now fails closed unless it holds 4 heads on 12 wordings for 3 files, and R2 and R3 have numeric falsifiers. Its nits are done in §4.)
