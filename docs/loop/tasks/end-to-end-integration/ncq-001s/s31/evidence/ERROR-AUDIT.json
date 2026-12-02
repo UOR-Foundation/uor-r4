@@ -1,0 +1,851 @@
+{
+  "DEV": {
+    "absolute_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 240,
+          "TP": 8,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 4,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 4,
+              "recognized": 4
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        }
+      },
+      "conflicts": 0,
+      "events_exact": 8,
+      "questions": 8,
+      "stored_two_and_query": 8
+    },
+    "delta_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 240,
+          "TP": 4,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 4,
+              "recognized": 2
+            },
+            "reversed": {
+              "positive": 4,
+              "recognized": 2
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 232,
+          "TP": 12,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 4
+            }
+          }
+        }
+      },
+      "conflicts": 6,
+      "events_exact": 2,
+      "questions": 8,
+      "stored_two_and_query": 2
+    },
+    "left": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 240,
+          "TP": 8,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 4,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 4,
+              "recognized": 4
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        }
+      },
+      "conflicts": 0,
+      "events_exact": 8,
+      "questions": 8,
+      "stored_two_and_query": 8
+    },
+    "right": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 240,
+          "TP": 8,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 4,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 4,
+              "recognized": 4
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        }
+      },
+      "conflicts": 0,
+      "events_exact": 8,
+      "questions": 8,
+      "stored_two_and_query": 8
+    },
+    "wrong_lag": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 2,
+          "FP": 0,
+          "TN": 240,
+          "TP": 6,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 4,
+              "recognized": 2
+            },
+            "reversed": {
+              "positive": 4,
+              "recognized": 4
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 232,
+          "TP": 12,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 4
+            }
+          }
+        }
+      },
+      "conflicts": 8,
+      "events_exact": 2,
+      "questions": 8,
+      "stored_two_and_query": 2
+    }
+  },
+  "POSTHOC_TRANSFER": {
+    "absolute_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 488,
+          "TP": 28,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 12
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 504,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 16,
+          "FP": 0,
+          "TN": 488,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 12
+            }
+          }
+        }
+      },
+      "conflicts": 24,
+      "events_exact": 4,
+      "questions": 16,
+      "stored_two_and_query": 4
+    },
+    "delta_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 8,
+          "FP": 0,
+          "TN": 488,
+          "TP": 24,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 12
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 12
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 504,
+          "TP": 12,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 6
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 6
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 28,
+          "FP": 4,
+          "TN": 484,
+          "TP": 4,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 0
+            }
+          }
+        }
+      },
+      "conflicts": 30,
+      "events_exact": 0,
+      "questions": 16,
+      "stored_two_and_query": 0
+    },
+    "left": {
+      "classes": {
+        "article_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 488,
+          "TP": 28,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 12
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 16
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 504,
+          "TP": 12,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 6
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 6
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 12,
+          "FP": 0,
+          "TN": 488,
+          "TP": 20,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 12
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 8
+            }
+          }
+        }
+      },
+      "conflicts": 16,
+      "events_exact": 4,
+      "questions": 16,
+      "stored_two_and_query": 4
+    },
+    "right": {
+      "classes": {
+        "article_cue": {
+          "FN": 10,
+          "FP": 0,
+          "TN": 488,
+          "TP": 22,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 12
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 10
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 504,
+          "TP": 12,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 6
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 6
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 12,
+          "FP": 0,
+          "TN": 488,
+          "TP": 20,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 12
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 8
+            }
+          }
+        }
+      },
+      "conflicts": 10,
+      "events_exact": 4,
+      "questions": 16,
+      "stored_two_and_query": 4
+    },
+    "wrong_lag": {
+      "classes": {
+        "article_cue": {
+          "FN": 6,
+          "FP": 0,
+          "TN": 488,
+          "TP": 26,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 10
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 16
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 8,
+          "FP": 4,
+          "TN": 500,
+          "TP": 8,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 4
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 16,
+          "FP": 0,
+          "TN": 488,
+          "TP": 16,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 12
+            }
+          }
+        }
+      },
+      "conflicts": 26,
+      "events_exact": 1,
+      "questions": 16,
+      "stored_two_and_query": 2
+    }
+  },
+  "S21_original_test_opened": false,
+  "S31_transfer_sha": "df62b168dd467ba3ca3f02c15fe6b33f85dfd81e1dc6bbaada3dc5a8130b7003",
+  "TRAIN": {
+    "absolute_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 6,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 58,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 26
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 32
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 1044,
+          "TP": 32,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 16
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 28,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 36,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 20
+            }
+          }
+        }
+      },
+      "conflicts": 46,
+      "events_exact": 10,
+      "questions": 32,
+      "stored_two_and_query": 10
+    },
+    "delta_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 18,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 46,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 18
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 28
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 14,
+          "TN": 1030,
+          "TP": 32,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 16
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 20,
+          "FP": 16,
+          "TN": 996,
+          "TP": 44,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 24
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 20
+            }
+          }
+        }
+      },
+      "conflicts": 68,
+      "events_exact": 0,
+      "questions": 32,
+      "stored_two_and_query": 6
+    },
+    "left": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 64,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 32
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 32
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 1044,
+          "TP": 28,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 14
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 14
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 8,
+          "FP": 14,
+          "TN": 998,
+          "TP": 56,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 28
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 28
+            }
+          }
+        }
+      },
+      "conflicts": 22,
+      "events_exact": 10,
+      "questions": 32,
+      "stored_two_and_query": 24
+    },
+    "right": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 64,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 32
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 32
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 7,
+          "FP": 0,
+          "TN": 1044,
+          "TP": 25,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 12
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 13
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 6,
+          "FP": 16,
+          "TN": 996,
+          "TP": 58,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 28
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 30
+            }
+          }
+        }
+      },
+      "conflicts": 14,
+      "events_exact": 11,
+      "questions": 32,
+      "stored_two_and_query": 22
+    },
+    "wrong_lag": {
+      "classes": {
+        "article_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 60,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 28
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 32
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 1044,
+          "TP": 32,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 16
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 18,
+          "FP": 3,
+          "TN": 1009,
+          "TP": 46,
+          "by_source_fact_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 20
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 26
+            }
+          }
+        }
+      },
+      "conflicts": 35,
+      "events_exact": 12,
+      "questions": 32,
+      "stored_two_and_query": 14
+    }
+  },
+  "qualification": "Posthoc explanatory analysis only, no parameter or threshold change."
+}
