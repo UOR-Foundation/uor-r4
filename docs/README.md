@@ -24,7 +24,7 @@ This book follows the experiments in UOR-R4. For the separate formal implementat
 | Follow the model from text in to word out | [The model, end to end](model/architecture.md), then [training](model/training.md), [data and tokenizer](model/data-and-tokenizer.md), [serving and export](model/serving-and-export.md) and [GPUs and CUDA](model/gpu-and-cuda.md) |
 | Check whether a mechanism is alive and what would reopen it | The [mechanism board](mechanisms/README.md): ACTIVE, READY or PARKED, one page per mechanism |
 | Learn the mathematics | [The geometry of UOR-R4](geometry/README.md): primes and zeta phases, golden integers, quaternions, E8/H4 and the 600-cell, SpiralCore, the Hopf map, VSA and Hamming distance |
-| Know what has been learned, and what is still open | [What the project knows](research/findings.md) and [what is still open](research/open-questions.md) |
+| Know what has been learned, where each line stopped, and how it could resume | [The research journal](research/JOURNAL.md), then [what the project knows](research/findings.md) and [what is still open](research/open-questions.md) |
 | Read how the project got here | [History](research/history.md) and the [research lines](research/lines/README.md) |
 | Follow results as they land | The [research notebooks](research/notebook/README.md), one page per line, and the one plan [PLAN.md](../PLAN.md) |
 | Know the rules and who decides | The [charter](../CHARTER.md), explained in [the rules in plain language](rules/README.md); old decisions in the [decision map](rules/decision-map.md); changes in the [rule change log](rules/changes.md) |

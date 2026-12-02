@@ -170,6 +170,7 @@ multiplication and are historical evidence, not the D11 product.
 
 ## Go deeper
 
+- [The research journal](../research/JOURNAL.md): every line, what it showed, where it stopped and how it could resume.
 - [Where we're going](./where-were-going.md): milestones and the next route.
 - [The model, end to end](../model/architecture.md) and [training](../model/training.md).
 - [Open questions](../research/open-questions.md): what is unknown and what would settle it.
