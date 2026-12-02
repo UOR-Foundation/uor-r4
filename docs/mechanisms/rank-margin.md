@@ -18,7 +18,7 @@ Most language models are scored by turning every possible next word into a proba
 
 The loss function. A transformer minimises cross-entropy, which needs a softmax over the whole vocabulary. This objective compares the target with a few named rivals only.
 
-![A number line of raw scores for one example. The target is a dot, eight rival dots sit to its left and right, and a shaded band one unit wide sits below the target. Rivals inside the band contribute a red overshoot bar whose length is the hinge loss. A second panel shows the same example after learning, with every rival outside the band and no red bars.](../figures/mechanisms/rank-margin.svg)
+![rank margin: what happens, and the math](../figures/mechanisms/rank-margin.svg)
 
 *Hinge loss on one example: only rivals that come within the margin of the target contribute, and their contribution is the length of the overshoot.*
 

@@ -18,7 +18,7 @@ When a model reads a memory and then writes an answer, the lesson from a mistake
 
 Backpropagation's job of blame assignment. In a transformer, the error flows back through every layer by the chain rule. Here the path is a chain of hard choices (which memory, which key, which answer) and geometric carriers, so the credit has to be designed rather than inherited.
 
-![A pipeline strip from left to right: query, compiler spans, exact store, E8 index, H4 carriers, Generate prototypes, answer. Two arrows run backwards beneath it. The upper arrow, labelled frozen-carrier fit, reaches only the last scoring coefficients. The lower arrow, labelled unified fit, reaches the H4 carriers and the prototypes as well. The layers that changed in the executed runs are shaded.](../figures/mechanisms/carrier-credit.svg)
+![carrier credit: what happens, and the math](../figures/mechanisms/carrier-credit.svg)
 
 *Where the error signal lands: the frozen-carrier fit changes only the final coefficients, while the unified fit also moves the carriers and prototypes.*
 

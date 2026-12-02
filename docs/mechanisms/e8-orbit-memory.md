@@ -18,7 +18,7 @@ Instead of running a full feed-forward layer, the model reads a handful of rows 
 
 The feed-forward block (also called the MLP). In a transformer this is the large layer after attention that processes each word, and it holds most of the arithmetic. Here a table lookup of a few rows takes its place. The table is far larger, but only a few rows are read per token.
 
-![The 240 E8 roots drawn as a ring of 15 coloured clusters of 16. A query half snaps to its nearest root and the other 15 members of that root's orbit light up as candidates. Beside it, a 240 by 240 grid of value slots where two selections cross and the top 8 cells light up, next to a dense layer drawn as a full block. Below, a four-bar chart of held-out bits per byte with the 0.0054 noise band marked.](../figures/mechanisms/e8-orbit-memory.svg)
+![e8 orbit memory: what happens, and the math](../figures/mechanisms/e8-orbit-memory.svg)
 
 *Left, how a query picks candidate rows. Right, the geometry stays inside the quality bar but behind its learned twin.*
 

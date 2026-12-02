@@ -3,7 +3,7 @@
 
 Every prime number is a unique, indivisible building block, and every whole number is a product of primes in exactly one way. UOR-R4 uses that as an exact-identity idea: a word can be named by a prime (the current model M1 itself uses explicit token IDs). Separately, the project turns each prime into a set of angles using the known frequencies of the Riemann zeta zeros, as an optional input to the model's starting table; distinct starting vectors come from the allocation passes described below. This chapter explains both ideas and keeps them apart. The first is exact identity. The second is a way to scatter starting positions, and nobody has yet shown that its zeta angles help beyond simply keeping the words distinct. Terms are also defined in the [glossary](../start/glossary.md).
 
-![Fixed zeta-zero frequencies produce complex phases from log-prime addresses: each prime p gives an angle gamma times log p for each of several zeros](../figures/geometry/zeta-phases.svg)
+![primes and zeta: the object and the math](../figures/geometry/primes-and-zeta.svg)
 
 *Fixed zeta-zero frequencies $\gamma_k$ turn each prime $p$ into one angle per zero, $\theta_k=\gamma_k\ln p$. Think of a bank of clock hands, each turning at its own speed.*
 

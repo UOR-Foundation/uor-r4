@@ -20,7 +20,7 @@ Before the model picks a word, it narrows its 4,096 possible words down to those
 
 The output head: a transformer scores every word in the vocabulary and normalises with a softmax. This model never scores all 4,096 words. It makes a hard shortlist of cells, then picks the nearest word inside it. There is no softmax and no normalised distribution.
 
-![A 16 by 16 grid of drawers with 4,096 tokens drawn as dots. A query star lands in the grid and the 8 nearest occupied drawers are lit. The target word is shown outside the lit set. Three small copies of the grid, at the start and after 4,096 batches in two training arms, show the target's drawer drifting out of the lit set, with the count of reachable targets beside each.](../figures/mechanisms/admission.svg)
+![admission: what happens, and the math](../figures/mechanisms/admission.svg)
 
 *Admission: only words in the lit drawers can be chosen. In the A8 control run, the number of copy-successor targets in lit drawers fell from 1,351 to 857 of 3,847 within 4,096 batches.*
 

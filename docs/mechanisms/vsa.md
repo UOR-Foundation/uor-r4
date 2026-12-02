@@ -18,7 +18,7 @@ Give every word a long string of 4,096 bits. To glue two things together, such a
 
 Part of the key-value memory: the cue that says whether something stored earlier matches the current query. A transformer compares a query against every stored key with dot products. A hypervector sketch compares bit strings by counting differences, using only XOR and bit counts.
 
-![Three words drawn as 64-cell bit strips, each XORed with a role strip and folded by majority vote into one summary strip. Unbinding with one role lights up the matching word, with similarity bars that fall as more items are bundled. Beside it, three code modes drawn as 4,096 dots: far apart for a random hash, 120 clumps for root codes, loosened clumps for the root-plus-residual code, each with its held-out change in bits per byte.](../figures/mechanisms/vsa.svg)
+![vsa: what happens, and the math](../figures/mechanisms/vsa.svg)
 
 *Bind, bundle and probe on bit strips, and three ways to choose each word's code. Only the random-hash codes helped.*
 

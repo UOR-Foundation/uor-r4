@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+<title id="t">Primes and zeta phases</title>
+<desc id="d">Where the addresses come from. Steps: Primes: p_1, p_2, …|one per piece; Zeta zeros: θ_k|phases; Address: sum of terms|exact vector. Math: a(t) = Σ_k p_k · e^(i·θ_k) p_k prime, θ_k a zeta zero |a| and direction both fixed by t. Used by the M1 codebook and cells.|The backend line learns its embedding instead.</desc>
+<style>
+svg { --bg:#fff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa; --green:#007a5e; --blue:#0072b2; --orange:#b06d00; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22; --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:11.5px;fill:var(--muted)}.head{font-size:12.5px;font-weight:600}
+.lbl{font-size:10.5px;fill:var(--body)}.note{font-size:10px;fill:var(--muted)}.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.arrow{stroke:var(--muted);stroke-width:1.6;fill:none}.math{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;fill:var(--ink)}
+</style>
+<rect class="bg" width="960" height="430"/>
+<text class="title" x="24" y="30">Primes and zeta phases</text>
+<text class="sub" x="24" y="48">Where the addresses come from.</text>
+<rect class="card" x="24" y="66" width="288" height="104" rx="8"/>
+<text class="head" x="38" y="90">Primes</text>
+<text class="lbl" x="38" y="112">p_1, p_2, …</text>
+<text class="lbl" x="38" y="128">one per piece</text>
+<path class="arrow" d="M314 118 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="332" y="66" width="288" height="104" rx="8"/>
+<text class="head" x="346" y="90">Zeta zeros</text>
+<text class="lbl" x="346" y="112">θ_k</text>
+<text class="lbl" x="346" y="128">phases</text>
+<path class="arrow" d="M622 118 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="640" y="66" width="288" height="104" rx="8"/>
+<text class="head" x="654" y="90">Address</text>
+<text class="lbl" x="654" y="112">sum of terms</text>
+<text class="lbl" x="654" y="128">exact vector</text>
+<rect class="card" x="24" y="190" width="912" height="140" rx="8"/>
+<text class="head" x="40" y="214">The math</text>
+<text class="math" x="40" y="238">a(t) = Σ_k p_k · e^(i·θ_k)</text>
+<text class="math" x="40" y="262">p_k prime, θ_k a zeta zero</text>
+<text class="math" x="40" y="286">|a| and direction both fixed by t</text>
+<rect class="card" x="24" y="346" width="912" height="64" rx="8"/>
+<text class="note" x="40" y="368">Used by the M1 codebook and cells.</text>
+<text class="note" x="40" y="384">The backend line learns its embedding instead.</text>
+</svg>

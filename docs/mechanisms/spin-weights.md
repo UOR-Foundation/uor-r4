@@ -18,7 +18,7 @@ A network's weight matrix is usually a grid of independent numbers. Here each 4-
 
 The weight matrices of the projections: the grids that turn a word's vector into queries, keys, values, recurrence inputs and feed-forward layers.
 
-![Left: a sphere carrying the 120 icosian directions as dots. A trained quaternion is drawn as an arrow, snapped to its nearest dot about 15 degrees away, and then a second residual icosian pulls the arrow to within 4.7 degrees. Middle: the 120 by 120 product table as a grid, where choosing a weight icosian and an input icosian lights one cell that reads out the product icosian, then a shift and one or two adds. Right: a bar chart of held-out bits per byte for the dense, quaternion and snapped variants, with the equal-weight-bytes pair highlighted.](../figures/mechanisms/spin-weights.svg)
+![spin weights: what happens, and the math](../figures/mechanisms/spin-weights.svg)
 
 *Round a quaternion to the nearest of 120 rotations, then correct with a second small one; the product becomes a table read. The bars show what each step cost in quality.*
 

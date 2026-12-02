@@ -8,7 +8,7 @@ corpus and reads it out with an int8 dot product. The measured state of every li
 one, is in the [research journal](../research/JOURNAL.md).
 
 
-![The four read families and where each is used](../figures/mechanisms/read-families.svg)
+![flock read: what happens, and the math](../figures/mechanisms/flock-read.svg)
 **29 Oct 2026.** On the float-trained FBS trunk, the flock read ran as cell D (claude-144, 145): 235 reply openings against a bar of 236 at seed 1, and 264 against 271 at seed 2, out of 1,226 on DEV. That closes this configuration, not the mechanism (D22). Flock remains the leading track for reading by meaning, and is revisited after the model runs end to end (steps in the [pipeline map](../model/pipeline-map.md)).
 
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).

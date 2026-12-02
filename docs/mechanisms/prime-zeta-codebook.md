@@ -9,7 +9,7 @@ corpus and reads it out with an int8 dot product. The measured state of every li
 one, is in the [research journal](../research/JOURNAL.md).
 
 
-![The M1 discrete path, end to end](../figures/mechanisms/m1-pipeline.svg)
+![prime zeta codebook: what happens, and the math](../figures/mechanisms/prime-zeta-codebook.svg)
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).
 
 ## In plain words

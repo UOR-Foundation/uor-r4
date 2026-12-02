@@ -36,7 +36,7 @@ Write each fact once, under an exact address, and read it back exactly. Do not s
 
 The key-value memory. A transformer keeps a key and a value for every earlier word and finds the right one by comparing the question against all the keys. Here the question is turned into an address instead, and the address is looked up directly. No comparison against every key is needed.
 
-![A conversation scrolling past a row of numbered slots. Each stated fact writes a tile labelled with a product of two primes, and a correction stacks a new version on the old tile. A question lights the matching tile and its latest version. An unwritten key shows Absent and an overwritten slot shows Evicted. Beside it, a bar chart of one test: perfect when the address is right, near zero on new phrasing, perfect again when the address is supplied.](../figures/mechanisms/exact-memory.svg)
+![exact memory: what happens, and the math](../figures/mechanisms/exact-memory.svg)
 
 *Left, how a fact is written, corrected and read, with the two honest failure answers. Right, why the tested models failed: the store was fine, the address was not formed.*
 

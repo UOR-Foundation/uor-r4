@@ -18,7 +18,7 @@ Ask a model "Ana's locker is 47. Ben's locker is 12. What is Ana's locker?" A co
 
 It adds to the loss, the training score. A transformer is usually trained only to predict the next word, and nothing tells its attention which earlier word to look at. This adds a second target on the attention read itself. It replaces no layer and adds no operation at serving time.
 
-![Attention bars over the passage about Ana's and Ben's lockers. Before training the attention is split between 47 and 12, with bound mass 0.73 and competing mass 0.14. After training it piles onto 47, at 0.90. Beside it, a paired comparison of wrong-value counts over 120 memory rows, and a bar chart of the memory score when each read layer is silenced in turn.](../figures/mechanisms/read-binding.svg)
+![read binding: what happens, and the math](../figures/mechanisms/read-binding.svg)
 
 *Left, attention before and after supervision. Right, the wrong-value count falls, and silencing the supervised layer removes the answers.*
 

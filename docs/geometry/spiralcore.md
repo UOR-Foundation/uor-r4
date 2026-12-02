@@ -3,7 +3,7 @@
 
 SpiralCore is an exact-geometry source, credited to Matthew (versions v63 and v69). From the multiplication table of the octonions (an eight-part number system) it produces a small set of exact moves on eight numbers: each move shuffles the eight coordinates and flips some signs. Every move can be undone exactly. The model stores earlier words in a tree with three branches per node (the "ternary FBS" tree, the project's name for it; see the [glossary](../start/glossary.md)), and it carries a chosen eight-number block along a short path of these moves. No learned multiplication is involved, only swaps and sign flips. This chapter explains the moves, the tree, and how they connect to the other geometry. The integer form is the core of the current model. Terms are also defined in the [glossary](../start/glossary.md).
 
-![A three-branch tree of stored atoms with one root-to-leaf path highlighted, beside the 16 roots of one E8 orbit drawn as nodes of a 15-edge graph. As a query point moves, the chosen atom's 8 coordinates travel along graph edges; each edge permutes axes and flips signs.](../figures/geometry/spiralcore-ternary-tree.svg)
+![spiralcore: the object and the math](../figures/geometry/spiralcore.svg)
 
 *A ternary tree picks one stored block. The block then travels along exact edges between the 16 roots of an E8 orbit.*
 
