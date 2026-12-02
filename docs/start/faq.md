@@ -39,6 +39,13 @@ At M1's next-token bars, strong enough to pass: 7,002 and 7,001 of 14,287 DEV fi
 
 That is not a conversational result. The p-f reference replies are 62.5% verbatim TRAIN replies, and the separate FBS line does not yet answer facts from its learned state. K16's older 65 and 463 are historical, not the current best.
 
+The **current model line** is a different question from M1. A 44.2 M-parameter dense ternary core
+trained on a 941 M-token reasoning corpus measures **5.4984 bits** at 12,288 steps and 256 rivals
+against the 86k sheet core's **5.6238**, so it is the better backend at matched rivals and steps. It
+is not a conversational result either: bits rise after about 4,096 steps under both cores, and the
+model has not been trained to a usable state. The canonical summary of every line is the
+[research journal](../research/JOURNAL.md).
+
 ### 5. Why did K16 lose to a count table, and what is the open problem now?
 
 K16 was a dated configuration failure, not a verdict on the whole mechanism family. The later saved model passed M1. The open problem now is replies that come from the model's own learned state. On recall in controlled conversations, [claude-358](../loop/tasks/one-model-end-to-end/claude-358/REPORT.md)'s three models state a told value on 314, 320 and 325 of 578 questions. But served without their exact turn memory, a table keyed on the turn's exact token ids and counted from TRAIN, they give 171 to 211 exact replies of 2,218 against 377 to 441 with it, and almost every fact they get right comes from that table ([V0, claude-376](../loop/tasks/one-model-end-to-end/claude-376/REPORT.md)). Since 13 Nov (D85) the route is one native integer state shared by training and serving; carrying that state across training windows and vector-native reads are in progress. The late-October point-key and nearest-readout units (claude-217 to claude-232) are in the [open questions](../research/open-questions.md). Useful chat remains unproven.
