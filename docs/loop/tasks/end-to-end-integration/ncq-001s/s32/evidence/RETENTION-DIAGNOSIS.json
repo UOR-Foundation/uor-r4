@@ -1,0 +1,150 @@
+{
+  "episode_by_template": {
+    "0": {
+      "both_writer": 38,
+      "formatted": 22,
+      "prompts": 64,
+      "query": 13,
+      "releases": 90,
+      "vetoed": 9
+    },
+    "1": {
+      "both_writer": 38,
+      "formatted": 23,
+      "prompts": 64,
+      "query": 20,
+      "releases": 90,
+      "vetoed": 43
+    },
+    "2": {
+      "both_writer": 30,
+      "formatted": 29,
+      "prompts": 64,
+      "query": 15,
+      "releases": 128,
+      "vetoed": 126
+    },
+    "3": {
+      "both_writer": 30,
+      "formatted": 33,
+      "prompts": 64,
+      "query": 24,
+      "releases": 128,
+      "vetoed": 163
+    }
+  },
+  "episode_counters": {
+    "actual_accepted_captures": 615,
+    "attempted_overwrite_vetoes": 341,
+    "emission_releases": 436
+  },
+  "episode_protect": {
+    "all_actors": 42,
+    "both_writer": 136,
+    "formatted": 107,
+    "full_memory_first": 117,
+    "prompts": 256,
+    "query": 72,
+    "target_origin": 176,
+    "target_sparse": 118,
+    "writer_first": 168,
+    "writer_second": 184
+  },
+  "episode_vs_learned_paired": {
+    "all_actors": {
+      "improved": 40,
+      "regressed": 3,
+      "unchanged_false": 211,
+      "unchanged_true": 2
+    },
+    "both_writer": {
+      "improved": 108,
+      "regressed": 4,
+      "unchanged_false": 116,
+      "unchanged_true": 28
+    },
+    "formatted": {
+      "improved": 47,
+      "regressed": 19,
+      "unchanged_false": 130,
+      "unchanged_true": 60
+    },
+    "full_memory_first": {
+      "improved": 46,
+      "regressed": 22,
+      "unchanged_false": 117,
+      "unchanged_true": 71
+    },
+    "query": {
+      "improved": 19,
+      "regressed": 18,
+      "unchanged_false": 166,
+      "unchanged_true": 53
+    },
+    "target_origin": {
+      "improved": 120,
+      "regressed": 2,
+      "unchanged_false": 78,
+      "unchanged_true": 56
+    },
+    "target_sparse": {
+      "improved": 41,
+      "regressed": 24,
+      "unchanged_false": 114,
+      "unchanged_true": 77
+    }
+  },
+  "learned": {
+    "all_actors": 5,
+    "both_writer": 32,
+    "formatted": 79,
+    "full_memory_first": 93,
+    "prompts": 256,
+    "query": 71,
+    "target_origin": 58,
+    "target_sparse": 101,
+    "writer_first": 48,
+    "writer_second": 68
+  },
+  "oracle_all": {
+    "all_actors": 256,
+    "both_writer": 256,
+    "formatted": 222,
+    "full_memory_first": 240,
+    "prompts": 256,
+    "query": 256,
+    "target_origin": 256,
+    "target_sparse": 241,
+    "writer_first": 256,
+    "writer_second": 256
+  },
+  "oracle_capture": {
+    "all_actors": 248,
+    "both_writer": 248,
+    "formatted": 219,
+    "full_memory_first": 236,
+    "prompts": 256,
+    "query": 256,
+    "target_origin": 252,
+    "target_sparse": 237,
+    "writer_first": 256,
+    "writer_second": 248
+  },
+  "original_S21_TEST_unopened": true,
+  "raw_holdout_sha": "9467c3b3d6a4d8e96301dcffdc6416a0e68722f03c357f232eafa18cc0b667e4",
+  "read_only_after_seal": true,
+  "retrospective": true,
+  "schema": "ncq001s32-retention-diagnosis/1",
+  "unprotected": {
+    "all_actors": 25,
+    "both_writer": 80,
+    "formatted": 94,
+    "full_memory_first": 109,
+    "prompts": 256,
+    "query": 71,
+    "target_origin": 90,
+    "target_sparse": 114,
+    "writer_first": 80,
+    "writer_second": 100
+  }
+}
