@@ -1,4 +1,4 @@
-<!-- freshness: sources=docs/labs/one-model-end-to-end/BLOCKERS-2026-11-27.md,docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md,docs/start/where-we-are.md,PLAN.md checked=6da563433223654b24d1750380f0e51284476c9f -->
+<!-- freshness: sources=docs/labs/one-model-end-to-end/BLOCKERS-2026-11-27.md,docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md,docs/start/where-we-are.md,PLAN.md checked=779cafc7741e36b456739db354a63a43a55c0ca2 -->
 # The research journal
 
 One page for the whole research record: every line, what it showed, what it closed, where it stopped,
